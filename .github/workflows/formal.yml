@@ -6,12 +6,11 @@ name: formal
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
+      - 'rc[0-9]*'
     paths:
       - 'formal/**'
-      - 'tools/**'
-      - 'constitution/part_3_the_namespace.md'
-      - 'constitution/part_1_foundation.md'
-      - 'constitution/part_4_composition_governance.md'
       - '.github/workflows/formal.yml'
   pull_request:
     paths:
