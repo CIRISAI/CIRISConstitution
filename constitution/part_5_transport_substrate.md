@@ -406,11 +406,32 @@ The low-latency realtime profile (direct Reticulum Links) needs no relay tree fo
 
 **Control is not held behind media (normative).** A node's control plane and its relaying are not blockable by its host's consumption of media. A node whose host stops reading media frames still answers control and still forwards to the members beneath it. A control frame the transport delivered is never shed with media.
 
-**Pacing under a queued uplink (normative).** A node serves its sends in this order: control first, then audio, then video, then bulk. A stale media chunk is never forwarded. Presence and bulk are served at no less than a tenth of the rate, and only a send taken through that floor is charged to it.
+**Pacing under a queued uplink (normative).** A node serves its sends in this order: control first, then audio, then video, then bulk. A node never holds control behind media in its own queue. A call of two is under the same queue rules, by its one leg's own reading.
 
-A chunk's age is read from its trailer's `source_ms` ([CC 5.3.3.5](#5.3.3.5)), and a media chunk is judged stale against its stream's age floor. The age floor of a stream is set per stream and epoch. Every floor, an epoch's first included, needs a confirming second chunk, and the floor is the lower of the pair.
+A chunk's age is read from its trailer's `source_ms` ([CC 5.3.3.5](#5.3.3.5)), end to end. A media chunk is stale when it is more than 800 ms late above its stream's age floor. A stale chunk is never delivered and never forwarded as media. The age floor of a stream is set per stream and epoch. Every floor, an epoch's first included, needs a confirming second chunk, and the floor is the lower of the pair.
 
-Three limits hold. A node never holds control behind media in its own queue, and control MAY wait behind media already queued at the uplink. Staleness alone does not bound how late media arrives: the rate budget and the transport's dropping of the queue's head bound it together. A call of two is under the same queue rules, by its one leg's own reading.
+Presence and bulk are served at no less than the greater of a tenth of the node's egress budget rate and 8 kbit/s. The budget rate is the rate the node admits itself under, and is not the link's measured capacity. Only a send taken through that floor is charged to it.
+
+**A parent's silence (normative).** A child in the member relay tree ([CC 6.1.6](part_6_the_coherence_mathematics.md#6.1.6)) holds its parent silent on a stream while no media of it arrives. That silence is excused only by the publisher's signed word, in one of two forms.
+
+A **backlog stamp** is the publisher's statement of its own queue for one stream and epoch. It is signed by the chunk key the binding of that stream and epoch names, so it is checked without the content key. A relay forwards a verified stamp unchanged and never makes one. A stamp is valid only at or past the newest chunk the child has seen, and only while it is fresh net of the backlog it states. The publisher stamps while its backlog is above 300 ms and whenever it withholds media. A stamp excuses only where it states a backlog of more than 800 ms. A peer that has not announced the stamp capability is sent no stamp, and it judges its parent by silence.
+
+A **verified stale chunk** is a chunk the publisher signed that is stale at the child, and it is the publisher's signed word that its media is late. A relay forwards one such chunk per stream per offer period to its children, unchanged. The child verifies it as a chunk and never delivers it. The child takes it only where its sequence is above the newest it took and it is no more than 6 s late. Each one taken excuses the parent for 2.5 s. Stale chunks alone excuse a parent for at most 5 s until it delivers, and a stale chunk is never an arrival.
+
+A child that moved to a relay takes its first-chunk grace from the publisher's stamp, and never from the relay's own word. An over-commit shed keeps the relay the moving children chose.
+
+**What this does not give.**
+
+- A publisher whose clock steps backward by more than the budget stays stale until the epoch rolls. A step forward needs nothing.
+- The stale-only excuse covers a backlog that grows up to about five times the uplink.
+- Small bulk rows wait behind large transfers at the bulk floor.
+- A relay without the stamp capability gets no excuse.
+- Control MAY wait behind media already queued at the uplink where the transport has no scheduler of its own.
+- Staleness alone does not bound how late media arrives: the rate budget and the transport's dropping of the queue's head bound it together.
+- With one parent and no other candidate, a relay that delays the stream is a bad only path, and no excuse rule repairs it.
+- A publisher that misstates its own backlog delays failover only for its own stream.
+
+*Checked.* A bounded model of the transport checks these rules.
 
 **Ephemeral vs persistent rosters**: a persistent channel is a long-lived `community`; an ad-hoc call is an **ephemeral `community`** (short `valid_until`, torn down on last-leave). Same primitive, different lifetime — no special-case "session" primitive.
 
