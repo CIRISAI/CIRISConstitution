@@ -2206,3 +2206,7 @@ Answered by quotation from CC 5.4.3, 5.4.6, 4.5.13 and 1.13.3. Text owed after t
 ### Kernel 0.5.6 named limit: genesis-pair eviction ends the key's routes under any identity (30 Nov)
 
 Accepted for 0.5.6. The text (CC 3.3.6.4) scopes the eviction to the pair (fedID, fedID); the crate has no identity on a route binding and fails closed. Owed after the wave in the Kernel: an identity accessor on the route row and the exact rule. The never-returns bar is on the pair alone; a seat under another identity may be added again by that identity's door. No text change.
+
+### The destination name on every route row (answered to Server, 30 Nov; derived, Eric's to overturn)
+
+Every node, seat or not, writes `app_name` "ciris.federation" and `aspects` ["serve"], the pinned seat binding's form. Reason: a node's address does not move when a seat is conferred or ended. Owed in CC 3.3.6.3: the name as a normative value (today it is an example), and that a reader accepts any row whose hash recomputes from its own fields.
