@@ -697,18 +697,6 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 |---|---|
 | projection | `trace:{form}:{version}` |
 
-## A binding that names an affiliation stands only with the affiliation's consent
-
-**When.** An owner-binding names an organisation's affiliation as the body its agent acts for.
-
-**Why.** The affiliation answers alongside the steward, so the binding binds it and is cosigned under the affiliation's protocol. The cell records that cosignature as a condition on where the row sits.
-
-**Text.** CC 3.2: "It is cosigned under that affiliation's protocol"
-
-| column | families |
-|---|---|
-| placement | `ownership:{relation}:{target_kind}:{version}` |
-
 ## A consent row names the node it is for
 
 **When.** The row is a consent state that carries the recipient field.

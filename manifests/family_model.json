@@ -1232,8 +1232,8 @@
    "families_by_departures": {
     "0": 95,
     "1": 43,
-    "2": 9,
-    "3": 16,
+    "2": 10,
+    "3": 15,
     "4": 2,
     "5": 9,
     "6": 2,
@@ -1773,16 +1773,6 @@
      "when": "The store keeps the family's rows in tables of its own, with working state and columns it adds on receipt that no signed row carries.",
      "why": "The extra columns are storage and no authority over the rows. No answer reads them and they confer nothing, so a node that holds the rows alone concludes the same.",
      "basis": "build",
-     "cells": 1
-    },
-    {
-     "id": "binding_cosigned_by_affiliation",
-     "title": "A binding that names an affiliation stands only with the affiliation's consent",
-     "when": "An owner-binding names an organisation's affiliation as the body its agent acts for.",
-     "why": "The affiliation answers alongside the steward, so the binding binds it and is cosigned under the affiliation's protocol. The cell records that cosignature as a condition on where the row sits.",
-     "basis": "text",
-     "cc_ref": "CC 3.2",
-     "quote": "It is cosigned under that affiliation's protocol",
      "cells": 1
     },
     {
@@ -64801,7 +64791,6 @@
     "closed": "self_collective | targeted_family | targeted_room | commons",
     "note": "self_collective | targeted_family | targeted_room | commons",
     "cc_ref": "CC 3.1.1",
-    "follows": "the scope of the owner-binding it mirrors",
     "code": {
      "value": "affiliation named must admit the owner",
      "source": "prose"
@@ -65348,14 +65337,10 @@
     "sources": "src/federation/namespace/namespace_registry.json:3756; check_single_node_owner_admission@src/federation/admission.rs:12300; check_owner_binding_affiliation_admission@src/federation/admission.rs:12213; check_minor_owner_binding_not_announced@src/federation/admission.rs:17828; check_ownership_reclaim_admission@src/federation/ownership_reclaim.rs:976"
    },
    "departs": [
-    "placement",
     "subject_rule",
     "freshness"
    ],
    "because": {
-    "placement": [
-     "binding_cosigned_by_affiliation"
-    ],
     "subject_rule": [
      "own_record",
      "minor_not_announced"

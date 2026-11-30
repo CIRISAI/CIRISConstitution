@@ -139,7 +139,7 @@ non_maleficence:{aspect}	self_collective|targeted_family|targeted_room|commons		
 objection:{state}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no	@state=assent: weight=1|@state=raised: weight=-1	CC 3.4.5.1
 observation:access_assumption	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1
 observation:reachability	self_collective|targeted_family|targeted_room|commons		attest|replace	no	key=attested_key_id; pick=union; by=reader	CC 3.4.5.1
-ownership:{relation}:{target_kind}:{version}	self_collective|targeted_family|targeted_room|commons	the scope of the owner-binding it mirrors	authorize|replace|withdraw	yes	reads=own&live&signer:owner; key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less; by=node|key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less|reads=own	CC 3.1.1
+ownership:{relation}:{target_kind}:{version}	self_collective|targeted_family|targeted_room|commons		authorize|replace|withdraw	yes	reads=own&live&signer:owner; key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less; by=node|key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less|reads=own	CC 3.1.1
 partner_role:{role}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
 peer_reachability:{network}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
 preserve_request	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1
