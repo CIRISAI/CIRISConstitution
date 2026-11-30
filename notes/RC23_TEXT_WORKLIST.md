@@ -2195,3 +2195,10 @@ Answered by quotation from CC 5.4.3, 5.4.6, 4.5.13 and 1.13.3. Text owed after t
 - CC 5.4.6 item 1: a named served string for "anonymous mode listed and not enabled", beside the two availability tokens.
 - CC 5.4.3: a stated rule that a bulk-plane link from a key sharing no room or contact with the node is refused at open (derived from "a stranger is offered none").
 - Day-one facts the text already requires: a serve seat carries `onion_hop_xwing_pubkey`; a non-seat with no hop key and no marker is not placed; `CONP` is refused off a shaped link.
+
+### Anonymous mode selected below the floor (Eric, first-hand to Edge, 30 Nov)
+
+"For the anonymous tier option if selected, it should get refused for now until we have more nodes in the mesh with a 'mesh not large enough' message."
+
+- CC 5.4.6 item 1: selecting the mode while the tier is unavailable is refused; no anonymous identity is created and no ordinary identity is substituted. Served string: "The mesh is not large enough for anonymous mode yet". Tokens: `onion_tier_unavailable_floor`, or `onion_tier_unavailable_liveness` where the floor holds; counts per layer shown.
+- A claim row beside `CLM-large-file-not-shaped`.
