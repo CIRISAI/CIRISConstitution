@@ -1,0 +1,12 @@
+# v1.0-rc23-pre4 commit 3fc755ec4aff3b3963b78ebf386134928041a230 tag-object f22de5587356b6db17fe7936218fc4176d86c085
+b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404  ./conformance/baryo/overshoot1/FRAME_COEFF.md
+293afc8768aa44048747c7d8f28ecf0f2d5670de1840e09608d2bd88fd00639d  ./conformance/baryo/overshoot1/TWO_SECTOR_WALK.md
+30eb778dae254be9449d2a89fe5d4dd327a351864fe44bf1ea9998f2ebf663e0  ./conformance/omega/DERIVE_N_NOTE.md
+1901b144bc5832fc0ff54486373dbd8145ae7edf821648115f4b9e526c096ac9  ./conformance/omega/FRAME_SUMMARY.txt
+c9904a6bbd115641d01b2538a6994ceb2859fd56d0f509e33f4f0e2aeafb64f0  ./engine/crates/holon-baryo/tests/frame_coeff.rs
+43318cde19bc4fd335e0bebc18fde5fdb119e599a1a8ff6caf7e99792c2ca110  ./engine/crates/holon-closure/src/frame.rs
+09c66ccef61bf7500b30075c678a069d3fde1d3b71da4461c09d8b3779b2c882  ./standard/HOLON-DECL.md
+0eb8a8697ecea32c868efeee693f939266f5419f9fee0a250f90c36594fc05df  ./standard/registry/cosmos.frame.json
+e618cf5ceeddd3cbe667651d717a3905ff87d3fac7abde3ce9b6ca29fb66aa07  ./standard/rows/claims.json
+5de8fce77c3074455f559b335dca8e4d305498e5af3a5787a6de751473ed0fe5  ./standard/tools/holonc.py
+26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0  ./standard/vocabulary.json
