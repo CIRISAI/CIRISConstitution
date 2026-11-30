@@ -2210,3 +2210,7 @@ Accepted for 0.5.6. The text (CC 3.3.6.4) scopes the eviction to the pair (fedID
 ### The destination name on every route row (answered to Server, 30 Nov; derived, Eric's to overturn)
 
 Every node, seat or not, writes `app_name` "ciris.federation" and `aspects` ["serve"], the pinned seat binding's form. Reason: a node's address does not move when a seat is conferred or ended. Owed in CC 3.3.6.3: the name as a normative value (today it is an example), and that a reader accepts any row whose hash recomputes from its own fields.
+
+### The shaped frame's wire form (answered to Edge, 30 Nov)
+
+`SHPF` occurs once (CC 5.4.6 item 3) and has no layout. Edge's cell: exactly 1,400 bytes, no cleartext magic, sealed under the link seal; control forms `CSHO` (offer/answer), `CSHC` (slot reports), `CSHR` (referral). Ruled conforming. Owed in CC 5.4.3: the cell layout with its type byte (cover among the values) and the three control forms, vendored from Edge's token table; `SHPF` gets that layout or loses its code-styled name. Derived, Eric's to overturn: the per-symbol envelope of CC 5.4.2 is keyed from the MLS exporter and is not on the wire day one; it joins the no-MLS text list.
