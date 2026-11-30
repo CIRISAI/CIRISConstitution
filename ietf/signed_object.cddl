@@ -399,6 +399,8 @@ object-protected = {
 }
 object-claims = {
   1: identity-ref,                 ; iss
+  ; sub on a genesis bundle: the payload's family_key_id
+  ? 2: tstr,
   ; iat where the object states an instant; a revocation snapshot
   ; carries none, a genesis bundle floor(asserted_at / 1000)
   ? 6: uint,
@@ -442,24 +444,28 @@ revoked-entry = [key: kid, revocation: row-ref, trusted_through: [*
 ; The genesis bundle (typ "ceg-genesis-bundle/2"), the GenesisBundle
 ; of CC 5.3.4. The first of this form is the ceremony row of CC
 ; 2.6.1.12: a fresh genesis with no prev, a signed object that is not
-; a row. refs.prev names a later bundle's predecessor. `version` is a
-; sequence from 1, never ranked: prev's version + 1 where the bundle
-; has a prev, a consistency check only. A counted object: one
-; statement per holder over one payload, with no "author", so its
-; object id takes null. The map is closed. It NAMES rows and never
-; copies them: every row it seats stands in refs.also "cites" by
-; row-ref (each holder's and each seat's key:record, each seat's
-; transport_destination binding). The bundle's own count is the
-; canonical conferral of every seat in serve_nodes (CC 4.2.1); each
-; statement carries iat, floor(asserted_at / 1000). A recovery (CC
-; 2.6.1.11) is a later bundle with ONE statement: iss the holder's
-; identity reference, kid the recovery key's thumbprint; it counts
-; only where prev's recovery_commitments[iss] equals the commitment
-; over the recovery key (constant time). refs.also "cites" names the
-; recovery key's key:record and the holder's new signing-key record;
+; a row. refs.prev names a later bundle's predecessor, and
+; refs.further_prev a join's further predecessors. `version` is a
+; sequence from 1, never ranked: one greater than the greatest
+; version among the predecessors the bundle names, a consistency
+; check only. A counted object: one statement per holder over one
+; payload, with no "author", so its object id takes null. The map is
+; closed. It NAMES rows and never copies them: every row it seats
+; stands in refs.also "cites" by row-ref (each holder's and each
+; seat's key:record, each seat's transport_destination binding). The
+; bundle's own count is the canonical conferral of every seat in
+; serve_nodes (CC 4.2.1); each statement carries iat,
+; floor(asserted_at / 1000). A recovery (CC 2.6.1.11) is a later
+; bundle with ONE statement: iss the holder's identity reference, kid
+; the recovery key's thumbprint; it counts only where prev's
+; recovery_commitments[iss] equals the commitment over the recovery
+; key (constant time). refs.also "cites" names the recovery key's
+; key:record and the holder's new signing-key record;
 ; recovery_commitments[iss] is the next commitment. Checked in prose,
-; not here: version is 1 iff refs has no prev; holders, serve_nodes
-; and transparency_services are pairwise disjoint; the keys of
+; not here: version is 1 iff refs has no prev; further_prev stands
+; only beside prev, and prev is the predecessor of greatest version,
+; least object id among equals; holders, serve_nodes and
+; transparency_services are pairwise disjoint; the keys of
 ; recovery_commitments are exactly holders; scope holds infra:attest
 ; and infra:serve; the three transparency members are present
 ; together or not at all, and receipt_quorum is
@@ -480,6 +486,9 @@ ceg-genesis-bundle = {
 genesis-refs = {
   ; the predecessor bundle's object id; absent on the first
   ? "prev": row-ref,
+  ; a join: the further predecessor bundles' object ids, beside prev
+  ; (CC 2.6.1.11)
+  ? "further_prev": row-ref-set,
   ; every row the bundle names: a set
   "also": { "cites": row-ref-set },
 }
@@ -615,8 +624,9 @@ group-id-input = ["CEG-group/2", group_kind: "family" / "community",
 ; SHA-256 over the challenge, info the deterministic encoding of
 ; binding-info-input, empty aad and plaintext the deterministic
 ; encoding of binding-opening. No MAC and no seed. `binding_key` is
-; the thumbprint of the person's binding key; its encoding waits on
-; its owner's submission.
+; SHA-256 over the deterministic encoding of ["CEG-binding-key/2",
+; room_binding_xwing_pubkey], the key as a bstr of 1216 bytes (CC
+; 2.6.1.11).
 binding-info-input = ["CEG-binding/2", room: group-ref, room_key:
   kid, addressee_key: kid, seat_commitment: hash-digest, binding_key:
   bstr .size 32]
