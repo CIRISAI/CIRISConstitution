@@ -367,3 +367,72 @@ impl Universe {
         }
     }
 }
+
+// ---- FRAME-JOIN-1 (`conformance/omega/FRAME_JOIN1_STAKE.md`): the joining relation, the lightest neutrino, the ordered sums, the washout strength. ----
+
+/// The joining constant `N n* = sqrt(3/8pi) (M_Pl/v)^4 / h`, `h = 1.66 sqrt(g*)`: from `rho_Lambda = m^4`, `m = v^2/M*`, `M* = T*`, `n* = M_Pl^2/(h T*^2)`.
+/// `4.883e65` at `g* = 106.75`, `v = 174` GeV (the printed `0.0201 (M_Pl/v)^4`); `3.336e65` at `g* = 228.75`.
+pub fn joining_constant(g_star: f64, v_gev: f64) -> R {
+    let g = positive(g_star, "g_star")?;
+    let v = positive(v_gev, "v_gev")?;
+    let h = HUBBLE_COEFF * g.sqrt();
+    out((3.0 / (8.0 * std::f64::consts::PI)).sqrt() * (PLANCK_MASS_GEV / v).powi(4) / h, "joining_constant")
+}
+
+/// The final horizon the relation predicts from the frame count per Hubble time at the origin of matter: `N_pred = joining_constant / n*`.
+/// Refuses `n* <= 0` (no excess, no epoch).
+pub fn final_horizon_from_epoch(n_star: f64, g_star: f64, v_gev: f64) -> R {
+    let n = positive(n_star, "n_star")?;
+    out(joining_constant(g_star, v_gev)? / n, "final_horizon_from_epoch")
+}
+
+/// The lightest neutrino mass in meV that the final horizon implies, `rho_Lambda^(1/4) = M_Pl (3/8pi)^(1/4) / sqrt(N)`. `2.24` meV at `N = 1.026e61`.
+pub fn lightest_mass_mev(n_final: f64) -> R {
+    let nf = positive(n_final, "n_final")?;
+    out(PLANCK_MASS_GEV * (3.0 / (8.0 * std::f64::consts::PI)).powf(0.25) / nf.sqrt() * 1.0e12, "lightest_mass_mev")
+}
+
+/// Mass ordering.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Ordering {
+    Normal,
+    Inverted,
+}
+
+/// The three masses in meV, as `[m1, m2, m3]` (light-neutrino labels, not sorted): the lightest `m_light` (meV), the solar splitting `dm21` and the
+/// atmospheric `|dm3l|` (eV^2). Normal: `m1 = m_light`, `m2^2 = m1^2 + dm21`, `m3^2 = m1^2 + dm3l` (`dm3l = Dm^2_31`). Inverted: `m3 = m_light`,
+/// `m1^2 = m3^2 + |dm3l|`, `m2^2 = m1^2 + dm21` (`|dm3l|` the size of `Dm^2_32`).
+pub fn neutrino_masses_mev(m_light_mev: f64, dm21_ev2: f64, dm3l_ev2: f64, ord: Ordering) -> Result<[f64; 3], FrameRefusal> {
+    let l = nonneg(m_light_mev, "m_light_mev")?;
+    let d21 = nonneg(dm21_ev2, "dm21_ev2")?;
+    let d3 = positive(dm3l_ev2, "dm3l_ev2")?;
+    let (d21, d3) = (d21 * 1.0e6, d3 * 1.0e6); // eV^2 -> meV^2
+    let r = match ord {
+        Ordering::Normal => [l, (l * l + d21).sqrt(), (l * l + d3).sqrt()],
+        Ordering::Inverted => {
+            let m1 = (l * l + d3).sqrt();
+            [m1, (m1 * m1 + d21).sqrt(), l]
+        }
+    };
+    for x in r {
+        finite(x, "mass")?;
+    }
+    Ok(r)
+}
+
+/// The sum of the three masses in meV.
+pub fn neutrino_sum_mev(m_light_mev: f64, dm21_ev2: f64, dm3l_ev2: f64, ord: Ordering) -> R {
+    Ok(neutrino_masses_mev(m_light_mev, dm21_ev2, dm3l_ev2, ord)?.iter().sum())
+}
+
+/// The washout strength `K = Gamma_D / H(M)` of a heavy neutrino with effective mass `m~` (meV): `Gamma_D = width_factor lambda^2 M / (8 pi)`,
+/// `lambda^2 = m~ M / (v^2 sin^2 beta)`, `H = h M^2 / M_Pl`: so `K = width_factor m~ M_Pl / (8 pi h v^2 sin^2 beta)`.
+/// `width_factor` is 1 (Standard Model, `m* = 1.069` meV at `g* = 106.75`) or 2 (lepton+Higgs and slepton+Higgsino, `m* = 0.7825` meV at `g* = 228.75`).
+pub fn washout_k(m_tilde_mev: f64, g_star: f64, sin2_beta: f64, width_factor: f64, v_gev: f64) -> R {
+    let m = positive(m_tilde_mev, "m_tilde_mev")? * 1.0e-12;
+    let g = positive(g_star, "g_star")?;
+    let s2 = positive(sin2_beta, "sin2_beta")?;
+    let w = positive(width_factor, "width_factor")?;
+    let v = positive(v_gev, "v_gev")?;
+    out(w * m * PLANCK_MASS_GEV / (8.0 * std::f64::consts::PI * HUBBLE_COEFF * g.sqrt() * v * v * s2), "washout_k")
+}

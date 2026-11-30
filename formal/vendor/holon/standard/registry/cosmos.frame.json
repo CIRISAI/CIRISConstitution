@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "cosmos.frame",
   "name": "the universe as a grid of frames",
-  "plain": "The universe taken as one holon that runs on a grid: a cell of one Planck length, a frame of one Planck time, light moving one cell per frame. The horizon grows toward a final size N and never passes it; the grid, the age, the remaining life and the Record's written share are the parameters of this declaration, each stated once with its inputs and its formula. No CP phase is put in; the two sectors are assigned opposite step orders, which is the CPT-consistent pairing, and which sector takes which order is put in. A wager with no instrument, not a measurement: only the order coefficient of the walk is measured, in a toy, on a walk with a fixed count of frames per Hubble time, not on a frame of one Planck time. The cell is put in as exactly one Planck length, not derived. The matter excess and its epoch are the result of the fixed-duration run: the observed excess puts the origin of matter at 1.25e16 to 1.85e16 GeV, no lower than 1.25e16 GeV (5.56e4 to 2.55e4 frames per Hubble time); the claim and its evidence are the declaration cosmos.frame_walk.",
+  "plain": "The universe taken as one holon that runs on a grid: a cell of one Planck length, a frame of one Planck time, light moving one cell per frame. The horizon grows toward a final size N and never passes it; the grid, the age, the remaining life and the Record's written share are the parameters of this declaration, each stated once with its inputs and its formula. No CP phase is put in; the two sectors are assigned opposite step orders, which is the CPT-consistent pairing, and which sector takes which order is put in. A wager with no instrument, not a measurement: only the order coefficient of the walk is measured, in a toy, on a walk with a fixed count of frames per Hubble time, not on a frame of one Planck time. The cell is put in as exactly one Planck length, not derived. The matter excess and its epoch are the result of the fixed-duration run: the observed excess puts the origin of matter at 1.25e16 to 1.85e16 GeV, no lower than 1.25e16 GeV (5.56e4 to 2.55e4 frames per Hubble time); the claim and its evidence are the declaration cosmos.frame_walk. The joining relation and the lightest neutrino were measured by FRAME-JOIN-1: at inputs fixed in advance the walk gives a final horizon 1.929 times the measured one, and the lightest neutrino 2.24 meV with normal ordering summing to 61.36 meV; the claim and its evidence are the declaration cosmos.frame_join.",
   "status": "wager",
   "standing": "recorded",
   "carrier": {
@@ -480,7 +480,7 @@
       "source": {
         "path": "OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
-        "note": "declared: what the frame says; to be measured by FRAME-JOIN-1, a staked run, stake being written"
+        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
     },
     "final_horizon_from_walk_low": {
@@ -489,7 +489,7 @@
       "source": {
         "path": "OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
-        "note": "declared, from the walk's frame counts and the relation; to be measured by FRAME-JOIN-1; the measured final horizon is horizon_final_radius"
+        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
     },
     "final_horizon_from_walk_high": {
@@ -498,7 +498,7 @@
       "source": {
         "path": "OBJECT.md",
         "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
-        "note": "declared, from the walk's frame counts and the relation; to be measured by FRAME-JOIN-1; the measured final horizon is horizon_final_radius"
+        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
     },
     "frames_at_the_epoch": {
@@ -507,7 +507,7 @@
       "source": {
         "path": "OBJECT.md",
         "quote": "The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range.",
-        "note": "declared: n* inside the walk's range 2.55e4 to 5.56e4; to be measured by FRAME-JOIN-1"
+        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
     },
     "lightest_neutrino_mass": {
@@ -516,7 +516,7 @@
       "source": {
         "path": "OBJECT.md",
         "quote": "The same relation gives the lightest neutrino `2.24` meV.",
-        "note": "declared: what the frame says; to be measured by FRAME-JOIN-1"
+        "note": "measured by FRAME-JOIN-1: the claim and its evidence are the declaration cosmos.frame_join (the final horizon at inputs fixed in advance is 1.929 times the measured one, inside the staked factor of 2)"
       }
     }
   },
@@ -548,7 +548,6 @@
     "Owed: the order difference on the fixed-duration walk (a frame of one Planck time, so the frame width does not follow the age), staked and running on branch baryo/const-tau-walk. No value is predicted for it here; when it is read it is a second claim with its own view and consumer.",
     "Note 2026-11-29: the first freeze of this declaration (digest 09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7) labelled the Record's capacity in cells and worded the reversal figures as a rate; they are nats and an amplitude per frame with its coherent period; the measured claim now names its fixed-count ladder. No value changed.",
     "Owed: the net excess at the reader's physical rate, on the fixed-duration walk.",
-    "Owed: the cell's size from the horizon entropy per cell of the walk.",
-    "To be measured: the joining relation N x n* = 4.883e65 and the lightest neutrino at 2.24 meV, by a staked run named FRAME-JOIN-1 (stake being written); until it is read they are the declared parameters join_relation_product, frames_at_the_epoch, final_horizon_from_walk_low, final_horizon_from_walk_high and lightest_neutrino_mass."
+    "Owed: the cell's size from the horizon entropy per cell of the walk."
   ]
 }

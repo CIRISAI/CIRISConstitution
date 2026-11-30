@@ -123,7 +123,7 @@
       },
       {
         "path": "engine/crates/holon-baryo/src/two_sector.rs",
-        "sha256": "37bfd1349e7791244c7ed969f703d94a48867169bb6baf47622fed0ef76c83c7",
+        "sha256": "53681b10c90f230009a59b49a5d2cf00f7817dab71485ad13f759c8979d689ca",
         "quote": "pub fn rho_frames(s: &Source, p: f64, kappa: f64, edges: &[f64]) -> Vec<f64> {"
       },
       {
@@ -206,7 +206,7 @@
       }
     },
     "frames_at_washout_10": {
-      "value": 5.56e4,
+      "value": 5.56E+4,
       "unit": "frames per Hubble time at z = 1",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -215,7 +215,7 @@
       }
     },
     "temperature_at_washout_10": {
-      "value": 1.25e16,
+      "value": 1.25E+16,
       "unit": "GeV",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -233,7 +233,7 @@
       }
     },
     "frames_at_washout_46": {
-      "value": 2.55e4,
+      "value": 2.55E+4,
       "unit": "frames per Hubble time at z = 1",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -242,7 +242,7 @@
       }
     },
     "temperature_at_washout_46": {
-      "value": 1.85e16,
+      "value": 1.85E+16,
       "unit": "GeV",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -287,7 +287,7 @@
       }
     },
     "tau_k10_reader_2p5em5_net_per_decay": {
-      "value": 7.60040e-7,
+      "value": 7.60040E-7,
       "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 10, reader rate 2.50e-5 of the expansion rate",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -305,7 +305,7 @@
       }
     },
     "tau_k10_reader_2p5em5_temperature": {
-      "value": 8.5240e17,
+      "value": 8.5240E+17,
       "unit": "GeV, T = M, K = 10, reader rate 2.50e-5",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -332,7 +332,7 @@
       }
     },
     "tau_k10_reader_0p03_temperature": {
-      "value": 2.5940e16,
+      "value": 2.5940E+16,
       "unit": "GeV, T = M, K = 10, reader rate 3.00e-2",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -359,7 +359,7 @@
       }
     },
     "tau_k10_reader_0p1_temperature": {
-      "value": 1.5997e16,
+      "value": 1.5997E+16,
       "unit": "GeV, T = M, K = 10, reader rate 1.00e-1",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -386,7 +386,7 @@
       }
     },
     "tau_k10_reader_0p2_temperature": {
-      "value": 1.3267e16,
+      "value": 1.3267E+16,
       "unit": "GeV, T = M, K = 10, reader rate 2.00e-1",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -413,7 +413,7 @@
       }
     },
     "tau_k10_reader_0p5_temperature": {
-      "value": 1.2798e16,
+      "value": 1.2798E+16,
       "unit": "GeV, T = M, K = 10, reader rate 5.00e-1",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -422,7 +422,7 @@
       }
     },
     "tau_k46_reader_2p5em5_net_per_decay": {
-      "value": 4.78653e-7,
+      "value": 4.78653E-7,
       "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 46, reader rate 2.50e-5 of the expansion rate",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -440,7 +440,7 @@
       }
     },
     "tau_k46_reader_2p5em5_temperature": {
-      "value": 1.0741e18,
+      "value": 1.0741E+18,
       "unit": "GeV, T = M, K = 46, reader rate 2.50e-5",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -467,7 +467,7 @@
       }
     },
     "tau_k46_reader_0p03_temperature": {
-      "value": 3.3189e16,
+      "value": 3.3189E+16,
       "unit": "GeV, T = M, K = 46, reader rate 3.00e-2",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -494,7 +494,7 @@
       }
     },
     "tau_k46_reader_0p1_temperature": {
-      "value": 2.1231e16,
+      "value": 2.1231E+16,
       "unit": "GeV, T = M, K = 46, reader rate 1.00e-1",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -521,7 +521,7 @@
       }
     },
     "tau_k46_reader_0p2_temperature": {
-      "value": 1.8593e16,
+      "value": 1.8593E+16,
       "unit": "GeV, T = M, K = 46, reader rate 2.00e-1",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -548,7 +548,7 @@
       }
     },
     "tau_k46_reader_0p5_temperature": {
-      "value": 2.1407e16,
+      "value": 2.1407E+16,
       "unit": "GeV, T = M, K = 46, reader rate 5.00e-1",
       "source": {
         "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
@@ -557,7 +557,7 @@
       }
     },
     "origin_of_matter_temperature_low": {
-      "value": 1.25e16,
+      "value": 1.25E+16,
       "unit": "GeV, no lower than this",
       "source": {
         "path": "OBJECT.md",
@@ -566,7 +566,7 @@
       }
     },
     "origin_of_matter_temperature_high": {
-      "value": 1.85e16,
+      "value": 1.85E+16,
       "unit": "GeV",
       "source": {
         "path": "OBJECT.md",
@@ -575,7 +575,7 @@
       }
     },
     "origin_of_matter_frames_high": {
-      "value": 5.56e4,
+      "value": 5.56E+4,
       "unit": "frames per Hubble time",
       "source": {
         "path": "OBJECT.md",
@@ -584,7 +584,7 @@
       }
     },
     "origin_of_matter_frames_low": {
-      "value": 2.55e4,
+      "value": 2.55E+4,
       "unit": "frames per Hubble time",
       "source": {
         "path": "OBJECT.md",
@@ -593,7 +593,7 @@
       }
     },
     "join_relation_product": {
-      "value": 4.883e65,
+      "value": 4.883E+65,
       "unit": "cells x frames per Hubble time (N x n*)",
       "source": {
         "path": "OBJECT.md",
@@ -602,7 +602,7 @@
       }
     },
     "final_horizon_from_walk_low": {
-      "value": 8.8e60,
+      "value": 8.8E+60,
       "unit": "cells",
       "source": {
         "path": "OBJECT.md",
@@ -611,7 +611,7 @@
       }
     },
     "final_horizon_from_walk_high": {
-      "value": 1.9e61,
+      "value": 1.9E+61,
       "unit": "cells",
       "source": {
         "path": "OBJECT.md",
@@ -620,7 +620,7 @@
       }
     },
     "final_horizon_measured": {
-      "value": 1.026e61,
+      "value": 1.026E+61,
       "unit": "cells",
       "source": {
         "path": "OBJECT.md",
@@ -629,7 +629,7 @@
       }
     },
     "frames_at_the_epoch": {
-      "value": 4.76e4,
+      "value": 4.76E+4,
       "unit": "frames per Hubble time",
       "source": {
         "path": "OBJECT.md",
@@ -687,7 +687,6 @@
     "The washout 50 to 60 stake (running).",
     "Frame counts above 128 at the reference epoch: the walk at n_M = 256 (460800 frames) did not fit the scheduler limit.",
     "A derivation of the reader: a rate of 0.03 to 0.5 of the expansion rate, about a thousand times the Standard Model tau Yukawa at 1e16 GeV.",
-    "To be measured: the joining relation and the lightest neutrino, by a staked run named FRAME-JOIN-1 (stake being written).",
     "Digests of the sources: the schema's reference has no sha256 member, so the declaration's own source paths are not digested here except where the certificate's evidence names them.",
     "The consumer's budget of 0.1 is the stake's own S3b tolerance; the realised 0.004789342 is computed from the printed table digits, not printed by the record, which reports 0.1 to 0.5 percent at washout 10 and 0.5 to 1.0 percent at washout 46 (the printed digits give 0.08 percent and 0.48 percent)."
   ]

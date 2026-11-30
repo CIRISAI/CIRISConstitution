@@ -1,0 +1,306 @@
+{
+  "spec": "ciris/holon-decl/0",
+  "id": "cosmos.frame_join",
+  "name": "the frame's walk joined to dark energy and the neutrino masses",
+  "plain": "The frame's walk, at inputs fixed in advance, gives dark energy's horizon within a factor of two of the measured one, and the frame predicts normal neutrino ordering with a sum of 61.36 meV. At washout strength 2.864 (from the frame's own lightest neutrino, 2.24 meV), the supersymmetric reader at tan beta 50 solved self-consistently and one decay per sector, the walk gives n* = 1.686e4 frames per Hubble time, a reader rate of 0.0358 and T* = 1.88e16 GeV; the joining relation then gives a final horizon of 1.979e61 cells, 1.929 times the measured 1.026e61, inside the staked band of one half to two. Across the reader's range, tan beta 45 to 55, the ratio runs from 4.45 to 0.80, bracketing 1. The lightest neutrino from the measured horizon is 2.2404 meV; with the measured splittings normal ordering sums to 61.36 meV, below the bound 64.2 meV, and inverted ordering to 102.77 meV, above it. Measured in a two-sector leptogenesis model with the predicted reader. The cell is put in as exactly one Planck length.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the joining relation N x n* = K_join between the final horizon and the frame count at the origin of matter, with n* from the two-sector walk on frames of fixed duration at the supersymmetric reader"
+  },
+  "step": {
+    "kind": "measured"
+  },
+  "below": [
+    {
+      "id": "cosmos.frame_walk",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "OBJECT.md",
+      "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells."
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "The same relation gives the lightest neutrino `2.24` meV."
+    },
+    {
+      "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+      "quote": "the relation turns that into `N_pred = 1.979e61`, and `N_pred / N_meas = 1.929`"
+    }
+  ],
+  "views": [
+    {
+      "id": "joining_ratio_at_fixed_inputs",
+      "reads": "r = N_pred / N_meas, the final horizon the joining relation gives from the walk's n* divided by the horizon measured from H0 = 67.4 and the dark-energy fraction 0.685, at the inputs fixed in advance by the stake (washout 2.864, tan beta 50, supersymmetric content, one decay per sector, nothing maximised); the claim bounds the factor r from above by the band edge 2 (r is above 1, so the lower edge one half is not the one tested)",
+      "consumers": [
+        {
+          "id": "staked_band",
+          "kind": "target",
+          "stated": {
+            "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
+            "quote": "MET: `r` in `[1/2, 2]` (cell edges `0.5` and `2.0`)."
+          },
+          "budget": {
+            "quantity": "the staked band on r = N_pred / N_meas: its upper edge, 2 (a factor of 2 either way)",
+            "bound": 2,
+            "unit": "relative"
+          }
+        }
+      ]
+    }
+  ],
+  "regime": "the two-flavour pure-reader toy of the holon-baryo crate on frames of fixed duration, washout strength K = 2.864 (m~ = the lightest neutrino 2.24 meV), flavour mix 0.5, supersymmetric content (g* 228.75), the reader solved self-consistently from the tau Yukawa at tan beta 50 (0.535), n* at least 30; the size belongs to the toy",
+  "certificate": {
+    "kind": "bound",
+    "for": {
+      "view": "joining_ratio_at_fixed_inputs",
+      "consumer": "staked_band"
+    },
+    "bound": {
+      "value": 1.92861,
+      "unit": "relative"
+    },
+    "basis": "realised",
+    "evidence": [
+      {
+        "path": "conformance/omega/FRAME_JOIN1_RUN.txt",
+        "sha256": "62b23b26cba8121ba0af69b52c712b75bc56cec1bd58c7f9f1b9337fad1a327d",
+        "quote": "primary: n* = 1.68561e4, r = 1.92861"
+      },
+      {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "sha256": "4d71ec7762699a4cda59b42d26b67c174b561eae78062a40d1759ee79e12cd25",
+        "quote": "the relation turns that into `N_pred = 1.979e61`, and `N_pred / N_meas = 1.929`"
+      },
+      {
+        "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
+        "sha256": "c599f2a613868f08f8959db72cf4d84b3100e113d794161353021bc4fa68e6b6",
+        "quote": "MET: `r` in `[1/2, 2]` (cell edges `0.5` and `2.0`)."
+      },
+      {
+        "path": "engine/crates/holon-closure/src/frame.rs",
+        "sha256": "bfcf04843c0272065646288b2a18444c5e346c9842226f95f6dff084e7530399",
+        "quote": "pub fn final_horizon_from_epoch(n_star: f64, g_star: f64, v_gev: f64) -> R {"
+      },
+      {
+        "path": "engine/crates/holon-baryo/src/two_sector.rs",
+        "sha256": "53681b10c90f230009a59b49a5d2cf00f7817dab71485ad13f759c8979d689ca",
+        "quote": "pub fn fixed_points(rhs: &dyn Fn(f64) -> f64, lo: f64, hi: f64, npts: usize) -> Vec<f64> {"
+      },
+      {
+        "path": "engine/crates/holon-baryo/examples/frame_join.rs",
+        "sha256": "0624cd4e1fcac2892aac920cbee321729d6ef4c24405942545121eb55a59f4a8",
+        "quote": "//! FRAME-JOIN-1: the walk's n* at the physical reader, joined to the final horizon and the lightest neutrino."
+      },
+      {
+        "gate": "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)"
+      }
+    ]
+  },
+  "parameters": {
+    "n_star_primary": {
+      "value": 16856.1,
+      "unit": "frames per Hubble time at z = 1",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RUN.txt",
+        "quote": "primary: n* = 1.68561e4, r = 1.92861",
+        "note": "the walk's n* at the primary inputs"
+      }
+    },
+    "ratio_n_pred_over_n_meas": {
+      "value": 1.92861,
+      "unit": "relative: r = N_pred / N_meas, the final horizon the relation gives from n* over the horizon measured from H0 and the dark-energy fraction",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RUN.txt",
+        "quote": "primary: n* = 1.68561e4, r = 1.92861",
+        "note": "the J1 number"
+      }
+    },
+    "band_upper_edge": {
+      "value": 2.0,
+      "unit": "relative",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
+        "quote": "MET: `r` in `[1/2, 2]` (cell edges `0.5` and `2.0`).",
+        "note": "the staked band is one half to two"
+      }
+    },
+    "horizon_measured": {
+      "value": 1.026028e61,
+      "unit": "cells",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
+        "quote": "with `N_meas = 1.026028e61` (`frame_summary`, H0 = 67.4",
+        "note": "N_meas, from frame_summary: H0 = 67.4, dark-energy fraction 0.685, no walk input"
+      }
+    },
+    "horizon_predicted": {
+      "value": 1.979e61,
+      "unit": "cells",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "the relation turns that into `N_pred = 1.979e61`, and `N_pred / N_meas = 1.929`",
+        "note": "N_pred = joining constant / n*"
+      }
+    },
+    "reader_rate_primary": {
+      "value": 0.0358,
+      "unit": "expansion rate",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "| **primary, tan beta 50** | 2.864 | 0.535 | 4.83e-3 | 1.686e4 | 0.0358 | 1.88e16 | **1.929** | MET |",
+        "note": "kappa solved with M = T*"
+      }
+    },
+    "temperature_primary": {
+      "value": 1.88e16,
+      "unit": "GeV",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "| **primary, tan beta 50** | 2.864 | 0.535 | 4.83e-3 | 1.686e4 | 0.0358 | 1.88e16 | **1.929** | MET |",
+        "note": "T* = M"
+      }
+    },
+    "washout_strength": {
+      "value": 2.864,
+      "unit": "dimensionless",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "| **primary, tan beta 50** | 2.864 | 0.535 | 4.83e-3 | 1.686e4 | 0.0358 | 1.88e16 | **1.929** | MET |",
+        "note": "K from the lightest neutrino 2.24 meV"
+      }
+    },
+    "tau_yukawa_tan_beta_50": {
+      "value": 0.535,
+      "unit": "dimensionless",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "| **primary, tan beta 50** | 2.864 | 0.535 | 4.83e-3 | 1.686e4 | 0.0358 | 1.88e16 | **1.929** | MET |",
+        "note": "the reader"
+      }
+    },
+    "ratio_tan_beta_45": {
+      "value": 4.450,
+      "unit": "relative: r = N_pred / N_meas",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "| J1w, tan beta 45 | 2.864 | 0.421 | 4.83e-3 | 7.31e3 | 0.0146 | 2.85e16 | 4.450 | MISS-HIGH |",
+        "note": "the reader's range, low end"
+      }
+    },
+    "ratio_tan_beta_55": {
+      "value": 0.802,
+      "unit": "relative: r = N_pred / N_meas",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "| J1w, tan beta 55 | 2.864 | 0.732 | 4.83e-3 | 4.055e4 | 0.1040 | 1.21e16 | 0.802 | MET |",
+        "note": "the reader's range, high end"
+      }
+    },
+    "n_star_tan_beta_45": {
+      "value": 7.31e3,
+      "unit": "frames per Hubble time",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "| J1w, tan beta 45 | 2.864 | 0.421 | 4.83e-3 | 7.31e3 | 0.0146 | 2.85e16 | 4.450 | MISS-HIGH |",
+        "note": "tan beta 45"
+      }
+    },
+    "n_star_tan_beta_55": {
+      "value": 4.055e4,
+      "unit": "frames per Hubble time",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "| J1w, tan beta 55 | 2.864 | 0.732 | 4.83e-3 | 4.055e4 | 0.1040 | 1.21e16 | 0.802 | MET |",
+        "note": "tan beta 55"
+      }
+    },
+    "ratio_with_plant_v_246": {
+      "value": 0.4827,
+      "unit": "relative",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "`v = 246` GeV gives `r = 0.4827` (the primary divided by `3.9952`)",
+        "note": "the plant: outside the band, as it must be"
+      }
+    },
+    "lightest_neutrino_mass": {
+      "value": 2.2404,
+      "unit": "meV",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "`2.2404` meV from the engine function at `N_meas`",
+        "note": "from the measured horizon, no walk input"
+      }
+    },
+    "mass_sum_normal_ordering": {
+      "value": 61.36,
+      "unit": "meV",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "the normal-ordering sum is `61.36` meV, below the DESI DR2 plus CMB bound `64.2` meV",
+        "note": "with the splittings of NuFIT 6.0 as the stake states them"
+      }
+    },
+    "mass_sum_inverted_ordering": {
+      "value": 102.77,
+      "unit": "meV",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
+        "quote": "while the inverted-ordering sum is `102.77` meV, above it",
+        "note": "above the bound 64.2 meV"
+      }
+    },
+    "mass_sum_bound": {
+      "value": 64.2,
+      "unit": "meV",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_STAKE.md",
+        "quote": "against the cosmological bound `Sigma m_nu < 0.0642 eV`",
+        "note": "the cosmological bound, 95 percent, LambdaCDM, DESI DR2 BAO with the microwave background"
+      }
+    },
+    "neutrino_mass_2": {
+      "value": 8.939664423232005,
+      "unit": "meV",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RUN.txt",
+        "quote": "masses NO [2.24, 8.939664423232005, 50.17985253067211] meV",
+        "note": "normal ordering, second state"
+      }
+    },
+    "neutrino_mass_3": {
+      "value": 50.17985253067211,
+      "unit": "meV",
+      "source": {
+        "path": "conformance/omega/FRAME_JOIN1_RUN.txt",
+        "quote": "masses NO [2.24, 8.939664423232005, 50.17985253067211] meV",
+        "note": "normal ordering, third state"
+      }
+    }
+  },
+  "rules": [
+    "The joining relation: the final horizon N and the frame count n* at the origin of matter satisfy N x n* = K_join, with K_join = 0.34549 (M_Planck / v)^4 / h, h the radiation-era Hubble coefficient; at supersymmetric content it is 3.336e65.",
+    "The lightest neutrino is the fourth root of dark energy's density, M_Planck (3/8pi)^(1/4) / sqrt(N).",
+    "The washout strength is the lightest neutrino over the equilibrium neutrino mass, K = m~ / m*.",
+    "The reader's rate is solved self-consistently with the heavy-neutrino mass, not maximised."
+  ],
+  "remainder": "the reader: the rate the walk requires is predicted, and no derivation of it is held here",
+  "kill": {
+    "text": "The signer's own recants, when a check that held for the joining claim is found not to hold (CC 3.1.11); a re-run of the frame_join example that reads a ratio above the claim's budget of 2 recants it.",
+    "stated_at": "2026-11-30"
+  },
+  "not_claimed": [
+    "Anything at washout strength above 46: it was not run.",
+    "Which sector takes which order: it is put in; swapping the assignment flips the sign exactly.",
+    "The claim is one row only, the ratio of the predicted to the measured final horizon; the lightest neutrino, its ordering and the reader are values and statements held in this blob, and no row says they are a reading."
+  ],
+  "owed": [
+    "Digests of the sources: the schema's reference has no sha256 member, so the declaration's own source paths are not digested here except where the certificate's evidence names them.",
+    "The consumer's budget of 2 is the stake's own band edge; the realised 1.92861 is the run file's printed digits.",
+    "The supersymmetric coefficient of the reader (the run uses the Standard Model coefficient 4.83e-3; twice that gives a ratio of 0.745) and the neutrino splittings, read from secondary quotations of NuFIT 6.0."
+  ]
+}
