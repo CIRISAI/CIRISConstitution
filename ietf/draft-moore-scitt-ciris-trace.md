@@ -42,13 +42,14 @@ normative:
       - name: Eric Moore
     date: 2026-11
     seriesinfo:
-      Internet-Draft: draft-moore-scitt-ciris-ceg-02
+      Internet-Draft: draft-moore-scitt-ciris-ceg-05
 
 informative:
   RFC6973:
   RFC7942:
   RFC8949:
   RFC8792:
+  RFC9162:
   RFC9943:
   I-D.moore-scitt-ciris-trace-context:
     title: "Context Manifests for the CIRIS Agent Trace: Prompt Context Provenance for AI Agent Decision Traces"
@@ -56,7 +57,7 @@ informative:
       - name: Eric Moore
     date: 2026-11
     seriesinfo:
-      Internet-Draft: draft-moore-scitt-ciris-trace-context-00
+      Internet-Draft: draft-moore-scitt-ciris-trace-context-01
   I-D.thaha-scitt-agent-execution-evidence:
   I-D.sharif-agent-audit-trail:
   I-D.emirdag-scitt-ai-agent-execution:
@@ -66,6 +67,18 @@ informative:
   I-D.kuehlewind-audit-architecture:
   I-D.birkholz-verifiable-agent-conversations:
   I-D.cosme-audit-agent-traceability:
+  I-D.laurie-scitt-tmif-profile:
+    title: "A SCITT Profile for Falsifiable System Transparency and Software Provenance"
+    author:
+      - name: B. Laurie
+      - name: A. Mathur
+      - name: T. Santoro
+      - name: P. Anthonysamy
+      - name: S. de Haas
+    date: 2026-11-30
+    seriesinfo:
+      Internet-Draft: draft-laurie-scitt-tmif-profile-00
+    target: https://datatracker.ietf.org/doc/draft-laurie-scitt-tmif-profile/
   OTEL-GENAI:
     title: "Semantic Conventions for Generative AI Systems"
     author:
@@ -1006,9 +1019,11 @@ alteration and is not marked.  The emitter discards any
 `egress_alterations` a producer supplies before filtering, so the
 marks are the filter's own.  With the marks, an emitter's cut is
 declared in what the agent signs rather than silent; the admitter's
-rule is unchanged.  Whether the Constitution's text should say so, and
-how the emitter's and admitter's schemas are bound by one pinned hash,
-are open ({{divergences}}).
+rule is unchanged.  {{CC}} (Section 3.1.5) states the admitter's rule
+and does not state whether an emitter may shape a component to the
+schema before signing where it marks each alteration in the signed
+data.  That, and how the emitter's and admitter's schemas are bound
+by one pinned hash, are open ({{open}}).
 
 ~~~ cddl
 egress-alteration = {
@@ -1191,9 +1206,21 @@ The statement's signature is the trace's signature ({{signing}}).
    `trace:*` row signed by any other key.
 
 7. **Erasure.**  Only the signer's withdrawal, or after retirement the
-   custodian its retirement row names, erases a trace.  An owner MAY
-   stop its own node holding a trace's bytes; that reaches no copy
-   another party holds under a consent grant.
+   custodian its retirement row names, erases a trace.  The agent's
+   owner does not withdraw it, since the trace is the record of what
+   the agent's key did ({{CC}}, Section 2.4.1.1).  An owner MAY stop
+   its own node holding a trace's bytes; that reaches no copy another
+   party holds under a consent grant.
+
+8. **Contest and the named party's copy.**  A party named in a trace
+   does not withdraw it.  Its path is withdrawing consent, which
+   starts the deletion clock, and it contests a held trace by
+   `reconsideration:{grounds}` ({{CC}}, Section 2.4.1.1).  Where the
+   signer withdraws a trace, a party the trace names who held it MAY
+   keep the trace and its withdrawal together at `self` scope.  A node
+   serves that copy to no one, it counts toward no score, standing or
+   grant, and it gives way to every duty to delete ({{CC}}, Section
+   2.4.1.1).
 
 ~~~ cddl
 trace-row-payload = {
@@ -1248,9 +1275,10 @@ deployment manager and `prod-personal` elsewhere.  `deployment_type`
 is unchanged.  The value is in the signed bytes but in each
 component, not as a member of the envelope or of the CEG row.  The
 trace format 3.1.0 schema {{TRACE-SCHEMA-JSON}} requires it in every
-event's `data`.  An admitter reads it from the components, in this
-order (the rule is to be stated in Section 3.1.5 of {{CC}} after its
-`v1.0-rc21` release):
+event's `data`.  {{CC}} (Section 3.1.5) states the closed set and the
+refusal of `mock`, and does not state how an admitter reads a value
+carried in each component.  This document states that order ({{open}}).
+An admitter reads the value from the components, in this order:
 
 1. If any component carries `mock`, the trace is refused with
    `trace_run_kind_mock`.
@@ -1434,6 +1462,13 @@ service {{RFC9943}}:
 * The OpenTelemetry GenAI conventions {{OTEL-GENAI}} define spans for
   model calls; they carry no signature and no disclosure profile.
 
+* {{I-D.laurie-scitt-tmif-profile}} registers, as an artifact of type
+  `runtime_record_log`, a Merkle root over a chain of an agent's
+  runtime records, together with the record count and a bundle from
+  which a third party replays the records to re-derive the root.  A
+  trace is a signed statement for each unit of work.  This document
+  defines no root over an agent's traces.
+
 What this document adds is a fixed pipeline vocabulary with a signed
 link from every model call to the step that made it, the record of
 every veto and reselection, disclosure levels that are part of the
@@ -1445,18 +1480,34 @@ trace can be referenced from them by (`agent_id_hash`, `trace_id`).
 
 Note to the RFC Editor: please remove this section before publication.
 
-- **Run kind member.**  {{CC}} requires a signed `run_kind` from a
-  six-value set on the envelope.  CIRISAgent v2.23.0 carries the six
-  values in every component's signed `data`.  Whether the value is
-  also an envelope or row member, and the rule for a trace whose
-  components disagree, are not agreed.
+- **Run kind member.**  {{CC}} (Section 3.1.5) requires a signed
+  `run_kind` from a six-value set on the envelope.  CIRISAgent v2.23.0
+  carries the six values in every component's signed `data`.  Whether
+  the value is also an envelope or row member is open.  The order in
+  which an admitter reads a value carried in each component
+  ({{run-kind}}) is this document's; {{CC}} does not state it.
 
 - **Refuse, not truncate.**  The implementation's emitter truncates
-  over-long values before signing; {{CC}} forbids truncation at
-  admission.  CIRISAgent v2.23.0 declares each cut in the signed data
-  (`egress_alterations`, {{levels}}).  Whether the Constitution
-  accepts a declared emitter cut, and how the emitter's and admitter's
-  schemas are bound by one pinned hash, are open.
+  over-long values before signing; {{CC}} (Section 3.1.5) forbids
+  truncation at admission.  CIRISAgent v2.23.0 marks each cut and drop
+  in the signed data (`egress_alterations`, {{levels}}).  {{CC}} does
+  not state whether an emitter may shape a component before signing
+  where it marks each alteration, nor how the emitter's and admitter's
+  schemas are bound by one pinned hash; the per-level schema of trace
+  format 3.1.0 is not among its evidence pins.
+
+- **A head over an agent's traces (a proposal, not a rule).**  Nothing
+  in a set of traces shows that one is missing: an agent, or a party
+  between the agent and a consumer, can leave a trace out, and the
+  remaining traces still verify.  A head over an agent's trace
+  sequence would show it, if it were registered as the stream heads of
+  {{I-D.moore-scitt-ciris-ceg}} are: a signed head carrying an epoch,
+  a tree size and a root, with leaves and consistency proofs hashed as
+  in {{RFC9162}}, registered with Transparency Services.  Such a head
+  would map onto the `runtime_record_log` artifact of
+  {{I-D.laurie-scitt-tmif-profile}}: its subject the log's id, its
+  digest the root, and its record count the tree size.  {{CC}} states
+  no such head, and this document defines none.
 
 - **Numbers in a CBOR row.**  How a trace's non-integral JSON numbers
   are carried in a CEG CBOR payload, given that the trace's signature
@@ -1606,7 +1657,22 @@ Relying on them could give a false sense of post-quantum protection.
 
 **Truncation.**  A filter that truncates before signing produces a
 valid signature over an altered record.  The signature then attests to
-the truncated text, and nothing in the trace says what was removed.
+the truncated text.  Without the `egress_alterations` marks of
+{{levels}}, nothing in the trace says what was removed.
+
+**A revoked key.**  The admission of a trace walks no delegation
+chain, so the age window that {{CC}} (Section 2.6.7) applies at first
+receipt to a row admitted through a `delegates_to` chain does not
+reach it.  A trace signed by a revoked key whose signed
+instant precedes the revocation's `revoked_after` reads as valid, and
+whoever holds the revoked key can sign a trace later and date it
+before that bound.  A revoker that cannot rule this out leaves
+`revoked_after` out, and every trace the key signed is then void
+({{CC}}, Section 2.4.1.1).
+
+**A missing trace.**  Each trace verifies on its own.  Nothing in a
+set of traces shows that a trace of the same agent was left out
+({{open}}).
 
 # Privacy Considerations {#privacy}
 
@@ -1648,7 +1714,10 @@ person's traces.
 
 **Erasure.**  A person whose data is in a trace keeps the route of
 {{CC}}: withdrawing consent starts a deletion clock.  The trace itself
-is erased only by its signer or custodian ({{carriage}}).
+is erased only by its signer or custodian ({{carriage}}).  Where the
+signer withdraws a trace, a person it names who held it may keep it at
+`self` scope, served to no one, and that copy gives way to every duty
+to delete ({{CC}}, Section 2.4.1.1).
 
 Location and timezone metadata that the implementation sends beside
 traces, under consent, are outside the CompleteTrace and its
@@ -1970,6 +2039,42 @@ follow-up thought, whose action was `task_complete`.  Its
 `CONSCIENCE_RESULT` carries no entropy, coherence, optimization-veto
 or epistemic-humility members, because those checks did not run for
 that action.
+
+# Changes since draft-moore-scitt-ciris-trace-00
+{:numbered="false"}
+
+Note to the RFC Editor: please remove this section before publication.
+
+* The references name the revisions this suite releases together:
+  draft-moore-scitt-ciris-ceg-05 and
+  draft-moore-scitt-ciris-trace-context-01.
+
+* Withdrawal and erasure follow Section 2.4.1.1 of {{CC}}: only the key
+  that signed a trace withdraws it, and the agent's owner does not.  A
+  new row rule ({{carriage}}, rule 8) states that a party named in a
+  trace contests it by `reconsideration:{grounds}`, and that where the
+  signer withdraws a trace, a party it names who held it may keep it
+  at `self` scope, served to no one.  The Privacy Considerations say
+  the same.
+
+* The Security Considerations add two entries: a trace signed by a
+  revoked key and dated before the revocation's `revoked_after` reads
+  as valid, as Section 2.4.1.1 of {{CC}} states, and nothing in a set
+  of traces shows that one is missing.  The entry on truncation names
+  the `egress_alterations` marks.
+
+* The order in which an admitter reads a `run_kind` carried in each
+  component ({{run-kind}}) is stated as this document's, and
+  {{levels}} says that {{CC}} does not state whether an emitter may
+  shape a component before signing where it marks each alteration.
+  The text no longer says when {{CC}} will state either.  The two open
+  issues on the run kind and on truncation are reworded to match.
+
+* {{related}} adds {{I-D.laurie-scitt-tmif-profile}}.
+
+* {{open}} adds a proposal, not a rule: a registered head over an
+  agent's trace sequence, and how it would map onto the
+  `runtime_record_log` artifact of {{I-D.laurie-scitt-tmif-profile}}.
 
 # Acknowledgments
 {:numbered="false"}

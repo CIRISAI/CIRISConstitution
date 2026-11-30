@@ -38,14 +38,14 @@ normative:
       - name: Eric Moore
     date: 2026-11
     seriesinfo:
-      Internet-Draft: draft-moore-scitt-ciris-ceg-02
+      Internet-Draft: draft-moore-scitt-ciris-ceg-05
   I-D.moore-scitt-ciris-trace:
-    title: "The CIRIS Agent Reasoning Trace"
+    title: "Signed Reasoning Traces of CIRIS Agents"
     author:
       - name: Eric Moore
     date: 2026-11
     seriesinfo:
-      Internet-Draft: draft-moore-scitt-ciris-trace-00
+      Internet-Draft: draft-moore-scitt-ciris-trace-01
 
 informative:
   RFC7942:
@@ -952,7 +952,10 @@ following rules of that form matter:
   agent signer kind; a node, host or person key MUST NOT sign it.  The
   machine-checkable form is the key-role contract of {{CC}}
   (`manifests/key_roles.json`, family `trace:{form}:{version}`, signer
-  kind `agent`).
+  kind `agent`).  Only the key that signed a trace withdraws it; the
+  agent's owner does not, and a person named in a call's manifest
+  withdraws consent or contests the trace by reconsideration instead
+  ({{CC}}, Section 2.4.1.1).
 
 * The row names its run: `run_kind` is in the signed bytes, from the
   closed set of {{CC}} (`production`, `prod-personal`, `prod-managed`,
@@ -963,8 +966,10 @@ following rules of that form matter:
 
 * The manifests of a thought's calls ride in its LLM_CALL events, in
   call order.  The payload is deterministically encoded CBOR with no
-  floating-point values.  Any score or confidence elsewhere in the
-  trace is a fixed6 integer, as {{I-D.moore-scitt-ciris-ceg}} requires.
+  floating-point values, as {{I-D.moore-scitt-ciris-ceg}} requires.
+  A manifest carries only integers.  How the trace's own non-integral
+  numbers (its scores, costs and durations) are carried in a CBOR
+  payload is an open issue of {{I-D.moore-scitt-ciris-trace}}.
 
 * The policy document a manifest names by `policy_sha256` SHOULD itself
   be published as a signed row, so that a verifier can obtain it.
@@ -1278,6 +1283,26 @@ under 10% of it, and that its digest begins `3521ef40909a`.  The span
 `sha256`.  `sent_messages_match` is true: the bus sent exactly these
 messages.  The run predates the locale record of {{locale}}, so the
 segments carry no `locale` members.
+
+# Changes since draft-moore-scitt-ciris-trace-context-00
+{:numbered="false"}
+
+Note to the RFC Editor: please remove this section before publication.
+
+* The references name the revisions this suite releases together:
+  draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-01.
+  The reference to the trace draft carries that draft's title.
+
+* The trace row's withdrawal follows Section 2.4.1.1 of {{CC}}: only
+  the key that signed a trace withdraws it, the agent's owner does
+  not, and a person named in a manifest withdraws consent or contests
+  the trace by reconsideration.
+
+* The statement that every score elsewhere in the trace is a fixed6
+  integer is replaced.  A manifest carries only integers; how the
+  trace's other non-integral numbers are carried in a CBOR payload is
+  an open issue of {{I-D.moore-scitt-ciris-trace}}, as that document
+  states.
 
 # Acknowledgments
 {:numbered="false"}
