@@ -2137,3 +2137,6 @@ State at this entry: `kernel-v0.5.0` tagged (7c83fd7); `v1.0-rc23-pre2` (13e13bf
 - Device-join request as a ROW at one named key's audience (zero opaque messages): family, door for an unbound signer, fields requesting key / target device key / display-code hash / expiry. Day one ships the opaque kind 0x0000_0002 of CC 3.2 as written.
 - Election slice (A-11, A-12, names): lane started and stopped; worktree branch worktree-agent-ae45912909fdba77e may hold partial edits, unverified.
 - Holon frame declaration vendored by hash at v1.0-rc23-pre3 (pending Holon freeze).
+- A pinned seat that moves: the bundle cites the seat binding by row id, and the route row IS that identity:occurrence row, so "same keys, new address" (CC 5.3.4) cannot be published without superseding the pinned row (CC 2.6.1). Needs an address-only row for a pinned seat, or a citation a dial-hint change does not move. Day one: a pinned seat publishes nothing; address = bundle dial_hints plus local unsigned hints. No wipe risk (a later bundle or `transport:canonical_rebind` adds it).
+- Successor bundle (scope + sub_delegation, A1+B1) follows the bake; the mesh seeds on cb9ada31 alone.
+- Holon cosmos.frame: pre4 owed (unit label nats; claim names the walk measured; fixed-duration run outstanding).
