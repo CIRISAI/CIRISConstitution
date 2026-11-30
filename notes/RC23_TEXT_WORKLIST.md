@@ -2214,3 +2214,11 @@ Every node, seat or not, writes `app_name` "ciris.federation" and `aspects` ["se
 ### The shaped frame's wire form (answered to Edge, 30 Nov)
 
 `SHPF` occurs once (CC 5.4.6 item 3) and has no layout. Edge's cell: exactly 1,400 bytes, no cleartext magic, sealed under the link seal; control forms `CSHO` (offer/answer), `CSHC` (slot reports), `CSHR` (referral). Ruled conforming. Owed in CC 5.4.3: the cell layout with its type byte (cover among the values) and the three control forms, vendored from Edge's token table; `SHPF` gets that layout or loses its code-styled name. Derived, Eric's to overturn: the per-symbol envelope of CC 5.4.2 is keyed from the MLS exporter and is not on the wire day one; it joins the no-MLS text list.
+
+### The file row's cleartext address (answered to Server and Persist, 30 Nov)
+
+Eric, first-hand to Server: "chat, files, video chat, that is the target". From CC 3.3.13 and CC 5.3.3.8: a private-room `file:v1` body is `epoch`, `minter`, `sealed`, `digest`, `size`; one address per row. Owed text:
+- CC 3.3.13 / the `file:v1` payload table: a chunked file's row carries `stream_id` in clear in place of `digest`, exactly one present (derived, Eric's to overturn). Public-room form: `digest` or `stream_id`, `size`, `format`, `name`, `codec`.
+- Text conflict: CC 3.3.13 lists an optional clear `content_digest` (plaintext hash); CC 5.3.3.8 says a reader holding a copy must not be able to confirm storage. Ruled for day one: no clear `content_digest` on a private-room row.
+- `placeholder` is listed as required in clear; not ruled for day one.
+- The inline threshold is unstated (Edge's publish setting).
