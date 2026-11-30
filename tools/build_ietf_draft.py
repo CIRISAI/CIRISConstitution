@@ -20,11 +20,12 @@ The build writes revision REV below and --check compares it. The outputs of earl
 published.
 
 Run:  python3 tools/build_ietf_draft.py [--rev 01] [--idnits]
-      python3 tools/build_ietf_draft.py --check   (CI; writes nothing)
+      python3 tools/build_ietf_draft.py --check [--rev 04]   (CI; writes nothing)
 --check parses both CDDL files and runs the samples against each, then compares what the build
-would write from manifests/signed_object_v2.ietf-04.cddl and ietf/draft-moore-scitt-ciris-ceg.ietf-04.md (the CDDL
-and the source as -04 published them) with the committed files: ietf/signed_object.cddl always, and the .xml and .txt of the
-draft when kramdown-rfc and xml2rfc are installed (a line says so when they are not). A
+would write from manifests/signed_object_v2.ietf-05.cddl and ietf/draft-moore-scitt-ciris-ceg.ietf-05.md (the CDDL
+and the source as -05 published them) with the committed files: ietf/signed_object.cddl, and the .xml and .txt of the
+draft when kramdown-rfc and xml2rfc are installed (a line says so when they are not). With --rev 04 it checks -04
+from its own frozen pair in the same way, except ietf/signed_object.cddl, which follows the latest revision. A
 difference exits 1: run the build and commit ietf/. The draft's date is the source's `date:`
 line, so a build on any day compares equal; set it when the draft is revised.
 Each run also alters the composite algorithm identifier in a copy of the CDDL and requires the
@@ -36,16 +37,16 @@ import glob, os, re, shutil, subprocess, sys, tempfile, textwrap, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IETF = os.path.join(ROOT, "ietf")
 SRC = os.path.join(IETF, "draft-moore-scitt-ciris-ceg.md")
-# The source as draft -04 published it: --check builds -04 from this frozen copy, so the working source may carry text
-# toward -05. A revision is cut from SRC: copy SRC and the manifest CDDL to the frozen pair of the new revision, set REV,
-# point these two paths at it, and build. The earlier pairs and their .xml and .txt stay as published.
-SRC_PUBLISHED = os.path.join(IETF, "draft-moore-scitt-ciris-ceg.ietf-04.md")
+# The source as each draft revision published it: --check builds a revision from its frozen copy, so the working source
+# may carry text toward the next. A revision is cut from SRC: copy SRC and the manifest CDDL to the frozen pair of the
+# new revision, set REV, and build. The earlier pairs and their .xml and .txt stay as published.
+SRC_FROZEN = lambda rev: os.path.join(IETF, f"draft-moore-scitt-ciris-ceg.ietf-{rev}.md")
 CDDL_IN = os.path.join(ROOT, "manifests", "signed_object_v2.cddl")
 CDDL_OUT = os.path.join(IETF, "signed_object.cddl")
-# The CDDL as draft -04 published it: --check compares the draft against this frozen copy, so the manifest may move
+# The CDDL as each revision published it: --check compares the draft against its frozen copy, so the manifest may move
 # ahead of the published draft.
-CDDL_PUBLISHED = os.path.join(ROOT, "manifests", "signed_object_v2.ietf-04.cddl")
-REV = "04"  # the revision --check builds
+CDDL_FROZEN = lambda rev: os.path.join(ROOT, "manifests", f"signed_object_v2.ietf-{rev}.cddl")
+REV = "05"  # the revision the build writes and --check builds by default
 BREAK = ("composite-alg = -70100", "composite-alg = -70199")  # the deliberate break
 WIDTH = 69  # artwork is indented three columns in the text rendering
 
@@ -238,6 +239,7 @@ def differs(generated, path):
 
 def check(rev):
     stale = []
+    CDDL_PUBLISHED, SRC_PUBLISHED = CDDL_FROZEN(rev), SRC_FROZEN(rev)
     published = open(CDDL_PUBLISHED, encoding="utf-8").read()
     wrapped = wrapped_cddl(published)
     with tempfile.TemporaryDirectory() as d:
@@ -254,7 +256,7 @@ def check(rev):
     if differs(wrapped_cddl(src.replace(*BREAK)), CDDL_OUT) is None:
         sys.exit("build_ietf_draft: the deliberate break (an altered algorithm identifier) was not caught")
     print("deliberate break caught: an altered algorithm identifier makes ietf/signed_object.cddl stale")
-    w = differs(wrapped, CDDL_OUT)
+    w = differs(wrapped, CDDL_OUT) if rev == REV else None
     if w:
         stale.append(f"ietf/signed_object.cddl is stale ({w})")
     if find_tool("kramdown-rfc") and find_tool("xml2rfc"):

@@ -56,9 +56,10 @@ def main():
             deps = by[r["name"]]["depends"].split()
             if section == "normative" and name not in deps:
                 errs.append(f"{r['name']}: cites {name} normatively against the suite's order (depends: {' '.join(deps) or '-'})")
-        m = re.search(r"CIRISConstitution/tree/(v1\.0-rc\d+)", src)
+        m = re.search(r"CIRISConstitution/tree/(v1\.0-rc\d+(?:-pre\d+)?)", src)
         if m: tags[r["name"]] = m.group(1)
-    rc = lambda t: int(t.rsplit("rc", 1)[1])
+    # A pre-release tag v1.0-rcN-preM comes before v1.0-rcN.
+    rc = lambda t: (lambda m: (int(m.group(1)), int(m.group(2)) if m.group(2) else float("inf")))(re.search(r"rc(\d+)(?:-pre(\d+))?$", t))
     for r in rows:
         for dep in r["depends"].split():
             if r["name"] not in tags or dep not in tags or tags[r["name"]] == tags[dep]: continue

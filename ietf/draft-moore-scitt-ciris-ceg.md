@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-ceg-latest
 number:
-date: 2026-11-25
+date: 2026-11-30
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -62,20 +62,20 @@ informative:
   RFC9964:
   SD-CWT: I-D.draft-ietf-spice-sd-cwt-09
   CC:
-    title: "CIRIS Constitution 1.0-rc22"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre6"
     author:
       org: CIRIS L3C
     date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc22
-    annotation: "The tag v1.0-rc22 is commit f4671933f2b22b33d2db868d4654036162104123."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre6
+    annotation: "The tag v1.0-rc23-pre6, a pre-release of 1.0-rc23, is commit 4c7e8fe25ee150435d7a4a22ade2d3af81a2c400."
   I-D.moore-scitt-ciris-trace:
-    title: "The CIRIS Agent Reasoning Trace"
+    title: "Signed Reasoning Traces of CIRIS Agents"
     author:
       ins: E. Moore
       name: Eric Moore
     date: 2026-11
     seriesinfo:
-      Internet-Draft: draft-moore-scitt-ciris-trace-00
+      Internet-Draft: draft-moore-scitt-ciris-trace-01
   I-D.moore-scitt-ciris-trace-context:
     title: "Context Manifests for the CIRIS Agent Trace: Prompt Context Provenance for AI Agent Decision Traces"
     author:
@@ -83,7 +83,7 @@ informative:
       name: Eric Moore
     date: 2026-11
     seriesinfo:
-      Internet-Draft: draft-moore-scitt-ciris-trace-context-00
+      Internet-Draft: draft-moore-scitt-ciris-trace-context-01
   CC-VECTORS:
     title: "CIRISVerify v23.4.1"
     author:
@@ -2133,11 +2133,11 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} 1.0-rc22 is the tag `v1.0-rc22`, commit
-f4671933f2b22b33d2db868d4654036162104123.  It vendors the models and
-proofs of its causal kernel (CC 2.7), the proof of the key-of-issuer
-check of {{key-of-iss}} among them, from the repository CIRISKernel
-at the tag `kernel-v0.3.0`, commit 5e5a40906eea.
+{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre6`, a pre-release of
+1.0-rc23, commit 4c7e8fe25ee150435d7a4a22ade2d3af81a2c400.  It vendors
+the models and proofs of its causal kernel (CC 2.7), the proof of the
+key-of-issuer check of {{key-of-iss}} among them, from the repository
+CIRISKernel at the tag `kernel-v0.4.0`, commit e53eb23587ac.
 
 Every vector file of this document is pinned at one tag of
 CIRISVerify, v23.4.1, which is commit
@@ -2408,7 +2408,13 @@ Open issues and the submission:
   proposals for a third trust relation, a companion reference, the
   statement-references scheme and the suites in force are listed
   ({{open}}).
-- {{CC}} lists the vector files this document pins ({{vectors}}).
+- {{CC}} is pinned at the tag `v1.0-rc23-pre6`, a pre-release of
+  1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`.  The
+  vector files stay at the verifier's tag v23.4.1, and {{CC}} lists
+  the row statements and key-of-issuer files this document pins
+  ({{vectors}}).
+- The CDDL of {{cddl}} is the schema at that tag, and carries
+  `further_prev` on a genesis bundle and `sub` in an object's claims.
 - The XML is RFCXML v3 throughout.
 
 # Changes since draft-moore-scitt-ciris-ceg-03

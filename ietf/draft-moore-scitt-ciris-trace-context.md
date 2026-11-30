@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-trace-context-latest
 number:
-date: 2026-11-19
+date: 2026-11-30
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -80,11 +80,12 @@ informative:
       - org: OpenTelemetry
     target: https://opentelemetry.io/docs/specs/semconv/gen-ai/
   CC:
-    title: "CIRIS Constitution 1.0-rc21"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre6"
     author:
       org: CIRIS L3C
     date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc21
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre6
+    annotation: "The tag v1.0-rc23-pre6, a pre-release of 1.0-rc23, is commit 4c7e8fe25ee150435d7a4a22ade2d3af81a2c400."
   CIRISAGENT:
     title: "CIRISAgent"
     author:

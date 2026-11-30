@@ -10,7 +10,7 @@ Three Internet-Drafts describe CIRIS for the IETF SCITT working group, and they 
 
 A draft cites the drafts below it normatively and those above it informatively, each by the revision the suite releases. A draft published before a sibling's newer revision keeps citing the older one until its own next revision. A draft pins the Constitution tag of the drafts it depends on; one published before they moved to a newer tag keeps the older tag until its own next revision, and none pins a later tag than a draft it depends on.
 
-**Building.** `python3 tools/build_ietf_draft.py` builds ciris-ceg and `--check` rebuilds the released revision from its frozen source (`<name>.ietf-<rev>.md`). `python3 tools/build_ietf_companion.py <name>` does the same for the other two. `python3 tools/check_ietf_suite.py` checks the cross-references (consistency CI). With `--release` it also refuses a cut while any draft of the suite is still pending.
+**Building.** `python3 tools/build_ietf_draft.py` builds ciris-ceg and `--check` rebuilds the released revision from its frozen source (`<name>.ietf-<rev>.md`); `--check --rev <rev>` rebuilds an earlier one from its own frozen pair. `python3 tools/build_ietf_companion.py <name>` does the same for the other two, at the revision `SUITE.tsv` releases unless `--rev` names another. From ciris-ceg-05 and the companions' -01 the XML is RFCXML v3 throughout; the earlier revisions keep the bytes they were published with. `python3 tools/check_ietf_suite.py` checks the cross-references (consistency CI). With `--release` it also refuses a cut while any draft of the suite is still pending.
 
 **Submitting.** The steward submits, in dependency order: ciris-ceg, then ciris-trace, then ciris-trace-context.
 
