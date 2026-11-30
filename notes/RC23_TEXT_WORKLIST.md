@@ -2222,3 +2222,16 @@ Eric, first-hand to Server: "chat, files, video chat, that is the target". From 
 - Text conflict: CC 3.3.13 lists an optional clear `content_digest` (plaintext hash); CC 5.3.3.8 says a reader holding a copy must not be able to confirm storage. Ruled for day one: no clear `content_digest` on a private-room row.
 - `placeholder` is listed as required in clear; not ruled for day one.
 - The inline threshold is unstated (Edge's publish setting).
+
+### Edge 47: shaping forms to register and the Anonymous Tier's missing binary forms (30 Nov)
+
+Register in CC 5.4.3 (vendor Edge's docs/SHAPING_WIRE_FORMS.md by hash): `CSHO` offer, `CSHC` confirm, `CSHR` refuse with up to three routes; the 1,400-byte cell, first plaintext byte 0 cover / 1 data; `CLNK` v2 plane byte 0 identity/shaped, 1 bulk.
+
+Gaps in CC 5.4.6 and CC 3.1.4, no form given, not ruled:
+- the member under which a publication key's inline `key:record:v1` sits on a published row (item 9);
+- mailbox deposit and fetch framing (item 6);
+- a payload over several packets (a row over 8,174 bytes does not ride the tier today);
+- the payload table of `rendezvous:route:v1` (route as a byte string);
+- frames for forward acknowledgement, route request answer and self-addressed probe (item 4, availability).
+
+Corrected to Edge: a serve seat is dealt into the layers and forwarded through like any relay; "last resort" is the guard position only.
