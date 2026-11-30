@@ -2185,3 +2185,13 @@ State at this entry: `kernel-v0.5.0` tagged (7c83fd7); `v1.0-rc23-pre2` (13e13bf
 - A key grant and every content row name the roster head in `refs.head` (CC 2.7.8), plus `also.voice` in a private room.
 - Day one runs replication on audience alone (no consent lane, CC 3.3.7); ignore and block are node-local (CC 5.4.6); the agent captures no traces until the trace plane returns.
 - v62.0 gates on Kernel 0.5.3 or later; host-method removal rule and the four-way bundle return were answered by the coordinator at the steward's relayed request and are his to overturn.
+
+## First-run wizard, shaping and the Anonymous Tier on day one (answered to Edge, 30 Nov)
+
+Answered by quotation from CC 5.4.3, 5.4.6, 4.5.13 and 1.13.3. Text owed after the wave:
+
+- CC 5.4.3: the link-open plane byte and its values (row plane, bulk plane). The text fixes none; Edge assigns and records it.
+- CC 5.4.6: one sentence that upgrade signalling for a direct link is end-to-end link payload; the `link.path` rows of the state table (none, relayed, upgrading, direct).
+- CC 5.4.6 item 1: a named served string for "anonymous mode listed and not enabled", beside the two availability tokens.
+- CC 5.4.3: a stated rule that a bulk-plane link from a key sharing no room or contact with the node is refused at open (derived from "a stranger is offered none").
+- Day-one facts the text already requires: a serve seat carries `onion_hop_xwing_pubkey`; a non-seat with no hop key and no marker is not placed; `CONP` is refused off a shaped link.
