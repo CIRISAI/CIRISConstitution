@@ -257,3 +257,7 @@ neutrino is `2.24 meV`.
 *Web check: Egan and Lineweaver, ApJ 710, 1825 (2010), arXiv 0909.3983: `3.1e104` total,
 `2.6e122` event horizon. Everything else is from constants or memory; the Dicke, Carr and
 Rees, Weinberg and Fardon, Nelson and Weiner attributions are from memory.*
+
+## CORRECTION 2026-11-29: what this note no longer supports
+
+The derivation of `N` from the matter in the universe, the flat Friedmann equation and the Hubble constant stands. Withdrawn are the second chain's uses as a prediction: the relation `N × n* = 0.0201 (M_Pl/v)⁴` as a prediction of the epoch (`n* = 4.76e4` frames per Hubble time, `T* = 1.35e16` GeV), its placement at the grand-unification scale, and the lightest neutrino at `2.24 meV`. The relation is one equation solved for its own unknown, and the epoch it was matched to used the model's reader rate at its best value, not its physical one. The withdrawn claims are listed with their dates in `not_claimed` of `standard/registry/cosmos.frame.json`.

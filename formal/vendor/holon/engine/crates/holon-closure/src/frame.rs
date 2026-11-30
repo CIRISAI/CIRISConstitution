@@ -4,7 +4,7 @@
 //!
 //! `OBJECT.md` "The frame" and `STANCE.md` statement 10 say the universe runs at a frame
 //! rate: one frame is the Planck time, one cell is the Planck length, light moves one cell
-//! per frame, a particle of mass `m` reverses once in `M_Planck / m` frames, and every large
+//! per frame, a particle of mass `m` has a reversal amplitude `m / M_Planck` per frame and so a coherent period of `M_Planck / m` frames, and every large
 //! number about the universe is a count of frames. This module is that arithmetic, so that
 //! no number the documents or the registry state about the grid is typed by hand: each is a
 //! function here with a test (`tests/frame.rs`) holding its expected value.
@@ -23,7 +23,7 @@
 //! matter-plus-constant expansion is `n(t) = N tanh(3 t / 2N)`, with `t` in frames. RADIATION
 //! IS NEGLECTED, which changes the earliest history and the age by a part in `1e4`, not the
 //! form. Dark energy's share of the density is `(n / N)^2`, `Lambda = 3 / N^2` in cell units,
-//! and the Record's capacity is `pi N^2` cells.
+//! and the Record's capacity is `pi N^2` nats: the horizon's entropy, a quarter of its area `4 pi N^2` in cell areas.
 //!
 //! # What it refuses
 //!
@@ -124,8 +124,8 @@ pub fn frames(time_s: f64) -> R {
     out(nonneg(time_s, "time_s")? / PLANCK_TIME_S, "frames")
 }
 
-/// Frames per reversal of a particle of mass `m`: `M_Planck / m` (mass is the reversal
-/// rate). Units: GeV, GeV to frames. Proton `1.30e19`, electron `2.39e22`.
+/// The coherent period, in frames, of the reversal amplitude of a particle of mass `m`: `M_Planck / m` (the amplitude per frame is `m / M_Planck`, not a
+/// probability or a rate of events). Units: GeV, GeV to frames. Proton `1.30e19`, electron `2.39e22`.
 pub fn reversal_period_frames(mass_gev: f64) -> R {
     out(PLANCK_MASS_GEV / positive(mass_gev, "mass_gev")?, "reversal_period_frames")
 }
@@ -198,8 +198,8 @@ pub fn frames_until_fraction(n: f64, n_final: f64, f: f64) -> R {
     out(2.0 * n_final / 3.0 * (f.atanh() - (n / n_final).atanh()), "frames_until_fraction")
 }
 
-/// The Record's capacity in cells, `pi N^2` (the horizon's area in cells, up to the usual
-/// factor). Refuses non-positive `N`.
+/// The Record's capacity in nats, `pi N^2`: the horizon's entropy, a quarter of its area `4 pi N^2` in cell
+/// areas (Bekenstein and Hawking). Refuses non-positive `N`.
 pub fn record_capacity(n_final: f64) -> R {
     let nf = positive(n_final, "n_final")?;
     out(std::f64::consts::PI * nf * nf, "record_capacity")
@@ -294,7 +294,8 @@ pub struct Summary {
     pub to_0999_gyr: f64,
     /// The characteristic time, `N` frames, in billions of years.
     pub n_frames_gyr: f64,
-    pub capacity_cells: f64,
+    /// The Record's capacity, nats: `pi N^2`, a quarter of the horizon's area in cell areas.
+    pub capacity_nats: f64,
     pub written_fraction: f64,
     pub lambda_cell_units: f64,
     pub lambda_per_m2: f64,
@@ -325,7 +326,7 @@ impl Universe {
     pub fn frames_until(&self, f: f64) -> R { frames_until_fraction(self.n, self.n_final, f) }
     /// Dark energy's share now, `(n / N)^2` (equals `Omega_Lambda` by construction).
     pub fn dark_energy_fraction(&self) -> f64 { (self.n / self.n_final).powi(2) }
-    /// The Record's capacity, cells.
+    /// The Record's capacity, nats: a quarter of the horizon's area in cell areas.
     pub fn record_capacity(&self) -> f64 { std::f64::consts::PI * self.n_final * self.n_final }
     /// `Lambda` in cell units.
     pub fn lambda_cell_units(&self) -> f64 { 3.0 / (self.n_final * self.n_final) }
@@ -358,7 +359,7 @@ impl Universe {
             to_0999_frames: c,
             to_0999_gyr: g(c),
             n_frames_gyr: g(self.n_final),
-            capacity_cells: self.record_capacity(),
+            capacity_nats: self.record_capacity(),
             written_fraction: self.dark_energy_fraction(),
             lambda_cell_units: self.lambda_cell_units(),
             lambda_per_m2: self.lambda_per_m2(),

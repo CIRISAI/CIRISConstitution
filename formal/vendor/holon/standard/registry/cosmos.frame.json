@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "cosmos.frame",
   "name": "the universe as a grid of frames",
-  "plain": "The universe taken as one holon that runs on a grid: a cell of one Planck length, a frame of one Planck time, light moving one cell per frame. The horizon grows toward a final size N and never passes it; the grid, the age, the remaining life and the Record's written share are the parameters of this declaration, each stated once with its inputs and its formula. A wager with no instrument, not a measurement: only the order coefficient of the walk is measured, and only in a toy.",
+  "plain": "The universe taken as one holon that runs on a grid: a cell of one Planck length, a frame of one Planck time, light moving one cell per frame. The horizon grows toward a final size N and never passes it; the grid, the age, the remaining life and the Record's written share are the parameters of this declaration, each stated once with its inputs and its formula. No CP phase is put in; the two sectors are assigned opposite step orders, which is the CPT-consistent pairing, and which sector takes which order is put in. A wager with no instrument, not a measurement: only the order coefficient of the walk is measured, in a toy, on a walk with a fixed count of frames per Hubble time, not on a frame of one Planck time. The cell is put in as exactly one Planck length, not derived.",
   "status": "wager",
   "standing": "recorded",
   "carrier": {
@@ -70,11 +70,11 @@
   ],
   "views": [
     {
-      "id": "order_difference",
-      "reads": "the walk's order difference D(n) = (Tr_RE - Tr_ER) / Tr_sym at n frames per Hubble time, as its first-order coefficient c = lim n D(n), maximised over the reader's rate",
+      "id": "order_difference_fixed_count_ladder",
+      "reads": "the walk's order difference D(n) = (Tr_RE - Tr_ER) / Tr_sym, as its first-order coefficient c = lim n D(n), maximised over the reader's rate, measured on the walk with a FIXED NUMBER n of frames per Hubble time (edges_geo(n, 0): the frame width proportional to the age) on the ladder n = 16, 32, 64, 128, 256, 512 by Richardson; not measured on a frame of fixed duration, one Planck time",
       "consumers": [
         {
-          "id": "frame_order_statement",
+          "id": "frame_order_statement_fixed_count",
           "kind": "target",
           "stated": {
             "path": "STANCE.md",
@@ -93,8 +93,8 @@
   "certificate": {
     "kind": "floor",
     "for": {
-      "view": "order_difference",
-      "consumer": "frame_order_statement"
+      "view": "order_difference_fixed_count_ladder",
+      "consumer": "frame_order_statement_fixed_count"
     },
     "bound": {
       "value": 0.294581,
@@ -147,7 +147,7 @@
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
         "quote": "cell = 1.616255e-35 m frame = 5.391247e-44 s",
-        "note": "input, as the engine used it"
+        "note": "input, as the engine used it: the cell is put in as exactly one Planck length, not derived; the ratios n / N and dark energy's share, the tanh form and the capacity as an entropy do not depend on it"
       }
     },
     "frame": {
@@ -259,18 +259,18 @@
     },
     "record_capacity": {
       "value": 3.307262e122,
-      "unit": "cell areas",
+      "unit": "nats",
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
-        "quote": "n_frames_gyr = 1.752849e1 Gyr record_capacity = 3.307262e122 cells",
-        "note": "pi N^2; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
+        "quote": "n_frames_gyr = 1.752849e1 Gyr record_capacity = 3.307262e122 nats",
+        "note": "formula: pi x N^2; the horizon's entropy in nats, a quarter of its area 4 pi N^2 in cell areas (horizon_final_area); engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
       }
     },
     "horizon_final_area": {
       "value": 1.322905e123,
       "unit": "cell areas",
       "source": {
-        "external": "formula: 4 x pi x N^2, four times record_capacity (a horizon holds an entropy of its area over four cell areas, OBJECT.md); not written in a root document"
+        "external": "formula: 4 x pi x N^2 cell areas, four times record_capacity (the horizon's entropy is a quarter of its area, OBJECT.md); not written in a root document"
       }
     },
     "record_written_fraction": {
@@ -321,7 +321,7 @@
       "unit": "years (N frames)",
       "source": {
         "path": "conformance/omega/FRAME_SUMMARY.txt",
-        "quote": "n_frames_gyr = 1.752849e1 Gyr record_capacity = 3.307262e122 cells",
+        "quote": "n_frames_gyr = 1.752849e1 Gyr record_capacity = 3.307262e122 nats",
         "note": "N frames in years; 1 Gyr is 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
       }
     },
@@ -379,33 +379,6 @@
         "note": "1 Gyr is 1e9 years; engine output (holon-closure frame_summary); an independent awk computation from the inputs above agrees digit for digit"
       }
     },
-    "proton_reversal_rate": {
-      "value": 7.685148e-20,
-      "unit": "reversals per frame",
-      "source": {
-        "path": "OBJECT.md",
-        "quote": "the proton's reversal rate `7.685e-20` per frame",
-        "note": "formula: proton_mass_energy / planck_mass_energy; the root document states it to four figures"
-      }
-    },
-    "proton_reversal_frames": {
-      "value": 1.301211e19,
-      "unit": "frames per reversal",
-      "source": {
-        "path": "OBJECT.md",
-        "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`",
-        "note": "formula: 1 / proton_reversal_rate"
-      }
-    },
-    "electron_reversal_frames": {
-      "value": 2.389222e22,
-      "unit": "frames per reversal",
-      "source": {
-        "path": "OBJECT.md",
-        "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`",
-        "note": "formula: proton_reversal_frames x proton_electron_mass_ratio"
-      }
-    },
     "order_coefficient_lowest_maximum": {
       "value": 0.294581,
       "unit": "coefficient c in D(n) = c / n",
@@ -437,11 +410,38 @@
       "source": {
         "external": "input: the proton mass energy, CODATA 2018 (938.27208816(29) MeV), typed from the published table"
       }
+    },
+    "proton_reversal_amplitude": {
+      "value": 7.685148e-20,
+      "unit": "reversal amplitude per frame (proton_mass_energy / planck_mass_energy), not a probability or a rate of events",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "the proton's reversal rate `7.685e-20` per frame",
+        "note": "formula: proton_mass_energy / planck_mass_energy; the root document calls it the reversal rate and states it to four figures"
+      }
+    },
+    "proton_coherent_period_frames": {
+      "value": 1.301211e19,
+      "unit": "frames, the coherent period of the reversal amplitude",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`",
+        "note": "formula: 1 / proton_reversal_amplitude; the root document says a proton reverses once in this many frames"
+      }
+    },
+    "electron_coherent_period_frames": {
+      "value": 2.389222e22,
+      "unit": "frames, the coherent period of the reversal amplitude",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`",
+        "note": "formula: proton_coherent_period_frames x proton_electron_mass_ratio; the root document says an electron reverses once in this many frames"
+      }
     }
   },
   "rules": [
     "One frame at a time; light moves one cell per frame.",
-    "A wall that steps the same way every frame is light; a wall that reverses is matter; mass is the reversal rate (a proton reverses once in proton_reversal_frames frames, an electron once in electron_reversal_frames, parameters).",
+    "A wall that steps the same way every frame is light; a wall that reverses is matter; mass is the reversal amplitude per frame, m / M_Planck, and its coherent period is proton_coherent_period_frames frames for a proton and electron_coherent_period_frames for an electron (parameters).",
     "Between reads a thing is a wave; at a read it is a particle.",
     "The two orders of a step (read then evolve, evolve then read) differ by c / n at n frames per Hubble time, with c between order_coefficient_lowest_maximum and order_coefficient_highest_maximum at its maximum, measured in the engine (conformance/baryo/overshoot1/FRAME_COEFF.md).",
     "The cosmological constant is 3 / N^2 in cell units (cosmological_constant_cell); the dark-energy fraction is (n/N)^2 (dark_energy_fraction).",
@@ -456,13 +456,21 @@
     "Governance, what is claimed as a row: one claim only, the floor on the order coefficient's maximum (certificate kind floor): the coefficient's maximum is at least the consumer's budget, with the value realised, order_coefficient_lowest_maximum, beside it. The grid, the age, the remaining life and the six rules are stated values and statements held in this blob (HOLON-DECL.md section 9: a blob, named by the SHA-256 of its stored bytes); none is a row, and no row says this is a reading.",
     "Governance, what a row never says: that the evidence supports the claim, or that the reading is true. 'The project's reading', 'wager' and 'measured' are this blob's own words. The floor row says only that the checks of ciris/holon-decl/0 held for it over the digests it cites.",
     "Governance, the name and its corrections (CC 3.1.11 at v1.0-rc22): the holon's governed name is the pair (signer, cosmos.frame); another signer's declaration with the same id is a different holon and cannot void this one. A correction is a recants on the old row and a new row; a tighter floor from a longer run is a supersedes; a claim no longer maintained is a withdraws; each names the row it acts on in refs.target, and a later row of the same (signer, holon, view, consumer, kind) names the one it follows in refs.prev. Another signer never voids the claim: a rival's -1 row is that party's own. The registration is provisional and the format is version 0 and not frozen.",
-    "Governance, placement: federation. A signer must hold, and be able to serve, every blob it cites by digest (this declaration, FRAME_COEFF.md, the five holon-baryo files, engine/ci-gates.sh, the compiler and the vocabulary); a reader that cannot fetch one has no evidence, which is no refusal of the row. Nothing is signed and no signer exists."
+    "Governance, placement: federation. A signer must hold, and be able to serve, every blob it cites by digest (this declaration, FRAME_COEFF.md, the five holon-baryo files, engine/ci-gates.sh, the compiler and the vocabulary); a reader that cannot fetch one has no evidence, which is no refusal of the row. Nothing is signed and no signer exists.",
+    "Withdrawn 2026-11-29: that the frame accounts for the observed matter excess (the match used the model's reader rate at its best value, not its physical one; the net excess at the physical rate is owed).",
+    "Withdrawn 2026-11-29: that the frame fixes the epoch, 4.76e4 frames per Hubble time and 1.35e16 GeV, or places it at the grand-unification scale (the same reader-rate choice).",
+    "Withdrawn 2026-11-29: the relation N x n* = 0.0201 (M_Planck / v)^4 as a prediction (one equation solved for its own unknown).",
+    "Withdrawn 2026-11-29: the lightest neutrino at 2.24 meV (it follows from that relation and its epoch)."
   ],
   "owed": [
     "Digests of the sources: the schema's reference has no sha256 member, so the declaration's own `source` paths (OBJECT.md, STANCE.md, TIERS.md, DERIVE_N_NOTE.md) are not digested here, and the compiler digests only the certificate's evidence paths. They are owed before any row is signed (HOLON-DECL.md section 9). The certificate's six files and the gate's ci-gates.sh are digested.",
     "The check the floor claim has run is the compiler's: each evidence file exists and hashes as stated, the quoted line occurs in it, and the gate line occurs in engine/ci-gates.sh. The gate runs the holon-baryo test suite, including tests/frame_coeff.rs, whose test f_table_4_lowest_maximum_is_reproduced reproduces table 4's lowest maximum (order_coefficient_lowest_maximum, within 1e-5) with defect_coefficient_scan.",
-    "The consumer's budget (the declared bound of the consumer frame_order_statement) is this declaration's own and owed ratification. The root documents' range for c is the table's maxima rounded to two figures: the lowest maximum is order_coefficient_lowest_maximum, so a floor stated as 0.295 would be false.",
+    "The consumer's budget (the declared bound of the consumer frame_order_statement_fixed_count) is this declaration's own and owed ratification. The root documents' range for c is the table's maxima rounded to two figures: the lowest maximum is order_coefficient_lowest_maximum, so a floor stated as 0.295 would be false.",
     "Not written in a root document: age_frames, age_years and the six remaining-life parameters (they are sourced from the engine's output, conformance/omega/FRAME_SUMMARY.txt; the root documents state only three_age_over_two_n), and horizon_final_area and record_unwritten_fraction. The parameters not printed by the engine were computed with awk (printf %.6e) from the inputs above them; nothing here checks that.",
-    "The kill member is held because the standard requires a dated kill of every wager (kill_missing). It states no physics: the frame's kill conditions are not in the root documents and none is written here."
+    "The kill member is held because the standard requires a dated kill of every wager (kill_missing). It states no physics: the frame's kill conditions are not in the root documents and none is written here.",
+    "Owed: the order difference on the fixed-duration walk (a frame of one Planck time, so the frame width does not follow the age), staked and running on branch baryo/const-tau-walk. No value is predicted for it here; when it is read it is a second claim with its own view and consumer.",
+    "CORRECTION 2026-11-29 to the first freeze (declaration digest 09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7): the Record's capacity was labelled in cells and is in nats (the horizon's entropy, a quarter of its area in cell areas); the reversal figures were worded as a rate and are a reversal amplitude per frame and its coherent period in frames; the measured claim did not say that its walk has a fixed count of frames per Hubble time. No value changed.",
+    "Owed: the net excess at the reader's physical rate, on the fixed-duration walk.",
+    "Owed: the cell's size from the horizon entropy per cell of the walk."
   ]
 }
