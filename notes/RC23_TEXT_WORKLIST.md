@@ -2102,3 +2102,33 @@ These complete or decide entries marked "not recoverable" or "decide before writ
 
 - A lift or a reconsideration that cites none or more than one act concludes nothing; it takes no refusal name, since it is read against another row.
 - No name is ruled for a batch admission with one barred key or for contested recoveries. Do not invent one; report the case.
+
+
+## 7. Rulings of 2026-11-29 not yet entered above (from the coordinator log; each is derived unless marked, text owed)
+
+State at this entry: `kernel-v0.5.0` tagged (7c83fd7); `v1.0-rc23-pre2` (13e13bf) is the pin for the 62/47 mesh; no Part text lands before that mesh ships. Write these on a branch off rc23 and merge after the mesh is out, since quote tables regenerate `family_model.json`.
+### 2026-11-29 late: rulings to Kernel/Verify while it emits vectors (all derived, mine; text after kernel tag)
+- Verify #239: statement outside its key record's window = Waiting (both ends); at/after key's own `revoked_after` = Invalid `kid_not_of_iss` detail `statement_after_revocation` (provisional name, land at rc23 cut); Invalid wins where both.
+- Private room counted row: the single `refs.also.voice` is the PROPOSING voice's head; cosigners read by step 8 + key view of the voice's key roster (caller's duty in 0.5.0; crate maps room key→voice in 0.5.1, with evicted-first-key rule and voice-roster eviction as key-view end). Per-voice head candidate WITHDRAWN unless Kernel shows a wrong cut-rule answer. Voice id = identity reference of first room key (one value).
+- Private room FIRST roster version carries refs: also.voice (proposer's key record) + also.cites (each founding key record), no head; CDDL already optional; table note owed.
+- Returning member: its ACCEPTANCE cites the end of its last stay under also.cites (not the proposal).
+- Owner-binding: one row, two statements; object's own = statement with iss = sub; owner's = iss = author; not presented until both held.
+- group:roster = cosigned `scores`, predecessor in refs.head.
+- Root seat = `membership:acceptance` answering the `trust:confers` grant, authored by the grantee key's OWNER (person), cites owner-binding for an owned key. Crate needs signer == grantee key, so a root grant naming an OWNED key seats nobody in 0.5.0 (0.5.1 item: holder = `to`, voice = owning person, stands while binding stands). ADD to shut list for Eric.
+
+### 2026-11-29 night: after `kernel-v0.5.0` TAGGED (7c83fd7, PR #59); rc23 hold lifted, text work awaits Eric's go
+- Root seat 0.5.0 limits (shut list for Eric): grant to an owned key seats nobody; a person's acceptance must be signed by the GENESIS key. 0.5.1: holder from `to`, voice via persons map/owner.
+- After-revocation verdict is READ-TIME only, never an admission refusal (Persist admits+holds; key view decides counts). Say so in text at cut.
+- Persist vendors everything from bd4337d; acts table path is constitution/governance_policy_acts.tsv (a81e7d5b…).
+- membership:removal of a non-holder = Removal (cut over that member's rows in the room), never Head; Head is the group:roster version. Crate scoping the cut to its roster = 0.5.x.
+- Election names: opening `ballot:moderator_opening:v1` (counted, cites one seat end, NOT yet registered); ballot/decline/seating name it via refs.answers; receipt = act:ack naming the SEATING under also.ack (worklist entry corrected); drop election-id/ballot-set-digest members.
+- Several designated_officials: every listed non-officer key may countersign (overturnable); 0.5.0 presents one only if exactly one listed.
+- Edge 46 (LTS on persist v61.4.x), Eric: "onion fully wired in this release, work with CC". My 8 answers: walk is the text (layer/deal sentences are residue to clean; floor = 3 answering relays per fold-drawn position); distinct hop key is a CONDITION (persist v61.4.5 read-only patch approved by Eric); publication needs pseudonym door CIRISPersist#1149; text ties anonymous mode to rooms => Eric must choose (relay plane only / publish-only mode / wait 47). Hop-key collisions always `onion_hop_*_reuse`; malformed marker `envelope_member_invalid`.
+- Edge calls: 40 ms framing is transport's choice; P1 short header handle NEEDS TEXT (link encoding that rebuilds the identical 52-byte header; chunk_seq exact).
+
+### 2026-11-29 late night: more rulings (derived, mine); FIRST rc23 COMMIT owes (awaiting Eric's go)
+- First rc23 commit: election slice (A-11/A-12 + `ballot:moderator_opening` registry/payload/placement/acts cell); ownership cell drops `follows` AND the mirror (Server + Persist confirm: only the binding exists; recognise by family alone, purpose marker is a payload requirement; "either" rule goes); send Kernel the commit + family_model/family_placement hashes. governance_policy.json must not change (pin 85750784).
+- Shut-door rule for v62: registered family with no rule this release = ADMIT AND HOLD, concludes nothing, no token; only unregistered family refused (`namespace_family_unregistered`).
+- Root lane: holder-key revocation source = key's OWN key:revocation; bound = bundle in refs.trusted_through (none = revoke all); stricter-of-two vs revoked_after until T8 (viii) text fixed. Grant statements: first-held split (held before reader took a newer bundle = issuance; after = later voice, resolution only). Grant voice by a revoked key counts only if grant row is named held-good or in the past of one (0.5.x); interim: store presents no grant voice by a revoked key.
+- Regime = charter without recovery_commitments (text already says, CC 3.2). `key:revocation` has NO payload table in the schema: write one at rc23 (no dimension).
+- For Eric (unanswered): Persist host-method removal blanket; release election slice; minors hold (Kernel fn vs lift no-fold); Edge 46 "fully wired" meaning; rc23 go.
