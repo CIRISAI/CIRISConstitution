@@ -874,16 +874,19 @@ Invalid.
 
 After a revocation.
 : A statement whose `asserted_at` is at or after the `revoked_after`
-  of a revocation by its own key is Invalid, `kid_not_of_iss`, with
-  the detail `statement_after_revocation`.  A revocation without
-  `revoked_after` revokes all, so every statement of that key is
-  Invalid so.  Where several revocations of the key are held, the
-  least `revoked_after` decides, and a later revocation only ever
-  lowers it (CC 2.4.1.1).  A statement whose key is held, that no
-  held record of that key covers, and that is dated at or after that
-  key's own revocation, is not left Waiting at step 6 of {{verify}}.
-  It is Invalid so, since no record the verifier could be sent makes
-  it Valid.
+  of a revocation of its key is Invalid, `kid_not_of_iss`, with the
+  detail `statement_after_revocation`.  The revocation is one of the
+  statement's key, whoever of the three that may revoke a key signed
+  it: the key itself, its owner, or the roster that seats it (CC
+  2.4.1.1).  A revocation without `revoked_after` revokes all, so
+  every statement of that key is Invalid so.  Where several
+  revocations of the key are held, the least `revoked_after` decides,
+  and a later revocation only ever lowers it (CC 2.4.1.1).  A
+  statement whose key is held, that no held record of that key
+  covers, and that is dated at or after the `revoked_after` of a
+  revocation of that key, is not left Waiting at step 6 of
+  {{verify}}.  It is Invalid so, since no record the verifier could
+  be sent makes it Valid.
 
 : This answer is read at the time of reading, over the revocations
   held.  It is never a reason to refuse a row at admission: a
@@ -974,8 +977,9 @@ A failure at steps 1 to 5 or 7 to 9 is Invalid.  Steps 6, 8 and 9
 alone answer Waiting, and step 9 only for a row read under its
 family.  The reason is that of the first step that fails.  One
 statement is not left Waiting at step 6: where its key is held, no
-held record covers its instant, and it is dated at or after that
-key's own revocation, verification goes on, and step 8 answers
+held record covers its instant, and it is dated at or after the
+`revoked_after` of a revocation of that key, verification goes on,
+and step 8 answers
 Invalid ({{key-of-iss}}).
 
 Step 6 is where a key's liveness at the statement's instant is read.
@@ -1311,7 +1315,7 @@ of {{vectors}} carry the same strings.
 | 6 | The signer's key record is not itself Invalid | `key_not_valid` |
 | 7 | The composite signature verifies | `bad_signature` |
 | 8 | `kid`'s key is a key of `iss` ({{key-of-iss}}) | `kid_not_of_iss` |
-| 8 | The statement is dated before the `revoked_after` of its key's own revocation, where one is held ({{key-of-iss}}) | `kid_not_of_iss`, with the detail `statement_after_revocation` |
+| 8 | Where a revocation of the statement's key is held, the statement is dated before its `revoked_after` ({{key-of-iss}}) | `kid_not_of_iss`, with the detail `statement_after_revocation` |
 | 9 | Whether the family is authored or counted can be read | `authorship_undetermined` |
 | 9 | `author` is present on an authored family and absent on a counted one | `author_column` |
 | 9 | `iss` is the author or fills a role the family names | `iss_not_in_role` |
@@ -1912,9 +1916,9 @@ Note to the RFC Editor: please remove this section before publication.
   `recants` row under its family a Waiting answer at step 9
   ({{verify}}), and {{CC}} is to adopt that step.
 
-- {{CC}} states that a statement dated at or after its key's own
-  `revoked_after` does not stand, read at the time of reading (CC
-  2.4.1.1).  It names no reason for it, and it does not state that
+- {{CC}} states that a statement dated at or after the
+  `revoked_after` of a revocation of its key does not stand, read at
+  the time of reading (CC 2.4.1.1).  It names no reason for it, and it does not state that
   such a statement is Invalid where no held record covers its instant.
   {{CC}} is to adopt the answer of {{key-of-iss}}: `kid_not_of_iss`,
   with the detail `statement_after_revocation`, never an admission
@@ -2366,8 +2370,8 @@ receipts, and relates this document to another SCITT profile.
 
 Verification:
 
-- A statement dated at or after the `revoked_after` of its key's own
-  revocation is Invalid, `kid_not_of_iss`, with the detail
+- A statement dated at or after the `revoked_after` of a revocation
+  of its key, by whichever of the three may revoke it, is Invalid, `kid_not_of_iss`, with the detail
   `statement_after_revocation`.  The answer is read at the time of
   reading and is never an admission refusal.  Where the statement's
   key is held and no held record covers its instant, it is Invalid
