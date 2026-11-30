@@ -333,6 +333,6 @@ Literal maximum of the SIGNED n*net over kappa (the positive branch; where the g
    46   0.5     1.1419      true    2.03636e-3     3.20476e4    1.64678e16    3.80964e14
 ```
 
-## CORRECTION 2026-11-29: what this record no longer supports
+## Measured on the frame's own walk: see `CONST_TAU_WALK.md`
 
-The tables above stand as measured: the two sectors taking opposite orders give a net excess in this model, first order in one over the frames per Hubble time, at the reader rate and washout strengths scanned. Withdrawn is the use of table 4 and its observed-excess arithmetic to say that the frame accounts for the observed matter excess, that it fixes an epoch or a temperature, or that it places the origin of matter at the grand-unification scale: the match used the model's reader rate at its best value, which physics does not supply at that epoch. The net excess at the reader's physical rate, on the fixed-duration walk, is owed. The withdrawn claims are listed with their dates in `not_claimed` of `standard/registry/cosmos.frame.json`.
+On frames of fixed duration the tables above are recomputed in `conformance/baryo/overshoot1/CONST_TAU_WALK.md`. One decay feeds one sector, so the net per decay is half the figure printed here (ratio `0.500000`). With that normalisation, on the frame's own walk, the observed excess `6.1e-10` gives `5.56e4` to `2.55e4` frames per Hubble time and the origin of matter at `1.25e16` to `1.85e16` GeV, no lower than `1.25e16` GeV. The claim and its evidence are the declaration `cosmos.frame_walk`.

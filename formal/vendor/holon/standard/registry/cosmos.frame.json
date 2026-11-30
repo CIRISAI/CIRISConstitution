@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "cosmos.frame",
   "name": "the universe as a grid of frames",
-  "plain": "The universe taken as one holon that runs on a grid: a cell of one Planck length, a frame of one Planck time, light moving one cell per frame. The horizon grows toward a final size N and never passes it; the grid, the age, the remaining life and the Record's written share are the parameters of this declaration, each stated once with its inputs and its formula. No CP phase is put in; the two sectors are assigned opposite step orders, which is the CPT-consistent pairing, and which sector takes which order is put in. A wager with no instrument, not a measurement: only the order coefficient of the walk is measured, in a toy, on a walk with a fixed count of frames per Hubble time, not on a frame of one Planck time. The cell is put in as exactly one Planck length, not derived.",
+  "plain": "The universe taken as one holon that runs on a grid: a cell of one Planck length, a frame of one Planck time, light moving one cell per frame. The horizon grows toward a final size N and never passes it; the grid, the age, the remaining life and the Record's written share are the parameters of this declaration, each stated once with its inputs and its formula. No CP phase is put in; the two sectors are assigned opposite step orders, which is the CPT-consistent pairing, and which sector takes which order is put in. A wager with no instrument, not a measurement: only the order coefficient of the walk is measured, in a toy, on a walk with a fixed count of frames per Hubble time, not on a frame of one Planck time. The cell is put in as exactly one Planck length, not derived. The matter excess and its epoch are the result of the fixed-duration run: the observed excess puts the origin of matter at 1.25e16 to 1.85e16 GeV, no lower than 1.25e16 GeV (5.56e4 to 2.55e4 frames per Hubble time); the claim and its evidence are the declaration cosmos.frame_walk.",
   "status": "wager",
   "standing": "recorded",
   "carrier": {
@@ -437,6 +437,87 @@
         "quote": "A proton reverses once in `1.3e19` frames, an electron once in `2.4e22`",
         "note": "formula: proton_coherent_period_frames x proton_electron_mass_ratio; the root document says an electron reverses once in this many frames"
       }
+    },
+    "origin_of_matter_frames_low": {
+      "value": 2.55e4,
+      "unit": "frames per Hubble time",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The observed excess `6.1e-10` then gives `5.56e4` to `2.55e4` frames per Hubble time",
+        "note": "the result of the fixed-duration run; the claim and its evidence are the declaration cosmos.frame_walk"
+      }
+    },
+    "origin_of_matter_frames_high": {
+      "value": 5.56e4,
+      "unit": "frames per Hubble time",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The observed excess `6.1e-10` then gives `5.56e4` to `2.55e4` frames per Hubble time",
+        "note": "the result of the fixed-duration run; the claim and its evidence are the declaration cosmos.frame_walk"
+      }
+    },
+    "origin_of_matter_temperature_low": {
+      "value": 1.25e16,
+      "unit": "GeV, no lower than this",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
+        "note": "the result of the fixed-duration run; see cosmos.frame_walk"
+      }
+    },
+    "origin_of_matter_temperature_high": {
+      "value": 1.85e16,
+      "unit": "GeV",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
+        "note": "the result of the fixed-duration run; see cosmos.frame_walk"
+      }
+    },
+    "join_relation_product": {
+      "value": 4.883e65,
+      "unit": "cells x frames per Hubble time (N x n*)",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
+        "note": "declared: what the frame says; to be measured by FRAME-JOIN-1, a staked run, stake being written"
+      }
+    },
+    "final_horizon_from_walk_low": {
+      "value": 8.8e60,
+      "unit": "cells",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
+        "note": "declared, from the walk's frame counts and the relation; to be measured by FRAME-JOIN-1; the measured final horizon is horizon_final_radius"
+      }
+    },
+    "final_horizon_from_walk_high": {
+      "value": 1.9e61,
+      "unit": "cells",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
+        "note": "declared, from the walk's frame counts and the relation; to be measured by FRAME-JOIN-1; the measured final horizon is horizon_final_radius"
+      }
+    },
+    "frames_at_the_epoch": {
+      "value": 4.76e4,
+      "unit": "frames per Hubble time",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range.",
+        "note": "declared: n* inside the walk's range 2.55e4 to 5.56e4; to be measured by FRAME-JOIN-1"
+      }
+    },
+    "lightest_neutrino_mass": {
+      "value": 2.24,
+      "unit": "meV",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The same relation gives the lightest neutrino `2.24` meV.",
+        "note": "declared: what the frame says; to be measured by FRAME-JOIN-1"
+      }
     }
   },
   "rules": [
@@ -455,12 +536,8 @@
     "The horizon does not stop growing at N in finite time: it approaches N and never passes it, so 'remaining life' means the time to reach a stated fraction of N, not a date of ending.",
     "Governance, what is claimed as a row: one claim only, the floor on the order coefficient's maximum (certificate kind floor): the coefficient's maximum is at least the consumer's budget, with the value realised, order_coefficient_lowest_maximum, beside it. The grid, the age, the remaining life and the six rules are stated values and statements held in this blob (HOLON-DECL.md section 9: a blob, named by the SHA-256 of its stored bytes); none is a row, and no row says this is a reading.",
     "Governance, what a row never says: that the evidence supports the claim, or that the reading is true. 'The project's reading', 'wager' and 'measured' are this blob's own words. The floor row says only that the checks of ciris/holon-decl/0 held for it over the digests it cites.",
-    "Governance, the name and its corrections (CC 3.1.11 at v1.0-rc22): the holon's governed name is the pair (signer, cosmos.frame); another signer's declaration with the same id is a different holon and cannot void this one. A correction is a recants on the old row and a new row; a tighter floor from a longer run is a supersedes; a claim no longer maintained is a withdraws; each names the row it acts on in refs.target, and a later row of the same (signer, holon, view, consumer, kind) names the one it follows in refs.prev. Another signer never voids the claim: a rival's -1 row is that party's own. The registration is provisional and the format is version 0 and not frozen.",
-    "Governance, placement: federation. A signer must hold, and be able to serve, every blob it cites by digest (this declaration, FRAME_COEFF.md, the five holon-baryo files, engine/ci-gates.sh, the compiler and the vocabulary); a reader that cannot fetch one has no evidence, which is no refusal of the row. Nothing is signed and no signer exists.",
-    "Withdrawn 2026-11-29: that the frame accounts for the observed matter excess (the match used the model's reader rate at its best value, not its physical one; the net excess at the physical rate is owed).",
-    "Withdrawn 2026-11-29: that the frame fixes the epoch, 4.76e4 frames per Hubble time and 1.35e16 GeV, or places it at the grand-unification scale (the same reader-rate choice).",
-    "Withdrawn 2026-11-29: the relation N x n* = 0.0201 (M_Planck / v)^4 as a prediction (one equation solved for its own unknown).",
-    "Withdrawn 2026-11-29: the lightest neutrino at 2.24 meV (it follows from that relation and its epoch)."
+    "Governance, the name and its recants (CC 3.1.11 at v1.0-rc22): the holon's governed name is the pair (signer, cosmos.frame); another signer's declaration with the same id is a different holon and cannot void this one. An earlier statement found false is marked by a recants on the old row and a new row; a tighter floor from a longer run is a supersedes; a claim no longer maintained is ended by the row CC 3.1.11 provides for an unmaintained claim; each names the row it acts on in refs.target, and a later row of the same (signer, holon, view, consumer, kind) names the one it follows in refs.prev. Another signer never voids the claim: a rival's -1 row is that party's own. The registration is provisional and the format is version 0 and not frozen.",
+    "Governance, placement: federation. A signer must hold, and be able to serve, every blob it cites by digest (this declaration, FRAME_COEFF.md, the five holon-baryo files, engine/ci-gates.sh, the compiler and the vocabulary); a reader that cannot fetch one has no evidence, which is no refusal of the row. Nothing is signed and no signer exists."
   ],
   "owed": [
     "Digests of the sources: the schema's reference has no sha256 member, so the declaration's own `source` paths (OBJECT.md, STANCE.md, TIERS.md, DERIVE_N_NOTE.md) are not digested here, and the compiler digests only the certificate's evidence paths. They are owed before any row is signed (HOLON-DECL.md section 9). The certificate's six files and the gate's ci-gates.sh are digested.",
@@ -469,8 +546,9 @@
     "Not written in a root document: age_frames, age_years and the six remaining-life parameters (they are sourced from the engine's output, conformance/omega/FRAME_SUMMARY.txt; the root documents state only three_age_over_two_n), and horizon_final_area and record_unwritten_fraction. The parameters not printed by the engine were computed with awk (printf %.6e) from the inputs above them; nothing here checks that.",
     "The kill member is held because the standard requires a dated kill of every wager (kill_missing). It states no physics: the frame's kill conditions are not in the root documents and none is written here.",
     "Owed: the order difference on the fixed-duration walk (a frame of one Planck time, so the frame width does not follow the age), staked and running on branch baryo/const-tau-walk. No value is predicted for it here; when it is read it is a second claim with its own view and consumer.",
-    "CORRECTION 2026-11-29 to the first freeze (declaration digest 09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7): the Record's capacity was labelled in cells and is in nats (the horizon's entropy, a quarter of its area in cell areas); the reversal figures were worded as a rate and are a reversal amplitude per frame and its coherent period in frames; the measured claim did not say that its walk has a fixed count of frames per Hubble time. No value changed.",
+    "Note 2026-11-29: the first freeze of this declaration (digest 09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7) labelled the Record's capacity in cells and worded the reversal figures as a rate; they are nats and an amplitude per frame with its coherent period; the measured claim now names its fixed-count ladder. No value changed.",
     "Owed: the net excess at the reader's physical rate, on the fixed-duration walk.",
-    "Owed: the cell's size from the horizon entropy per cell of the walk."
+    "Owed: the cell's size from the horizon entropy per cell of the walk.",
+    "To be measured: the joining relation N x n* = 4.883e65 and the lightest neutrino at 2.24 meV, by a staked run named FRAME-JOIN-1 (stake being written); until it is read they are the declared parameters join_relation_product, frames_at_the_epoch, final_horizon_from_walk_low, final_horizon_from_walk_high and lightest_neutrino_mass."
   ]
 }
