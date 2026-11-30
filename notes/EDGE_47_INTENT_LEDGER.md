@@ -20,7 +20,7 @@ Written 2026-11-29 night at the steward's request, against the Parts as pinned a
 | G12 | A sender learns WHY its row was refused | OPEN unless the replication frames carry the refusal name back. The text gives the names and no duty to send them | edge | no; costs debugging on day one |
 | G13 | A reader can check what build a peer runs (CC 3.1.2.1 `provenance:build_manifest`; the occurrence's `build_manifest_hash`) | PART: the rows and the member exist. Nothing gates a link on them, and the text never required a gate | server, persist | no |
 | G14 | The census, the wholeness witness, the source-count gate, consent decay (Part 6) | OPEN in v62. Mostly functions of rows: Persist and Kernel, not edge | persist, kernel, text | no |
-| G15 | Detecting an adversary's probing (CC 3.4.7.2 "the transport's probe-pattern observer gate"; `detection:*`) | OPEN | edge | no |
+| G15 | Detecting an adversary's probing (CC 3.4.7.2; `detection:*`) | REQUIRED (the steward, direct): in Server's lens crate over all the node's telemetry, not in the transport. Edge exposes its counters as typed reads. Server's 0.6 had deleted the lens crate, so its home is to be named. Text: "the transport's" observer becomes the node's | server; edge for telemetry | to be asked |
 | G16 | The evidence register: rows of `constitution/claims.tsv` that cite Edge's deleted tests and harnesses | OPEN: those rows are unanchored at the next register check | constitution | no; rc23 |
 | G17 | The agent reaches the mesh with no Python binding | Ask Agent and Server: through Server's API, presumably | agent, server | step 5 of the wave |
 
@@ -70,3 +70,5 @@ Written 2026-11-29 night at the steward's request, against the Parts as pinned a
 
 
 Updates after Edge's answers (same night): G1 the halt to a stranger is NOT built in 47 yet, now Edge's day-one item (class 0 served first; accord rows in the first frames; a stranger verifies and carries). G2 the pairing code was deleted; Edge restores it over the two node key thumbprints, CDE(["CEG-pairing-code/1", min, max]). G3 filled (hello set `CMHL`, link id frame `CLNK`). The unsigned stream hello is retired for the signed binding. G4 the referral returns before the 47.0 tag. Part 6 is recorded by Kernel as candidates for the steward to schedule.
+
+Later the same night: mint on a removal only (CC 4.4.3.10; the coordinator's "every roster change" withdrawn). The steward agreed Edge's removal list (CIRISEdge FSD/EDGE_47_CLEAN_MESH.md section 9). The coordinator's twelve rulings on Edge's obligations audit are CIRISEdge issues #1047 to #1058. Day-one relay tree is 45.3's controller; CC 6.1.6's deterministic topology stays owed.
