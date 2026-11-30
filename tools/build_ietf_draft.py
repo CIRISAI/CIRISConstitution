@@ -13,7 +13,7 @@ Steps:
      every schema sample of tools/build_cc_signed_object_v2.py and refuses every broken one (the
      generator's own samples, read by importing it; needs the `cddl` gem);
   2. stamp the version into a copy of the source (draft-moore-scitt-ciris-ceg-NN.md);
-  3. kramdown-rfc → .xml, xml2rfc --v3 → .txt and .html;
+  3. kramdown-rfc → .xml (from -05 converted by xml2rfc --v2v3 to RFCXML v3), xml2rfc --v3 → .txt and .html;
   4. with --idnits, POST the .xml to the IETF author-tools idnits API and save the report.
 
 The build writes revision REV below and --check compares it. The outputs of earlier revisions stay in ietf/ as
@@ -193,11 +193,25 @@ def build_draft(rev, out, cddl, source=SRC):
     md = os.path.join(out, name + ".md")
     open(md, "w", encoding="utf-8").write(src)
     xml = os.path.join(out, name + ".xml")
+    # kramdown-rfc writes some of the v2 vocabulary (<spanx>, <list>, <texttable>) and no version="3", although the
+    # source declares `v: 3`. From -05 the build converts its output with xml2rfc --v2v3, so the XML is RFCXML v3
+    # throughout; the text rendering is the same. Revisions -01 to -04 were published unconverted and keep their bytes,
+    # so --check still compares equal.
+    v2v3 = int(rev) >= 5
+    raw = os.path.join(out, name + ".kramdown.xml") if v2v3 else xml
     try:
-        with open(xml, "w") as f:
+        with open(raw, "w") as f:
             r = subprocess.run([tool("kramdown-rfc"), os.path.basename(md)], cwd=out, stdout=f, stderr=subprocess.PIPE, text=True)
         if r.returncode:
             sys.exit(r.stderr)
+        if v2v3:
+            r = subprocess.run([tool("xml2rfc"), "--v2v3", os.path.basename(raw), "-o", os.path.basename(xml)],
+                               cwd=out, capture_output=True, text=True)
+            os.remove(raw)
+            warn = [l for l in (r.stdout + r.stderr).splitlines()
+                    if ("Warning" in l or "Error" in l) and "The document date" not in l]
+            if r.returncode or warn:
+                sys.exit("\n".join(warn) or r.stderr)
         for fmt in ("--text", "--html"):
             r = subprocess.run([tool("xml2rfc"), "--v3", fmt, os.path.basename(xml)], cwd=out, capture_output=True, text=True)
             # A published draft keeps its date, so xml2rfc's note that the date is not today's is not a fault.

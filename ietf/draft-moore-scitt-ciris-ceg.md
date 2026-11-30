@@ -105,6 +105,22 @@ informative:
     date: false
     seriesinfo:
       Internet-Draft: draft-sparysh-pala-audit-02
+  I-D.laurie-scitt-tmif-profile:
+    title: "A SCITT Profile for Falsifiable System Transparency and Software Provenance"
+    author:
+     -
+      ins: B. Laurie
+     -
+      ins: A. Mathur
+     -
+      ins: T. Santoro
+     -
+      ins: P. Anthonysamy
+     -
+      ins: S. de Haas
+    date: 2026-11
+    seriesinfo:
+      Internet-Draft: draft-laurie-scitt-tmif-profile-00
 
 --- abstract
 
@@ -616,8 +632,8 @@ the row id.  `refs` is a map with these members:
 |---|---|
 | head | The head the row is at: the head a count is over ({{counted}}), the head an act is exercised at, or the head an end acts from ({{standing-end}}) |
 | further_heads | Further tips beside `head` |
-| prev | The predecessor in a signer's own series; on a content row, a content row its author signed in the same room |
-| further_prev | Further content rows of the same author in the same room, beside `prev` |
+| prev | The predecessor in a signer's own series; on a content row, a content row its author signed in the same room; on a later genesis bundle, its predecessor bundle, by object id |
+| further_prev | Further content rows of the same author in the same room, beside `prev`; on a genesis bundle that joins tips, the further predecessor bundles, by object id ({{objects}}) |
 | answers | The row this row answers: the proposal voted on or accepted, the window opened, the row replied to |
 | target | The row a `supersedes`, `withdraws` or `recants` row names; on a rotation record, the old key's record ({{rotation}}); the act a cut ends or the member a removal removes; and, on a halt's confirmation or resumption, that halt ({{halt}}) |
 | trusted_through | On a key revocation, the last rows of the key held good; on a row that ends a member's seat and on a `keeps` row, the member's newest content rows held good.  At most 64 |
@@ -851,11 +867,34 @@ Invalid.
   `revoked_after`, the reason carries the detail
   `rotation_after_revocation`.
 
+: Waiting is the answer for a key that is not yet shown to be a key
+  of `iss`: the statement is held and what it waits on is asked for
+  again.  Invalid is the answer for a key that the rows held show is
+  not one.
+
+After a revocation.
+: A statement whose `asserted_at` is at or after the `revoked_after`
+  of a revocation by its own key is Invalid, `kid_not_of_iss`, with
+  the detail `statement_after_revocation`.  A revocation without
+  `revoked_after` revokes all, so every statement of that key is
+  Invalid so.  Where several revocations of the key are held, the
+  least `revoked_after` decides, and a later revocation only ever
+  lowers it (CC 2.4.1.1).  A statement whose key is held, that no
+  held record of that key covers, and that is dated at or after that
+  key's own revocation, is not left Waiting at step 6 of {{verify}}.
+  It is Invalid so, since no record the verifier could be sent makes
+  it Valid.
+
+: This answer is read at the time of reading, over the revocations
+  held.  It is never a reason to refuse a row at admission: a
+  Substrate admits and holds the row, and a revocation that arrives
+  later changes the answer for a statement already held (CC 2.4.1.1).
+
 Bare keys.
 : A verifier that holds bare keys and no rows can show only the first
   way.  It holds no row that names another, so it can name nothing as
   missing.  For a statement whose `kid` is not the thumbprint inside
-  `iss`, its answer is Invalid, `kid_not_of_iss`.
+  `iss`, its answer is Invalid, `kid_not_of_iss` (CC 2.6.1.7).
 
 `kid_not_of_iss` is an answer over the rows held.  {{CC}} states that
 a contested rotation is `kid_not_of_iss` until a rotation names both,
@@ -887,6 +926,7 @@ they share.
 Verifying a statement gives one of three answers: Valid, Invalid with
 a reason, or Waiting on what it names as missing.  What is missing is
 a key at step 6 below, and a row or a statement of a row at step 8.
+A row read under its family can also wait on its target, at step 9.
 
 - A bad signature under a held key is Invalid, and that answer is
   final.  A structural fault is Invalid whatever keys are held.
@@ -922,21 +962,30 @@ A verifier proceeds in this order:
    Waiting on a chain link, a statement, the bundle in force or an
    occurrence that is not held; otherwise Invalid, `kid_not_of_iss`.
 9. Check `iss` against `author`, or against the party of a role the
-   family names ({{author}}).
+   family names ({{author}}).  For a `withdraws` or a `recants` row,
+   whose family is its target's ({{family}}), answer Waiting on the
+   target where that family's authorship turns on the target's
+   dimension and the target is not held.
 10. On Valid, apply the defaults of {{CC}} to absent members, at
     interpretation time only, and then the Consumer's own policy.
 11. Store or forward the statement as received.
 
-A failure at steps 1 to 5 or 7 to 9 is Invalid.  Steps 6 and 8 alone
-answer Waiting.  The reason is that of the first step that fails.
+A failure at steps 1 to 5 or 7 to 9 is Invalid.  Steps 6, 8 and 9
+alone answer Waiting, and step 9 only for a row read under its
+family.  The reason is that of the first step that fails.  One
+statement is not left Waiting at step 6: where its key is held, no
+held record covers its instant, and it is dated at or after that
+key's own revocation, verification goes on, and step 8 answers
+Invalid ({{key-of-iss}}).
 
 Step 6 is where a key's liveness at the statement's instant is read.
 A statement whose `asserted_at` no held record of its key covers is
-not Invalid.  It waits for a record that covers the instant, as a
-statement signed by a key not yet held waits for the key (CC
-2.4.1.1).  A renewal signed later can supply that record.  A verifier
-that holds bare keys reads no record, so it reads no instant at this
-step.
+not Invalid, whether that instant is before a record's `asserted_at`
+or at or after its `valid_until`.  It waits for a record that covers
+the instant, as a statement signed by a key not yet held waits for
+the key (CC 2.4.1.1).  A renewal signed later can supply that record.
+A verifier that holds bare keys reads no record, so it reads no
+instant at this step.
 
 A Waiting answer says what is missing.  The vectors of {{vectors}}
 write it as `waiting:`, the kind of thing missing and, in some files,
@@ -951,11 +1000,12 @@ what identifies it.
 | 8 | A statement that a held rotation record or occurrence lacks | `waiting:voice` |
 | 8 | An occurrence of `iss` that covers the statement's instant | `waiting:covering` |
 | 8 | The bundle in force | `waiting:bundle` |
+| 9 | The target of a `withdraws` or a `recants` row read under its family | `waiting:row:<row id>` |
 {: #tab-waiting title="Waiting answers"}
 
 `<kid>` is the thumbprint of the key that is missing, of the key
 whose statement is missing, or of the key that lacks a covering
-record.  `<row id>` is the row id of the record named.  Each is 64
+record.  `<row id>` is the row id of the record or the target named.  Each is 64
 lowercase hexadecimal digits.  `<instant>` is the statement's
 `asserted_at`, in decimal.  `voice` is the vectors' word for one
 signer's statement over a row.
@@ -965,16 +1015,13 @@ earlier key-of-issuer file writes `waiting:kid:<kid>` and
 `waiting:record:<row id>` in full.  The later key-of-issuer file
 writes every answer by its kind alone: `waiting:kid`,
 `waiting:voice`, `waiting:record`, `waiting:bundle`, and
-`waiting:covering` for a covering record.  So the last three answers
-of {{tab-waiting}} are known by kind only, and no file says how the
-missing statement, occurrence or bundle is identified.
+`waiting:covering` for a covering record.  So the three answers of
+step 8 after the first are known by kind only, and no file says how
+the missing statement, occurrence or bundle is identified.
 
-One further Waiting answer lies outside the eleven steps.  It arises
-when a row is read under its family.  A `withdraws` or a `recants`
-row takes the family of its target ({{family}}).  Where that family's
-authorship turns on the target's dimension and the target is not
-held, the reading waits on the target, as a row waits for the rows it
-names ({{refs}}).  The vectors write it `waiting:row:<row id>`.
+The Waiting answer of step 9 arises only when a row is read under its
+family.  It waits on the target as a row waits for the rows it names
+({{refs}}).  The vectors write it `waiting:row:<row id>`.
 
 # Other Signed Objects and Receipts {#objects}
 
@@ -987,8 +1034,15 @@ from one closed list: `ceg-genesis-bundle/2`,
 `ceg-revocation-snapshot/2` and `ceg-boot-manifest/2`.  A verifier
 MUST refuse any other `typ`.  The protected header carries exactly
 `alg`, `kid`, the CWT claims and `typ`, with no `cty`.  Its CWT
-claims are `iss`, the edition claim, and `iat` where the object
-states an instant.
+claims are closed: `iss`, the edition claim, `iat` where the object
+states an instant, and an optional `sub`, a text string.
+
+A genesis bundle's statement carries `sub`, which MUST equal the
+payload's `family_key_id`, and a verifier refuses one whose `sub`
+differs (CC 2.6.1.11).  A revocation snapshot SHOULD carry `sub`, its
+author's identity reference.  A boot manifest SHOULD carry `sub`,
+`build:` followed by the build's target.  A verifier checks `sub` on
+a genesis bundle only.
 
 Such an object is named by its object id: SHA-256 over the
 deterministic encoding of `["CEG-object/2", typ, author, payload]`.
@@ -1030,6 +1084,28 @@ statement under the holder's recovery key.  That statement counts
 only where the predecessor's recovery commitment for the holder
 matches.  Two later bundles that count on one predecessor are a fork,
 and a reader reports it.
+
+A later bundle MAY carry `further_prev`, a set of at least one
+object reference, beside `prev` and never without it.  Such a bundle
+is a join of tips.  `prev` names the predecessor of greatest
+`version`, and among equals the one whose object id is least
+bytewise; otherwise the bundle is Invalid, `version_prev_mismatch`.
+Its `version` is one greater than the greatest `version` among the
+predecessors it names.  All the predecessors it names carry one
+`family_key_id`.  A join waits on a predecessor it names that is not
+held, and concludes nothing, `genesis_bundle_prev_not_valid`, on one
+that is held and not Valid.  A join that names a predecessor in the
+lineage past of another predecessor it names is Invalid,
+`further_prev_not_newest`.
+
+A join counts when, for each predecessor it names, a strict majority
+of that predecessor's live holders have valid statements over it,
+each under the key that predecessor seats it at.  A holder that one
+branch rotated therefore signs under each of its keys to count on
+both.  A join inherits the union of its branches: a key retired or
+left, or a recovery commitment spent, on any branch stays so, and a
+join revives nothing.  A recovery carries no `further_prev`, and one
+that does is Invalid, `recovery_changes_other_seat` (CC 2.6.1.11).
 
 A reader's anchor is what it was built or configured to trust: the
 object id of one first bundle, or the set of its holders'
@@ -1094,7 +1170,10 @@ A receipt is a COSE Receipt {{RFC9942}} over the SHA-256 tree of
 Service keeps its own append-only log, registers a Signed Statement
 in it as one leaf, and issues a Receipt for that leaf under its own
 key.  The Receipt states the service's identity, the subject of the
-registered statement and the service's own instant of issue.  No
+registered statement and the service's own instant of issue.  That
+instant is the CWT claim `iat` in the Receipt's protected header, and
+it is REQUIRED.  A Receipt without one is refused,
+`receipt_no_instant`, and is not held (CC 2.6.1.11).  No
 service signs over another party's root.  A stream's receipts cover
 batches, never single chunks (CC 2.6.1.11, CC 5.3.1).
 
@@ -1232,6 +1311,7 @@ of {{vectors}} carry the same strings.
 | 6 | The signer's key record is not itself Invalid | `key_not_valid` |
 | 7 | The composite signature verifies | `bad_signature` |
 | 8 | `kid`'s key is a key of `iss` ({{key-of-iss}}) | `kid_not_of_iss` |
+| 8 | The statement is dated before the `revoked_after` of its key's own revocation, where one is held ({{key-of-iss}}) | `kid_not_of_iss`, with the detail `statement_after_revocation` |
 | 9 | Whether the family is authored or counted can be read | `authorship_undetermined` |
 | 9 | `author` is present on an authored family and absent on a counted one | `author_column` |
 | 9 | `iss` is the author or fills a role the family names | `iss_not_in_role` |
@@ -1239,7 +1319,10 @@ of {{vectors}} carry the same strings.
 | 9 | A row supplied as the target of a `withdraws` or a `recants` is the row `refs.target` names | `target_mismatch` |
 {: #tab-verify title="Verification checks and their reasons"}
 
-Steps 6 and 8 also answer Waiting, as {{tab-waiting}} lists.
+Steps 6, 8 and 9 also answer Waiting, as {{tab-waiting}} lists.  The
+detail `statement_after_revocation` is a verdict read at the time of
+reading; a Substrate admits a row whose statement has it, and holds
+it ({{key-of-iss}}).
 
 ## How a Reason Is Written {#reason-names}
 
@@ -1352,14 +1435,17 @@ fold concludes from several rows has its own names, such as those of
 {{tab-verify}} are those the verifier's vectors carry at the commit
 {{vectors}} pins, with three that no row statement vector carries:
 `kid_mismatch`, and `edition2_payload_invalid` and
-`key_record_bad_attestation_evidence`, which {{CC}} names.
+`key_record_bad_attestation_evidence`, which {{CC}} names.  No vector
+carries the detail `statement_after_revocation`.
 
 {{CC}} names in its own text `kid_not_of_iss`,
 `key_record_out_of_window`, `valid_until_not_after_asserted_at`,
 `body_number_unrepresentable`, `edition2_payload_invalid`,
-`key_record_bad_pq_custody`, `key_record_bad_attestation_evidence`
-and the tokens of {{tab-admit}}.  It states the remaining checks
-without a name, and it does not state the rule for `<member>` above.
+`key_record_bad_pq_custody`, `key_record_bad_attestation_evidence`,
+`malformed:<member>`, `set_order:<member>` and the tokens of
+{{tab-admit}}.  It states the rule for `<member>` above and the three
+faults of {{tab-both}} (CC 2.6.1.8).  It states the remaining checks
+without a name.
 The HTTP error codes of {{CC}}'s write path are transport status and
 are not reasons of this document.  A refusal for size is
 `envelope_too_large` on every write path, and over HTTP it is carried
@@ -1480,7 +1566,9 @@ can tell it from an honest earlier act, and no rule tries.
 A key's revocation is read differently, by signed instant: a
 statement by a revoked key stands where its `asserted_at` precedes
 the revocation's `revoked_after`, and a revocation without that
-member revokes all (CC 2.4.1.1).
+member revokes all (CC 2.4.1.1).  A statement that does not stand so
+is Invalid, `kid_not_of_iss`, with the detail
+`statement_after_revocation` ({{key-of-iss}}).
 
 # The Safety Model the Rows Carry {#safety}
 
@@ -1727,6 +1815,40 @@ Statement identifier.
   with an empty `external_aad`, and is a different digest from one
   over the `Sig_structure` or over the whole COSE_Sign1.
 
+## A Profile of Payloads About Artifacts {#tmif}
+
+{{I-D.laurie-scitt-tmif-profile}} is a SCITT profile that defines
+payloads about artifacts and systems: provenance and disclosure,
+rebuild and replay, audit, and composite release manifests.  This
+document defines the statement: its header, its encoding, its names,
+its signature and its admission checks.  The two relate at four
+points.
+
+References between statements.
+: That profile cross-references statements by the CWT `cti` claim.
+  This document uses the statement id, a digest of the protected
+  header and the payload ({{names}}), so a reference commits to the
+  bytes it names.
+
+Witnesses.
+: That profile adds a Witness that cosigns a Transparency Service's
+  checkpoints, and asks for a quorum of Witnesses.  This document asks
+  for Receipts from a strict majority of independent services, each
+  an ordinary {{RFC9942}} Receipt from that service's own log
+  ({{heads}}).
+
+Chaining.
+: That profile chains statements by `supersedes-cti`.  Here a
+  `supersedes` row names its target by row id, in `refs.target`
+  ({{refs}}), and a registered head is one for each position
+  ({{heads}}).
+
+The protected header.
+: That profile carries `cti` among the CWT claims of every statement.
+  A row's protected header carries exactly seven members, and `cti`
+  is not among them ({{object}}).  A row is therefore not a statement
+  of that profile, and need not be.
+
 ## Registering a Head {#loghead}
 
 Revision -03 of this document proposed that the signer of a log's
@@ -1782,32 +1904,62 @@ Note to the RFC Editor: please remove this section before publication.
   its table of open encodings (CC 2.6.1.12).
 
 - {{CC}} names only some of the reasons of {{admission}} in its own
-  text ({{tokens}} says which), and it does not state the rule by
-  which a reason names a member ({{reason-names}}).  It is to adopt
-  both as written here.
-
-- {{CC}} lists two vector files at versions that predate its own
-  text, and this document pins their successors ({{vectors}}).
+  text ({{tokens}} says which).  It is to adopt the complete list of
+  {{tab-verify}}, {{tab-waiting}} and {{tab-admit}} as written here.
 
 - {{CC}} states its verification order with Waiting at steps 6 and 8
-  alone.  A `withdraws` or a `recants` row read under its family can
-  also wait on its target ({{verify}}), and {{CC}} gives that reading
-  no step.
+  alone.  This document gives the reading of a `withdraws` or a
+  `recants` row under its family a Waiting answer at step 9
+  ({{verify}}), and {{CC}} is to adopt that step.
 
-- {{CC}} does not state the row type of a rotation record, the
-  answer of a verifier that holds bare keys, the `iss` of the bound
-  key's statement over an occurrence, or the answer for a statement
-  dated at or after its key's own revocation.  For the first three
-  this document gives what the pinned vectors carry ({{key-of-iss}},
-  {{vectors}}).  For the fourth it gives only the rule of {{CC}}
-  ({{standing-end}}), and no vector carries a reason.
+- {{CC}} states that a statement dated at or after its key's own
+  `revoked_after` does not stand, read at the time of reading (CC
+  2.4.1.1).  It names no reason for it, and it does not state that
+  such a statement is Invalid where no held record covers its instant.
+  {{CC}} is to adopt the answer of {{key-of-iss}}: `kid_not_of_iss`,
+  with the detail `statement_after_revocation`, never an admission
+  refusal.  It is also to adopt the sentence of {{key-of-iss}} that a
+  key not yet shown to be a key of `iss` is held and asked for again.
+
+- {{CC}} does not state the row type of a rotation record, or the
+  `iss` of the bound key's statement over an occurrence.  This
+  document gives what the pinned vectors carry ({{key-of-iss}},
+  {{vectors}}).
+
+- {{CC}} states that a genesis bundle's statement carries `sub`.  It
+  does not state that a revocation snapshot and a boot manifest
+  SHOULD carry one, or that a verifier checks `sub` on a genesis
+  bundle only ({{objects}}); it is to adopt both.  It names no reason
+  for a genesis bundle whose `sub` differs from its `family_key_id`.
+
+- {{CC}} states that a Receipt carries its instant of issue as `iat`
+  (CC 2.6.1.11), and not where.  This document places it in the CWT
+  claims of the Receipt's protected header ({{receipts}}), and {{CC}}
+  is to adopt that.  The schema of {{cddl}} types a Receipt's
+  protected header only as a byte string.
 
 - No row statement vector carries the detail
-  `rotation_after_revocation`, a role of `also` other than `ack` and
+  `rotation_after_revocation`, the detail
+  `statement_after_revocation`, a role of `also` other than `ack` and
   `cites`, or a pair of statements that differ only in the
   unprotected header.  Such a pair
   is proposed for the next row statements file;
   {{kat-statement-id}} states what it shows.
+
+- A third trust relation, `trust:registers:v1`, and a reference from
+  a statement to a companion signed under an algorithm that a
+  Transparency Service accepts, are proposed for this document.  They
+  wait on the SCITT design team, which is to see a Receipt and settle
+  whether a companion is placed in the protected header or in the
+  payload.
+
+- A draft of the SCITT design team on statement references may name
+  the CEG statement id ({{names}}) as a scheme, with its known answer
+  ({{kat-statement-id}}).  This document tracks that draft.
+
+- A genesis bundle's charter may come to name the signature suites in
+  force, so that a suite is added or retired by a later bundle.  That
+  rule waits on its model in {{CC}}, and this document states none.
 
 - Known-answer vectors of the revocation snapshot and the boot
   manifest are not yet published.
@@ -1837,7 +1989,7 @@ CIRISPersist:
 No second, independent implementation of the full signing and
 admission path exists yet.  A reader working from the text of
 revision -03 alone has run the known-answer cases of a statement, a
-key record's payload, a value and an object, and this revision
+key record's payload, a value and an object, and revision -04
 answers what that run found ({{vectors}}).
 
 # Security Considerations
@@ -2098,9 +2250,10 @@ One case of the row statements file has two faults.
 faulty references under `refs.also`, and its reason names `also`,
 which comes first in the encoding of `refs`.
 
-{{CC}} lists the row statements file at its third version and the
-key-of-issuer file at its first alone, both at the tag v23.3.0 (CC
-2.6.5).  Revision -03 of this document pinned those.  The third
+{{CC}} lists the fourth row statements file and the third
+key-of-issuer file at the tag v23.4.1, each with its digest, beside
+the first key-of-issuer file at v23.3.0 (CC 2.6.5).  Revision -03 of
+this document pinned the third row statements file.  The third
 version of the row statements file predates the rule that each key
 signs its own record, and the end rule of step 4.  The fourth differs from it in three places: its
 directory cases are read by a key's own statement over its record
@@ -2201,6 +2354,58 @@ Ed25519 and an ML-DSA-65 signature.  Revision -00 of this document
 described it.  {{CC}} keeps it as an annex (CC 8.11).  No node of the
 current edition reads it, and no row of the current form names an
 object of it.
+
+# Changes since draft-moore-scitt-ciris-ceg-04
+{:numbered="false"}
+
+Note to the RFC Editor: please remove this section before publication.
+
+This revision settles the verification answers that -04 listed as
+open, adds rules of {{CC}} for the other signed objects and for
+receipts, and relates this document to another SCITT profile.
+
+Verification:
+
+- A statement dated at or after the `revoked_after` of its key's own
+  revocation is Invalid, `kid_not_of_iss`, with the detail
+  `statement_after_revocation`.  The answer is read at the time of
+  reading and is never an admission refusal.  Where the statement's
+  key is held and no held record covers its instant, it is Invalid
+  and not Waiting ({{key-of-iss}}, {{verify}}).
+- A statement outside every held record of its key waits, at either
+  end of the record ({{verify}}).  A key not yet shown to be a key of
+  `iss` is held and asked for again; one that the rows held show is
+  not one is Invalid ({{key-of-iss}}).
+- The Waiting answer of a `withdraws` or a `recants` row read under
+  its family is step 9, and {{tab-waiting}} lists it ({{verify}}).
+- The list of reasons gains the detail `statement_after_revocation`,
+  and {{tokens}} says which reasons {{CC}} names, the rule for
+  `<member>` among them.
+
+Other signed objects and receipts:
+
+- A later genesis bundle may join tips by `further_prev`, and the
+  join's rules are stated ({{objects}}, {{refs}}).
+- The CWT claims of an object that is not a row are closed and
+  include an optional `sub`.  A genesis bundle's `sub` equals its
+  `family_key_id`; a revocation snapshot and a boot manifest SHOULD
+  carry one ({{objects}}).
+- A Receipt's `iat` is REQUIRED, and a Receipt without one is
+  refused, `receipt_no_instant` ({{receipts}}).
+
+Relationship to SCITT:
+
+- A subsection relates this document to
+  {{I-D.laurie-scitt-tmif-profile}} ({{tmif}}).
+
+Open issues and the submission:
+
+- The open issues are restated: those above are closed, and the
+  proposals for a third trust relation, a companion reference, the
+  statement-references scheme and the suites in force are listed
+  ({{open}}).
+- {{CC}} lists the vector files this document pins ({{vectors}}).
+- The XML is RFCXML v3 throughout.
 
 # Changes since draft-moore-scitt-ciris-ceg-03
 {:numbered="false"}
