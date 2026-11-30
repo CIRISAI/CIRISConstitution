@@ -2132,3 +2132,8 @@ State at this entry: `kernel-v0.5.0` tagged (7c83fd7); `v1.0-rc23-pre2` (13e13bf
 - Root lane: holder-key revocation source = key's OWN key:revocation; bound = bundle in refs.trusted_through (none = revoke all); stricter-of-two vs revoked_after until T8 (viii) text fixed. Grant statements: first-held split (held before reader took a newer bundle = issuance; after = later voice, resolution only). Grant voice by a revoked key counts only if grant row is named held-good or in the past of one (0.5.x); interim: store presents no grant voice by a revoked key.
 - Regime = charter without recovery_commitments (text already says, CC 3.2). `key:revocation` has NO payload table in the schema: write one at rc23 (no dimension).
 - For Eric (unanswered): Persist host-method removal blanket; release election slice; minors hold (Kernel fn vs lift no-fold); Edge 46 "fully wired" meaning; rc23 go.
+
+### Backlog added during the 62/47 emergency (2026-11-29 evening; ship without, gate in the client)
+- Device-join request as a ROW at one named key's audience (zero opaque messages): family, door for an unbound signer, fields requesting key / target device key / display-code hash / expiry. Day one ships the opaque kind 0x0000_0002 of CC 3.2 as written.
+- Election slice (A-11, A-12, names): lane started and stopped; worktree branch worktree-agent-ae45912909fdba77e may hold partial edits, unverified.
+- Holon frame declaration vendored by hash at v1.0-rc23-pre3 (pending Holon freeze).
