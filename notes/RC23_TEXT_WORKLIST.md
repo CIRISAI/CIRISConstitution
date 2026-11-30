@@ -2235,3 +2235,12 @@ Gaps in CC 5.4.6 and CC 3.1.4, no form given, not ruled:
 - frames for forward acknowledgement, route request answer and self-addressed probe (item 4, availability).
 
 Corrected to Edge: a serve seat is dealt into the layers and forwarded through like any relay; "last resort" is the guard position only.
+
+### The tier's layer deal and guard, before the tier is first enabled (30 Nov)
+
+- `formal/onion_layers` checks the retired steward-capped deal (its own head says so). Owed: a model of the per-sender bound of CC 5.4.6 item 4. Edge 47.0 ships the capped deal as a named limit; the uncapped deal lands in one release for all nodes with the new model.
+- Guard gaps in CC 5.4.6 item 4: how the two guards serve one packet; the store read for "outside any room the route serves"; what "answers" means for keeping a guard. A contact guard is the sender's choice and is not dealt; it carries a hop key and no opt-out marker (derived).
+
+### Relay for others on the first-run card (answered to Server, 30 Nov; derived)
+
+Relay is independent of the shaping position: shown and on by default at off, offering and shaped-only (a shaped-only node forwards no unshaped traffic). With announce off it is shown and on, carrying for consented contacts only, never placed in the tier and never referred. Absent in anonymous mode; on a serve seat a fact, not a choice. Owed: one sentence each in CC 5.4.6.
