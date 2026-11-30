@@ -2202,3 +2202,7 @@ Answered by quotation from CC 5.4.3, 5.4.6, 4.5.13 and 1.13.3. Text owed after t
 
 - CC 5.4.6 item 1: selecting the mode while the tier is unavailable is refused; no anonymous identity is created and no ordinary identity is substituted. Served string: "The mesh is not large enough for anonymous mode yet". Tokens: `onion_tier_unavailable_floor`, or `onion_tier_unavailable_liveness` where the floor holds; counts per layer shown.
 - A claim row beside `CLM-large-file-not-shaped`.
+
+### Kernel 0.5.6 named limit: genesis-pair eviction ends the key's routes under any identity (30 Nov)
+
+Accepted for 0.5.6. The text (CC 3.3.6.4) scopes the eviction to the pair (fedID, fedID); the crate has no identity on a route binding and fails closed. Owed after the wave in the Kernel: an identity accessor on the route row and the exact rule. The never-returns bar is on the pair alone; a seat under another identity may be added again by that identity's door. No text change.
