@@ -2,10 +2,13 @@
 SigChurn	SigChurn_lineage	closes
 SigChurn	SigChurn_rows	closes
 SigChurn	SigChurn_identity	closes
+SigChurn	SigChurn_reattest	closes
 SigChurn	SigChurn_lineage_abstract	closes
 SigChurn	SigChurn_rows_abstract	closes
 SigChurn	SigChurn_identity_abstract	closes
 SigChurn	SigChurn_coerce1	closes
+SigChurn	SigChurn_upgrade	closes
+SigChurn	SigChurn_behind	closes
 SigChurn	SigChurn_designed_rows	Inv_NoForgedCounts
 SigChurn	SigChurn_designed_lineage	Inv_NoCapture
 SigChurn	SigChurn_noackclock	Inv_NoForgedCounts

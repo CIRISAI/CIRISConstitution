@@ -52,7 +52,10 @@
 EXTENDS Naturals, FiniteSets, Sequences
 
 CONSTANTS OldSch, NewSch, Breakable, Holders, M, Coerced, MaxBundles, MaxForged, Upgradable,
+          Readers,      \* {"r1", "r2"}, or one of them where the property needs no trust between readers
           ActiveSlots,  \* the row slots a configuration lets exist (each property needs only some)
+          InitBroken,   \* the schemes already broken at the start (the weak scheme that prompts the rotation)
+          InitKnown,    \* the suites every reader's software implements at the start
           AckClock, RetCites, RetireNeedsKept, CompositeRule,
           RetiredCountsInBundles, \* bundle statements under a retired suite count anywhere
           RetireUnrotated,        \* the retirement may come before the holders' keys rotate
@@ -70,7 +73,7 @@ ASSUME 2 * M > Cardinality(Holders) /\ M <= Cardinality(Holders)
 
 Algs == {"old", "new"}
 Sch(a) == IF a = "old" THEN OldSch ELSE NewSch
-R == {"r1", "r2"}
+R == Readers
 Trust(r) == IF r = "r2" THEN {"t1"} ELSE {}
 OldRows == {"uA", "uRot", "halt", "fA", "fRot"}
 Slots == OldRows \cup {"uB", "uRe", "tRe", "xRe", "xCite"}
@@ -313,9 +316,9 @@ Upgrade(r) ==
 Init == /\ bun = << [prev |-> 0, charter |-> {"old"}, seat |-> [h \in Holders |-> "old"],
                      rec |-> [h \in Holders |-> "old"], kind |-> "genesis", valg |-> [h \in Holders |-> "none"],
                      forged |-> FALSE, retires |-> FALSE, cites |-> {}, at |-> 0, role |-> "genesis"] >>
-        /\ made = {} /\ at = [s \in Slots |-> 0] /\ treNames = {} /\ broken = {} /\ now = 0
+        /\ made = {} /\ at = [s \in Slots |-> 0] /\ treNames = {} /\ broken = InitBroken /\ now = 0
         /\ held = [r \in R |-> {}] /\ hb = [r \in R |-> {1}]
-        /\ ackAt = [r \in R |-> [s \in Slots |-> NoAck]] /\ known = [r \in R |-> {"old"}]
+        /\ ackAt = [r \in R |-> [s \in Slots |-> NoAck]] /\ known = [r \in R |-> InitKnown]
         /\ unver = [r \in R |-> {}] /\ lastAct = "init"
 
 Next == \/ Add \/ Rot \/ Retire
@@ -335,8 +338,10 @@ AfterRet(f) == f \in made /\ HR # 0 /\ at[f] >= bun[HR].at
 Inv_NoForgedCounts == \A r \in R : HoldsRet(r) => \A f \in Forged : AfterRet(f) => ~Counts(r, f)
 
 \* 2. An honest old-suite row in an anchored past keeps counting after the retirement.
+\*    The anchor here is the rule's own (the retiring bundle's past and the reader's acknowledgement),
+\*    computed apart from the reader's code, so a reader that drops anchors is caught.
 Inv_HonestKept == \A r \in R : HoldsRet(r) =>
-  \A id \in {"uA", "uRot", "halt"} : (id \in held[r] /\ id \in Anc(r)) => Counts(r, id)
+  \A id \in {"uA", "uRot", "halt"} : (id \in held[r] /\ id \in Cl(BundleAnc(r) \cup Acked(r))) => Counts(r, id)
 
 \* 3. Adding a suite (the add bundle, its delivery, a reader's upgrade) changes no held row's verdict.
 AddStep == lastAct' \in {"add", "deliverAdd", "upgrade"}
