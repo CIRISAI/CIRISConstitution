@@ -2442,3 +2442,7 @@ Left open by the text lane, for the cut:
 - Drafts stay frozen at pre9. Only the erasable-members section lacks the new refusal name; that is a -06 item.
 - Asked Kernel whether 0.6.4 planes a large file's ROW unshaped (it must not).
 - Model fix 1da8cbd on `rc23-suites-fix` awaits its full run before merge.
+
+## Edge tiers model revision (2026-12-01)
+
+Edge commit 8cd839c2f302c9974e835e70c615d97aa746405e, FSD/TRANSPORT_TIERS_MODEL.md sha256 ed96da66619be97a25e58d00af0b0d135e7821024f1e2c3a571e699a1b1ee94d, not yet pushed. Vendor it when Edge confirms the pushed hash, with the wire-forms document. In the same change fix CC 5.4.3's informative timings to the model's: seat mean 0.64 s (text has 0.6), phone-cellular p95 87.54 s (text has 87.6). A full cell carries 1,392 bytes of a row, not 1,396; check the Parts for 1,396. Kernel 0.6.7 pins pre10 and splits `plane` (rows) from `plane_bytes` (fetch).
