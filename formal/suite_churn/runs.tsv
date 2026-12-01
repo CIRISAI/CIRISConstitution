@@ -1,27 +1,28 @@
 # spec	configuration	expected (closes, or the property TLC must report violated)
-# round three: key standing (3 logs, Q 2, one withholding, one equivocating; 3 persons; 7 changers)
-KeyStand	KeyStand_commit	closes
-KeyStand	KeyStand_quorum_safe	closes
-KeyStand	KeyStand_quorum_equiv	closes
-KeyStand	KeyStand_rotonly	Inv_NoTakeoverRotatedFirst
-KeyStand	KeyStand_onelog_withhold	Inv_NoTakeover
-KeyStand	KeyStand_onelog_lockout	Inv_RotatedKept
-KeyStand	KeyStand_quorum_dormant	Inv_NoTakeover
-KeyStand	KeyStand_quorum_lockout	Inv_RotatedKept
-KeyStand	KeyStand_quorum_late	Inv_LateKept
-KeyStand	KeyStand_quorum_thief	Inv_NoTakeoverRotatedFirst
-KeyStand	KeyStand_quorum_safe2	closes
-KeyStand	KeyStand_anylogfirst	Inv_NoTakeoverRotatedFirst
-KeyStand	KeyStand_noequivvoid	Inv_RotatedKept
-KeyStand	KeyStand_commit_vacuity	Inv_NoTakeover
-KeyStand	KeyStand_withhold_live	Inv_QKept
-KeyStand	KeyStand_countfork_live	closes
-KeyStand	KeyStand_countfork_equiv	closes
-KeyStand	KeyStand_countfork_safe2	Inv_NoTakeoverRotatedFirst
-KeyStand	KeyStand_nonatomic_q	closes
-KeyStand	KeyStand_nonatomic_forkrule	Inv_QKept
-KeyStand	KeyStand_nonatomic_before	Inv_NoTakeoverRotatedFirst
-KeyStand	KeyStand_commit_noimmunity	Inv_LateKept
+# round five: key standing, the uncommitted tier (voids end, never enable; evidence as a step)
+KeyStand	KS5_void_race	Inv_VoidWorks
+KeyStand	KS5_void_removes	closes
+KeyStand	KS5_void_removes_w1e1_safe	closes
+KeyStand	KS5_void_w1e1_works	Inv_VoidWorks
+KeyStand	KS5_void_removes_n5	closes
+KeyStand	KS5_enables	Inv_QNoTakeover
+KeyStand	KS5_w_forgedvoid	W_ForgedVoidEnds
+KeyStand	KS5_qkept	closes
+KeyStand	KS5_thief_removes	closes
+KeyStand	KS5_thief_recovery	Inv_RecoveryRotates
+KeyStand	KS5_thief_enables	closes
+KeyStand	KS5_forkrule_w1	Inv_QKept
+KeyStand	KS5_count_w1	closes
+KeyStand	KS5_count_w1e1_safe	closes
+KeyStand	KS5_count_w1e1_kept	Inv_QKept
+KeyStand	KS5_nonatomic	closes
+KeyStand	KS5_dormant	Inv_NoTakeover
+KeyStand	KS5_rotonly	Inv_QNoTakeover
+KeyStand	KS5_onelog_withhold	Inv_NoTakeover
+KeyStand	KS5_evid_n3q2	Inv_QNoTakeover
+KeyStand	KS5_evid_n5q3	Inv_QNoTakeover
+KeyStand	KS5_evid_n5q4	closes
+KeyStand	KS5_evid_n3q3	closes
 # round three: the lineage with forged joins (4 forged, 8 bundles, 3 readers), an eviction sibling, receipt-quorum selection
 LineChurn	LineChurn3_evict	closes
 LineChurn	LineChurn3_firstarrival	Inv_AckedHonest

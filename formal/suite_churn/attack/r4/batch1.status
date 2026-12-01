@@ -1,0 +1,14 @@
+CF_n3_w1e1 done 04:13:35
+CF_n3_w1e1_nodeliver done 04:13:36
+CF_n5q3_w1e1 done 04:13:37
+CF_n5q3_w1e2_kept done 04:13:38
+CF_n5q3_w1e2_safe done 04:13:39
+CF_n5q3_w2e1_safe done 04:13:41
+CF_n5q3_w2e1_nodeliver done 04:13:42
+CF_n4q2_w2 done 04:13:43
+CF_n4q2_w2_safe done 04:13:44
+CF_n4q3_w1 done 04:13:45
+CF_n3_thief done 04:13:46
+CF_n5q3_nonatomic_w1e1 done 04:13:48
+CF_n5q3_nonatomic done 04:13:49
+CF_n5q3_allrows_w1 STOPPED by me at 14.2M distinct, 9.7M queued, no violation

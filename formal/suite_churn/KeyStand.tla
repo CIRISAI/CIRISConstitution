@@ -1,97 +1,104 @@
 ------------------------------ MODULE KeyStand ------------------------------
-(* Who a person's key is after a signature-suite retirement, round three: standing-changer rows of every
-   kind, several logs with a receipt quorum, an equivocating log and a withholding log, a dormant person,
-   a thief, and a successor commitment on the person's key record.
+(* Who a person's key is after a signature-suite retirement: the uncommitted (quorum) tier. Round five.
+   The committed tier is the kernel's KeyCommit (attack/r3) and KeyCommit2 (attack/r4); this spec no
+   longer carries a commit branch (round three showed it vacuous).
 
-   Persons. U1 holds two old-suite keys, u10 and u12, on one self roster; it may rotate u10 -> u11 (rot1).
-   U2 rotates u20 -> u21 (rot2). U3 is dormant: it never rotates before the retirement. A thief may steal
-   u10 before the break and rotate it to its own key (tRot).
+   Persons. U1 holds two old-suite keys, u10 and u12, on one self roster. U2 rotates u20 -> u21. U3 is
+   dormant. A thief may steal u10 before the break.
 
-   The standing-changers (all signed under the old suite), indexed by the key whose standing they change:
-     rot1, rot2  honest rotations              tRot   the thief's rotation of u10 (before the break)
-     fRot1       a rotation u10 -> x forged after the break
-     fRot3       a rotation of U3's key u30 forged after the break
-     fVoid       a void of rot1 forged under u12 after the break (it restores u10)
-     fRev1       a revocation of u10 forged after the break
+   Rows, all signed under the old suite, indexed by the key whose standing they change. A rotation names
+   nothing (generation 0) or names a void it follows (generation 1). A void names the rotation it ends.
+     rot1, rot2   honest rotations (generation 0)          tRot   the thief's rotation of u10, before the break
+     hVoid        U1's own void of rot1 (under u12)         hVoidT U1's void of the thief's rotation (under u12)
+     rot1n        U1's re-rotation, naming hVoidT (generation 1)
+     fRot1        a rotation u10 -> x forged after the break
+     fRot3        a rotation of the dormant U3's key forged after the break
+     fVoid        a void of rot1 forged under u12 after the break
+     fRotN        a rotation forged after the break, naming fVoid (generation 1)
+     fRev1        a revocation of u10 forged after the break
 
    Logs. Each log takes registrations in order while it is open. An honest registrant submits to every log
    and holds a receipt, with its position, from each log that accepts. A log in Withhold may refuse any
-   registration. A log in Equiv accepts as an honest log does, then shows the retirement a checkpoint that
-   drops honest entries or shows a forged entry first. Its checkpoint is void where it contradicts an
-   honest receipt. The retirement cites every log. Rows made after the retirement are registered nowhere.
+   registration. A log in Equiv accepts, then shows the retirement a checkpoint that drops honest entries
+   or shows a forged entry first. Its checkpoint is void where it contradicts an honest receipt, once the
+   receipt (the evidence) reaches the reader; with EvidenceStep the evidence arrives by its own step after
+   the retirement, and the reader's evaluation is checked before and after it.
 
-   The reader evaluates standing after the retirement, holding every row and every proof.
-
-   Rule = "quorum" (the kernel's proposal): a changer stands only where it is in at least Q non-void cited
-   checkpoints, first for its key in each that holds it, and no other changer of its key is first in any
-   non-void checkpoint; changers first in different logs are a fork and none stands.
-   Rule = "commit": a person's key record carries a commitment to its successor key; a rotation of a
-   retired-suite key stands only where it reveals that successor, and nothing signed under a retired-suite
-   key ends such a rotation, in its past or not. The logs decide nothing about standing.
-   Plants: RotOnly (round two: the first-rule orders rotations only; a void or revocation counts by
-   inclusion in one checkpoint and removes what it names from the order), AnyLogFirst (no fork rule),
-   NoEquivVoid, NoImmunity (under commit, a retired-suite revocation in the rotation's past stops it). *)
+   The count rule: among generation-0 rotations of a key, a rotation wins where it is first in at least Q
+   live checkpoints and no rival is first in Q (Q > n/2 is assumed).
+   VoidRule = "removes" (the round-five rule): a void is not in the race; it ends the winner it names when
+   it is in at least Q live checkpoints (a revocation of the key ends the winner whatever it is), and
+   nothing takes the ended rotation's place. VoidRule = "race" (round four): voids race with rotations,
+   first wins (F-Q). VoidRule = "enables" (plant): an ended winner's place goes to the generation-1 rotation
+   that wins among those naming the void.
+   Plants: RotOnly (round two), AnyLogFirst, NoEquivVoid, CountFork FALSE (the fork clause). *)
 EXTENDS Naturals, FiniteSets
 
-CONSTANTS Logs, Q, Withhold, Equiv, Rule, ThiefCase, RotOnly, AnyLogFirst, NoEquivVoid, NoImmunity,
-          ActiveRows,  \* the rows a configuration lets exist (each property needs only some)
-          AdvReveals,  \* vacuity check: the adversary can reveal U1's committed successor
-          CountFork,   \* the fork clause counts: a rival forks only where it is first in at least Q live logs
-          NonAtomic    \* an honest row reaches the logs one at a time, before or after the break
+CONSTANTS Logs, Q, Withhold, Equiv, ThiefCase, RotOnly, AnyLogFirst, NoEquivVoid,
+          ActiveRows,   \* the rows a configuration lets exist (each property needs only some)
+          CountFork,    \* the count rule (FALSE: the fork clause of round three)
+          NonAtomic,    \* an honest row reaches the logs one at a time, before or after the break
+          VoidRule,     \* "removes" | "race" | "enables"
+          EvidenceStep  \* the equivocation evidence reaches the reader by a step after the retirement
+
+ASSUME Q * 2 > Cardinality(Logs) /\ Q <= Cardinality(Logs)
 
 Keys == {"u10", "u20", "u30"}
-KeyOf(id) == CASE id \in {"rot1", "fRot1", "fVoid", "fRev1", "tRot"} -> "u10"
-               [] id = "rot2" -> "u20"
-               [] OTHER -> "u30"
-HonestRows == {"rot1", "rot2"}
-ForgedRows == {"fRot1", "fRot3", "fVoid", "fRev1"}
+KeyOf(id) == CASE id = "rot2" -> "u20"
+               [] id = "fRot3" -> "u30"
+               [] OTHER -> "u10"
+HonestRows == {"rot1", "rot2", "hVoid", "hVoidT", "rot1n"}
+ForgedRows == {"fRot1", "fRot3", "fVoid", "fRotN", "fRev1"}
 Rows == HonestRows \cup ForgedRows \cup {"tRot"}
-Rotations == {"rot1", "rot2", "fRot1", "fRot3", "tRot"}
-\* Under Rule = "commit" this set is an ASSUMPTION, not a mechanism: only the person holds the committed
-\* successor key. The round-three check AdvReveals gives the adversary the successor of u10 too; the
-\* invariants below are stated over HonestRows, so that plant fails them. KeyCommit.tla (the kernel's,
-\* attack/r3) replaces the assumption with records, commitments and binding.
-Reveals == IF AdvReveals THEN {"rot1", "rot2", "fRot1"} ELSE {"rot1", "rot2"}
-Ends == {"fVoid", "fRev1"}
+Gen0 == {"rot1", "rot2", "fRot1", "fRot3", "tRot"}
+Gen1 == {"rot1n", "fRotN"}
+Rotations == Gen0 \cup Gen1
+HonestRotations == {"rot1", "rot2", "rot1n"}
+Voids == {"hVoid", "hVoidT", "fVoid", "fRev1"}
+Target(v) == CASE v \in {"hVoid", "fVoid"} -> "rot1" [] v = "hVoidT" -> "tRot" [] OTHER -> "any"
+Names(r) == CASE r = "rot1n" -> "hVoidT" [] r = "fRotN" -> "fVoid" [] OTHER -> "none"
 None == "none"
 Absent == 99
 
-VARIABLES phase, broken, made, before, pos, next, receipts, cpPos,
-          qBefore   \* honest rows receipted by at least Q logs when the break came
-vars == <<phase, broken, made, before, pos, next, receipts, cpPos, qBefore>>
+VARIABLES phase, broken, made, before, pos, next, receipts, cpPos, qBefore, evid
+vars == <<phase, broken, made, before, pos, next, receipts, cpPos, qBefore, evid>>
 
 Init == /\ phase = 1 /\ broken = FALSE /\ made = {} /\ before = {}
         /\ pos = [L \in Logs |-> [id \in Rows |-> Absent]] /\ next = [L \in Logs |-> 1]
         /\ receipts = [L \in Logs |-> {}] /\ cpPos = [L \in Logs |-> [id \in Rows |-> Absent]]
-        /\ qBefore = {}
+        /\ qBefore = {} /\ evid = ~EvidenceStep
 
-\* registration of id at the logs in S, each placing it next in its own order
 RegAt(S, id) == /\ pos' = [L \in Logs |-> IF L \in S THEN [pos[L] EXCEPT ![id] = next[L]] ELSE pos[L]]
                 /\ next' = [L \in Logs |-> IF L \in S THEN next[L] + 1 ELSE next[L]]
 
+\* what must exist before a row is made
+Prereq(id) == CASE id = "hVoid" -> "rot1" \in made
+                [] id = "hVoidT" -> "tRot" \in made
+                [] id = "rot1n" -> "hVoidT" \in made
+                [] id = "fRotN" -> "fVoid" \in made
+                [] OTHER -> TRUE
+
 MakeHonest(id, S) ==
-  /\ id \in HonestRows \cap ActiveRows /\ id \notin made
+  /\ id \in HonestRows \cap ActiveRows /\ id \notin made /\ Prereq(id)
   /\ IF NonAtomic THEN S # {} /\ S \subseteq Logs ELSE (Logs \ Withhold) \subseteq S /\ S \subseteq Logs
   /\ made' = made \cup {id} /\ before' = IF broken \/ phase = 2 THEN before ELSE before \cup {id}
   /\ IF phase = 1
      THEN RegAt(S, id) /\ receipts' = [L \in Logs |-> IF L \in S THEN receipts[L] \cup {id} ELSE receipts[L]]
      ELSE UNCHANGED <<pos, next, receipts>>
-  /\ UNCHANGED <<phase, broken, cpPos, qBefore>>
-\* non-atomic registration: an honest row reaches a further log later, while the logs are open
+  /\ UNCHANGED <<phase, broken, cpPos, qBefore, evid>>
 HonestLateReg(L, id) == /\ NonAtomic /\ phase = 1 /\ id \in made \cap HonestRows /\ pos[L][id] = Absent
                         /\ L \notin Withhold
                         /\ RegAt({L}, id) /\ receipts' = [receipts EXCEPT ![L] = @ \cup {id}]
-                        /\ UNCHANGED <<phase, broken, made, before, cpPos, qBefore>>
+                        /\ UNCHANGED <<phase, broken, made, before, cpPos, qBefore, evid>>
 MakeForged(id) ==
-  /\ id \in ActiveRows /\ id \notin made
+  /\ id \in ActiveRows /\ id \notin made /\ Prereq(id)
   /\ IF id = "tRot" THEN ThiefCase /\ ~broken ELSE id \in ForgedRows /\ broken
-  /\ made' = made \cup {id} /\ UNCHANGED <<phase, broken, before, pos, next, receipts, cpPos, qBefore>>
+  /\ made' = made \cup {id} /\ UNCHANGED <<phase, broken, before, pos, next, receipts, cpPos, qBefore, evid>>
 AdvReg(L, id) == /\ phase = 1 /\ id \in made \ HonestRows /\ pos[L][id] = Absent /\ RegAt({L}, id)
-                 /\ UNCHANGED <<phase, broken, made, before, receipts, cpPos, qBefore>>
+                 /\ UNCHANGED <<phase, broken, made, before, receipts, cpPos, qBefore, evid>>
 Break == /\ ~broken /\ broken' = TRUE
          /\ qBefore' = {id \in made \cap HonestRows : Cardinality({L \in Logs : id \in receipts[L]}) >= Q}
-         /\ UNCHANGED <<phase, made, before, pos, next, receipts, cpPos>>
-\* the retirement; an equivocating log drops honest entries and may show one forged entry first
+         /\ UNCHANGED <<phase, made, before, pos, next, receipts, cpPos, evid>>
 Retire ==
   /\ phase = 1 /\ phase' = 2
   /\ \E drop \in [Equiv -> SUBSET HonestRows], lead \in [Equiv -> Rows \cup {None}] :
@@ -99,59 +106,70 @@ Retire ==
        /\ cpPos' = [L \in Logs |-> IF L \notin Equiv THEN pos[L]
                      ELSE [id \in Rows |-> IF id \in drop[L] THEN Absent
                                            ELSE IF id = lead[L] THEN 0 ELSE pos[L][id]]]
-  /\ UNCHANGED <<broken, made, before, pos, next, receipts, qBefore>>
+  /\ UNCHANGED <<broken, made, before, pos, next, receipts, qBefore, evid>>
+\* the equivocation evidence (a receipt and the checkpoint that contradicts it) reaches the reader
+DeliverEvidence == /\ phase = 2 /\ ~evid /\ evid' = TRUE
+                   /\ UNCHANGED <<phase, broken, made, before, pos, next, receipts, cpPos, qBefore>>
 
-Next == Break \/ Retire \/ (\E id \in Rows : MakeForged(id) \/ \E S \in SUBSET Logs : MakeHonest(id, S))
+Next == Break \/ Retire \/ DeliverEvidence
+        \/ (\E id \in Rows : MakeForged(id) \/ \E S \in SUBSET Logs : MakeHonest(id, S))
         \/ \E L \in Logs, id \in Rows : AdvReg(L, id) \/ HonestLateReg(L, id)
 Spec == Init /\ [][Next]_vars
 
 (* ---- the reader, after the retirement -------------------------------------------------------- *)
 In(L, id) == cpPos[L][id] # Absent
-Void(L) == /\ ~NoEquivVoid /\ L \in Equiv
+Void(L) == /\ ~NoEquivVoid /\ evid /\ L \in Equiv
            /\ \/ \E id \in receipts[L] : ~In(L, id)
               \/ \E id \in receipts[L], x \in Rows : pos[L][id] < pos[L][x] /\ cpPos[L][x] < cpPos[L][id]
 Live == {L \in Logs : ~Void(L)}
+InQ(id) == id \in made /\ Cardinality({L \in Live : In(L, id)}) >= Q
 
-\* round two's rule (RotOnly): a void or revocation stands by inclusion; a voided rotation leaves the order
-RotOnlyEnds == {v \in Ends : v \in made /\ \E L \in Live : In(L, v)}
-Order(k) == {id \in Rows : KeyOf(id) = k /\ id \in made /\
-               IF RotOnly THEN id \in Rotations /\ ~(id = "rot1" /\ "fVoid" \in RotOnlyEnds) ELSE TRUE}
-FirstIn(L, k) == LET S == {id \in Order(k) : In(L, id)} IN
-                 IF S = {} THEN None ELSE CHOOSE id \in S : \A y \in S : cpPos[L][id] <= cpPos[L][y]
-QuorumStands(id) ==
-  /\ id \in Order(KeyOf(id))
-  \* CountFork (the count rule): first in at least Q live logs, and no rival first in at least Q
+\* the race set of a key
+RotOnlyEnds == {v \in Voids : v \in made /\ \E L \in Live : In(L, v)}
+Race(k, gen) == {id \in made : KeyOf(id) = k /\
+                   IF VoidRule = "race" /\ ~RotOnly THEN id \in gen \cup Voids
+                   ELSE IF RotOnly THEN id \in gen /\ ~(id = "rot1" /\ "fVoid" \in RotOnlyEnds)
+                   ELSE id \in gen}
+FirstIn(L, S) == LET T == {id \in S : In(L, id)} IN
+                 IF T = {} THEN None ELSE CHOOSE id \in T : \A y \in T : cpPos[L][id] <= cpPos[L][y]
+Wins(id, S) ==
+  /\ id \in S
   /\ IF CountFork
-     THEN /\ Cardinality({L \in Live : FirstIn(L, KeyOf(id)) = id}) >= Q
-          /\ ~\E y \in Order(KeyOf(id)) \ {id} : Cardinality({L \in Live : FirstIn(L, KeyOf(id)) = y}) >= Q
+     THEN /\ Cardinality({L \in Live : FirstIn(L, S) = id}) >= Q
+          /\ ~\E y \in S \ {id} : Cardinality({L \in Live : FirstIn(L, S) = y}) >= Q
      ELSE /\ Cardinality({L \in Live : In(L, id)}) >= Q
-          /\ \A L \in Live : In(L, id) => FirstIn(L, KeyOf(id)) = id
-          /\ AnyLogFirst \/ \A L \in Live : FirstIn(L, KeyOf(id)) \in {None, id}
-QuorumEnded(k) == IF RotOnly THEN \E v \in RotOnlyEnds : KeyOf(v) = k
-                  ELSE \E v \in Ends : KeyOf(v) = k /\ QuorumStands(v)
-CommitStands(id) ==
-  /\ id \in made /\ id \in Reveals
-  /\ NoImmunity => ~(id = "rot1" /\ "fRev1" \in made /\ "rot1" \notin before)
-Stands(id) == IF Rule = "quorum" THEN id \in Rotations /\ QuorumStands(id) /\ ~(id = "rot1" /\ QuorumEnded("u10"))
-              ELSE CommitStands(id)
-Successor(k) == {id \in Rotations : KeyOf(id) = k /\ Stands(id)}
+          /\ \A L \in Live : In(L, id) => FirstIn(L, S) = id
+          /\ AnyLogFirst \/ \A L \in Live : FirstIn(L, S) \in {None, id}
+Winner0(k) == {id \in Race(k, Gen0) : Wins(id, Race(k, Gen0))}
+\* a winner is ended by a void that names it and is in Q live checkpoints, or by a revocation of its key
+Ending(w) == {v \in Voids \cap made : (Target(v) = w \/ (v = "fRev1" /\ KeyOf(w) = "u10")) /\
+                 IF RotOnly THEN v \in RotOnlyEnds ELSE InQ(v)}
+Ended(w) == IF VoidRule = "race" THEN FALSE ELSE Ending(w) # {}
+Gen1Race(k, w) == {id \in Gen1 \cap made : KeyOf(id) = k /\ Names(id) \in Ending(w)}
+Successor(k) ==
+  LET W == {w \in Winner0(k) : w \in Rotations} IN
+  IF VoidRule = "enables"
+  THEN UNION {IF Ended(w) THEN {g \in Gen1Race(k, w) : Wins(g, Gen1Race(k, w))} ELSE {w} : w \in W}
+  ELSE {w \in W : ~Ended(w)}
 
 Done == phase = 2
-\* No forged or stolen rotation ever stands, for any person, dormant or not.
-Inv_NoTakeover == Done => \A k \in Keys : Successor(k) \subseteq HonestRows
-\* What the quorum rule claims: a person whose rotation was registered before the break, and is in an
-\* honest log, is never taken.
-HonestLogs == Logs \ (Withhold \cup Equiv)
-Inv_NoTakeoverRotatedFirst == Done => \A k \in {"u10", "u20"} :
-  ((\E id \in HonestRows : KeyOf(id) = k /\ id \in before /\ \E L \in HonestLogs : pos[L][id] # Absent)
-     => Successor(k) \subseteq HonestRows)
-\* A person that rotated before the break keeps its new key.
-Inv_RotatedKept == Done => \A id \in HonestRows : id \in before => id \in Successor(KeyOf(id))
-\* A person that rotates late (after the break or after the retirement) keeps its new key.
-\* F-N: "rotated before the break" read as receipted by Q logs before the break.
 QB(id) == IF broken THEN id \in qBefore ELSE Cardinality({L \in Logs : id \in receipts[L]}) >= Q
-Inv_QKept == Done => \A id \in HonestRows : (id \in made /\ QB(id)) => id \in Successor(KeyOf(id))
+\* No forged or stolen rotation stands for a person with a Q-receipted honest row; for anyone at all.
 Inv_QNoTakeover == Done => \A k \in {"u10", "u20"} :
-  (\E id \in HonestRows : KeyOf(id) = k /\ id \in made /\ QB(id)) => Successor(k) \subseteq HonestRows
-Inv_LateKept == Done => \A id \in HonestRows : id \in made => id \in Successor(KeyOf(id))
+  (\E id \in HonestRows : KeyOf(id) = k /\ id \in made /\ QB(id)) => Successor(k) \subseteq HonestRotations
+Inv_NoTakeover == Done => \A k \in Keys : Successor(k) \subseteq HonestRotations
+\* A Q-receipted rotation that nothing names keeps its standing.
+Inv_QKept == Done => \A id \in {"rot1", "rot2"} :
+  (id \in made /\ QB(id) /\ ~\E v \in Voids \cap made : Target(v) \in {id, "any"} /\ KeyOf(v) = KeyOf(id))
+    => id \in Successor(KeyOf(id))
+\* F-Q: U1's own Q-receipted void of rot1 takes effect.
+Inv_VoidWorks == Done => (("hVoid" \in made /\ QB("hVoid") /\ "rot1" \in made) => "rot1" \notin Successor("u10"))
+\* The thief's rotation, voided by U1 under its other key with Q receipts, does not stand.
+Inv_ThiefVoided == Done => (("hVoidT" \in made /\ QB("hVoidT")) => "tRot" \notin Successor("u10"))
+\* Required to fail under "removes": U1's re-rotation after voiding the thief stands.
+Inv_RecoveryRotates == Done => (("rot1n" \in made /\ QB("rot1n") /\ QB("hVoidT") /\ Winner0("u10") = {"tRot"})
+                                  => "rot1n" \in Successor("u10"))
+\* Witness, required to fail: a void forged in the break window ends a Q-receipted rotation.
+W_ForgedVoidEnds == ~(Done /\ "rot1" \in made /\ QB("rot1") /\ "fVoid" \in made /\ "rot1" \notin Successor("u10")
+                      /\ "hVoid" \notin made)
 =============================================================================
