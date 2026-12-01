@@ -82,30 +82,30 @@ Copyright Notice
 Table of Contents
 
    1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   4
-     1.1.  Scope . . . . . . . . . . . . . . . . . . . . . . . . . .   4
+     1.1.  Scope . . . . . . . . . . . . . . . . . . . . . . . . . .   5
      1.2.  Requirements Language . . . . . . . . . . . . . . . . . .   5
-     1.3.  Terminology . . . . . . . . . . . . . . . . . . . . . . .   5
+     1.3.  Terminology . . . . . . . . . . . . . . . . . . . . . . .   6
    2.  The Signed Statement  . . . . . . . . . . . . . . . . . . . .   6
-     2.1.  COSE_Sign1 and the Protected Header . . . . . . . . . . .   6
-     2.2.  The Family Id . . . . . . . . . . . . . . . . . . . . . .   7
+     2.1.  COSE_Sign1 and the Protected Header . . . . . . . . . . .   7
+     2.2.  The Family Id . . . . . . . . . . . . . . . . . . . . . .   8
      2.3.  Identity References . . . . . . . . . . . . . . . . . . .   8
-     2.4.  The Unprotected Header and External AAD . . . . . . . . .   8
+     2.4.  The Unprotected Header and External AAD . . . . . . . . .   9
      2.5.  The Payload . . . . . . . . . . . . . . . . . . . . . . .   9
-   3.  The Five Row Types  . . . . . . . . . . . . . . . . . . . . .   9
-   4.  Encoding  . . . . . . . . . . . . . . . . . . . . . . . . . .  10
-     4.1.  Deterministic Encoding  . . . . . . . . . . . . . . . . .  10
+   3.  The Five Row Types  . . . . . . . . . . . . . . . . . . . . .  10
+   4.  Encoding  . . . . . . . . . . . . . . . . . . . . . . . . . .  11
+     4.1.  Deterministic Encoding  . . . . . . . . . . . . . . . . .  11
      4.2.  The Omit Rule . . . . . . . . . . . . . . . . . . . . . .  11
      4.3.  Sets, Sequences and Tuples  . . . . . . . . . . . . . . .  11
      4.4.  Bytes and Text  . . . . . . . . . . . . . . . . . . . . .  12
      4.5.  Numbers . . . . . . . . . . . . . . . . . . . . . . . . .  12
-     4.6.  Instants  . . . . . . . . . . . . . . . . . . . . . . . .  12
+     4.6.  Instants  . . . . . . . . . . . . . . . . . . . . . . . .  13
      4.7.  Size  . . . . . . . . . . . . . . . . . . . . . . . . . .  13
      4.8.  Erasable Members  . . . . . . . . . . . . . . . . . . . .  13
-   5.  Names . . . . . . . . . . . . . . . . . . . . . . . . . . . .  13
-     5.1.  The Row Id  . . . . . . . . . . . . . . . . . . . . . . .  13
+   5.  Names . . . . . . . . . . . . . . . . . . . . . . . . . . . .  14
+     5.1.  The Row Id  . . . . . . . . . . . . . . . . . . . . . . .  14
      5.2.  The Statement Id  . . . . . . . . . . . . . . . . . . . .  14
-     5.3.  What a Row Names  . . . . . . . . . . . . . . . . . . . .  14
-     5.4.  The Author  . . . . . . . . . . . . . . . . . . . . . . .  16
+     5.3.  What a Row Names  . . . . . . . . . . . . . . . . . . . .  15
+     5.4.  The Author  . . . . . . . . . . . . . . . . . . . . . . .  17
 
 
 
@@ -114,54 +114,54 @@ Moore                      Expires 4 June 2027                  [Page 2]
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
-   6.  Signatures and Keys . . . . . . . . . . . . . . . . . . . . .  17
-     6.1.  The Composite Signature . . . . . . . . . . . . . . . . .  17
-     6.2.  Keys  . . . . . . . . . . . . . . . . . . . . . . . . . .  17
-       6.2.1.  Key Records . . . . . . . . . . . . . . . . . . . . .  18
-       6.2.2.  Rotation  . . . . . . . . . . . . . . . . . . . . . .  18
-       6.2.3.  The Key of an Issuer  . . . . . . . . . . . . . . . .  19
-     6.3.  Counted Rows  . . . . . . . . . . . . . . . . . . . . . .  21
-     6.4.  Verification Has Three Answers  . . . . . . . . . . . . .  22
-   7.  Other Signed Objects and Receipts . . . . . . . . . . . . . .  25
-     7.1.  Objects That Are Not Rows . . . . . . . . . . . . . . . .  25
-     7.2.  The Genesis Bundle  . . . . . . . . . . . . . . . . . . .  26
-     7.3.  The Node Code . . . . . . . . . . . . . . . . . . . . . .  27
-     7.4.  Receipts  . . . . . . . . . . . . . . . . . . . . . . . .  28
-     7.5.  Registered Heads  . . . . . . . . . . . . . . . . . . . .  29
-   8.  Admission as a Registration Policy  . . . . . . . . . . . . .  30
-     8.1.  How a Reason Is Written . . . . . . . . . . . . . . . . .  34
-     8.2.  Refusal Tokens  . . . . . . . . . . . . . . . . . . . . .  35
-     8.3.  Who May Withdraw a Row  . . . . . . . . . . . . . . . . .  38
-     8.4.  The End of a Standing . . . . . . . . . . . . . . . . . .  39
-   9.  The Safety Model the Rows Carry . . . . . . . . . . . . . . .  40
-     9.1.  Two Planes  . . . . . . . . . . . . . . . . . . . . . . .  41
-     9.2.  Consent-Bounded Flow  . . . . . . . . . . . . . . . . . .  41
-     9.3.  Delegation  . . . . . . . . . . . . . . . . . . . . . . .  41
-     9.4.  Accountable Key Relationships . . . . . . . . . . . . . .  42
-     9.5.  A Bounded Human Halt  . . . . . . . . . . . . . . . . . .  42
-     9.6.  What Is Not Claimed . . . . . . . . . . . . . . . . . . .  43
-   10. Relationship to SCITT . . . . . . . . . . . . . . . . . . . .  44
-     10.1.  Roles  . . . . . . . . . . . . . . . . . . . . . . . . .  44
-     10.2.  Differences  . . . . . . . . . . . . . . . . . . . . . .  45
-     10.3.  A Profile of Payloads About Artifacts  . . . . . . . . .  46
-     10.4.  Registering a Head . . . . . . . . . . . . . . . . . . .  47
-   11. Lifecycle of an Agent Decision  . . . . . . . . . . . . . . .  47
-   12. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  48
-   13. Implementation Status . . . . . . . . . . . . . . . . . . . .  49
-   14. Security Considerations . . . . . . . . . . . . . . . . . . .  50
-   15. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  51
-   16. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  52
-   17. References  . . . . . . . . . . . . . . . . . . . . . . . . .  52
-     17.1.  Normative References . . . . . . . . . . . . . . . . . .  52
-     17.2.  Informative References . . . . . . . . . . . . . . . . .  54
-   Appendix A.  CDDL . . . . . . . . . . . . . . . . . . . . . . . .  56
-   Appendix B.  Test Vectors . . . . . . . . . . . . . . . . . . . .  70
-     B.1.  What the Files Hold . . . . . . . . . . . . . . . . . . .  72
-     B.2.  A Row Id Known Answer . . . . . . . . . . . . . . . . . .  73
-     B.3.  A Statement Id Known Answer . . . . . . . . . . . . . . .  74
-   Appendix C.  The Earlier Form . . . . . . . . . . . . . . . . . .  75
-   Changes since draft-moore-scitt-ciris-ceg-04  . . . . . . . . . .  75
-   Changes since draft-moore-scitt-ciris-ceg-03  . . . . . . . . . .  76
+   6.  Signatures and Keys . . . . . . . . . . . . . . . . . . . . .  18
+     6.1.  The Composite Signature . . . . . . . . . . . . . . . . .  18
+     6.2.  Keys  . . . . . . . . . . . . . . . . . . . . . . . . . .  18
+       6.2.1.  Key Records . . . . . . . . . . . . . . . . . . . . .  19
+       6.2.2.  Rotation  . . . . . . . . . . . . . . . . . . . . . .  19
+       6.2.3.  The Key of an Issuer  . . . . . . . . . . . . . . . .  20
+     6.3.  Suites in Force . . . . . . . . . . . . . . . . . . . . .  22
+       6.3.1.  The Suites a Reader Holds . . . . . . . . . . . . . .  23
+       6.3.2.  Adding and Retiring a Suite . . . . . . . . . . . . .  23
+       6.3.3.  A Key across a Retirement . . . . . . . . . . . . . .  24
+       6.3.4.  Voids, Revocations and Evictions  . . . . . . . . . .  24
+       6.3.5.  Grants and Removals . . . . . . . . . . . . . . . . .  25
+       6.3.6.  Digest Forms  . . . . . . . . . . . . . . . . . . . .  25
+       6.3.7.  Key Exchange  . . . . . . . . . . . . . . . . . . . .  25
+       6.3.8.  What a Retirement Costs . . . . . . . . . . . . . . .  25
+       6.3.9.  Where the Rule Is Checked . . . . . . . . . . . . . .  26
+     6.4.  Counted Rows  . . . . . . . . . . . . . . . . . . . . . .  26
+     6.5.  Verification Has Three Answers  . . . . . . . . . . . . .  27
+   7.  Other Signed Objects and Receipts . . . . . . . . . . . . . .  30
+     7.1.  Objects That Are Not Rows . . . . . . . . . . . . . . . .  30
+     7.2.  The Genesis Bundle  . . . . . . . . . . . . . . . . . . .  31
+     7.3.  The Node Code . . . . . . . . . . . . . . . . . . . . . .  32
+     7.4.  Receipts  . . . . . . . . . . . . . . . . . . . . . . . .  33
+     7.5.  Registered Heads  . . . . . . . . . . . . . . . . . . . .  34
+   8.  Admission as a Registration Policy  . . . . . . . . . . . . .  35
+     8.1.  How a Reason Is Written . . . . . . . . . . . . . . . . .  39
+     8.2.  Refusal Tokens  . . . . . . . . . . . . . . . . . . . . .  40
+     8.3.  Who May Withdraw a Row  . . . . . . . . . . . . . . . . .  43
+     8.4.  The End of a Standing . . . . . . . . . . . . . . . . . .  44
+   9.  The Safety Model the Rows Carry . . . . . . . . . . . . . . .  45
+     9.1.  Two Planes  . . . . . . . . . . . . . . . . . . . . . . .  46
+     9.2.  Consent-Bounded Flow  . . . . . . . . . . . . . . . . . .  46
+     9.3.  Delegation  . . . . . . . . . . . . . . . . . . . . . . .  46
+     9.4.  Accountable Key Relationships . . . . . . . . . . . . . .  47
+     9.5.  A Bounded Human Halt  . . . . . . . . . . . . . . . . . .  47
+     9.6.  What Is Not Claimed . . . . . . . . . . . . . . . . . . .  48
+   10. Relationship to SCITT . . . . . . . . . . . . . . . . . . . .  49
+     10.1.  Roles  . . . . . . . . . . . . . . . . . . . . . . . . .  49
+     10.2.  Differences  . . . . . . . . . . . . . . . . . . . . . .  50
+     10.3.  A Profile of Payloads About Artifacts  . . . . . . . . .  51
+     10.4.  Registering a Head . . . . . . . . . . . . . . . . . . .  52
+   11. Lifecycle of an Agent Decision  . . . . . . . . . . . . . . .  52
+   12. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  53
+   13. Implementation Status . . . . . . . . . . . . . . . . . . . .  54
+   14. Security Considerations . . . . . . . . . . . . . . . . . . .  55
+   15. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  56
+   16. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  57
+   17. References  . . . . . . . . . . . . . . . . . . . . . . . . .  57
 
 
 
@@ -170,11 +170,21 @@ Moore                      Expires 4 June 2027                  [Page 3]
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
-   Changes since draft-moore-scitt-ciris-ceg-02  . . . . . . . . . .  79
-   Changes since draft-moore-scitt-ciris-ceg-01  . . . . . . . . . .  79
-   Changes since draft-moore-scitt-ciris-ceg-00  . . . . . . . . . .  80
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  80
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  81
+     17.1.  Normative References . . . . . . . . . . . . . . . . . .  57
+     17.2.  Informative References . . . . . . . . . . . . . . . . .  59
+   Appendix A.  CDDL . . . . . . . . . . . . . . . . . . . . . . . .  61
+   Appendix B.  Test Vectors . . . . . . . . . . . . . . . . . . . .  76
+     B.1.  What the Files Hold . . . . . . . . . . . . . . . . . . .  77
+     B.2.  A Row Id Known Answer . . . . . . . . . . . . . . . . . .  79
+     B.3.  A Statement Id Known Answer . . . . . . . . . . . . . . .  79
+   Appendix C.  The Earlier Form . . . . . . . . . . . . . . . . . .  80
+   Changes since draft-moore-scitt-ciris-ceg-04  . . . . . . . . . .  80
+   Changes since draft-moore-scitt-ciris-ceg-03  . . . . . . . . . .  82
+   Changes since draft-moore-scitt-ciris-ceg-02  . . . . . . . . . .  84
+   Changes since draft-moore-scitt-ciris-ceg-01  . . . . . . . . . .  85
+   Changes since draft-moore-scitt-ciris-ceg-00  . . . . . . . . . .  85
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  86
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  86
 
 1.  Introduction
 
@@ -208,6 +218,14 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    admission checks need none.  A trust root's genesis bundle may name
    the services its heads are registered with, and a room may name them
    for its accountable streams (Section 7.5).  A host that runs code a
+
+
+
+Moore                      Expires 4 June 2027                  [Page 4]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    row admits first requires a SCITT receipt from a Transparency Service
    it trusts (Section 7.4).  Section 10 describes the relationship and
    what still differs.
@@ -217,14 +235,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    In scope:
 
    *  the signed statement of a row and its headers (Section 2);
-
-
-
-
-Moore                      Expires 4 June 2027                  [Page 4]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  the five row types (Section 3);
 
@@ -261,6 +271,17 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                  [Page 5]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
 1.3.  Terminology
 
    This document uses the terms Issuer, Signed Statement, Transparency
@@ -272,15 +293,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
    Row:  One signed attestation.  A row is one statement, or several
       statements over one payload where the row is counted
-      (Section 6.3).
-
-
-
-
-Moore                      Expires 4 June 2027                  [Page 5]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
+      (Section 6.4).
 
    Payload:  The CBOR map a row's statements sign.  It is carried as the
       COSE_Sign1 payload, as a byte string in the deterministic
@@ -314,19 +327,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 2.  The Signed Statement
 
-2.1.  COSE_Sign1 and the Protected Header
-
-   A statement is a COSE_Sign1 [RFC9052] under CBOR tag 18.  Its payload
-   is never detached.  The protected header of a row's statement carries
-   exactly seven members, and the signature covers all of them.
-
-
-
-
-
-
-
-
 
 
 
@@ -337,6 +337,12 @@ Moore                      Expires 4 June 2027                  [Page 6]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
+
+2.1.  COSE_Sign1 and the Protected Header
+
+   A statement is a COSE_Sign1 [RFC9052] under CBOR tag 18.  Its payload
+   is never detached.  The protected header of a row's statement carries
+   exactly seven members, and the signature covers all of them.
 
     +========+========+==============================================+
     | Label  | Member | Value                                        |
@@ -376,13 +382,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    sub names what the row is about: the attested key, or the object the
    row refers to.  A statement's kind is its typ [RFC9596].
 
-2.2.  The Family Id
 
-   The family label carries a family id, never a leaf.  A family id is
-   the family's registry prefix in [CC], with each {name} segment
-   written as a full stop followed by the name, and each * written as a
-   lone full stop.  Examples are key:record and
-   provenance:build_manifest:.target.
 
 
 
@@ -393,6 +393,14 @@ Moore                      Expires 4 June 2027                  [Page 7]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
+
+2.2.  The Family Id
+
+   The family label carries a family id, never a leaf.  A family id is
+   the family's registry prefix in [CC], with each {name} segment
+   written as a full stop followed by the name, and each * written as a
+   lone full stop.  Examples are key:record and
+   provenance:build_manifest:.target.
 
    A literal segment never begins with a full stop, so no two prefixes
    share a family id.  A row that scores a dimension carries it whole,
@@ -428,6 +436,20 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    of the voice's first room key.  It is never the person's (CC
    2.6.1.11).
 
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                  [Page 8]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
 2.4.  The Unprotected Header and External AAD
 
    external_aad is the empty byte string, and no party puts a domain
@@ -439,16 +461,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
    There is no copy of the headers inside the payload and no signature
    beside the statement.  The protected header and the payload are the
-   row.  A further voice is a further statement (Section 6.3).
-
-
-
-
-
-Moore                      Expires 4 June 2027                  [Page 8]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
+   row.  A further voice is a further statement (Section 6.4).
 
 2.5.  The Payload
 
@@ -486,19 +499,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    schema.  A Consumer MUST preserve members it does not recognise when
    it relays a row (Section 4.2).
 
-3.  The Five Row Types
-
-   The row type label (-70001) takes exactly one of five values,
-   compared byte for byte.  A statement that carries any other value
-   does not meet the header's schema.  A verifier answers Invalid at
-   step 2 of Section 6.4, with the reason malformed:row-type.  A
-   Substrate MUST refuse such a row, both where it emits the row and
-   where it receives it, and it reports the refusal with the token
-   attestation_type_unregistered (CC 2.4).  The reason and the token
-   name one fault (Section 8).
-
-   scores:  A claim about the subject on the named dimension.  Every
-
 
 
 Moore                      Expires 4 June 2027                  [Page 9]
@@ -506,6 +506,18 @@ Moore                      Expires 4 June 2027                  [Page 9]
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
+3.  The Five Row Types
+
+   The row type label (-70001) takes exactly one of five values,
+   compared byte for byte.  A statement that carries any other value
+   does not meet the header's schema.  A verifier answers Invalid at
+   step 2 of Section 6.5, with the reason malformed:row-type.  A
+   Substrate MUST refuse such a row, both where it emits the row and
+   where it receives it, and it reports the refusal with the token
+   attestation_type_unregistered (CC 2.4).  The reason and the token
+   name one fault (Section 8).
+
+   scores:  A claim about the subject on the named dimension.  Every
       positive or negative claim about a party is a scores row.
 
    delegates_to:  The signer authorises the subject to sign on its
@@ -541,6 +553,15 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    A new kind of record is expressed as a new family or dimension on one
    of the five types, never as a sixth type.
 
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 10]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
 4.  Encoding
 
 4.1.  Deterministic Encoding
@@ -551,16 +572,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    deterministic re-encoding of the value they decode to.  That covers a
    non-shortest integer, an indefinite length, an unsorted map key and a
    duplicate key.
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 10]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    The protected header is in the deterministic encoding too.  A second
    encoding of one value would otherwise be a second row.  A verifier
@@ -599,6 +610,14 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       deterministic encodings and holds no duplicate.  A verifier
       answers Invalid for any other, set_order: and the member, and a
       Substrate refuses it with the token
+
+
+
+Moore                      Expires 4 June 2027                 [Page 11]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
       federation_set_semantics_unsorted, naming the member
       (Section 8.2).  Neither ever re-sorts the set, because that would
       change the signed bytes.
@@ -608,15 +627,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       others [CC] lists.
 
    Every array inside refs is a set (Section 5.3).
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 11]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
 4.4.  Bytes and Text
 
@@ -650,6 +660,20 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    value is computed in integers and checked by exact equality.  It is
    rounded half away from zero unless its own rule states otherwise.
 
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 12]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
 4.6.  Instants
 
    asserted_at, valid_from, valid_until, expires_at and every other
@@ -662,17 +686,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    Where an instant stands in signed text rather than in a payload, [CC]
    fixes a separate text form.  No statement of this document carries
    one.
-
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 12]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
 4.7.  Size
 
@@ -708,6 +721,15 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    are blind is fixed by the family in [CC].  No fold, verdict or
    admission reads a member that can be blinded.
 
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 13]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
 5.  Names
 
 5.1.  The Row Id
@@ -723,18 +745,14 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    A digest is written as the array [-16, digest], where -16 names SHA-
    256.
 
-
-
-Moore                      Expires 4 June 2027                 [Page 13]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    Signatures, kid, alg, receipts and disclosures are outside the row
    id.  So every voice of a counted row has the same row id.  The row id
    does not change when a voice, a receipt or a disclosure is added.
    The row id commits to iat, nbf and exp, because they are derived from
    payload members.  It does not read cty.
+
+   A row id and an object id keep the digest form they were made in.
+   After that form retires, they resolve as Section 6.3 states.
 
 5.2.  The Statement Id
 
@@ -755,7 +773,18 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    A match on a statement id, a row id or an object id says that two
    parties name the same bytes.  It says nothing of who signed them.
    That a statement's key is a key of its iss, and that its signature
-   verifies, are steps of verification (Section 6.4).
+   verifies, are steps of verification (Section 6.5).
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 14]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
 
 5.3.  What a Row Names
 
@@ -781,7 +810,34 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 14]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 15]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -790,7 +846,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       | Member          | What it names                             |
       +=================+===========================================+
       | head            | The head the row is at: the head a count  |
-      |                 | is over (Section 6.3), the head an act is |
+      |                 | is over (Section 6.4), the head an act is |
       |                 | exercised at, or the head an end acts     |
       |                 | from (Section 8.4)                        |
       +-----------------+-------------------------------------------+
@@ -837,7 +893,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 15]
+Moore                      Expires 4 June 2027                 [Page 16]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -893,14 +949,14 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 16]
+Moore                      Expires 4 June 2027                 [Page 17]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
    On an authored row that its family counts, a voice of that count is
    accepted too.  Any other iss is Invalid, iss_not_in_role
-   (Section 6.4, CC 2.6.1.3).
+   (Section 6.5, CC 2.6.1.3).
 
 6.  Signatures and Keys
 
@@ -926,11 +982,12 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    Ed25519 signature (64 bytes), 3373 bytes in all.  The algorithm
    identifier is -70100, a private-use value.  A key's thumbprint covers
    the identifier, so kid and iss carry it, and a new identifier would
-   rename every identity.  A lineage therefore keeps -70100 for its
-   keys.  A move to an assigned identifier is a planned migration, by a
-   later genesis bundle that seats the renamed keys (CC 2.6.1.7).  ML-
-   DSA-65 alone is COSE algorithm -49 [RFC9964]; CEG does not use it
-   alone.
+   rename every identity.  A lineage keeps a key's identifier for that
+   key's life.  A key under another suite is another key, reached by
+   rotation (Section 6.3).  A move to an assigned identifier, or to
+   another suite, is a planned migration by a later genesis bundle,
+   never a silent change (CC 2.6.1.7).  ML-DSA-65 alone is COSE
+   algorithm -49 [RFC9964]; CEG does not use it alone.
 
 6.2.  Keys
 
@@ -948,8 +1005,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-
-Moore                      Expires 4 June 2027                 [Page 17]
+Moore                      Expires 4 June 2027                 [Page 18]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -970,7 +1026,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    its own.  Where valid_until is present it is later than asserted_at,
    and no more than key_record_max_secs after it, a constant of [CC].  A
    record whose valid_until is not later than its asserted_at is Invalid
-   at step 4 of Section 6.4, valid_until_not_after_asserted_at.  One
+   at step 4 of Section 6.5, valid_until_not_after_asserted_at.  One
    that otherwise breaks the rule is refused key_record_out_of_window
    (CC 2.4.1.1).  The check of a key record's payload alone has no step
    4, and answers key_record_out_of_window for either fault.
@@ -1005,7 +1061,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 18]
+Moore                      Expires 4 June 2027                 [Page 19]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1061,7 +1117,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 19]
+Moore                      Expires 4 June 2027                 [Page 20]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1117,7 +1173,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 20]
+Moore                      Expires 4 June 2027                 [Page 21]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1133,7 +1189,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       lowers it (CC 2.4.1.1).  A statement whose key is held, that no
       held record of that key covers, and that is dated at or after the
       revoked_after of a revocation of that key, is not left Waiting at
-      step 6 of Section 6.4.  It is Invalid so, since no record the
+      step 6 of Section 6.5.  It is Invalid so, since no record the
       verifier could be sent makes it Valid.
 
       This answer is read at the time of reading, over the revocations
@@ -1151,13 +1207,230 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    kid_not_of_iss is an answer over the rows held.  [CC] states that a
    contested rotation is kid_not_of_iss until a rotation names both, so
    a later row can change it.  A bad signature is different: that answer
-   is final (Section 6.4).
+   is final (Section 6.5).
 
    The statements of a genesis bundle and of the accord's rows bind
    their key to the holder by the bundle in force instead (CC 2.6.1.11,
    CC 4.2.1.1).
 
-6.3.  Counted Rows
+6.3.  Suites in Force
+
+   A suite is an algorithm identifier of one kind: a signature, a key
+   exchange or a digest.  A suite rests on one or more schemes.  A
+   statement, wrap or digest under it falls only when every one of its
+   schemes is broken.  The break of a suite is the first instant at
+   which a party other than a key's holder can sign, open or collide
+   under it.  No row marks the break, so this section protects only what
+   was registered before it.
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 22]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
+   The logs of this section are the serve seats of the genesis bundle in
+   force (Section 7.2): n seats, each keeping a log with its
+   checkpoints.  A receipt is a seat's receipt over its log (CC
+   2.6.1.11).  Q is a strict majority of the n seats.
+
+6.3.1.  The Suites a Reader Holds
+
+   The suites in force for a reader MUST be those named by the suites
+   member of the charter of its genesis bundle in force.  Where the
+   member is absent, they are the composite signature of Section 6.1,
+   the key exchanges of [CC] (CC 3.3.2, CC 2.6.1.11), and the digest of
+   Section 5.1.
+
+   suites is a map of exactly three members, each a non-empty set:
+   signature, of COSE algorithm identifiers; key_exchange, of
+   wrap_algorithm wire strings; and digest, of COSE hash algorithm
+   identifiers.  An empty map, a missing or empty member, or any other
+   member is malformed: the bundle is Invalid, genesis_bundle_malformed,
+   with the detail genesis_bundle_schema (Section 7.2).
+
+   A reader MUST NOT hold a row, wrap or reference under a suite or
+   digest form that is not in force for it, or that its software does
+   not implement.  It refuses it.  A reader whose bundle in force names
+   a suite its software lacks MUST report that it is behind.  It MAY
+   pull the rows it refused again after upgrading.
+
+6.3.2.  Adding and Retiring a Suite
+
+   A suite MUST be added or retired only by a later genesis bundle,
+   counted as a later bundle is counted (Section 7.2).  Software that
+   verifies a suite MUST ship before the bundle that adds it.  Adding a
+   suite MUST NOT change the verdict on any row a reader holds.  A
+   bundle MUST NOT leave the set of any kind empty.  Each suite added
+   MUST rest on at least two schemes not known broken.  A recovery MUST
+   NOT change suites; one that does is Invalid,
+   recovery_changes_other_seat.
+
+   Before a suite retires, every holder MUST be seated, and every
+   recovery commitment made again, under a suite that stays in force.
+   The retiring bundle MUST join every honest tip its signers hold, and
+   its statements MAY be under the suite it retires.
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 23]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
+   A reader MUST acknowledge only the retirement first registered at Q
+   of the seats.  It acknowledges nothing until one qualifies.  After
+   acknowledging, a reader MUST count a statement under the retired
+   suite only where it is in the lineage past of the acknowledged
+   retirement.  A rival retirement anchors nothing.  A retirement MUST
+   stay in effect for a reader whatever other heads it holds.  A reader
+   that acknowledged another retirement MUST change it only by its
+   owner's re-anchoring.
+
+6.3.3.  A Key across a Retirement
+
+   A key MUST stand after a retirement only through its key record
+   (Section 6.2.1), whose object id a row named before the break under a
+   digest form then kept.
+
+   A key record MAY carry a commitment to its successor record.  A
+   rotation that reveals the committed record MUST stand whatever the
+   logs show, and nothing signed under a retired suite ends it.  A
+   commitment MUST pin the successor record together with that record's
+   own next commitment.  It MUST blind the options not chosen, and it
+   MUST be computed under two independent digests.  A person with a
+   commitment MUST rotate before every suite its commitment names is
+   broken.
+
+   Without a commitment, a first rotation (Section 6.2.2) of a key MUST
+   stand where it is first in at least Q live checkpoints and no rival
+   is first in Q.  A rotation MUST NOT count as protected below R
+   receipts from before the break, where (n - R) + e < Q and e <= R - Q
+   for e lying seats.  For one lying seat, R is 3 at three seats, 4 at
+   four seats and 4 at five seats.  A protected rotation MUST keep
+   standing while lying seats number at most R - Q and withholding seats
+   at most n - R.  A later rotation MUST stand only on a standing
+   earlier rotation, each decided at its own retirement's checkpoint.
+
+6.3.4.  Voids, Revocations and Evictions
+
+   A void of a rotation MUST be signed by the key that rotation rotated
+   into.  It ends that rotation and MUST NOT give its place to another.
+   A revocation of a key MUST end a rotation of that key only where it
+   precedes the rotation in at least Q live checkpoints.
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 24]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
+   Each roster key MUST be rotated by a protected rotation, or evicted
+   by a standing eviction, with that rotation or eviction registered
+   before the break.  A roster eviction MUST be signed by the kept-suite
+   key of the rotation that wins its line.  Two valid evictions of
+   different lines MUST annul each other, and the roster is then
+   contested.  An eviction no rival answers MUST stand only if it is at
+   least two checkpoints old at the retirement.  A rival eviction annuls
+   whatever its age.
+
+6.3.5.  Grants and Removals
+
+   After a retirement, a grant MUST stand only if it was re-attested
+   under a kept suite, with the re-attestation registered before the
+   break with R receipts.  An old-suite removal MUST end a grant only
+   where it precedes the re-attestation in at least Q live checkpoints.
+   A kept-suite removal by the grantor MUST end any re-attested grant.
+   Any other row under the retired suite MUST NOT count after the
+   retirement.
+
+6.3.6.  Digest Forms
+
+   After a digest form retires, a name in it MUST resolve only among
+   objects pinned under a kept form.  Two pinned candidates MUST be
+   reported as a break.  Software shipped after a digest form is added
+   MUST carry the genesis anchor under the kept form.  A reader anchored
+   only under the retired form MUST be refused.  A tally MUST count one
+   voice per signer per resolved object.
+
+6.3.7.  Key Exchange
+
+   A writer MUST wrap only under a key-exchange suite in force for it,
+   to the newest occurrence of the recipient it holds.  A recipient
+   without a key of such a suite MUST get no wrap.  A link MUST settle
+   only on a key-exchange suite in force for both ends.
+
+6.3.8.  What a Retirement Costs
+
+   A person who neither committed nor registered a rotation with R
+   receipts before the break loses the key's standing.  So does a person
+   whose key a thief rotated first, and a person who stays dormant
+   between the break and the retirement.  Each one's remedy is to be
+   seated again, by its roster or by the accord.  A person with a
+   commitment falls to the rule without one when every suite its
+   commitment names breaks before it rotates again.  At three or four
+   seats one lying seat forces R to equal n, so no withholding seat is
+   tolerated; five seats are the fewest that tolerate one of each.  More
+   lying or withholding seats than the bounds above lock a protected
+   person out without taking the key.  A void under the old suite counts
+
+
+
+Moore                      Expires 4 June 2027                 [Page 25]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
+   for nothing, so a person voids its own rotation only with the new
+   key.  A revocation made after the rotation it names does not end it.
+   A roster key neither rotated nor evicted lets whoever holds the break
+   evict the rotated one.  A thief holding a roster line that answers an
+   eviction leaves the roster contested, and recovery is denied.  An
+   eviction no rival answers takes two checkpoints to stand.  A grant
+   not re-attested under a kept suite before the break ends with the
+   suite, and so does any row nobody registered with R receipts before
+   the break.  A reader that acknowledged a forged retirement first
+   stays on it until its owner re-anchors it, and a forged retirement
+   registered first wins every reader.  An eviction made after the
+   retiring bundle exists is not in its past and stops counting at the
+   acknowledgement.  A reader that has not received the retiring bundle
+   accepts what it accepted before.  Content wrapped under a suite
+   before its retirement stays readable to whoever breaks every scheme
+   of that suite.
+
+6.3.9.  Where the Rule Is Checked
+
+   [CC] checks every requirement of this section as a property of its
+   models of suite rotation, closed by a model checker at stated bounds,
+   and each has a planted break that fails it.  The bounds are three to
+   five serve seats, one lying seat, up to eight bundles and four forged
+   ones.  The removal rule is run at one log only, where Q is 1, and its
+   order at more than one seat is not run.  The contents of the receipt
+   a person holds are not stated: the runs take a receipt to bind a
+   position in its log (CC 2.6.1.13).
+
+6.4.  Counted Rows
 
    A counted row is several statements over one payload, one for each
    voice, found by the row id.  The head the row is counted over stands
@@ -1170,18 +1443,22 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    scoped kind seats only with a second statement over the same payload,
    signed by the delegate, the row's sub.
 
+   Two statements over different payloads are two rows, whatever else
+   they share.
 
 
 
-Moore                      Expires 4 June 2027                 [Page 21]
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 26]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
-   Two statements over different payloads are two rows, whatever else
-   they share.
-
-6.4.  Verification Has Three Answers
+6.5.  Verification Has Three Answers
 
    Verifying a statement gives one of three answers: Valid, Invalid with
    a reason, or Waiting on what it names as missing.  What is missing is
@@ -1207,10 +1484,10 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    1.   Decode strictly: tag 18, and the protected header and the
         payload in the deterministic encoding.
 
-   2.   Check the header: typ on the closed list; alg -70100; edition 2;
-        cty the constant; a row's type and family labels present, the
-        type one of the five and the family registered; an object's
-        absent.
+   2.   Check the header: typ on the closed list; alg a signature suite
+        in force and implemented (Section 6.3); edition 2; cty the
+        constant; a row's type and family labels present, the type one
+        of the five and the family registered; an object's absent.
 
    3.   Check the payload against the schema: no float or null, the
         sets, the ranges, passed and total, dimension resolving to the
@@ -1227,14 +1504,15 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
         its own statement over a held record is not held, or where no
         held record covers the instant.
 
+   7.   Verify the composite signature over the bytes received.
 
 
-Moore                      Expires 4 June 2027                 [Page 22]
+
+
+Moore                      Expires 4 June 2027                 [Page 27]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
-
-   7.   Verify the composite signature over the bytes received.
 
    8.   Check that kid's key is a key of iss (Section 6.2.3).  Answer
         Waiting on a chain link, a statement, the bundle in force or an
@@ -1285,7 +1563,9 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 23]
+
+
+Moore                      Expires 4 June 2027                 [Page 28]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1341,7 +1621,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 24]
+Moore                      Expires 4 June 2027                 [Page 29]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1397,7 +1677,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 25]
+Moore                      Expires 4 June 2027                 [Page 30]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1412,7 +1692,8 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    and serve_nodes its seats, each a set of identity references. charter
    carries the root's parameters, which no row carries: the recovery
    commitment of each holder, the scope, attach_window_secs,
-   halt_fuse_secs and, where the root names Transparency Services,
+   halt_fuse_secs, suites where the root names its suites (Section 6.3)
+   and, where the root names Transparency Services,
    transparency_services, receipt_quorum and receipt_cadence_secs
    (Section 7.5).  Every row the bundle seats stands in refs.also under
    cites, by row id: the key record of each holder, seat and named
@@ -1452,8 +1733,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-
-Moore                      Expires 4 June 2027                 [Page 26]
+Moore                      Expires 4 June 2027                 [Page 31]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1509,7 +1789,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 27]
+Moore                      Expires 4 June 2027                 [Page 32]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1565,7 +1845,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 28]
+Moore                      Expires 4 June 2027                 [Page 33]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1621,7 +1901,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 29]
+Moore                      Expires 4 June 2027                 [Page 34]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1664,7 +1944,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    MUST apply them to every row before storing or relaying it.  It MUST
    NOT truncate, repair or re-encode a row in order to admit it.
 
-   The checks run in the order of Section 6.4.  Each has one reason.  A
+   The checks run in the order of Section 6.5.  Each has one reason.  A
    verifier reports invalid: followed by the reason, and the vectors of
    Appendix B carry the same strings.
 
@@ -1677,7 +1957,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 30]
+Moore                      Expires 4 June 2027                 [Page 35]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1733,7 +2013,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 31]
+Moore                      Expires 4 June 2027                 [Page 36]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1789,7 +2069,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 32]
+Moore                      Expires 4 June 2027                 [Page 37]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1845,7 +2125,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 33]
+Moore                      Expires 4 June 2027                 [Page 38]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1901,7 +2181,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 34]
+Moore                      Expires 4 June 2027                 [Page 39]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1943,7 +2223,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    key record's payload alone answers ok or the bare reason.  The files
    of Appendix B write them so, and the later key-of-issuer file writes
    family: for family_invalid:.  Several statements read as one row,
-   where their payloads differ, answer several_rows (Section 6.3).
+   where their payloads differ, answer several_rows (Section 6.4).
 
 8.2.  Refusal Tokens
 
@@ -1957,7 +2237,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 35]
+Moore                      Expires 4 June 2027                 [Page 40]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2013,7 +2293,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 36]
+Moore                      Expires 4 June 2027                 [Page 41]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2063,13 +2343,13 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    ENVELOPE_TOO_LARGE (CC 2.6.1.6, CC 5.3.6.1).
 
    Admission has a third outcome besides admit and refuse.  A row whose
-   verification answers Waiting (Section 6.4) is held and retried, never
+   verification answers Waiting (Section 6.5) is held and retried, never
    counted, until what it waits on is held.
 
 
 
 
-Moore                      Expires 4 June 2027                 [Page 37]
+Moore                      Expires 4 June 2027                 [Page 42]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2125,7 +2405,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 38]
+Moore                      Expires 4 June 2027                 [Page 43]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2181,7 +2461,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 39]
+Moore                      Expires 4 June 2027                 [Page 44]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2237,7 +2517,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 40]
+Moore                      Expires 4 June 2027                 [Page 45]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2293,7 +2573,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 41]
+Moore                      Expires 4 June 2027                 [Page 46]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2329,7 +2609,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    halt_fuse_secs in the charter, 24 hours when absent.  It stands
    longer only if a strict majority of the standing roster confirms it.
    A strict majority may resume a halt at any time.  The confirmation
-   and the resumption are counted rows (Section 6.3): one statement from
+   and the resumption are counted rows (Section 6.4): one statement from
    each holder, over one payload (CC 4.2.1.3).
 
    There is no rate bound on a holder's lone halts.  A missed halt is
@@ -2349,7 +2629,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 42]
+Moore                      Expires 4 June 2027                 [Page 47]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2405,7 +2685,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 43]
+Moore                      Expires 4 June 2027                 [Page 48]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2461,7 +2741,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 44]
+Moore                      Expires 4 June 2027                 [Page 49]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2517,7 +2797,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 45]
+Moore                      Expires 4 June 2027                 [Page 50]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2536,7 +2816,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       row without out-of-band agreement.
 
    Waiting.  A CEG verifier can answer Waiting on a key or a row it does
-      not hold, and hold the statement inert (Section 6.4).  A SCITT
+      not hold, and hold the statement inert (Section 6.5).  A SCITT
       Registration Policy admits or refuses.
 
    Statement identifier.  [RFC9943] defines no identifier for a Signed
@@ -2573,7 +2853,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 46]
+Moore                      Expires 4 June 2027                 [Page 51]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2629,7 +2909,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 47]
+Moore                      Expires 4 June 2027                 [Page 52]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2654,7 +2934,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    *  [CC] states its verification order with Waiting at steps 6 and 8
       alone.  This document gives the reading of a withdraws or a
       recants row under its family a Waiting answer at step 9
-      (Section 6.4), and [CC] is to adopt that step.
+      (Section 6.5), and [CC] is to adopt that step.
 
    *  [CC] states that a statement dated at or after the revoked_after
       of a revocation of its key does not stand, read at the time of
@@ -2685,7 +2965,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 48]
+Moore                      Expires 4 June 2027                 [Page 53]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2707,11 +2987,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    *  A draft of the SCITT design team on statement references may name
       the CEG statement id (Section 5) as a scheme, with its known
       answer (Appendix B.3).  This document tracks that draft.
-
-   *  A genesis bundle's charter may come to name the signature suites
-      in force, so that a suite is added or retired by a later bundle.
-      That rule waits on its model in [CC], and this document states
-      none.
 
    *  Known-answer vectors of the revocation snapshot and the boot
       manifest are not yet published.
@@ -2738,19 +3013,18 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       the form described here.  https://github.com/CIRISAI/CIRISPersist
       (https://github.com/CIRISAI/CIRISPersist)
 
-
-
-
-Moore                      Expires 4 June 2027                 [Page 49]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    No second, independent implementation of the full signing and
    admission path exists yet.  A reader working from the text of
    revision -03 alone has run the known-answer cases of a statement, a
    key record's payload, a value and an object, and revision -04 answers
    what that run found (Appendix B).
+
+
+
+Moore                      Expires 4 June 2027                 [Page 54]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
 
 14.  Security Considerations
 
@@ -2785,7 +3059,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       identity iss names.  A verifier MUST check that kid's key is a key
       of iss (Section 6.2.3) before it treats the statement as that
       issuer's.  A Relying Party that reads iss from a statement it has
-      not verified through step 8 of Section 6.4 reads an unchecked
+      not verified through step 8 of Section 6.5 reads an unchecked
       claim.
 
    A name is not a signature.  A row id, a statement id and an object id
@@ -2794,19 +3068,20 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       any key, so anyone can compute the id of a statement nobody
       signed.  A statement id leaves out the signature and the
       unprotected header, so a statement with a corrupted signature has
+      the id of the valid one.  An id is evidence of a statement only
+      together with a verification of that statement (Section 5,
+      Section 6.5).
+
+   Rotation.  A rotation record links a new key to an identity only with
 
 
 
-Moore                      Expires 4 June 2027                 [Page 50]
+
+Moore                      Expires 4 June 2027                 [Page 55]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
-      the id of the valid one.  An id is evidence of a statement only
-      together with a verification of that statement (Section 5,
-      Section 6.4).
-
-   Rotation.  A rotation record links a new key to an identity only with
       the old key's statement and the new key's own.  A verifier MUST
       NOT accept a new key on the new key's word, or on the old key's
       alone.  Two successors of one key hand on nothing, so a thief of
@@ -2851,16 +3126,17 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       platform, entity kind and identifier.  Where the identifier space
       is small, the hash can be reversed by enumeration.
 
-
-
-Moore                      Expires 4 June 2027                 [Page 51]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    Low-entropy rows.  A row whose content is guessable, such as a
       ballot, carries a random salt in its payload.  Without it, the row
       id would confirm a guess.
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 56]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
 
    Audience.  cohort_scope limits which nodes may receive a row.  It is
       signed, so a relay cannot widen it.  It does not encrypt the row;
@@ -2909,7 +3185,11 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 52]
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 57]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2965,7 +3245,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 53]
+Moore                      Expires 4 June 2027                 [Page 58]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2984,11 +3264,11 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 17.2.  Informative References
 
    [CC]       CIRIS L3C, "CIRIS Constitution, pre-release tag
-              v1.0-rc23-pre7", November 2026,
+              v1.0-rc23-pre9", November 2026,
               <https://github.com/CIRISAI/CIRISConstitution/tree/
-              v1.0-rc23-pre7>.  The tag v1.0-rc23-pre7, a pre-release of
+              v1.0-rc23-pre9>.  The tag v1.0-rc23-pre9, a pre-release of
               1.0-rc23, is commit
-              66bdf477ea086a148d6ae457470d6f7c00e4268d.
+              45434457471074af25933c34c7cb075c5c0d484b.
 
    [CC-VECTORS]
               CIRIS L3C, "CIRISVerify v23.4.1",
@@ -3021,7 +3301,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 54]
+Moore                      Expires 4 June 2027                 [Page 59]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3077,7 +3357,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 55]
+Moore                      Expires 4 June 2027                 [Page 60]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3133,7 +3413,7 @@ Appendix A.  CDDL
 
 
 
-Moore                      Expires 4 June 2027                 [Page 56]
+Moore                      Expires 4 June 2027                 [Page 61]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3189,7 +3469,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 57]
+Moore                      Expires 4 June 2027                 [Page 62]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3245,7 +3525,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 58]
+Moore                      Expires 4 June 2027                 [Page 63]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3301,7 +3581,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 59]
+Moore                      Expires 4 June 2027                 [Page 64]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3357,7 +3637,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 60]
+Moore                      Expires 4 June 2027                 [Page 65]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3413,7 +3693,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 61]
+Moore                      Expires 4 June 2027                 [Page 66]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3469,7 +3749,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 62]
+Moore                      Expires 4 June 2027                 [Page 67]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3525,7 +3805,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 63]
+Moore                      Expires 4 June 2027                 [Page 68]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3581,7 +3861,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 64]
+Moore                      Expires 4 June 2027                 [Page 69]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3637,7 +3917,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 65]
+Moore                      Expires 4 June 2027                 [Page 70]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3693,13 +3973,24 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 66]
+Moore                      Expires 4 June 2027                 [Page 71]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
      ; a set; each one's key:record stands in refs.also "cites"
      ? "transparency_services": [+ identity-ref],
+     ; the suites in force (CC 2.6.1.13); absent: the suites the text
+     ; names
+     ? "suites": genesis-suites,
+   }
+   ; The suites in force by kind (CC 2.6.1.13): each member a set, never
+   ; empty.
+   genesis-suites = {
+     "signature": [+ int],            ; COSE algorithm identifiers
+     ; wrap_algorithm wire strings (CC 3.3.2)
+     "key_exchange": [+ tstr],
+     "digest": [+ int],               ; COSE hash algorithm identifiers
    }
 
    ; The accord's rows (CC 4.2.1.1, CC 4.2.1.3): payloads of ordinary
@@ -3735,6 +4026,14 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    ; (CC 2.6.1.9): one statement per holder over one payload, with no
    ; author. Its dimension names its kind, confirmed or active;
    ; refs.target names the halt it confirms or ends, and refs.head the
+
+
+
+Moore                      Expires 4 June 2027                 [Page 72]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    ; bundle it is counted over. The map is closed.
    accord-lifecycle = {
      "refs": accord-lifecycle-refs,
@@ -3746,14 +4045,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
      "valid_until": ms-time,
    }
    accord-lifecycle-refs = {
-
-
-
-Moore                      Expires 4 June 2027                 [Page 67]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
      ; the bundle in force the row is counted over, by its object id
      "head": row-ref,
      "target": row-ref,               ; the halt row it confirms or ends
@@ -3791,6 +4082,14 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
      "destination_hash": bstr .size 16,
    }
 
+
+
+
+Moore                      Expires 4 June 2027                 [Page 73]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    ; Room keys. The seat commitment of a private room: SHA-256 over the
    ; deterministic encoding of this array, carried as "seat_commitment"
    ; on the room key's own key record, which is its seat row, and opened
@@ -3801,14 +4100,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    ; that row are distinct bytes, refused at admission otherwise.
    seat-commitment-input = ["CEG-seat/2", room: group-ref, room_key:
      kid, person: identity-ref, nonce: bstr .size 32]
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 68]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    ; A group's id (a family's, a community's, an affiliation's) is
    ; derived from its first version and chosen by nobody: "group-"
@@ -3847,6 +4138,14 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
      ? "dek": bstr .size 32,
      ; from the room key's holder: the person it names
      ? "claim": binding-claim,
+
+
+
+Moore                      Expires 4 June 2027                 [Page 74]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
      ; from the addressee: the encapsulation to the person's binding key
      ? "challenge": bstr .size 1120,
      ; from the room key's holder: the seal the addressee opens
@@ -3858,14 +4157,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
      ; carries the binding key
      ? "occurrence": [+ bstr],
    }
-
-
-
-Moore                      Expires 4 June 2027                 [Page 69]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    binding-confirmation = {
      ; the confirmation's own X-Wing encapsulation
      "enc": bstr .size 1120,
@@ -3900,11 +4191,22 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    ; with its instant of issue; a receipt is issued per batch of a
    ; stream, never per chunk.
 
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 75]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
 Appendix B.  Test Vectors
 
    The known-answer vectors of this form are the verifier's
-   [CC-VECTORS].  [CC] is the tag v1.0-rc23-pre7, a pre-release of
-   1.0-rc23, commit 66bdf477ea086a148d6ae457470d6f7c00e4268d.  It
+   [CC-VECTORS].  [CC] is the tag v1.0-rc23-pre9, a pre-release of
+   1.0-rc23, commit 45434457471074af25933c34c7cb075c5c0d484b.  It
    vendors the models and proofs of its causal kernel (CC 2.7), the
    proof of the key-of-issuer check of Section 6.2.3 among them, from
    the repository CIRISKernel at the tag kernel-v0.4.0, commit
@@ -3914,13 +4216,6 @@ Appendix B.  Test Vectors
    CIRISVerify, v23.4.1, which is commit
    732c44847cc8d0e3bd2779fd186b504478584623, and by the SHA-256 digest
    of the file at that commit.
-
-
-
-Moore                      Expires 4 June 2027                 [Page 70]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    The files for a row statement and its keys:
 
@@ -3938,6 +4233,30 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    The files for the trust root of Section 7, the halt of Section 9.5,
    the node code of Section 7.3, and the receipts and stream heads of
    Section 7.5:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 76]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
 
    edition2/genesis/genesis_bundles_v6.json
      82778bc136e33af7c3c6eaf9fde763b74096868a5186f931f69c3e969bb97be9
@@ -3971,13 +4290,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    + 100.  Both signatures are deterministic, so a second implementation
    that signs the same input reproduces a valid statement byte for byte.
 
-
-
-Moore                      Expires 4 June 2027                 [Page 71]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
 B.1.  What the Files Hold
 
    The row statements file holds five valid statements and 50 refusals,
@@ -3994,6 +4306,14 @@ B.1.  What the Files Hold
    force, an occurrence that binds a key, and a row its subject authors.
    In it the bound key's statement over an occurrence carries that key's
    own identity reference as iss.  One that carries the identity's is
+
+
+
+Moore                      Expires 4 June 2027                 [Page 77]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    not read as proof of possession, and the answer is Waiting on the
    key's statement.  A key that the bundle in force seats is read from
    the seat, with no key record of its own.  An eviction of an
@@ -4026,14 +4346,6 @@ B.1.  What the Files Hold
    key_of_iss_v3.json whose names begin rotation_ give the later
    answers.
 
-
-
-
-Moore                      Expires 4 June 2027                 [Page 72]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    The composer file holds 15 cases of rows read under a family: a
    withdraws or a recants under the family of its target, and a
    supersedes under its own (Section 2.2).
@@ -4050,6 +4362,14 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    statements file predates the rule that each key signs its own record,
    and the end rule of step 4.  The fourth differs from it in three
    places: its directory cases are read by a key's own statement over
+
+
+
+Moore                      Expires 4 June 2027                 [Page 78]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    its record (Section 6.2.1), a key record whose valid_until equals its
    asserted_at is refused, and the cases of a decimal fraction are added
    (Section 4.5).  The other 125 cases are the same bytes with the same
@@ -4082,14 +4402,6 @@ B.2.  A Row Id Known Answer
    764356747a696834592d324c366b6b65414e686963754a51674f5562557878705332
    624a37515264474d
 
-
-
-
-Moore                      Expires 4 June 2027                 [Page 73]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    The row id is the SHA-256 of those 382 bytes:
 
    4d7193e4b48b2313b7f03a9a79fbf8749202c988d94f8909e2fdc652ae74e1f5
@@ -4106,6 +4418,13 @@ B.3.  A Statement Id Known Answer
    69184c003a000111720210696365672d726f772f323a000111706673636f7265733a
    00011171782365766964656e63653a2e73756974653a2e6b696e643a2e63656c6c3a
    2e707265666978
+
+
+
+Moore                      Expires 4 June 2027                 [Page 79]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
 
    The statement id input of Section 5 is the three-element array ["CEG-
    statement-id/2", protected, payload].  Its deterministic encoding is
@@ -4126,7 +4445,7 @@ B.3.  A Statement Id Known Answer
    Its protected header, payload and signature are unchanged.  It
    therefore has the same row id and the same statement id, and it
    verifies with the same answer, Valid, with the same kid and iss: no
-   check of Section 6.4 reads the entry, and a malformed receipt is
+   check of Section 6.5 reads the entry, and a malformed receipt is
    ignored (Section 7.4).
 
    The vector files hold no such pair of their own.  Section 12 records
@@ -4135,16 +4454,6 @@ B.3.  A Statement Id Known Answer
    [CC] also builds schema samples, which are not known-answer vectors.
    The build of this document checks that the CDDL of Appendix A admits
    each valid sample and refuses each broken one.
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 74]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
 Appendix C.  The Earlier Form
 
@@ -4161,8 +4470,17 @@ Changes since draft-moore-scitt-ciris-ceg-04
    publication.
 
    This revision settles the verification answers that -04 listed as
-   open, adds rules of [CC] for the other signed objects and for
-   receipts, and relates this document to another SCITT profile.
+   open, adds rules of [CC] for the suites in force, for an owner's
+   withdrawal, for the other signed objects and for receipts, and
+   relates this document to another SCITT profile.
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 80]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
 
    Verification:
 
@@ -4172,35 +4490,37 @@ Changes since draft-moore-scitt-ciris-ceg-04
       answer is read at the time of reading and is never an admission
       refusal.  Where the statement's key is held and no held record
       covers its instant, it is Invalid and not Waiting (Section 6.2.3,
-      Section 6.4).
+      Section 6.5).
 
    *  A statement outside every held record of its key waits, at either
-      end of the record (Section 6.4).  A key not yet shown to be a key
+      end of the record (Section 6.5).  A key not yet shown to be a key
       of iss is held and asked for again; one that the rows held show is
       not one is Invalid (Section 6.2.3).
 
    *  The Waiting answer of a withdraws or a recants row read under its
-      family is step 9, and Table 3 lists it (Section 6.4).
+      family is step 9, and Table 3 lists it (Section 6.5).
 
    *  The list of reasons gains the detail statement_after_revocation,
       and Section 8.2 says which reasons [CC] names, the rule for
       <member> among them.
 
+   Keys, suites and withdrawal:
+
+   *  Section 6.3 states the suites in force, named by a genesis
+      bundle's charter member suites, and how a suite is added and
+      retired by a later bundle.  It states how a key, a grant and a
+      digest name stand across a retirement, what a retirement costs,
+      and the bounds at which [CC] checks the rule.  Step 2 of
+      Section 6.5 reads alg against the signature suites in force.
+
+   *  Section 8.3 adds rule 5 of [CC]: an agent's one live owner, by a
+      binding in force in the row's own past, withdraws the rows the
+      agent signed, traces included.
+
    Other signed objects and receipts:
 
    *  A later genesis bundle may join tips by further_prev, and the
       join's rules are stated (Section 7, Section 5.3).
-
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 75]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  The CWT claims of an object that is not a row are closed and
       include an optional sub.  A genesis bundle's sub equals its
@@ -4210,6 +4530,14 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    *  A Receipt's iat is REQUIRED, and a Receipt without one is refused,
       receipt_no_instant (Section 7.4).
 
+
+
+
+Moore                      Expires 4 June 2027                 [Page 81]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    Relationship to SCITT:
 
    *  A subsection relates this document to
@@ -4218,22 +4546,18 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    Open issues and the submission:
 
    *  The open issues are restated: those above are closed, and the
-      proposals for a third trust relation, a companion reference, the
-      statement-references scheme and the suites in force are listed
-      (Section 12).
+      proposals for a third trust relation, a companion reference and
+      the statement-references scheme are listed (Section 12).
 
-   *  Section 8.3 adds rule 5 of [CC]: an agent's one live owner, by a
-      binding in force in the row's own past, withdraws the rows the
-      agent signed, traces included.
-
-   *  [CC] is pinned at the tag v1.0-rc23-pre7, a pre-release of
+   *  [CC] is pinned at the tag v1.0-rc23-pre9, a pre-release of
       1.0-rc23, whose kernel proofs are those of kernel-v0.4.0.  The
       vector files stay at the verifier's tag v23.4.1, and [CC] lists
       the row statements and key-of-issuer files this document pins
       (Appendix B).
 
    *  The CDDL of Appendix A is the schema at that tag, and carries
-      further_prev on a genesis bundle and sub in an object's claims.
+      further_prev on a genesis bundle, sub in an object's claims and
+      suites in a genesis bundle's charter.
 
    *  The XML is RFCXML v3 throughout.
 
@@ -4249,15 +4573,6 @@ Changes since draft-moore-scitt-ciris-ceg-03
 
    Those five:
 
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 76]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    *  A rotation is stated in full.  A rotation record names the old
       key's record in refs.target, carries the new key's own statement
       and the old key's, keeps the old record's iss, and is made inside
@@ -4270,12 +4585,19 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       Everything else is Invalid, kid_not_of_iss, and that includes a
       verifier that holds bare keys (Section 6.2.3).  Waiting is said to
       name a key at step 6 and a row at step 8, in every section
-      (Section 6.4).
+      (Section 6.5).
+
+
+
+Moore                      Expires 4 June 2027                 [Page 82]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
 
    *  A key's liveness at the statement's instant is read at step 6.  A
       record covers an instant up to and not including its end, each key
       signs its own record, and a statement that no held record covers
-      waits (Section 6.2.1, Section 6.4).  The Waiting answers are a
+      waits (Section 6.2.1, Section 6.5).  The Waiting answers are a
       table (Table 3).
 
    *  A row type outside the five is Invalid at step 2, malformed:row-
@@ -4307,13 +4629,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    *  A trust root is the lineage of a genesis bundle, and the bundle's
       charter carries its parameters (Section 7).
 
-
-
-Moore                      Expires 4 June 2027                 [Page 77]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    *  Transparency follows SCITT throughout.  A service keeps its own
       log and issues its own Receipt; a root's charter and a room's
       record name the services heads are registered with, at a receipt
@@ -4328,6 +4643,13 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       voice, and head, answers and trusted_through are stated in full
       (Section 5.3).
 
+
+
+Moore                      Expires 4 June 2027                 [Page 83]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  On a row a room key signs, iss is the voice (Section 2.3).
 
    *  A withdraws or a recants row carries the family of its target and
@@ -4341,7 +4663,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
    *  The verification steps name the family's payload rule and its
       reason, edition2_payload_invalid, and a decimal fraction that is
-      not normalised is a second encoding (Section 6.4, Section 4.5).
+      not normalised is a second encoding (Section 6.5, Section 4.5).
 
    *  A node's owner, not the node, accepts and leaves a root, and a
       community names its duty holders (Section 9).
@@ -4361,15 +4683,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
    *  The CDDL of Appendix A is the schema of [CC] 1.0-rc22.
 
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 78]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
 Changes since draft-moore-scitt-ciris-ceg-02
 
    Note to the RFC Editor: please remove this section before
@@ -4380,11 +4693,18 @@ Changes since draft-moore-scitt-ciris-ceg-02
 
    *  A statement's key must be a key of its iss, by one of four ways,
       with the reason kid_not_of_iss and a Waiting answer where a row is
-      missing (Section 6.2, Section 6.4).  Songbo Bu found that -01 did
+      missing (Section 6.2, Section 6.5).  Songbo Bu found that -01 did
       not bind the two.
 
    *  Every check has a reason or token, in one lower-case style, and
       the two tables of Section 8 are the complete list.
+
+
+
+Moore                      Expires 4 June 2027                 [Page 84]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
 
    *  [CC] and each vector file are pinned by commit, each vector file
       also by SHA-256, and one row id known answer is given in full
@@ -4417,15 +4737,6 @@ Changes since draft-moore-scitt-ciris-ceg-01
    *  A fork of two first bundles under a thumbprint anchor roots on
       neither, and the holders a bundle seats name distinct devices.
 
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 79]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    *  refs.target names every row it can target, and the state a
       verifier reports for a superseded, withdrawn or recanted row is
       stated (Section 3, Section 5.3).
@@ -4440,6 +4751,16 @@ Changes since draft-moore-scitt-ciris-ceg-00
    *  The signed object is now the CBOR and COSE form of [CC] 1.0-rc20:
       a COSE_Sign1 over a deterministically encoded payload, with one
       composite ML-DSA-65 and Ed25519 signature.
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 85]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
 
    *  The JSON, JCS and nested-signature sections are replaced by
       Section 4, Section 5 and Section 6.  The earlier form is reduced
@@ -4475,13 +4796,6 @@ Acknowledgments
    read, the two names of a row type outside the five, and the rule for
    naming a member in a reason are the result.
 
-
-
-Moore                      Expires 4 June 2027                 [Page 80]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    A reader of revision -03 pointed out that the statement id was named
    as if [RFC9943] defined it, that the text did not say how it stands
    to the COSE Sig_structure, and that a match on an id could be taken
@@ -4496,6 +4810,14 @@ Author's Address
 
    Eric Moore
    CIRIS L3C
+
+
+
+Moore                      Expires 4 June 2027                 [Page 86]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    Email: eric@ciris.ai
 
 
@@ -4533,4 +4855,18 @@ Author's Address
 
 
 
-Moore                      Expires 4 June 2027                 [Page 81]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 87]

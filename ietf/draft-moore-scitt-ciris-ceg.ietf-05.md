@@ -62,12 +62,12 @@ informative:
   RFC9964:
   SD-CWT: I-D.draft-ietf-spice-sd-cwt-09
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre7"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre9"
     author:
       org: CIRIS L3C
     date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre7
-    annotation: "The tag v1.0-rc23-pre7, a pre-release of 1.0-rc23, is commit 66bdf477ea086a148d6ae457470d6f7c00e4268d."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre9
+    annotation: "The tag v1.0-rc23-pre9, a pre-release of 1.0-rc23, is commit 45434457471074af25933c34c7cb075c5c0d484b."
   I-D.moore-scitt-ciris-trace:
     title: "Signed Reasoning Traces of CIRIS Agents"
     author:
@@ -580,7 +580,7 @@ admission reads a member that can be blinded.
 
 # Names {#names}
 
-## The Row Id
+## The Row Id {#row-id}
 
 A row is named by one digest, its row id.  It is SHA-256 over the
 deterministic encoding of this array:
@@ -600,6 +600,9 @@ row id.  So every voice of a counted row has the same row id.  The
 row id does not change when a voice, a receipt or a disclosure is
 added.  The row id commits to `iat`, `nbf` and `exp`, because they
 are derived from payload members.  It does not read `cty`.
+
+A row id and an object id keep the digest form they were made in.
+After that form retires, they resolve as {{suites}} states.
 
 ## The Statement Id
 
@@ -692,7 +695,7 @@ that count is accepted too.  Any other `iss` is Invalid,
 
 # Signatures and Keys {#sig}
 
-## The Composite Signature
+## The Composite Signature {#composite}
 
 A statement's signature is the composite ML-DSA-65 with Ed25519 of
 {{COMPOSITE-JOSE}}, over {{COMPOSITE-LAMPS}}, at the revisions cited.
@@ -716,9 +719,11 @@ The encoding is the ML-DSA-65 signature (3309 bytes) followed by the
 Ed25519 signature (64 bytes), 3373 bytes in all.  The algorithm
 identifier is -70100, a private-use value.  A key's thumbprint covers
 the identifier, so `kid` and `iss` carry it, and a new identifier
-would rename every identity.  A lineage therefore keeps -70100 for
-its keys.  A move to an assigned identifier is a planned migration,
-by a later genesis bundle that seats the renamed keys (CC 2.6.1.7).
+would rename every identity.  A lineage keeps a key's identifier for
+that key's life.  A key under another suite is another key, reached
+by rotation ({{suites}}).  A move to an assigned identifier, or to
+another suite, is a planned migration by a later genesis bundle,
+never a silent change (CC 2.6.1.7).
 ML-DSA-65 alone is COSE algorithm -49 {{RFC9964}}; CEG does not use
 it alone.
 
@@ -908,6 +913,176 @@ The statements of a genesis bundle and of the accord's rows bind
 their key to the holder by the bundle in force instead (CC 2.6.1.11,
 CC 4.2.1.1).
 
+## Suites in Force {#suites}
+
+A suite is an algorithm identifier of one kind: a signature, a key
+exchange or a digest.  A suite rests on one or more schemes.  A
+statement, wrap or digest under it falls only when every one of its
+schemes is broken.  The break of a suite is the first instant at
+which a party other than a key's holder can sign, open or collide
+under it.  No row marks the break, so this section protects only what
+was registered before it.
+
+The logs of this section are the serve seats of the genesis bundle in
+force ({{genesis}}): n seats, each keeping a log with its
+checkpoints.  A receipt is a seat's receipt over its log (CC
+2.6.1.11).  Q is a strict majority of the n seats.
+
+### The Suites a Reader Holds
+
+The suites in force for a reader MUST be those named by the `suites`
+member of the charter of its genesis bundle in force.  Where the
+member is absent, they are the composite signature of {{composite}},
+the key exchanges of {{CC}} (CC 3.3.2, CC 2.6.1.11), and the digest
+of {{row-id}}.
+
+`suites` is a map of exactly three members, each a non-empty set:
+`signature`, of COSE algorithm identifiers; `key_exchange`, of
+`wrap_algorithm` wire strings; and `digest`, of COSE hash algorithm
+identifiers.  An empty map, a missing or empty member, or any other
+member is malformed: the bundle is Invalid,
+`genesis_bundle_malformed`, with the detail `genesis_bundle_schema`
+({{genesis}}).
+
+A reader MUST NOT hold a row, wrap or reference under a suite or
+digest form that is not in force for it, or that its software does
+not implement.  It refuses it.  A reader whose bundle in force names
+a suite its software lacks MUST report that it is behind.  It MAY
+pull the rows it refused again after upgrading.
+
+### Adding and Retiring a Suite
+
+A suite MUST be added or retired only by a later genesis bundle,
+counted as a later bundle is counted ({{genesis}}).  Software that
+verifies a suite MUST ship before the bundle that adds it.  Adding a
+suite MUST NOT change the verdict on any row a reader holds.  A
+bundle MUST NOT leave the set of any kind empty.  Each suite added
+MUST rest on at least two schemes not known broken.  A recovery MUST
+NOT change `suites`; one that does is Invalid,
+`recovery_changes_other_seat`.
+
+Before a suite retires, every holder MUST be seated, and every
+recovery commitment made again, under a suite that stays in force.
+The retiring bundle MUST join every honest tip its signers hold, and
+its statements MAY be under the suite it retires.
+
+A reader MUST acknowledge only the retirement first registered at Q
+of the seats.  It acknowledges nothing until one qualifies.  After
+acknowledging, a reader MUST count a statement under the retired
+suite only where it is in the lineage past of the acknowledged
+retirement.  A rival retirement anchors nothing.  A retirement MUST
+stay in effect for a reader whatever other heads it holds.  A reader
+that acknowledged another retirement MUST change it only by its
+owner's re-anchoring.
+
+### A Key across a Retirement
+
+A key MUST stand after a retirement only through its key record
+({{key-records}}), whose object id a row named before the break under
+a digest form then kept.
+
+A key record MAY carry a commitment to its successor record.  A
+rotation that reveals the committed record MUST stand whatever the
+logs show, and nothing signed under a retired suite ends it.  A
+commitment MUST pin the successor record together with that record's
+own next commitment.  It MUST blind the options not chosen, and it
+MUST be computed under two independent digests.  A person with a
+commitment MUST rotate before every suite its commitment names is
+broken.
+
+Without a commitment, a first rotation ({{rotation}}) of a key MUST
+stand where it is first in at least Q live checkpoints and no rival
+is first in Q.  A rotation MUST NOT count as protected below R
+receipts from before the break, where (n - R) + e < Q and e <= R - Q
+for e lying seats.  For one lying seat, R is 3 at three seats, 4 at
+four seats and 4 at five seats.  A protected rotation MUST keep
+standing while lying seats number at most R - Q and withholding
+seats at most n - R.  A later rotation MUST stand only on a standing
+earlier rotation, each decided at its own retirement's checkpoint.
+
+### Voids, Revocations and Evictions
+
+A void of a rotation MUST be signed by the key that rotation rotated
+into.  It ends that rotation and MUST NOT give its place to another.
+A revocation of a key MUST end a rotation of that key only where it
+precedes the rotation in at least Q live checkpoints.
+
+Each roster key MUST be rotated by a protected rotation, or evicted
+by a standing eviction, with that rotation or eviction registered
+before the break.  A roster eviction MUST be signed by the kept-suite
+key of the rotation that wins its line.  Two valid evictions of
+different lines MUST annul each other, and the roster is then
+contested.  An eviction no rival answers MUST stand only if it is at
+least two checkpoints old at the retirement.  A rival eviction annuls
+whatever its age.
+
+### Grants and Removals
+
+After a retirement, a grant MUST stand only if it was re-attested
+under a kept suite, with the re-attestation registered before the
+break with R receipts.  An old-suite removal MUST end a grant only
+where it precedes the re-attestation in at least Q live checkpoints.
+A kept-suite removal by the grantor MUST end any re-attested grant.
+Any other row under the retired suite MUST NOT count after the
+retirement.
+
+### Digest Forms
+
+After a digest form retires, a name in it MUST resolve only among
+objects pinned under a kept form.  Two pinned candidates MUST be
+reported as a break.  Software shipped after a digest form is added
+MUST carry the genesis anchor under the kept form.  A reader anchored
+only under the retired form MUST be refused.  A tally MUST count one
+voice per signer per resolved object.
+
+### Key Exchange
+
+A writer MUST wrap only under a key-exchange suite in force for it,
+to the newest occurrence of the recipient it holds.  A recipient
+without a key of such a suite MUST get no wrap.  A link MUST settle
+only on a key-exchange suite in force for both ends.
+
+### What a Retirement Costs
+
+A person who neither committed nor registered a rotation with R
+receipts before the break loses the key's standing.  So does a person
+whose key a thief rotated first, and a person who stays dormant
+between the break and the retirement.  Each one's remedy is to be
+seated again, by its roster or by the accord.  A person with a
+commitment falls to the rule without one when every suite its
+commitment names breaks before it rotates again.  At three or four
+seats one lying seat forces R to equal n, so no withholding seat is
+tolerated; five seats are the fewest that tolerate one of each.  More
+lying or withholding seats than the bounds above lock a protected
+person out without taking the key.  A void under the old suite counts
+for nothing, so a person voids its own rotation only with the new
+key.  A revocation made after the rotation it names does not end it.
+A roster key neither rotated nor evicted lets whoever holds the break
+evict the rotated one.  A thief holding a roster line that answers an
+eviction leaves the roster contested, and recovery is denied.  An
+eviction no rival answers takes two checkpoints to stand.  A grant
+not re-attested under a kept suite before the break ends with the
+suite, and so does any row nobody registered with R receipts before
+the break.  A reader that acknowledged a forged retirement first
+stays on it until its owner re-anchors it, and a forged retirement
+registered first wins every reader.  An eviction made after the
+retiring bundle exists is not in its past and stops counting at the
+acknowledgement.  A reader that has not received the retiring bundle
+accepts what it accepted before.  Content wrapped under a suite
+before its retirement stays readable to whoever breaks every scheme
+of that suite.
+
+### Where the Rule Is Checked
+
+{{CC}} checks every requirement of this section as a property of its
+models of suite rotation, closed by a model checker at stated bounds,
+and each has a planted break that fails it.  The bounds are three to
+five serve seats, one lying seat, up to eight bundles and four forged
+ones.  The removal rule is run at one log only, where Q is 1, and its
+order at more than one seat is not run.  The contents of the receipt
+a person holds are not stated: the runs take a receipt to bind a
+position in its log (CC 2.6.1.13).
+
 ## Counted Rows {#counted}
 
 A counted row is several statements over one payload, one for each
@@ -945,8 +1120,9 @@ A verifier proceeds in this order:
 
 1. Decode strictly: tag 18, and the protected header and the payload
    in the deterministic encoding.
-2. Check the header: `typ` on the closed list; `alg` -70100; edition
-   2; `cty` the constant; a row's type and family labels present, the
+2. Check the header: `typ` on the closed list; `alg` a signature
+   suite in force and implemented ({{suites}}); edition 2; `cty` the
+   constant; a row's type and family labels present, the
    type one of the five and the family registered; an object's
    absent.
 3. Check the payload against the schema: no float or null, the sets,
@@ -1053,7 +1229,7 @@ deterministic encoding of `["CEG-object/2", typ, author, payload]`.
 `author` is the payload's `author`, or null where it has none.  Like
 a row id, it is the same for every voice of a counted object.
 
-## The Genesis Bundle
+## The Genesis Bundle {#genesis}
 
 A trust root is the lineage of a genesis bundle, named by the
 bundle's `family_key_id`, and that is the only kind of root (CC 3.2).
@@ -1063,7 +1239,8 @@ The bundle's payload is a closed map.  `holders` is the root's roster
 and `serve_nodes` its seats, each a set of identity references.
 `charter` carries the root's parameters, which no row carries: the
 recovery commitment of each holder, the scope, `attach_window_secs`,
-`halt_fuse_secs` and, where the root names Transparency Services,
+`halt_fuse_secs`, `suites` where the root names its suites
+({{suites}}) and, where the root names Transparency Services,
 `transparency_services`, `receipt_quorum` and `receipt_cadence_secs`
 ({{heads}}).  Every row the bundle seats stands in `refs.also` under
 `cites`, by row id: the key record of each holder, seat and named
@@ -1984,10 +2161,6 @@ Note to the RFC Editor: please remove this section before publication.
   the CEG statement id ({{names}}) as a scheme, with its known answer
   ({{kat-statement-id}}).  This document tracks that draft.
 
-- A genesis bundle's charter may come to name the signature suites in
-  force, so that a suite is added or retired by a later bundle.  That
-  rule waits on its model in {{CC}}, and this document states none.
-
 - Known-answer vectors of the revocation snapshot and the boot
   manifest are not yet published.
 
@@ -2156,8 +2329,8 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre7`, a pre-release of
-1.0-rc23, commit 66bdf477ea086a148d6ae457470d6f7c00e4268d.  It vendors
+{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre9`, a pre-release of
+1.0-rc23, commit 45434457471074af25933c34c7cb075c5c0d484b.  It vendors
 the models and proofs of its causal kernel (CC 2.7), the proof of the
 key-of-issuer check of {{key-of-iss}} among them, from the repository
 CIRISKernel at the tag `kernel-v0.4.0`, commit e53eb23587ac.
@@ -2388,8 +2561,9 @@ object of it.
 Note to the RFC Editor: please remove this section before publication.
 
 This revision settles the verification answers that -04 listed as
-open, adds rules of {{CC}} for the other signed objects and for
-receipts, and relates this document to another SCITT profile.
+open, adds rules of {{CC}} for the suites in force, for an owner's
+withdrawal, for the other signed objects and for receipts, and
+relates this document to another SCITT profile.
 
 Verification:
 
@@ -2408,6 +2582,18 @@ Verification:
 - The list of reasons gains the detail `statement_after_revocation`,
   and {{tokens}} says which reasons {{CC}} names, the rule for
   `<member>` among them.
+
+Keys, suites and withdrawal:
+
+- {{suites}} states the suites in force, named by a genesis bundle's
+  charter member `suites`, and how a suite is added and retired by a
+  later bundle.  It states how a key, a grant and a digest name stand
+  across a retirement, what a retirement costs, and the bounds at
+  which {{CC}} checks the rule.  Step 2 of {{verify}} reads `alg`
+  against the signature suites in force.
+- {{withdraw-rule}} adds rule 5 of {{CC}}: an agent's one live owner,
+  by a binding in force in the row's own past, withdraws the rows the
+  agent signed, traces included.
 
 Other signed objects and receipts:
 
@@ -2428,19 +2614,16 @@ Relationship to SCITT:
 Open issues and the submission:
 
 - The open issues are restated: those above are closed, and the
-  proposals for a third trust relation, a companion reference, the
-  statement-references scheme and the suites in force are listed
-  ({{open}}).
-- {{withdraw-rule}} adds rule 5 of {{CC}}: an agent's one live owner,
-  by a binding in force in the row's own past, withdraws the rows the
-  agent signed, traces included.
-- {{CC}} is pinned at the tag `v1.0-rc23-pre7`, a pre-release of
+  proposals for a third trust relation, a companion reference and
+  the statement-references scheme are listed ({{open}}).
+- {{CC}} is pinned at the tag `v1.0-rc23-pre9`, a pre-release of
   1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`.  The
   vector files stay at the verifier's tag v23.4.1, and {{CC}} lists
   the row statements and key-of-issuer files this document pins
   ({{vectors}}).
 - The CDDL of {{cddl}} is the schema at that tag, and carries
-  `further_prev` on a genesis bundle and `sub` in an object's claims.
+  `further_prev` on a genesis bundle, `sub` in an object's claims and
+  `suites` in a genesis bundle's charter.
 - The XML is RFCXML v3 throughout.
 
 # Changes since draft-moore-scitt-ciris-ceg-03

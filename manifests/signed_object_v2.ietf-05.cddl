@@ -327,6 +327,13 @@ genesis-charter = {
   ? "receipt_cadence_secs": 1..4294967295, ; where the charter names services: the three transparency members together
   ? "receipt_quorum": 2..4294967295,       ; absent where the charter names no services; 0 is never written
   ? "transparency_services": [+ identity-ref],         ; a set; each one's key:record stands in refs.also "cites"
+  ? "suites": genesis-suites,      ; the suites in force (CC 2.6.1.13); absent: the suites the text names
+}
+; The suites in force by kind (CC 2.6.1.13): each member a set, never empty.
+genesis-suites = {
+  "signature": [+ int],            ; COSE algorithm identifiers
+  "key_exchange": [+ tstr],        ; wrap_algorithm wire strings (CC 3.3.2)
+  "digest": [+ int],               ; COSE hash algorithm identifiers
 }
 
 ; The accord's rows (CC 4.2.1.1, CC 4.2.1.3): payloads of ordinary rows, so these are members of their

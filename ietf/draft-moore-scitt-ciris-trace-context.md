@@ -80,12 +80,12 @@ informative:
       - org: OpenTelemetry
     target: https://opentelemetry.io/docs/specs/semconv/gen-ai/
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre7"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre9"
     author:
       org: CIRIS L3C
     date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre7
-    annotation: "The tag v1.0-rc23-pre7, a pre-release of 1.0-rc23, is commit 66bdf477ea086a148d6ae457470d6f7c00e4268d."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre9
+    annotation: "The tag v1.0-rc23-pre9, a pre-release of 1.0-rc23, is commit 45434457471074af25933c34c7cb075c5c0d484b."
   CIRISAGENT:
     title: "CIRISAgent"
     author:
@@ -1295,7 +1295,7 @@ Note to the RFC Editor: please remove this section before publication.
   draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-01.
   The reference to the trace draft carries that draft's title.
 
-* {{CC}} is pinned at the tag `v1.0-rc23-pre7`, a pre-release of
+* {{CC}} is pinned at the tag `v1.0-rc23-pre9`, a pre-release of
   1.0-rc23.
 
 * The trace row's withdrawal follows Section 2.4.1.1 of {{CC}}: the
