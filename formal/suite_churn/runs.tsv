@@ -1,4 +1,27 @@
 # spec	configuration	expected (closes, or the property TLC must report violated)
+# round three: key standing (3 logs, Q 2, one withholding, one equivocating; 3 persons; 7 changers)
+KeyStand	KeyStand_commit	closes
+KeyStand	KeyStand_quorum_safe	closes
+KeyStand	KeyStand_quorum_equiv	closes
+KeyStand	KeyStand_rotonly	Inv_NoTakeoverRotatedFirst
+KeyStand	KeyStand_onelog_withhold	Inv_NoTakeover
+KeyStand	KeyStand_onelog_lockout	Inv_RotatedKept
+KeyStand	KeyStand_quorum_dormant	Inv_NoTakeover
+KeyStand	KeyStand_quorum_lockout	Inv_RotatedKept
+KeyStand	KeyStand_quorum_late	Inv_LateKept
+KeyStand	KeyStand_quorum_thief	Inv_NoTakeoverRotatedFirst
+KeyStand	KeyStand_quorum_safe2	closes
+KeyStand	KeyStand_anylogfirst	Inv_NoTakeoverRotatedFirst
+KeyStand	KeyStand_noequivvoid	Inv_RotatedKept
+KeyStand	KeyStand_commit_noimmunity	Inv_LateKept
+# round three: the lineage with forged joins (4 forged, 8 bundles, 3 readers), an eviction sibling, receipt-quorum selection
+LineChurn	LineChurn3_forged	closes
+LineChurn	LineChurn3_forged_r2	closes
+LineChurn	LineChurn3_forged_r1	closes
+LineChurn	LineChurn3_evict	closes
+LineChurn	LineChurn3_firstarrival	Inv_AckedHonest
+LineChurn	LineChurn3_nojoin	Inv_EvictionKept
+LineChurn	LineChurn3_w_forgedjoin	W_ForgedJoin
 # round two: the lineage, the rows, the digest forms
 LineChurn	LineChurn_f1	closes
 LineChurn	LineChurn_f1_wide	closes
@@ -19,6 +42,10 @@ LineChurn	LineChurn_w_lag	W_LagCaptured
 LineChurn	LineChurn_w_join	W_JoinCounts
 RowChurn	RowChurn_identity	closes
 RowChurn	RowChurn_removal	closes
+RowChurn	RowChurn_identity_2logs	closes
+RowChurn	RowChurn_removal_2logs	closes
+RowChurn	RowChurn_anylogfirst	Inv_NoTakeover
+RowChurn	RowChurn_w_logconflict	W_LogConflictLoss
 RowChurn	RowChurn_clock_true	closes
 RowChurn	RowChurn_clock_slow	Inv_NoForgedStanding
 RowChurn	RowChurn_clock_fast	Inv_AckedKept

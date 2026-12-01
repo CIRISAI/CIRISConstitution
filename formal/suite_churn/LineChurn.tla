@@ -30,7 +30,11 @@ EXTENDS Naturals, FiniteSets, Sequences
 CONSTANTS OldSch, NewSch, InitBroken, Breakable, Holders, M, Coerced, Readers,
           MaxBundles, MaxForged, Siblings, Join, SiblingRetires,
           AnyRetAnchors, RivalsVoid, NoSticky, NoKept,
-          BreakAfterAck   \* the break comes only after some reader acknowledged the honest retirement
+          BreakAfterAck,  \* the break comes only after some reader acknowledged the honest retirement
+          Evict,          \* an honest eviction S on the add bundle, concurrent with the rotation
+          JoinAllTips,    \* rule: the honest retirement joins every honest tip (the rotation and S)
+          ReceiptRule,    \* rule: a reader acknowledges only the retirement first registered in a quorum of logs
+          ForgeJoins      \* the adversary may forge joins of two bundles
 
 ASSUME 2 * M > Cardinality(Holders) /\ M <= Cardinality(Holders)
 
@@ -39,8 +43,14 @@ Sch(a) == IF a = "old" THEN OldSch ELSE NewSch
 SeatAlg(s) == IF s = "advnew" THEN "new" ELSE s
 R == Readers
 
-VARIABLES bun, broken, hb, ackRet, reanchored
-vars == <<bun, broken, hb, ackRet, reanchored>>
+VARIABLES bun, broken, hb, ackRet, reanchored,
+          firstRet   \* [BLogs -> the first retirement registered at each honest log, or 0]
+vars == <<bun, broken, hb, ackRet, reanchored, firstRet>>
+
+\* three logs for lineage heads at quorum 2: L1 and L2 honest, a third controlled by the adversary, which
+\* vouches for any forged retirement and never for the honest one
+BLogs == {"L1", "L2"}
+BQ == 2
 
 Idxs == 1..Len(bun)
 Forgeable(a) == Sch(a) \subseteq broken
@@ -102,14 +112,24 @@ HA == IF Has("A") /\ DropsOld(Idx("A")) THEN Idx("A") ELSE IF Has("J") THEN Idx(
 HonestValg(ps) == [p \in ps |-> [h \in Holders |-> SeatAlg(bun[p].seat[h])]]
 NewB(ps, ch, seat, valg, forged, role) ==
   [prevs |-> ps, charter |-> ch, seat |-> seat, valg |-> valg, forged |-> forged, role |-> role]
+\* an honest bundle; an honest retirement is registered at every honest log as it is made
 Mk(ps, ch, seat, role) ==
   /\ ~Has(role) /\ Len(bun) < MaxBundles
   /\ bun' = Append(bun, NewB(ps, ch, seat, HonestValg(ps), FALSE, role))
+  /\ firstRet' = IF "old" \notin ch /\ \E q \in ps : "old" \in bun[q].charter
+                 THEN [L \in BLogs |-> IF firstRet[L] = 0 THEN Len(bun) + 1 ELSE firstRet[L]] ELSE firstRet
   /\ UNCHANGED <<broken, hb, ackRet, reanchored>>
 AllNew == [h \in Holders |-> "new"]
 Add == Mk({1}, {"old", "new"}, bun[1].seat, "add")
 Rot == Has("add") /\ Mk({Idx("add")}, {"old", "new"}, AllNew, "rot")
-MkA == Has("rot") /\ Mk({Idx("rot")}, IF SiblingRetires THEN {"new"} ELSE {"old", "new"}, AllNew, "A")
+EvictSeat == [h \in Holders |-> IF h = CHOOSE x \in Holders : TRUE THEN "none" ELSE "new"]
+MkS == Evict /\ Has("add") /\ ~Has("A")
+       /\ Mk({Idx("add")}, {"old", "new"},
+             [h \in Holders |-> IF h = CHOOSE x \in Holders : TRUE THEN "none" ELSE bun[Idx("add")].seat[h]], "S")
+MkA == /\ Has("rot")
+       /\ LET withS == JoinAllTips /\ Has("S") IN
+          Mk(IF withS THEN {Idx("rot"), Idx("S")} ELSE {Idx("rot")},
+             IF SiblingRetires THEN {"new"} ELSE {"old", "new"}, IF withS THEN EvictSeat ELSE AllNew, "A")
 MkB == Siblings /\ Has("rot") /\ Mk({Idx("rot")}, {"old", "new"}, AllNew, "B")
 MkJ == Join /\ Has("A") /\ Has("B") /\ Mk({Idx("A"), Idx("B")}, {"new"}, AllNew, "J")
 
@@ -117,19 +137,28 @@ MkJ == Join /\ Has("A") /\ Has("B") /\ Mk({Idx("A"), Idx("B")}, {"new"}, AllNew,
 \* charter it seats the adversary's own new-suite keys for every holder
 Speaks(p, h) == bun[p].seat[h] = "advnew" \/ h \in Coerced
                 \/ (bun[p].seat[h] \in Algs /\ Forgeable(bun[p].seat[h]))
-Forge(p, ret) ==
-  LET ch == IF ret THEN bun[p].charter \ {"old"} ELSE bun[p].charter
-      Sp == {h \in Holders : Speaks(p, h)} IN
+\* a forged bundle on the predecessors ps (two of them: a forged join)
+Forge(ps, ret) ==
+  LET all == UNION {bun[p].charter : p \in ps}
+      ch == IF ret THEN all \ {"old"} ELSE all
+      p0 == CHOOSE p \in ps : TRUE IN
   /\ Len(bun) < MaxBundles /\ NForged < MaxForged
-  /\ Sp # {} /\ ch # {}
-  /\ bun' = Append(bun, NewB({p}, ch,
-                   IF "new" \in ch THEN [h \in Holders |-> "advnew"] ELSE bun[p].seat,
-                   [q \in {p} |-> [h \in Holders |-> IF h \in Sp THEN SeatAlg(bun[p].seat[h]) ELSE "none"]],
+  /\ ps # {} /\ Cardinality(ps) <= (IF ForgeJoins THEN 2 ELSE 1)
+  /\ \A p \in ps : \E h \in Holders : Speaks(p, h)
+  /\ ch # {}
+  /\ bun' = Append(bun, NewB(ps, ch,
+                   IF "new" \in ch THEN [h \in Holders |-> "advnew"] ELSE bun[p0].seat,
+                   [q \in ps |-> [h \in Holders |-> IF Speaks(q, h) THEN SeatAlg(bun[q].seat[h]) ELSE "none"]],
                    TRUE, "forged"))
-  /\ UNCHANGED <<broken, hb, ackRet, reanchored>>
+  /\ UNCHANGED <<broken, hb, ackRet, reanchored, firstRet>>
+\* the adversary registers a forged retirement at an honest log
+AdvBReg(L, i) == /\ bun[i].forged /\ DropsOld(i) /\ firstRet[L] = 0 /\ firstRet' = [firstRet EXCEPT ![L] = i]
+                 /\ UNCHANGED <<bun, broken, hb, ackRet, reanchored>>
+Qualifies(i) == DropsOld(i) /\ Cardinality({L \in BLogs : firstRet[L] = i}) + (IF bun[i].forged THEN 1 ELSE 0) >= BQ
+MayAck(i) == ~ReceiptRule \/ Qualifies(i)
 
 Break == /\ BreakAfterAck => \E r \in R : HA # 0 /\ ackRet[r] = HA
-         /\ \E s \in Breakable \ broken : broken' = broken \cup {s} /\ UNCHANGED <<bun, hb, ackRet, reanchored>>
+         /\ \E s \in Breakable \ broken : broken' = broken \cup {s} /\ UNCHANGED <<bun, hb, ackRet, reanchored, firstRet>>
 
 (* ---- readers ------------------------------------------------------------------------------- *)
 \* a bundle is admitted when it counts on the statements the reader can verify; the first retirement
@@ -139,22 +168,29 @@ Deliver(r, i) ==
   \* the steward's rule: only what counts is held (round one's rules held what counted before retirement)
   /\ IF AnyRetAnchors \/ RivalsVoid THEN PreC(hb[r] \cup {i}, i) ELSE FCH(r, hb[r] \cup {i}, i)
   /\ hb' = [hb EXCEPT ![r] = hb[r] \cup {i}]
-  /\ ackRet' = IF ackRet[r] = 0 /\ DropsOld(i) /\ FCH(r, hb[r] \cup {i}, i)
+  /\ ackRet' = IF ackRet[r] = 0 /\ DropsOld(i) /\ FCH(r, hb[r] \cup {i}, i) /\ MayAck(i)
                THEN [ackRet EXCEPT ![r] = i] ELSE ackRet
-  /\ UNCHANGED <<bun, broken, reanchored>>
+  /\ UNCHANGED <<bun, broken, reanchored, firstRet>>
+\* a held retirement the reader could not acknowledge on arrival qualifies later
+AckLater(r) == /\ ackRet[r] = 0
+               /\ \E i \in hb[r] : /\ DropsOld(i) /\ FC(r, i) /\ MayAck(i)
+                                  /\ ackRet' = [ackRet EXCEPT ![r] = i]
+               /\ UNCHANGED <<bun, broken, hb, reanchored, firstRet>>
 \* the operator's act: re-anchor the reader on the honest retirement, named out of band; the reader then
 \* pulls the honest line again
 Reanchor(r) ==
   /\ HA # 0 /\ ackRet[r] # 0 /\ ackRet[r] \notin LinPast(HA)
   /\ ackRet' = [ackRet EXCEPT ![r] = HA] /\ reanchored' = reanchored \cup {r}
-  /\ UNCHANGED <<bun, broken, hb>>
+  /\ UNCHANGED <<bun, broken, hb, firstRet>>
 
 Init == /\ bun = << NewB({}, {"old"}, [h \in Holders |-> "old"], [q \in {} |-> 0], FALSE, "genesis") >>
         /\ broken = InitBroken /\ hb = [r \in R |-> {1}] /\ ackRet = [r \in R |-> 0] /\ reanchored = {}
+        /\ firstRet = [L \in BLogs |-> 0]
 
-Next == \/ Add \/ Rot \/ MkA \/ MkB \/ MkJ \/ Break
-        \/ \E p \in Idxs, ret \in BOOLEAN : Forge(p, ret)
-        \/ \E r \in R : (\E i \in Idxs : Deliver(r, i)) \/ Reanchor(r)
+Next == \/ Add \/ Rot \/ MkS \/ MkA \/ MkB \/ MkJ \/ Break
+        \/ \E ps \in SUBSET Idxs, ret \in BOOLEAN : Forge(ps, ret)
+        \/ \E L \in BLogs, i \in Idxs : AdvBReg(L, i)
+        \/ \E r \in R : (\E i \in Idxs : Deliver(r, i)) \/ Reanchor(r) \/ AckLater(r)
 Spec == Init /\ [][Next]_vars
 
 (* ---- properties ---------------------------------------------------------------------------- *)
@@ -171,6 +207,15 @@ Inv_TwoUnbrokenAfterRet == \A r \in R : (HA # 0 /\ ackRet[r] \in LinPast(HA))
 
 \* Witnesses, each required to fail: a reader that acknowledged the forged retirement first counts the
 \* forged line (until its operator re-anchors it); the honest join counts.
+\* F-F. Where the honest retirement was registered first at the honest logs, every reader that
+\* acknowledges anything acknowledges the honest line, whatever reached it first.
+HonestFirst == HA # 0 /\ \A L \in BLogs : firstRet[L] = HA
+Inv_AckedHonest == \A r \in R : (HonestFirst /\ ackRet[r] # 0) => ackRet[r] \in LinPast(HA)
+\* F-E. An honest eviction concurrent with the rotation keeps counting after the retirement.
+HS == IF Has("S") THEN Idx("S") ELSE 0
+Inv_EvictionKept == \A r \in R : (HS # 0 /\ HS \in hb[r] /\ HA # 0 /\ ackRet[r] \in LinPast(HA)) => FC(r, HS)
+\* Witness, required to fail: a forged join counts for some reader.
+W_ForgedJoin == \A r \in R, i \in Idxs : ~(bun[i].forged /\ Cardinality(bun[i].prevs) = 2 /\ FC(r, i))
 W_LagCaptured == \A r \in R : ~(ackRet[r] # 0 /\ bun[ackRet[r]].forged /\ \E i \in Idxs : bun[i].forged /\ FC(r, i))
 W_JoinCounts == \A r \in R : ~(Has("J") /\ FC(r, Idx("J")))
 =============================================================================

@@ -16,6 +16,7 @@ while IFS=$'\t' read -r spec cfg want; do
   log="$META/${cfg//\//_}.log"
   java -Xmx3g -XX:+UseParallelGC -cp "$JAR" tlc2.TLC -workers 2 -deadlock -metadir "$META/${cfg//\//_}" \
        -config "$cfg.cfg" "$spec.tla" > "$log" 2>&1
+  rm -rf "$META/${cfg//\//_}"     # the state directory; the log stays
   states="$(grep -o '[0-9,]* distinct states found' "$log" | tail -1)"
   if [ "$want" = closes ]; then
     if grep -q "No error has been found" "$log"; then ok=$((ok+1)); echo "closes: $cfg ($states)"
