@@ -2398,3 +2398,10 @@ From `crates/ciris-kernel/CHANGELOG.md` at the tag. Already recorded above: cont
 - Text to reconcile (CC 5.3): "Chat and files ride a shaped link only when one end of it is shaped-only" against "the small images that fit the budget" for a file of 64 KiB or less between an offering pair (47.0.0 sends it shaped).
 - Edge 47.0.x named limits: no path for a file's blob bytes between shaping pairs; 47.0.0 silently dropped a file row over 64 KiB (47.0.1 refuses by name).
 - Verify v23.10.0 tagged at 51861af (tag object ec154691).
+
+## Small file inside its row (gap, Edge/Kernel/Persist, 2026-12-01)
+
+- Gap: CC 5.3 promises a shaped-only reader files of at most 64 KiB; `file:v1` only addresses bytes by `digest`. Fill for the tag after pre9: an optional member on `file:v1` carrying the bytes `digest` names, only where `size` <= 65,536; sealed as a content body in a private room; refused on a larger `size` or a digest mismatch. Supersedes the 30 Nov answer "no bytes member".
+- Key the plane sentence on the file's whole size (`size`), never the row's encoded length (Kernel: `plane(family, whole_size, link)`; 0.6.4 changes the caller duty to pass `size` for a file row). Offering pair: files stay on the bulk plane at any size. ShapedOnly link: a file row of at most 64 KiB rides the shaped link.
+- Edge's transport frame limit may still refuse such a row (`ShapedFrameLimit`); the text says "rides the shaped link" and the transport fragments.
+- Waiting on Persist: what v61 did, member name and place, whether `digest` names plain or sealed bytes.
