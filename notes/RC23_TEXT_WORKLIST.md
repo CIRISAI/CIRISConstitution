@@ -2324,3 +2324,12 @@ Answered from CC 3.1.5, 4.3, 2.7.11. Text owed:
 - There is no `key:revocation` payload table in CC 2.6.1.4, and no rule for what a reader does with `trusted_through` (CC 8 lists it open). The bound is `revoked_after` alone. A holder's key revoked with no bound leaves the live holders and unmakes no earlier bundle. Owed: the table and the rule; reconcile the two sentences on a revoke-all of a holder's key.
 - A conferral naming no `under` stands on any live standing of its signer that authorises it at its head (CC 2.4.1.1 "Another standing"; the vendored E7). No text owed.
 - Q1 to Q16 of the same map were not answered by this session; the quoted sections are in the session's lane report.
+
+### Kernel 0.6: Q1 to Q16 settled by the Kernel's as-shipped check (1 Dec); text owed here
+
+Rule adopted (Eric, 30 Nov: "We had these features live before..."): the text first; where silent, what ran; fail closed only where neither exists.
+
+- STEWARD RULING, relayed by the Kernel as first-hand to it (1 Dec): an owner MAY withdraw its agent's rows, traces included, as shipped. Guards: the withdrawer is the agent node's single live owner; it holds an owner-binding in force, read at the target's head; it is the only granter in force. This amends CC 2.4.1.1 (the closed list, and the sentence that a trace's owner does not withdraw it), `formal/standing/Standing.lean` `mayWithdraw`, trace -01's carriage rule and the frozen drafts' text on it. Confirm with Eric before writing.
+- Text owed from the as-shipped verdicts: the definition of a consented contact (mutual live replication grants covering chat; one side's alone is a request); the bulk family list in CC 5.4.3; the `key:revocation` payload table and a rule for `trusted_through`; rule 4's scope named (`consent_revocation`), and the reclaim path against a live owner-binding; `for_key_id` on a replication grant; the steward arm for consent; that a replicated row passes consent on top of audience (and reconcile CC 3.3.7 "No per-peer object is needed" with CC 6.1.5.3); Serve as an answer separate from Offer.
+- Recorded warning: a shipped use of the canonical binding as rule-2 authority is against CC 3.3.14 and is not carried.
+- The full verdict table is in the Kernel's 0.6 notes (TEXT / AS SHIPPED / FAIL-CLOSED per question): read it there when writing.
