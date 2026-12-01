@@ -2282,3 +2282,12 @@ Findings to settle in the text:
 - Rule to state once (CC 5.3.3.10 or CC 2.6.1.7): a classical-only mechanism is admitted only inside a session that a composite signature or a hybrid exchange established, or where everything it carries is already under a hybrid seal.
 - Checked against the two found: the A/V chunk trailer's Ed25519 key is the ephemeral `chunk_key` named in the composite-signed stream key binding (inside a composite-established session); the Reticulum link layer carries only frames under the hybrid transit seal, "apart from the handshake and the one route exchange of item 9", which is a public self-authenticating row. Both conform; no wire change.
 - The same test applies to every later suite: after a rotation, the surviving older half is held to this rule.
+
+### Rooms and calls, answered to Server and Edge from the text (30 Nov, evening)
+
+- Seating a joiner: the answer envelope carries the joiner's `membership:acceptance:v1` row; the widening cites it (CC 3.1.3.2, 2.6.1.4, 4.4.3.9). A widening alone never seats. No text owed.
+- A file row carries no bytes: an inline file is one blob at `digest` (CC 5.3.3.8, 3.3.13). No `data` member. Files wait for the blob plane.
+- `room_binding_xwing_pubkey` is a member of the `identity:occurrence` row, per device; owed: the member in the CDDL; one sentence that an invitation is sealed to each live occurrence's binding key (derived).
+- Calls: a room key is tied to a node only through the binding its holder made (the claim carries the person's occurrence that carries the binding key); no signed row names it. Owed: one sentence in CC 5.3.3 that media links follow an opened binding (derived).
+- A public room's live stream is allowed by CC 5.1 and CC 3.2 and its form (D-04: chunks signed only, the binding says so) is unwritten; Edge 47.0 and Server 0.6 refuse a call start there by one token, as a named limit.
+- A ring is the sealed envelope of CC 2.6.1.11, `info` `CEG-room-wrap/2`. Gap: the member and shape of a ring's content in the envelope's map.
