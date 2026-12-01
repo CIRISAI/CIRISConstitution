@@ -1,6 +1,7 @@
 # Round 2 reply (to ROUND2_ATTACK.md)
 
-Stands at: the commit that adds this file (its parent is `09ef7b1`). Run list: `runs.tsv`, section
+Stands at: specs at `e49cf09`, this reply first committed at `c34076f`; the forged-bound runs are appended
+at a later commit. Run list: `runs.tsv`, section
 "round three". Every run below went through grace-sched, one job at a time. State counts are TLC's distinct
 states. "Closes" means TLC reported no error at those bounds.
 
