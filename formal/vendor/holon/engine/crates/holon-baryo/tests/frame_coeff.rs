@@ -1,6 +1,6 @@
 //! The order defect of the walk at a finite frame rate: D(n) = (Tr_RE - Tr_ER) / Tr_sym with n ticks per e-fold of z,
 //! and its first-order coefficient c = lim n D(n). Written BEFORE `order_defect` and `defect_coefficient` exist.
-//! Arithmetic on the two-flavour model's walk; no claim about nature.
+//! This measures the order coefficient on the ladder with a fixed number of frames per Hubble time, in the two-flavour leptogenesis model.
 use holon_baryo::walk::*;
 
 const POINTS: [(f64, f64, f64); 3] = [(10.0, 0.5, 1.0), (30.0, 0.3, 3.0), (100.0, 0.15, 0.5)];

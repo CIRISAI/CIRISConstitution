@@ -54,11 +54,10 @@
 
 #![forbid(unsafe_code)]
 
-/// OVERSHOOT-1: a minimal JSON reader, the walk predictor and the scorer (the Rust of record for that campaign).
+/// A minimal JSON reader.
 pub mod json;
 pub mod two_sector;
 pub mod walk;
-pub mod walk_score;
 
 /// Where the integration starts (`lepto.py`: `Z0`).
 pub const Z0: f64 = 1e-2;

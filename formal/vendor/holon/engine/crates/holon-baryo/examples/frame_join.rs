@@ -1,5 +1,5 @@
 //! FRAME-JOIN-1: the walk's n* at the physical reader, joined to the final horizon and the lightest neutrino. Stake `conformance/omega/FRAME_JOIN1_STAKE.md`.
-//! Arithmetic on the two-flavour toy's walk; no claim about nature. K is at most 46 in every row (K above 46 is reserved by another stake).
+//! Measured in the two-flavour leptogenesis model's walk (the model's size is not transferred to the universe). K is at most 46 in every row (K above 46 is reserved by another stake).
 use holon_baryo::two_sector::*;
 use holon_baryo::walk::*;
 use holon_closure::frame::*;

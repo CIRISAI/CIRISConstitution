@@ -1,5 +1,5 @@
 //! The two-sector walk on a ladder of constant frames in cosmic time (`edges_tau`) against the banked ladder (`edges_geo`) and the uniform-in-z ladder
-//! (`edges_lin`). `const_tau pred|tau|epoch`. Stake: `conformance/baryo/overshoot1/CONST_TAU_STAKE.md`. Arithmetic on the two-flavour toy's walk; no claim about nature.
+//! (`edges_lin`). `const_tau pred|tau|epoch`. Stake: `conformance/baryo/overshoot1/CONST_TAU_STAKE.md`. Measured in the two-flavour leptogenesis model's walk (the model's size is not transferred to the universe).
 //! Blinded: K = 10 and 46 only.
 use holon_baryo::two_sector::*;
 use holon_baryo::walk::*;

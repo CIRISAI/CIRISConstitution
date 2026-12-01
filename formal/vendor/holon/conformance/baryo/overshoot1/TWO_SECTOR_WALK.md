@@ -336,3 +336,68 @@ Literal maximum of the SIGNED n*net over kappa (the positive branch; where the g
 ## Measured on the frame's own walk: see `CONST_TAU_WALK.md`
 
 On frames of fixed duration the tables above are recomputed in `conformance/baryo/overshoot1/CONST_TAU_WALK.md`. One decay feeds one sector, so the net per decay is half the figure printed here (ratio `0.500000`). With that normalisation, on the frame's own walk, the observed excess `6.1e-10` gives `5.56e4` to `2.55e4` frames per Hubble time and the origin of matter at `1.25e16` to `1.85e16` GeV, no lower than `1.25e16` GeV. The claim and its evidence are the declaration `cosmos.frame_walk`.
+
+## K = 50 to 60: the stake's verdict (TWO_SECTOR_K60_STAKE.md, commit 0b4074c, written before any run at K > 46)
+
+Tables 4, 5 and 6 of `two_sector_walk` (`two_sector_walk 4|5|6`, each a scheduler job: 5 s and 2 s of compute for tables 4 and 6, 153 s for table 5; the K = 50 to 60 tests, 8 of 8 passing, ran in 11 s after a queue wait of about 3 hours; the first submission was dropped at 6 h with exit 75 and resubmitted at normal priority with a 24 h wait). All A values below are in the BANKED normalisation, which is twice the per-decay value (one decay feeds one sector, `CONST_TAU_WALK.md`): the stake's target A = 3.02458e-3 is 1.5123e-3 per decay, and each A_max row below halves to its per-decay value. The statement is about the banked ladder's trend only.
+
+**The stake is MET.** The measured crossing of A_max = 3.02458e-3 is at K = 55.2538 (p = 0.3) and K = 55.2422 (p = 0.5), both inside the staked window 54.8 to 55.5 around K* = 55.2. The plant holds: with both sectors in the same order the net is exactly 0 at K = 50, 55, 55.2, 60 over n = 16 to 512, kappa = 0.1, 0.2, 0.3, 1, p = 0.3, 0.5. Convergence: the order in 1/n is 1.0000 at every row, and the Richardson error is under 2.1e-5 of A (limit 1e-3).
+
+| K | p | kappa* | A_max (banked) | per decay (half) | n_obs | order | a_err/A |
+|---|---|---|---|---|---|---|---|
+| 50 | 0.3 | 0.1791 | 3.36483e-3 | 1.68242e-3 | 5.29547e4 | 1.0000 | 1.62e-5 |
+| 50 | 0.5 | 0.1477 | 3.36611e-3 | 1.68306e-3 | 5.29748e4 | 1.0000 | 1.59e-5 |
+| 55 | 0.3 | 0.1749 | 3.03946e-3 | 1.51973e-3 | 4.78341e4 | 1.0000 | 1.84e-5 |
+| 55 | 0.5 | 0.1441 | 3.03886e-3 | 1.51943e-3 | 4.78246e4 | 1.0000 | 1.82e-5 |
+| 55.2 | 0.3 | 0.1747 | 3.02772e-3 | 1.51386e-3 | 4.76494e4 | 1.0000 | 1.84e-5 |
+| 55.2 | 0.5 | 0.1440 | 3.02706e-3 | 1.51353e-3 | 4.76390e4 | 1.0000 | 1.83e-5 |
+| 60 | 0.3 | 0.1713 | 2.77038e-3 | 1.38519e-3 | 4.35994e4 | 1.0000 | 2.07e-5 |
+| 60 | 0.5 | 0.1410 | 2.76861e-3 | 1.38431e-3 | 4.35716e4 | 1.0000 | 2.06e-5 |
+
+(n_obs is `0.0096 A_max / 6.1e-10` in the banked normalisation; T* and H* are in the table 4 output below.) At K = 55.2 the banked A_max gives n = 4.765e4 against the joining relation's 4.76e4.
+
+**The order coefficient against the closed form** (`conformance/unify/ORDER_LIMIT1_RESULTS.md`, forward values written before these tables were read; table 6 is c_max over the 121-point kappa grid, the method of `FRAME_COEFF.md` table 4):
+
+| K | c_max p = 0.5 | forward | difference | c_max p = 0.3 | difference |
+|---|---|---|---|---|---|
+| 50 | 0.35040 | 0.3508 | -0.00040 | 0.34926 | -0.00154 |
+| 55 | 0.35195 | 0.3523 | -0.00035 | 0.35095 | -0.00135 |
+| 60 | 0.35335 | 0.3537 | -0.00035 | 0.35247 | -0.00123 |
+
+At p = 0.5 the measured c_max lies 0.0004 below the forward value at every K (the formula's stated error at K = 46 is 0.0005); at p = 0.3 it lies 0.0012 to 0.0015 below, inside the 0.001 to 0.002 the closed form puts on the p = 0.3 offset ("about 0.001 lower"). The measured climb is 0.0030 from K = 50 to 55 and 0.0014 per 5 from 55 to 60 at p = 0.5, against 0.0015 per 5 in the forward values.
+
+What the tables show: the A_max curve of the K <= 46 table continues on its fitted trend through K = 60 and crosses 3.02e-3 at K = 55.25 (p = 0.3) and 55.24 (p = 0.5) against the staked 55.2; c_max continues its slow climb at the rate the closed form gave in advance, to within 0.0004 at p = 0.5.
+
+```
+TABLE 5: the plant. Both sectors in the same order (ER-ER, RE-RE, Sym-Sym): worst |net|/|total| over n = 16..512, kappa = 0.1, 0.2, 0.3, 1 and p = 0.3, 0.5, at each new K. Stake: <= 1e-12.
+K =    50: worst |net|/|total| = 0e0  (plant holds)
+K =    55: worst |net|/|total| = 0e0  (plant holds)
+K =  55.2: worst |net|/|total| = 0e0  (plant holds)
+K =    60: worst |net|/|total| = 0e0  (plant holds)
+
+TABLE 4: the washout rows K = 50, 55, 55.2, 60, same method as table 3 (61 log-spaced kappa 0.05..50, parabolic refinement of |A| in ln kappa, ladder 16..512, Richardson). A_target = 6.1e-10 x 4.76e4 / 0.0096 = 3.02458e-3. Stake: crossing inside 54.8 to 55.5 for both p (TWO_SECTOR_K60_STAKE.md).
+order and a_err are read at the grid kappa nearest the peak: order = slope of -ln|net| on ln n, a_err = |R(512) - R(256)| / |A|.
+    K     p     kappa*  interior  sign         A_max         n_obs      T* (GeV)      H* (GeV)    order    a_err/A
+   50   0.3     0.1791      true     -    3.36483e-3     5.29547e4    1.28110e16    2.30555e14   1.0000    1.62e-5
+   50   0.5     0.1477      true     -    3.36611e-3     5.29748e4    1.28085e16    2.30468e14   1.0000    1.59e-5
+   55   0.3     0.1749      true     -    3.03946e-3     4.78341e4    1.34792e16    2.55236e14   1.0000    1.84e-5
+   55   0.5     0.1441      true     -    3.03886e-3     4.78246e4    1.34806e16    2.55287e14   1.0000    1.82e-5
+ 55.2   0.3     0.1747      true     -    3.02772e-3     4.76494e4    1.35053e16    2.56226e14   1.0000    1.84e-5
+ 55.2   0.5     0.1440      true     -    3.02706e-3     4.76390e4    1.35068e16    2.56282e14   1.0000    1.83e-5
+   60   0.3     0.1713      true     -    2.77038e-3     4.35994e4    1.41187e16    2.80027e14   1.0000    2.07e-5
+   60   0.5     0.1410      true     -    2.76861e-3     4.35716e4    1.41232e16    2.80205e14   1.0000    2.06e-5
+
+Crossing of A_max = 3.02458e-3 (linear interpolation of ln A on ln K through the rows above):
+p = 0.3: K_cross = 55.2538  (inside 54.8 to 55.5)
+p = 0.5: K_cross = 55.2422  (inside 54.8 to 55.5)
+VERDICT: MET
+
+TABLE 6: c_max(K) = max over the 121-point kappa grid (1e-2..1e4, parabolic refinement in ln kappa) of c = lim n D(n), ladder 16..512 (the method of FRAME_COEFF.md table 4). Closed-form forward values (ORDER_LIMIT1_RESULTS.md, p = 0.5, written before this table): 0.3508, 0.3523, 0.3537 at K = 50, 55, 60.
+    K     p  kappa@max      c_max    forward  c - forward   interior
+   50   0.3     0.1188    0.34926     0.3508     -0.00154       true
+   50   0.5     0.0989    0.35040     0.3508     -0.00040       true
+   55   0.3     0.1159    0.35095     0.3523     -0.00135       true
+   55   0.5     0.0966    0.35195     0.3523     -0.00035       true
+   60   0.3     0.1134    0.35247     0.3537     -0.00123       true
+   60   0.5     0.0946    0.35335     0.3537     -0.00035       true
+```

@@ -54,7 +54,7 @@ fn the_ordered_sums_and_the_j2_plant() {
     let no = neutrino_sum_mev(2.24, d21, d3l_no, Ordering::Normal).unwrap();
     let io = neutrino_sum_mev(2.24, d21, d3l_io, Ordering::Inverted).unwrap();
     assert!((no - 61.36).abs() < 0.05, "{no}");
-    assert!((io - 102.8).abs() < 0.1, "{io}");
+    assert!((io - 101.26).abs() < 0.01, "{io}");
     let plant = neutrino_sum_mev(20.0, d21, d3l_no, Ordering::Normal).unwrap();
     assert!((plant - 95.8).abs() < 0.1, "{plant}");
     let ms = neutrino_masses_mev(2.24, d21, d3l_no, Ordering::Normal).unwrap();

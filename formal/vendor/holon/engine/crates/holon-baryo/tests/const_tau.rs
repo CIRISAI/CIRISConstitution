@@ -1,6 +1,6 @@
 //! Constant-frame ladders: `edges_tau` (ticks uniform in z^2, `n(z) = n_M z^2` frames per e-fold) and `edges_lin` (uniform in z), and the
 //! per-frame response `rho_k` of the symmetric yield. Written BEFORE those functions exist; staked in `conformance/baryo/overshoot1/CONST_TAU_STAKE.md`
-//! (S1, S2, plants P1, P2, P4, P5). Arithmetic on the two-flavour toy's walk; no claim about nature.
+//! (S1, S2, plants P1, P2, P4, P5). Measured in the two-flavour leptogenesis model's walk (the model's size is not transferred to the universe).
 use holon_baryo::two_sector::*;
 use holon_baryo::walk::*;
 

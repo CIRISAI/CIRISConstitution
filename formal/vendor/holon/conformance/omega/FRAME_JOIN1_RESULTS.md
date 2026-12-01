@@ -4,7 +4,7 @@ Stake `FRAME_JOIN1_STAKE.md` (98cae98), committed alone before any code or run. 
 
 ## The measured number
 
-**At the staked inputs the walk gives `n* = 1.686e4` frames per Hubble time (origin of matter at `T = M = 1.88e16` GeV), the relation turns that into `N_pred = 1.979e61`, and `N_pred / N_meas = 1.929`. J1 is MET, 3.6 % inside the upper edge of the band `[1/2, 2]`.** The lightest neutrino the run implies is `2.24 / sqrt(1.929) = 1.61` meV. J1w is MET: across the reader's range the ratio runs from `0.80` (tan beta 55) to `4.45` (tan beta 45), straddling 1. J2 is MET: `2.2404` meV from the engine function at `N_meas`, and with the frame's spectrum the normal-ordering sum is `61.36` meV, below the DESI DR2 plus CMB bound `64.2` meV, while the inverted-ordering sum is `102.77` meV, above it.
+**At the staked inputs the walk gives `n* = 1.686e4` frames per Hubble time (origin of matter at `T = M = 1.88e16` GeV), the relation turns that into `N_pred = 1.979e61`, and `N_pred / N_meas = 1.929`. J1 is MET, 3.6 % inside the upper edge of the band `[1/2, 2]`.** The lightest neutrino the run implies is `2.24 / sqrt(1.929) = 1.61` meV. J1w is MET: across the reader's range the ratio runs from `0.80` (tan beta 55) to `4.45` (tan beta 45), straddling 1. J2 is MET: `2.2404` meV from the engine function at `N_meas`, and with the frame's spectrum the normal-ordering sum is `61.36` meV, below the DESI DR2 plus CMB bound `64.2` meV, while the inverted-ordering sum is `101.26` meV, above it.
 
 ## Rows
 
@@ -32,6 +32,8 @@ With the joining coefficient as printed (`4.883e65`, Standard Model `g*`) the sa
 
 ## What each outcome says
 
-J1 MET: the frame's matter excess, on its own fixed-duration walk at the supersymmetric tau reader, with the heavy-neutrino washout set by the lightest neutrino and nothing maximised, gives a final horizon `1.93` times the measured one: inside a factor 2, at the upper edge of it. J1w MET: the reader's own range (tan beta 45 to 55) brackets the measured horizon, from 0.80 times to 4.45 times it. J2 MET: the engine's lightest mass at the measured horizon is 2.24 meV (an identity of the function), and normal ordering with that mass sums to 61.4 meV, under the DESI DR2 plus CMB LambdaCDM bound of 64.2 meV, where inverted ordering (102.8 meV) is over it.
+J1 MET: the frame's matter excess, on its own fixed-duration walk at the supersymmetric tau reader, with the heavy-neutrino washout set by the lightest neutrino and nothing maximised, gives a final horizon `1.93` times the measured one: inside a factor 2, at the upper edge of it. J1w MET: the reader's own range (tan beta 45 to 55) brackets the measured horizon, from 0.80 times to 4.45 times it. J2 MET: the engine's lightest mass at the measured horizon is 2.24 meV (an identity of the function), and normal ordering with that mass sums to 61.4 meV, under the DESI DR2 plus CMB LambdaCDM bound of 64.2 meV, where inverted ordering (101.3 meV) is over it.
 
 Where the number is soft, in the stake's own words: the band is narrower than the propagated input uncertainty (factor 1.6 at one sigma), the supersymmetric `c` is unretrieved (the `2c` row gives 0.745), and `r = 1.93` moves by a factor 2.3 across tan beta 45 to 55 alone; the `4.883e65` coefficient gives 2.82.
+
+The inverted-ordering sum uses the PDG convention, `m2^2 = m3^2 + |Dm^2_32|` and `m1^2 = m2^2 - Dm^2_21`, which gives `101.26` meV from the same inputs (`7.49e-5`, `2.484e-3`). The run log prints `102.765`, from the earlier assignment of the splitting to `m1` in `neutrino_masses_mev`. Either sum is above `64.2` meV.

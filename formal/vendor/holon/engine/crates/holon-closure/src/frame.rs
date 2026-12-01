@@ -1,4 +1,4 @@
-//! The frame: the universe as a grid of cells and frames, as arithmetic the engine computes.
+//! The frame: the universe as a grid of cells and frames, as arithmetic the engine computes. The walk that measures it is in `holon-baryo` (`cosmos.frame_walk`, `cosmos.frame_join`); the functions below are arithmetic on its results.
 //!
 //! # What this is
 //!
@@ -210,8 +210,8 @@ pub fn record_written_fraction(n: f64, n_final: f64) -> R {
     dark_energy_fraction(n, n_final)
 }
 
-/// The bias between matter and antimatter rates forced by the frame, `c / (2 n)`, with
-/// `n` the frames per Hubble time and `c` the order coefficient (`0.30` to `0.35`).
+/// The bias between matter and antimatter rates forced by the frame, `c / (2 n)` (one decay feeds one sector, so the net per decay is half the figure of one sector), with
+/// `n` the frames per Hubble time and `c` the order coefficient (`0.30` to `0.35` at its maximum on the fixed-count ladder; on frames of fixed duration `c` is `-Int rho(z) z^-2 dz`, `conformance/baryo/overshoot1/CONST_TAU_WALK.md`).
 pub fn order_bias(c: f64, n_frames_per_hubble_time: f64) -> R {
     let c = nonneg(c, "c")?;
     out(c / (2.0 * positive(n_frames_per_hubble_time, "n_frames_per_hubble_time")?), "order_bias")
@@ -401,7 +401,7 @@ pub enum Ordering {
 
 /// The three masses in meV, as `[m1, m2, m3]` (light-neutrino labels, not sorted): the lightest `m_light` (meV), the solar splitting `dm21` and the
 /// atmospheric `|dm3l|` (eV^2). Normal: `m1 = m_light`, `m2^2 = m1^2 + dm21`, `m3^2 = m1^2 + dm3l` (`dm3l = Dm^2_31`). Inverted: `m3 = m_light`,
-/// `m1^2 = m3^2 + |dm3l|`, `m2^2 = m1^2 + dm21` (`|dm3l|` the size of `Dm^2_32`).
+/// `m2^2 = m3^2 + |dm3l|`, `m1^2 = m2^2 - dm21` (`|dm3l|` the size of `Dm^2_32 = m3^2 - m2^2`).
 pub fn neutrino_masses_mev(m_light_mev: f64, dm21_ev2: f64, dm3l_ev2: f64, ord: Ordering) -> Result<[f64; 3], FrameRefusal> {
     let l = nonneg(m_light_mev, "m_light_mev")?;
     let d21 = nonneg(dm21_ev2, "dm21_ev2")?;
@@ -410,8 +410,8 @@ pub fn neutrino_masses_mev(m_light_mev: f64, dm21_ev2: f64, dm3l_ev2: f64, ord: 
     let r = match ord {
         Ordering::Normal => [l, (l * l + d21).sqrt(), (l * l + d3).sqrt()],
         Ordering::Inverted => {
-            let m1 = (l * l + d3).sqrt();
-            [m1, (m1 * m1 + d21).sqrt(), l]
+            let m2 = (l * l + d3).sqrt();
+            [(m2 * m2 - d21).sqrt(), m2, l]
         }
     };
     for x in r {

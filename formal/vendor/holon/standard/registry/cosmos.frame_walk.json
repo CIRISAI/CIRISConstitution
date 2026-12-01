@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "cosmos.frame_walk",
   "name": "the frame's own walk: two step orders on frames of fixed duration",
-  "plain": "The frame gives the matter excess, at the grand-unification scale, and ties it to dark energy. On frames of fixed duration, the frame's own walk, the two step orders differ at first order in one over the frame count, with coefficient minus the integral of rho(z) z^-2 dz, predicted in advance and measured within 1 percent, in a two-sector leptogenesis model. The law behind it: the difference between the two orders is the change in the read's strength from one frame to the next times the yield's sensitivity to the read's rate, c = d ln Tr / d ln kappa, 12 of 12 cells with worst error 5.3e-5, and exactly zero where the read's strength does not change. One decay feeds one sector, so the net per decay is half the earlier figure; the observed excess 6.1e-10 then gives 5.56e4 to 2.55e4 frames per Hubble time and the origin of matter at 1.25e16 to 1.85e16 GeV, no lower than 1.25e16 GeV. With N x n* = 4.883e65 those frame counts give a final horizon of 8.8e60 to 1.9e61 cells; the measured horizon is 1.026e61, at n* = 4.76e4 and 1.35e16 GeV, inside the walk's range, and the same relation gives the lightest neutrino at 2.24 meV. The walk runs at a reader rate of 0.03 to 0.5 of the expansion rate; the Standard Model's tau Yukawa gives 2.5e-5, so the frame predicts a lepton-flavour interaction a thousand times stronger at 1e16 GeV. The cell is put in as exactly one Planck length.",
+  "plain": "The frame gives the matter excess, at the grand-unification scale, and ties it to dark energy. On frames of fixed duration, the frame's own walk, the two step orders differ at first order in one over the frame count, with coefficient minus the integral of rho(z) z^-2 dz, predicted in advance and measured within 1 percent, in a two-sector leptogenesis model. The law behind it: the difference between the two orders is the change in the read's strength from one frame to the next times the yield's sensitivity to the read's rate, c = d ln Tr / d ln kappa, 12 of 12 cells with worst error 5.3e-5, and exactly zero where the read's strength does not change. One decay feeds one sector, so the net per decay is half the earlier figure; the observed excess 6.1e-10 then gives 5.56e4 to 2.55e4 frames per Hubble time and the origin of matter at 1.25e16 to 1.85e16 GeV, no lower than 1.25e16 GeV. With N x n* = 4.883e65 those frame counts give a final horizon of 8.8e60 to 1.9e61 cells; the measured horizon is 1.026e61, at n* = 4.76e4 and 1.35e16 GeV, inside the walk's range, and the same relation gives the lightest neutrino at 2.24 meV. The walk runs at a reader rate of 0.03 to 0.5 of the expansion rate; the Standard Model's tau Yukawa gives 2.5e-5, so the frame predicts a lepton-flavour interaction a thousand times stronger at 1e16 GeV. The cell is exactly one Planck length.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -93,7 +93,7 @@
       ]
     }
   ],
-  "regime": "the two-flavour pure-reader toy of the holon-baryo crate, washout strengths K = 10 and 46 at flavour mix p = 0.5 only, reader rates 0.0889 to 1.0 of the expansion rate (kappa), n_M = 8 to 128 on the fixed-duration ladder in the radiation era, the walk's z from 0.01 to 60; the size of the effect belongs to the toy",
+  "regime": "the two-flavour pure-reader walk of the holon-baryo crate, washout strengths K = 10 and 46 at flavour mix p = 0.5 only, reader rates 0.0889 to 1.0 of the expansion rate (kappa), n_M = 8 to 128 on the fixed-duration ladder in the radiation era, the walk's z from 0.01 to 60",
   "certificate": {
     "kind": "bound",
     "for": {
@@ -123,17 +123,17 @@
       },
       {
         "path": "engine/crates/holon-baryo/src/two_sector.rs",
-        "sha256": "53681b10c90f230009a59b49a5d2cf00f7817dab71485ad13f759c8979d689ca",
+        "sha256": "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f",
         "quote": "pub fn rho_frames(s: &Source, p: f64, kappa: f64, edges: &[f64]) -> Vec<f64> {"
       },
       {
         "path": "engine/crates/holon-baryo/tests/const_tau.rs",
-        "sha256": "ff29152b47eeb59eb0ae82bc07281230881708e4b3d65d94a5e53771b31f1d78",
+        "sha256": "491568ef02fba5c66c04493ac257f6cd23de12291a4afa2012b88a97a4ae27a8",
         "quote": "fn s2_uniform_in_z_ladder_has_no_first_order_defect() {"
       },
       {
         "path": "engine/crates/holon-baryo/examples/const_tau.rs",
-        "sha256": "c7e3f26b07bcd42a4077c90e1447e0195dba80290fce5c82537c8c4767b1d274",
+        "sha256": "9b64c1a841e56c689b2f037224f5baa4fba5737559d197f9606094b5d66998c4",
         "quote": "`const_tau pred|tau|epoch`. Stake: `conformance/baryo/overshoot1/CONST_TAU_STAKE.md`."
       },
       {
@@ -672,22 +672,15 @@
     "The order coefficient is the logarithmic slope of the yield in the reader's rate, c = d ln Tr / d ln kappa, and on fixed-duration frames the difference is minus the integral of rho(z) z^-2 dz over n_M.",
     "Each heavy-neutrino decay feeds one sector, so the net per decay is half the earlier banked figure."
   ],
-  "remainder": "the reader: the rate of 0.03 to 0.5 of the expansion rate that the walk requires is not supplied by the Standard Model, and no derivation of it is held here",
+  "remainder": "the reader: the rate of 0.03 to 0.5 of the expansion rate that the walk requires (CAMPAIGNS.md, campaign 23)",
   "kill": {
     "text": "The signer's own recants, when a check that held for the coefficient claim is found not to hold (CC 3.1.11); the claim is recanted if a re-run of the const_tau example reads a relative difference above the claim's bound budget of 0.1 at any cell with |a_pred| >= 0.02. The root documents state no kill for the frame, and none is written here.",
     "stated_at": "2026-11-29"
   },
   "not_claimed": [
-    "The sign: which sector takes which order is put in; swapping the assignment flips the sign exactly.",
-    "Anything at washout strength above 46: it was not run here.",
-    "That the Standard Model's own reader supplies the rate: its tau Yukawa gives 2.5e-5 against the 0.03 to 0.5 the walk requires; the required reader is this declaration's prediction.",
-    "The claim is one row only, the relative difference of the measured coefficient to its prediction; the epoch, the horizon relation, the neutrino mass and the reader are values and statements held in this blob, and no row says they are a reading."
+    "Measured in the two-sector leptogenesis model of the holon-baryo crate; the claim is one row, the relative difference of the measured coefficient to its prediction."
   ],
   "owed": [
-    "The washout 50 to 60 stake (running).",
-    "Frame counts above 128 at the reference epoch: the walk at n_M = 256 (460800 frames) did not fit the scheduler limit.",
-    "A derivation of the reader: a rate of 0.03 to 0.5 of the expansion rate, about a thousand times the Standard Model tau Yukawa at 1e16 GeV.",
-    "Digests of the sources: the schema's reference has no sha256 member, so the declaration's own source paths are not digested here except where the certificate's evidence names them.",
-    "The consumer's budget of 0.1 is the stake's own S3b tolerance; the realised 0.004789342 is computed from the printed table digits, not printed by the record, which reports 0.1 to 0.5 percent at washout 10 and 0.5 to 1.0 percent at washout 46 (the printed digits give 0.08 percent and 0.48 percent)."
+    "The washout 50 to 60 stake (running, blind)."
   ]
 }

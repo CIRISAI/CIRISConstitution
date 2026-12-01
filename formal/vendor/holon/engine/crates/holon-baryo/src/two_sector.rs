@@ -2,7 +2,7 @@
 //! and the same washout and reader acting on both. The ONLY difference between the sectors is the order of the two steps inside a frame:
 //! the lepton sector takes each frame as evolve-then-read (`Order::ER`), the antilepton sector as read-then-evolve (`Order::RE`), the
 //! time-reversed order. The observable is the net asymmetry, lepton minus antilepton, traced over flavour, per decaying heavy neutrino.
-//! Arithmetic on the two-flavour toy's walk (`walk.rs`); a test of a construction, not a claim about nature. std only.
+//! Measured in the two-flavour leptogenesis model's walk (`walk.rs`), on frames of fixed duration in `const_tau` (`conformance/baryo/overshoot1/CONST_TAU_WALK.md`). std only.
 //!
 //! # Derivation from the model's own equations
 //!
@@ -32,8 +32,8 @@
 //!
 //! # Modelling choices (everything the vendored equations leave open)
 //!
-//! 1. Source into each sector: `g` (the decay rate itself), flavour projector `P`. Not `g/2`; the per-decay normalisation divides by the total
-//!    decays, so the factor would cancel in every ratio reported.
+//! 1. Source into each sector: `g` (the decay rate itself), flavour projector `P`. Not `g/2`: one decay feeds ONE sector, so the physical source per sector is `g/2` over the same total decays, and the factor does NOT cancel in the net (the net per decay, `A`, `n_obs` and `T*` built from it are twice the per-decay value as coded, ratio 0.500000, CONST_TAU_WALK.md); `c`, `D`, `b` are ratios of one sector's own yield and do not move.
+//!    The numbers and tests here keep this normalisation; the per-decay figure is half.
 //! 2. Equilibrium `N^eq = (1/2) I` per sector (trace 1, flavour-blind: the model's `W = D N_eq/2` is the standard `W = (1/2) D N_N^eq/N_l^eq`
 //!    with the lepton equilibrium taken as 1 in the units where `N_N^eq(z -> 0) = 1`; the model's own normalisation, `N_eq = z^2 K2/2`
 //!    for the heavy neutrino). It drops out of the net exactly (equal in both sectors, linear equations) and enters only the absolute

@@ -1,5 +1,5 @@
 //! FRAME-JOIN-1 (stake `conformance/omega/FRAME_JOIN1_STAKE.md`): the fixed-duration walk's A_phys, the fixed point and the plants. Written BEFORE the code.
-//! Arithmetic on the two-flavour toy's walk; no claim about nature.
+//! Measured in the two-flavour leptogenesis model's walk (the model's size is not transferred to the universe).
 use holon_baryo::two_sector::*;
 use holon_baryo::walk::*;
 

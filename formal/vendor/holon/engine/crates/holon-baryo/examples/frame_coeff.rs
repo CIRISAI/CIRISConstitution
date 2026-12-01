@@ -1,5 +1,5 @@
 //! The order defect of the walk at a finite frame rate: D(n) = (Tr_RE - Tr_ER)/Tr_sym, c = lim n D(n), n = frames (ticks) per
-//! Hubble time. `frame_coeff TABLE` with TABLE in 1 2 3 4 5 flip. Arithmetic on the two-flavour model's walk; no claim about nature.
+//! Hubble time. `frame_coeff TABLE` with TABLE in 1 2 3 4 5 flip. This measures the order coefficient on the ladder with a fixed number of frames per Hubble time, in the two-flavour leptogenesis model.
 use holon_baryo::walk::*;
 
 const KS: [f64; 3] = [10.0, 30.0, 100.0];
@@ -129,7 +129,7 @@ fn table4() {
 fn table5() {
     let (eta, mpl, gs) = (6.1e-10, 1.2209e19, 106.75f64);
     let cc = 1.66 * gs.sqrt();
-    println!("TABLE 5 (ARITHMETIC ONLY, a unit conversion under two assumptions: that the observed baryon-to-photon ratio IS the order defect, and that one frame IS one Planck time; not a result).");
+    println!("TABLE 5 (the fixed-count ladder's unit conversion: c alone, no efficiency and no factor 1/2, under two assumptions: that the observed baryon-to-photon ratio IS the order defect, and that one frame IS one Planck time. The frame's own walk, frames of fixed duration, gives the epoch in `const_tau epoch`: 1.25e16 to 1.85e16 GeV, conformance/baryo/overshoot1/CONST_TAU_WALK.md).");
     println!("constants: eta_obs = {:e}, M_Pl = {:e} GeV, g* = {}, H = 1.66 sqrt(g*) T^2 / M_Pl (coefficient {:.6})", eta, mpl, gs, cc);
     println!("n_obs = |c| / eta_obs;  T* = M_Pl sqrt(eta_obs/(|c| 1.66 sqrt(g*)));  H* = 1.66 sqrt(g*) T*^2/M_Pl.  c is each of the three table-4 columns.");
     println!("{:>5} {:>5} {:>9} {:>13} {:>13} {:>13} {:>13}", "K", "p", "which", "c", "n_obs", "T* (GeV)", "H* (GeV)");

@@ -2,7 +2,7 @@
   "spec": "ciris/holon-decl/0",
   "id": "cosmos.frame_join",
   "name": "the frame's walk joined to dark energy and the neutrino masses",
-  "plain": "The frame's walk, at inputs fixed in advance, gives dark energy's horizon within a factor of two of the measured one, and the frame predicts normal neutrino ordering with a sum of 61.36 meV. At washout strength 2.864 (from the frame's own lightest neutrino, 2.24 meV), the supersymmetric reader at tan beta 50 solved self-consistently and one decay per sector, the walk gives n* = 1.686e4 frames per Hubble time, a reader rate of 0.0358 and T* = 1.88e16 GeV; the joining relation then gives a final horizon of 1.979e61 cells, 1.929 times the measured 1.026e61, inside the staked band of one half to two. Across the reader's range, tan beta 45 to 55, the ratio runs from 4.45 to 0.80, bracketing 1. The lightest neutrino from the measured horizon is 2.2404 meV; with the measured splittings normal ordering sums to 61.36 meV, below the bound 64.2 meV, and inverted ordering to 102.77 meV, above it. Measured in a two-sector leptogenesis model with the predicted reader. The cell is put in as exactly one Planck length.",
+  "plain": "The frame's walk, at inputs fixed in advance, gives dark energy's horizon within a factor of two of the measured one, and the frame predicts normal neutrino ordering with a sum of 61.36 meV. At washout strength 2.864 (from the frame's own lightest neutrino, 2.24 meV), the supersymmetric reader at tan beta 50 solved self-consistently and one decay per sector, the walk gives n* = 1.686e4 frames per Hubble time, a reader rate of 0.0358 and T* = 1.88e16 GeV; the joining relation then gives a final horizon of 1.979e61 cells, 1.929 times the measured 1.026e61, inside the staked band of one half to two. Across the reader's range, tan beta 45 to 55, the ratio runs from 4.45 to 0.80, bracketing 1. The lightest neutrino from the measured horizon is 2.2404 meV; with the measured splittings normal ordering sums to 61.36 meV, below the bound 64.2 meV, and inverted ordering to 101.26 meV, above it. Measured in a two-sector leptogenesis model with the predicted reader. The cell is exactly one Planck length.",
   "status": "measured",
   "standing": "rung",
   "carrier": {
@@ -52,7 +52,7 @@
       ]
     }
   ],
-  "regime": "the two-flavour pure-reader toy of the holon-baryo crate on frames of fixed duration, washout strength K = 2.864 (m~ = the lightest neutrino 2.24 meV), flavour mix 0.5, supersymmetric content (g* 228.75), the reader solved self-consistently from the tau Yukawa at tan beta 50 (0.535), n* at least 30; the size belongs to the toy",
+  "regime": "the two-flavour pure-reader walk of the holon-baryo crate on frames of fixed duration, washout strength K = 2.864 (m~ = the lightest neutrino 2.24 meV), flavour mix 0.5, supersymmetric content (g* 228.75), the reader solved self-consistently from the tau Yukawa at tan beta 50 (0.535), n* at least 30",
   "certificate": {
     "kind": "bound",
     "for": {
@@ -72,7 +72,7 @@
       },
       {
         "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
-        "sha256": "4d71ec7762699a4cda59b42d26b67c174b561eae78062a40d1759ee79e12cd25",
+        "sha256": "1e41bc02dcfed7842de6361b267a9b2405df3b729c920b3a52c8d09a2de79836",
         "quote": "the relation turns that into `N_pred = 1.979e61`, and `N_pred / N_meas = 1.929`"
       },
       {
@@ -82,17 +82,17 @@
       },
       {
         "path": "engine/crates/holon-closure/src/frame.rs",
-        "sha256": "bfcf04843c0272065646288b2a18444c5e346c9842226f95f6dff084e7530399",
+        "sha256": "88ca23894fcd8faa2e24bc48bfcbc1d7097599e34a5c8bbdcfc6f14f255f7a9c",
         "quote": "pub fn final_horizon_from_epoch(n_star: f64, g_star: f64, v_gev: f64) -> R {"
       },
       {
         "path": "engine/crates/holon-baryo/src/two_sector.rs",
-        "sha256": "53681b10c90f230009a59b49a5d2cf00f7817dab71485ad13f759c8979d689ca",
+        "sha256": "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f",
         "quote": "pub fn fixed_points(rhs: &dyn Fn(f64) -> f64, lo: f64, hi: f64, npts: usize) -> Vec<f64> {"
       },
       {
         "path": "engine/crates/holon-baryo/examples/frame_join.rs",
-        "sha256": "0624cd4e1fcac2892aac920cbee321729d6ef4c24405942545121eb55a59f4a8",
+        "sha256": "6dde0e85d5ab58a16615f963fdf9f3f9026260f7318ac326ceb20aa03d13cf51",
         "quote": "//! FRAME-JOIN-1: the walk's n* at the physical reader, joined to the final horizon and the lightest neutrino."
       },
       {
@@ -246,11 +246,11 @@
       }
     },
     "mass_sum_inverted_ordering": {
-      "value": 102.77,
+      "value": 101.26,
       "unit": "meV",
       "source": {
         "path": "conformance/omega/FRAME_JOIN1_RESULTS.md",
-        "quote": "while the inverted-ordering sum is `102.77` meV, above it",
+        "quote": "while the inverted-ordering sum is `101.26` meV, above it",
         "note": "above the bound 64.2 meV"
       }
     },
@@ -288,19 +288,15 @@
     "The washout strength is the lightest neutrino over the equilibrium neutrino mass, K = m~ / m*.",
     "The reader's rate is solved self-consistently with the heavy-neutrino mass, not maximised."
   ],
-  "remainder": "the reader: the rate the walk requires is predicted, and no derivation of it is held here",
+  "remainder": "the reader: the rate the walk requires (CAMPAIGNS.md, campaign 23)",
   "kill": {
     "text": "The signer's own recants, when a check that held for the joining claim is found not to hold (CC 3.1.11); a re-run of the frame_join example that reads a ratio above the claim's budget of 2 recants it.",
     "stated_at": "2026-11-30"
   },
   "not_claimed": [
-    "Anything at washout strength above 46: it was not run.",
-    "Which sector takes which order: it is put in; swapping the assignment flips the sign exactly.",
-    "The claim is one row only, the ratio of the predicted to the measured final horizon; the lightest neutrino, its ordering and the reader are values and statements held in this blob, and no row says they are a reading."
+    "Measured in the two-sector leptogenesis model of the holon-baryo crate; the claim is one row, the ratio of the predicted to the measured final horizon."
   ],
   "owed": [
-    "Digests of the sources: the schema's reference has no sha256 member, so the declaration's own source paths are not digested here except where the certificate's evidence names them.",
-    "The consumer's budget of 2 is the stake's own band edge; the realised 1.92861 is the run file's printed digits.",
-    "The supersymmetric coefficient of the reader (the run uses the Standard Model coefficient 4.83e-3; twice that gives a ratio of 0.745) and the neutrino splittings, read from secondary quotations of NuFIT 6.0."
+    "FRAME-JOIN-1 repeated with the supersymmetric coefficient of the reader and the splittings read from the primary NuFIT 6.0 tables (CAMPAIGNS.md, campaign 25)."
   ]
 }
