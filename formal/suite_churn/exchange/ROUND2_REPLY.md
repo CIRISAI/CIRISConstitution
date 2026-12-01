@@ -74,9 +74,10 @@ the retirement, and re-issue grants that a forged removal ended, which shrinks Q
   finish. I stopped it at 7,732,677 distinct states with 6.2 million still on the queue; no violation had
   been found. A one-reader run at the same bundle bounds was likewise stopped at 8,193,669 states without a
   violation. I then added one reduction: no two forged bundles with the same predecessors and charter. The
-  reduced runs (`LineChurn3_forged_r1`, `LineChurn3_forged3` with 2 readers, 7 bundles and 3 forged) are
-  queued behind other work on the shared machine. Their results will be appended below under "Appended",
-  with the commit. Until then, F-F at your full bounds is not closed.
+  reduced runs (`LineChurn3_forged_r1`, and `LineChurn3_forged3` with 2 readers, 7 bundles and 3 forged)
+  waited 80 minutes behind other work on the shared machine without starting, and I withdrew them. They are
+  in `runs.tsv` and run as given. F-F at your full bounds is not closed. It closes at the `LineChurn3_evict`
+  bounds (2 readers, 2 forged, 7 bundles, forged joins allowed).
 - Receipt-quorum selection closes `Inv_AckedHonest` where the honest retirement was registered first at the
   honest logs. A forged-first reader or a newcomer waits, with nothing acknowledged, until the honest
   retirement arrives.
