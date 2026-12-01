@@ -2364,3 +2364,10 @@ From `crates/ciris-kernel/CHANGELOG.md` at the tag. Already recorded above: cont
 - Why the owner rule names `user` only (lane C).
 - Q7 self-delegation; D1 a seat's standing to another node; D2 the stranger set by family.
 - Duty-seat withdrawal: the lone conferrer's concurrent case is built as derived, fail-closed; the counted concurrent case is a named limit.
+
+## Step 8: an occurrence held with a later span (Verify, 2026-12-01)
+
+- Answered by quotation (CC 2.6.1.7): it is not a disproof; the statement waits on an occurrence. Invalid `kid_not_of_iss` only where each held record of the key is of another identity or its chain does not reach.
+- Text owed: say in the step-8 paragraph that a held occurrence which does not cover the instant refutes nothing.
+- Text owed (instant against head): a device's own key record signed before its only occurrence's span never leaves Waiting. Asked Verify what Kernel's cases carry for that shape.
+- rc23-pre8 cut 2026-12-01 (32a981a): Holon register at CIRISHolon f4576710, gate script vendored; nothing else moved from pre7.
