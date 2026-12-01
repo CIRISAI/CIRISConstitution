@@ -2428,3 +2428,17 @@ From `crates/ciris-kernel/CHANGELOG.md` at the tag. Already recorded above: cont
 - Edge wire-forms hash on branch now 54209f3c224d37e1bbb7210b358d56527ef67f0e2c00863f2d090a3e178b57b0 (BULK v1 also covers blob frames on plane 1); vendor at merge.
 - Blob receipt names adopted from Kernel 0.6.6 (land at the tag with `bytes`): waits `wait_row`, `own_receipt_pending`; refusals `bytes_in_row`, `no_file_row`, `unsolicited_blob`, `bytes_not_held`, `sender_no_receipt`. Liveness of a `here`: instant <= now < `expires_at`, not withdrawn, no `none` by the same holder, digest and scope at the same or a later instant.
 - CORRECTION to the blob receipt entries above (Eric to Server, first-hand, relayed by Server and Kernel): the receipt need only be HELD, not live within 72 hours; receive needs both the receiver's file row and the sender's receipt. So at both gates the receipt is a held `here` by the holder, at the content's scope and room, not withdrawn by its signer and not followed by a `none` from the same holder, digest and scope at the same or a later instant. No clock at either gate. The 72 hours stays as the freshness of holder discovery and display (CC 5.3.2.1, CC 3.1.3.3); write the two apart.
+
+## pre10 tagged (2026-12-01, 23:10 GMT)
+
+`v1.0-rc23-pre10` on dccf056 (tag object 7e1a2c0c). Carries: the 16 KiB file bound and `large_row_bytes`; the file row's `bytes`; `blind_member_sealed` and the twelve `[body.note]` cells; the blob receipt gates and seven names; the suites set pointer; the step-8 occurrence arms; the duty-seat sentence; the suites vector pins. Peers told: Kernel, Persist, Edge, Server. Verify's session was not listed.
+
+Left open by the text lane, for the cut:
+- No CDDL rule and no Part 2 member table for the `file:v1` payload; its members live only in the CC 3.3.13 field set.
+- The file family's erasure cell reads purge only; the text also names withdrawal.
+- CC 3.1.3.3 rule (5) words the 72 hours as the claim's own expiry; reword beside the new paragraph.
+- `shaped_file_max_bytes` `read_by` names the vendored tiers model, which states 64 KiB as a row maximum; C078 is a dated note. The 15-frame timing source is not in the repo.
+- CHANGELOG lines and the CC 8.3.4 check for everything in pre10.
+- Drafts stay frozen at pre9. Only the erasable-members section lacks the new refusal name; that is a -06 item.
+- Asked Kernel whether 0.6.4 planes a large file's ROW unshaped (it must not).
+- Model fix 1da8cbd on `rc23-suites-fix` awaits its full run before merge.
