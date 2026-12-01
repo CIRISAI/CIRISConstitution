@@ -2356,3 +2356,11 @@ Rule adopted (Eric, 30 Nov: "We had these features live before..."): the text fi
 - Text owed: step 9's "an announce already makes public" holds only for an announced node; state that a node whose binding is held only at `self` answers a route fetch only from a dialler that already holds its route.
 - Gap: may the dialled end close an unanswered link early (derived: yes, same jittered footing for every unanswered dialler, no reason carried).
 - Gap: a dial rule for the dialler. Derived from step 6 ("a dialler holding none of these fails closed"): hold no anchor, do not dial; dial again when a code, key-plane record, Rooted binding or handed route lands. Two unannounced nodes joined only by a bootstrap address never dial each other.
+
+## Kernel 0.6.0 tagged (e02b7b2, pinned pre7): its list of text owed (2026-12-01)
+
+From `crates/ciris-kernel/CHANGELOG.md` at the tag. Already recorded above: contact definition (Q16), bulk family list, `key:revocation` payload table and `trusted_through` (Q20), re-bind under a later bundle (Q18), contested re-bind (Q19). To check or add:
+- Q2, the trace sentence of CC 2.4.1.1 owner arm: rule 5 is in pre7; ask Kernel what is still missing against the pre7 text.
+- Why the owner rule names `user` only (lane C).
+- Q7 self-delegation; D1 a seat's standing to another node; D2 the stranger set by family.
+- Duty-seat withdrawal: the lone conferrer's concurrent case is built as derived, fail-closed; the counted concurrent case is a named limit.
