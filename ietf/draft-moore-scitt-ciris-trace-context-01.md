@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-trace-context-01
 number:
-date: 2026-11-30
+date: 2026-12-01
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -80,12 +80,12 @@ informative:
       - org: OpenTelemetry
     target: https://opentelemetry.io/docs/specs/semconv/gen-ai/
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre6"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre7"
     author:
       org: CIRIS L3C
     date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre6
-    annotation: "The tag v1.0-rc23-pre6, a pre-release of 1.0-rc23, is commit 4c7e8fe25ee150435d7a4a22ade2d3af81a2c400."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre7
+    annotation: "The tag v1.0-rc23-pre7, a pre-release of 1.0-rc23, is commit 66bdf477ea086a148d6ae457470d6f7c00e4268d."
   CIRISAGENT:
     title: "CIRISAgent"
     author:
@@ -953,10 +953,11 @@ following rules of that form matter:
   agent signer kind; a node, host or person key MUST NOT sign it.  The
   machine-checkable form is the key-role contract of {{CC}}
   (`manifests/key_roles.json`, family `trace:{form}:{version}`, signer
-  kind `agent`).  Only the key that signed a trace withdraws it; the
-  agent's owner does not, and a person named in a call's manifest
-  withdraws consent or contests the trace by reconsideration instead
-  ({{CC}}, Section 2.4.1.1).
+  kind `agent`).  The key that signed a trace withdraws it, and so
+  does the agent's one live owner by a binding in force in the
+  trace's own past.  A person named in a call's manifest withdraws
+  consent or contests the trace by reconsideration instead ({{CC}},
+  Section 2.4.1.1).
 
 * The row names its run: `run_kind` is in the signed bytes, from the
   closed set of {{CC}} (`production`, `prod-personal`, `prod-managed`,
@@ -1294,10 +1295,16 @@ Note to the RFC Editor: please remove this section before publication.
   draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-01.
   The reference to the trace draft carries that draft's title.
 
-* The trace row's withdrawal follows Section 2.4.1.1 of {{CC}}: only
-  the key that signed a trace withdraws it, the agent's owner does
-  not, and a person named in a manifest withdraws consent or contests
-  the trace by reconsideration.
+* {{CC}} is pinned at the tag `v1.0-rc23-pre7`, a pre-release of
+  1.0-rc23.
+
+* The trace row's withdrawal follows Section 2.4.1.1 of {{CC}}: the
+  key that signed a trace withdraws it, and a person named in a
+  manifest withdraws consent or contests the trace by reconsideration.
+
+* The agent's one live owner, by a binding in force in the trace's
+  own past, also withdraws a trace (rule 5 of Section 2.4.1.1 of
+  {{CC}}).
 
 * The statement that every score elsewhere in the trace is a fixed6
   integer is replaced.  A manifest carries only integers; how the

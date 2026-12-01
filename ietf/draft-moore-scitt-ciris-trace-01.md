@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-trace-01
 number:
-date: 2026-11-30
+date: 2026-12-01
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -85,12 +85,12 @@ informative:
       - org: OpenTelemetry
     target: https://opentelemetry.io/docs/specs/semconv/gen-ai/
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre6"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre7"
     author:
       org: CIRIS L3C
     date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre6
-    annotation: "The tag v1.0-rc23-pre6, a pre-release of 1.0-rc23, is commit 4c7e8fe25ee150435d7a4a22ade2d3af81a2c400."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre7
+    annotation: "The tag v1.0-rc23-pre7, a pre-release of 1.0-rc23, is commit 66bdf477ea086a148d6ae457470d6f7c00e4268d."
   CIRISAGENT:
     title: "CIRISAgent"
     author:
@@ -1045,8 +1045,9 @@ signature, its keys and its admission are those of
 {{I-D.moore-scitt-ciris-ceg}}; this document repeats none of them.
 The signer is the agent: {{CC}} (Section 3.1.5) and its key-role
 contract (`manifests/key_roles.json`, family `trace:{form}:{version}`,
-signer kind `agent`) give a trace's attestation and its withdrawal to
-the agent alone, and an admitter verifies the statement at the door.
+signer kind `agent`) give a trace's attestation to the agent alone,
+and an admitter verifies the statement at the door.  The agent
+withdraws a trace, and so does the agent's owner ({{carriage}}).
 A node, host or person key MUST NOT sign a trace.
 
 Because the statement signature covers the whole payload, it covers
@@ -1202,22 +1203,32 @@ The statement's signature is the trace's signature ({{signing}}).
    values are admitted alike.
 
 6. **Signer and withdrawal.**  The family is reserved ({{CC}},
-   Section 3.4.5).  Its attestation and its withdrawal are the
-   agent's own, signer kind `agent`; an admitter MUST refuse a
-   `trace:*` row signed by any other key.
+   Section 3.4.5).  Its attestation is the agent's own, signer kind
+   `agent`; an admitter MUST refuse a `trace:*` row signed by any
+   other key.  Its withdrawal is the agent's, or its owner's (rule 7).
 
-7. **Erasure.**  Only the signer's withdrawal, or after retirement the
-   custodian its retirement row names, erases a trace.  The agent's
-   owner does not withdraw it, since the trace is the record of what
-   the agent's key did ({{CC}}, Section 2.4.1.1).  An owner MAY stop
-   its own node holding a trace's bytes; that reaches no copy another
-   party holds under a consent grant.
+7. **Erasure.**  An agent's trace is erased by its signer's
+   `withdraws` under rule 1 of Section 2.4.1.1 of {{CC}}, by its
+   owner's under rule 5, or after retirement by the custodian its
+   `retired` row names ({{CC}}, Section 3.1.5).  The owner's
+   withdrawal is the owner's erasure of what its agent recorded, and
+   it is one owner's act.  The withdrawal names in `refs.head` an
+   owner-binding of the agent's key by the withdrawal's own signer,
+   and the binding is in the trace's own past; at that head the
+   withdrawal's signer is the key's one live owner and the only
+   granter in force over it.  A key with live bindings by two
+   distinct owners has no owner, and nobody withdraws its traces
+   under rule 5 ({{CC}}, Section 2.4.1.1).  The agent's owner MAY
+   instead stop their own node holding a trace's bytes.  That is a
+   separate, lesser act: it withdraws nothing, and it reaches no copy
+   another party holds under a consent grant.
 
 8. **Contest and the named party's copy.**  A party named in a trace
    does not withdraw it.  Its path is withdrawing consent, which
    starts the deletion clock, and it contests a held trace by
    `reconsideration:{grounds}` ({{CC}}, Section 2.4.1.1).  Where the
-   signer withdraws a trace, a party the trace names who held it MAY
+   signer or its owner withdraws a trace, a party the trace names who
+   held it MAY
    keep the trace and its withdrawal together at `self` scope.  A node
    serves that copy to no one, it counts toward no score, standing or
    grant, and it gives way to every duty to delete ({{CC}}, Section
@@ -1715,8 +1726,10 @@ person's traces.
 
 **Erasure.**  A person whose data is in a trace keeps the route of
 {{CC}}: withdrawing consent starts a deletion clock.  The trace itself
-is erased only by its signer or custodian ({{carriage}}).  Where the
-signer withdraws a trace, a person it names who held it may keep it at
+is erased by its signer, by the agent's owner, or by its custodian
+({{carriage}}).  The owner's withdrawal is the owner's erasure of what
+its agent recorded about the owner and about others.  Where the signer or its
+owner withdraws a trace, a person it names who held it may keep it at
 `self` scope, served to no one, and that copy gives way to every duty
 to delete ({{CC}}, Section 2.4.1.1).
 
@@ -2050,13 +2063,20 @@ Note to the RFC Editor: please remove this section before publication.
   draft-moore-scitt-ciris-ceg-05 and
   draft-moore-scitt-ciris-trace-context-01.
 
-* Withdrawal and erasure follow Section 2.4.1.1 of {{CC}}: only the key
-  that signed a trace withdraws it, and the agent's owner does not.  A
-  new row rule ({{carriage}}, rule 8) states that a party named in a
-  trace contests it by `reconsideration:{grounds}`, and that where the
-  signer withdraws a trace, a party it names who held it may keep it
-  at `self` scope, served to no one.  The Privacy Considerations say
-  the same.
+* {{CC}} is pinned at the tag `v1.0-rc23-pre7`, a pre-release of
+  1.0-rc23.
+
+* Withdrawal and erasure follow Section 2.4.1.1 of {{CC}}.  A new row
+  rule ({{carriage}}, rule 8) states that a party named in a trace
+  contests it by `reconsideration:{grounds}`, and that where the
+  signer or its owner withdraws a trace, a party it names who held it
+  may keep it at `self` scope, served to no one.  The Privacy
+  Considerations say the same.
+
+* The agent's owner withdraws a trace ({{carriage}}, rule 7), under
+  rule 5 of Section 2.4.1.1 of {{CC}}: the agent key's one live owner,
+  by a binding in force in the trace's own past.  Stopping a node
+  holding the bytes stays a separate, lesser act.
 
 * The Security Considerations add two entries: a trace signed by a
   revoked key and dated before the revocation's `revoked_after` reads

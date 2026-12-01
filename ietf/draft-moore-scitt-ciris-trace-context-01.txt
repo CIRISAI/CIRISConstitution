@@ -4,8 +4,8 @@
 
 Supply Chain Integrity, Transparency, and Trust                 E. Moore
 Internet-Draft                                                 CIRIS L3C
-Intended status: Informational                          30 November 2026
-Expires: 3 June 2027
+Intended status: Informational                           1 December 2026
+Expires: 4 June 2027
 
 
  Context Manifests for the CIRIS Agent Trace: Prompt Context Provenance
@@ -53,9 +53,9 @@ About This Document
 
 
 
-Moore                      Expires 3 June 2027                  [Page 1]
+Moore                      Expires 4 June 2027                  [Page 1]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 Status of This Memo
@@ -73,7 +73,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 June 2027.
+   This Internet-Draft will expire on 4 June 2027.
 
 Copyright Notice
 
@@ -109,9 +109,9 @@ Table of Contents
 
 
 
-Moore                      Expires 3 June 2027                  [Page 2]
+Moore                      Expires 4 June 2027                  [Page 2]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
      4.2.  Form  . . . . . . . . . . . . . . . . . . . . . . . . . .  12
@@ -165,9 +165,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                  [Page 3]
+Moore                      Expires 4 June 2027                  [Page 3]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    Measurement of that agent, before the mechanism in this document
@@ -221,9 +221,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                  [Page 4]
+Moore                      Expires 4 June 2027                  [Page 4]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    5.  *Declared against observed.* Each segment records its span and a
@@ -277,9 +277,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                  [Page 5]
+Moore                      Expires 4 June 2027                  [Page 5]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
       segment, whether the stage must, may or must not receive it, and
@@ -333,9 +333,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                  [Page 6]
+Moore                      Expires 4 June 2027                  [Page 6]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    In the reference implementation the ablated stages are entropy and
@@ -389,9 +389,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                  [Page 7]
+Moore                      Expires 4 June 2027                  [Page 7]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
         |                     | already taken in the task         |
@@ -445,9 +445,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                  [Page 8]
+Moore                      Expires 4 June 2027                  [Page 8]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 3.3.  Source
@@ -501,9 +501,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                  [Page 9]
+Moore                      Expires 4 June 2027                  [Page 9]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
       kind (amendment, deferral or response_attestation), its
@@ -557,9 +557,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 10]
+Moore                      Expires 4 June 2027                 [Page 10]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    The reason this is evidence and not configuration: a judge prompted
@@ -613,9 +613,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 11]
+Moore                      Expires 4 June 2027                 [Page 11]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
       +==========================+==================================+
@@ -669,9 +669,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 12]
+Moore                      Expires 4 June 2027                 [Page 12]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    2.  *Firewall.* At an ablated stage, every untrusted kind is either
@@ -725,9 +725,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 13]
+Moore                      Expires 4 June 2027                 [Page 13]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
       +================+============================================+
@@ -781,9 +781,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 14]
+Moore                      Expires 4 June 2027                 [Page 14]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    Every field value comes from the engine's state or from a
@@ -837,9 +837,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 15]
+Moore                      Expires 4 June 2027                 [Page 15]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
      "provider_kwargs_added": [* tstr],
@@ -893,9 +893,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 16]
+Moore                      Expires 4 June 2027                 [Page 16]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
      "verifier": tstr,
@@ -949,9 +949,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 17]
+Moore                      Expires 4 June 2027                 [Page 17]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
      "detail": tstr,
@@ -1005,9 +1005,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 18]
+Moore                      Expires 4 June 2027                 [Page 18]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
       when the messages it sent hash to messages_sha256.  Absent when
@@ -1061,9 +1061,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 19]
+Moore                      Expires 4 June 2027                 [Page 19]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    The untrusted_bytes check normalizes text by collapsing whitespace
@@ -1117,9 +1117,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 20]
+Moore                      Expires 4 June 2027                 [Page 20]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 9.  Formal Model
@@ -1173,9 +1173,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 21]
+Moore                      Expires 4 June 2027                 [Page 21]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    +=====================+=============================================+
@@ -1229,9 +1229,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 22]
+Moore                      Expires 4 June 2027                 [Page 22]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    Results at [FORMAL]: the contract configuration satisfies all
@@ -1285,9 +1285,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 23]
+Moore                      Expires 4 June 2027                 [Page 23]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    The secret is held by the agent and never disclosed in a trace.  User
@@ -1328,10 +1328,11 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
       uses to the agent signer kind; a node, host or person key MUST NOT
       sign it.  The machine-checkable form is the key-role contract of
       [CC] (manifests/key_roles.json, family trace:{form}:{version},
-      signer kind agent).  Only the key that signed a trace withdraws
-      it; the agent's owner does not, and a person named in a call's
-      manifest withdraws consent or contests the trace by
-      reconsideration instead ([CC], Section 2.4.1.1).
+      signer kind agent).  The key that signed a trace withdraws it, and
+      so does the agent's one live owner by a binding in force in the
+      trace's own past.  A person named in a call's manifest withdraws
+      consent or contests the trace by reconsideration instead ([CC],
+      Section 2.4.1.1).
 
 
 
@@ -1340,10 +1341,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-
-Moore                      Expires 3 June 2027                 [Page 24]
+Moore                      Expires 4 June 2027                 [Page 24]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    *  The row names its run: run_kind is in the signed bytes, from the
@@ -1397,9 +1397,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 25]
+Moore                      Expires 4 June 2027                 [Page 25]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
       of the system prompt and skills, but not who supplied each piece
@@ -1453,9 +1453,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 26]
+Moore                      Expires 4 June 2027                 [Page 26]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
       +====================+========================================+
@@ -1509,9 +1509,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 27]
+Moore                      Expires 4 June 2027                 [Page 27]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
       Table 9: AUDIT draft-charter signals and where they are carried
@@ -1565,9 +1565,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 28]
+Moore                      Expires 4 June 2027                 [Page 28]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
       1370).  The pinned per-level schema leaves event data open to
@@ -1621,9 +1621,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 29]
+Moore                      Expires 4 June 2027                 [Page 29]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 14.  Privacy Considerations
@@ -1677,9 +1677,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 30]
+Moore                      Expires 4 June 2027                 [Page 30]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    [RFC5646]  Phillips, A., Ed. and M. Davis, Ed., "Tags for Identifying
@@ -1720,11 +1720,11 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
               preparation/blob/main/audit-charter.md>.
 
    [CC]       CIRIS L3C, "CIRIS Constitution, pre-release tag
-              v1.0-rc23-pre6", November 2026,
+              v1.0-rc23-pre7", November 2026,
               <https://github.com/CIRISAI/CIRISConstitution/tree/
-              v1.0-rc23-pre6>.  The tag v1.0-rc23-pre6, a pre-release of
+              v1.0-rc23-pre7>.  The tag v1.0-rc23-pre7, a pre-release of
               1.0-rc23, is commit
-              4c7e8fe25ee150435d7a4a22ade2d3af81a2c400.
+              66bdf477ea086a148d6ae457470d6f7c00e4268d.
 
    [CIRISAGENT]
               CIRIS L3C, "CIRISAgent", n.d.,
@@ -1733,9 +1733,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 31]
+Moore                      Expires 4 June 2027                 [Page 31]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    [FORMAL]   CIRIS L3C, "H3ERE context-flow model (TLA+), vendored at
@@ -1789,9 +1789,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 32]
+Moore                      Expires 4 June 2027                 [Page 32]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    [I-D.gilda-audit-agent-audit-record]
@@ -1845,9 +1845,9 @@ Internet-Draft        CIRIS Trace Context Manifest         November 2026
 
 
 
-Moore                      Expires 3 June 2027                 [Page 33]
+Moore                      Expires 4 June 2027                 [Page 33]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
    [RFC8785]  Rundgren, A., Jordan, B., and S. Erdtman, "JSON
@@ -1901,9 +1901,9 @@ Appendix A.  Measured Motivation
 
 
 
-Moore                      Expires 3 June 2027                 [Page 34]
+Moore                      Expires 4 June 2027                 [Page 34]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 Appendix B.  Example
@@ -1957,9 +1957,9 @@ Appendix B.  Example
 
 
 
-Moore                      Expires 3 June 2027                 [Page 35]
+Moore                      Expires 4 June 2027                 [Page 35]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
      "c38e1604e79f43dfd5dd92f5d2c2188716b860c04154ff90627ba120c9a07916",
@@ -2007,21 +2007,25 @@ Changes since draft-moore-scitt-ciris-trace-context-00
       draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-
       01.  The reference to the trace draft carries that draft's title.
 
+   *  [CC] is pinned at the tag v1.0-rc23-pre7, a pre-release of
+      1.0-rc23.
 
 
 
 
-
-
-Moore                      Expires 3 June 2027                 [Page 36]
+Moore                      Expires 4 June 2027                 [Page 36]
 
-Internet-Draft        CIRIS Trace Context Manifest         November 2026
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
-   *  The trace row's withdrawal follows Section 2.4.1.1 of [CC]: only
-      the key that signed a trace withdraws it, the agent's owner does
-      not, and a person named in a manifest withdraws consent or
-      contests the trace by reconsideration.
+   *  The trace row's withdrawal follows Section 2.4.1.1 of [CC]: the
+      key that signed a trace withdraws it, and a person named in a
+      manifest withdraws consent or contests the trace by
+      reconsideration.
+
+   *  The agent's one live owner, by a binding in force in the trace's
+      own past, also withdraws a trace (rule 5 of Section 2.4.1.1 of
+      [CC]).
 
    *  The statement that every score elsewhere in the trace is a fixed6
       integer is replaced.  A manifest carries only integers; how the
@@ -2065,8 +2069,4 @@ Author's Address
 
 
 
-
-
-
-
-Moore                      Expires 3 June 2027                 [Page 37]
+Moore                      Expires 4 June 2027                 [Page 37]

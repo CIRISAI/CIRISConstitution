@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-trace-latest
 number:
-date: 2026-11-30
+date: 2026-12-01
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -85,12 +85,12 @@ informative:
       - org: OpenTelemetry
     target: https://opentelemetry.io/docs/specs/semconv/gen-ai/
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre6"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre7"
     author:
       org: CIRIS L3C
     date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre6
-    annotation: "The tag v1.0-rc23-pre6, a pre-release of 1.0-rc23, is commit 4c7e8fe25ee150435d7a4a22ade2d3af81a2c400."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre7
+    annotation: "The tag v1.0-rc23-pre7, a pre-release of 1.0-rc23, is commit 66bdf477ea086a148d6ae457470d6f7c00e4268d."
   CIRISAGENT:
     title: "CIRISAgent"
     author:
@@ -1207,16 +1207,21 @@ The statement's signature is the trace's signature ({{signing}}).
    `agent`; an admitter MUST refuse a `trace:*` row signed by any
    other key.  Its withdrawal is the agent's, or its owner's (rule 7).
 
-7. **Erasure.**  The signer's withdrawal, its owner's withdrawal, or
-   after retirement that of the custodian its retirement row names,
-   erases a trace.  The owner withdraws as the agent key's one live
-   owner and the only granter in force over it, by an owner's binding
-   in force that is in the trace's own past ({{CC}}, Section 2.4.1.1,
-   rule 5).  A key with two live owners has no owner, and nobody
-   withdraws its traces as owner.  An owner MAY instead stop its own
-   node holding a trace's bytes.  That is a separate, lesser act: it
-   withdraws nothing and reaches no copy another party holds under a
-   consent grant.
+7. **Erasure.**  An agent's trace is erased by its signer's
+   `withdraws` under rule 1 of Section 2.4.1.1 of {{CC}}, by its
+   owner's under rule 5, or after retirement by the custodian its
+   `retired` row names ({{CC}}, Section 3.1.5).  The owner's
+   withdrawal is the owner's erasure of what its agent recorded, and
+   it is one owner's act.  The withdrawal names in `refs.head` an
+   owner-binding of the agent's key by the withdrawal's own signer,
+   and the binding is in the trace's own past; at that head the
+   withdrawal's signer is the key's one live owner and the only
+   granter in force over it.  A key with live bindings by two
+   distinct owners has no owner, and nobody withdraws its traces
+   under rule 5 ({{CC}}, Section 2.4.1.1).  The agent's owner MAY
+   instead stop their own node holding a trace's bytes.  That is a
+   separate, lesser act: it withdraws nothing, and it reaches no copy
+   another party holds under a consent grant.
 
 8. **Contest and the named party's copy.**  A party named in a trace
    does not withdraw it.  Its path is withdrawing consent, which
@@ -1723,7 +1728,7 @@ person's traces.
 {{CC}}: withdrawing consent starts a deletion clock.  The trace itself
 is erased by its signer, by the agent's owner, or by its custodian
 ({{carriage}}).  The owner's withdrawal is the owner's erasure of what
-its agent recorded about it and about others.  Where the signer or its
+its agent recorded about the owner and about others.  Where the signer or its
 owner withdraws a trace, a person it names who held it may keep it at
 `self` scope, served to no one, and that copy gives way to every duty
 to delete ({{CC}}, Section 2.4.1.1).
@@ -2057,6 +2062,9 @@ Note to the RFC Editor: please remove this section before publication.
 * The references name the revisions this suite releases together:
   draft-moore-scitt-ciris-ceg-05 and
   draft-moore-scitt-ciris-trace-context-01.
+
+* {{CC}} is pinned at the tag `v1.0-rc23-pre7`, a pre-release of
+  1.0-rc23.
 
 * Withdrawal and erasure follow Section 2.4.1.1 of {{CC}}.  A new row
   rule ({{carriage}}, rule 8) states that a party named in a trace

@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-ceg-latest
 number:
-date: 2026-11-30
+date: 2026-12-01
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -62,12 +62,12 @@ informative:
   RFC9964:
   SD-CWT: I-D.draft-ietf-spice-sd-cwt-09
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre6"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre7"
     author:
       org: CIRIS L3C
     date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre6
-    annotation: "The tag v1.0-rc23-pre6, a pre-release of 1.0-rc23, is commit 4c7e8fe25ee150435d7a4a22ade2d3af81a2c400."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre7
+    annotation: "The tag v1.0-rc23-pre7, a pre-release of 1.0-rc23, is commit 66bdf477ea086a148d6ae457470d6f7c00e4268d."
   I-D.moore-scitt-ciris-trace:
     title: "Signed Reasoning Traces of CIRIS Agents"
     author:
@@ -1470,7 +1470,7 @@ A `withdraws` row against a target row T is admitted when its signer
 meets one of these rules:
 
 Rule 0:
-: If T is a counted row, rules 1 to 4 do not reach it.  T is
+: If T is a counted row, rules 1 to 5 do not reach it.  T is
   withdrawn only by a `withdraws` counted under T's own rule.  A
   quorum's act is undone only by a quorum.
 
@@ -1489,6 +1489,29 @@ Rule 3:
 Rule 4:
 : The signer holds a live `delegates_to` from a party of rules 1 to
   3, and the kept list binds it as it binds them.
+
+Rule 5:
+: The signer is the owner of the `agent` key that signed T.  The
+  withdrawal names in `refs.head` an owner-binding of that key by the
+  withdrawal's own signer, and the binding is in T's own past.  At
+  that head the withdrawal's signer is the key's one live owner and
+  the only granter in force over it (CC 3.2).
+
+Rule 5 is the owner's erasure of what its agent recorded about the
+owner and about others.  It reaches every row the agent's key signed
+that rule 1 reaches, traces included.  It is one owner's act and
+needs no count.  A key with no live owner-binding, or with live
+bindings by two distinct owners, has no owner, and nobody withdraws
+its rows under rule 5.  An owner whose binding ended does not
+withdraw what the agent signed after that end, since that binding is
+not in force in the row's own past.  A later owner does not withdraw
+a row the agent signed before its own binding, since that binding is
+not in the row's own past.  The agent's own withdrawal under rule 1
+is unchanged.  The kept list binds a named party under rules 2 to 4,
+and it binds rule 5 no more than it binds rule 1.  A party the row
+names still contests it by `reconsideration:{grounds}`, and MAY keep
+its own copy at `self` scope.  A duty to delete still outranks any
+kept copy (CC 2.4.1.1).
 
 Where T names several parties, an admitted withdrawal from one
 retires T for all of them.  A withdrawal reaches forward only: acts
@@ -2133,8 +2156,8 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre6`, a pre-release of
-1.0-rc23, commit 4c7e8fe25ee150435d7a4a22ade2d3af81a2c400.  It vendors
+{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre7`, a pre-release of
+1.0-rc23, commit 66bdf477ea086a148d6ae457470d6f7c00e4268d.  It vendors
 the models and proofs of its causal kernel (CC 2.7), the proof of the
 key-of-issuer check of {{key-of-iss}} among them, from the repository
 CIRISKernel at the tag `kernel-v0.4.0`, commit e53eb23587ac.
@@ -2408,7 +2431,10 @@ Open issues and the submission:
   proposals for a third trust relation, a companion reference, the
   statement-references scheme and the suites in force are listed
   ({{open}}).
-- {{CC}} is pinned at the tag `v1.0-rc23-pre6`, a pre-release of
+- {{withdraw-rule}} adds rule 5 of {{CC}}: an agent's one live owner,
+  by a binding in force in the row's own past, withdraws the rows the
+  agent signed, traces included.
+- {{CC}} is pinned at the tag `v1.0-rc23-pre7`, a pre-release of
   1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`.  The
   vector files stay at the verifier's tag v23.4.1, and {{CC}} lists
   the row statements and key-of-issuer files this document pins
