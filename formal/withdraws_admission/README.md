@@ -20,7 +20,7 @@ to peers. Rule 4 inherits 1–3 and adds nothing to the question.
 
 | Config | Reading of the carve-out for adverse rows | Result |
 |---|---|---|
-| `WithdrawsAdmission_controller.cfg` | rules 2–4 never reach an adverse row; the controller withdraws it under rule 1 on the subject's request, or refuses with reason (Art. 17(3)) | **closes**: every invariant holds, 3,600 distinct states |
+| `WithdrawsAdmission_controller.cfg` | rules 2–4 never reach an adverse row; the controller withdraws it under rule 1 on the subject's request, or refuses with reason (Art. 17(3)) | **closes**: every invariant holds, 172,800 distinct states with the third row kind and the owner's arm |
 | `WithdrawsAdmission_proxy.cfg` | rule 3 only, for a subject who proved identity out of band (a narrow reading of 4.5.3) | `Inv_AntiGoodhart` violated in 2 steps: proxy established for the un-enrolled human, the proxy withdraws the detection row about them |
 | `WithdrawsAdmission_literal.cfg` | the carve-out lifted for detection rows (4.5.3 read literally) | `Inv_AntiGoodhart` violated in 1 step: the keyed human withdraws the detection row about themselves |
 | `WithdrawsAdmission_local.cfg` | node-local hard delete, header never served | `Inv_OneDoor` violated in 1 step: a row is gone from one node and its tombstone reached no peer |
@@ -60,7 +60,7 @@ Run: `java -cp tla2tools.jar tlc2.TLC -workers auto -metadir /tmp/tlc -deadlock 
 `hard_case` is in `Kinds` and in `Adverse`: an equivocation proof (`hard_case:lineage_equivocation`) or a
 liveness transition (`community_liveness_stalled` / `_restored`) is an adverse row about a root, and the only
 purge door over that root's rows is the root's own quorum — the subject. The four configurations give the same
-verdicts (controller closes at 422,401 states; proxy and literal fail `Inv_AntiGoodhart`; local fails
+verdicts (controller closes, 172,800 distinct states with the owner's arm; proxy and literal fail `Inv_AntiGoodhart`; local fails
 `Inv_OneDoor`), so the rule extends: no subject-side path removes an adverse row, and the producer —
 the substrate, under rule 1 — is the only one that withdraws it (or recants a false one). `hard_case:*` joins
 the unpurgeable accountability set of CC 2.4.1.1, and an implementation's purge door refuses it by
