@@ -177,6 +177,14 @@ membership	membership-keeps	"group"	family_key_id, community_key_id	payload	grou
 membership	membership-keeps	"member"	-	payload	identity-ref	always	3.1.3.2	The member whose content the row keeps.
 membership	membership-keeps	"refs"	-	payload	refs	always	3.1.3.2 2.6.1.9	The roster head the row is counted over in refs.head; exactly one end of that member's seat under the also role cites; 1 to 64 tips in trusted_through.
 membership	membership-keeps	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+membership	membership-resignation	"author"	attesting_key_id	payload	identity-ref	always	3.1.3.2 3.3.4	The leaving member, who alone signs; equal to member.
+membership	membership-resignation	"dimension"	dimension	payload	tstr	always	3.1.3.2	membership:resignation:v1.
+membership	membership-resignation	"group_kind"	group_kind	payload	"family" / "community"	always	3.1.3.2	Which group the member leaves.
+membership	membership-resignation	"group"	family_key_id, community_key_id	payload	group-ref	always	3.1.3.2	The group's id.
+membership	membership-resignation	"member"	-	payload	identity-ref	always	3.1.3.2 3.3.4	The leaving member, equal to the CWT sub.
+membership	membership-resignation	"reason"	reason	payload	uint	where the resignation carries a reason	2.6.1.10	A code from the closed registry; free text stands in body.note.
+membership	membership-resignation	"refs"	-	payload	refs	always	3.1.3.2 3.3.4 2.4.1.1 2.6.1.9	The roster head the member acts from in refs.head; other rows it names under the also role cites; it MAY carry trusted_through, the member's content rows held good.
+membership	membership-resignation	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 membership	membership-reply	"author"	attesting_key_id	payload	identity-ref	always	3.1.3.2 3.1.2.1	The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key.
 membership	membership-reply	"dimension"	dimension	payload	tstr	always	3.1.3.2	membership:acceptance:v1 or membership:decline:v1.
 membership	membership-reply	"group_kind"	group_kind	payload	"family" / "community"	where the reply answers a membership proposal	3.1.3.2	Which group the proposal is to.

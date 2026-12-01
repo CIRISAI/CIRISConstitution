@@ -68,6 +68,19 @@ membership-keeps = {
   * tstr => ceg-value,
 }
 
+; membership:resignation (CC 3.1.3.2, CC 3.3.4): authored by the leaving member alone, with no count; author and sub are the member. It names the roster head it acts from in refs.head, and is no head itself.
+membership-resignation = {
+  "author": identity-ref,                   ; The leaving member, who alone signs; equal to member.
+  "dimension": tstr,                        ; membership:resignation:v1.
+  "group_kind": "family" / "community",     ; Which group the member leaves.
+  "group": group-ref,                       ; The group's id.
+  "member": identity-ref,                   ; The leaving member, equal to the CWT sub.
+  ? "reason": uint,                         ; A code from the closed registry; free text stands in body.note. (where the resignation carries a reason)
+  "refs": refs,                             ; The roster head the member acts from in refs.head; other rows it names under the also role cites; it MAY carry trusted_through, the member's content rows held good.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
 ; membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): authored by the invitee, or on the reply to a grant by the owner of the key the grant names, at federation scope. It names the one row it answers in refs.answers, and no head and no target.
 membership-reply = {
   "author": identity-ref,                   ; The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key.

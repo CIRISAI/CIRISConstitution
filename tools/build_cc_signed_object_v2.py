@@ -80,7 +80,7 @@ OBJECTS = [
     ("genesis", "The genesis bundle (typ `ceg-genesis-bundle/2`)"),
     ("accord", "The accord's rows: an invocation and a lifecycle row"),
     ("roster", "The roster version: the payload of a `group:roster` row"),
-    ("membership", "A membership change, a keeps row and a reply: the payloads of a `membership:{stage}` row at the stages `widening`, `removal`, `keeps`, `acceptance` and `decline`"),
+    ("membership", "A membership change, a keeps row, a resignation and a reply: the payloads of a `membership:{stage}` row at the stages `widening`, `removal`, `keeps`, `resignation`, `acceptance` and `decline`"),
     ("occurrence_revocation", "An occurrence revocation: the payload of an `identity:occurrence_revocation` row"),
     ("revocation", "An entity revocation: the payload of a `revocation:{entity_type}:{reason}` row"),
     ("takedown", "A takedown notice: the payload of a `takedown_notice:{basis}` row"),
@@ -654,6 +654,9 @@ def family_payloads():
             "dimension": "membership:keeps:v1", "group_kind": "community", "group": gref(5), "member": iref(2),
             "refs": {"head": _ref(1), "also": {"cites": [_ref(16)]}, "trusted_through": sorted([_ref(17), _ref(18)], key=cde)},
             "asserted_at": t}),
+        "membership-resignation": ("membership:.stage", {
+            "author": iref(2), "dimension": "membership:resignation:v1", "group_kind": "community", "group": gref(5),
+            "member": iref(2), "refs": {"head": _ref(1), "also": {"cites": [_ref(24)]}}, "asserted_at": t}),
         "occurrence-revocation": ("identity:occurrence_revocation", {
             "author": iref(0), "identity_key_id": iref(0), "occurrence_key_id": iref(3), "revoked_at": t, "effective_at": t,
             "refs": {"head": _ref(10), "also": {"cites": sorted([_ref(13), _ref(14)], key=cde)}}, "asserted_at": t}),
@@ -807,6 +810,12 @@ def family_payload_samples():
             ("a keeps row in a group of another kind", W("membership-keeps", group_kind="room")),
             ("tips as one bare reference", W("membership-keeps", refs=dict(P["membership-keeps"]["refs"], trusted_through=_ref(17)))),
             ("an empty set of tips", W("membership-keeps", refs=dict(P["membership-keeps"]["refs"], trusted_through=[])))]),
+        ("membership-resignation", "membership:resignation payload", cde(P["membership-resignation"]), [
+            ("a resignation with no refs", D("membership-resignation", "refs")),
+            ("a resignation naming no member", D("membership-resignation", "member")),
+            ("a resignation with no author", D("membership-resignation", "author")),
+            ("a resignation from a group of another kind", W("membership-resignation", group_kind="room")),
+            ("a reason in free text", W("membership-resignation", reason="moving"))]),
         ("occurrence-revocation", "identity:occurrence_revocation payload", cde(P["occurrence-revocation"]), [
             ("a revocation with no occurrence_key_id", D("occurrence-revocation", "occurrence_key_id")),
             ("an effective_at as text", W("occurrence-revocation", effective_at="2026-11-14T00:00:00Z")),
@@ -1031,6 +1040,11 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # counted over the roster head refs.head names, with no author
         if len(r.get("also", {}).get("cites", [])) != 1 or not r.get("trusted_through"):
             return PAYLOAD_INVALID                        # exactly one end cited, and 1 to 64 tips
+    if root == "membership-resignation":
+        if dim != "membership:resignation:v1" or "head" not in p.get("refs", {}):
+            return PAYLOAD_INVALID                        # the member's own end, naming the head it acts from (CC 2.4.1.1)
+        if p.get("author") != p.get("member"):
+            return PAYLOAD_INVALID                        # signed by the leaving member alone, with no count (CC 3.3.4)
     if root == "membership-change":
         stage = _segment(dim, 1)
         if stage not in ("widening", "removal"):
@@ -1384,6 +1398,9 @@ def family_payload_rule_checks():
         ("membership-keeps", dict(P["membership-keeps"][1], refs=_without(P["membership-keeps"][1]["refs"], "also")), None),
         ("membership-keeps", dict(P["membership-keeps"][1], refs=_without(P["membership-keeps"][1]["refs"], "trusted_through")), None),
         ("membership-keeps", dict(P["membership-keeps"][1], dimension="membership:removal:v1"), None),
+        ("membership-resignation", dict(P["membership-resignation"][1], dimension="membership:removal:v1"), None),
+        ("membership-resignation", dict(P["membership-resignation"][1], refs={"also": {"cites": [_ref(24)]}}), None),
+        ("membership-resignation", dict(P["membership-resignation"][1], author=iref(0)), None),
         ("custody-ack", _without(P["custody-ack"][1], "size"), None),
         ("key-grant", _without(P["key-grant"][1], "minter"), None),
         ("key-grant", dict(P["key-grant"][1], dimension="key_grant:content:v1"), None),
@@ -1556,6 +1573,7 @@ FAMILY_RULE_HEAD = {
     "roster-member": "A member of a roster version: a closed map.",
     "membership-change": "membership:{stage}, the stages widening and removal: counted, with no author; sub is the member.",
     "membership-keeps": "membership:keeps (CC 3.1.3.2): counted over the roster head refs.head names, with no author; sub is the member whose content it keeps. It cites exactly one end of that member's seat and names 1 to 64 tips.",
+    "membership-resignation": "membership:resignation (CC 3.1.3.2, CC 3.3.4): authored by the leaving member alone, with no count; author and sub are the member. It names the roster head it acts from in refs.head, and is no head itself.",
     "occurrence-revocation": "identity:occurrence_revocation: authored by the revoker, or counted over a user self's roster at the head refs names.",
     "self-roster-refs": "The refs of a self-roster row (CC 3.3.6.4): the head it stands on, required; a closed map.",
     "eviction-refs": "The refs of an eviction (CC 2.6.1.7, CC 3.3.6.4): the head, and the proof of its signers, both required; a closed map.",
