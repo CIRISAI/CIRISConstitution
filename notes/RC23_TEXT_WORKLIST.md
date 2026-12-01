@@ -2275,3 +2275,10 @@ Findings to settle in the text:
 - Not stated: what a reader does with an unknown transit `suite`, MLS cipher suite, rendezvous `format`, Receipt `vds`, or `sha256:` text prefix.
 - Disagreements: `wrap_algorithm` is listed as v2 + the X-Wing string in CC 2 and as v1 + v2 in CC 3.3.2, and CC 5.1 says the hybrid has "exactly one wire identifier"; `chunk_root` is typed as a SHA-256 digest and holds an RFC 6962 root; `attached_head_digest` is described two ways; `wrap_algorithm`, `encryption_pubkeys` and `room_binding_xwing_pubkey` are in the member table and not in the CDDL.
 - Names fixed at creation under SHA-256 (they do not move on rotation): row, statement and object ids, group ids, stream ids, `binding_key`, MLS group ids, seat and recovery commitments.
+
+### Classical-only mechanisms (Eric, direct, 30 Nov)
+
+"The classical residuals are acceptable as they are inside composite established sessions, or wrap them, such that the classical component is not wrapping plaintext."
+- Rule to state once (CC 5.3.3.10 or CC 2.6.1.7): a classical-only mechanism is admitted only inside a session that a composite signature or a hybrid exchange established, or where everything it carries is already under a hybrid seal.
+- Checked against the two found: the A/V chunk trailer's Ed25519 key is the ephemeral `chunk_key` named in the composite-signed stream key binding (inside a composite-established session); the Reticulum link layer carries only frames under the hybrid transit seal, "apart from the handshake and the one route exchange of item 9", which is a public self-authenticating row. Both conform; no wire change.
+- The same test applies to every later suite: after a rotation, the surviving older half is held to this rule.
