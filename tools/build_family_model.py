@@ -559,7 +559,7 @@ def standing_cells(row, text):
     for col in STANDING_VALUES:
         if col == "subject_may_withdraw":
             arms = [a for a in au.get("arms") or [] if a["value"] == "counted"]
-            if au.get("value") == "counted": v, why = False, "every row of the family is counted: rules 1 to 4 never reach a counted row"
+            if au.get("value") == "counted": v, why = False, "every row of the family is counted: rules 1 to 5 never reach a counted row"
             elif arms:
                 v = OrderedDict([(a["when"], False) for a in arms] + [("*", True)])
                 why = "false on the arms the authorship column gives as counted; true for a row one party authors"

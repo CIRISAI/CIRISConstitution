@@ -42,6 +42,13 @@ the route for every ordinary row about them, and the contest path for an adverse
 `reconsideration:{grounds}` (CC 4.5.5). The 4.5.3 sentence that named rules 2 and 3 for detection
 rows is the one that yields.
 
+**The owner's arm (CC 2.4.1.1 rule 5).** The producer is an agent key with one owner, whose binding is in
+the past of every row it signed. The owner withdraws any of those rows, adverse ones included, while its
+binding is live and it is the one live owner; the binding may end, or a second owner may bind the key, and
+then nobody withdraws under rule 5. `admitted` records rule 5 as the author's side (1), so the state space
+stays that of the readings. `Inv_OwnerInForce` holds in every configuration but the plant
+`WithdrawsAdmission_ex_owner.cfg`, which admits the ex-owner after its binding ended and fails it.
+
 **What it does not model.** The controller refusing in bad faith (the contest path is 4.5.5, not this
 module); a steward purge of a row whose producer is gone (CC 4.5.3, the cosigned takedown); rule 4;
 the deletion window and its breach hard case (CC 4.4.3.27).

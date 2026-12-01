@@ -398,9 +398,12 @@ p2	299	2.4.1.1	kernel	withdraw	lifecycle	*	is	states		rule 1: the producer (issu
 p2	300	2.4.1.1	kernel	withdraw	lifecycle	*	is	states		rule 2: a federation key listed in the row's subject_key_ids may withdraw it	table
 p2	301	2.4.1.1	kernel	withdraw	lifecycle	*	is	states		rule 3: an issuer with a delegates_to chain to a canonical hash in subject_key_ids with scope including consent_revocation may withdraw	table
 p2	302	2.4.1.1	kernel	withdraw	lifecycle	*	is	states		rule 4: an issuer holding a valid delegates_to from any party under rules 1 to 3 may withdraw	table
+p2	302	2.4.1.1	kernel	withdraw	lifecycle	*	is	states	3.2	rule 5: the one live owner of the agent key that signed the row, by an owner-binding in the row's own past named in refs.head, and the only granter in force over that key, may withdraw it	table
+p2	302	2.4.1.1	kernel	withdraw	lifecycle	*	is	states		the owner's withdrawal reaches every row the agent's key signed that rule 1 reaches, traces included, needs no count, and is not bound by the kept list; a key with no owner or two owners has no rule-5 withdrawer	
+p2	302	2.4.1.1	kernel	withdraw	lifecycle	*	is	states		an owner withdraws under rule 5 only a row its agent signed while its own binding was in force; an ended binding withdraws nothing signed after its end, and a later owner nothing signed before its binding	
 p2	304	2.4.1.1	kernel	delegation	none	*	is	restates	2.3.2.1	the agent holding an un-enrolled party's data emits delegates_to from the tagged canonical hash with scope consent_revocation at proxy establishment; its later withdraws admit under rule 3	
 p2	304	2.4.1.1	kernel	registration	none	*	is	restates	2.3.2.2	canonical_binding is a weighed claim; rule 2 opens only for a row naming the bound real key id, never by the binding alone; it is not a new admission rule	
-p2	306	2.4.1.1	kernel	withdraw	lifecycle	*	is	states	2.4	rule 0: a cosigned target is withdrawn only by a withdraws cosigned under its family's protocol, counted over the members at the roster head the withdrawal names; rules 1-4 do not apply	
+p2	306	2.4.1.1	kernel	withdraw	lifecycle	*	is	states	2.4	rule 0: a cosigned target is withdrawn only by a withdraws cosigned under its family's protocol, counted over the members at the roster head the withdrawal names; rules 1-5 do not apply	
 p2	306	2.4.1.1	family	withdraw	lifecycle	key	MUST_NOT	restates	3.1.1	a key:revocation:v1 row is withdrawn by nobody; revocation is non-rollbackable	
 p2	308	2.4.1.1	kernel	erasure	erasure_route	takedown_notice	is	states	3.3.2	a row the purger neither authored nor is subject of is removed by tombstone by digest, authorised by a cosigned takedown_notice (basis steward_purge) naming selection digest, reason, ledger	
 p2	308	2.4.1.1	kernel	erasure	none	*	MUST_NOT	states		a substrate MUST NOT admit a withdraws forged on the author's behalf to effect a purge	
@@ -415,7 +418,7 @@ p2	308	2.4.1.1	kernel	erasure	none	trace,custody	is	states		a scores row whose e
 p2	308	2.4.1.1	kernel	erasure	none	*	is	states		a score over real evidence later taken down on a legal basis stands; its evidence_refs resolve to the tombstone	
 p2	308	2.4.1.1	kernel	erasure	none	*	MUST_NOT	states		a tombstone waits for the notice it names (purge_unauthorised), and one whose selection digest differs from the notice's concludes nothing (purge_selection_digest_mismatch); neither is executed	
 p2	308	2.4.1.1	stewardship	erasure	none	*	is	states		every purged id is appended to a ledger attested at the next tag	
-p2	310	2.4.1.1	kernel	withdraw	none	*	SHOULD	states		the substrate SHOULD record which admission rule (0 to 4) admitted each withdraws in row metadata	
+p2	310	2.4.1.1	kernel	withdraw	none	*	SHOULD	states		the substrate SHOULD record which admission rule (0 to 5) admitted each withdraws in row metadata	
 p2	312	2.4.1.1	kernel	withdraw	lifecycle	*	MUST_NOT	states		subject authority does not extend to recants; only the original attester recants their own claim	
 p2	312	2.4.1.1	kernel	withdraw	none	*	is	states		a subject who holds a producer's claim factually wrong rebuts by scores with negative polarity on a contradicting dimension, not by revocation	
 p2	312	2.4.1.1	kernel	withdraw	lifecycle	*	MAY	states	4.5.5,4.4.3.12,6.1.5	The signer of a row a named party withdrew may keep the row and its withdrawal together at self scope	
@@ -2046,8 +2049,8 @@ p3	1887	3.4.5	family	consent_fold	none	capacity,consent	MUST_NOT	states		A servi
 p3	1889	3.4.5	kernel	trace	none	scores,capacity	MUST_NOT	states	4.5.1.1	A consumer MUST NOT feed an automated loop selecting a party's next action any scores row about that party, any aggregate or verdict over such rows, or their thresholds	
 p3	1889	3.4.5	kernel	trace	none	scores	is	states		The composition-context rule is uniform: it names no identity_type and binds an operator's tuning pipeline exactly as an agent's context assembly	
 p3	1891	3.4.5	kernel	trace	none	trace	MUST	states	3.1.5	A consumer MUST tag every context item with (dimension, subject_key_ids) provenance and MUST show over trace:complete:v1 that no item violates the composition-context rule; an absent tag is non-conformance	
-p3	448	3.1.5	family	erasure	erasure_route	trace	is	states	2.4.1.1,7.5.5	An agent's trace is erased only by its signer's withdraws under rule 1, or after retirement by the custodian its retired row names	
-p3	448	3.1.5	family	erasure	erasure_route	trace	MAY	states		The agent's owner MAY stop their own node holding a trace's bytes; that is no erasure and reaches no copy another party holds under a consent grant	
+p3	448	3.1.5	family	erasure	erasure_route	trace	is	states	2.4.1.1,7.5.5	An agent's trace is erased by its signer's withdraws under rule 1, by its owner's under rule 5, or after retirement by the custodian its retired row names	
+p3	448	3.1.5	family	erasure	erasure_route	trace	MAY	states		The agent's owner MAY instead stop their own node holding a trace's bytes; that separate, lesser act withdraws nothing and reaches no copy another party holds under a consent grant	
 p3	448	3.1.5	family	erasure	erasure_route	trace	is	restates	2.4.1.1,5.2	A deletion of a trace never reaches a row another party signed	
 p3	448	3.1.5	family	erasure	erasure_route	trace,consent	is	restates	3.3.1,4.4.3.27	A person whose data is in a trace keeps their own route: withdrawing consent starts the deletion clock	
 p3	1891	3.4.5	kernel	trace	none	capacity	MUST	states		A value derived from a self-subject capacity:* row inherits the composition-context constraint; the trace audit MUST verify label propagation through derivation	

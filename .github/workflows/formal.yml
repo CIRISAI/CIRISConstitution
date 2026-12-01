@@ -226,7 +226,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
-      - name: The controller-only reading closes; the proxy, literal and node-local readings each fail their invariant
+      - name: The controller-only reading closes; the proxy, literal and node-local readings and the ex-owner plant each fail their invariant
         working-directory: formal/withdraws_admission
         run: |
           set +e
@@ -237,6 +237,8 @@ jobs:
           grep -q 'Invariant Inv_AntiGoodhart is violated' l.log || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/w4" -deadlock -config WithdrawsAdmission_local.cfg WithdrawsAdmission.tla | tee n.log
           grep -q 'Invariant Inv_OneDoor is violated' n.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/w5" -deadlock -config WithdrawsAdmission_ex_owner.cfg WithdrawsAdmission.tla | tee x.log
+          grep -q 'Invariant Inv_OwnerInForce is violated' x.log || exit 1
 
   self_roster:
     name: TLC — key states under one self (formal/self_roster)

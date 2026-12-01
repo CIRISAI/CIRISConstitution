@@ -27,6 +27,13 @@
   speaker alone is the one under which the retraction removes something and the speaker keeps
   their own words, which they may still file with a duty-holder (CC 2.4.1.1, 6.1.5).
 
+  The fourth question, the steward's (2026-12-01): who withdraws a row an agent signed, its trace
+  included? Its own key (rule 1), and its owner (rule 5) under three guards: the owner is the
+  agent's one live owner, it holds an owner-binding in force that is in the row's own past, and it
+  is the only granter in force over the agent. Two live owners leave the agent with no owner, an
+  ended or later binding withdraws nothing, and the agent's own withdrawal does not change. No
+  rule of 1 to 5 reaches a cosigned row (Rule 0).
+
   Core Lean 4.14, no Mathlib, no `sorry`, no axioms beyond core.
 -/
 
@@ -44,8 +51,10 @@ inductive Kind | scores | delegatesTo | cosigned
       filed with the named moderator and the action on it, a hard case, a slashing verdict, a
       measured capacity or detection;
     * `authorityAct` — an act of a body under a declared legal-weight class: a conviction, a
-      licence, a revocation. -/
-inductive Statement | peer | dutyRecord | authorityAct
+      licence, a revocation;
+    * `ownRecord` — a producer's own record of its acts, an agent's trace: a person named in it
+      withdraws consent, never the row (the kept list). -/
+inductive Statement | peer | dutyRecord | authorityAct | ownRecord
   deriving DecidableEq, Repr
 
 /-- whose standing applies: a person has consent over what is said about them; an affiliation
@@ -86,6 +95,33 @@ def audience (w : World) (r : Row) : List Key :=
 
 def reaches (w : World) (r : Row) (k : Key) : Bool := (audience w r).contains k
 
+/-- an owner-binding of an `agent` key, as a rule-5 withdrawal reads it (CC 2.4.1.1, CC 3.2):
+    `inTargetPast` — the binding is in the target row's own past, so the row was signed under it;
+    `inForce` — no end of it is in the past of the withdrawal, read at the head the withdrawal names -/
+structure Binding where
+  owner : Key
+  agent : Key
+  inTargetPast : Bool
+  inForce : Bool
+  deriving Repr
+
+/-- the ownership a withdrawal reads: which keys are `agent` keys, and the owner-bindings held -/
+structure Owners where
+  isAgent : Key → Bool
+  bindings : List Binding
+
+/-- the owners of `a` whose binding is in force at the head the withdrawal names -/
+def liveOwners (o : Owners) (a : Key) : List Key :=
+  (o.bindings.filter (fun b => b.agent == a && b.inForce)).map (·.owner)
+
+/-- rule 5: the target's signer is an `agent` key; `k` holds a binding of it in force that is in the
+    target's own past; and every live owner of it is `k`, so `k` is its one live owner and the only
+    granter in force over it. A cosigned row is out of reach (Rule 0). -/
+def ownerWithdraws (o : Owners) (r : Row) (k : Key) : Bool :=
+  o.isAgent r.producer && r.kind != .cosigned &&
+  o.bindings.any (fun b => b.owner == k && b.agent == r.producer && b.inTargetPast && b.inForce) &&
+  (liveOwners o r.producer).all (fun x => x == k)
+
 /-- consent standing: the key is a listed subject (CC 2.1) -/
 def hasStanding (r : Row) (k : Key) : Bool := r.subjects.contains k
 
@@ -103,12 +139,14 @@ def admitAudience (w : World) (r : Row) : Bool := r.subjects.all (fun s => reach
 
 /-! ## What a subject may do with a row about it -/
 
-/-- the "unless" (CC 2.4.1.1): the producer withdraws its own row always; a named person
-    withdraws peer speech about themself (rule 2), and only contests a duty-holder's record, an
-    authority's act, or a cosigned act (Rule 0); an affiliation never withdraws a statement about
-    itself -/
-def mayWithdraw (r : Row) (k : Key) : Bool :=
-  k == r.producer ||
+/-- the "unless" (CC 2.4.1.1): the producer withdraws its own row (rule 1) and the owner of an
+    agent producer withdraws it under the guards of rule 5; a named person withdraws peer speech
+    about themself (rule 2), and only contests a duty-holder's record, an authority's act, an
+    agent's own record, or a cosigned act; an affiliation never withdraws a statement about itself;
+    no single key withdraws a cosigned row (Rule 0) -/
+def mayWithdraw (o : Owners) (r : Row) (k : Key) : Bool :=
+  (k == r.producer && r.kind != .cosigned) ||
+  ownerWithdraws o r k ||
   (hasStanding r k && r.subjectKind == .person && r.statement == .peer && r.kind != .cosigned)
 
 /-- the second inviolable, refined: the person named always sees that the record exists, its kind,
@@ -137,24 +175,24 @@ theorem contest_always_open (r : Row) (k : Key) (hs : hasStanding r k = true) :
     mayContest r k = true := hs
 
 /-- a duty-holder's record is contest-only for the person named -/
-theorem duty_record_is_contest_only (r : Row) (k : Key) (hd : r.statement = .dutyRecord)
-    (hk : k ≠ r.producer) : mayWithdraw r k = false := by
-  unfold mayWithdraw; simp [hd, hk]
+theorem duty_record_is_contest_only (o : Owners) (r : Row) (k : Key) (hd : r.statement = .dutyRecord)
+    (hk : k ≠ r.producer) (ho : ownerWithdraws o r k = false) : mayWithdraw o r k = false := by
+  unfold mayWithdraw; simp [hd, hk, ho]
 
 /-- an authority's act is contest-only for the person named -/
-theorem authority_act_is_contest_only (r : Row) (k : Key) (ha : r.statement = .authorityAct)
-    (hk : k ≠ r.producer) : mayWithdraw r k = false := by
-  unfold mayWithdraw; simp [ha, hk]
+theorem authority_act_is_contest_only (o : Owners) (r : Row) (k : Key) (ha : r.statement = .authorityAct)
+    (hk : k ≠ r.producer) (ho : ownerWithdraws o r k = false) : mayWithdraw o r k = false := by
+  unfold mayWithdraw; simp [ha, hk, ho]
 
 /-- an affiliation never retracts a statement about itself, whatever the statement is -/
-theorem affiliation_never_retracts (r : Row) (k : Key) (ha : r.subjectKind = .affiliation)
-    (hk : k ≠ r.producer) : mayWithdraw r k = false := by
-  unfold mayWithdraw; simp [ha, hk]
+theorem affiliation_never_retracts (o : Owners) (r : Row) (k : Key) (ha : r.subjectKind = .affiliation)
+    (hk : k ≠ r.producer) (ho : ownerWithdraws o r k = false) : mayWithdraw o r k = false := by
+  unfold mayWithdraw; simp [ha, hk, ho]
 
 /-- a person retracts peer speech about themself: consent prevails between equals -/
-theorem person_retracts_peer_speech (r : Row) (k : Key) (hs : hasStanding r k = true)
+theorem person_retracts_peer_speech (o : Owners) (r : Row) (k : Key) (hs : hasStanding r k = true)
     (hp : r.subjectKind = .person) (hpe : r.statement = .peer) (hc : r.kind ≠ .cosigned) :
-    mayWithdraw r k = true := by
+    mayWithdraw o r k = true := by
   unfold mayWithdraw; simp [hs, hp, hpe, hc]
 
 /-- the person named always sees that a record about them exists, under the audience rule -/
@@ -179,9 +217,10 @@ def asReport (r : Row) (moderator : Key) (shield : Bool) : Row :=
   { r with producer := moderator, statement := .dutyRecord, reporterShielded := shield }
 
 /-- the channel is never closed by the accused: a filed report is contest-only for them -/
-theorem warning_channel_not_closable (r : Row) (m k : Key) (shield : Bool) (hk : k ≠ m) :
-    mayWithdraw (asReport r m shield) k = false := by
-  unfold asReport; exact duty_record_is_contest_only _ k rfl hk
+theorem warning_channel_not_closable (o : Owners) (r : Row) (m k : Key) (shield : Bool) (hk : k ≠ m)
+    (ho : ownerWithdraws o (asReport r m shield) k = false) :
+    mayWithdraw o (asReport r m shield) k = false :=
+  duty_record_is_contest_only o (asReport r m shield) k rfl hk ho
 
 /-- and never closed to the accused: they may always contest it -/
 theorem warning_channel_contestable (r : Row) (m : Key) (shield : Bool) (k : Key)
@@ -193,10 +232,71 @@ theorem warning_channel_contestable (r : Row) (m : Key) (shield : Bool) (k : Key
 theorem report_reaches_where_the_warning_did (w : World) (r : Row) (m : Key) (shield : Bool) (k : Key) :
     reaches w (asReport r m shield) k = reaches w r k := rfl
 
-/-- a cosigned row is undone only cosigned: a listed subject alone cannot withdraw it -/
-theorem cosigned_undone_only_cosigned (r : Row) (k : Key) (hc : r.kind = .cosigned)
-    (hk : k ≠ r.producer) : mayWithdraw r k = false := by
-  unfold mayWithdraw; simp [hc, hk]
+/-- a cosigned row is undone only cosigned: no single key withdraws it, its signer, an owner or a
+    listed subject (Rule 0: rules 1 to 5 do not reach it) -/
+theorem cosigned_undone_only_cosigned (o : Owners) (r : Row) (k : Key) (hc : r.kind = .cosigned) :
+    mayWithdraw o r k = false := by
+  unfold mayWithdraw ownerWithdraws; simp [hc]
+
+/-! ## The owner's withdrawal (CC 2.4.1.1 rule 5) -/
+
+/-- the three guards suffice: an owner whose binding of the agent signer is in force and in the
+    row's own past, and who is its one live owner, withdraws the row (traces included) -/
+theorem owner_withdraws_agent_row (o : Owners) (r : Row) (k : Key) (b : Binding)
+    (hA : o.isAgent r.producer = true) (hc : r.kind ≠ .cosigned) (hb : b ∈ o.bindings)
+    (hbo : b.owner = k) (hba : b.agent = r.producer) (hp : b.inTargetPast = true) (hf : b.inForce = true)
+    (hsole : ∀ x ∈ liveOwners o r.producer, x = k) : mayWithdraw o r k = true := by
+  have hany : o.bindings.any (fun b => b.owner == k && b.agent == r.producer && b.inTargetPast && b.inForce) = true :=
+    List.any_eq_true.mpr ⟨b, hb, by simp [hbo, hba, hp, hf]⟩
+  have hall : (liveOwners o r.producer).all (fun x => x == k) = true :=
+    List.all_eq_true.mpr (fun x hx => by simp [hsole x hx])
+  have hw : ownerWithdraws o r k = true := by
+    unfold ownerWithdraws; simp [hA, hc, hany, hall]
+  unfold mayWithdraw; simp [hw]
+
+/-- the guards are needed: an owner withdraws under rule 5 only by a binding of its own over the
+    signer that is both in the row's own past and in force. So an owner whose binding ended withdraws
+    nothing, and a later owner nothing the agent signed before its binding -/
+theorem owner_needs_a_binding_in_force_in_the_rows_past (o : Owners) (r : Row) (k : Key)
+    (h : ownerWithdraws o r k = true) :
+    ∃ b ∈ o.bindings, b.owner = k ∧ b.agent = r.producer ∧ b.inTargetPast = true ∧ b.inForce = true := by
+  unfold ownerWithdraws at h
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨b, hb, hp⟩ := List.any_eq_true.mp h.1.2
+  simp only [Bool.and_eq_true, beq_iff_eq] at hp
+  exact ⟨b, hb, hp.1.1.1, hp.1.1.2, hp.1.2, hp.2⟩
+
+/-- two distinct live owners: the agent has no owner, and nobody withdraws its rows under rule 5 -/
+theorem two_owners_withdraw_nothing (o : Owners) (r : Row) (k : Key) (b1 b2 : Binding)
+    (h1 : b1 ∈ o.bindings) (h2 : b2 ∈ o.bindings) (ha1 : b1.agent = r.producer) (ha2 : b2.agent = r.producer)
+    (hf1 : b1.inForce = true) (hf2 : b2.inForce = true) (hne : b1.owner ≠ b2.owner) :
+    ownerWithdraws o r k = false := by
+  have m1 : b1.owner ∈ liveOwners o r.producer :=
+    List.mem_map.mpr ⟨b1, List.mem_filter.mpr ⟨h1, by simp [ha1, hf1]⟩, rfl⟩
+  have m2 : b2.owner ∈ liveOwners o r.producer :=
+    List.mem_map.mpr ⟨b2, List.mem_filter.mpr ⟨h2, by simp [ha2, hf2]⟩, rfl⟩
+  have hall : (liveOwners o r.producer).all (fun x => x == k) = false := by
+    cases h : (liveOwners o r.producer).all (fun x => x == k) with
+    | false => rfl
+    | true =>
+      have e1 := List.all_eq_true.mp h _ m1
+      have e2 := List.all_eq_true.mp h _ m2
+      simp only [beq_iff_eq] at e1 e2
+      exact absurd (e1.trans e2.symm) hne
+  unfold ownerWithdraws; simp [hall]
+
+/-- the agent withdraws every row it signed that is not cosigned (rule 1), whatever the bindings -/
+theorem agent_withdraws_its_own_row (o : Owners) (r : Row) (hc : r.kind ≠ .cosigned) :
+    mayWithdraw o r r.producer = true := by
+  unfold mayWithdraw; simp [hc]
+
+/-- the agent's own withdrawal is unaffected: whatever the owner-bindings, its key withdraws exactly
+    what it withdraws under rule 1 -/
+theorem agent_own_withdrawal_unaffected (o o' : Owners) (r : Row) :
+    mayWithdraw o r r.producer = mayWithdraw o' r r.producer := by
+  by_cases hc : r.kind = .cosigned
+  · rw [cosigned_undone_only_cosigned o r _ hc, cosigned_undone_only_cosigned o' r _ hc]
+  · rw [agent_withdraws_its_own_row o r hc, agent_withdraws_its_own_row o' r hc]
 
 /-! ## What stays after a retraction (CC 2.4.1.1, 6.1.5)
 
@@ -240,14 +340,18 @@ theorem speaker_keeps_own_words (w : World) (r : Row) :
 
 /-- the kept copy can still be filed: the report made from it is a duty-holder's record the
     person who retracted the speech cannot close -/
-theorem kept_copy_is_fileable (w : World) (r : Row) (m k : Key) (shield : Bool) (hk : k ≠ m) :
-    readsContent .speaker w r true r.producer = true ∧ mayWithdraw (asReport r m shield) k = false :=
-  ⟨speaker_keeps_own_words w r, warning_channel_not_closable r m k shield hk⟩
+theorem kept_copy_is_fileable (o : Owners) (w : World) (r : Row) (m k : Key) (shield : Bool) (hk : k ≠ m)
+    (ho : ownerWithdraws o (asReport r m shield) k = false) :
+    readsContent .speaker w r true r.producer = true ∧ mayWithdraw o (asReport r m shield) k = false :=
+  ⟨speaker_keeps_own_words w r, warning_channel_not_closable o r m k shield hk ho⟩
 
 /-! ## The worked world
 
   Everyone = keys 1..9. Cohort 1 is a community whose roster is {1, 2, 3} until instant 5, when 3
   is removed, leaving {1, 2}. Key 7 belongs to no cohort. Key 9 is a stranger invited by 1. -/
+
+/-- the worked room has no agents: no key is owned, so rule 5 reaches nothing -/
+def o0 : Owners := ⟨fun _ => false, []⟩
 
 def room : Cohort := ⟨fun t => if t < 5 then [1, 2, 3] else [1, 2]⟩
 def w : World := ⟨[1, 2, 3, 4, 5, 6, 7, 8, 9], [room]⟩
@@ -295,25 +399,25 @@ theorem removed_before_the_instant_is_outside :
     admitAudience w scoreAbout3Late = false ∧ admitAudience w scoreAbout3Early = true := by decide
 /-- a subject of an admitted row may withdraw an ordinary score and only contest a hard_case -/
 theorem subject_withdraws_a_score_contests_a_hard_case :
-    mayWithdraw scoreAbout2 2 = true ∧ mayWithdraw hardCaseAbout2 2 = false ∧ mayContest hardCaseAbout2 2 = true := by decide
+    mayWithdraw o0 scoreAbout2 2 = true ∧ mayWithdraw o0 hardCaseAbout2 2 = false ∧ mayContest hardCaseAbout2 2 = true := by decide
 /-- the removed member cannot withdraw the cosigned removal, and may contest it -/
 theorem removal_is_contested_not_withdrawn :
-    mayWithdraw removal3 3 = false ∧ mayContest removal3 3 = true := by decide
+    mayWithdraw o0 removal3 3 = false ∧ mayContest removal3 3 = true := by decide
 
 /-- 1. the convicted person contests and cannot retract; the court may withdraw its own act -/
 theorem conviction_is_contest_only :
-    mayWithdraw conviction2 2 = false ∧ mayContest conviction2 2 = true ∧ mayWithdraw conviction2 5 = true := by decide
+    mayWithdraw o0 conviction2 2 = false ∧ mayContest conviction2 2 = true ∧ mayWithdraw o0 conviction2 5 = true := by decide
 /-- 2. the business never retracts the review; it contests, and the reviewer is attributed -/
 theorem business_never_retracts_a_review :
-    mayWithdraw reviewOf8 8 = false ∧ mayContest reviewOf8 8 = true ∧ reviewOf8.producer = 1 := by decide
+    mayWithdraw o0 reviewOf8 8 = false ∧ mayContest reviewOf8 8 = true ∧ reviewOf8.producer = 1 := by decide
 /-- 3. the person retracts gossip about themself, and may also contest it -/
 theorem gossip_is_retractable :
-    mayWithdraw gossipAbout2 2 = true ∧ mayContest gossipAbout2 2 = true := by decide
+    mayWithdraw o0 gossipAbout2 2 = true ∧ mayContest gossipAbout2 2 = true := by decide
 /-- 4. the warning as peer speech is retractable by the accused; filed with the moderator it is not,
     the accused still contests it, still sees that it exists, and does not see the shielded reporter -/
 theorem warning_peer_retractable_report_not :
-    mayWithdraw warningAbout2 2 = true ∧
-    mayWithdraw reportAbout2 2 = false ∧ mayContest reportAbout2 2 = true ∧
+    mayWithdraw o0 warningAbout2 2 = true ∧
+    mayWithdraw o0 reportAbout2 2 = false ∧ mayContest reportAbout2 2 = true ∧
     seesExistence w reportAbout2 2 = true ∧ seesContent w reportAbout2 2 = false ∧
     admitAudience w reportAbout2 = true := by decide
 
@@ -321,11 +425,39 @@ theorem warning_peer_retractable_report_not :
     reads it, and 1 may file it with the moderator, where 2 cannot close it. Shown to the room, 2
     would still read it. Kept by nobody, 1 would hold nothing to file. -/
 theorem retracted_warning_is_kept_and_fileable :
-    mayWithdraw warningAbout2 2 = true ∧
+    mayWithdraw o0 warningAbout2 2 = true ∧
     readsContent .speaker w warningAbout2 true 1 = true ∧
     readsContent .speaker w warningAbout2 true 2 = false ∧
-    mayWithdraw reportAbout2 2 = false ∧
+    mayWithdraw o0 reportAbout2 2 = false ∧
     readsContent .room w warningAbout2 true 2 = true ∧
     readsContent .nobody w warningAbout2 true 1 = false := by decide
+
+/-! The owner's withdrawal on a worked agent. Key 10 is an `agent` key owned by 11; key 12 is a
+    second person. The agent's trace names member 2. -/
+
+def isAgent10 (k : Key) : Bool := k == 10
+/-- 11 owns 10, the binding in force and in the trace's past -/
+def owned : Owners := ⟨isAgent10, [⟨11, 10, true, true⟩]⟩
+/-- 11 and 12 both hold live bindings of 10: two distinct owners -/
+def twoOwners : Owners := ⟨isAgent10, [⟨11, 10, true, true⟩, ⟨12, 10, true, true⟩]⟩
+/-- 11's binding has ended; 12 bound 10 after the trace was signed -/
+def handedOn : Owners := ⟨isAgent10, [⟨11, 10, true, false⟩, ⟨12, 10, false, true⟩]⟩
+/-- the agent's trace, its own record, naming member 2 -/
+def traceAbout2 : Row := ⟨10, 0, 6, .scores, [2], [], .ownRecord, .person, false⟩
+
+/-- 6. the owner withdraws the agent's trace; the person named does not, and contests it; the agent
+    withdraws it itself -/
+theorem owner_withdraws_the_trace :
+    mayWithdraw owned traceAbout2 11 = true ∧ mayWithdraw owned traceAbout2 2 = false ∧
+    mayContest traceAbout2 2 = true ∧ mayWithdraw owned traceAbout2 10 = true := by decide
+/-- 7. two live owners: neither withdraws, and the agent still does -/
+theorem two_owners_neither_withdraws :
+    mayWithdraw twoOwners traceAbout2 11 = false ∧ mayWithdraw twoOwners traceAbout2 12 = false ∧
+    mayWithdraw twoOwners traceAbout2 10 = true := by decide
+/-- 8. the ex-owner withdraws nothing, nor does the later owner withdraw what was signed before its
+    binding; the agent still does -/
+theorem ex_owner_and_later_owner_withdraw_nothing :
+    mayWithdraw handedOn traceAbout2 11 = false ∧ mayWithdraw handedOn traceAbout2 12 = false ∧
+    mayWithdraw handedOn traceAbout2 10 = true := by decide
 
 end Standing

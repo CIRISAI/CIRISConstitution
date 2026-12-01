@@ -1470,7 +1470,7 @@ A `withdraws` row against a target row T is admitted when its signer
 meets one of these rules:
 
 Rule 0:
-: If T is a counted row, rules 1 to 4 do not reach it.  T is
+: If T is a counted row, rules 1 to 5 do not reach it.  T is
   withdrawn only by a `withdraws` counted under T's own rule.  A
   quorum's act is undone only by a quorum.
 
@@ -1489,6 +1489,26 @@ Rule 3:
 Rule 4:
 : The signer holds a live `delegates_to` from a party of rules 1 to
   3, and the kept list binds it as it binds them.
+
+Rule 5:
+: T was signed by an `agent` key, and the signer is that key's owner.
+  The withdrawal names in `refs.head` an owner's binding of that key
+  by its own signer, and that binding is in T's own past.  At that
+  head the signer is the key's one live owner and the only granter in
+  force over it.
+
+Rule 5 is the owner's erasure of what its agent recorded about the
+owner and about others.  It reaches every row the agent's key signed
+that rule 1 reaches, traces included, and it is one owner's act with
+no count.  A key with no live owner's binding, or with live bindings
+by two distinct owners, has no owner, and nobody withdraws its rows
+under rule 5.  An owner whose binding ended withdraws nothing the
+agent signed after that end, and a later owner nothing the agent
+signed before its own binding.  The agent's own withdrawal under
+rule 1 is unchanged.  The kept list binds rules 2 to 4 and not rule
+5, as it does not bind rule 1.  A party the row names still contests
+it, and its own kept copy gives way to every duty to delete (CC
+2.4.1.1).
 
 Where T names several parties, an admitted withdrawal from one
 retires T for all of them.  A withdrawal reaches forward only: acts
@@ -2408,6 +2428,9 @@ Open issues and the submission:
   proposals for a third trust relation, a companion reference, the
   statement-references scheme and the suites in force are listed
   ({{open}}).
+- {{withdraw-rule}} adds rule 5 of {{CC}}: an agent's one live owner,
+  by a binding in force in the row's own past, withdraws the rows the
+  agent signed, traces included.
 - {{CC}} is pinned at the tag `v1.0-rc23-pre6`, a pre-release of
   1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`.  The
   vector files stay at the verifier's tag v23.4.1, and {{CC}} lists
