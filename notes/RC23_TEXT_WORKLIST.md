@@ -2460,3 +2460,10 @@ Derived, to write as text:
 - `consent:state` folds as a grant does; concurrent granted and revoked count neither; `consent:scope:{kind}` is no row.
 - No `refs.head` on a config row at a room or family.
 Schema gaps to close from Kernel's maps: payload tables for `consent:replication:v1`, the other consent leaves, and `config:{scope}` (Persist writes config under `body` meanwhile and will send its members). CC 3.3.7 is still written in earlier-form member names.
+
+## Custody, steward and purge answers (2026-12-01, late)
+
+- Erasure of a small file follows ANY admitted withdrawal, rules 0 to 5; Persist calls the Kernel's withdraw rule. No text change.
+- Steward for consent is the granter of the one live owner-binding only (CC 3.4.7.3); Kernel 0.6.9 removes its unused delegator hook. No text change.
+- Purge: carry what ran. The notice is the signed, replicated object; the selection list is its digest's preimage; the tombstone is a node's own record, one per record, referenced per plane (attestation: row id; bytes: content digest; trace: trace id). TEXT OWED: reword CC 4.5.3 "One tombstone row" to say so, and that a file row carrying `bytes` drops on either reference. Not a 62.0.3 blocker.
+- An owner's replication grant names one node in `for_key_id`; none is malformed (in the lane's second task).
