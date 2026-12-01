@@ -2371,3 +2371,5 @@ From `crates/ciris-kernel/CHANGELOG.md` at the tag. Already recorded above: cont
 - Text owed: say in the step-8 paragraph that a held occurrence which does not cover the instant refutes nothing.
 - Text owed (instant against head): a device's own key record signed before its only occurrence's span never leaves Waiting. Asked Verify what Kernel's cases carry for that shape.
 - rc23-pre8 cut 2026-12-01 (32a981a): Holon register at CIRISHolon f4576710, gate script vendored; nothing else moved from pre7.
+- Follow-up to Verify (derived): an occurrence of another identity binding the key is no disproof (Waiting); a concluded eviction with the statement after it and no later occurrence is Invalid `kid_not_of_iss` (the 28 Nov ruling). Text owed: the Invalid arm of CC 2.6.1.7 names records and chains only; add the concluded eviction.
+- Kernel 0.6.1 will time each key record after its occurrence and refuse the earlier shape; write the step-8 text to the head reading.
