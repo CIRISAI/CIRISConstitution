@@ -45,6 +45,9 @@ named there.
 
     bash formal/suite_churn/run_tlc.sh /path/to/tla2tools.jar     # every row of runs.tsv against its expectation
 
+The full run gives `ok=53 bad=0` in about 75 minutes on a loaded machine; the slowest single run is under
+ten minutes.
+
 ## Results
 
 The configurations that close (all rule switches on, no plant), TLC 1.7.4:
