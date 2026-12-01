@@ -2292,3 +2292,9 @@ Findings to settle in the text:
 - A public room's live stream is allowed by CC 5.1 and CC 3.2 and its form (D-04: chunks signed only, the binding says so) is unwritten; Edge 47.0 and Server 0.6 refuse a call start there by one token, as a named limit.
 - A ring is the sealed envelope of CC 2.6.1.11, `info` `CEG-room-wrap/2`. Gap: the member and shape of a ring's content in the envelope's map.
 - The ring map as Server carries it (to write into the text; names not yet ruled): `v` 1, `op` "ring" | "end" | "decline", `room`, `call_id` (32 bytes), `from_voice`, `from_kem` (the sender room key's `kem_xwing_pubkey`); on ring: `video`, `since_ms`, `alert` "ring" | "notify"; on end: `why` "answered" | "cancelled" | "timeout", `joined_by` optional; on decline: `reason`. No `dek`. `from_node` dropped: a ring is not authenticated and names no node.
+
+### Public rooms on 30 Nov: no open door; the stranger's ask; calls wait (#245)
+
+- No open door in 1.0 (Eric, 27 Nov, "yes, cut open:self_admit for 1.0"; CC 3.2, 3.1.3.2, 4.5.13). A standing proposal with no subject concludes nothing. Answered to Kernel, Persist, Server.
+- Calls and live streams in public rooms wait for tested moderation, a moderator's sign-off and presence (Eric, 30 Nov; CIRISConstitution#245).
+- Gap, not for 1.0 (the client goes without): a person who knows no member cannot ask to be vouched for. The client's needs if a row is ruled later: asker key, room, optional capped note; recipient any member or one, under the receiver's reach rules; answers vouch / decline / nothing, the asker learning nothing unless vouched; expiry, withdrawal, a rate; report and block. It would show as a `vouch_request` item in the member's queue.
