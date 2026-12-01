@@ -2261,3 +2261,17 @@ The steward: genesis goes ahead; the plan is to rotate within 90 days. State of 
 - CC 2.6.1.7 verification step 2 accepts `alg` -70100 only, so a row under another suite is refused, where A-23 says it waits.
 - No process exists for key-exchange algorithms: `wrap_algorithm`, the X-Wing wraps and hop keys, room binding keys, the transit exchange; their sizes are fixed in the schema.
 - Owed: A-23 as text with its model; the same process for key exchange (add, re-wrap, retire; what is said about content sealed before the rotation); the unknown-algorithm answers (Waiting, held) in verification and in the closed-set decodes; the schema's fixed sizes per suite; the choice of the next algorithms (the steward's).
+
+### Algorithm positions on the wire: what the inventory found (30 Nov)
+
+Steward rulings of the day: nothing a node cannot verify is held ("Holding unknown packets makes no sense, then anyone could flood anyone with valid looking nonsense"); a new algorithm is an amendment on the seed counted by the accord's M of N ("Or m of n rather"). Day-one item asked of Verify (prepared, not tagged): the genesis charter tolerates one optional member `suites` (a map, contents unchecked by a day-one reader, absent = today's suites); every other unknown member stays malformed.
+
+Findings to settle in the text:
+- CC 2.6.1.7 already says a new signing identifier renames every identity ("a new identifier renames every identity") and that the move is "a planned migration, by a later bundle that seats the renamed keys". The rotation rule builds on that sentence.
+- Positions with an identifier: `alg` -70100 (single), `hash-digest` -16 (single), `ckt:sha-256:` (single), `wrap_algorithm` (closed, reject unknown), the transit `suite` string, the rendezvous `format`.
+- Positions with none (algorithm implicit): every key-exchange public key (told apart by member name and fixed size), `kid` and the other 32-byte thumbprints, every AEAD and KDF, the onion packet, the Welcome wrap and signature, the stream key binding and A/V chunk trailer, the substrate objects of CC 6.1. The rule must say what names the algorithm at each: the suite in force, or a new member per algorithm.
+- Classical only today: the A/V chunk trailer (Ed25519 alone), the Reticulum link layer.
+- Never named in the text: the hash of the census derivations (CC 6.1.9); the AEAD of `sealed_descriptor` and of the census community cell.
+- Not stated: what a reader does with an unknown transit `suite`, MLS cipher suite, rendezvous `format`, Receipt `vds`, or `sha256:` text prefix.
+- Disagreements: `wrap_algorithm` is listed as v2 + the X-Wing string in CC 2 and as v1 + v2 in CC 3.3.2, and CC 5.1 says the hybrid has "exactly one wire identifier"; `chunk_root` is typed as a SHA-256 digest and holds an RFC 6962 root; `attached_head_digest` is described two ways; `wrap_algorithm`, `encryption_pubkeys` and `room_binding_xwing_pubkey` are in the member table and not in the CDDL.
+- Names fixed at creation under SHA-256 (they do not move on rotation): row, statement and object ids, group ids, stream ids, `binding_key`, MLS group ids, seat and recovery commitments.
