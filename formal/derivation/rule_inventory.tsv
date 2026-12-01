@@ -3719,7 +3719,7 @@ p5	778	5.4.3	mechanism	transport	none		is	states	5.4.6	A shaped link is one dire
 p5	778	5.4.3	mechanism	transport	none		is	states	5.4.6	Shaped links form among offering nodes (servers by default, homes and phones whose owners turned shaping on) and with any node that asks, i.e. a shaped-only node.	
 p5	778	5.4.3	mechanism	transport	none		is	states	5.4.6	Shaped links carry identity and consent rows, the public set, cover, Anonymous Tier packets and proxy traffic; offering nodes homed on a canonical are its shaped peers and proxies.	
 p5	778	5.4.3	mechanism	transport	none		is	states		Chat and files ride a shaped link only when one end is shaped-only; any other pair's chat and bulk cross one direct unshaped link even beside a shaped one.	
-p5	778	5.4.3	mechanism	transport	none		is	states		A large file (more than 64 KiB whole) never crosses a shaped link, whole or in chunks.	
+p5	778	5.4.3	mechanism	transport	none		is	states		A large file (more than 16 KiB whole) never crosses a shaped link, whole or in chunks.	
 p5	778	5.4.3	mechanism	transport	none		is	states		A shaped-only node refuses to fetch a large file by name with the served string 'This file is too large to access over shaped links'; other nodes fetch it unshaped.	
 p5	778	5.4.3	mechanism	transport	none		is	states		A/V and bulk are unshaped only; a failed bulk dial never falls back onto shaped frames: the sender refuses by name, retries on schedule or uses a consenting carrier.	
 p5	778	5.4.3	mechanism	transport	none		is	states		A node's shaping setting says whether it offers shaping, never whether it accepts; a node with shaping off still gives a shaped link to any asker at its own class.	
@@ -3738,7 +3738,7 @@ p5	780	5.4.3	mechanism	transport	none		is	states	5.4.6	Two axes: the class sets 
 p5	780	5.4.3	mechanism	transport	none		is	states	4.2.2	A node offers the budget class of its hardware class and interface (server, home, phone Wi-Fi, phone cellular), the same for every node of that kind.	
 p5	780	5.4.3	mechanism	transport	none		is	states	5.4.6	A relay's layer links in the Anonymous Tier count within the eight shaped links.	
 p5	780	5.4.3	mechanism	transport	none		is	states		The seat class is offered only where both ends hold a serve seat, proved from the serve_nodes of the bundle in force; its budget sits outside the eight.	
-p5	782	5.4.3	mechanism	transport	none		is	states	8.11.5	A shaped link carries rows (statements, posts, messages, reactions, small images, control traffic); bulk and live media ride their own unshaped links; a link belongs to one plane.	
+p5	782	5.4.3	mechanism	transport	none		is	states	8.11.5	A shaped link carries rows (statements, posts, messages, reactions, small files in their rows, control traffic); bulk and live media ride their own unshaped links; a link belongs to one plane.	
 p5	782	5.4.3	mechanism	transport	none		is	states	5.4.6	A peer in anonymous mode is confined to the row plane: rows only, no stream and no call; the client says so when the mode is chosen.	restates 884
 p5	792	5.4.3	mechanism	transport	none		MUST	restates		Every envelope, real publication and synthetic cover alike, uses uniform XChaCha20-Poly1305 AEAD framing.	restates 748
 p5	792	5.4.3	mechanism	wire	none		MUST	states		A synthetic cover envelope is marked type=cover by the first byte of its sealed body; the type discriminator lives inside the AEAD envelope, never in cleartext.	
