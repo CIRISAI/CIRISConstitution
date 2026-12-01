@@ -2315,3 +2315,12 @@ Answered from CC 3.1.5, 4.3, 2.7.11. Text owed:
 - Gap: no reason token for a link whose predecessor is held and not counted.
 - The reason on an amendment whose response is unseated or unlicensed is `identity_amendment_unauthorized`; the response keeps its own token.
 - The Kernel renames its law's scope word to `resolve_deferral`.
+
+### Kernel 0.6 map, Q17 to Q21 (answered 30 Nov, late)
+
+- Owner rule names `user` alone (CC 3.2); an `accord_holder`-only key owns nothing. Owed: say why, or name both.
+- A counted re-bind stays in force under a later bundle that seats the same node and names no new transit keys (derived from CC 2.4.1.1 "it counts at the head it names"); a later bundle naming keys for the seat supersedes it. Owed: the sentence in CC 3.1.x / 3.3.6.2.
+- Two concurrent re-binds of one seat are contested (CC 2.7.7 rule 2); what was in force before the pair stays (derived). Owed: the sentence.
+- There is no `key:revocation` payload table in CC 2.6.1.4, and no rule for what a reader does with `trusted_through` (CC 8 lists it open). The bound is `revoked_after` alone. A holder's key revoked with no bound leaves the live holders and unmakes no earlier bundle. Owed: the table and the rule; reconcile the two sentences on a revoke-all of a holder's key.
+- A conferral naming no `under` stands on any live standing of its signer that authorises it at its head (CC 2.4.1.1 "Another standing"; the vendored E7). No text owed.
+- Q1 to Q16 of the same map were not answered by this session; the quoted sections are in the session's lane report.
