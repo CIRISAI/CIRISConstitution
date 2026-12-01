@@ -2426,3 +2426,4 @@ From `crates/ciris-kernel/CHANGELOG.md` at the tag. Already recorded above: cont
 - Refusal names: Kernel to send; adopt at the tag that carries `bytes`.
 - Kernel 0.6.5: `blind::admits`, `blind_member_sealed`; the twelve families with an unread erasure route read as `[body.note]` (fail closed) until ruled.
 - Edge wire-forms hash on branch now 54209f3c224d37e1bbb7210b358d56527ef67f0e2c00863f2d090a3e178b57b0 (BULK v1 also covers blob frames on plane 1); vendor at merge.
+- Blob receipt names adopted from Kernel 0.6.6 (land at the tag with `bytes`): waits `wait_row`, `own_receipt_pending`; refusals `bytes_in_row`, `no_file_row`, `unsolicited_blob`, `bytes_not_held`, `sender_no_receipt`. Liveness of a `here`: instant <= now < `expires_at`, not withdrawn, no `none` by the same holder, digest and scope at the same or a later instant.
