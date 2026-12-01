@@ -1683,7 +1683,7 @@ p3	1058	3.3.2	family	key_plane	lifecycle	key_grant	is	states		A key rotation is 
 p3	1063	3.3.2	mechanism	wire	none	key_grant	is	states		wrap_algorithm v1 wire string is hpke_rfc9180_base_x25519_aes_gcm (HPKE RFC 9180 base, X25519, HKDF-SHA-256, AES-256-GCM); no DEK is wrapped with it	table
 p3	1064	3.3.2	mechanism	wire	none	key_grant	MUST	states	5.1	wrap_algorithm v2 x25519_mlkem768_aes256_gcm_hkdf_sha256 is MANDATORY for every wrapped DEK; a hyphenated spelling is a non-conformant alias	table
 p3	1067	3.3.2	mechanism	wire	none	key_grant	MUST	states	5.3.3.1,5.1	Producer, substrate and every consumer MUST serialize and match the exact wrap_algorithm wire string; MUST NOT normalize case or separators; a variant spelling is unknown under fail-secure decode	
-p3	1069	3.3.2	mechanism	wire	none	key_grant	MUST	states		Consumers MUST reject an unknown wrap_algorithm string (fail-secure); new algorithms are additive rows	
+p3	1069	3.3.2	mechanism	wire	none	key_grant	MUST	states		A consumer MUST refuse and not hold a wrap whose wrap_algorithm is not a key-exchange suite in force for it or not implemented by it	
 p3	1071	3.3.2	mechanism	wire	none	takedown_notice,key_grant	MUST	restates	5.1	Every CC 3.3.2 closed set serializes and matches its lowercase snake_case wire string exactly; the PascalCase variant never appears on the wire; no case, separator or ordering normalization	
 p3	1071	3.3.2	mechanism	wire	none	takedown_notice,key_grant	is	states		Where variant and wire string diverge the wire-string column governs; a future row's wire string is derived (PascalCase boundaries to _, lowercased) and pinned in the table, not recomputed	
 p3	1075	3.3.2	family	row_shape	body	key_grant	is	restates	3.1.3	Key wraps replicate as one scores row per recipient on key_grant:{axis}:v1, axis in {content, epoch, stream} closed; no separate row type	
@@ -4464,3 +4464,47 @@ p2	x	2.7.11	kernel	transparency_log	none	admission:unit	is	states	2.6.1.11	a Tra
 p2	x	2.7.11	kernel	trust_fold	none	admission:unit	is	states	4.4.3.34	a host trusts a Transparency Service by its owner's own transparency edge, one hop at self scope; the edge carries the service's key, a COSE key or an identity reference, and a receipt under another alg does not verify	
 p4	x	4.4.3.34	kernel	row_shape	body	trust	is	states	2.7.11	an edge of the class transparency carries service_key, the key a Transparency Service signs its receipts with	
 p3	x	3.3.11	family	row_shape	body	chat	is	states	2.6.1.3	a reply is a chat:message whose refs.answers names the message; a reaction is a sealed chat:reaction whose refs.answers names the message, withdrawn by its author; threading is the client's choice	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		The suites in force for a reader MUST be those named by the suites member of the charter of its bundle in force	
+p2	x	2.6.1.13	mechanism	other:suite-rotation	none	*	MUST_NOT	states		A reader MUST NOT hold a row, wrap or reference under a suite or digest form that is not in force for it, or that its software does not implement	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A reader whose bundle in force names a suite its software lacks MUST report that it is behind	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MAY	states		It MAY pull the rows it refused again after upgrading	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states	2.6.1.11	A suite MUST be added or retired only by a later bundle, counted as 2.6.1.11 counts one	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		Software that verifies a suite MUST ship before the bundle that adds it	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST_NOT	states		Adding a suite MUST NOT change the verdict on any row a reader holds	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST_NOT	states		A bundle MUST NOT leave the set of any kind empty	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		Each suite added MUST rest on at least two schemes not known broken	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST_NOT	states		A recovery MUST NOT change suites; one that does is Invalid, recovery_changes_other_seat	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		Before a suite retires, every holder MUST be seated, and every recovery commitment made again, under a suite that stays in force	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		The retiring bundle MUST join every honest tip its signers hold, and its statements MAY be under the suite it retires	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A reader MUST acknowledge only the retirement first registered at Q of the seats	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		After acknowledging, a reader MUST count a statement under the retired suite only where it is in the lineage past of the acknowledged retirement	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A retirement MUST stay in effect for a reader whatever other heads it holds	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A reader that acknowledged another retirement MUST change it only by its owner's re-anchoring	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A key MUST stand after a retirement only through its key record, whose object id a row named before the break under a digest form then kept	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MAY	states		A key record MAY carry a commitment to its successor record	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A rotation that reveals the committed record MUST stand whatever the logs show, and nothing signed under a retired suite ends it	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A commitment MUST pin the successor record together with that record's own next commitment	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		It MUST blind the options not chosen, and it MUST be computed under two independent digests	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A person with a commitment MUST rotate before every suite its commitment names is broken	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A first rotation of a key MUST stand where it is first in at least Q live checkpoints and no rival is first in Q	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST_NOT	states		A rotation MUST NOT count as protected below R receipts from before the break, where (n − R) + e < Q and e ≤ R − Q for e lying seats	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A protected rotation MUST keep standing while lying seats number at most R − Q and withholding seats at most n − R	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A later rotation MUST stand only on a standing earlier rotation, each decided at its own retirement's checkpoint	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A void of a rotation MUST be signed by the key that rotation rotated into	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST_NOT	states		It ends that rotation and MUST NOT give its place to another	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A revocation of a key MUST end a rotation of that key only where it precedes the rotation in at least Q live checkpoints	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		Each roster key MUST be rotated by a protected rotation, or evicted by a standing eviction, with that rotation or eviction registered before the break	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A roster eviction MUST be signed by the kept-suite key of the rotation that wins its line	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		Two valid evictions of different lines MUST annul each other, and the roster is then contested	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		An eviction no rival answers MUST stand only if it is at least two checkpoints old at the retirement	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		After a retirement, a grant MUST stand only if it was re-attested under a kept suite, with the re-attestation registered before the break with R receipts	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		An old-suite removal MUST end a grant only where it precedes the re-attestation in at least Q live checkpoints	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A kept-suite removal by the grantor MUST end any re-attested grant	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST_NOT	states		Any other row under the retired suite MUST NOT count after the retirement	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		After a digest form retires, a name in it MUST resolve only among objects pinned under a kept form	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		Two pinned candidates MUST be reported as a break	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		Software shipped after a digest form is added MUST carry the genesis anchor under the kept form, and a reader anchored only under the retired form MUST be refused	
+p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A tally MUST count one voice per signer per resolved object	
+p2	x	2.6.1.13	mechanism	other:suite-rotation	none	*	MUST	states		A writer MUST wrap only under a key-exchange suite in force for it, to the newest occurrence of the recipient it holds	
+p2	x	2.6.1.13	mechanism	other:suite-rotation	none	*	MUST	states		A recipient without a key of such a suite MUST get no wrap	
+p2	x	2.6.1.13	mechanism	other:suite-rotation	none	*	MUST	states		A link MUST settle only on a key-exchange suite in force for both ends	

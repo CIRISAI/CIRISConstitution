@@ -115,6 +115,10 @@ genesis	genesis-charter	"attach_window_secs"	-	object	1..4294967295	where the ch
 genesis	genesis-charter	"receipt_cadence_secs"	-	object	1..4294967295	where the charter names services	3.2 2.1	Present with receipt_quorum and transparency_services, or none of the three.
 genesis	genesis-charter	"receipt_quorum"	-	object	2..4294967295	where the charter names services	3.2 2.1	floor(|transparency_services| / 2) + 1; a charter without it names no services, and 0 is never written.
 genesis	genesis-charter	"transparency_services"	-	object	[+ identity-ref]	where the charter names services	3.2 2.1 2.6.1.2	The transparency services the lineage registers its heads with: a set, disjoint from holders and serve_nodes; each service's key record stands in refs.
+genesis	genesis-charter	"suites"	-	object	genesis-suites	where the charter names its suites	2.6.1.13 2.6.1.11	The suites in force; absent means the suites this document names; an empty map is genesis_bundle_schema.
+genesis	genesis-suites	"signature"	-	object	[+ int]	always	2.6.1.13 2.6.1.7 2.6.1.2	A set of COSE algorithm identifiers: the signature suites in force.
+genesis	genesis-suites	"key_exchange"	-	object	[+ tstr]	always	2.6.1.13 3.3.2 2.6.1.2	A set of wrap_algorithm wire strings: the key-exchange suites in force.
+genesis	genesis-suites	"digest"	-	object	[+ int]	always	2.6.1.13 2.6.1.3 2.6.1.2	A set of COSE hash algorithm identifiers: the digest forms in force.
 genesis	recovery-commitment-input	keys	-	derived	[+ ceg-key]	always	3.2 4.2.6 2.6.1.2	The committed composite keys, a set; one for a holder's recovery commitment. The commitment is [-16, SHA-256] over the array.
 accord	accord-invocation	"author"	attesting_key_id	payload	identity-ref	always	4.2.1.1 2.6.1.3	The holder who signs: the statement's iss. One holder's statement is the halt.
 accord	accord-invocation	"accord_root"	-	payload	tstr	always	4.2.1.1 2.1	The accord's family_key_id; it picks the bundle in force the row is verified against.

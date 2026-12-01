@@ -403,6 +403,7 @@ kat_outfox_xwing_v1	not_a_token		registry or manifest member, or a file name
 kat_split_and_seed_forms_agree	not_a_token		registry or manifest member, or a file name
 keeps_cites_no_end	concludes_nothing		the text says concludes nothing
 keff_saturation	not_a_token		registry or manifest member, or a file name
+key_exchange	not_a_token		charter or bundle member
 key_grant	not_a_token		family or row-type name
 key_id	not_a_token		payload or envelope member
 key_record_bad_attestation_evidence	refusal		the text says refused

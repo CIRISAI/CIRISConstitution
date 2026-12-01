@@ -77,6 +77,7 @@ decimal_id	semantic_id	title	legacy_ref	p_i	import_rank	pages	part	origin	volume
 2.6.1.10	erasable	Erasability and the redaction constraints (normative)	—	0.00050	444	0.3	II	ceg	wire
 2.6.1.11	other-objects	Receipts and the other signed objects (normative)	—	0.00050	444	0.3	II	ceg	wire
 2.6.1.12	earlier-form	The earlier form and the cutover (normative)	—	0.00050	444	0.3	II	ceg	wire
+2.6.1.13	suites	Suites in force, and a key across a suite's retirement (normative)	—	0.00050	444	0.3	II	ceg	wire
 2.6.2	instants	Instants (normative)	—	0.00050	444	0.3	II	ceg	wire
 2.6.3	text-forms	Text forms a person reads (normative)	—	0.00050	444	0.3	II	ceg	wire
 2.6.4	policy-versioning	Versioning policy	§0.3	0.00214	111	0.26	II	ceg	wire
