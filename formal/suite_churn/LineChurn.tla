@@ -23,18 +23,22 @@
 
    Plants: AnyRetAnchors (round one: any counted retirement anchors its own past; the kernel's capture),
    RivalsVoid (old statements count only in the past of every retirement held), NoSticky (old stays in
-   force while any head the reader holds keeps it), NoKept (a retirement may count on statements under
-   the suite it drops). *)
+   force while any head the reader holds keeps it).
+   DropCounts: TRUE is the round-three rule (a retirement may count on statements under the suite it drops,
+   so it can join an old-seated eviction); FALSE is round one's rule (it counts only on kept suites), whose
+   twin `LineChurn4_keptonly` must fail `Inv_HonestRetAdmissible` (the honest retirement over an eviction never counts). *)
 EXTENDS Naturals, FiniteSets, Sequences
 
 CONSTANTS OldSch, NewSch, InitBroken, Breakable, Holders, M, Coerced, Readers,
           MaxBundles, MaxForged, Siblings, Join, SiblingRetires,
-          AnyRetAnchors, RivalsVoid, NoSticky, NoKept,
+          AnyRetAnchors, RivalsVoid, NoSticky, DropCounts,
           BreakAfterAck,  \* the break comes only after some reader acknowledged the honest retirement
-          Evict,          \* an honest eviction S on the add bundle, concurrent with the rotation
+          Evict,          \* how many honest evictions (0, 1, 2) on the add bundle, concurrent with the rotation
+          LateEvict,      \* an honest eviction made after the retirement exists, by holders that lack it
           JoinAllTips,    \* rule: the honest retirement joins every honest tip (the rotation and S)
           ReceiptRule,    \* rule: a reader acknowledges only the retirement first registered in a quorum of logs
-          ForgeJoins      \* the adversary may forge joins of two bundles
+          ForgeJoins,     \* the adversary may forge joins of two bundles
+          JoinForgedOnly  \* a forged join names two forged bundles (the kernel's L-B shape)
 
 ASSUME 2 * M > Cardinality(Holders) /\ M <= Cardinality(Holders)
 
@@ -64,7 +68,7 @@ DropsOld(i) == i # 1 /\ "old" \notin bun[i].charter /\ \E p \in bun[i].prevs : "
 StmtPre(i, p, h) ==
   LET a == bun[i].valg[p][h] IN
   /\ a \in Algs /\ a \in bun[p].charter
-  /\ NoKept \/ ~DropsOld(i) \/ a \in bun[i].charter
+  /\ DropCounts \/ ~DropsOld(i) \/ a \in bun[i].charter
 
 RECURSIVE PreC(_, _)
 PreC(hbr, i) ==
@@ -122,14 +126,24 @@ Mk(ps, ch, seat, role) ==
 AllNew == [h \in Holders |-> "new"]
 Add == Mk({1}, {"old", "new"}, bun[1].seat, "add")
 Rot == Has("add") /\ Mk({Idx("add")}, {"old", "new"}, AllNew, "rot")
-EvictSeat == [h \in Holders |-> IF h = CHOOSE x \in Holders : TRUE THEN "none" ELSE "new"]
-MkS == Evict /\ Has("add") /\ ~Has("A")
-       /\ Mk({Idx("add")}, {"old", "new"},
-             [h \in Holders |-> IF h = CHOOSE x \in Holders : TRUE THEN "none" ELSE bun[Idx("add")].seat[h]], "S")
+\* evictions on the add bundle, concurrent with the rotation: S1 evicts h1, S2 evicts h2 (Evict = how many);
+\* SL is an eviction made after A exists, by holders that have not received A (LateEvict)
+Evictee(role) == IF role = "S2" THEN "h2" ELSE "h1"
+SRoles == IF Evict >= 2 THEN {"S1", "S2"} ELSE IF Evict = 1 THEN {"S1"} ELSE {}
+MkSr(role) == /\ role \in SRoles /\ Has("add") /\ ~Has("A")
+              /\ Mk({Idx("add")}, {"old", "new"},
+                    [h \in Holders |-> IF h = Evictee(role) THEN "none" ELSE bun[Idx("add")].seat[h]], role)
+MkS == \E role \in SRoles : MkSr(role)
+MkSL == /\ LateEvict /\ Has("A") /\ Has("add")
+        /\ Mk({Idx("add")}, {"old", "new"},
+              [h \in Holders |-> IF h = "h2" THEN "none" ELSE bun[Idx("add")].seat[h]], "SL")
+SMade == {role \in SRoles : Has(role)}
 MkA == /\ Has("rot")
-       /\ LET withS == JoinAllTips /\ Has("S") IN
-          Mk(IF withS THEN {Idx("rot"), Idx("S")} ELSE {Idx("rot")},
-             IF SiblingRetires THEN {"new"} ELSE {"old", "new"}, IF withS THEN EvictSeat ELSE AllNew, "A")
+       /\ LET withS == IF JoinAllTips THEN SMade ELSE {}
+              evicted == {Evictee(s) : s \in withS} IN
+          Mk({Idx("rot")} \cup {Idx(s) : s \in withS},
+             IF SiblingRetires THEN {"new"} ELSE {"old", "new"},
+             [h \in Holders |-> IF h \in evicted THEN "none" ELSE "new"], "A")
 MkB == Siblings /\ Has("rot") /\ Mk({Idx("rot")}, {"old", "new"}, AllNew, "B")
 MkJ == Join /\ Has("A") /\ Has("B") /\ Mk({Idx("A"), Idx("B")}, {"new"}, AllNew, "J")
 
@@ -144,6 +158,7 @@ Forge(ps, ret) ==
       p0 == CHOOSE p \in ps : TRUE IN
   /\ Len(bun) < MaxBundles /\ NForged < MaxForged
   /\ ps # {} /\ Cardinality(ps) <= (IF ForgeJoins THEN 2 ELSE 1)
+  /\ (JoinForgedOnly /\ Cardinality(ps) = 2) => \A p \in ps : bun[p].forged
   /\ \A p \in ps : \E h \in Holders : Speaks(p, h)
   /\ ch # {}
   \* a second forged bundle with the same predecessors and charter adds nothing the first does not
@@ -189,7 +204,7 @@ Init == /\ bun = << NewB({}, {"old"}, [h \in Holders |-> "old"], [q \in {} |-> 0
         /\ broken = InitBroken /\ hb = [r \in R |-> {1}] /\ ackRet = [r \in R |-> 0] /\ reanchored = {}
         /\ firstRet = [L \in BLogs |-> 0]
 
-Next == \/ Add \/ Rot \/ MkS \/ MkA \/ MkB \/ MkJ \/ Break
+Next == \/ Add \/ Rot \/ MkS \/ MkSL \/ MkA \/ MkB \/ MkJ \/ Break
         \/ \E ps \in SUBSET Idxs, ret \in BOOLEAN : Forge(ps, ret)
         \/ \E L \in BLogs, i \in Idxs : AdvBReg(L, i)
         \/ \E r \in R : (\E i \in Idxs : Deliver(r, i)) \/ Reanchor(r) \/ AckLater(r)
@@ -214,8 +229,15 @@ Inv_TwoUnbrokenAfterRet == \A r \in R : (HA # 0 /\ ackRet[r] \in LinPast(HA))
 HonestFirst == HA # 0 /\ \A L \in BLogs : firstRet[L] = HA
 Inv_AckedHonest == \A r \in R : (HonestFirst /\ ackRet[r] # 0) => ackRet[r] \in LinPast(HA)
 \* F-E. An honest eviction concurrent with the rotation keeps counting after the retirement.
-HS == IF Has("S") THEN Idx("S") ELSE 0
-Inv_EvictionKept == \A r \in R : (HS # 0 /\ HS \in hb[r] /\ HA # 0 /\ ackRet[r] \in LinPast(HA)) => FC(r, HS)
+Inv_EvictionKept == \A r \in R, role \in SMade :
+  (Idx(role) \in hb[r] /\ HA # 0 /\ ackRet[r] \in LinPast(HA)) => FC(r, Idx(role))
+\* The honest retirement is admissible to a reader that holds its past (it is not a bundle no one can count).
+Inv_HonestRetAdmissible == \A r \in R :
+  (HA # 0 /\ (LinPast(HA) \ {HA}) \subseteq hb[r] /\ HA \notin hb[r] /\ ackRet[r] \in LinPast(HA) \cup {0})
+    => FCH(r, hb[r] \cup {HA}, HA)
+\* F-O, required to fail: an eviction made after the retirement exists is not in its past and un-counts.
+Inv_LateEvictionKept == \A r \in R :
+  (Has("SL") /\ Idx("SL") \in hb[r] /\ HA # 0 /\ ackRet[r] \in LinPast(HA)) => FC(r, Idx("SL"))
 \* Witness, required to fail: a forged join counts for some reader.
 W_ForgedJoin == \A r \in R, i \in Idxs : ~(bun[i].forged /\ Cardinality(bun[i].prevs) = 2 /\ FC(r, i))
 W_LagCaptured == \A r \in R : ~(ackRet[r] # 0 /\ bun[ackRet[r]].forged /\ \E i \in Idxs : bun[i].forged /\ FC(r, i))

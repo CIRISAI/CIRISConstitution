@@ -34,7 +34,10 @@
 EXTENDS Naturals, FiniteSets
 
 CONSTANTS Logs, Q, Withhold, Equiv, Rule, ThiefCase, RotOnly, AnyLogFirst, NoEquivVoid, NoImmunity,
-          ActiveRows   \* the rows a configuration lets exist (each property needs only some)
+          ActiveRows,  \* the rows a configuration lets exist (each property needs only some)
+          AdvReveals,  \* vacuity check: the adversary can reveal U1's committed successor
+          CountFork,   \* the fork clause counts: a rival forks only where it is first in at least Q live logs
+          NonAtomic    \* an honest row reaches the logs one at a time, before or after the break
 
 Keys == {"u10", "u20", "u30"}
 KeyOf(id) == CASE id \in {"rot1", "fRot1", "fVoid", "fRev1", "tRot"} -> "u10"
@@ -44,17 +47,23 @@ HonestRows == {"rot1", "rot2"}
 ForgedRows == {"fRot1", "fRot3", "fVoid", "fRev1"}
 Rows == HonestRows \cup ForgedRows \cup {"tRot"}
 Rotations == {"rot1", "rot2", "fRot1", "fRot3", "tRot"}
-Reveals == {"rot1", "rot2"}           \* only the person holds the committed successor key
+\* Under Rule = "commit" this set is an ASSUMPTION, not a mechanism: only the person holds the committed
+\* successor key. The round-three check AdvReveals gives the adversary the successor of u10 too; the
+\* invariants below are stated over HonestRows, so that plant fails them. KeyCommit.tla (the kernel's,
+\* attack/r3) replaces the assumption with records, commitments and binding.
+Reveals == IF AdvReveals THEN {"rot1", "rot2", "fRot1"} ELSE {"rot1", "rot2"}
 Ends == {"fVoid", "fRev1"}
 None == "none"
 Absent == 99
 
-VARIABLES phase, broken, made, before, pos, next, receipts, cpPos
-vars == <<phase, broken, made, before, pos, next, receipts, cpPos>>
+VARIABLES phase, broken, made, before, pos, next, receipts, cpPos,
+          qBefore   \* honest rows receipted by at least Q logs when the break came
+vars == <<phase, broken, made, before, pos, next, receipts, cpPos, qBefore>>
 
 Init == /\ phase = 1 /\ broken = FALSE /\ made = {} /\ before = {}
         /\ pos = [L \in Logs |-> [id \in Rows |-> Absent]] /\ next = [L \in Logs |-> 1]
         /\ receipts = [L \in Logs |-> {}] /\ cpPos = [L \in Logs |-> [id \in Rows |-> Absent]]
+        /\ qBefore = {}
 
 \* registration of id at the logs in S, each placing it next in its own order
 RegAt(S, id) == /\ pos' = [L \in Logs |-> IF L \in S THEN [pos[L] EXCEPT ![id] = next[L]] ELSE pos[L]]
@@ -62,19 +71,26 @@ RegAt(S, id) == /\ pos' = [L \in Logs |-> IF L \in S THEN [pos[L] EXCEPT ![id] =
 
 MakeHonest(id, S) ==
   /\ id \in HonestRows \cap ActiveRows /\ id \notin made
-  /\ (Logs \ Withhold) \subseteq S /\ S \subseteq Logs
+  /\ IF NonAtomic THEN S # {} /\ S \subseteq Logs ELSE (Logs \ Withhold) \subseteq S /\ S \subseteq Logs
   /\ made' = made \cup {id} /\ before' = IF broken \/ phase = 2 THEN before ELSE before \cup {id}
   /\ IF phase = 1
      THEN RegAt(S, id) /\ receipts' = [L \in Logs |-> IF L \in S THEN receipts[L] \cup {id} ELSE receipts[L]]
      ELSE UNCHANGED <<pos, next, receipts>>
-  /\ UNCHANGED <<phase, broken, cpPos>>
+  /\ UNCHANGED <<phase, broken, cpPos, qBefore>>
+\* non-atomic registration: an honest row reaches a further log later, while the logs are open
+HonestLateReg(L, id) == /\ NonAtomic /\ phase = 1 /\ id \in made \cap HonestRows /\ pos[L][id] = Absent
+                        /\ L \notin Withhold
+                        /\ RegAt({L}, id) /\ receipts' = [receipts EXCEPT ![L] = @ \cup {id}]
+                        /\ UNCHANGED <<phase, broken, made, before, cpPos, qBefore>>
 MakeForged(id) ==
   /\ id \in ActiveRows /\ id \notin made
   /\ IF id = "tRot" THEN ThiefCase /\ ~broken ELSE id \in ForgedRows /\ broken
-  /\ made' = made \cup {id} /\ UNCHANGED <<phase, broken, before, pos, next, receipts, cpPos>>
+  /\ made' = made \cup {id} /\ UNCHANGED <<phase, broken, before, pos, next, receipts, cpPos, qBefore>>
 AdvReg(L, id) == /\ phase = 1 /\ id \in made \ HonestRows /\ pos[L][id] = Absent /\ RegAt({L}, id)
-                 /\ UNCHANGED <<phase, broken, made, before, receipts, cpPos>>
-Break == ~broken /\ broken' = TRUE /\ UNCHANGED <<phase, made, before, pos, next, receipts, cpPos>>
+                 /\ UNCHANGED <<phase, broken, made, before, receipts, cpPos, qBefore>>
+Break == /\ ~broken /\ broken' = TRUE
+         /\ qBefore' = {id \in made \cap HonestRows : Cardinality({L \in Logs : id \in receipts[L]}) >= Q}
+         /\ UNCHANGED <<phase, made, before, pos, next, receipts, cpPos>>
 \* the retirement; an equivocating log drops honest entries and may show one forged entry first
 Retire ==
   /\ phase = 1 /\ phase' = 2
@@ -83,10 +99,10 @@ Retire ==
        /\ cpPos' = [L \in Logs |-> IF L \notin Equiv THEN pos[L]
                      ELSE [id \in Rows |-> IF id \in drop[L] THEN Absent
                                            ELSE IF id = lead[L] THEN 0 ELSE pos[L][id]]]
-  /\ UNCHANGED <<broken, made, before, pos, next, receipts>>
+  /\ UNCHANGED <<broken, made, before, pos, next, receipts, qBefore>>
 
 Next == Break \/ Retire \/ (\E id \in Rows : MakeForged(id) \/ \E S \in SUBSET Logs : MakeHonest(id, S))
-        \/ \E L \in Logs, id \in Rows : AdvReg(L, id)
+        \/ \E L \in Logs, id \in Rows : AdvReg(L, id) \/ HonestLateReg(L, id)
 Spec == Init /\ [][Next]_vars
 
 (* ---- the reader, after the retirement -------------------------------------------------------- *)
@@ -104,9 +120,13 @@ FirstIn(L, k) == LET S == {id \in Order(k) : In(L, id)} IN
                  IF S = {} THEN None ELSE CHOOSE id \in S : \A y \in S : cpPos[L][id] <= cpPos[L][y]
 QuorumStands(id) ==
   /\ id \in Order(KeyOf(id))
-  /\ Cardinality({L \in Live : In(L, id)}) >= Q
-  /\ \A L \in Live : In(L, id) => FirstIn(L, KeyOf(id)) = id
-  /\ AnyLogFirst \/ \A L \in Live : FirstIn(L, KeyOf(id)) \in {None, id}
+  \* CountFork (the count rule): first in at least Q live logs, and no rival first in at least Q
+  /\ IF CountFork
+     THEN /\ Cardinality({L \in Live : FirstIn(L, KeyOf(id)) = id}) >= Q
+          /\ ~\E y \in Order(KeyOf(id)) \ {id} : Cardinality({L \in Live : FirstIn(L, KeyOf(id)) = y}) >= Q
+     ELSE /\ Cardinality({L \in Live : In(L, id)}) >= Q
+          /\ \A L \in Live : In(L, id) => FirstIn(L, KeyOf(id)) = id
+          /\ AnyLogFirst \/ \A L \in Live : FirstIn(L, KeyOf(id)) \in {None, id}
 QuorumEnded(k) == IF RotOnly THEN \E v \in RotOnlyEnds : KeyOf(v) = k
                   ELSE \E v \in Ends : KeyOf(v) = k /\ QuorumStands(v)
 CommitStands(id) ==
@@ -118,15 +138,20 @@ Successor(k) == {id \in Rotations : KeyOf(id) = k /\ Stands(id)}
 
 Done == phase = 2
 \* No forged or stolen rotation ever stands, for any person, dormant or not.
-Inv_NoTakeover == Done => \A k \in Keys : Successor(k) \subseteq Reveals
+Inv_NoTakeover == Done => \A k \in Keys : Successor(k) \subseteq HonestRows
 \* What the quorum rule claims: a person whose rotation was registered before the break, and is in an
 \* honest log, is never taken.
 HonestLogs == Logs \ (Withhold \cup Equiv)
 Inv_NoTakeoverRotatedFirst == Done => \A k \in {"u10", "u20"} :
-  ((\E id \in Reveals : KeyOf(id) = k /\ id \in before /\ \E L \in HonestLogs : pos[L][id] # Absent)
-     => Successor(k) \subseteq Reveals)
+  ((\E id \in HonestRows : KeyOf(id) = k /\ id \in before /\ \E L \in HonestLogs : pos[L][id] # Absent)
+     => Successor(k) \subseteq HonestRows)
 \* A person that rotated before the break keeps its new key.
-Inv_RotatedKept == Done => \A id \in Reveals : id \in before => id \in Successor(KeyOf(id))
+Inv_RotatedKept == Done => \A id \in HonestRows : id \in before => id \in Successor(KeyOf(id))
 \* A person that rotates late (after the break or after the retirement) keeps its new key.
-Inv_LateKept == Done => \A id \in Reveals : id \in made => id \in Successor(KeyOf(id))
+\* F-N: "rotated before the break" read as receipted by Q logs before the break.
+QB(id) == IF broken THEN id \in qBefore ELSE Cardinality({L \in Logs : id \in receipts[L]}) >= Q
+Inv_QKept == Done => \A id \in HonestRows : (id \in made /\ QB(id)) => id \in Successor(KeyOf(id))
+Inv_QNoTakeover == Done => \A k \in {"u10", "u20"} :
+  (\E id \in HonestRows : KeyOf(id) = k /\ id \in made /\ QB(id)) => Successor(k) \subseteq HonestRows
+Inv_LateKept == Done => \A id \in HonestRows : id \in made => id \in Successor(KeyOf(id))
 =============================================================================

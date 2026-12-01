@@ -13,17 +13,31 @@ KeyStand	KeyStand_quorum_thief	Inv_NoTakeoverRotatedFirst
 KeyStand	KeyStand_quorum_safe2	closes
 KeyStand	KeyStand_anylogfirst	Inv_NoTakeoverRotatedFirst
 KeyStand	KeyStand_noequivvoid	Inv_RotatedKept
+KeyStand	KeyStand_commit_vacuity	Inv_NoTakeover
+KeyStand	KeyStand_withhold_live	Inv_QKept
+KeyStand	KeyStand_countfork_live	closes
+KeyStand	KeyStand_countfork_equiv	closes
+KeyStand	KeyStand_countfork_safe2	Inv_NoTakeoverRotatedFirst
+KeyStand	KeyStand_nonatomic_q	closes
+KeyStand	KeyStand_nonatomic_forkrule	Inv_QKept
+KeyStand	KeyStand_nonatomic_before	Inv_NoTakeoverRotatedFirst
 KeyStand	KeyStand_commit_noimmunity	Inv_LateKept
 # round three: the lineage with forged joins (4 forged, 8 bundles, 3 readers), an eviction sibling, receipt-quorum selection
-LineChurn	LineChurn3_forged	closes
-LineChurn	LineChurn3_forged_r2	closes
-LineChurn	LineChurn3_forged_r1	closes
-LineChurn	LineChurn3_forged3	closes
-LineChurn	LineChurn3_forged3_r3	closes
 LineChurn	LineChurn3_evict	closes
 LineChurn	LineChurn3_firstarrival	Inv_AckedHonest
 LineChurn	LineChurn3_nojoin	Inv_EvictionKept
 LineChurn	LineChurn3_w_forgedjoin	W_ForgedJoin
+# round four: the kernel's lineage decomposition, one reader. LA capture (4 forged chained, no joins); LB forged joins (4 forged, a join and a retirement on it); LC two evictions and a late one (2 forged); LD liveness (1 forged)
+LineChurn	LineChurn4_LA	closes
+LineChurn	LineChurn4_LA_firstarrival	Inv_AckedHonest
+LineChurn	LineChurn4_LA_anyret	Inv_NoCapture
+LineChurn	LineChurn4_LB_w_forgedjoin	W_ForgedJoin
+LineChurn	LineChurn4_LB2	closes
+LineChurn	LineChurn4_LB2_w_forgedjoin	W_ForgedJoin
+LineChurn	LineChurn4_LC	closes
+LineChurn	LineChurn4_LC_late	Inv_LateEvictionKept
+LineChurn	LineChurn4_keptonly	Inv_HonestRetAdmissible
+LineChurn	LineChurn4_LD	closes
 # round two: the lineage, the rows, the digest forms
 LineChurn	LineChurn_f1	closes
 LineChurn	LineChurn_f1_wide	closes
@@ -36,7 +50,7 @@ LineChurn	LineChurn_f1_anyret	Inv_NoCapture
 LineChurn	LineChurn_f1_kernel	Inv_NoCapture
 LineChurn	LineChurn_f1_afterack	closes
 LineChurn	LineChurn_rivalsvoid	Inv_NoFreeze
-LineChurn	LineChurn_nokept	closes
+LineChurn	LineChurn_dropcounts	closes
 LineChurn	LineChurn_nosticky	Inv_NoCapture
 LineChurn	LineChurn_coerce2	Inv_NoCapture
 LineChurn	LineChurn_f9_shared	Inv_TwoUnbrokenAfterRet
@@ -79,6 +93,18 @@ KexChurn	KexChurn_holdunknown	Inv_NoUnverifiedWrap
 KexChurn	KexChurn_negotiateany	Inv_LinkInForce
 KexChurn	KexChurn_w_harvest	W_NoHarvest
 KexChurn	KexChurn_w_rewrap	W_RewrapRecalls
+# the kernel's round-three specs (attack/r3, that session's files, run as given)
+attack/r3/KeyCommit	attack/r3/KC_ok	closes
+attack/r3/KeyCommit	attack/r3/KC_ok_late	closes
+attack/r3/KeyCommit	attack/r3/KC_keyonly	Inv_NoTakeover0
+attack/r3/KeyCommit	attack/r3/KC_keyonly_early	closes
+attack/r3/KeyCommit	attack/r3/KC_nopin	Inv_NoTakeover0
+attack/r3/KeyCommit	attack/r3/KC_norecommit	Inv_NoTakeover1
+attack/r3/KeyCommit	attack/r3/KC_dig1	Inv_NoTakeover0
+attack/r3/KeyCommit	attack/r3/KC_dig2	closes
+attack/r3/KeyCommit	attack/r3/KC_dig2_both	Inv_NoTakeover0
+attack/r3/KeyStand	attack/r3/KS_withhold_live	Inv_RotatedKept
+attack/r3/KeyStand	attack/r3/KS_nobad	closes
 # the kernel's attack on round one, kept as a plant (attack/SigAtk.tla is that session's file)
 attack/SigAtk	attack/SigAtk_capture	Inv_NoCapture
 # round one: the signature model whose rule the round-two models replace
