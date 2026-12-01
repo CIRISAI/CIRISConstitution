@@ -145,6 +145,8 @@ build_row_other_head	refusal		the text says refused
 build_row_stands_on_nothing	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing
 bundle_fingerprint	not_a_token		charter or bundle member
 by_rule	not_a_token		enumeration value, not a fault
+bytes_in_row	refusal	3.1.3.3	a request for a small file's bytes as a blob; the bytes are in its row
+bytes_not_held	refusal	3.1.3.3	the offering node does not hold the bytes
 call_argument_unrepresentable	refusal		the text says refused
 call_fingerprint	not_a_token		payload or envelope member
 canonical_binding	not_a_token		family or row-type name
@@ -311,7 +313,7 @@ functions_root	not_a_token		payload or envelope member
 further_prev	not_a_token		a refs role
 further_prev_not_newest	detail		detail of genesis_bundle_malformed
 gcp_cloud_hsm	not_a_token		enumeration value, not a fault
-genesis_bundle_count_unmet	hold		the count is not met and the bundle is held
+genesis_bundle_count_unmet	hold	2.6.1.11	the count is not met and the bundle is held
 genesis_bundle_malformed	refusal		the text says Invalid
 genesis_bundle_not_anchored	concludes_nothing		answer of the bundle order from step 3 on, which is Waiting or concludes nothing
 genesis_bundle_prev_not_valid	concludes_nothing		answer of the bundle order from step 3 on, which is Waiting or concludes nothing
@@ -485,6 +487,7 @@ ncmec_csam	not_a_token		enumeration value, not a fault
 net_send	not_a_token		enumeration value, not a fault
 network_presence	not_a_token		scope, duty or role name
 news_article	not_a_token		family or row-type name
+no_file_row	refusal	3.1.3.3	no file row names the digest of the blob offered
 no_row	detail		detail of admission_none or admission_receipt_missing
 node_id	not_a_token		payload or envelope member
 node_kid	not_a_token		payload or envelope member
@@ -508,6 +511,7 @@ org_id	not_a_token		payload or envelope member
 org_membership	not_a_token		retired token, named as refused by spelling
 org_type	not_a_token		payload or envelope member
 oversight_mode	not_a_token		payload or envelope member
+own_receipt_pending	hold	3.1.3.3	the offer of a blob waits for the offering node's own receipt
 owner_binding	not_a_token		enumeration value, not a fault
 on_behalf_of	not_a_token		a payload member
 owner_binding_not_an_affiliation	refusal		the text says refused
@@ -620,6 +624,7 @@ selection_counts	not_a_token		payload or envelope member
 self_roster_evict	not_a_token		function, predicate or rule name
 self_verify	not_a_token		family or row-type name
 semantic_disambiguation	not_a_token		enumeration value, not a fault
+sender_no_receipt	refusal	3.1.3.3	a blob received from a sender whose receipt for it is not held
 serve_nodes	not_a_token		charter or bundle member
 serve_seat_owner_unannounced	refusal		the text says refused
 serve_transit_pair_rotation_before_rebind	concludes_nothing		not counted
@@ -714,6 +719,7 @@ under_13	not_a_token		enumeration value, not a fault
 unit_lease_max_secs	not_a_token		constant or parameter name
 unix_seconds	not_a_token		payload or envelope member
 unresolved_consent	hard_case		hard-case kind, spelt bare in the list of canonical kinds
+unsolicited_blob	refusal	3.1.3.3	a blob received with no standing file row naming it, or outside its audience
 untrusted_service	detail		detail of admission_none or admission_receipt_missing
 user_canonical_hash	not_a_token		payload or envelope member
 valid_from	not_a_token		payload or envelope member
@@ -726,6 +732,7 @@ violation_attempt	not_a_token		bare spelling of a hard_case kind that has its ow
 vod_of	not_a_token		enumeration value, not a fault
 vote_variance	hard_case		hard-case kind, spelt bare in the list of canonical kinds
 wa_adjudication_ref	not_a_token		payload or envelope member
+wait_row	hold	3.1.3.3	a blob's offer or receipt waits on a row the file row needs and the node does not hold
 watchlist_enabled	not_a_token		bare spelling of a hard_case kind that has its own row
 watchlist_match	not_a_token		bare spelling of a hard_case kind that has its own row
 weapons_harmful	not_a_token		enumeration value, not a fault
