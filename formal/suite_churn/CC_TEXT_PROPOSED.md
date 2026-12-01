@@ -31,8 +31,8 @@ the lineage past of the acknowledged retirement; a rival retirement anchors noth
 stays in effect whatever other heads the reader holds. A reader that acknowledged another retirement
 returns to the honest line only by its owner's re-anchoring.
 
-**A key across a retirement.** A key stands after a retirement through its key record, whose object id a
-row named before the break, under a digest form then kept. A key record MAY carry a commitment to its
+**A key across a retirement.** A key MUST stand after a retirement only through its key record, whose
+object id a row named before the break under a digest form then kept. A key record MAY carry a commitment to its
 successor record. A rotation that reveals the committed record stands whatever the logs show, and nothing
 signed under a retired suite ends it. The commitment MUST pin the successor record with that record's own
 next commitment. It MUST blind the options not chosen, and it MUST be computed under two independent
@@ -49,15 +49,16 @@ earlier one, each decided at its own retirement's checkpoint.
 
 **Voids, revocations and evictions.** A void of a rotation MUST be signed by the key that rotation rotated
 into. It ends that rotation, and nothing takes its place. A revocation of a key ends a rotation of that key
-only where it precedes the rotation in at least Q live checkpoints. Every roster key MUST be rotated, or
-evicted by a standing eviction registered before the break, before its suite retires. A roster eviction MUST
+only where it precedes the rotation in at least Q live checkpoints. Each roster key MUST be rotated by a
+protected rotation, or evicted by a standing eviction, with that rotation or eviction registered before
+the break. A roster eviction MUST
 be signed by the kept-suite key of the rotation that wins its line. Two valid evictions of different lines
-annul each other, and the roster is contested. An eviction stands only if it is at least two checkpoints old
-at the retirement.
+annul each other, and the roster is contested. An eviction no rival answers stands only if it is at least
+two checkpoints old at the retirement. A rival eviction annuls whatever its age.
 
 **Grants and removals.** After a retirement a grant stands only if it was re-attested under a kept suite,
 with the re-attestation registered before the break with R receipts. An old-suite removal ends a grant only
-where it precedes the re-attestation in the log. A kept-suite removal by the grantor ends any re-attested
+where it precedes the re-attestation in at least Q live checkpoints. A kept-suite removal by the grantor ends any re-attested
 grant. Any other row under the retired suite does not count after the retirement.
 
 **Digest forms.** After a digest form retires, a name in it resolves only among objects pinned under a kept

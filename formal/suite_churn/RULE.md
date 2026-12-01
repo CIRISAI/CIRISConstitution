@@ -82,22 +82,22 @@ and w (withholding seats). Anything not stated here fails closed.
 23. A revocation of a key MUST end a rotation of that key only where it precedes the rotation in at least Q live checkpoints.
     Checked by: `attack/r5/A3_rev_precedes`, `attack/r5/A6_rev_precedes_nonatomic`, `attack/r6/E4a_rev_n4q3R4_e1`; plant `KS6_rev_whatever` fails.
 
-24. Every roster key MUST be rotated, or evicted by a standing eviction registered before the break, before its suite retires.
+24. Each roster key MUST be rotated by a protected rotation, or evicted by a standing eviction, with that rotation or eviction registered before the break.
     Checked by: `attack/r6/T2_dormant_prophylactic`; `attack/r6/T1_dormant_noev`, `attack/r6/T3_dormant_lateev` fail without it.
 
 25. A roster eviction MUST be signed by the kept-suite key of the rotation that wins its line; two valid evictions of different lines MUST annul each other, leaving the roster contested.
     Checked by: `attack/r6/T7_active_annul`; witness `attack/r6/T18_wit_contested_annul`; `attack/r6/T6_active_first` fails under first-registered.
 
-26. An eviction MUST stand only if it is at least two checkpoints old at the retirement.
-    Checked by: `attack/r6/T9_active_annulW`, `attack/r6/T10_active_annulW_noU` (W = 2).
+26. An eviction no rival answers MUST stand only if it is at least two checkpoints old at the retirement. A rival eviction annuls whatever its age.
+    Checked by: `attack/r6/T9_active_annulW`, `attack/r6/T10_active_annulW_noU` (W = 2, rivals annulling at any age).
 
 ## Grants and removals
 
 27. After a retirement a grant MUST stand only if re-attested under a kept suite, with the re-attestation registered before the break with R receipts.
     Checked by: `attack/r6/Y1_precedes`, `RowChurn_fg_reattested`; `attack/r6/Y2_precedes_any`, `RowChurn_fg_anchored`, `attack/r6/Z1c_anch_failclosed_fg` fail.
 
-28. An old-suite removal MUST end a grant only where it precedes the re-attestation in the log; a kept-suite removal by the grantor MUST end any re-attested grant.
-    Checked by: `attack/r6/Y1_precedes`; `attack/r6/Y3_anchored_reg`, `attack/r6/Z2b_anch_s20a_kill`, `attack/r6/Z4_reatt_s20a` fail.
+28. An old-suite removal MUST end a grant only where it precedes the re-attestation in at least Q live checkpoints; a kept-suite removal by the grantor MUST end any re-attested grant.
+    Checked by: `attack/r6/Y1_precedes` (one log, so Q = 1); `attack/r6/Y3_anchored_reg`, `attack/r6/Z2b_anch_s20a_kill`, `attack/r6/Z4_reatt_s20a` fail.
 
 29. Any other row under the retired suite MUST NOT count after the retirement.
     Checked by: `RowChurn_fg_reattested` (the forged grant, the only other row the model makes, never counts).
@@ -133,7 +133,7 @@ and w (withholding seats). Anything not stated here fails closed.
 - A revocation made after the rotation it names does not end it.
 - An unrotated, unevicted roster key lets the post-break adversary evict the rotated one.
 - A thief holding a roster line that answers an eviction leaves the roster contested, and recovery is denied.
-- An eviction takes two checkpoints to stand.
+- An eviction no rival answers takes two checkpoints to stand.
 - A grant not re-attested under a kept suite before the break dies with the suite.
 - A row nobody registered with R receipts before the break does not count after the retirement.
 - A reader that acknowledged a forged retirement first stays on it until its owner re-anchors it.
@@ -144,7 +144,8 @@ and w (withholding seats). Anything not stated here fails closed.
 
 ## Not modelled
 
-- Receipts that bind only a timestamp and no position, and backdating against them.
+- Which receipt a person must hold: that it names the row, its index and the tree head is not stated. The runs take a receipt to bind a position; receipts that bind only a timestamp, and backdating against them, are not modelled.
+- The order of an old-suite removal and a re-attestation at more than one serve seat.
 - A committed tier with two persons and a record forged for a thief's key.
 - Forged joins over any two bundles at 8 bundles and 4 forged.
 - A revocation rule at five seats with lying seats.
