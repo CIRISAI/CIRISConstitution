@@ -2244,3 +2244,12 @@ Corrected to Edge: a serve seat is dealt into the layers and forwarded through l
 ### Relay for others on the first-run card (answered to Server, 30 Nov; derived)
 
 Relay is independent of the shaping position: shown and on by default at off, offering and shaped-only (a shaped-only node forwards no unshaped traffic). With announce off it is shown and on, carrying for consented contacts only, never placed in the tier and never referred. Absent in anonymous mode; on a serve seat a fact, not a choice. Owed: one sentence each in CC 5.4.6.
+
+### Constitution text the frozen drafts state ahead of the Parts (ceg -05, trace -01; 30 Nov)
+
+- CC 2.4.1.1 / 2.6.1.7: a statement dated at or after the `revoked_after` of a revocation of its key is Invalid `kid_not_of_iss`, detail `statement_after_revocation`; Invalid over Waiting at step 6 in that case; a read-time verdict, never an admission refusal; unproven is held and asked again. State also how an owner's or roster's revocation voids statements while "only the key's own revocation ends its liveness".
+- Step 9 Waiting for a `withdraws` or `recants` row read under its family; the complete reason list.
+- A snapshot and a boot manifest SHOULD carry `sub`; a reason for a genesis bundle whose `sub` differs; where a Receipt's `iat` sits.
+- CC 3.1.5: an emitter may shape a component before signing only where it records each alteration in the signed data; the order in which an admitter reads `run_kind`; the trace format schema among the evidence pins.
+- A model and rule for a head over an agent's trace sequence (proposed in trace -01, not a rule).
+- Kernel 0.5.6 tagged (0ca74ab): eviction ends a route; `RouteRow::identity()` exists; the exact rule changes only a binding under another identity concurrent with the eviction.
