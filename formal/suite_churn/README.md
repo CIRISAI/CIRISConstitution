@@ -19,6 +19,25 @@ The reader's admission rule throughout is the steward's: a row, wrap or referenc
 force for the reader, or one its software does not implement, is refused and not held. The suites in force
 are those the charter of the reader's bundle in force names; an absent member reads as today's suites.
 
+## The rule as text
+
+`RULE.md` is the rule: numbered normative sentences, each followed by the runs that check it at stated
+bounds, then the costs and what is not modelled. `CC_TEXT_PROPOSED.md` is the proposed Constitution text
+built from it. Anything the rule does not state fails closed.
+
+The specs the rule cites:
+- `KeyStand.tla`: key standing without a commitment.
+- `LineChurn.tla`: the lineage.
+- `RowChurn.tla`: rows and grants across a retirement.
+- `DigestChurn.tla`: digest forms.
+- `KexChurn.tla`: key exchange.
+- `SigChurn.tla`: suites in force and the add, with round one's anchor rule superseded.
+- `TwoKey.tla` and `ThreeKey.tla`: rosters. `ThreeKey` has only its two witnesses; its closes did not finish in 900 s and are withdrawn.
+- The kernel's specs, copied unchanged into `attack/r3` to `attack/r6`: the committed tier, the chain,
+  evictions, grants and removals.
+
+`run_tlc.sh` reproduces every row of `runs.tsv`, including the `attack/` rows.
+
 ## Round three (with the kernel's maintainer; `exchange/`)
 
 `KeyStand.tla` decides who a person's key is after the retirement, with every kind of standing-changer
@@ -85,7 +104,7 @@ included; `LineChurn_f1_wide` and `LineChurn_join_wide` add two readers and more
 | `LineChurn_f1` (6 bundles, 2 forged) | closes | 1,559 |
 | `LineChurn_f1_wide` (7 bundles, 3 forged, 2 readers) | closes | 377,525 |
 | `LineChurn_join`, `LineChurn_join_a` (siblings and a join, 7 bundles) | close | 883 each |
-| `LineChurn_join_wide` (8 bundles, 2 forged, 2 readers) | closes | 289,232 |
+| `LineChurn_join_wide` (8 bundles, 2 forged, 2 readers) | closes | 367,221 |
 | `LineChurn_coerce1` (one coerced holder) | closes | 4,965 |
 | `LineChurn_f1_afterack` (the kernel's order, the round-two rule) | closes | 27 |
 | `LineChurn_f9_disjoint` (new = {N, Q}) | closes | 1,559 |

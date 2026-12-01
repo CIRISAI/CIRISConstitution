@@ -1,0 +1,4 @@
+Y1_precedes: Model checking completed. No error has been found. | 2686 states generated, 1195 distinct states found, 0 states left on queue.
+Y2_precedes_any: Error: Invariant Inv_NoForgedKillAny is violated. | 995 states generated, 588 distinct states found, 286 states left on queue.
+Y3_anchored_reg: Error: Invariant Inv_NoForgedKillReg is violated. | 1054 states generated, 607 distinct states found, 291 states left on queue.
+ALLDONE

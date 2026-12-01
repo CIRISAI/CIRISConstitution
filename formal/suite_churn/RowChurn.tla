@@ -41,14 +41,16 @@ CONSTANTS OldSch, InitBroken, Breakable, ClockR1,
           ClockRule, OracleCites, NoFailClosed, NoImmunity,
           NoFirstProof,  \* an inclusion proof alone anchors a rotation (no proof it is the first)
           Logs,          \* the logs whose checkpoints the retirement cites, e.g. {"L1"} or {"L1", "L2"}
-          AnyLogFirst    \* a rotation is first if it is first in any one cited log
+          AnyLogFirst,   \* a rotation is first if it is first in any one cited log
+          GrantRule      \* round seven: "anchored" (round two: an anchored old-suite grant counts) |
+                         \* "reattested" (it counts only through a registered kept-suite re-attestation)
 FirstAnyway == OracleCites \/ NoFirstProof
 
 R == Readers
 Honest == {"g", "w", "rot1", "rot2", "reA", "gN"}
-Forged == {"fRot1", "fw", "fRev1"}
+Forged == {"fRot1", "fw", "fRev1", "fg"}
 Slots == Honest \cup Forged
-OldRows == {"g", "w", "rot1", "rot2", "fRot1", "fw", "fRev1"}
+OldRows == {"g", "w", "rot1", "rot2", "fRot1", "fw", "fRev1", "fg"}
 Removals == {"w", "fw"}
 Names(id) == IF id = "reA" THEN {"g"} ELSE {}
 NoT == 9
@@ -106,7 +108,11 @@ CountsH(r, id, hr) ==
   /\ id \in made /\ id \in hr
   /\ CASE id \in {"rot1", "rot2", "fRot1"} -> RotIn(r, id, hr, anc)
        [] id \in Removals \cup {"fRev1"} -> OldIn(r) \/ id \in anc \/ ~NoFailClosed
-       [] id = "g" -> (OldIn(r) \/ id \in anc) /\ ~RevEff(r, hr, anc)
+       [] id = "g" -> IF GrantRule = "reattested"
+                      THEN OldIn(r) \/ ("reA" \in hr /\ "reA" \in UNION {cp[L] : L \in Logs} /\ U1New(r, hr, anc))
+                      ELSE (OldIn(r) \/ id \in anc) /\ ~RevEff(r, hr, anc)
+       \* a grant forged under u10 in the break window; under "reattested" nothing re-attests it
+       [] id = "fg" -> IF GrantRule = "reattested" THEN OldIn(r) ELSE OldIn(r) \/ id \in anc
        [] OTHER -> ph[r] >= 2 /\ U1New(r, hr, anc)
 Counts(r, id) == CountsH(r, id, held[r])
 Admit(r, id) == CountsH(r, id, held[r] \cup {id})
@@ -137,6 +143,7 @@ Make(id, register) ==
     [] id = "gN" -> MkRow(id, phase >= 2 /\ "rot1" \in made /\ "w" \notin made, register)
     [] id = "fRot1" -> MkRow(id, OldForgeable, register)
     [] id \in {"fw", "fRev1"} -> MkRow(id, OldForgeable /\ (id = "fw" => "g" \in made), register)
+    [] id = "fg" -> MkRow(id, OldForgeable, register)
 \* the adversary registers a forged row it made while the log is open, or feeds a row to the holders
 AdvLog(L, id) == /\ id \in made \cap Forged /\ id \notin logged[L] /\ phase <= 2 /\ Log({L}, id)
               /\ UNCHANGED <<phase, now, retAt, broken, made, mkAt, reg, cp, cpFirst, hk, ph, held, ackLocal, ackReal>>
@@ -198,6 +205,8 @@ Inv_AckedKept == \A r \in R : (Retired(r) /\ "g" \in H(r) /\ ackReal[r]["g"] < r
 \* Witnesses, each required to fail: a forged removal kills U1's grant (the fail-closed cost); U1's
 \* re-issue under its new key brings the grant back; a forgery made before the retirement and logged
 \* first takes U1's identity.
+\* Round seven: a grant forged in the break window never counts for a reader holding the retirement.
+Inv_NoForgedGrant == \A r \in R : Retired(r) => ~Counts(r, "fg")
 W_ForgedRemovalKills == \A r \in R : ~(Retired(r) /\ "fw" \in H(r) /\ Counts(r, "g") /\ ~GrantViaG(r))
 W_Recovered == \A r \in R : ~(Retired(r) /\ RemovalEff(r, "fw") /\ GrantInForce(r))
 \* With two logs, the true rotation first in one and the forgery first in the other: U1 loses its new key

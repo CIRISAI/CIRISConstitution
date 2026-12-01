@@ -1,0 +1,6 @@
+E1_thief_newvoid_fixed: Error: Invariant Inv_ThiefVoided is violated. | 151 states generated, 110 distinct states found, 54 states left on queue.
+E2_A4_replay_fixed: Error: Invariant Inv_QKeptAll is violated. | 1874 states generated, 1211 distinct states found, 789 states left on queue.
+E3_rev_n5q3R4_e1: aborted (not finished; 3M+ states and growing)
+E4_rev_n4q3R3_e1: Error: Invariant Inv_QKeptAll is violated. | 525 states generated, 72 distinct states found, 53 states left on queue.
+E4_rev_n4q3R3_e2: Error: Invariant Inv_QKeptAll is violated. | 29967 states generated, 152 distinct states found, 113 states left on queue.
+ALLDONE

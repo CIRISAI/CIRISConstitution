@@ -1,0 +1,29 @@
+T5b_bothrotated: Model checking completed. No error has been found. | 665 states generated, 660 distinct states found, 0 states left on queue.
+T5c_bothrotated_thief_first: Error: Invariant Inv_NoTakeoverBoth is violated. | 115 states generated, 104 distinct states found, 49 states left on queue.
+T6_active_first: Error: Invariant Inv_NoTakeoverAnyEv is violated. | 215 states generated, 197 distinct states found, 106 states left on queue.
+T7_active_annul: Model checking completed. No error has been found. | 586 states generated, 496 distinct states found, 0 states left on queue.
+T8_active_annul_noU: Error: Invariant Inv_NoTakeoverU is violated. | 77 states generated, 72 distinct states found, 42 states left on queue.
+T11_passive_annul: Model checking completed. No error has been found. | 197 states generated, 162 distinct states found, 0 states left on queue.
+T12_passive_first: Model checking completed. No error has been found. | 197 states generated, 162 distinct states found, 0 states left on queue.
+T13_wit_recoverable: Error: Invariant W_Recoverable is violated. | 87 states generated, 80 distinct states found, 42 states left on queue.
+T14_wit_recoverable_adaptive: Error: Invariant W_Recoverable is violated. | 127 states generated, 119 distinct states found, 73 states left on queue.
+T9_active_annulW: Model checking completed. No error has been found. | 36113 states generated, 29248 distinct states found, 0 states left on queue.
+T10_active_annulW_noU: Model checking completed. No error has been found. | 7845 states generated, 6056 distinct states found, 0 states left on queue.
+T15_wit_takeover_dormant: Error: Invariant W_Takeover is violated. | 278 states generated, 266 distinct states found, 200 states left on queue.
+Z1_anch_failclosed: Model checking completed. No error has been found. | 1266 states generated, 539 distinct states found, 0 states left on queue.
+Z1b_anch_failclosed_kill: Error: Invariant Inv_NoForgedKill is violated. | 642 states generated, 355 distinct states found, 142 states left on queue.
+Z1c_anch_failclosed_fg: Error: Invariant Inv_NoForgedGrant is violated. | 136 states generated, 106 distinct states found, 68 states left on queue.
+Z2_anch_s20a_revival: Error: Invariant Inv_NoRevival is violated. | 95 states generated, 72 distinct states found, 44 states left on queue.
+Z2b_anch_s20a_kill: Error: Invariant Inv_NoForgedKill is violated. | 692 states generated, 378 distinct states found, 151 states left on queue.
+Z3_anch_s20b_withdraw: Error: Invariant Inv_Withdrawable is violated. | 185 states generated, 131 distinct states found, 80 states left on queue.
+Z3b_anch_s20a_withdraw: Model checking completed. No error has been found. | 1266 states generated, 539 distinct states found, 0 states left on queue.
+Z4_reatt_s20a: Error: Invariant Inv_NoForgedKill is violated. | 715 states generated, 380 distinct states found, 142 states left on queue.
+Z5_dormant_dies: Error: Invariant W_DormantGrantDies is violated. | 16 states generated, 16 distinct states found, 11 states left on queue.
+E2b_A4_fixed: Model checking completed. No error has been found. | 71468 states generated, 50758 distinct states found, 0 states left on queue.
+E2c_A5_fixed: Model checking completed. No error has been found. | 2000009 states generated, 265062 distinct states found, 0 states left on queue.
+G3_chain_n4q3R3_clean: Model checking completed. No error has been found. | 12590 states generated, 9826 distinct states found, 0 states left on queue.
+G1_chain_n4q3R3_e1_safety: Model checking completed. No error has been found. | 159295 states generated, 137695 distinct states found, 0 states left on queue.
+G2_chain_n4q3R3_e2_safety: Error: Invariant Inv_NoTakeover is violated. | 717473 states generated, 489438 distinct states found, 375367 states left on queue.
+E4c_rev_n4q3R3_e1_safety: Model checking completed. No error has been found. | 9885792 states generated, 634959 distinct states found, 0 states left on queue.
+E4d_rev_n4q3R3_e2_safety:  | Progress(9) at 2026-12-01 08:30:17: 24,203,387 states generated (3,611,271 s/min), 82,052 distinct states found (11,193 ds/min), 55,066 states left on queue.
+ALLDONE

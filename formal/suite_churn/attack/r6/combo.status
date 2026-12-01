@@ -1,0 +1,6 @@
+T1_dormant_noev: Error: Invariant Inv_NoTakeoverU is violated. | 356 states generated, 342 distinct states found, 253 states left on queue.
+T2_dormant_prophylactic: Model checking completed. No error has been found. | 243249 states generated, 243196 distinct states found, 0 states left on queue.
+T3_dormant_lateev: Error: Invariant Inv_NoTakeoverAnyEv is violated. | 1747 states generated, 1716 distinct states found, 1293 states left on queue.
+T4_dormant_annul: Model checking completed. No error has been found. | 243249 states generated, 243196 distinct states found, 0 states left on queue.
+T5_bothrotated: Error: Invariant Inv_NoTakeoverU is violated. | 1030 states generated, 994 distinct states found, 759 states left on queue.
+T6_active_first: Error: Invariant Inv_NoTakeoverAnyEv is violated. | 769 states generated, 725 distinct states found, 574 states left on queue.

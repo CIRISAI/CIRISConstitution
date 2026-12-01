@@ -1,0 +1,3 @@
+T18_wit_contested_annul: Error: Invariant W_Contested is violated. | 197 states generated, 181 distinct states found, 101 states left on queue.
+T19_wit_contested_first: Model checking completed. No error has been found. | 586 states generated, 496 distinct states found, 0 states left on queue.
+ALLDONE
