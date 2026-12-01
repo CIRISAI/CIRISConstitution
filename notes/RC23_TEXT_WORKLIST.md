@@ -2382,3 +2382,14 @@ From `crates/ciris-kernel/CHANGELOG.md` at the tag. Already recorded above: cont
   - E3 THOUGHT_START `runtime_instance_id`, `boot_index`, `identity_profile_sha256`, `identity_profile_status`.
   - E4 context-manifest authz `approved_sha256`, `text_sha256`, `text_span` for grant kind amendment.
 - Until then the frozen trace -01 and trace-context -01 stay as they are; ceg -05 is independent.
+
+## Bulk replication on the unshaped link (Edge 47.0.x, 2026-12-01)
+
+- Answered: replication frames for bulk rows ride plane 1, the one unshaped link beside the shaped one (CC 5.3 Two planes; "an offering pair may hold both links"). No third plane.
+- Gap: the text names no capability carrier for the shaping offer; Edge's choice (versioned offer preferred), bounded by CC 5.3 item 2 (decline, never half-run) and nothing sent into a link that has not agreed.
+- Gap (derived): a 47.0.x does not refuse a 47.0.0 shaping peer; toward it no row is advertised on plane 1; a file over 64 KiB is not sent on a shaped link, it waits or is refused by name. Asked Edge what 47.0.0 does today.
+- Re-vendor the shaping wire-forms document by hash when the offer changes.
+
+## rc23-pre9 cut 2026-12-01 (4543445): CC 2.6.1.13 suites; ceg-05 and companions re-frozen at pre9 (rc23 8e10425)
+
+- Open after it: number of serve seats (Eric); Verify reads the three `suites` members; Kernel functions of rows for 2.6.1.13; removal order at n seats and receipt contents unmodelled; CC 2.6.1.1 and the CDDL `alg` stay fixed at -70100 until a suite is added; classical-only rule (inside a composite-established session) still unwritten.
