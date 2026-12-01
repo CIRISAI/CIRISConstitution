@@ -2373,3 +2373,12 @@ From `crates/ciris-kernel/CHANGELOG.md` at the tag. Already recorded above: cont
 - rc23-pre8 cut 2026-12-01 (32a981a): Holon register at CIRISHolon f4576710, gate script vendored; nothing else moved from pre7.
 - Follow-up to Verify (derived): an occurrence of another identity binding the key is no disproof (Waiting); a concluded eviction with the statement after it and no later occurrence is Invalid `kid_not_of_iss` (the 28 Nov ruling). Text owed: the Invalid arm of CC 2.6.1.7 names records and chains only; add the concluded eviction.
 - Kernel 0.6.1 will time each key record after its occurrence and refuse the earlier shape; write the step-8 text to the head reading.
+
+## Trace enhancements E1–E5 for the -01 drafts (Ratchet, 2026-12-01)
+
+- Spec: RATCHET d7de910, experiments/claims_registry/m4_battery/ctxflow/TRACE_ENHANCEMENTS.md. Ratchet drafts on `wip/trace-01-enhancements` (not pushed until one enhancement is in an agent commit); I fold in and re-freeze on Eric's word.
+- All five probably need the Parts first (schema, family model, registry, then a tag the drafts cite):
+  - E1 ACTION_RESULT `effect_refs`; E2 the `*_sha256` stage digests; E5 `parameter_sources`, `derived_fields`.
+  - E3 THOUGHT_START `runtime_instance_id`, `boot_index`, `identity_profile_sha256`, `identity_profile_status`.
+  - E4 context-manifest authz `approved_sha256`, `text_sha256`, `text_span` for grant kind amendment.
+- Until then the frozen trace -01 and trace-context -01 stay as they are; ceg -05 is independent.
