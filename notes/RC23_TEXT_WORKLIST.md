@@ -2253,3 +2253,11 @@ Relay is independent of the shaping position: shown and on by default at off, of
 - CC 3.1.5: an emitter may shape a component before signing only where it records each alteration in the signed data; the order in which an admitter reads `run_kind`; the trace format schema among the evidence pins.
 - A model and rule for a head over an agent's trace sequence (proposed in trace -01, not a rule).
 - Kernel 0.5.6 tagged (0ca74ab): eviction ends a route; `RouteRow::identity()` exists; the exact rule changes only a binding under another identity concurrent with the eviction.
+
+### Rotating to new algorithms within 90 days of genesis (Eric, direct, 30 Nov)
+
+The steward: genesis goes ahead; the plan is to rotate within 90 days. State of the process:
+- A-23 (adding and retiring a signature suite) is designed and unwritten: no text, no model, no charter member name, no `suites()` in the kernel.
+- CC 2.6.1.7 verification step 2 accepts `alg` -70100 only, so a row under another suite is refused, where A-23 says it waits.
+- No process exists for key-exchange algorithms: `wrap_algorithm`, the X-Wing wraps and hop keys, room binding keys, the transit exchange; their sizes are fixed in the schema.
+- Owed: A-23 as text with its model; the same process for key exchange (add, re-wrap, retire; what is said about content sealed before the rotation); the unknown-algorithm answers (Waiting, held) in verification and in the closed-set decodes; the schema's fixed sizes per suite; the choice of the next algorithms (the steward's).
