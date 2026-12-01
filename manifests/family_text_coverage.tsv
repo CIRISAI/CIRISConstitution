@@ -3357,7 +3357,7 @@ trace:{form}:{version}	replication	unstated	mixed
 trace:{form}:{version}	body	text	prose
 trace:{form}:{version}	fold	unstated	generic
 trace:{form}:{version}	subject_may_withdraw	cited	quote
-trace:{form}:{version}	accountability_record	cited	quote
+trace:{form}:{version}	accountability_record	text	derived
 trace:{form}:{version}	may_carry_under	text	derived
 trace:{form}:{version}	standing_act	text	derived
 trace:{form}:{version}	room_content	text	derived

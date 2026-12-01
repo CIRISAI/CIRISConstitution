@@ -532,13 +532,13 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 |---|---|
 | erasure_route | `detection:correlated_action:{axis}`, `detection:distributive:access:{resource_type}`, `detection:hash_chain_integrity`, `detection:intra_agent_consistency`, `detection:{detector}` |
 
-## A trace is erased by its own signer
+## A trace is erased by its signer or its owner
 
 **When.** The row is an agent's own reasoning trace.
 
-**Why.** A trace explains the act it is anchored to. Only its signer, or the custodian after retirement, erases it; the owner's node may stop holding the bytes, which is no erasure, and a deletion never reaches a row another party signed.
+**Why.** A trace explains the act it is anchored to. Its signer, its one owner in force, or the custodian after retirement erases it; stopping one's own node holding the bytes withdraws nothing, and a deletion never reaches a row another party signed.
 
-**Text.** CC 3.1.5: "An agent's trace is erased only by its signer's `withdraws`"
+**Text.** CC 3.1.5: "An agent's trace is erased by its signer's `withdraws`"
 
 **Build.** The text states this and the pinned build does not enforce it; the cell records the build. The pinned build hard-deletes an agent's traces on the host's request with no check, and with the key included it deletes rows other parties signed about that key.
 

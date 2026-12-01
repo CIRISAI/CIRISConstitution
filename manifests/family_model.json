@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "29d541c8dab0f79ceac7358d758b7c70501398069a0c8a190097ecfd81569c99",
+  "registry_sha256": "85014418975ef1cecb1899657e4ba07b1499fa1909e0871ec628e4e814900eed",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -909,7 +909,7 @@
      "cites": [
       {
        "cc_ref": "CC 2.4.1.1",
-       "quote": "Rules 1 to 4 do not reach `T`: a quorum's act is undone only by a quorum."
+       "quote": "Rules 1 to 5 do not reach `T`: a quorum's act is undone only by a quorum."
       }
      ]
     },
@@ -940,11 +940,11 @@
      ]
     },
     "accountability_record.rule": {
-     "statement": "true where the row is kept as the record of its signer's own acts, so that the signer's owner may stop holding its bytes and may not withdraw it; false for a family no sentence keeps so",
+     "statement": "false for every family: no sentence keeps a row from its signer's owner, who withdraws every row its agent's key signed that rule 1 reaches, traces included, under rule 5",
      "cites": [
       {
-       "cc_ref": "CC 3.1.5",
-       "quote": "The agent's owner MAY stop their own node holding a trace's bytes; that is not an erasure"
+       "cc_ref": "CC 2.4.1.1",
+       "quote": "It reaches every row the agent's key signed that rule 1 reaches, traces included."
       }
      ]
     },
@@ -1076,12 +1076,11 @@
     },
     "accountability_record": {
      "by_value": {
-      "false": 188,
-      "true": 1
+      "false": 189
      },
      "by_source": {
-      "derived": 188,
-      "quote": 1,
+      "derived": 189,
+      "quote": 0,
       "ruling": 0,
       "open": 0
      }
@@ -1651,12 +1650,12 @@
     },
     {
      "id": "trace_signer_erases",
-     "title": "A trace is erased by its own signer",
+     "title": "A trace is erased by its signer or its owner",
      "when": "The row is an agent's own reasoning trace.",
-     "why": "A trace explains the act it is anchored to. Only its signer, or the custodian after retirement, erases it; the owner's node may stop holding the bytes, which is no erasure, and a deletion never reaches a row another party signed.",
+     "why": "A trace explains the act it is anchored to. Its signer, its one owner in force, or the custodian after retirement erases it; stopping one's own node holding the bytes withdraws nothing, and a deletion never reaches a row another party signed.",
      "basis": "text",
      "cc_ref": "CC 3.1.5",
-     "quote": "An agent's trace is erased only by its signer's `withdraws`",
+     "quote": "An agent's trace is erased by its signer's `withdraws`",
      "cells": 1
     },
     {
@@ -5130,7 +5129,7 @@
     "value": false,
     "source": "derived",
     "from": "authorship",
-    "note": "every row of the family is counted: rules 1 to 4 never reach a counted row",
+    "note": "every row of the family is counted: rules 1 to 5 never reach a counted row",
     "cc_ref": "CC 2.4.1.1"
    },
    "accountability_record": {
@@ -46475,7 +46474,7 @@
     "value": false,
     "source": "derived",
     "from": "authorship",
-    "note": "every row of the family is counted: rules 1 to 4 never reach a counted row",
+    "note": "every row of the family is counted: rules 1 to 5 never reach a counted row",
     "cc_ref": "CC 2.4.1.1"
    },
    "accountability_record": {
@@ -80610,12 +80609,10 @@
     "derived": true
    },
    "accountability_record": {
-    "value": true,
-    "source": "quote",
-    "from": "formal/derivation/standing_text.tsv",
-    "cc_ref": "CC 3.1.5",
-    "quote": "An agent's trace is erased only by its signer's `withdraws` under [CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1) rule 1",
-    "derived": false
+    "value": false,
+    "source": "derived",
+    "note": "no sentence keeps the family's rows from their signer's owner",
+    "cc_ref": "CC 3.1.5"
    },
    "may_carry_under": {
     "value": false,
@@ -81495,7 +81492,7 @@
     "value": false,
     "source": "derived",
     "from": "authorship",
-    "note": "every row of the family is counted: rules 1 to 4 never reach a counted row",
+    "note": "every row of the family is counted: rules 1 to 5 never reach a counted row",
     "cc_ref": "CC 2.4.1.1"
    },
    "accountability_record": {
