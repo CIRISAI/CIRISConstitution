@@ -2333,3 +2333,11 @@ Rule adopted (Eric, 30 Nov: "We had these features live before..."): the text fi
 - Text owed from the as-shipped verdicts: the definition of a consented contact (mutual live replication grants covering chat; one side's alone is a request); the bulk family list in CC 5.4.3; the `key:revocation` payload table and a rule for `trusted_through`; rule 4's scope named (`consent_revocation`), and the reclaim path against a live owner-binding; `for_key_id` on a replication grant; the steward arm for consent; that a replicated row passes consent on top of audience (and reconcile CC 3.3.7 "No per-peer object is needed" with CC 6.1.5.3); Serve as an answer separate from Offer.
 - Recorded warning: a shipped use of the canonical binding as rule-2 authority is against CC 3.3.14 and is not carried.
 - The full verdict table is in the Kernel's 0.6 notes (TEXT / AS SHIPPED / FAIL-CLOSED per question): read it there when writing.
+
+### After pre7 (66bdf47, 1 Dec): owner's withdrawal landed; owed at the next tag
+
+- `manifests/key_roles.json` gives a trace's withdrawal the `agent` signer kind only; rule 5 needs the owner's entry (both companion drafts cite that file).
+- ceg -05's "Changes since -04" lists the rule 5 bullet under its submission heading; move it at the next freeze.
+- CC 4.5.3, CLM-erasure-subject-route and the CC 4.5.2.2 compliance cell still say an adverse row is withdrawn "by its producer under rule 1"; add rule 5 where they list who withdraws.
+- Not ruled: rule 5 over a node's rows; delegating rule 5 under rule 4.
+- Holon's corrected declarations (first green commit after 73363972) go in at the tag after pre7.
