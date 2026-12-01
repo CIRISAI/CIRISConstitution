@@ -2415,3 +2415,14 @@ From `crates/ciris-kernel/CHANGELOG.md` at the tag. Already recorded above: cont
 - CORRECTION to the `bytes` entry above: `bytes` is a sealed member, not a blind one. CC 2.6.1.10: "The statement replicates with its commitment and without its disclosures", so a blind member would travel on the bytes plane, the one path a shaped-only reader lacks. A small file is erased by dropping its whole row on the routes that cut the blob (constraint (d) of CC 2.6.1.10); the withdrawal or purge row stays as the record. Shape questions (a peer offering the dropped row back) are with Persist.
 - Text owed: CC 2.6.1.10 says a row that seals a member its family blinds "is refused at the door" and the token table has no name for that refusal. Add one, with its review row.
 - Kernel v0.6.4 tagged at 34b2471 (`SHAPED_FILE_MAX_BYTES` 16,384; `LARGE_ROW_BYTES` 65,536).
+
+## No blob without a receipt (Eric to Server, relayed by Kernel, 2026-12-01)
+
+- "CIRIS has no concept of a blob without a receipt." Kernel 0.6.6 gives `may_offer` and `may_receive`. Text owed in CC 3.1.3.3 and CC 5.3.2 (derived, sent to Kernel):
+  - the receipt is `custody:ack:v1` `here`, live by the row's own `expires_at` against the caller's now, at the content's scope, the holder's own report (under the room key the node keeps in a private room);
+  - offer: file row standing by the content's own rows; peer in its audience; plane allows; sender holds its own live `here` (else wait);
+  - receive: receiver holds a standing file row naming the digest and is in its audience (else refused as unsolicited); holds a live `here` by the sender (else refused, never held); plane allows; after the bytes verify the receiver signs its own `here`;
+  - a file of at most 16,384 bytes has no blob and is outside both functions.
+- Refusal names: Kernel to send; adopt at the tag that carries `bytes`.
+- Kernel 0.6.5: `blind::admits`, `blind_member_sealed`; the twelve families with an unread erasure route read as `[body.note]` (fail closed) until ruled.
+- Edge wire-forms hash on branch now 54209f3c224d37e1bbb7210b358d56527ef67f0e2c00863f2d090a3e178b57b0 (BULK v1 also covers blob frames on plane 1); vendor at merge.
