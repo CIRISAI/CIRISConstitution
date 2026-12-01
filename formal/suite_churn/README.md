@@ -19,6 +19,25 @@ The reader's admission rule throughout is the steward's: a row, wrap or referenc
 force for the reader, or one its software does not implement, is refused and not held. The suites in force
 are those the charter of the reader's bundle in force names; an absent member reads as today's suites.
 
+## Round three (with the kernel's maintainer; `exchange/`)
+
+`KeyStand.tla` decides who a person's key is after the retirement, with every kind of standing-changer
+(rotation, void, revocation, a thief's rotation), three logs at quorum two (one withholding, one
+equivocating) and a dormant person. Under the quorum rule (a changer stands where it is first in at least
+Q logs and no log has another changer of its key first), a person whose rotation was registered before
+the break and is in one honest log is never taken (`KeyStand_quorum_safe`, `_safe2`); the dormant, the
+late and the thief-preceded are not protected, and two bad logs lock a person out. Under the successor
+commitment (a rotation of a retired-suite key stands only where it reveals the successor its key record
+committed to, and nothing signed under a retired-suite key ends it) every standing property closes
+(`KeyStand_commit`), and the logs decide nothing about standing.
+
+`LineChurn.tla` now forges joins, holds an honest eviction concurrent with the rotation (the retirement
+joins every tip: `LineChurn3_evict`, 9,038,787 states) and selects the retirement by a quorum of
+lineage-head logs, so a forged-first reader or a newcomer acknowledges nothing until the honest retirement
+arrives (`LineChurn3_firstarrival` is the plant). `RowChurn.tla` takes several logs.
+
+The replies, with every run and state count, are `exchange/ROUNDn_REPLY.md`.
+
 ## Round two
 
 Round one's rule does not hold at larger bounds. The kernel's attack (`attack/SigAtk_capture.cfg`, and

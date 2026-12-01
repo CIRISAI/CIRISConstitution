@@ -18,6 +18,8 @@ KeyStand	KeyStand_commit_noimmunity	Inv_LateKept
 LineChurn	LineChurn3_forged	closes
 LineChurn	LineChurn3_forged_r2	closes
 LineChurn	LineChurn3_forged_r1	closes
+LineChurn	LineChurn3_forged3	closes
+LineChurn	LineChurn3_forged3_r3	closes
 LineChurn	LineChurn3_evict	closes
 LineChurn	LineChurn3_firstarrival	Inv_AckedHonest
 LineChurn	LineChurn3_nojoin	Inv_EvictionKept

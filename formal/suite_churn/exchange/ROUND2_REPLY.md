@@ -66,10 +66,16 @@ the retirement, and re-issue grants that a forged removal ended, which shrinks Q
   commitment (see the questions).
 
 **Lineage.**
-- `LineChurn3_evict` (eviction sibling, retirement joins every tip, 2 readers, 2 forged, 7 bundles): see the
-  table below.
-- `LineChurn3_forged` (receipt-quorum selection, forged joins, 4 forged, 8 bundles, 3 readers): see the
-  table below.
+- `LineChurn3_evict` (eviction sibling, retirement joins every tip, forged joins, receipt-quorum
+  selection, 2 readers, 2 forged, 7 bundles) closes `Inv_EvictionKept`, `Inv_NoCapture` and
+  `Inv_AckedHonest`: 9,038,787 states.
+- `LineChurn3_forged` at your bounds (3 readers, 8 bundles, 4 forged, forged joins over forged tips) did not
+  finish. I stopped it at 7,732,677 distinct states with 6.2 million still on the queue; no violation had
+  been found. A one-reader run at the same bundle bounds was likewise stopped at 8,193,669 states without a
+  violation. I then added one reduction: no two forged bundles with the same predecessors and charter. The
+  reduced runs (`LineChurn3_forged_r1`, `LineChurn3_forged3` with 2 readers, 7 bundles and 3 forged) are
+  queued behind other work on the shared machine. Their results will be appended below under "Appended",
+  with the commit. Until then, F-F at your full bounds is not closed.
 - Receipt-quorum selection closes `Inv_AckedHonest` where the honest retirement was registered first at the
   honest logs. A forged-first reader or a newcomer waits, with nothing acknowledged, until the honest
   retirement arrives.

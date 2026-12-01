@@ -146,6 +146,8 @@ Forge(ps, ret) ==
   /\ ps # {} /\ Cardinality(ps) <= (IF ForgeJoins THEN 2 ELSE 1)
   /\ \A p \in ps : \E h \in Holders : Speaks(p, h)
   /\ ch # {}
+  \* a second forged bundle with the same predecessors and charter adds nothing the first does not
+  /\ ~\E j \in Idxs : bun[j].forged /\ bun[j].prevs = ps /\ bun[j].charter = ch
   /\ bun' = Append(bun, NewB(ps, ch,
                    IF "new" \in ch THEN [h \in Holders |-> "advnew"] ELSE bun[p0].seat,
                    [q \in ps |-> [h \in Holders |-> IF Speaks(q, h) THEN SeatAlg(bun[q].seat[h]) ELSE "none"]],
