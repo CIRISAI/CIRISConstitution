@@ -2341,3 +2341,11 @@ Rule adopted (Eric, 30 Nov: "We had these features live before..."): the text fi
 - CC 4.5.3, CLM-erasure-subject-route and the CC 4.5.2.2 compliance cell still say an adverse row is withdrawn "by its producer under rule 1"; add rule 5 where they list who withdraws.
 - Not ruled: rule 5 over a node's rows; delegating rule 5 under rule 4.
 - Holon's corrected declarations (first green commit after 73363972) go in at the tag after pre7.
+
+## Conferrer's withdrawal after the holder accepted (Kernel 0.6, 2026-12-01)
+
+- Answered by quotation: community duty seat, counted or lone conferrer, the conferrer's later withdrawal ends nothing (CC 2.7.5 "A count once met is final", CC 4.5.4 (iv) "neither takes fewer than two voices"). Single-key placer (delegation, owner-binding, own-key grant): the withdrawal of the offer ends the standing from its head on (CC 2.4.1.1 "a withdrawal of an acceptance or of an offer").
+- Text owed: one sentence in CC 2.7.5 stating that a member is not the body's voice, so "any bound voice ends the relation alone" reads the body as the voice.
+- Text owed (derived, fail-closed until written): acceptance concurrent with the conferrer's withdrawal. Lone: no seat from the join on; B's act counts at its head, not in force after. Counted: a member's withdrawal without the met count in its past removes that voice; with it in its past, lowers nothing.
+- Kernel bug fixed in 0.6 by the text: acceptance with the offer's withdrawal in its own past seats nobody.
+- Kernel to confirm Conf::Group + eq does not swallow single-key conferrals of a duty scope.
