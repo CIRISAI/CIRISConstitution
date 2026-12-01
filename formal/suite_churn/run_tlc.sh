@@ -3,6 +3,7 @@
 # (a configuration that closes, or the one property TLC must report violated). Needs Java and
 # tla2tools.jar (v1.7.4, as the continuous build pins it).
 #   bash formal/suite_churn/run_tlc.sh /path/to/tla2tools.jar [metadir] [name-filter]
+#   SKIP_ROUND_ONE=1 skips the round-one SigChurn rows (about 75 minutes).
 # Prints one line per run and ok=N bad=M last; exits M.
 cd "$(dirname "$0")"
 JAR="${1:?tla2tools.jar}"; META="${2:-${RUNNER_TEMP:-/tmp}/suite-churn-tlc}"; FILTER="${3:-}"
@@ -11,8 +12,9 @@ ok=0; bad=0
 while IFS=$'\t' read -r spec cfg want; do
   case "$spec" in ''|'#'*) continue ;; esac
   [ -n "$FILTER" ] && [[ "$cfg" != *"$FILTER"* ]] && continue
-  log="$META/$cfg.log"
-  java -Xmx3g -XX:+UseParallelGC -cp "$JAR" tlc2.TLC -workers 2 -deadlock -metadir "$META/$cfg" \
+  [ -n "$SKIP_ROUND_ONE" ] && [ "$spec" = SigChurn ] && continue
+  log="$META/${cfg//\//_}.log"
+  java -Xmx3g -XX:+UseParallelGC -cp "$JAR" tlc2.TLC -workers 2 -deadlock -metadir "$META/${cfg//\//_}" \
        -config "$cfg.cfg" "$spec.tla" > "$log" 2>&1
   states="$(grep -o '[0-9,]* distinct states found' "$log" | tail -1)"
   if [ "$want" = closes ]; then

@@ -8,13 +8,90 @@ abstract world `old = {A}`, `new = {B}` is checked beside it.
 
 | Model | What it covers | CC |
 |---|---|---|
-| `SigChurn.tla` | signature suites: the charter member, the add, the holders' rotation, the retirement, the per-reader anchor, persons' rotation records, pre-signed rows, forged bundles and recoveries | 2.6.1.7, 2.6.1.8, 2.6.1.11, 2.4.1.1, 4.2.1, 4.2.6 |
+| `LineChurn.tla` (round two) | the lineage: adversary seats that speak, rival retirements, the acknowledged line, sticky retirement, honest siblings and a join, M of N, unbroken schemes | 2.6.1.11, 4.2.6 |
+| `RowChurn.tla` (round two) | rows: the log checkpoint the retirement cites, two persons, first-rotation proofs, removals that fail closed, the clock rule as a plant | 2.6.1.7, 2.4.1.1, 2.6.1.11 |
+| `DigestChurn.tla` (round two) | digest forms: references, ids, identity references, the genesis anchor; pinning by the checkpoint under the kept form | 2.6.1.3, 2.6.1.7, 2.6.1.11 |
 | `KexChurn.tla` | key-exchange suites (a proposal): which suite a wrap and a link may use, fail-secure exclusion, replay of an old occurrence, what is read after a break | 3.3.2, 3.3.6.1, 5.1, 5.2 |
-| `DigestChurn.tla` | digest forms: references, row and object ids, identity references; an unknown form, two forms for one row, a broken form | 2.6.1.3, 2.6.1.7, 2.6.1.11 |
+| `SigChurn.tla` (round one) | signature suites as first modelled; its anchor rule is replaced by round two | 2.6.1.7, 2.6.1.8, 2.6.1.11 |
+| `attack/` | the kernel session's attack on round one (`SigAtk.tla`, `SigAtk_capture.cfg`, its logs), kept unchanged as a plant | |
 
 The reader's admission rule throughout is the steward's: a row, wrap or reference under a suite not in
 force for the reader, or one its software does not implement, is refused and not held. The suites in force
 are those the charter of the reader's bundle in force names; an absent member reads as today's suites.
+
+## Round two
+
+Round one's rule does not hold at larger bounds. The kernel's attack (`attack/SigAtk_capture.cfg`, and
+`LineChurn_f1_kernel` here with adversary seats that speak, two forged bundles, six bundles): after the
+holders rotate and a reader counts the honest retirement A, the second old scheme breaks; the adversary
+forges F on the add bundle (a sibling of the rotation, under the old seats) seating its own new-suite keys,
+then F' on F retiring old under those keys. Round one's anchor (any counted retirement anchors its past)
+lets F' anchor F, and the reader counts the adversary's lineage with no coerced holder.
+
+What round two changes:
+
+- **The acknowledged line.** A reader acknowledges the first retirement of a suite it counts. After that,
+  statements under the retired suite count only in that retirement's lineage past. A rival retirement
+  (neither in the other's past) anchors nothing. Retirement is sticky: it holds whatever other heads the
+  reader holds. The cost: a reader that acknowledged a forged retirement first stays on it until its
+  operator re-anchors it on the honest one (`W_LagCaptured`; after `Reanchor`, `Inv_NoCapture` holds).
+  "Rivals void each other" freezes every reader that receives a rival (`LineChurn_rivalsvoid`).
+  Round one's rule that a retirement counts only on kept-suite statements is redundant under the
+  acknowledged line (`LineChurn_nokept` closes).
+- **The causal anchor.** The retiring bundle cites the checkpoint of a log under a kept suite and a kept
+  digest. A row registered in the log before the retirement (by its owner, or by a reader acknowledging
+  it) is in the retirement's past by an inclusion proof. Round one's clock rule fails at any skew: a slow
+  clock anchors a forgery (`RowChurn_clock_slow`), a fast one drops an honest acknowledgement
+  (`RowChurn_clock_fast`); it holds only at zero skew (`RowChurn_clock_true`).
+- **First-rotation proofs.** An inclusion proof alone lets a forged rotation registered after the true one
+  take the identity for a reader that holds only the forgery (`RowChurn_nofirstproof`). After the
+  retirement a rotation of a retired-suite key is anchored only with a proof that it is the first rotation
+  of that key in the checkpoint: the log is indexed by the rotated key.
+- **Removals fail closed.** A retired-suite removal keeps its removal effect without an anchor; otherwise
+  a withdrawal that missed the log can never take effect and what it removed revives
+  (`RowChurn_nofailclosed`). The cost: a forged removal ends what it names (`W_ForgedRemovalKills`), and
+  a re-issue under the new key restores it (`W_Recovered`). A retired-suite revocation never voids an
+  anchored rotation into a kept suite (`RowChurn_noimmunity`) nor a removal.
+- **Digest pinning.** After the retirement a d1 name resolves only among objects pinned under d2: in the
+  checkpoint, named by a bridge, or the genesis anchor shipped under d2. A substitute that arrives later
+  never nulls a pinned object (`DigestChurn_killswitch` is round one's kill switch). A checkpoint that
+  names rows by d1 pins the substitute too (`DigestChurn_cpd1`, F5). A reader's own early holding anchors
+  a lagging reader's substitute (`DigestChurn_earlyhold`).
+
+Round-two results (`SKIP_ROUND_ONE=1 run_tlc.sh` gives `ok=51 bad=0`, KexChurn and the attack row
+included; `LineChurn_f1_wide` and `LineChurn_join_wide` add two readers and more forged bundles):
+
+| Configuration | Result | Distinct states |
+|---|---|---|
+| `LineChurn_f1` (6 bundles, 2 forged) | closes | 1,559 |
+| `LineChurn_f1_wide` (7 bundles, 3 forged, 2 readers) | closes | 377,525 |
+| `LineChurn_join`, `LineChurn_join_a` (siblings and a join, 7 bundles) | close | 883 each |
+| `LineChurn_join_wide` (8 bundles, 2 forged, 2 readers) | closes | 289,232 |
+| `LineChurn_coerce1` (one coerced holder) | closes | 4,965 |
+| `LineChurn_f1_afterack` (the kernel's order, the round-two rule) | closes | 27 |
+| `LineChurn_f9_disjoint` (new = {N, Q}) | closes | 1,559 |
+| `RowChurn_identity`, `RowChurn_removal` | close | 281,249; 555,330 |
+| `DigestChurn`, `DigestChurn_genesis` | close | 165,164; 36,728 |
+| `LineChurn_f1_kernel`, `LineChurn_f1_anyret`, `attack/SigAtk_capture` | `Inv_NoCapture` violated (round one's rule) | 51; 1,373; 221 |
+| `LineChurn_rivalsvoid` | `Inv_NoFreeze` violated | 1,519 |
+| `LineChurn_nosticky` | `Inv_NoCapture` violated | 317 |
+| `LineChurn_coerce2` (M coerced) | `Inv_NoCapture` violated | 4,234 |
+| `LineChurn_f9_shared` (new = {N, C}, C broken) | `Inv_TwoUnbrokenAfterRet` violated | 487 |
+| `RowChurn_clock_slow` / `_fast` | `Inv_NoForgedStanding` / `Inv_AckedKept` violated | 6,313 / 4,353 |
+| `RowChurn_oracle_lost` / `_takeover` (round one's cite set) | `Inv_U2Kept` / `Inv_NoTakeover` violated | 638 / 17,689 |
+| `RowChurn_nofirstproof`, `RowChurn_noimmunity`, `RowChurn_nofailclosed` | violated as named | 9,001; 19,669; 5,053 |
+| `DigestChurn_swap` | `Inv_NoSilentSwap` (round one's statement) violated: break before the retirement, the substitute registered and X not | 21,689 |
+| `DigestChurn_killswitch`, `_cpd1`, `_earlyhold`, `_pickfirst`, `_rowid`, `_ignoreref` | violated as named | |
+| witnesses `W_LagCaptured`, `W_JoinCounts`, `W_ForgedRemovalKills`, `W_Recovered`, `W_PreRetTakeover`, `W_PreRetSubst`, `W_Ambiguous`, `W_UnregisteredLost` | reached | |
+
+What round two leaves open: a reader that acknowledged a forged retirement first is captured until its
+operator acts; a forgery made between the break and the retirement and registered before the true row
+stands (`W_PreRetTakeover`, `DigestChurn_swap`); a row nobody registered is lost after the retirement
+unless a same-issuer or trusted re-attestation names it; the log's operator is trusted for order and
+completeness; forged joins (they need M coerced holders on each predecessor) are argued, not modelled;
+the key-end lapse rule must not be wired as the retirement (it is a citation anchor).
+
+Round one, below, is kept as it was: its configurations still behave as listed, at their bounds.
 
 ## The world
 
