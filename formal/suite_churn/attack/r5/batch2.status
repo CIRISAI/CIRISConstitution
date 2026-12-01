@@ -1,0 +1,5 @@
+C5_chain_voidkills: Error: Invariant Inv_KeptAny is violated. | 449 states generated, 283 distinct states found, 55 states left on queue.
+C2_chain_w1: Model checking completed. No error has been found. | 889582 states generated, 627075 distinct states found, 0 states left on queue.
+C4_chain_e1_nodeliver_check: Model checking completed. No error has been found. | 242312 states generated, 214651 distinct states found, 0 states left on queue.
+C3_chain_w1e1_safe: Error: Invariant Inv_NoTakeover is violated. | 7987 states generated, 4407 distinct states found, 2774 states left on queue.
+ALLDONE

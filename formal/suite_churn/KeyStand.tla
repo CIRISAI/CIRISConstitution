@@ -1,5 +1,7 @@
 ------------------------------ MODULE KeyStand ------------------------------
-(* Who a person's key is after a signature-suite retirement: the uncommitted (quorum) tier. Round five.
+(* Who a person's key is after a signature-suite retirement: the uncommitted (quorum) tier. Round six:
+   the kernel's KS6 (round five: R, RevRule, VoidSigner) taken in, plus the adversary's void of its own
+   forged rotation (xVoid) and a successor naming it (xRotN).
    The committed tier is the kernel's KeyCommit (attack/r3) and KeyCommit2 (attack/r4); this spec no
    longer carries a commit branch (round three showed it vacuous).
 
@@ -39,24 +41,28 @@ CONSTANTS Logs, Q, Withhold, Equiv, ThiefCase, RotOnly, AnyLogFirst, NoEquivVoid
           CountFork,    \* the count rule (FALSE: the fork clause of round three)
           NonAtomic,    \* an honest row reaches the logs one at a time, before or after the break
           VoidRule,     \* "removes" | "race" | "enables"
-          EvidenceStep  \* the equivocation evidence reaches the reader by a step after the retirement
+          EvidenceStep, \* the equivocation evidence reaches the reader by a step after the retirement
+          R,            \* ROUND 5: receipts the person holds before it counts itself protected (R >= Q)
+          RevRule,      \* ROUND 5: "whatever" (lane) | "precedes" (a revocation ends w only if it precedes w in Q live checkpoints)
+          VoidSigner    \* ROUND 5: "old" (void signed under the broken suite; forgeable) | "new" (signed by the rotation's kept-suite key)
 
-ASSUME Q * 2 > Cardinality(Logs) /\ Q <= Cardinality(Logs)
+ASSUME Q * 2 > Cardinality(Logs) /\ Q <= Cardinality(Logs) /\ R >= Q /\ R <= Cardinality(Logs)
 
 Keys == {"u10", "u20", "u30"}
 KeyOf(id) == CASE id = "rot2" -> "u20"
                [] id = "fRot3" -> "u30"
                [] OTHER -> "u10"
 HonestRows == {"rot1", "rot2", "hVoid", "hVoidT", "rot1n"}
-ForgedRows == {"fRot1", "fRot3", "fVoid", "fRotN", "fRev1"}
+ForgedRows == {"fRot1", "fRot3", "fVoid", "fRotN", "fRev1", "xVoid", "xRotN"}
 Rows == HonestRows \cup ForgedRows \cup {"tRot"}
 Gen0 == {"rot1", "rot2", "fRot1", "fRot3", "tRot"}
-Gen1 == {"rot1n", "fRotN"}
+Gen1 == {"rot1n", "fRotN", "xRotN"}
 Rotations == Gen0 \cup Gen1
 HonestRotations == {"rot1", "rot2", "rot1n"}
-Voids == {"hVoid", "hVoidT", "fVoid", "fRev1"}
-Target(v) == CASE v \in {"hVoid", "fVoid"} -> "rot1" [] v = "hVoidT" -> "tRot" [] OTHER -> "any"
-Names(r) == CASE r = "rot1n" -> "hVoidT" [] r = "fRotN" -> "fVoid" [] OTHER -> "none"
+Voids == {"hVoid", "hVoidT", "fVoid", "fRev1", "xVoid"}
+Target(v) == CASE v \in {"hVoid", "fVoid"} -> "rot1" [] v = "hVoidT" -> "tRot" [] v = "xVoid" -> "fRot1"
+                [] OTHER -> "any"
+Names(r) == CASE r = "rot1n" -> "hVoidT" [] r = "fRotN" -> "fVoid" [] r = "xRotN" -> "xVoid" [] OTHER -> "none"
 None == "none"
 Absent == 99
 
@@ -76,6 +82,8 @@ Prereq(id) == CASE id = "hVoid" -> "rot1" \in made
                 [] id = "hVoidT" -> "tRot" \in made
                 [] id = "rot1n" -> "hVoidT" \in made
                 [] id = "fRotN" -> "fVoid" \in made
+                [] id = "xVoid" -> "fRot1" \in made
+                [] id = "xRotN" -> "xVoid" \in made
                 [] OTHER -> TRUE
 
 MakeHonest(id, S) ==
@@ -92,12 +100,12 @@ HonestLateReg(L, id) == /\ NonAtomic /\ phase = 1 /\ id \in made \cap HonestRows
                         /\ UNCHANGED <<phase, broken, made, before, cpPos, qBefore, evid>>
 MakeForged(id) ==
   /\ id \in ActiveRows /\ id \notin made /\ Prereq(id)
-  /\ IF id = "tRot" THEN ThiefCase /\ ~broken ELSE id \in ForgedRows /\ broken
+  /\ IF id = "tRot" THEN ThiefCase /\ ~broken ELSE id \in ForgedRows /\ broken /\ (id = "fVoid" => VoidSigner = "old")
   /\ made' = made \cup {id} /\ UNCHANGED <<phase, broken, before, pos, next, receipts, cpPos, qBefore, evid>>
 AdvReg(L, id) == /\ phase = 1 /\ id \in made \ HonestRows /\ pos[L][id] = Absent /\ RegAt({L}, id)
                  /\ UNCHANGED <<phase, broken, made, before, receipts, cpPos, qBefore, evid>>
 Break == /\ ~broken /\ broken' = TRUE
-         /\ qBefore' = {id \in made \cap HonestRows : Cardinality({L \in Logs : id \in receipts[L]}) >= Q}
+         /\ qBefore' = {id \in made \cap HonestRows : Cardinality({L \in Logs : id \in receipts[L]}) >= R}
          /\ UNCHANGED <<phase, made, before, pos, next, receipts, cpPos, evid>>
 Retire ==
   /\ phase = 1 /\ phase' = 2
@@ -142,8 +150,13 @@ Wins(id, S) ==
           /\ AnyLogFirst \/ \A L \in Live : FirstIn(L, S) \in {None, id}
 Winner0(k) == {id \in Race(k, Gen0) : Wins(id, Race(k, Gen0))}
 \* a winner is ended by a void that names it and is in Q live checkpoints, or by a revocation of its key
-Ending(w) == {v \in Voids \cap made : (Target(v) = w \/ (v = "fRev1" /\ KeyOf(w) = "u10")) /\
-                 IF RotOnly THEN v \in RotOnlyEnds ELSE InQ(v)}
+EndOK(v, w) == IF RotOnly THEN v \in RotOnlyEnds
+               ELSE IF v = "fRev1" /\ RevRule = "precedes"
+                    THEN Cardinality({L \in Live : In(L, v) /\ (~In(L, w) \/ cpPos[L][v] < cpPos[L][w])}) >= Q
+               ELSE IF VoidSigner = "new" /\ v = "hVoidT" THEN FALSE
+               ELSE IF v = "xVoid" \/ (VoidSigner = "new" /\ v = "hVoid") THEN TRUE
+               ELSE InQ(v)
+Ending(w) == {v \in Voids \cap made : (Target(v) = w \/ (v = "fRev1" /\ KeyOf(w) = "u10")) /\ EndOK(v, w)}
 Ended(w) == IF VoidRule = "race" THEN FALSE ELSE Ending(w) # {}
 Gen1Race(k, w) == {id \in Gen1 \cap made : KeyOf(id) = k /\ Names(id) \in Ending(w)}
 Successor(k) ==
@@ -153,7 +166,7 @@ Successor(k) ==
   ELSE {w \in W : ~Ended(w)}
 
 Done == phase = 2
-QB(id) == IF broken THEN id \in qBefore ELSE Cardinality({L \in Logs : id \in receipts[L]}) >= Q
+QB(id) == IF broken THEN id \in qBefore ELSE Cardinality({L \in Logs : id \in receipts[L]}) >= R
 \* No forged or stolen rotation stands for a person with a Q-receipted honest row; for anyone at all.
 Inv_QNoTakeover == Done => \A k \in {"u10", "u20"} :
   (\E id \in HonestRows : KeyOf(id) = k /\ id \in made /\ QB(id)) => Successor(k) \subseteq HonestRotations
@@ -162,6 +175,12 @@ Inv_NoTakeover == Done => \A k \in Keys : Successor(k) \subseteq HonestRotations
 Inv_QKept == Done => \A id \in {"rot1", "rot2"} :
   (id \in made /\ QB(id) /\ ~\E v \in Voids \cap made : Target(v) \in {id, "any"} /\ KeyOf(v) = KeyOf(id))
     => id \in Successor(KeyOf(id))
+\* ROUND 5: a Q-receipted rotation stands unless the person's own void names it (forged voids and revocations included)
+Inv_QKeptAll == Done => \A id \in {"rot1", "rot2"} :
+  (id \in made /\ QB(id) /\ ~("hVoid" \in made /\ Target("hVoid") = id)) => id \in Successor(KeyOf(id))
+Inv_QNoTakeoverW == (Done /\ evid) => \A k \in {"u10", "u20"} :
+  (\E id \in HonestRows : KeyOf(id) = k /\ id \in made /\ QB(id)) => Successor(k) \subseteq HonestRotations
+Inv_VoidWorksNew == Done => (("hVoid" \in made /\ "rot1" \in made) => "rot1" \notin Successor("u10"))
 \* F-Q: U1's own Q-receipted void of rot1 takes effect.
 Inv_VoidWorks == Done => (("hVoid" \in made /\ QB("hVoid") /\ "rot1" \in made) => "rot1" \notin Successor("u10"))
 \* The thief's rotation, voided by U1 under its other key with Q receipts, does not stand.
