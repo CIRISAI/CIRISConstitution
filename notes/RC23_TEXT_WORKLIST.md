@@ -2349,3 +2349,10 @@ Rule adopted (Eric, 30 Nov: "We had these features live before..."): the text fi
 - Text owed (derived, fail-closed until written): acceptance concurrent with the conferrer's withdrawal. Lone: no seat from the join on; B's act counts at its head, not in force after. Counted: a member's withdrawal without the met count in its past removes that voice; with it in its past, lowers nothing.
 - Kernel bug fixed in 0.6 by the text: acceptance with the offer's withdrawal in its own past seats nobody.
 - Kernel to confirm Conf::Group + eq does not swallow single-key conferrals of a duty scope.
+
+## Unannounced node dialled by a stranger (Edge 47, 2026-12-01)
+
+- Answered by quotation: no pre-seal answer or reason to a stranger (CC 5.4.6 "a refused request gets no answer"; CC 5.3.3.10 step 9); an unannounced node does not answer a stranger's route fetch (CC 5.4.6 "That is the only way").
+- Text owed: step 9's "an announce already makes public" holds only for an announced node; state that a node whose binding is held only at `self` answers a route fetch only from a dialler that already holds its route.
+- Gap: may the dialled end close an unanswered link early (derived: yes, same jittered footing for every unanswered dialler, no reason carried).
+- Gap: a dial rule for the dialler. Derived from step 6 ("a dialler holding none of these fails closed"): hold no anchor, do not dial; dial again when a code, key-plane record, Rooted binding or handed route lands. Two unannounced nodes joined only by a bootstrap address never dial each other.
