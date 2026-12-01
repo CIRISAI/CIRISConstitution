@@ -246,7 +246,7 @@ digital_identity	not_a_token		enumeration value, not a fault
 dissolved_at	not_a_token		a payload member
 duty_holders	not_a_token		payload or envelope member
 ed25519_pubkey	not_a_token		registry or manifest member, or a file name
-edition2_payload_invalid	refusal		the text says refused
+edition2_payload_invalid	refusal	2.6.1.4	the text says refused
 effect_untrusted_unacknowledged	hold		the text says held or waits
 election_interference	not_a_token		enumeration value, not a fault
 emergent_deception	not_a_token		detection family leaf

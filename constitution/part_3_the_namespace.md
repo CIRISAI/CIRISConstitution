@@ -435,8 +435,12 @@ The count of *here* is the number of known copies; a UI MUST NOT present *unknow
 
 | Prefix | Description | Polarity | Reserved? |
 |---|---|---|---|
-| `file:{version}` | A file: one row per file, placed at a `cohort_scope`, its bytes addressed by digest and described by the [CC 3.3.13](part_3_the_namespace.md#3.3.13) Source struct, name and format inside the sealed descriptor. Wire `file:v1`. | positive-only | **Yes — author-emitted:** the file's author (or a device that author acts through) |
+| `file:{version}` | A file: one row per file, placed at a `cohort_scope`, its bytes addressed by digest and described by the [CC 3.3.13](part_3_the_namespace.md#3.3.13) Source struct, name and format inside the sealed descriptor. A file of at most 16,384 bytes carries its bytes in the row. Wire `file:v1`. | positive-only | **Yes — author-emitted:** the file's author (or a device that author acts through) |
 | `collection:{kind}` | A collection of files that is an object in its own right. Canonical kind `directory` (wire `collection:directory:v1`); `{kind}` open per [CC 4.5.1.1](part_4_composition_governance.md#4.5.1.1), leaving room for albums or playlists. Its name and its own `parent` live in its sealed descriptor, exactly as a file's do. | positive-only | **Yes — author-emitted:** the collection's creator; an amendment (rename, move) is its author's, or the cohort's under its `consensus_protocol` where the cohort's rules say so; a row that is the cohort's act is counted ([CC 2.6.1.9](part_2_the_grammar.md#2.6.1.9)), and every other row is authored |
+
+**A small file in its row (normative).** A file row's body has a member `bytes`, a byte string beside `digest`. The row of a chunked file, which names its stream, never carries it ([CC 5.3.3.8](part_5_transport_substrate.md#5.3.3.8)). A file whose whole size, `size`, is at most 16,384 bytes MUST carry `bytes`, and a larger one MUST NOT. `bytes` holds the bytes `digest` names, as stored and forwarded: ciphertext in a private room, plaintext at a public scope. It stands outside the sealed descriptor ([CC 3.3.13](#3.3.13)). Every node checks, with no key, that the SHA-256 of `bytes` equals `digest` and that its length equals `size`. A row that fails either check, carries `bytes` with `size` above the bound, or omits it at or below the bound is refused, `edition2_payload_invalid`. `bytes` is a sealed member, not a blind one ([CC 2.6.1.10](part_2_the_grammar.md#2.6.1.10)), since the statement reaches readers that have no bytes plane. Beyond that check of its form, no fold, verdict or admission reads it. A small file has no separate blob, and a request for its bytes by digest is answered from its row.
+
+**Erasing a small file (normative).** A file row that carries `bytes` is erased by dropping the whole row, on each route that erases a file's bytes: a withdrawal by one who may withdraw it, and a purge. The withdrawal or the purge's tombstone stays as the record. A node that holds that record does not keep the dropped row if it is offered again, a deletion duty and not a verdict on the row ([CC 2.7.3](part_2_the_grammar.md#2.7.3)).
 
 **Identity and membership (normative).** A directory's identity is the attestation id of its creating row, carried forward by `supersedes` under the [CC 3.5.1](part_3_the_namespace.md#3.5.1) stable-id grouping; renaming or moving it is a `supersedes` of that row. A file's or a directory's membership in a directory is **`parent`, carried inside its own sealed descriptor** — the containing directory's stable id, sealed with the name. There is no edge row: the tree's shape is sealed at every scope, including `community`, so no holder learns how many items a directory holds. With no edge row, moving a file is one write — the child's row re-sealed with a new `parent`. Placing one's own file in a directory needs no one's leave but that file's author.
 
@@ -2424,6 +2428,8 @@ The common field set:
 ```
 digest          sha256:<hex>   over the bytes as stored and forwarded; == evidence_refs[]
 size            int            REQUIRED; checked before hashing
+bytes           bstr           on a file row: the bytes digest names, as stored and forwarded; present iff size
+                               is at most 16,384; never in sealed_descriptor (CC 3.1.3.4)
 format          string         IANA essence (above)
 codec           string         RFC 6381 family; REQUIRED for video/mp4, audio/mp4
 width, height, duration_ms     layout hints; receiver re-derives from the header, never trusts for allocation
