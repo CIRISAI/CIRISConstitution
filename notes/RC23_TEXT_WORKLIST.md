@@ -2304,3 +2304,14 @@ Findings to settle in the text:
 - Landed for day one: CIRISVerify v23.9.0 (5deb3b4) reads an optional genesis charter member `suites` (a non-empty map, contents unread; absent = today's suites; part of the regime; a recovery that changes it is `recovery_changes_other_seat`). The minted genesis reads Valid on it. Persist pins it for the bake.
 - The model (`wip/suite-churn-model`, formal/suite_churn) round one: the rule of 27 November fails two properties; six changes proposed. The kernel's attack then found a capture confirmed by TLC (a forged retirement anchors its own past with no coerced holder after the holders rotated) and three high findings: the clock rule is unsafe under skew and no reader-local clock-free form exists (the anchor must be causal: the acknowledgement or a checkpoint holding it in the retiring bundle's past); the cite set was an oracle (holders do not hold every rotation; citing what counts for them can make a forged takeover global); removals lose count and what they removed revives. Round two is running. NO rule is written into the Parts until it reports and is attacked again.
 - Text already certain (steward, direct): nothing unverifiable is held; a suite is added or retired by an amendment on the seed counted by the accord's M of N; software ships before the adding bundle; a recovery changes no suite.
+
+### Identity amendment: fourteen answers to the Kernel (0.5.7 candidate; 30 Nov)
+
+Answered from CC 3.1.5, 4.3, 2.7.11. Text owed:
+- `constitution/claims.tsv` CLM-identity-amendment-row says "signed at its asserted_at"; the Part says "at the head the response names". Correct the claim.
+- State once the order of the amendment's checks: response held; outcome and subject; the attester's seat; the digest (derived from the section's own order).
+- CC 2.7.11: two base links are two links naming one predecessor; the agent runs its template alone and reports `profile_contested` (derived).
+- CC 4.3: whether an unscoped seat row may name a licensing authority (answered: honour one where a seat row names it; the conferrer is never unlicensed).
+- Gap: no reason token for a link whose predecessor is held and not counted.
+- The reason on an amendment whose response is unseated or unlicensed is `identity_amendment_unauthorized`; the response keeps its own token.
+- The Kernel renames its law's scope word to `resolve_deferral`.
