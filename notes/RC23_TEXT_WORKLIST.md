@@ -2446,3 +2446,17 @@ Left open by the text lane, for the cut:
 ## Edge tiers model revision (2026-12-01)
 
 Edge commit 8cd839c2f302c9974e835e70c615d97aa746405e, FSD/TRANSPORT_TIERS_MODEL.md sha256 ed96da66619be97a25e58d00af0b0d135e7821024f1e2c3a571e699a1b1ee94d, not yet pushed. Vendor it when Edge confirms the pushed hash, with the wire-forms document. In the same change fix CC 5.4.3's informative timings to the model's: seat mean 0.64 s (text has 0.6), phone-cellular p95 87.54 s (text has 87.6). A full cell carries 1,392 bytes of a row, not 1,396; check the Parts for 1,396. Kernel 0.6.7 pins pre10 and splits `plane` (rows) from `plane_bytes` (fetch).
+
+## Persist 62.0.3 lanes: answers given 2026-12-01 (text owed for the next tag)
+
+Landed already (rc23 9671271): a root grant is at `federation`, in no room, and no voice issues it.
+Lane running: `membership:resignation:v1` payload table (branch `rc23-resignation-payload`); `author` equals `member`.
+Answered from the text, no change: serve node has no grant row (bundle `serve_nodes`); owned node reads its owner's acceptance edges; acceptance edges carry no order; family founders are `members[].role`, no `duty_holders` on a family (Kernel 0.6.8 fixes its vectors and ADOPTING); record change and signed dissolution are roster versions; `cohorts`; who authors each consent leaf.
+Derived, to write as text:
+- A federation-scope `consent:replication` grant names each node's federation owner-binding under `refs.also.cites`; one not held waits. (CC 3.3.7)
+- A grant where either node is unannounced is at `self`, addressed to the peer. Kernel to confirm its audience function gives the two nodes. (CC 3.3.7, CC 5.4.6)
+- The announcement is the owner-binding placed at `federation`, the owner's row. (CC 5.4.6)
+- A config key is a slot (CC 2.7.7 rules 2, 3); owner and node tie when concurrent; rule 5 settles for the owner, who can end the binding; the node as subject may withdraw. (CC 3.4.5)
+- `consent:state` folds as a grant does; concurrent granted and revoked count neither; `consent:scope:{kind}` is no row.
+- No `refs.head` on a config row at a room or family.
+Schema gaps to close from Kernel's maps: payload tables for `consent:replication:v1`, the other consent leaves, and `config:{scope}` (Persist writes config under `body` meanwhile and will send its members). CC 3.3.7 is still written in earlier-form member names.
