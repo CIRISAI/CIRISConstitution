@@ -420,6 +420,20 @@ jobs:
       - name: The configuration closes; every planted break fails its named property; every witness is reached
         run: bash formal/mls_commit/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/mls-commit"
 
+  root_placement:
+    name: TLC — rows a genesis bundle names that state no placement, and the path to a healthy root (formal/root_placement)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+      - name: Every configuration closes; every planted break fails its named property; every witness is reached
+        run: bash formal/root_placement/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/root-placement"
+
   consent:
     name: TLC — the consent plane (formal/consent)
     runs-on: ubuntu-latest

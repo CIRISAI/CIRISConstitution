@@ -3,7 +3,7 @@
   "source": "tools/build_csd4_chain.py",
   "pins": {
    "state_table_sha256": "49806bf07e99955b159a5dbc4939e46ea976b30c93ea7e2580ec2a101a60de9f",
-   "invariants_sha256": "676ba2c27042f2e257e5cec3d2973957b4784967275d08337bc7f8d83f8aaa13",
+   "invariants_sha256": "7373b91f540c9eebcc322bbbc3c14cbde4f5c3a1e565714b7acf2cd885399189",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
    "claims_sha256": "e77dc8c984fb34af270b159264433fcb5d53cc10b4481e3586545b0fd9623f4f",
@@ -29,7 +29,7 @@
   "counts": {
    "atoms": 156,
    "states": 242,
-   "invariants": 282,
+   "invariants": 291,
    "claims": 608,
    "entries": 20,
    "refusal_tokens": 157
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "1b8802861f0b3384c00b7cc13688b9cc9971e4aa81cc221c54235b19d6707af7"
+  "chain_sha256": "a2e90889760ab1ea7ac6f2587d40169b6c2bda7f2b43693a41e7e695a476b647"
  },
  "chain": [
   {
@@ -479,6 +479,78 @@
      "kind": "safety",
      "claim_id": "CLM-accord-livequorum",
      "verdict": "closes; seatretired twin fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.spend",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoSpend",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant recite_retires fails"
+    },
+    {
+     "inv_id": "RP.two",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_TwoRecords",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant place_by_held fails"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -538,6 +610,50 @@
       {
        "kind": "staged",
        "ticket": "CIRISVerify#302"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#536"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#537"
       }
      ]
     },
@@ -1506,6 +1622,78 @@
      "kind": "safety",
      "claim_id": "CLM-accord-livequorum",
      "verdict": "closes; seatretired twin fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.spend",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoSpend",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant recite_retires fails"
+    },
+    {
+     "inv_id": "RP.two",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_TwoRecords",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant place_by_held fails"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -1565,6 +1753,50 @@
       {
        "kind": "staged",
        "ticket": "CIRISVerify#302"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#536"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#537"
       }
      ]
     },
@@ -13645,6 +13877,69 @@
      "kind": "safety",
      "claim_id": "CLM-custody-receipt",
      "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.new",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoNewUnplaced",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the first-bundle and strict readings of S1; fails under S1 as written (NoNewUnplaced_any)"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -13742,6 +14037,50 @@
         "Inv_RestrictNeedsRoot",
         "Prop_RestrictOnly"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#536"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#537"
       }
      ]
     },
@@ -14504,6 +14843,69 @@
      "kind": "safety",
      "claim_id": "CLM-custody-receipt",
      "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.new",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoNewUnplaced",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the first-bundle and strict readings of S1; fails under S1 as written (NoNewUnplaced_any)"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -14601,6 +15003,50 @@
         "Inv_RestrictNeedsRoot",
         "Prop_RestrictOnly"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#536"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#537"
       }
      ]
     }
@@ -28069,6 +28515,78 @@
      "kind": "safety",
      "claim_id": "CLM-accord-livequorum",
      "verdict": "closes; seatretired twin fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.spend",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoSpend",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant recite_retires fails"
+    },
+    {
+     "inv_id": "RP.two",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_TwoRecords",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant place_by_held fails"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -28104,6 +28622,50 @@
       {
        "kind": "staged",
        "ticket": "CIRISVerify#302"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#536"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#537"
       }
      ]
     },
@@ -41081,6 +41643,69 @@
      "kind": "safety",
      "claim_id": "CLM-custody-receipt",
      "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.new",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoNewUnplaced",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the first-bundle and strict readings of S1; fails under S1 as written (NoNewUnplaced_any)"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -41178,6 +41803,50 @@
         "Inv_RestrictNeedsRoot",
         "Prop_RestrictOnly"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#536"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#537"
       }
      ]
     }
@@ -41248,6 +41917,69 @@
      "kind": "safety",
      "claim_id": "CLM-custody-receipt",
      "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.new",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoNewUnplaced",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the first-bundle and strict readings of S1; fails under S1 as written (NoNewUnplaced_any)"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -41345,6 +42077,50 @@
         "Inv_RestrictNeedsRoot",
         "Prop_RestrictOnly"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#536"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#537"
       }
      ]
     }
