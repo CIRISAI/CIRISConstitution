@@ -131,8 +131,9 @@ def policy_from_count(cell, role_stages=None):
 
 def widens_when(replication):
     """When an entry row of the family widens: always (its tier is the federation whatever the signer chooses),
-    by_scope (the family lives at local or federation by the scope the signer gives the row, so a row at self
-    scope does not widen and a wider one does), or None where the replication cell does not say."""
+    by_scope (the family lives at local or federation by the scope the signer gives the row, so whether it widens
+    is read from where the row is entered: a row placed at `self` or at the scope of the surface it is entered on
+    does not widen, a row placed at any other scope does), or None where the replication cell does not say."""
     tier = replication.get("tier") if isinstance(replication, dict) else None
     if tier == "federation": return "always"
     if isinstance(tier, list) and "federation" in tier and len(tier) > 1: return "by_scope"
@@ -178,12 +179,16 @@ def way_back(trans, lifecycle):
         confirm_of(t)
 
 def confirm_of(t):
-    """CC 4.5.13: an item is confirmed when its rows widen or have no way back; every other item takes one step."""
+    """CC 4.5.13: an item is confirmed when its rows widen or have no way back; every other item takes one step.
+    Where the widens cell answers a stage of its own, the confirm cell answers that stage by the same rule."""
     back = t["undo"]["value"]
     t["confirm"] = {"value": bool(t["widens"]["value"]) or not back, "source": "derived"}
     if t["confirm"]["value"]:
         narrowed = back and t["widens"].get("when") in ("by_scope", "by_scope_change")
         t["confirm"]["when"] = "if_widens" if narrowed else "always"
+    stages = {stg: w or not back for stg, w in (t["widens"].get("stages") or {}).items()}
+    stages = {stg: v for stg, v in stages.items() if v != t["confirm"]["value"]}
+    if stages: t["confirm"]["stages"] = stages
 
 UNDO_VIAS = ("withdraw", "recant", "attest")   # attest: a withdrawn row is said again, as a new row
 
@@ -268,13 +273,18 @@ def apply_text(fam, t, cells):
             else:  # the transition's own policy stands; the stage's rides beside it
                 new = dict(cur); new["cc_ref"] = refs[0] if len(refs) == 1 else refs
                 new["stages"] = {stg: pol_of(v) for stg, v, *_ in rows}
+        elif cell == "widens" and stages != [""]:   # the transition's own cell stands; a stage that differs rides beside it
+            if any(v not in ("true", "false") for _, v, *_ in rows):
+                raise SystemExit(f"transition_text.tsv: {fam} {t['verb']} widens at a stage is true or false")
+            new = dict(cur); new["cc_ref"] = refs[0] if len(refs) == 1 else refs
+            new["stages"] = {stg: v == "true" for stg, v, *_ in rows if (v == "true") != bool(cur["value"])}
         elif stages != [""]:
             raise SystemExit(f"transition_text.tsv: {fam} {t['verb']} {cell} takes no stage")
         elif cell == "widens":
             if rows[0][1] not in ("true", "false", "by_scope"):
                 raise SystemExit(f"transition_text.tsv: {fam} {t['verb']} widens is true, false or by_scope")
             new["value"] = rows[0][1] != "false"
-            if rows[0][1] == "by_scope":   # the family is not scope-pinned: a row at self scope does not widen, a wider one does
+            if rows[0][1] == "by_scope":   # the family is not scope-pinned: a row at self or at its surface's scope does not widen, another does
                 new["when"] = "by_scope"
         else:
             raise SystemExit(f"transition_text.tsv: {fam} {t['verb']} names the unknown cell {cell}")
@@ -535,9 +545,9 @@ def build():
                      "change": "a change cell lists what the transition's row may do to the row it changes, as items in the grammar of tools/change_grammar.py, each with the sections that state it; a transition with none takes the default under `changes`",
                      "changes": change_meta,
                      "count": "a policy cell with `count` is derived from the family model's count cell: `cases` lists the arms that turn on something a stage does not key (the kind of identity, of group, the number of seats), each with its policy and rows",
-                     "stages": "a roles cell with `stages` gives each stage's or leaf's signers and `value` is their union; a policy cell with `stages` gives the policy of the stages that differ from `value`; a view that knows its stage is served from the stage",
+                     "stages": "a roles cell with `stages` gives each stage's or leaf's signers and `value` is their union; a policy, widens or confirm cell with `stages` gives the value of the stages that differ from `value`; a view that knows its stage is served from the stage",
                      "undo": "an undo cell says whether this table offers a way back for the row the transition signs, the verb of that way back (`via`) and the policy it runs under (`policy`): selfAct is the signer alone, any other policy takes the others it names; false with source derived is a family whose lifecycle closes retraction, false with source gap is a family whose retraction this table does not list; source cc-table is a way back the text states (cc_ref) for a family whose verbs list none, `stated` marking that its `via` is the structural verb of CC 2.4.1.1 and not a transition of this table",
-                     "widens_when": "one rule reads every widens and confirm cell: the boolean never under-states, and `when` narrows it. widens.when is always, by_scope (a row signed at self scope does not widen, a row at any wider scope does) or by_scope_change (a replacing row widens when its scope is wider than the row it replaces, CC 4.4.3.14). confirm.when is always (the row widens at every scope, or this table offers no way back) or if_widens (a way back is offered, and the item is confirmed only when widens.when holds for the row as signed). A way back means this table offers a withdraw or recant of the row; a copy a peer took is not recalled",
+                     "widens_when": "one rule reads every widens and confirm cell: the boolean never under-states, and `when` narrows it. widens.when is always, by_scope (widening is read from where a row is entered: a row placed at `self`, or at the scope of the surface it is entered on, does not widen, and a row placed at any other scope does; a person's own space is the surface at `self`, CC 4.5.13) or by_scope_change (a replacing row widens when its scope is wider than the row it replaces, CC 4.4.3.14). confirm.when is always (the row widens at every scope, or this table offers no way back) or if_widens (a way back is offered, and the item is confirmed only when widens.when holds for the row as signed, so a consumer reads it from the scope the row is placed at and the scope of the surface it is entered on). A way back means this table offers a withdraw or recant of the row; a copy a peer took is not recalled",
                      "confirm": "a confirm cell is true when the transition widens or has no way back: the item is confirmed before it is signed; false is one step",
                      "conditions": "a roles cell with `conditions` carries the signer rule's conditions; not_subject closes the transition to a signer who is the row's subject",
                      "families": len(rows), "transitions": total, "gap_cells": gaps,

@@ -2993,7 +2993,7 @@ Fold:
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
-| attest | founder, member, self (proposal: founder, member; acceptance: self; decline: self; widening: member; removal: member; keeps: member; resignation: self) | cosigned `cosigned_act` | true (always) | true (always) | withdraw |
+| attest | founder, member, self (proposal: founder, member; acceptance: self; decline: self; widening: member; removal: member; keeps: member; resignation: self) | cosigned `cosigned_act` | true (always) (decline: false; resignation: false) | true (always) (decline: false; resignation: false) | withdraw |
 | withdraw | member | cosigned | false | false | attest |
 | supersede | member | cosigned | false | false | supersede |
 

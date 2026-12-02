@@ -1,7 +1,7 @@
 """
 screen.py: A SCREEN IS A FUNCTION OF THE ROWS A NODE HOLDS, THE VIEWER'S KEY AND NOW.
 
-    screen(offered, viewer, now, slots=()) -> a frozen, comparable value
+    screen(offered, viewer, now, slots=(), flights=(), inputs=None) -> a frozen, comparable value
 
 The node holds an unsorted set of rows. The kernel keeps what it can (causal_kernel.kept: a row whose named rows
 are not all held waits), concludes every kept row against its own past (seat.py for seats, the door below for an
@@ -14,12 +14,19 @@ act on an object), and derives the live seats. For one viewer the screen then dr
             exactly the transitions `may` admits: those of manifests/transitions.json whose `from` is the state and
             whose roles meet the viewer's standing over the object (CC 4.5.13: the queue is the door run forwards).
             An item carries a ConfirmSheet exactly when the transition's confirm cell holds for the row as it
-            would be signed: `when: if_widens` asks whether the row widens at the scope it is signed at.
+            would be signed: `when: if_widens` asks whether the row widens, read from where it is entered (CC
+            4.5.13): a row placed at `self` or at the scope of the surface it is entered on does not widen, a row
+            placed at any other scope does. A cell with `stages` answers a view that knows its stage from it.
   facts     each with the provenance of manifests/choice_item.cddl: `wire` and `by_rule` draw the value, and
             `not_sent` draws that the node did not send it, never a value.
   waiting   every held row the viewer may see that is not kept, drawn as waiting with the rows it waits on (the
             `missing` answer, route.needs), never as refused and never as done (KERNEL.md section 3).
   inert     every kept object or act that concludes nothing, drawn as counting for nothing, never as refused.
+  flights   every write in flight the viewer started (manifests/ui_primitives.json `write_outcomes`, laws L3, L6,
+            L12 and L13), in its one outcome: `pending` with its progress only as the node answered it and its Stop,
+            one step, naming what it leaves; `failed` as no answer, never as a refusal; `done` with the node's answer,
+            a refusal drawn as one. How it started (a ConfirmSheet or one step) and what it sends were fixed at the
+            press, and nothing the person changes after it moves them.
 
 Standing over an object is read from the rows (seat.py and the row itself, formal/causal_kernel/role_shapes.tsv):
 `author` and `subject` off the row, `member` and the four duty scopes from the live seats over the object's room,
@@ -76,20 +83,22 @@ def may(family, state, standing, atoms=None):
     return out
 
 
-def widens_at(t, scope, prior=None):
-    """Does the row this transition signs widen, signed at `scope` (and replacing a row at `prior`)?"""
+def widens_at(t, scope, prior=None, surface=None, atoms=None):
+    """Does the row this transition signs widen, placed at `scope` from a surface at `surface` (by default the
+    row's own scope) and replacing a row at `prior`? CC 4.5.13: widening is read from where a row is entered."""
     w = t["widens"]
-    if not w["value"]: return False
-    if w.get("when") == "by_scope": return scope != "self"
+    if not stage_of(w, atoms): return False
+    if w.get("when") == "by_scope": return scope not in ("self", scope if surface is None else surface)
     if w.get("when") == "by_scope_change": return prior is not None and SCOPES.index(scope) > SCOPES.index(prior)
     return True
 
 
-def confirm_cell(t, scope, prior=None):
-    """The lookup: the confirm cell, narrowed by its `when` for the row as signed (L6)."""
+def confirm_cell(t, scope, prior=None, surface=None, atoms=None):
+    """The lookup: the confirm cell at the view's stage, narrowed by its `when` for the row as signed (L6)."""
     c = t["confirm"]
-    if not c["value"]: return False
-    if c.get("when") == "if_widens" and "confirm_ignores_when" not in MUT: return widens_at(t, scope, prior)
+    if not (c["value"] if "confirm_ignores_stage" in MUT else stage_of(c, atoms)): return False
+    if "widens_from_self" in MUT: surface = "self"
+    if c.get("when") == "if_widens" and "confirm_ignores_when" not in MUT: return widens_at(t, scope, prior, surface, atoms)
     return True
 
 
@@ -150,24 +159,24 @@ def concluded(offered):
 
 
 # ---- the screen ----------------------------------------------------------------------------------------
-def item(t, scope, atoms=None, prior=None):
+def item(t, scope, atoms=None, prior=None, surface=None):
     """One item: the verb, the state it reaches, a ConfirmSheet or one step, and the Ceremony it runs under (the
     policy row of the transition, or of its stage, with that row's window from the governance policy table)."""
     exit_ = t["verb"] in EXITS
-    sheet = confirm_cell(t, scope, prior)
+    sheet = confirm_cell(t, scope, prior, surface, atoms)
     if "confirm_exit" in MUT and exit_: sheet = True
     if "confirm_none" in MUT: sheet = False
     pol = stage_of(t["policy"], atoms)
     return (t["verb"], t["to"], "sheet" if sheet else "one_step", pol["policy"], tuple((r, WINDOW.get(r)) for r in pol["rows"]))
 
 
-def draw_items(family, state, toks, atoms, scope, prior=None):
+def draw_items(family, state, toks, atoms, scope, prior=None, surface=None):
     if "draw_all" in MUT:
         ts = [t for t in FAM.get(family, {}).get("transitions", ()) if t["from"] == state]
     else:
         ts = may(family, state, toks, atoms)
     if "drop_exits" in MUT: ts = [t for t in ts if t["verb"] not in EXITS]
-    return tuple(sorted(item(t, scope, atoms, prior) for t in ts))
+    return tuple(sorted(item(t, scope, atoms, prior, surface) for t in ts))
 
 
 def draw_fact(name, value, prov):
@@ -175,7 +184,7 @@ def draw_fact(name, value, prov):
     return (name, "sent", value)
 
 
-def screen(offered, viewer, now, slots=()):
+def screen(offered, viewer, now, slots=(), flights=(), inputs=None):
     S = concluded(offered)
     Q = ST.Seats(S)
     aud = RT.audience(S, "closed")
@@ -207,11 +216,47 @@ def screen(offered, viewer, now, slots=()):
         if "waiting_unnamed" in MUT: missing = ()
         waiting.append((r["id"], "waiting", missing))
     drawn_slots = []
-    for family, scope in slots:
+    for family, surface, scope in slots:     # a slot is opened on a surface, and its row is placed at `scope`
         toks = frozenset({"self", "registered"}) | (standing(viewer, {"signer": None, "subjects": (), "scope": scope,
                                                                       "room": RT.ROOM}, Q) if scope != "self" else frozenset())
-        drawn_slots.append((family, scope, draw_items(family, "none", toks, {}, scope)))
-    return (tuple(sorted(objects)), tuple(sorted(waiting)), tuple(sorted(inert)), tuple(sorted(drawn_slots)))
+        drawn_slots.append((family, surface, scope, draw_items(family, "none", toks, {}, scope, surface=surface)))
+    drawn_flights = tuple(sorted(draw_flight(f, inputs or {}) for f in flights))
+    return (tuple(sorted(objects)), tuple(sorted(waiting)), tuple(sorted(inert)), tuple(sorted(drawn_slots)), drawn_flights)
+
+
+# ---- writes in flight (CSD/5 draft 4) ---------------------------------------------------------------------
+WRITE_OUTCOMES = tuple(UI["write_outcomes"])                                # pending, failed, done
+
+
+def press(id, family, verb, scope, surface, sends, atoms=None):
+    """The press that starts a write in flight: L6 and L12 are decided here and never again. It fixes whether the write
+    starts from a ConfirmSheet (the confirm cell for the row as it is placed, from the surface it is entered on) and
+    every value it will send. The write is `pending` until the node answers or nothing does."""
+    t = next(x for x in FAM[family]["transitions"] if x["verb"] == verb)
+    return {"id": id, "family": family, "verb": verb, "scope": scope, "surface": surface, "atoms": dict(atoms or {}),
+            "started": "sheet" if confirm_cell(t, scope, None, surface, atoms) else "one_step",
+            "sends": tuple(sorted(sends.items())), "outcome": "pending", "progress": None, "admitted": (),
+            "on_stop": "withdraw", "refusal": None}
+
+
+def draw_flight(f, inputs):
+    """One write in flight as drawn: (id, outcome, how it started, what it sends, progress, Stop, result)."""
+    sends = tuple(sorted(inputs.items())) if "resend_at_answer" in MUT else f["sends"]
+    o, prog, stop, result = f["outcome"], None, None, None
+    if o == "pending":
+        prog = f["progress"]                                                 # None: the node has not said; drawn as a dash
+        if prog is None and "progress_unanswered" in MUT: prog = 0
+        held = f["admitted"]
+        leaves = (f["on_stop"], held) if held and "stop_unnamed" not in MUT else ("nothing",)
+        stop = ("stop", "sheet" if "stop_confirmed" in MUT else "one_step", leaves)
+    else:
+        if "stop_after_end" in MUT: stop = ("stop", "one_step", ("nothing",))
+        if "progress_after_end" in MUT: prog = f["progress"]
+        if o == "failed":
+            result = ("refused", None) if "failed_as_refused" in MUT else ("no_answer",)
+        else:
+            result = ("refused", f["refusal"]) if f["refusal"] else ("admitted", f["admitted"])
+    return (f["id"], o, f["started"], sends, prog, stop, result)
 
 
 def waits_on(r, offered, kept):

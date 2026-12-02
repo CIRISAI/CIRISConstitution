@@ -1,27 +1,37 @@
 #!/usr/bin/env python3
-"""check_screen.py: the six properties of formal/screen/screen.py over three sets of worlds, each with its breaks.
+"""check_screen.py: the seven properties of formal/screen/screen.py over four sets of worlds, each with its breaks.
 
   story   the 98 (view, standing) pairs of manifests/mesh_story_trace.json: the items drawn are the queue the story
           served, and properties 1 to 3 hold at every step.
-  grid    every family x lifecycle state x standing (no role, each role token alone, every token) x scope
-          (self, community): properties 1 to 3, and `may` equals the door as tools/mesh_story.py runs it.
+  grid    every family x lifecycle state x standing (no role, each role token alone, every token) x the stage
+          its cells answer (none, and each stage a roles, widens or confirm cell names) x where the row is placed
+          and the surface it is entered on (self on self, community on community, community on self):
+          properties 1 to 3, and `may` equals the door as tools/mesh_story.py runs it.
   worlds  generated rows over the kernel at a small bound: a room founded by two duty holders, a third key
           admitted or not and removed or not, one object of one of six families signed by a holder or by the
           third key at self or community scope, a subset of acts on it, a row that waits or not. Four viewers
-          (the two holders, the third key, a stranger). All six properties.
+          (the two holders, the third key, a stranger). Properties 1 to 6.
+  flights every write in flight at a small bound (two places, each outcome, the node's progress answer or none,
+          rows already admitted or none, what a Stop leaves, a refusal or none, the input since the press): property 7.
 
 The properties:
   1 nothing drawn that the door refuses       every item drawn is a transition the viewer's standing admits
   2 nothing admitted undrawn                  every transition admitted is drawn, or the manifest lists it as not
                                               surfaced with its reason
-  3 a confirm sheet iff confirm               an item shows a sheet exactly when its rows widen at the scope signed
-                                              or have no way back (CC 4.5.13, computed from widens and undo, not
-                                              from the confirm cell), and an exit is always one step
+  3 a confirm sheet iff confirm               an item shows a sheet exactly when its rows widen, read from the
+                                              surface they are entered on, or have no way back (CC 4.5.13,
+                                              computed from widens and undo at the view's stage, not from the
+                                              confirm cell), and an exit is always one step
   4 the view is the rows                      every arrival order draws the same screen, and a row outside the
                                               viewer's audience changes nothing drawn
   5 a fact not sent is never drawn as sent
   6 waiting is shown as waiting               a held row that waits on a missing row is drawn as waiting, with the
                                               rows it waits on, never as refused and never as done
+  7 a write in flight                         drawn in its one outcome of `write_outcomes`; how it started and what
+                                              it sends are those of the press; progress only while pending and only
+                                              as the node answered; a Stop only while pending, one step, naming the
+                                              withdraw that follows or that the rows remain; failed is no answer and
+                                              never a refusal; a refusal ends in done and is drawn
 
 Every break of screen.MUT is run against the set its property reads and must be caught. Writes or checks
 formal/screen/screen_expected.tsv. No output line carries the word the gate reads as failure.
@@ -48,22 +58,28 @@ STATES = SC.TR["_meta"]["states"]
 VIEWERS = ("A", "B", "C", "X")
 FAMILIES = ("chat:*", "capacity:relay_delivery", "ballot:moderator", "age_self_declared:band:{band}:{version}",
             "accord:invoke:drill:{drill_id}", "census:member:share")
-SLOTS = (("chat:*", "self"), ("moderation:{allegation_type}", "community"), ("takedown_notice:{basis}", "community"),
-         ("ballot:moderator", "community"))
+SLOTS = (("chat:*", "self", "self"), ("chat:*", "community", "community"), ("chat:*", "self", "community"),
+         ("moderation:{allegation_type}", "community", "community"), ("takedown_notice:{basis}", "community", "community"),
+         ("ballot:moderator", "community", "community"))       # (family, the surface it is opened on, the scope placed at)
+PLACES = (("self", "self"), ("community", "community"), ("self", "community"))   # (surface, scope) in the grid
 BREAKS = {  # break -> the property that must catch it
     "draw_all": 1, "drop_exits": 2, "confirm_exit": 3, "confirm_ignores_when": 3, "confirm_none": 3,
+    "widens_from_self": 3, "confirm_ignores_stage": 3,
     "first_held": 4, "ignore_audience": 4, "not_sent_as_value": 5,
     "waiting_as_refused": 6, "waiting_as_done": 6, "waiting_unnamed": 6,
+    "progress_unanswered": 7, "progress_after_end": 7, "failed_as_refused": 7, "stop_after_end": 7,
+    "stop_unnamed": 7, "stop_confirmed": 7, "resend_at_answer": 7,
 }
 
 
 # ---- the truth each property is held to -----------------------------------------------------------------
-def test_4513(t, scope, prior=None):
-    """CC 4.5.13, from the cells it names: confirmed when the rows widen at the scope signed, or have no way back."""
-    return SC.widens_at(t, scope, prior) or not t["undo"]["value"]
+def test_4513(t, scope, prior=None, surface=None, atoms=None):
+    """CC 4.5.13, from the cells it names: confirmed when the rows widen, read from the surface they are entered on,
+    or have no way back."""
+    return SC.widens_at(t, scope, prior, surface, atoms) or not t["undo"]["value"]
 
 
-def check_items(drawn, family, state, toks, atoms, scope, where, errs):
+def check_items(drawn, family, state, toks, atoms, scope, where, errs, surface=None):
     """Properties 1 to 3 for the items drawn on one view."""
     admitted = {t["verb"]: t for t in SC.may(family, state, toks, atoms)}
     got = {v: (to, how) for v, to, how, *_ in drawn}
@@ -75,7 +91,7 @@ def check_items(drawn, family, state, toks, atoms, scope, where, errs):
     for v, (to, how) in got.items():
         t = admitted.get(v)
         if t is None: continue
-        want = "sheet" if test_4513(t, scope) else "one_step"
+        want = "sheet" if test_4513(t, scope, None, surface, atoms) else "one_step"
         if v in SC.EXITS and how != "one_step": errs[3].append(f"{where}: the exit {v} is not one step")
         elif how != want: errs[3].append(f"{where}: {v} drawn {how}, CC 4.5.13 gives {want}")
 
@@ -98,6 +114,15 @@ def run_story(errs):
 
 
 # ---- the grid -------------------------------------------------------------------------------------------
+def stages_of(fam):
+    """The stages a family's cells answer: none, and each stage a roles, widens or confirm cell names."""
+    out = set()
+    for t in SC.FAM[fam]["transitions"]:
+        for c in ("roles", "widens", "confirm"):
+            out.update((t[c].get("stages") or {}).keys())
+    return [{}] + [{"stage": x} for x in sorted(out)]
+
+
 def run_grid(errs, families=None):
     standings = [frozenset()] + [frozenset([t]) for t in TOKENS] + [frozenset(TOKENS)]
     n = 0
@@ -108,10 +133,11 @@ def run_grid(errs, families=None):
                     door = sorted(t["verb"] for t in STORY.enabled(fam, state, list(toks)))
                     if door != sorted(t["verb"] for t in SC.may(fam, state, toks)):
                         errs[1].append(f"{fam} {state} {sorted(toks)}: may and the story's door differ")
-                for scope in ("self", "community"):
-                    n += 1
-                    check_items(SC.draw_items(fam, state, toks, {}, scope), fam, state, toks, {}, scope,
-                                f"{fam} {state} {sorted(toks)} {scope}", errs)
+                for atoms in stages_of(fam):
+                    for surface, scope in PLACES:
+                        n += 1
+                        check_items(SC.draw_items(fam, state, toks, atoms, scope, surface=surface), fam, state, toks, atoms,
+                                    scope, f"{fam} {state} {sorted(toks)} {atoms} {scope} on {surface}", errs, surface)
     return n
 
 
@@ -177,7 +203,7 @@ def run_worlds(errs, limit=None, only=None):
         for viewer in VIEWERS:
             if only and viewer not in only: continue
             scr = views(rows, viewer, 0)
-            objects, waiting, inert, slots = scr
+            objects, waiting, inert, slots, _ = scr
             where = f"world {key} viewer {viewer}"
             for oid, fam, state, drawn_state, items, facts in objects:
                 o = S.by[oid]
@@ -185,10 +211,10 @@ def run_worlds(errs, limit=None, only=None):
                 for f, (name, value, prov) in zip(facts, sorted(o["facts"])):
                     if prov == "not_sent" and f != (name, "not_sent"): errs[5].append(f"{where}: {name} not sent and drawn {f}")
                     if prov != "not_sent" and f != (name, "sent", value): errs[5].append(f"{where}: {name} drawn {f}")
-            for fam, scope, items in slots:
+            for fam, surface, scope, items in slots:
                 toks = frozenset({"self", "registered"}) | (SC.standing(viewer, {"signer": None, "subjects": (), "scope": scope,
                                                                                  "room": RT.ROOM}, Q) if scope != "self" else frozenset())
-                check_items(items, fam, "none", toks, {}, scope, where + f" slot {fam}", errs)
+                check_items(items, fam, "none", toks, {}, scope, where + f" slot {fam} on {surface}", errs, surface)
             # 6: what waits
             kept = set(S.by)
             for r in rows:
@@ -217,11 +243,58 @@ def run_worlds(errs, limit=None, only=None):
     return n
 
 
+# ---- writes in flight ------------------------------------------------------------------------------------
+FLIGHT_PLACES = (("chat:*", "community", "community"), ("chat:*", "self", "community"))   # (family, surface, scope)
+
+
+def flights():
+    """Every write in flight at a small bound: a place, an outcome, the node's progress answer or none, rows the node
+    already admitted or none, what a Stop leaves, a refusal or none (on done), and the person's input since the press."""
+    sends = {"body": "filled", "file": "filled"}
+    for fam, surface, scope in FLIGHT_PLACES:
+        for outcome in SC.WRITE_OUTCOMES:
+            for progress in (None, 40):
+                for admitted in ((), ("r1",)):
+                    for on_stop in ("withdraw", "remain"):
+                        for refusal in (None, "envelope_too_large"):
+                            if refusal and outcome != "done": continue
+                            for now in (sends, {"body": "blank", "file": "filled"}):
+                                f = SC.press("w1", fam, "attest", scope, surface, sends)
+                                f.update(outcome=outcome, progress=progress, admitted=admitted, on_stop=on_stop, refusal=refusal)
+                                yield f, sends, now
+
+
+def run_flights(errs):
+    n = 0
+    for f, sends, now in flights():
+        n += 1
+        t = next(x for x in SC.FAM[f["family"]]["transitions"] if x["verb"] == f["verb"])
+        drawn = SC.screen([], "A", 0, flights=(f,), inputs=now)[4]
+        where = f"flight {f['family']} {f['scope']} on {f['surface']} {f['outcome']} progress={f['progress']} admitted={f['admitted']} {f['on_stop']} {f['refusal']}"
+        if len(drawn) != 1: errs[7].append(f"{where}: drawn {len(drawn)} times"); continue
+        _, o, started, sent, prog, stop, result = drawn[0]
+        if o != f["outcome"] or o not in SC.WRITE_OUTCOMES: errs[7].append(f"{where}: drawn {o}")
+        if started != ("sheet" if test_4513(t, f["scope"], None, f["surface"]) else "one_step"):
+            errs[7].append(f"{where}: started {started}, CC 4.5.13 at the press gives otherwise")
+        if sent != tuple(sorted(sends.items())): errs[7].append(f"{where}: sends {sent}, not what the press drew")
+        if o == "pending":
+            if prog != f["progress"]: errs[7].append(f"{where}: progress {prog}, the node answered {f['progress']}")
+            want = (f["on_stop"], f["admitted"]) if f["admitted"] else ("nothing",)
+            if stop != ("stop", "one_step", want): errs[7].append(f"{where}: Stop drawn {stop}")
+            if result is not None: errs[7].append(f"{where}: a result while pending")
+        else:
+            if stop is not None: errs[7].append(f"{where}: a Stop after the write ended")
+            if prog is not None: errs[7].append(f"{where}: progress after the write ended")
+            want = ("no_answer",) if o == "failed" else (("refused", f["refusal"]) if f["refusal"] else ("admitted", f["admitted"]))
+            if result != want: errs[7].append(f"{where}: result {result}, the outcome gives {want}")
+    return n
+
+
 def run(breaks=None, limit=None):
     """The property suites with the breaks in `breaks` switched on; returns (counts, errs)."""
     SC.MUT.clear(); SC.MUT.update(breaks or ())
-    errs = {p: [] for p in range(1, 7)}
-    counts = {"story": run_story(errs),
+    errs = {p: [] for p in range(1, 8)}
+    counts = {"flights": run_flights(errs), "story": run_story(errs),
               "grid": run_grid(errs, families=list(SC.FAMILIES_FOR_BREAKS) if breaks else None),
               "worlds": run_worlds(errs, limit=limit)}
     SC.MUT.clear()
@@ -234,7 +307,7 @@ def main():
     counts, errs = run()
     rows = []
     breach = sum(len(v) for v in errs.values())
-    for p in range(1, 7):
+    for p in range(1, 8):
         for e in errs[p][:5]: print(f"  property {p} breached: {e}")
     for b, p in sorted(BREAKS.items()):
         _, e = run({b}, limit=BREAK_WORLDS)
@@ -243,12 +316,12 @@ def main():
     out = ["property\tbreak\tverdict"] + [f"{p}\t{b}\t{v}" for p, b, v, _ in sorted(rows)]
     stated = sorted(f"{r['family']} {t['verb']}" for r in SC.TR["rows"] for t in r["transitions"]
                     if t["undo"].get("stated") and t["undo"]["via"] not in {u["verb"] for u in r["transitions"]})
-    out += [f"#\tstory steps\t{counts['story']}", f"#\tgrid views\t{counts['grid']}", f"#\tgenerated worlds\t{counts['worlds']}",
+    out += [f"#\tstory steps\t{counts['story']}", f"#\tgrid views\t{counts['grid']}", f"#\tgenerated worlds\t{counts['worlds']}", f"#\twrites in flight\t{counts['flights']}",
             f"#\tbreaches\t{breach}",
             f"#\tways back the text states that no transition of the table offers (not drawable)\t{len(stated)}"]
     text = "\n".join(out) + "\n"
     print(f"screen: {counts['story']} story steps, {counts['grid']} grid views, {counts['worlds']} generated worlds x "
-          f"{len(VIEWERS)} viewers; breaches {breach}")
+          f"{len(VIEWERS)} viewers, {counts['flights']} writes in flight; breaches {breach}")
     for p, b, v, n in sorted(rows):
         print(f"  property {p}: break {b:22s} {v} ({n} views)")
     print(f"  measured: {len(stated)} transitions have a way back the text states (CC 2.4.1.1) and no transition of the "
@@ -266,7 +339,7 @@ def main():
 
 
 BREAK_WORLDS = 120
-SC.FAMILIES_FOR_BREAKS = FAMILIES + tuple(f for f, _ in SLOTS)
+SC.FAMILIES_FOR_BREAKS = FAMILIES + tuple(dict.fromkeys(f for f, *_ in SLOTS)) + ("membership:{stage}",)
 
 if __name__ == "__main__":
     sys.exit(main())
