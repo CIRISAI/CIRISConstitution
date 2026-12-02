@@ -6,7 +6,7 @@
    "invariants_sha256": "7373b91f540c9eebcc322bbbc3c14cbde4f5c3a1e565714b7acf2cd885399189",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "e77dc8c984fb34af270b159264433fcb5d53cc10b4481e3586545b0fd9623f4f",
+   "claims_sha256": "d0f8b192fe9fed5a639c2efc123e9c50b866418e639ade3b1789a14cddbfa9fb",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "d20cdff289c147adbbf06bf4301164efbc3133192560166c8a23822f9a9197c3"
+  "chain_sha256": "245376a6bb7375e61b51b855c4a3c96976ca9f770b74d29ee19499200ef240c8"
  },
  "chain": [
   {
@@ -649,11 +649,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -1792,11 +1788,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -7034,11 +7026,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -7218,11 +7206,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -14076,11 +14060,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -14588,12 +14568,11 @@
     {
      "claim_id": "CLM-consent-grant-shape",
      "cc_ref": "3.3.7",
-     "status": "staged",
+     "status": "normative",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISServer#326"
+       "kind": "normative-only"
       }
      ]
     },
@@ -14751,12 +14730,11 @@
     {
      "claim_id": "CLM-consent-grant-shape",
      "cc_ref": "3.3.7",
-     "status": "staged",
+     "status": "normative",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISServer#326"
+       "kind": "normative-only"
       }
      ]
     },
@@ -15042,11 +15020,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     }
@@ -17755,11 +17729,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -28661,11 +28631,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -39745,12 +39711,11 @@
     {
      "claim_id": "CLM-consent-grant-shape",
      "cc_ref": "3.3.7",
-     "status": "staged",
+     "status": "normative",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISServer#326"
+       "kind": "normative-only"
       }
      ]
     },
@@ -41842,11 +41807,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     }
@@ -42116,11 +42077,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     }
@@ -51448,7 +51405,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -51482,10 +51439,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -51526,7 +51479,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -51560,10 +51513,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -51604,7 +51553,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -51638,10 +51587,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -51682,7 +51627,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -51716,10 +51661,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -52333,7 +52274,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
+       "ticket": "CIRISServer#930"
       }
      ]
     },
@@ -54256,7 +54197,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -54290,10 +54231,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -54334,7 +54271,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -54368,10 +54305,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -55494,10 +55427,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -55551,10 +55480,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -55608,10 +55533,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -55665,10 +55586,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -55703,10 +55620,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -55741,10 +55654,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
