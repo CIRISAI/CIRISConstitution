@@ -2592,3 +2592,16 @@ Text questions the models raised, to read and rule:
 - State whether a decline cites the decliner's own ballot, and that a voter who declines stays a voter; model it.
 - State how a second election stands after a recall (head named, or the id alone).
 - At the roll: Server and clients offer no election, recall or opening; a room that loses its last duty holder stays locked until this lands.
+
+## MLS readings from Edge's design pass (2026-12-02, for the tag after pre12)
+
+- CC 5.3.3.5: the binding's `epoch` and "the room's MLS group" are the call group's; a call group may exist with no chat group.
+- Name `group` (bstr 32) on `mls:commit`; absence reads as the chat group; mismatch with the message's group id is malformed.
+- Name `kem_xwing_pubkey` (bstr 1216) on `mls:key_package` for a joiner outside a private room; the Welcome is sealed to it.
+- State the leaf credential: RFC 9420 `basic`, identity the presented vouch statement with one disclosure; state the size bound that follows (about 130 leaves in one statement).
+- State which DeriveKeyPair the tree uses (revision 11's), with a known answer.
+- External commit: write a family for GroupInfo or strike the words in CC 5.1. Rejoin by rollback and by a member's re-add.
+- A joiner's one-entry vouch is placed as its acceptance and KeyPackage are.
+- Call groups: Adds spend room-scope KeyPackages; `refs.head` is the room's roster head; record the call id encoding (32 bytes, hex in the public-room body).
+- Removal window: the previous epoch's key is allowed for T from the removal's first-held instant, then refused until a standing Commit realises it.
+- Part 8 open-items list: remove the Welcome line and the KEM-revision line, both closed by the text.
