@@ -1,0 +1,34 @@
+# spec	configuration	expected (closes, or the property TLC must report violated)	states generated	distinct states	depth	result
+RootPlacement	RootPlacement_all	closes	53249	8192	14	closes
+RootPlacement	RootPlacement_two	closes	5121	1024	11	closes
+RootPlacement	RootPlacement_adv	closes	5121	1024	11	closes
+RootPlacement	RootPlacement_adv_heal	closes	114689	16384	15	closes
+RootPlacement	RootPlacement_adv_content_invalid	closes	5121	1024	11	closes
+RootPlacement	RootPlacement_row	closes	53249	8192	14	closes
+RootPlacement	RootPlacement_ratchet	closes	524289	65536	17	closes
+RootPlacement	RootPlacement_first	closes	524289	65536	17	closes
+RootPlacement	RootPlacement_strict	closes	524289	65536	17	closes
+RootPlacement	RootPlacement_HealthStays_any	Inv_HealthStays	515101	64855	14	Inv_HealthStays violated, as required
+RootPlacement	RootPlacement_NoNewUnplaced_any	Inv_NoNewUnplaced	522358	65407	15	Inv_NoNewUnplaced violated, as required
+RootPlacement	RootPlacement_HealthStays_first	Inv_HealthStays	515028	64852	14	Inv_HealthStays violated, as required
+RootPlacement	RootPlacement_W_Healthy	W_Healthy	53085	8181	13	W_Healthy violated, as required
+RootPlacement	RootPlacement_W_HealthyAbsent	W_Healthy	24577	4096	13	W_Healthy violated, as required
+RootPlacement	RootPlacement_W_Healthy_row	W_Healthy	53249	8192	14	W_Healthy violated, as required
+RootPlacement	RootPlacement_W_HealthyAbsent_row	closes	24577	4096	13	closes
+RootPlacement	RootPlacement_W_Healthy_first	W_Healthy	491533	62954	13	W_Healthy violated, as required
+RootPlacement	RootPlacement_W_Healthy_strict	W_Healthy	493254	63035	13	W_Healthy violated, as required
+RootPlacement	RootPlacement_W_SilentInForce	W_SilentInForce	2302	512	10	W_SilentInForce violated, as required
+RootPlacement	RootPlacement_W_SilentInForce_first	W_SilentInForce	2303	512	10	W_SilentInForce violated, as required
+RootPlacement	RootPlacement_W_SilentInForce_strict	closes	2305	512	10	closes
+RootPlacement	RootPlacement_W_Undo	W_Undo	515114	64858	14	W_Undo violated, as required
+RootPlacement	RootPlacement_W_Undo_first	W_Undo	515088	64853	14	W_Undo violated, as required
+RootPlacement	RootPlacement_W_Undo_strict	closes	524289	65536	17	closes
+RootPlacement	RootPlacement_refuse_wait	Inv_OrderFree	78	33	6	Inv_OrderFree violated, as required
+RootPlacement	RootPlacement_no_sentence	Inv_RootReads	80	32	6	Inv_RootReads violated, as required
+RootPlacement	RootPlacement_any_held	Inv_NoBorrowedPlacement	20	19	3	Inv_NoBorrowedPlacement violated, as required
+RootPlacement	RootPlacement_in_force_only	Inv_PastStillReads	53677	8320	14	Inv_PastStillReads violated, as required
+RootPlacement	RootPlacement_refuse_unnamed	Inv_OrderFree	522308	65404	15	Inv_OrderFree violated, as required
+RootPlacement	RootPlacement_wide_door	Inv_NoWiderDoor	3874	872	8	Inv_NoWiderDoor violated, as required
+RootPlacement	RootPlacement_recite_retires	Inv_NoSpend	20	20	3	Inv_NoSpend violated, as required
+RootPlacement	RootPlacement_place_by_held	Inv_TwoRecords	9515	2311	7	Inv_TwoRecords violated, as required
+RootPlacement	RootPlacement_reading_superseded_void	Inv_RootReads	9101	2251	7	Inv_RootReads violated, as required
