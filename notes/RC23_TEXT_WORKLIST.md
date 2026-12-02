@@ -2543,3 +2543,8 @@ Text questions the models raised, to read and rule:
 - The viewer's reveal is NOT `consent:state:granted` with `view` ("It is no `consent:state:*` row"). pre12 registers `view_consent:{class}` (wire `view_consent:reported:v1`): self-report, author = sub = viewer, item under `refs.also.cites`, placed where the item is placed.
 - Welcome: no inner signature; HPKE info CDE(["CEG-mls-welcome/2", group_id, joiner]), aad the cited Commit's row id; `message` = CDE([enc, ct]); `mls_welcome_unopened` kind concludes_nothing. X-Wing revision: Verify implements 11; Edge to run the -11 vectors through libcrux `XWingKemDraft06`; the onion identifier's `06` is a name if they match.
 - Method note for me: four rulings today were wrong because I answered before reading the governing section to its end (stance fold, consent:scope, peer de-admission, carried vote / reveal row). Read the section whole first.
+
+## After pre12 (2026-12-02)
+- CC 2.6.1.13: no refusal name is registered for a row, wrap or reference under a suite not in force or not implemented ("It refuses it"). Name it (one name, detail by kind), and settle whether it is a wait (the reader "MAY pull the rows it refused again after upgrading") or Invalid. Verify's view asked.
+- formal/root_placement: extend to a second bundle that also adds `suites` (stated as the defaults: signature [-70100], key_exchange the two wrap strings of CC 3.3.2 and CC 2.6.1.11, digest [-16]).
+- Placement: Verify 23.12 makes CC 2.1 the door's check on every row and composer (present, one of seven, paired). No placement-cell refusal exists; cells stay producer guidance.
