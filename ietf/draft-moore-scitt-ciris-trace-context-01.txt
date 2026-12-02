@@ -4,8 +4,8 @@
 
 Supply Chain Integrity, Transparency, and Trust                 E. Moore
 Internet-Draft                                                 CIRIS L3C
-Intended status: Informational                           1 December 2026
-Expires: 4 June 2027
+Intended status: Informational                           2 December 2026
+Expires: 5 June 2027
 
 
    Context Manifests: Prompt Context Provenance for AI Agent Decision
@@ -53,7 +53,7 @@ About This Document
 
 
 
-Moore                      Expires 4 June 2027                  [Page 1]
+Moore                      Expires 5 June 2027                  [Page 1]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -73,7 +73,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 4 June 2027.
+   This Internet-Draft will expire on 5 June 2027.
 
 Copyright Notice
 
@@ -109,7 +109,7 @@ Table of Contents
 
 
 
-Moore                      Expires 4 June 2027                  [Page 2]
+Moore                      Expires 5 June 2027                  [Page 2]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -131,7 +131,7 @@ Internet-Draft              Context Manifests              December 2026
        10.2.1.  The LLM_CALL Member  . . . . . . . . . . . . . . . .  29
        10.2.2.  In a Signed Trace  . . . . . . . . . . . . . . . . .  30
        10.2.3.  As a CEG Trace Row . . . . . . . . . . . . . . . . .  31
-   11. Relationship to Other Work  . . . . . . . . . . . . . . . . .  31
+   11. Relationship to Other Work  . . . . . . . . . . . . . . . . .  32
      11.1.  Relationship to the AUDIT Charter  . . . . . . . . . . .  33
    12. Use by Other Agents . . . . . . . . . . . . . . . . . . . . .  34
    13. Implementation Status . . . . . . . . . . . . . . . . . . . .  35
@@ -165,7 +165,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                  [Page 3]
+Moore                      Expires 5 June 2027                  [Page 3]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -221,7 +221,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                  [Page 4]
+Moore                      Expires 5 June 2027                  [Page 4]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -277,7 +277,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                  [Page 5]
+Moore                      Expires 5 June 2027                  [Page 5]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -333,7 +333,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                  [Page 6]
+Moore                      Expires 5 June 2027                  [Page 6]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -389,7 +389,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                  [Page 7]
+Moore                      Expires 5 June 2027                  [Page 7]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -445,7 +445,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                  [Page 8]
+Moore                      Expires 5 June 2027                  [Page 8]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -501,7 +501,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                  [Page 9]
+Moore                      Expires 5 June 2027                  [Page 9]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -557,7 +557,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 10]
+Moore                      Expires 5 June 2027                 [Page 10]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -613,7 +613,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 11]
+Moore                      Expires 5 June 2027                 [Page 11]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -669,7 +669,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 12]
+Moore                      Expires 5 June 2027                 [Page 12]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -725,7 +725,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 13]
+Moore                      Expires 5 June 2027                 [Page 13]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -781,7 +781,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 14]
+Moore                      Expires 5 June 2027                 [Page 14]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -837,7 +837,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 15]
+Moore                      Expires 5 June 2027                 [Page 15]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -893,7 +893,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 16]
+Moore                      Expires 5 June 2027                 [Page 16]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -925,7 +925,8 @@ Internet-Draft              Context Manifests              December 2026
       |                | truncated, normalized, redacted, coalesced |
       +----------------+--------------------------------------------+
       | draft_relation | none, responds_to, quotes; with            |
-      |                | quote_share 0, <10%, 10-50%, >50%          |
+      |                | quote_share 0, <10%, 10-50%, >50% (in a    |
+      |                | signed trace 0, lt10, 10to50, gt50)        |
       +----------------+--------------------------------------------+
       | size           | short (at most 200 characters), medium (at |
       |                | most 1000), long                           |
@@ -942,21 +943,17 @@ Internet-Draft              Context Manifests              December 2026
    refused; a rule is advisory_unsigned, awaiting_signature or refused;
    a tool output is success or failure; history is prior.
 
+   The author_role values other than unauthenticated are the reference
+   agent's user roles, in order of increasing privilege: OBSERVER,
+   ADMIN, AUTHORITY (the role that answers escalations and gives
 
 
 
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 17]
+Moore                      Expires 5 June 2027                 [Page 17]
 
 Internet-Draft              Context Manifests              December 2026
 
 
-   The author_role values other than unauthenticated are the reference
-   agent's user roles, in order of increasing privilege: OBSERVER,
-   ADMIN, AUTHORITY (the role that answers escalations and gives
    guidance, held by a WA) and SYSTEM_ADMIN.  Another deployment gives
    the one of these that matches its author's verified role, or
    unauthenticated.
@@ -965,11 +962,11 @@ Internet-Draft              Context Manifests              December 2026
    (after whitespace collapsing and case folding) that the draft
    repeats.  It is computed deterministically and never by a model.  The
    stub line in the prompt and the stub of an unsigned manifest carry
-   one of the four values.  A signed trace carries a stub member as a
-   token of the trace's egress schema (Section 10.2.2), and <, > and %
-   are not token characters.  In a signed trace a quote_share other than
-   0 is therefore dropped and marked dropped_wrong_type, and the stub
-   lacks the member.
+   one of the four values 0, <10%, 10-50% and >50%.  A signed trace
+   carries a stub member as a token of the trace's egress schema
+   (Section 10.2.2), and <, > and % are not token characters.  A signed
+   trace therefore carries the same four shares as 0, lt10, 10to50 and
+   gt50.
 
    Every field value comes from the engine's state or from a
    deterministic function of the bytes.  No field carries text of the
@@ -1005,7 +1002,10 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 18]
+
+
+
+Moore                      Expires 5 June 2027                 [Page 18]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1061,7 +1061,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 19]
+Moore                      Expires 5 June 2027                 [Page 19]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1117,7 +1117,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 20]
+Moore                      Expires 5 June 2027                 [Page 20]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1144,7 +1144,8 @@ Internet-Draft              Context Manifests              December 2026
      ? "transforms": [* "sanitized" / "truncated" / "normalized" /
                         "redacted" / "coalesced"],  ; may be absent
      "draft_relation": "none" / "responds_to" / "quotes",
-     ? "quote_share": "0" / "<10%" / "10-50%" / ">50%",
+     ? "quote_share": "0" / "lt10" / "10to50" / "gt50" /  ; signed
+                      "<10%" / "10-50%" / ">50%",         ; unsigned
      "size": "short" / "medium" / "long",
      "position": tstr .regexp "current|prior_[0-9]{1,4}",
      "digest": bstr .size 6 / tstr .regexp "[0-9a-f]{12}",
@@ -1172,8 +1173,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-
-Moore                      Expires 4 June 2027                 [Page 21]
+Moore                      Expires 5 June 2027                 [Page 21]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1229,7 +1229,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 22]
+Moore                      Expires 5 June 2027                 [Page 22]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1285,7 +1285,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 23]
+Moore                      Expires 5 June 2027                 [Page 23]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1341,7 +1341,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 24]
+Moore                      Expires 5 June 2027                 [Page 24]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1397,7 +1397,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 25]
+Moore                      Expires 5 June 2027                 [Page 25]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1453,7 +1453,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 26]
+Moore                      Expires 5 June 2027                 [Page 26]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1509,7 +1509,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 27]
+Moore                      Expires 5 June 2027                 [Page 27]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1565,7 +1565,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 28]
+Moore                      Expires 5 June 2027                 [Page 28]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1621,7 +1621,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 29]
+Moore                      Expires 5 June 2027                 [Page 29]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1641,7 +1641,7 @@ Internet-Draft              Context Manifests              December 2026
 
    In a signed trace the manifest is a member of the LLM_CALL event's
    data, so the trace's rules for data apply to it.  This is the signed
-   form; it differs from the unsigned form in three ways.
+   form; it differs from the unsigned form in four ways.
 
    *Filtered to the schema.* Before signing, the emitter filters each
    event's data through the per-level egress schema of
@@ -1677,13 +1677,17 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 30]
+Moore                      Expires 5 June 2027                 [Page 30]
 
 Internet-Draft              Context Manifests              December 2026
 
 
    *Pseudonymous subjects.* subject_id_form is always present, with the
    values of Section 10.2.1.
+
+   *Token-named quote shares.* A stub's quote_share is given as 0, lt10,
+   10to50 or gt50, the token names of 0, <10%, 10-50% and >50%
+   (Section 5).
 
 10.2.3.  As a CEG Trace Row
 
@@ -1725,18 +1729,20 @@ Internet-Draft              Context Manifests              December 2026
    admission are those of [I-D.moore-scitt-ciris-ceg]; this document
    repeats none of them.
 
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 31]
+
+Internet-Draft              Context Manifests              December 2026
+
+
 11.  Relationship to Other Work
 
    Several individual Internet-Drafts record agent actions in SCITT-
    style statements.  Measured against the five properties of the
    Introduction:
-
-
-
-Moore                      Expires 4 June 2027                 [Page 31]
-
-Internet-Draft              Context Manifests              December 2026
-
 
    *  [I-D.thaha-scitt-agent-execution-evidence] digests the request and
       response octets at each model call, which this document's
@@ -1783,13 +1789,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 32]
+Moore                      Expires 5 June 2027                 [Page 32]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1845,7 +1845,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 33]
+Moore                      Expires 5 June 2027                 [Page 33]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1901,7 +1901,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 34]
+Moore                      Expires 5 June 2027                 [Page 34]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1948,7 +1948,7 @@ Internet-Draft              Context Manifests              December 2026
    here does not imply endorsement.
 
    CIRISAgent:  [CIRISAGENT], CIRIS L3C, AGPL-3.0.  The emitting
-      implementation is release v2.24.2-stable (commit b173f09).  The
+      implementation is release v2.24.3-stable (commit e691468).  The
       assembler, the policy file ciris_engine/data/context_policy.yaml,
       the runtime guard with the required-row rule of Section 4.1,
       ablation stubs, the per-call manifest with its facts, and the
@@ -1957,7 +1957,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 35]
+Moore                      Expires 5 June 2027                 [Page 35]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -1970,12 +1970,9 @@ Internet-Draft              Context Manifests              December 2026
       lowers a configured full_traces level to detailed, with a warning,
       because its node does not scrub full traces; its signed traces are
       therefore detailed, and their subject_id_form is hmac_sha256_16 or
-      withheld, never raw.  At this release one of several trace sinks
-      of one process can state withheld for its whole run while the key
-      is readable.  The stub's quote_share is a token of the egress
-      schema, so in a signed trace at this release a value other than 0
-      is dropped with a dropped_wrong_type mark and the stub lacks the
-      member (Section 5).  In JSON mode the provider library appends its
+      withheld, never raw.  Its signed traces give a stub's quote_share
+      by its token name, and its reasoning stream gives the prompt's
+      form (Section 5).  In JSON mode the provider library appends its
       schema text to the first system message and merges consecutive
       system messages into one.  For a stage that sends two system
       messages, the result is not a pure addition to the messages, so
@@ -2007,21 +2004,19 @@ Internet-Draft              Context Manifests              December 2026
    control) is what turns that account into evidence.  Without it, a
    compromised agent can emit a consistent but false manifest.
 
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 36]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    *Ablation is a stated limit, not a guarantee.* Residuals are
    untrusted text sent to ablated stages by design.  The leak check is a
    substring search over normalized text: paraphrase, translation or
    encoding defeats it.  It detects copying, not influence.
+
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 36]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    *Stubs leak properties.* A stub reveals the kind, size bucket, author
    role and disposition of withheld text, and its quote share reveals
@@ -2069,7 +2064,12 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 37]
+
+
+
+
+
+Moore                      Expires 5 June 2027                 [Page 37]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -2125,7 +2125,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 38]
+Moore                      Expires 5 June 2027                 [Page 38]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -2181,7 +2181,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 39]
+Moore                      Expires 5 June 2027                 [Page 39]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -2237,7 +2237,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 40]
+Moore                      Expires 5 June 2027                 [Page 40]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -2293,7 +2293,7 @@ Appendix A.  Measured Motivation
 
 
 
-Moore                      Expires 4 June 2027                 [Page 41]
+Moore                      Expires 5 June 2027                 [Page 41]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -2334,11 +2334,11 @@ Appendix B.  Example
    rest is constructed.  The run predates the facts, subject_id_form and
    locale members: facts is given as the run's scenario has it (no rule
    in force), and truncated and locale_basis at their defaults.  The
-   empty arrays and the stub's quote_share (<10% in the run) are absent,
-   as the signed form removes them.  The sender's identifier is the
-   pseudonym 0123456789abcdef, an obviously constructed value: the
-   pseudonym of the run's identifier under an agent's secret is not
-   known.
+   empty arrays are absent, as the signed form removes them.  The stub's
+   quote_share, <10% in the run, is given by its token name lt10.  The
+   sender's identifier is the pseudonym 0123456789abcdef, an obviously
+   constructed value: the pseudonym of the run's identifier under an
+   agent's secret is not known.
 
    {
     "call_id": "692f06ff7cdbc46a8bd9963e93b02cf9",
@@ -2349,7 +2349,7 @@ Appendix B.  Example
 
 
 
-Moore                      Expires 4 June 2027                 [Page 42]
+Moore                      Expires 5 June 2027                 [Page 42]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -2395,7 +2395,7 @@ Internet-Draft              Context Manifests              December 2026
        "kind": "request", "source": "user_input", "trust": "untrusted",
        "author_role": "OBSERVER", "authority": "none",
        "scope": "this_turn", "disposition": "open",
-       "draft_relation": "quotes",
+       "draft_relation": "quotes", "quote_share": "lt10",
        "size": "medium", "position": "current", "digest": "3521ef40909a"
       },
       "withheld_sha256":
@@ -2405,7 +2405,7 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 43]
+Moore                      Expires 5 June 2027                 [Page 43]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -2429,13 +2429,13 @@ Internet-Draft              Context Manifests              December 2026
    Reading it: the judge received the draft in full (a residual) and, in
    place of the request, a stub saying that an observer's request
    exists, open, of medium size and carrying no authority, that the
-   draft quotes it, and that its digest begins 3521ef40909a.  The span
-   [11, 236) of message 3 holds the stub line, whose own digest is
-   sha256.  The stub line in the prompt also carried the quote share
-   <10%, which the signed form drops (Section 5). sent_messages_match is
-   true: the bus sent exactly these messages.  No guard_violations
-   member appears: the call had none.  No fact holds, so no rule is
-   required at the judge.
+   draft quotes under a tenth of it, and that its digest begins
+   3521ef40909a.  The span [11, 236) of message 3 holds the stub line,
+   whose own digest is sha256.  The stub line in the prompt gave that
+   share as <10%; the signed form gives it as lt10 (Section 5).
+   sent_messages_match is true: the bus sent exactly these messages.  No
+   guard_violations member appears: the call had none.  No fact holds,
+   so no rule is required at the judge.
 
 Changes since draft-moore-scitt-ciris-trace-context-00
 
@@ -2461,7 +2461,7 @@ Changes since draft-moore-scitt-ciris-trace-context-00
 
 
 
-Moore                      Expires 4 June 2027                 [Page 44]
+Moore                      Expires 5 June 2027                 [Page 44]
 
 Internet-Draft              Context Manifests              December 2026
 
@@ -2495,10 +2495,14 @@ Internet-Draft              Context Manifests              December 2026
 
    *  A section on the signed form (Section 10.2.2) states the egress
       bounds, the removal of empty values with an absent array read as
-      empty, and the dropping of a quote_share other than 0; the CDDL
+      empty, and a stub's quote_share given by its token name; the CDDL
       accepts each.
 
    *  The CDDL accepts a digest as hexadecimal text in the JSON form.
+
+   *  The CDDL's quote_share accepts lt10, 10to50 and gt50, the names a
+      signed trace gives the shares <10%, 10-50% and >50%; the unsigned
+      form keeps <10%, 10-50% and >50%.
 
    *  The untrusted_bytes check and check V4 mask verified subject
       identifiers before probing.
@@ -2506,21 +2510,20 @@ Internet-Draft              Context Manifests              December 2026
    *  The reference implementation's digests are stated as ciris-json-1,
       with no messages_digest_form.
 
-   *  Implementation Status names CIRISAgent v2.24.2-stable as the
+   *  Implementation Status names CIRISAgent v2.24.3-stable as the
       emitter, and states what the RATCHET harness checks and does not.
 
-   *  The example is a constructed manifest in the signed form, and
-      validates against the CDDL.
 
 
 
 
-
-
-Moore                      Expires 4 June 2027                 [Page 45]
+Moore                      Expires 5 June 2027                 [Page 45]
 
 Internet-Draft              Context Manifests              December 2026
 
+
+   *  The example is a constructed manifest in the signed form, and
+      validates against the CDDL.
 
 Acknowledgments
 
@@ -2570,7 +2573,4 @@ Author's Address
 
 
 
-
-
-
-Moore                      Expires 4 June 2027                 [Page 46]
+Moore                      Expires 5 June 2027                 [Page 46]

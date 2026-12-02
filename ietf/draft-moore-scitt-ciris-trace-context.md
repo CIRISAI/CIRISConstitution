@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-trace-context-latest
 number:
-date: 2026-12-01
+date: 2026-12-02
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -678,7 +678,7 @@ A stub's fields are drawn only from this closed set; a policy's
 | `scope` | `this_turn`, `this_task`, `standing` |
 | `disposition` | the engine's state for it, per kind (below) |
 | `transforms` | engine operations applied: `sanitized`, `truncated`, `normalized`, `redacted`, `coalesced` |
-| `draft_relation` | `none`, `responds_to`, `quotes`; with `quote_share` `0`, `<10%`, `10-50%`, `>50%` |
+| `draft_relation` | `none`, `responds_to`, `quotes`; with `quote_share` `0`, `<10%`, `10-50%`, `>50%` (in a signed trace `0`, `lt10`, `10to50`, `gt50`) |
 | `size` | `short` (at most 200 characters), `medium` (at most 1000), `long` |
 | `position` | `current` or `prior_<n>` |
 | `digest` | the first 12 hexadecimal digits of SHA-256 of the withheld bytes |
@@ -699,11 +699,11 @@ the one of these that matches its author's verified role, or
 (after whitespace collapsing and case folding) that the draft repeats.
 It is computed deterministically and never by a model.  The stub line
 in the prompt and the stub of an unsigned manifest carry one of the
-four values.  A signed trace carries a stub member as a token of the
-trace's egress schema ({{signed-form}}), and `<`, `>` and `%` are not
-token characters.  In a signed trace a `quote_share` other than `0`
-is therefore dropped and marked `dropped_wrong_type`, and the stub
-lacks the member.
+four values `0`, `<10%`, `10-50%` and `>50%`.  A signed trace carries a
+stub member as a token of the trace's egress schema ({{signed-form}}),
+and `<`, `>` and `%` are not token characters.  A signed trace
+therefore carries the same four shares as `0`, `lt10`, `10to50` and
+`gt50`.
 
 Every field value comes from the engine's state or from a deterministic
 function of the bytes.  No field carries text of the withheld segment,
@@ -853,7 +853,8 @@ stub = {
   ? "transforms": [* "sanitized" / "truncated" / "normalized" /
                      "redacted" / "coalesced"],  ; may be absent
   "draft_relation": "none" / "responds_to" / "quotes",
-  ? "quote_share": "0" / "<10%" / "10-50%" / ">50%",
+  ? "quote_share": "0" / "lt10" / "10to50" / "gt50" /  ; signed
+                   "<10%" / "10-50%" / ">50%",         ; unsigned
   "size": "short" / "medium" / "long",
   "position": tstr .regexp "current|prior_[0-9]{1,4}",
   "digest": bstr .size 6 / tstr .regexp "[0-9a-f]{12}",
@@ -1196,7 +1197,7 @@ of {{verify}} can run from the trace alone.
 
 In a signed trace the manifest is a member of the LLM_CALL event's
 `data`, so the trace's rules for `data` apply to it.  This is the
-signed form; it differs from the unsigned form in three ways.
+signed form; it differs from the unsigned form in four ways.
 
 **Filtered to the schema.**  Before signing, the emitter filters each
 event's `data` through the per-level egress schema of
@@ -1232,6 +1233,10 @@ manifest that records `facts` carries all four.
 
 **Pseudonymous subjects.**  `subject_id_form` is always present, with
 the values of {{llm-call}}.
+
+**Token-named quote shares.**  A stub's `quote_share` is given as `0`,
+`lt10`, `10to50` or `gt50`, the token names of `0`, `<10%`, `10-50%`
+and `>50%` ({{stubs}}).
 
 ### As a CEG Trace Row {#ceg-row}
 
@@ -1416,7 +1421,7 @@ does not imply endorsement.
 
 CIRISAgent:
 : {{CIRISAGENT}}, CIRIS L3C, AGPL-3.0.  The emitting implementation is
-  release v2.24.2-stable (commit b173f09).  The assembler, the policy
+  release v2.24.3-stable (commit e691468).  The assembler, the policy
   file `ciris_engine/data/context_policy.yaml`, the runtime guard with
   the required-row rule of {{predicates}}, ablation stubs, the per-call
   manifest with its `facts`, and the locale record of {{locale}} are in
@@ -1430,12 +1435,9 @@ CIRISAgent:
   `full_traces` level to `detailed`, with a warning, because its node
   does not scrub full traces; its signed traces are therefore
   `detailed`, and their `subject_id_form` is `hmac_sha256_16` or
-  `withheld`, never `raw`.  At this release one of several trace sinks
-  of one process can state `withheld` for its whole run while the key
-  is readable.  The stub's `quote_share` is a token of the
-  egress schema, so in a signed trace at this release a value other
-  than `0` is dropped with a `dropped_wrong_type` mark and the stub
-  lacks the member ({{stubs}}).  In JSON mode the provider library
+  `withheld`, never `raw`.  Its signed traces give a stub's
+  `quote_share` by its token name, and its reasoning stream gives the
+  prompt's form ({{stubs}}).  In JSON mode the provider library
   appends its schema text to the first system message and merges
   consecutive system messages into one.  For a stage that sends two
   system messages, the result is not a pure addition to the messages,
@@ -1545,8 +1547,9 @@ The identifiers, spans and digests are those the run emitted.  The
 rest is constructed.  The run predates the `facts`, `subject_id_form`
 and locale members: `facts` is given as the run's scenario has it (no
 rule in force), and `truncated` and `locale_basis` at their defaults.
-The empty arrays and the stub's `quote_share` (`<10%` in the run) are
-absent, as the signed form removes them.  The sender's identifier is
+The empty arrays are absent, as the signed form removes them.  The
+stub's `quote_share`, `<10%` in the run, is given by its token name
+`lt10`.  The sender's identifier is
 the pseudonym `0123456789abcdef`, an obviously constructed value: the
 pseudonym of the run's identifier under an agent's secret is not
 known.
@@ -1599,7 +1602,7 @@ known.
     "kind": "request", "source": "user_input", "trust": "untrusted",
     "author_role": "OBSERVER", "authority": "none",
     "scope": "this_turn", "disposition": "open",
-    "draft_relation": "quotes",
+    "draft_relation": "quotes", "quote_share": "lt10",
     "size": "medium", "position": "current", "digest": "3521ef40909a"
    },
    "withheld_sha256":
@@ -1624,10 +1627,10 @@ known.
 Reading it: the judge received the draft in full (a residual) and, in
 place of the request, a stub saying that an observer's request
 exists, open, of medium size and carrying no authority, that the
-draft quotes it, and that its digest begins `3521ef40909a`.  The span
-`[11, 236)` of message 3 holds the stub line, whose own digest is
-`sha256`.  The stub line in the prompt also carried the quote share
-`<10%`, which the signed form drops ({{stubs}}).
+draft quotes under a tenth of it, and that its digest begins
+`3521ef40909a`.  The span `[11, 236)` of message 3 holds the stub
+line, whose own digest is `sha256`.  The stub line in the prompt gave
+that share as `<10%`; the signed form gives it as `lt10` ({{stubs}}).
 `sent_messages_match` is true: the bus sent exactly these messages.
 No `guard_violations` member appears: the call had none.  No fact
 holds, so no rule is required at the judge.
@@ -1682,10 +1685,14 @@ Note to the RFC Editor: please remove this section before publication.
 
 * A section on the signed form ({{signed-form}}) states the egress
   bounds, the removal of empty values with an absent array read as
-  empty, and the dropping of a `quote_share` other than `0`; the CDDL
+  empty, and a stub's `quote_share` given by its token name; the CDDL
   accepts each.
 
 * The CDDL accepts a digest as hexadecimal text in the JSON form.
+
+* The CDDL's `quote_share` accepts `lt10`, `10to50` and `gt50`, the
+  names a signed trace gives the shares `<10%`, `10-50%` and `>50%`;
+  the unsigned form keeps `<10%`, `10-50%` and `>50%`.
 
 * The `untrusted_bytes` check and check V4 mask verified subject
   identifiers before probing.
@@ -1693,7 +1700,7 @@ Note to the RFC Editor: please remove this section before publication.
 * The reference implementation's digests are stated as
   `ciris-json-1`, with no `messages_digest_form`.
 
-* Implementation Status names CIRISAgent v2.24.2-stable as the
+* Implementation Status names CIRISAgent v2.24.3-stable as the
   emitter, and states what the RATCHET harness checks and does not.
 
 * The example is a constructed manifest in the signed form, and

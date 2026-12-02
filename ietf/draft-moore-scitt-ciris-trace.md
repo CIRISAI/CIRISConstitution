@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-trace-latest
 number:
-date: 2026-12-01
+date: 2026-12-02
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -97,20 +97,20 @@ informative:
       - org: CIRIS L3C
     target: https://github.com/CIRISAI/CIRISAgent
   FSD-TRACE:
-    title: "CIRIS Trace Wire Format Specification (FSD/TRACE_WIRE_FORMAT.md), CIRISAgent v2.24.2-stable"
+    title: "CIRIS Trace Wire Format Specification (FSD/TRACE_WIRE_FORMAT.md), CIRISAgent v2.24.3-stable"
     author:
       - org: CIRIS L3C
-    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.2-stable/FSD/TRACE_WIRE_FORMAT.md
+    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.3-stable/FSD/TRACE_WIRE_FORMAT.md
   EGRESS-SCHEMA:
-    title: "Per-level trace egress schema (ciris_adapters/ciris_accord_metrics/egress_schema.py), CIRISAgent v2.24.2-stable"
+    title: "Per-level trace egress schema (ciris_adapters/ciris_accord_metrics/egress_schema.py), CIRISAgent v2.24.3-stable"
     author:
       - org: CIRIS L3C
-    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.2-stable/ciris_adapters/ciris_accord_metrics/egress_schema.py
+    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.3-stable/ciris_adapters/ciris_accord_metrics/egress_schema.py
   TRACE-SCHEMA-JSON:
-    title: "CIRIS Reasoning Trace v3.1.1 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v3_1_1.json), CIRISAgent v2.24.2-stable"
+    title: "CIRIS Reasoning Trace v3.1.1 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v3_1_1.json), CIRISAgent v2.24.3-stable"
     author:
       - org: CIRIS L3C
-    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.2-stable/ciris_adapters/ciris_accord_metrics/schemas/trace_format_v3_1_1.json
+    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.3-stable/ciris_adapters/ciris_accord_metrics/schemas/trace_format_v3_1_1.json
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
     author:
@@ -193,7 +193,7 @@ This document is one of three:
 The normative content of this document mirrors the agent's wire
 contract {{FSD-TRACE}}, its JSON Schema {{TRACE-SCHEMA-JSON}}, the
 per-level egress schema {{EGRESS-SCHEMA}} and the producing code, all
-at CIRISAgent release v2.24.2-stable (commit b173f09), and the trace
+at CIRISAgent release v2.24.3-stable (commit e691468), and the trace
 rules of the CIRIS Constitution {{CC}} (Sections 3.1.5 and 5.3.2).
 The JSON Schema at that release is the published trace format 3.1.1,
 `trace_format_v3_1_1.json`; its LLM_CALL and context-manifest
@@ -1116,7 +1116,7 @@ consumer cannot be misled about which profile it holds.
 The default level is `generic`.  The implementation lowers a
 configured `full_traces` to `detailed`, with a warning, when its node
 does not scrub personal data from full traces.  At CIRISAgent
-v2.24.2-stable the node does not, so every trace that release signs is
+v2.24.3-stable the node does not, so every trace that release signs is
 `generic` or `detailed`.
 
 The per-level field schema, which says which members each level
@@ -1723,7 +1723,7 @@ here does not imply endorsement.
 
 CIRISAgent:
 : {{CIRISAGENT}}, CIRIS L3C, AGPL-3.0.  The emitter is release
-  v2.24.2-stable (commit b173f09).  The agent subscribes to its
+  v2.24.3-stable (commit e691468).  The agent subscribes to its
   reasoning-event stream, builds each component's `data` under the
   configured trace level, filters it through its egress schema,
   derives `agent_id_hash` from its signing key (refusing a component
@@ -1740,14 +1740,14 @@ CIRISAgent:
   published per-level schema is {{TRACE-SCHEMA-JSON}}.
 
 ciris-lens-core:
-: CIRIS L3C.  The sealing library, which the agent at v2.24.2-stable
+: CIRIS L3C.  The sealing library, which the agent at v2.24.3-stable
   loads from the CIRIS server package.  The agent's sources name it as
   the owner of partial-trace assembly, `attempt_index`, the seal on
   `ACTION_RESULT`, `trace_id`, the stamping of the
   `deployment_profile` the agent passes it, the consent gate, the
   canonical bytes, the Ed25519 and ML-DSA-65 signatures with their key
   members, the orphan sweep and handing sealed traces to storage.  The
-  agent at v2.24.2-stable removes no empty values itself: its filter
+  agent at v2.24.3-stable removes no empty values itself: its filter
   keeps nulls and empty lists, and the removal of {{strip}} is done by
   this library when it seals.  It copies into the trace the
   `trace_schema_version` the agent passes it, which is `3.0.0` at that
@@ -1772,7 +1772,7 @@ and carried as an earlier-form JSON CEG row of dimension
 No implementation emits the CBOR row of {{I-D.moore-scitt-ciris-ceg}}
 for a trace or the envelope's `run_kind` member.  The
 `context_manifest` member, the per-component `run_kind` and the
-`egress_alterations` marks are emitted by CIRISAgent v2.24.2-stable;
+`egress_alterations` marks are emitted by CIRISAgent v2.24.3-stable;
 no trace carrying them is published.
 No second, independent implementation of the emitter or the verifier
 exists.
@@ -2258,7 +2258,7 @@ Note to the RFC Editor: please remove this section before publication.
   agent's trace sequence, and how it would map onto the
   `runtime_record_log` artifact of {{I-D.laurie-scitt-tmif-profile}}.
 
-* The sources are CIRISAgent v2.24.2-stable and its published schema,
+* The sources are CIRISAgent v2.24.3-stable and its published schema,
   trace format 3.1.1, which adds the context manifest's `facts`; the
   stamped `trace_schema_version` stays `3.0.0` and this document fixes
   no value.
@@ -2283,9 +2283,9 @@ Note to the RFC Editor: please remove this section before publication.
   is read from the trace.
 
 * A configured `full_traces` level is stated as lowered to `detailed`
-  at v2.24.2-stable, and the `withheld` subject form is named.
+  at v2.24.3-stable, and the `withheld` subject form is named.
 
-* Implementation Status names CIRISAgent v2.24.2-stable as the
+* Implementation Status names CIRISAgent v2.24.3-stable as the
   emitter and the sealing library's members as the sealer's.
 
 # Acknowledgments
