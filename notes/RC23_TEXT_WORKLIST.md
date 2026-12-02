@@ -2584,3 +2584,11 @@ Text questions the models raised, to read and rule:
 - Told Persist (moderation lane): the fallback closes by `window:held` / `window:landed|refused` signed by any member seated at the head the report names, opener = the `content_class:reported` proposal, landing cites the votes counted; producer to be built in 62.0.3. A vote by a key off the roster is admitted and not counted.
 - Self-roster rulings confirmed with Kernel for 0.6.12: unordered concurrent adds by a multi-key person seat neither; an occurrence of an unseated key is an addition wherever placed; a key answering both ways says nothing, and an answer whose own past already holds a met count changes nothing. State the last bound in CC 3.3.6.4.
 - Companion drafts: Agent and Ratchet reviews received; lane `rc23-ietf-companions` correcting trace-01 and trace-context-01 in place against CIRISAgent v2.24.2-stable. After v2.24.3-stable is tagged: quote_share values "0","lt10","10to50","gt50" in the signed form.
+
+## Election and recall (2026-12-02, for the tag after pre12)
+
+- `election_open` has no family in the acts table: write the opening row for an ended duty seat and how a ballot names it. The locked-room election keeps no opening row (CC 4.5.13).
+- `recall` has no family in the acts table: write the members' recall row (counted, two thirds, roster less the holder), naming the holder and the seat. The family separates it from `duty_withdraw`.
+- State whether a decline cites the decliner's own ballot, and that a voter who declines stays a voter; model it.
+- State how a second election stands after a recall (head named, or the id alone).
+- At the roll: Server and clients offer no election, recall or opening; a room that loses its last duty holder stays locked until this lands.
