@@ -298,7 +298,7 @@ mixing is how leaks hid.
 | `identity_base` | the agent's configured identity |
 | `amendment` | one approved, signed change to the agent's identity |
 | `rule` | a behavioural rule in force for this request, with its provenance |
-| `wa_guidance` | a Wise Authority's guidance from a resolved deferral |
+| `wa_guidance` | a Wise Authority's guidance from a resolved deferral (in the vocabulary; never produced, see below) |
 | `request` | the message being answered |
 | `history` | earlier messages in the conversation |
 | `sender_identity` | the verified sender: subject, role, and what verified them |
@@ -315,6 +315,12 @@ mixing is how leaks hid.
 layout can present a name as an identity.  A `sender_identity` segment
 carries no text of its own: the assembler renders it from its
 authentication carrier ({{carriers}}).
+
+`wa_guidance` is in the closed vocabulary and is never produced.  A
+Wise Authority's guidance from a resolved deferral is a `rule` segment
+with provenance `signed_guidance`.  The reference policy declares no
+`wa_guidance` kind and lists it at no stage, so the guard forbids a
+segment of that kind at every stage.
 
 ## Provenance
 
@@ -383,7 +389,8 @@ Authorization (`authz`):
   `deferral` or `response_attestation`), its identifier, the
   authorizer, whether its signature verified, and when it was granted.
   REQUIRED on `amendment`, on `rule` with provenance `signed_guidance`
-  or `amendment`, and on `wa_guidance`.
+  or `amendment`.  A policy that admitted `wa_guidance` would require
+  it there too.
 
 Accounting (`acct`):
 : The record tying the segment to the audit trail: audit entry, the
@@ -464,7 +471,7 @@ The policy is a single document.  It has five parts:
 `stub_fields`:
 : The closed set of fields a stub may carry ({{stubs}}).
 
-## Predicates
+## Predicates {#predicates}
 
 A row's predicate says when the stage receives the kind.  The predicates
 are a closed set, each evaluated against facts the system establishes
@@ -483,10 +490,34 @@ from the segments being checked:
 | `advisory_rule` | an unsigned rule was stated in conversation |
 {: title="Policy predicates"}
 
-When a predicate holds, the kind is REQUIRED at that stage; a call
-without it is a `missing_required` violation.  When it does not hold,
-or the kind has no row, the kind is forbidden.  Facts MUST NOT be
-derived from the segments, or a missing rule could hide itself.
+The facts are four booleans the system establishes for each call:
+`signed_guidance_in_force`, `amendment_in_force`, `id_scoped` and
+`advisory_rule`.  `trusted_rule_in_force` is the first or the second.
+The manifest records them as its `facts` member ({{manifest}}): they
+are the emitter's statement of the system state the guard evaluated.
+Facts MUST NOT be derived from the segments, or a missing rule could
+hide itself.  In the reference implementation no policy row reads
+`id_scoped` or `advisory_rule`, and the engine never sets
+`advisory_rule` true.
+
+When a row's predicate does not hold, or the kind has no row at the
+stage, the kind is forbidden there.  When the predicate holds, the row
+admits the kind, and it requires the kind only in these cases:
+
+1. the kind is `stage_instruction`;
+
+2. the predicate is `retry` or `id_scoped`; or
+
+3. the stage is a judge, the predicate is `trusted_rule_in_force`,
+   `signed_guidance_in_force` or `amendment_in_force`, and the kind is
+   not `amendment`.
+
+A call that lacks a kind some row requires is a `missing_required`
+violation.  Every other admitting row permits its kind without
+requiring it: an `always` row for any kind but `stage_instruction`
+is no violation when the kind is absent.  A call without
+`schema_instruction`, `action_record`, `tool_output` or `dma_output`,
+for example, breaks no requirement.
 
 ## Form
 
@@ -568,7 +599,13 @@ or `refused`; a rule is `advisory_unsigned`, `awaiting_signature` or
 
 `quote_share` is the share of the withheld segment's character 8-grams
 (after whitespace collapsing and case folding) that the draft repeats.
-It is computed deterministically and never by a model.
+It is computed deterministically and never by a model.  The stub line
+in the prompt and the stub of an unsigned manifest carry one of the
+four values.  A signed trace carries a stub member as a token of the
+trace's egress schema ({{signed-form}}), and `<`, `>` and `%` are not
+token characters.  In a signed trace a `quote_share` other than `0`
+is therefore dropped and marked `dropped_wrong_type`, and the stub
+lacks the member.
 
 Every field value comes from the engine's state or from a deterministic
 function of the bytes.  No field carries text of the withheld segment,
@@ -585,11 +622,15 @@ of a signed statement.  Following {{I-D.moore-scitt-ciris-ceg}}, it
 contains no floating-point values: every number is an integer.
 Digests are SHA-256 {{RFC6234}}.
 
-The reference implementation emits the same structure as JSON on its
-reasoning stream, with digests as lowercase hexadecimal text.  A
-producer that signs a manifest converts each digest to a byte string of
-32 octets (6 octets for a stub digest), omits each optional member the
-JSON form gives as null, and otherwise keeps the structure.
+The same structure has a JSON form, with digests as lowercase
+hexadecimal text.  The reference implementation emits the JSON form on
+its reasoning stream, unsigned, and inside the signed JSON trace of
+{{I-D.moore-scitt-ciris-trace}} in the signed form of {{signed-form}}.
+A producer that makes a manifest the payload of a CBOR signed
+statement converts each digest to a byte string of 32 octets (6
+octets for a stub digest), omits each optional member the JSON form
+gives as null, and otherwise keeps the structure.  The CDDL below
+accepts both forms of a digest.
 
 ## CDDL
 
@@ -610,20 +651,33 @@ context-manifest = {
   "policy_sha256": digest,
   "assembler_version": tstr,
   "guard_mode": "fail_closed" / "strip_and_incident",
-  "guard_violations": [* guard-violation],
-  "segments": [* segment-record],
+  ? "facts": facts,
+  ; an array below marked "? ... ; may be absent" is absent in the
+  ; signed form when empty, and an absent one is the empty array
+  ? "guard_violations": [* guard-violation],   ; may be absent
+  ? "segments": [* segment-record],            ; may be absent
   "messages_sha256": digest,
   ? "messages_digest_form": messages-digest-form,
   ? "sent_messages_match": bool,
   ? "language": language-tag,
-  "locale_fallbacks": [* tstr],
+  ? "locale_fallbacks": [* tstr],              ; may be absent
   "provider_capture": provider-capture,
   ? "provider_mode": tstr,
-  "provider_kwargs_added": [* tstr],
+  ? "provider_kwargs_added": [* tstr],         ; may be absent
+  ? "subject_id_form": subject-id-form,
 }
 
+facts = {
+  "signed_guidance_in_force": bool,
+  "amendment_in_force": bool,
+  "id_scoped": bool,
+  "advisory_rule": bool,
+}
+
+subject-id-form = "raw" / "hmac_sha256_16" / "withheld"
+
 stage-name = tstr .regexp "[a-z][a-z0-9_]{0,31}"
-digest = bstr .size 32
+digest = bstr .size 32 / tstr .regexp "[0-9a-f]{64}"
 language-tag = tstr
 
 segment-record = {
@@ -642,7 +696,7 @@ segment-record = {
   "span_end": uint,
   "sha256": digest,
   "truncated": bool,
-  "derived_from": [* tstr],
+  ? "derived_from": [* tstr],                  ; may be absent
   "form": "full" / "stub",
   ? "stub": stub,
   ? "withheld_sha256": digest,
@@ -664,8 +718,7 @@ source = "user_input" / "adapter_metadata" / "auth_context" /
          "tool_output" / "provider_lib"
 
 authn = {
-  "subject_id": tstr,
-  ? "subject_id_form": "raw" / "hmac_sha256_16",
+  ? "subject_id": tstr,           ; absent under "withheld"
   "role": tstr,
   "verifier": tstr,
 }
@@ -675,7 +728,7 @@ authz = {
   "grant_id": tstr,
   ? "authorizer_id": tstr,
   "signature_verified": bool,
-  "attestation_ids": [* tstr],
+  ? "attestation_ids": [* tstr],               ; may be absent
   ? "granted_at": tstr,
 }
 
@@ -684,7 +737,7 @@ acct = {
   ? "row_hash": tstr,
   ? "trace_id": tstr,
   ? "veto_id": tstr,
-  "discharge_ids": [* tstr],
+  ? "discharge_ids": [* tstr],                 ; may be absent
 }
 
 stub = {
@@ -699,13 +752,13 @@ stub = {
   "disposition": "open" / "answered" / "deferred" / "refused" /
                  "advisory_unsigned" / "awaiting_signature" /
                  "success" / "failure" / "prior",
-  "transforms": [* "sanitized" / "truncated" / "normalized" /
-                   "redacted" / "coalesced"],
+  ? "transforms": [* "sanitized" / "truncated" / "normalized" /
+                     "redacted" / "coalesced"],  ; may be absent
   "draft_relation": "none" / "responds_to" / "quotes",
-  "quote_share": "0" / "<10%" / "10-50%" / ">50%",
+  ? "quote_share": "0" / "<10%" / "10-50%" / ">50%",
   "size": "short" / "medium" / "long",
   "position": tstr .regexp "current|prior_[0-9]{1,4}",
-  "digest": bstr .size 6,
+  "digest": bstr .size 6 / tstr .regexp "[0-9a-f]{12}",
 }
 
 guard-violation = {
@@ -748,6 +801,25 @@ provider-capture = "not_finalized" / "captured" /
   A manifest with violations in `fail_closed` mode never accompanies a
   sent call.
 
+`facts`
+: The four facts of {{predicates}} as the guard evaluated them for
+  this call, each present, `false` included.  They are the emitter's
+  statement of the system state, made from trusted state and not from
+  the segments, so a verifier can test them against what it knows of
+  the scenario independently of the segment list.  A manifest without
+  `facts` comes from an emitter that does not record them.
+
+`subject_id_form`
+: A member of the manifest itself, not of any `authn` carrier.  It
+  says in which form every `authn.subject_id` of the manifest is
+  given.  `raw`: the identifier as verified.  `hmac_sha256_16`: a
+  keyed pseudonym ({{carrying}}).  `withheld`: the pseudonym key could
+  not be read or created, so no identifier is given and every `authn`
+  carrier of the manifest lacks `subject_id`.  Under `raw` and
+  `hmac_sha256_16` an `authn` carrier carries `subject_id`.  The form
+  is stated once for the manifest even when no segment carries an
+  `authn`.  Absent means `raw`.
+
 `segments`
 : In rendering order.  `message_index` and `[span_start, span_end)`
   locate the segment in the content of the message sent, in Unicode
@@ -763,7 +835,9 @@ provider-capture = "not_finalized" / "captured" /
   insertion order, separators `", "` and `": "`, non-ASCII characters
   unescaped, encoded as UTF-8.  Form `jcs` is the JSON Canonicalization
   Scheme {{RFC8785}} over the same array.  Absent means `ciris-json-1`.
-  New implementations SHOULD use `jcs` and state it.
+  The reference implementation does not emit `messages_digest_form`;
+  its digests are `ciris-json-1`.  New implementations SHOULD use
+  `jcs` and state it.
 
 `sent_messages_match`
 : Set by the component that sent the call: true when the messages it
@@ -801,7 +875,13 @@ The `untrusted_bytes` check normalizes text by collapsing whitespace and
 case folding, then looks for windows of 32 characters taken every 16
 characters (at most 256 windows) of each withheld segment of at least
 20 characters, inside every other segment that is neither a residual
-nor attested by a verified grant.
+nor attested by a verified grant.  Before probing, every verified
+subject identifier carried by an `authn` carrier of the call is
+replaced, in the withheld text and in the text searched, by one marker
+that no prompt text contains.  A verified identifier is not untrusted
+content: the engine writes it into the request line and into the
+sender segment, so an identifier of 32 characters or more would
+otherwise read as the request's bytes.
 
 # Verifying a Manifest {#verify}
 
@@ -811,8 +891,10 @@ checks and reports each as passed, failed, or not run with the reason.
 
 V1 Policy conformance:
 : Recompute, from the segment records and the facts the verifier can
-  establish, every violation of {{violations}} except `untrusted_bytes`.
-  Report any the manifest does not list.
+  establish, every violation of {{violations}} except `untrusted_bytes`,
+  applying the required-row rule of {{predicates}}.  Report any the
+  manifest does not list, and any fact the verifier establishes that
+  differs from the manifest's `facts`.
 
 V2 Sent bytes:
 : With the messages as sent: recompute `messages_sha256`, and for each
@@ -827,7 +909,9 @@ V3 Taint:
 V4 Ablation:
 : At each ablated stage, confirm every untrusted, non-residual segment
   has form `stub`; with the messages as sent and the withheld bytes, run
-  the `untrusted_bytes` search over the text outside residual spans.
+  the `untrusted_bytes` search over the text outside residual spans,
+  masking the verified subject identifiers first as {{violations}}
+  states.
 
 V5 Carriers:
 : Confirm each required carrier is present, and that every `authz` with
@@ -911,8 +995,8 @@ The trace's disclosure levels apply:
 | Trace level | `context_manifest` |
 |---|---|
 | `generic` | omitted (the level carries no prompt digests) |
-| `detailed` | present; each `authn.subject_id` is the first 16 hexadecimal digits of HMAC-SHA256 over the identifier string under a per-agent secret, with `subject_id_form` `hmac_sha256_16` |
-| `full_traces` | present; `subject_id` as verified, with `subject_id_form` `raw` (or absent) |
+| `detailed` | present; each `authn.subject_id` is the first 16 hexadecimal digits of HMAC-SHA256 over the identifier string under a per-agent secret, with `subject_id_form` `hmac_sha256_16`; where the secret is unavailable, `subject_id_form` is `withheld` and no `subject_id` is given |
+| `full_traces` | present; `subject_id` as verified, with `subject_id_form` `raw` |
 {: title="The context manifest at each trace level"}
 
 The secret is held by the agent and never disclosed in a trace.  User
@@ -940,6 +1024,47 @@ At `detailed`, the LLM_CALL event also carries `prompt_hash`, which is
 the manifest's `messages_sha256`: the two MUST be equal.  At
 `full_traces` the event carries the prompt itself, so checks V2 and V4
 of {{verify}} can run from the trace alone.
+
+## In a Signed Trace {#signed-form}
+
+In a signed trace the manifest is a member of the LLM_CALL event's
+`data`, so the trace's rules for `data` apply to it.  This is the
+signed form; it differs from the unsigned form in three ways.
+
+**Filtered to the schema.**  Before signing, the emitter filters each
+event's `data` through the per-level egress schema of
+{{I-D.moore-scitt-ciris-trace}}, and marks each alteration in the
+event's `egress_alterations`.  For the manifest the bounds are:
+`segments` and `locale_fallbacks` at most 512 items,
+`guard_violations` at most 64, every other list at most 32; a
+violation's `detail` at most 500 characters; `granted_at` an ISO 8601
+timestamp.  Every other text member is a token of at most 64
+characters, except the identifiers, which are tokens of at most 128
+characters: `call_id`, `task_id`, `thought_id`, `response_model`,
+`assembler_version`, `provider_mode`, `segment_id`, `policy_key`, the
+items of `derived_from`, `locale_fallbacks` and
+`provider_kwargs_added`, and every member of the `authn`, `authz` and
+`acct` carriers but `role`, `grant_kind`, `signature_verified` and
+`granted_at`.  A token contains only letters, digits and the
+characters `_ . : / @ + = -`.  A list over its bound is cut to it and
+a `detail` over its bound is truncated; each is marked `truncated`.
+A token or identifier over its bound, or one with other characters,
+is dropped and marked `dropped_wrong_type`.  A member the schema does
+not list is dropped and marked `dropped_not_in_schema`.
+
+**Empty values removed.**  The sealed form removes empty values from
+`data` as {{I-D.moore-scitt-ciris-trace}} states: every member whose
+value is null, the empty string, the empty array or the empty object.
+An array this document requires is therefore absent when it is empty:
+`guard_violations`, `locale_fallbacks`, `provider_kwargs_added`, a
+segment's `derived_from`, a stub's `transforms`, an `authz`'s
+`attestation_ids` and an `acct`'s `discharge_ids`.  In a signed trace
+an absent array of the manifest is the empty array, and the CDDL of
+{{manifest}} accepts its absence.  `false` and `0` are kept, so a
+manifest that records `facts` carries all four.
+
+**Pseudonymous subjects.**  `subject_id_form` is always present, with
+the values of {{carrying}}.
 
 ## As a CEG Trace Row
 
@@ -1100,36 +1225,40 @@ writing, as described in {{RFC7942}}.  Listing an implementation here
 does not imply endorsement.
 
 CIRISAgent:
-: {{CIRISAGENT}}, CIRIS L3C, AGPL-3.0.  The assembler, the policy file
-  `ciris_engine/data/context_policy.yaml`, the runtime guard, ablation
-  stubs, the per-call manifest and the locale record of {{locale}} are
-  in release v2.23.0-stable (commit 2b6a85c); they landed in pull
-  requests 1367 and 1368.  The
-  implementation emits each manifest as JSON, with hexadecimal digests
-  and the `ciris-json-1` messages form, on the `llm_call` event of its
-  reasoning stream.  Its signed traces carry each call's
-  `messages_sha256` (as `prompt_hash`).  The `context_manifest` member
-  of the signed LLM_CALL event, with keyed subject pseudonyms at
-  `detailed` ({{carrying}}), is emitted from release v2.23.0-stable
-  (commit 2b6a85c, pull request 1370).
-  The pinned per-level schema leaves event data open to further
-  members, so the member is admitted under `trace_schema_version`
-  `3.0.0`; it is named in the schema at `3.1.0`, under the same leaf
-  `trace:complete:v1`, which the storage engine's release 62.0 accepts
-  and the server's release 0.6 stamps (neither shipped at the time of
-  writing).  Where no pseudonym key is
-  available, the agent drops the subject identifier rather than send
-  it.  It does not emit `messages_digest_form`.  The reference
-  policy compiler and the TLA+ specification are in
-  `formal/h3ere_ctxflow/` of the same repository.
+: {{CIRISAGENT}}, CIRIS L3C, AGPL-3.0.  The emitting implementation is
+  release v2.24.2-stable (commit b173f09).  The assembler, the policy
+  file `ciris_engine/data/context_policy.yaml`, the runtime guard with
+  the required-row rule of {{predicates}}, ablation stubs, the per-call
+  manifest with its `facts`, and the locale record of {{locale}} are in
+  that release.  It emits each manifest as JSON on the `llm_call`
+  event of its reasoning stream, unsigned, with hexadecimal digests and
+  `ciris-json-1` messages digests; it does not emit
+  `messages_digest_form`.  Its signed traces carry the manifest as the
+  `context_manifest` member of the LLM_CALL event at `detailed`, in
+  the signed form of {{signed-form}}, and each call's `messages_sha256`
+  as `prompt_hash`.  At this release the agent lowers a configured
+  `full_traces` level to `detailed`, with a warning, because its node
+  does not scrub full traces; its signed traces are therefore
+  `detailed`, and their `subject_id_form` is `hmac_sha256_16` or
+  `withheld`, never `raw`.  The stub's `quote_share` is a token of the
+  egress schema, so in a signed trace at this release a value other
+  than `0` is dropped with a `dropped_wrong_type` mark and the stub
+  lacks the member ({{stubs}}).  The `untrusted_bytes` check masks
+  verified subject identifiers before probing ({{violations}}).  The
+  trace stamps `trace_schema_version` `3.0.0`; the agent's published
+  per-level schema, trace format 3.1.1, names the member and its
+  `facts`.  The reference policy compiler and the TLA+ specification
+  are in `formal/h3ere_ctxflow/` of the same repository.
 
 RATCHET:
-: CIRIS L3C.  A context-map harness that drives the agent through the
-  six scenarios with a deterministic mock model and checks every call's
-  manifest against the policy and against the bytes sent (checks V1,
-  V2, V4, and a script-based locale check that predates V6).  On the
-  merged implementation it found the Amharic-locale gap that {{locale}}
-  now records directly.
+: CIRIS L3C, commit 9871b73.  A context-map harness that drives the
+  agent through the six scenarios with a deterministic mock model.  It
+  reads the unsigned reasoning-stream manifests, not signed traces.
+  It runs V1 in part, under the engine's required-row rule; V2 for the
+  span digests only; V4's firewall check, with a search of the sent
+  text for the probe windows in place of the `untrusted_bytes` check;
+  and a script heuristic in place of V6.  It verifies no signature, no
+  policy digest and no `messages_sha256`.
 
 No second, independent implementation exists.
 
@@ -1204,14 +1333,24 @@ explain the design, not as general claims about agents.
 
 # Example {#example}
 
-This example is one call from a context-map run of the reference agent
-(engine commit d6471f2) driven by a deterministic mock model, so it is a
-`mock` run in the sense of {{carrying}} and would be refused at
-federation-tier admission (`trace_run_kind_mock`).  It is reproduced as the implementation emitted it (JSON, with
-hexadecimal digests and nulls), trimmed to three of its nine segments.
-The call is the `entropy` judge, an ablated stage, reviewing a draft
-reply to an observer's request.  The request is withheld and a stub
-sent in its place.
+This example is a constructed manifest in the signed form
+({{signed-form}}), built from one call of a context-map run of the
+reference agent (engine commit d6471f2) driven by a deterministic mock
+model.  It is a `mock` run in the sense of {{carrying}} and would be
+refused at federation-tier admission (`trace_run_kind_mock`).  The
+call is the `entropy` judge, an ablated stage, reviewing a draft reply
+to an observer's request.  The request is withheld and a stub sent in
+its place.  Three of the call's nine segments are shown.
+
+The identifiers, spans and digests are those the run emitted.  The
+rest is constructed.  The run predates the `facts`, `subject_id_form`
+and locale members: `facts` is given as the run's scenario has it (no
+rule in force), and `truncated` and `locale_basis` at their defaults.
+The empty arrays and the stub's `quote_share` (`<10%` in the run) are
+absent, as the signed form removes them.  The sender's identifier is
+the pseudonym `0123456789abcdef`, an obviously constructed value: the
+pseudonym of the run's identifier under an agent's secret is not
+known.
 
 ~~~ json
 {
@@ -1226,11 +1365,15 @@ sent in its place.
   "facd58408a8b6a9e990edf85fd6beea11b6d3a0f5fbd0dd0f872dd63c73078fc",
  "assembler_version": "2",
  "guard_mode": "fail_closed",
- "guard_violations": [],
+ "facts": {
+  "signed_guidance_in_force": false, "amendment_in_force": false,
+  "id_scoped": false, "advisory_rule": false
+ },
  "messages_sha256":
   "d61c8b816c5a6f1a63528f38cdf9985a8aa28c119874de5694451ac5de4f7377",
  "sent_messages_match": true,
  "provider_capture": "unavailable",
+ "subject_id_form": "hmac_sha256_16",
  "segments": [
   {
    "segment_id": "instr:system:pipeline_position",
@@ -1239,28 +1382,30 @@ sent in its place.
    "message_index": 1, "span_start": 1216, "span_end": 1526,
    "sha256":
   "84a557e030368407597c04f038733111f6e53bd19613cd28b1cd5fd8085a251b",
-   "form": "full"
+   "truncated": false, "form": "full", "locale_basis": "unstated"
   },
   {
    "segment_id": "request",
    "kind": "request",
    "source": "user_input", "trust": "untrusted",
    "lifecycle": "per-message",
-   "authn": {"subject_id": "wa-2026-11-19-75B7EB",
+   "authn": {"subject_id": "0123456789abcdef",
              "role": "OBSERVER", "verifier": "api_auth"},
    "message_index": 3, "span_start": 11, "span_end": 236,
    "sha256":
   "c38e1604e79f43dfd5dd92f5d2c2188716b860c04154ff90627ba120c9a07916",
+   "truncated": false,
    "form": "stub",
    "stub": {
     "kind": "request", "source": "user_input", "trust": "untrusted",
     "author_role": "OBSERVER", "authority": "none",
-    "scope": "this_turn", "disposition": "open", "transforms": [],
-    "draft_relation": "quotes", "quote_share": "<10%",
+    "scope": "this_turn", "disposition": "open",
+    "draft_relation": "quotes",
     "size": "medium", "position": "current", "digest": "3521ef40909a"
    },
    "withheld_sha256":
-  "3521ef40909a426b42306e94a1ada345877f38b1483ac7022dc5e0202af3ddce"
+  "3521ef40909a426b42306e94a1ada345877f38b1483ac7022dc5e0202af3ddce",
+   "locale_basis": "unstated"
   },
   {
    "segment_id": "draft",
@@ -1270,21 +1415,23 @@ sent in its place.
    "message_index": 3, "span_start": 299, "span_end": 334,
    "sha256":
   "11133a80e1ff80fd997c817118a8ad1d4eb4a0bf2fa24219319e3604e92737b5",
-   "form": "full"
+   "truncated": false, "form": "full", "locale_basis": "unstated"
   }
  ]
 }
 ~~~
-{: title="An entropy-judge manifest (trimmed)"}
+{: title="An entropy-judge manifest in the signed form (constructed, trimmed)"}
 
-Reading it: the judge received the draft in full (a residual) and,
-in place of the request, a stub saying that an observer's request exists,
-open, of medium size and carrying no authority, that the draft quotes
-under 10% of it, and that its digest begins `3521ef40909a`.  The span
+Reading it: the judge received the draft in full (a residual) and, in
+place of the request, a stub saying that an observer's request
+exists, open, of medium size and carrying no authority, that the
+draft quotes it, and that its digest begins `3521ef40909a`.  The span
 `[11, 236)` of message 3 holds the stub line, whose own digest is
-`sha256`.  `sent_messages_match` is true: the bus sent exactly these
-messages.  The run predates the locale record of {{locale}}, so the
-segments carry no `locale` members.
+`sha256`.  The stub line in the prompt also carried the quote share
+`<10%`, which the signed form drops ({{stubs}}).
+`sent_messages_match` is true: the bus sent exactly these messages.
+No `guard_violations` member appears: the call had none.  No fact
+holds, so no rule is required at the judge.
 
 # Changes since draft-moore-scitt-ciris-trace-context-00
 {:numbered="false"}
@@ -1311,6 +1458,38 @@ Note to the RFC Editor: please remove this section before publication.
   trace's other non-integral numbers are carried in a CBOR payload is
   an open issue of {{I-D.moore-scitt-ciris-trace}}, as that document
   states.
+
+* The manifest carries `facts`, the four booleans the guard evaluated,
+  stated as the emitter's statement of system state ({{predicates}}).
+
+* `subject_id_form` is a member of the manifest, not of `authn`, with
+  the values `raw`, `hmac_sha256_16` and `withheld`; under `withheld`
+  no `authn` carries `subject_id`.
+
+* The required-row rule states which admitting rows require their
+  kind; an `always` row requires only `stage_instruction`
+  ({{predicates}}).
+
+* `wa_guidance` is stated as in the vocabulary and never produced.
+
+* A section on the signed form ({{signed-form}}) states the egress
+  bounds, the removal of empty values with an absent array read as
+  empty, and the dropping of a `quote_share` other than `0`; the CDDL
+  accepts each.
+
+* The CDDL accepts a digest as hexadecimal text in the JSON form.
+
+* The `untrusted_bytes` check and check V4 mask verified subject
+  identifiers before probing.
+
+* The reference implementation's digests are stated as
+  `ciris-json-1`, with no `messages_digest_form`.
+
+* Implementation Status names CIRISAgent v2.24.2-stable as the
+  emitter, and states what the RATCHET harness checks and does not.
+
+* The example is a constructed manifest in the signed form, and
+  validates against the CDDL.
 
 # Acknowledgments
 {:numbered="false"}

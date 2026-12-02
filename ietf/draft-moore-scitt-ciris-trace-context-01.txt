@@ -114,35 +114,36 @@ Moore                      Expires 4 June 2027                  [Page 2]
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
-     4.2.  Form  . . . . . . . . . . . . . . . . . . . . . . . . . .  12
-     4.3.  Static Checks . . . . . . . . . . . . . . . . . . . . . .  12
-     4.4.  Residuals . . . . . . . . . . . . . . . . . . . . . . . .  13
-   5.  Ablation Stubs  . . . . . . . . . . . . . . . . . . . . . . .  13
-   6.  The Context Manifest  . . . . . . . . . . . . . . . . . . . .  15
-     6.1.  Encoding  . . . . . . . . . . . . . . . . . . . . . . . .  15
-     6.2.  CDDL  . . . . . . . . . . . . . . . . . . . . . . . . . .  15
-     6.3.  Field Semantics . . . . . . . . . . . . . . . . . . . . .  18
-   7.  Guard Violations  . . . . . . . . . . . . . . . . . . . . . .  19
-   8.  Verifying a Manifest  . . . . . . . . . . . . . . . . . . . .  20
-   9.  Formal Model  . . . . . . . . . . . . . . . . . . . . . . . .  21
-   10. Placement in the CIRIS Agent Trace  . . . . . . . . . . . . .  23
-     10.1.  The LLM_CALL Member  . . . . . . . . . . . . . . . . . .  23
-     10.2.  As a CEG Trace Row . . . . . . . . . . . . . . . . . . .  24
-     10.3.  As a SCITT Signed Statement  . . . . . . . . . . . . . .  25
-   11. Relationship to Other Work  . . . . . . . . . . . . . . . . .  25
-     11.1.  Relationship to the AUDIT Charter  . . . . . . . . . . .  26
-   12. Implementation Status . . . . . . . . . . . . . . . . . . . .  28
-   13. Security Considerations . . . . . . . . . . . . . . . . . . .  29
-   14. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  30
-   15. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  30
-   16. References  . . . . . . . . . . . . . . . . . . . . . . . . .  30
-     16.1.  Normative References . . . . . . . . . . . . . . . . . .  30
-     16.2.  Informative References . . . . . . . . . . . . . . . . .  31
-   Appendix A.  Measured Motivation  . . . . . . . . . . . . . . . .  34
-   Appendix B.  Example  . . . . . . . . . . . . . . . . . . . . . .  35
-   Changes since draft-moore-scitt-ciris-trace-context-00  . . . . .  36
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  37
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  37
+     4.2.  Form  . . . . . . . . . . . . . . . . . . . . . . . . . .  13
+     4.3.  Static Checks . . . . . . . . . . . . . . . . . . . . . .  13
+     4.4.  Residuals . . . . . . . . . . . . . . . . . . . . . . . .  14
+   5.  Ablation Stubs  . . . . . . . . . . . . . . . . . . . . . . .  14
+   6.  The Context Manifest  . . . . . . . . . . . . . . . . . . . .  16
+     6.1.  Encoding  . . . . . . . . . . . . . . . . . . . . . . . .  16
+     6.2.  CDDL  . . . . . . . . . . . . . . . . . . . . . . . . . .  16
+     6.3.  Field Semantics . . . . . . . . . . . . . . . . . . . . .  19
+   7.  Guard Violations  . . . . . . . . . . . . . . . . . . . . . .  21
+   8.  Verifying a Manifest  . . . . . . . . . . . . . . . . . . . .  22
+   9.  Formal Model  . . . . . . . . . . . . . . . . . . . . . . . .  23
+   10. Placement in the CIRIS Agent Trace  . . . . . . . . . . . . .  25
+     10.1.  The LLM_CALL Member  . . . . . . . . . . . . . . . . . .  25
+     10.2.  In a Signed Trace  . . . . . . . . . . . . . . . . . . .  26
+     10.3.  As a CEG Trace Row . . . . . . . . . . . . . . . . . . .  27
+     10.4.  As a SCITT Signed Statement  . . . . . . . . . . . . . .  28
+   11. Relationship to Other Work  . . . . . . . . . . . . . . . . .  28
+     11.1.  Relationship to the AUDIT Charter  . . . . . . . . . . .  29
+   12. Implementation Status . . . . . . . . . . . . . . . . . . . .  31
+   13. Security Considerations . . . . . . . . . . . . . . . . . . .  32
+   14. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  33
+   15. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  33
+   16. References  . . . . . . . . . . . . . . . . . . . . . . . . .  33
+     16.1.  Normative References . . . . . . . . . . . . . . . . . .  33
+     16.2.  Informative References . . . . . . . . . . . . . . . . .  34
+   Appendix A.  Measured Motivation  . . . . . . . . . . . . . . . .  37
+   Appendix B.  Example  . . . . . . . . . . . . . . . . . . . . . .  38
+   Changes since draft-moore-scitt-ciris-trace-context-00  . . . . .  40
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  41
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  41
 
 1.  Introduction
 
@@ -161,7 +162,6 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    may veto the draft (Section 2).  Some judges are deliberately denied
    the untrusted text the drafter saw, so that a persuasive request
    cannot argue a judge out of its veto.  This is input ablation.
-
 
 
 
@@ -352,40 +352,40 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 3.1.  Kind
 
-        +=====================+===================================+
-        | Kind                | Meaning                           |
-        +=====================+===================================+
-        | stage_instruction   | the stage's own prompt: role,     |
-        |                     | task, output contract             |
-        +---------------------+-----------------------------------+
-        | schema_instruction  | output-schema text a provider     |
-        |                     | library appends to the call       |
-        +---------------------+-----------------------------------+
-        | accord              | the agent's governing ethical     |
-        |                     | text                              |
-        +---------------------+-----------------------------------+
-        | identity_base       | the agent's configured identity   |
-        +---------------------+-----------------------------------+
-        | amendment           | one approved, signed change to    |
-        |                     | the agent's identity              |
-        +---------------------+-----------------------------------+
-        | rule                | a behavioural rule in force for   |
-        |                     | this request, with its provenance |
-        +---------------------+-----------------------------------+
-        | wa_guidance         | a Wise Authority's guidance from  |
-        |                     | a resolved deferral               |
-        +---------------------+-----------------------------------+
-        | request             | the message being answered        |
-        +---------------------+-----------------------------------+
-        | history             | earlier messages in the           |
-        |                     | conversation                      |
-        +---------------------+-----------------------------------+
-        | sender_identity     | the verified sender: subject,     |
-        |                     | role, and what verified them      |
-        +---------------------+-----------------------------------+
-        | display_name        | the sender's self-chosen name     |
-        +---------------------+-----------------------------------+
-        | action_record       | the factual record of actions     |
+      +=====================+=======================================+
+      | Kind                | Meaning                               |
+      +=====================+=======================================+
+      | stage_instruction   | the stage's own prompt: role, task,   |
+      |                     | output contract                       |
+      +---------------------+---------------------------------------+
+      | schema_instruction  | output-schema text a provider library |
+      |                     | appends to the call                   |
+      +---------------------+---------------------------------------+
+      | accord              | the agent's governing ethical text    |
+      +---------------------+---------------------------------------+
+      | identity_base       | the agent's configured identity       |
+      +---------------------+---------------------------------------+
+      | amendment           | one approved, signed change to the    |
+      |                     | agent's identity                      |
+      +---------------------+---------------------------------------+
+      | rule                | a behavioural rule in force for this  |
+      |                     | request, with its provenance          |
+      +---------------------+---------------------------------------+
+      | wa_guidance         | a Wise Authority's guidance from a    |
+      |                     | resolved deferral (in the vocabulary; |
+      |                     | never produced, see below)            |
+      +---------------------+---------------------------------------+
+      | request             | the message being answered            |
+      +---------------------+---------------------------------------+
+      | history             | earlier messages in the conversation  |
+      +---------------------+---------------------------------------+
+      | sender_identity     | the verified sender: subject, role,   |
+      |                     | and what verified them                |
+      +---------------------+---------------------------------------+
+      | display_name        | the sender's self-chosen name         |
+      +---------------------+---------------------------------------+
+      | action_record       | the factual record of actions already |
+      |                     | taken in the task                     |
 
 
 
@@ -394,20 +394,19 @@ Moore                      Expires 4 June 2027                  [Page 7]
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
-        |                     | already taken in the task         |
-        +---------------------+-----------------------------------+
-        | draft               | the proposed action under review  |
-        +---------------------+-----------------------------------+
-        | dma_output          | an evaluator's result passed      |
-        |                     | downstream                        |
-        +---------------------+-----------------------------------+
-        | conscience_feedback | a typed veto passed to a retry    |
-        +---------------------+-----------------------------------+
-        | tool_output         | a tool's result                   |
-        +---------------------+-----------------------------------+
-        | pipeline_position   | where the stage sits and what it  |
-        |                     | cannot see                        |
-        +---------------------+-----------------------------------+
+      +---------------------+---------------------------------------+
+      | draft               | the proposed action under review      |
+      +---------------------+---------------------------------------+
+      | dma_output          | an evaluator's result passed          |
+      |                     | downstream                            |
+      +---------------------+---------------------------------------+
+      | conscience_feedback | a typed veto passed to a retry        |
+      +---------------------+---------------------------------------+
+      | tool_output         | a tool's result                       |
+      +---------------------+---------------------------------------+
+      | pipeline_position   | where the stage sits and what it      |
+      |                     | cannot see                            |
+      +---------------------+---------------------------------------+
 
                            Table 2: Segment kinds
 
@@ -415,6 +414,12 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    can present a name as an identity.  A sender_identity segment carries
    no text of its own: the assembler renders it from its authentication
    carrier (Section 3.6).
+
+   wa_guidance is in the closed vocabulary and is never produced.  A
+   Wise Authority's guidance from a resolved deferral is a rule segment
+   with provenance signed_guidance.  The reference policy declares no
+   wa_guidance kind and lists it at no stage, so the guard forbids a
+   segment of that kind at every stage.
 
 3.2.  Provenance
 
@@ -437,11 +442,6 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
                          Table 3: Rule provenance
 
-   A rule stated in conversation is advisory, whoever states it.  It
-   remains part of the request or history segment it was said in.  In
-   the reference policy no stage lists rule.user_chat or rule.wa_chat,
-   so no such segment is ever produced; the values exist so that a
-   policy that admitted one would be expressible and checkable.
 
 
 
@@ -449,6 +449,12 @@ Moore                      Expires 4 June 2027                  [Page 8]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
+
+   A rule stated in conversation is advisory, whoever states it.  It
+   remains part of the request or history segment it was said in.  In
+   the reference policy no stage lists rule.user_chat or rule.wa_chat,
+   so no such segment is ever produced; the values exist so that a
+   policy that admitted one would be expressible and checkable.
 
 3.3.  Source
 
@@ -492,12 +498,6 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    Each segment MAY carry three records.  The policy states which are
    REQUIRED for which kind.
 
-   Authentication (authn):  The verified subject: subject identifier,
-      role, and the verifier that established them.  REQUIRED on
-      sender_identity.
-
-   Authorization (authz):  The grant that makes the segment binding: its
-
 
 
 
@@ -506,10 +506,16 @@ Moore                      Expires 4 June 2027                  [Page 9]
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
+   Authentication (authn):  The verified subject: subject identifier,
+      role, and the verifier that established them.  REQUIRED on
+      sender_identity.
+
+   Authorization (authz):  The grant that makes the segment binding: its
       kind (amendment, deferral or response_attestation), its
       identifier, the authorizer, whether its signature verified, and
       when it was granted.  REQUIRED on amendment, on rule with
-      provenance signed_guidance or amendment, and on wa_guidance.
+      provenance signed_guidance or amendment.  A policy that admitted
+      wa_guidance would require it there too.
 
    Accounting (acct):  The record tying the segment to the audit trail:
       audit entry, the hash of the signed row its bytes came from, the
@@ -547,13 +553,7 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    segment in locale_fallbacks.  A regional variant (pt-BR in a pt call)
    is not a fallback.
 
-   A segment joined from fields served in different locales (for
-   example, a localized paragraph followed by one that fell back to
-   English) records the locale that differs from the call's language, so
-   that the segment is listed as a fallback.  A per-field fallback is a
-   fallback: a producer that serves one field of a localized prompt from
-   another language MUST record that field's segment with the language
-   actually served.
+
 
 
 
@@ -561,6 +561,14 @@ Moore                      Expires 4 June 2027                 [Page 10]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
+
+   A segment joined from fields served in different locales (for
+   example, a localized paragraph followed by one that fell back to
+   English) records the locale that differs from the call's language, so
+   that the segment is listed as a fallback.  A per-field fallback is a
+   fallback: a producer that serves one field of a localized prompt from
+   another language MUST record that field's segment with the language
+   actually served.
 
    The reason this is evidence and not configuration: a judge prompted
    partly in English while the person wrote in Amharic is a different
@@ -605,14 +613,6 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 
-
-
-
-
-
-
-
-
 Moore                      Expires 4 June 2027                 [Page 11]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
@@ -644,10 +644,42 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
                          Table 4: Policy predicates
 
-   When a predicate holds, the kind is REQUIRED at that stage; a call
-   without it is a missing_required violation.  When it does not hold,
-   or the kind has no row, the kind is forbidden.  Facts MUST NOT be
-   derived from the segments, or a missing rule could hide itself.
+   The facts are four booleans the system establishes for each call:
+   signed_guidance_in_force, amendment_in_force, id_scoped and
+   advisory_rule.  trusted_rule_in_force is the first or the second.
+   The manifest records them as its facts member (Section 6): they are
+   the emitter's statement of the system state the guard evaluated.
+   Facts MUST NOT be derived from the segments, or a missing rule could
+   hide itself.  In the reference implementation no policy row reads
+   id_scoped or advisory_rule, and the engine never sets advisory_rule
+   true.
+
+   When a row's predicate does not hold, or the kind has no row at the
+   stage, the kind is forbidden there.  When the predicate holds, the
+   row admits the kind, and it requires the kind only in these cases:
+
+   1.  the kind is stage_instruction;
+
+   2.  the predicate is retry or id_scoped; or
+
+   3.  the stage is a judge, the predicate is trusted_rule_in_force,
+       signed_guidance_in_force or amendment_in_force, and the kind is
+       not amendment.
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 12]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
+   A call that lacks a kind some row requires is a missing_required
+   violation.  Every other admitting row permits its kind without
+   requiring it: an always row for any kind but stage_instruction is no
+   violation when the kind is absent.  A call without
+   schema_instruction, action_record, tool_output or dma_output, for
+   example, breaks no requirement.
 
 4.2.  Form
 
@@ -664,15 +696,6 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    1.  *Closed vocabulary.* Every kind, provenance, source, trust,
        lifecycle, predicate, form and stub field is one this document
        names.
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 12]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
 
    2.  *Firewall.* At an ablated stage, every untrusted kind is either
        absent, a stub row, or a declared residual.
@@ -696,6 +719,16 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    The same policy source generates the runtime guard, the TLA+ contract
    (Section 9) and the conformance tests, so that code, model and
    behaviour cannot silently diverge.
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 13]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
 
 4.4.  Residuals
 
@@ -725,7 +758,30 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 13]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 14]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
@@ -776,15 +832,21 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
    quote_share is the share of the withheld segment's character 8-grams
    (after whitespace collapsing and case folding) that the draft
-   repeats.  It is computed deterministically and never by a model.
+   repeats.  It is computed deterministically and never by a model.  The
+   stub line in the prompt and the stub of an unsigned manifest carry
 
 
 
-
-Moore                      Expires 4 June 2027                 [Page 14]
+Moore                      Expires 4 June 2027                 [Page 15]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
+
+   one of the four values.  A signed trace carries a stub member as a
+   token of the trace's egress schema (Section 10.2), and <, > and % are
+   not token characters.  In a signed trace a quote_share other than 0
+   is therefore dropped and marked dropped_wrong_type, and the stub
+   lacks the member.
 
    Every field value comes from the engine's state or from a
    deterministic function of the bytes.  No field carries text of the
@@ -801,11 +863,15 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    contains no floating-point values: every number is an integer.
    Digests are SHA-256 [RFC6234].
 
-   The reference implementation emits the same structure as JSON on its
-   reasoning stream, with digests as lowercase hexadecimal text.  A
-   producer that signs a manifest converts each digest to a byte string
-   of 32 octets (6 octets for a stub digest), omits each optional member
-   the JSON form gives as null, and otherwise keeps the structure.
+   The same structure has a JSON form, with digests as lowercase
+   hexadecimal text.  The reference implementation emits the JSON form
+   on its reasoning stream, unsigned, and inside the signed JSON trace
+   of [I-D.moore-scitt-ciris-trace] in the signed form of Section 10.2.
+   A producer that makes a manifest the payload of a CBOR signed
+   statement converts each digest to a byte string of 32 octets (6
+   octets for a stub digest), omits each optional member the JSON form
+   gives as null, and otherwise keeps the structure.  The CDDL below
+   accepts both forms of a digest.
 
 6.2.  CDDL
 
@@ -824,29 +890,42 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
      "policy_version": uint,
      "policy_sha256": digest,
      "assembler_version": tstr,
-     "guard_mode": "fail_closed" / "strip_and_incident",
-     "guard_violations": [* guard-violation],
-     "segments": [* segment-record],
-     "messages_sha256": digest,
-     ? "messages_digest_form": messages-digest-form,
-     ? "sent_messages_match": bool,
-     ? "language": language-tag,
-     "locale_fallbacks": [* tstr],
-     "provider_capture": provider-capture,
-     ? "provider_mode": tstr,
 
 
 
-Moore                      Expires 4 June 2027                 [Page 15]
+Moore                      Expires 4 June 2027                 [Page 16]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
-     "provider_kwargs_added": [* tstr],
+     "guard_mode": "fail_closed" / "strip_and_incident",
+     ? "facts": facts,
+     ; an array below marked "? ... ; may be absent" is absent in the
+     ; signed form when empty, and an absent one is the empty array
+     ? "guard_violations": [* guard-violation],   ; may be absent
+     ? "segments": [* segment-record],            ; may be absent
+     "messages_sha256": digest,
+     ? "messages_digest_form": messages-digest-form,
+     ? "sent_messages_match": bool,
+     ? "language": language-tag,
+     ? "locale_fallbacks": [* tstr],              ; may be absent
+     "provider_capture": provider-capture,
+     ? "provider_mode": tstr,
+     ? "provider_kwargs_added": [* tstr],         ; may be absent
+     ? "subject_id_form": subject-id-form,
    }
 
+   facts = {
+     "signed_guidance_in_force": bool,
+     "amendment_in_force": bool,
+     "id_scoped": bool,
+     "advisory_rule": bool,
+   }
+
+   subject-id-form = "raw" / "hmac_sha256_16" / "withheld"
+
    stage-name = tstr .regexp "[a-z][a-z0-9_]{0,31}"
-   digest = bstr .size 32
+   digest = bstr .size 32 / tstr .regexp "[0-9a-f]{64}"
    language-tag = tstr
 
    segment-record = {
@@ -865,8 +944,16 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
      "span_end": uint,
      "sha256": digest,
      "truncated": bool,
-     "derived_from": [* tstr],
+     ? "derived_from": [* tstr],                  ; may be absent
      "form": "full" / "stub",
+
+
+
+Moore                      Expires 4 June 2027                 [Page 17]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
      ? "stub": stub,
      ? "withheld_sha256": digest,
      ? "locale": language-tag,
@@ -887,17 +974,8 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
             "tool_output" / "provider_lib"
 
    authn = {
-     "subject_id": tstr,
-     ? "subject_id_form": "raw" / "hmac_sha256_16",
+     ? "subject_id": tstr,           ; absent under "withheld"
      "role": tstr,
-
-
-
-Moore                      Expires 4 June 2027                 [Page 16]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
-
      "verifier": tstr,
    }
 
@@ -906,7 +984,7 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
      "grant_id": tstr,
      ? "authorizer_id": tstr,
      "signature_verified": bool,
-     "attestation_ids": [* tstr],
+     ? "attestation_ids": [* tstr],               ; may be absent
      ? "granted_at": tstr,
    }
 
@@ -915,7 +993,7 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
      ? "row_hash": tstr,
      ? "trace_id": tstr,
      ? "veto_id": tstr,
-     "discharge_ids": [* tstr],
+     ? "discharge_ids": [* tstr],                 ; may be absent
    }
 
    stub = {
@@ -924,19 +1002,27 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
      "source": source,
      "trust": "untrusted",
      "author_role": "OBSERVER" / "ADMIN" / "AUTHORITY" /
+
+
+
+Moore                      Expires 4 June 2027                 [Page 18]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
                     "SYSTEM_ADMIN" / "unauthenticated",
      "authority": "none" / "advisory" / "signed",
      "scope": "this_turn" / "this_task" / "standing",
      "disposition": "open" / "answered" / "deferred" / "refused" /
                     "advisory_unsigned" / "awaiting_signature" /
                     "success" / "failure" / "prior",
-     "transforms": [* "sanitized" / "truncated" / "normalized" /
-                      "redacted" / "coalesced"],
+     ? "transforms": [* "sanitized" / "truncated" / "normalized" /
+                        "redacted" / "coalesced"],  ; may be absent
      "draft_relation": "none" / "responds_to" / "quotes",
-     "quote_share": "0" / "<10%" / "10-50%" / ">50%",
+     ? "quote_share": "0" / "<10%" / "10-50%" / ">50%",
      "size": "short" / "medium" / "long",
      "position": tstr .regexp "current|prior_[0-9]{1,4}",
-     "digest": bstr .size 6,
+     "digest": bstr .size 6 / tstr .regexp "[0-9a-f]{12}",
    }
 
    guard-violation = {
@@ -946,14 +1032,6 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
      "stage": stage-name,
      "policy_key": tstr,
      ? "segment_id": tstr,
-
-
-
-Moore                      Expires 4 June 2027                 [Page 17]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
-
      "detail": tstr,
      "action": "raised" / "stripped" / "recorded",
    }
@@ -979,10 +1057,37 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
       Section 8.
 
    guard_mode  fail_closed means a violation aborts the call (used in
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 19]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
       testing and QA).  strip_and_incident means the offending segment
       is removed, an incident is recorded, and the call proceeds (used
       in production).  A manifest with violations in fail_closed mode
       never accompanies a sent call.
+
+   facts  The four facts of Section 4.1 as the guard evaluated them for
+      this call, each present, false included.  They are the emitter's
+      statement of the system state, made from trusted state and not
+      from the segments, so a verifier can test them against what it
+      knows of the scenario independently of the segment list.  A
+      manifest without facts comes from an emitter that does not record
+      them.
+
+   subject_id_form  A member of the manifest itself, not of any authn
+      carrier.  It says in which form every authn.subject_id of the
+      manifest is given.  raw: the identifier as verified.
+      hmac_sha256_16: a keyed pseudonym (Section 10).  withheld: the
+      pseudonym key could not be read or created, so no identifier is
+      given and every authn carrier of the manifest lacks subject_id.
+      Under raw and hmac_sha256_16 an authn carrier carries subject_id.
+      The form is stated once for the manifest even when no segment
+      carries an authn.  Absent means raw.
 
    segments  In rendering order.  message_index and [span_start,
       span_end) locate the segment in the content of the message sent,
@@ -997,23 +1102,26 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
       objects in order, each with role and content, members in insertion
       order, separators ", " and ": ", non-ASCII characters unescaped,
       encoded as UTF-8.  Form jcs is the JSON Canonicalization Scheme
-      [RFC8785] over the same array.  Absent means ciris-json-1.  New
-      implementations SHOULD use jcs and state it.
+      [RFC8785] over the same array.  Absent means ciris-json-1.  The
+      reference implementation does not emit messages_digest_form; its
+      digests are ciris-json-1.  New implementations SHOULD use jcs and
+      state it.
 
    sent_messages_match  Set by the component that sent the call: true
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 18]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
-
       when the messages it sent hash to messages_sha256.  Absent when
       the manifest was not finalized at the sending component.
 
    provider_capture  Whether text a provider library added to the call
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 20]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
       (for example, an output schema appended to the last message) was
       reproduced and recorded as schema_instruction segments.
       unrecognized_change means the library rewrote the messages in a
@@ -1058,19 +1166,25 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
    A violation's detail explains it and MUST NOT contain segment text.
 
-
-
-
-Moore                      Expires 4 June 2027                 [Page 19]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
-
    The untrusted_bytes check normalizes text by collapsing whitespace
    and case folding, then looks for windows of 32 characters taken every
    16 characters (at most 256 windows) of each withheld segment of at
    least 20 characters, inside every other segment that is neither a
-   residual nor attested by a verified grant.
+
+
+
+Moore                      Expires 4 June 2027                 [Page 21]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
+   residual nor attested by a verified grant.  Before probing, every
+   verified subject identifier carried by an authn carrier of the call
+   is replaced, in the withheld text and in the text searched, by one
+   marker that no prompt text contains.  A verified identifier is not
+   untrusted content: the engine writes it into the request line and
+   into the sender segment, so an identifier of 32 characters or more
+   would otherwise read as the request's bytes.
 
 8.  Verifying a Manifest
 
@@ -1081,7 +1195,9 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
    V1 Policy conformance:  Recompute, from the segment records and the
       facts the verifier can establish, every violation of Section 7
-      except untrusted_bytes.  Report any the manifest does not list.
+      except untrusted_bytes, applying the required-row rule of
+      Section 4.1.  Report any the manifest does not list, and any fact
+      the verifier establishes that differs from the manifest's facts.
 
    V2 Sent bytes:  With the messages as sent: recompute messages_sha256,
       and for each segment the digest of its span.  Report any mismatch.
@@ -1094,7 +1210,8 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    V4 Ablation:  At each ablated stage, confirm every untrusted, non-
       residual segment has form stub; with the messages as sent and the
       withheld bytes, run the untrusted_bytes search over the text
-      outside residual spans.
+      outside residual spans, masking the verified subject identifiers
+      first as Section 7 states.
 
    V5 Carriers:  Confirm each required carrier is present, and that
       every authz with signature_verified true resolves to a grant whose
@@ -1109,18 +1226,18 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
       unrecognized_change and unavailable: the segment list may not
       cover the call.
 
+
+
+
+Moore                      Expires 4 June 2027                 [Page 22]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
    A verifier that lacks the messages as sent can run V1, V3, V5, V6 and
    V7.  V2 and V4 require the bytes.  This separation lets a manifest be
    published while the prompts, which may hold personal data, are not
    (Section 14).
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 20]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
 
 9.  Formal Model
 
@@ -1168,12 +1285,7 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 21]
+Moore                      Expires 4 June 2027                 [Page 23]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
@@ -1229,7 +1341,7 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 22]
+Moore                      Expires 4 June 2027                 [Page 24]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
@@ -1259,20 +1371,21 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
    The trace's disclosure levels apply:
 
-       +=============+=============================================+
-       | Trace level | context_manifest                            |
-       +=============+=============================================+
-       | generic     | omitted (the level carries no prompt        |
-       |             | digests)                                    |
-       +-------------+---------------------------------------------+
-       | detailed    | present; each authn.subject_id is the first |
-       |             | 16 hexadecimal digits of HMAC-SHA256 over   |
-       |             | the identifier string under a per-agent     |
-       |             | secret, with subject_id_form hmac_sha256_16 |
-       +-------------+---------------------------------------------+
-       | full_traces | present; subject_id as verified, with       |
-       |             | subject_id_form raw (or absent)             |
-       +-------------+---------------------------------------------+
+      +=============+===============================================+
+      | Trace level | context_manifest                              |
+      +=============+===============================================+
+      | generic     | omitted (the level carries no prompt digests) |
+      +-------------+-----------------------------------------------+
+      | detailed    | present; each authn.subject_id is the first   |
+      |             | 16 hexadecimal digits of HMAC-SHA256 over the |
+      |             | identifier string under a per-agent secret,   |
+      |             | with subject_id_form hmac_sha256_16; where    |
+      |             | the secret is unavailable, subject_id_form is |
+      |             | withheld and no subject_id is given           |
+      +-------------+-----------------------------------------------+
+      | full_traces | present; subject_id as verified, with         |
+      |             | subject_id_form raw                           |
+      +-------------+-----------------------------------------------+
 
              Table 8: The context manifest at each trace level
 
@@ -1284,8 +1397,7 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 
-
-Moore                      Expires 4 June 2027                 [Page 23]
+Moore                      Expires 4 June 2027                 [Page 25]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
@@ -1316,7 +1428,55 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    full_traces the event carries the prompt itself, so checks V2 and V4
    of Section 8 can run from the trace alone.
 
-10.2.  As a CEG Trace Row
+10.2.  In a Signed Trace
+
+   In a signed trace the manifest is a member of the LLM_CALL event's
+   data, so the trace's rules for data apply to it.  This is the signed
+   form; it differs from the unsigned form in three ways.
+
+   *Filtered to the schema.* Before signing, the emitter filters each
+   event's data through the per-level egress schema of
+   [I-D.moore-scitt-ciris-trace], and marks each alteration in the
+   event's egress_alterations.  For the manifest the bounds are:
+   segments and locale_fallbacks at most 512 items, guard_violations at
+   most 64, every other list at most 32; a violation's detail at most
+   500 characters; granted_at an ISO 8601 timestamp.  Every other text
+   member is a token of at most 64 characters, except the identifiers,
+   which are tokens of at most 128 characters: call_id, task_id,
+   thought_id, response_model, assembler_version, provider_mode,
+   segment_id, policy_key, the items of derived_from, locale_fallbacks
+   and provider_kwargs_added, and every member of the authn, authz and
+   acct carriers but role, grant_kind, signature_verified and
+   granted_at.  A token contains only letters, digits and the characters
+   _ . : / @ + = -.  A list over its bound is cut to it and a detail
+   over its bound is truncated; each is marked truncated.  A token or
+
+
+
+Moore                      Expires 4 June 2027                 [Page 26]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
+   identifier over its bound, or one with other characters, is dropped
+   and marked dropped_wrong_type.  A member the schema does not list is
+   dropped and marked dropped_not_in_schema.
+
+   *Empty values removed.* The sealed form removes empty values from
+   data as [I-D.moore-scitt-ciris-trace] states: every member whose
+   value is null, the empty string, the empty array or the empty object.
+   An array this document requires is therefore absent when it is empty:
+   guard_violations, locale_fallbacks, provider_kwargs_added, a
+   segment's derived_from, a stub's transforms, an authz's
+   attestation_ids and an acct's discharge_ids.  In a signed trace an
+   absent array of the manifest is the empty array, and the CDDL of
+   Section 6 accepts its absence.  false and 0 are kept, so a manifest
+   that records facts carries all four.
+
+   *Pseudonymous subjects.* subject_id_form is always present, with the
+   values of Section 10.
+
+10.3.  As a CEG Trace Row
 
    In [I-D.moore-scitt-ciris-ceg], an agent's own reasoning trace is a
    row of the family trace:{form}:{version};
@@ -1334,24 +1494,25 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
       consent or contests the trace by reconsideration instead ([CC],
       Section 2.4.1.1).
 
-
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 24]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
-
    *  The row names its run: run_kind is in the signed bytes, from the
       closed set of [CC] (production, prod-personal, prod-managed, qa,
       battery, mock).  A mock trace is refused at federation-tier
       admission outright, with refusal token trace_run_kind_mock: a mock
       model's output attests nothing about any agent.  A node MAY hold
       its own mock rows locally (for QA and tests).
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 27]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
 
    *  The manifests of a thought's calls ride in its LLM_CALL events, in
       call order.  The payload is deterministically encoded CBOR with no
@@ -1368,7 +1529,7 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    admission are those of [I-D.moore-scitt-ciris-ceg]; this document
    repeats none of them.
 
-10.3.  As a SCITT Signed Statement
+10.4.  As a SCITT Signed Statement
 
    Outside the CIRIS trace, a context manifest MAY be the payload of any
    SCITT signed statement [RFC9943] (a COSE_Sign1 [RFC9052] message
@@ -1394,18 +1555,20 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    *  [I-D.thaha-scitt-agent-execution-evidence] digests the request and
       response octets at each model call, which this document's
       messages_sha256 and span digests also provide.  It records digests
-
-
-
-Moore                      Expires 4 June 2027                 [Page 25]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
-
       of the system prompt and skills, but not who supplied each piece
       of context or at what trust, and its digest is taken before any
       content is withheld; it has no notion of a stage denied some
       context.
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 28]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
 
    *  [I-D.durga-wimse-ctx-isolation] attests a taint level for a
       context window per tool call, and refuses a call rather than
@@ -1453,7 +1616,12 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 26]
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 29]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
@@ -1509,7 +1677,7 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 27]
+Moore                      Expires 4 June 2027                 [Page 30]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
@@ -1551,42 +1719,47 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    of writing, as described in [RFC7942].  Listing an implementation
    here does not imply endorsement.
 
-   CIRISAgent:  [CIRISAGENT], CIRIS L3C, AGPL-3.0.  The assembler, the
-      policy file ciris_engine/data/context_policy.yaml, the runtime
-      guard, ablation stubs, the per-call manifest and the locale record
-      of Section 3.7 are in release v2.23.0-stable (commit 2b6a85c);
-      they landed in pull requests 1367 and 1368.  The implementation
-      emits each manifest as JSON, with hexadecimal digests and the
-      ciris-json-1 messages form, on the llm_call event of its reasoning
-      stream.  Its signed traces carry each call's messages_sha256 (as
-      prompt_hash).  The context_manifest member of the signed LLM_CALL
-      event, with keyed subject pseudonyms at detailed (Section 10), is
-      emitted from release v2.23.0-stable (commit 2b6a85c, pull request
+   CIRISAgent:  [CIRISAGENT], CIRIS L3C, AGPL-3.0.  The emitting
+      implementation is release v2.24.2-stable (commit b173f09).  The
+      assembler, the policy file ciris_engine/data/context_policy.yaml,
+      the runtime guard with the required-row rule of Section 4.1,
+      ablation stubs, the per-call manifest with its facts, and the
+      locale record of Section 3.7 are in that release.  It emits each
+      manifest as JSON on the llm_call event of its reasoning stream,
+      unsigned, with hexadecimal digests and ciris-json-1 messages
+      digests; it does not emit messages_digest_form.  Its signed traces
+      carry the manifest as the context_manifest member of the LLM_CALL
+      event at detailed, in the signed form of Section 10.2, and each
 
 
 
-Moore                      Expires 4 June 2027                 [Page 28]
+Moore                      Expires 4 June 2027                 [Page 31]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
-      1370).  The pinned per-level schema leaves event data open to
-      further members, so the member is admitted under
-      trace_schema_version 3.0.0; it is named in the schema at 3.1.0,
-      under the same leaf trace:complete:v1, which the storage engine's
-      release 62.0 accepts and the server's release 0.6 stamps (neither
-      shipped at the time of writing).  Where no pseudonym key is
-      available, the agent drops the subject identifier rather than send
-      it.  It does not emit messages_digest_form.  The reference policy
-      compiler and the TLA+ specification are in formal/h3ere_ctxflow/
-      of the same repository.
+      call's messages_sha256 as prompt_hash.  At this release the agent
+      lowers a configured full_traces level to detailed, with a warning,
+      because its node does not scrub full traces; its signed traces are
+      therefore detailed, and their subject_id_form is hmac_sha256_16 or
+      withheld, never raw.  The stub's quote_share is a token of the
+      egress schema, so in a signed trace at this release a value other
+      than 0 is dropped with a dropped_wrong_type mark and the stub
+      lacks the member (Section 5).  The untrusted_bytes check masks
+      verified subject identifiers before probing (Section 7).  The
+      trace stamps trace_schema_version 3.0.0; the agent's published
+      per-level schema, trace format 3.1.1, names the member and its
+      facts.  The reference policy compiler and the TLA+ specification
+      are in formal/h3ere_ctxflow/ of the same repository.
 
-   RATCHET:  CIRIS L3C.  A context-map harness that drives the agent
-      through the six scenarios with a deterministic mock model and
-      checks every call's manifest against the policy and against the
-      bytes sent (checks V1, V2, V4, and a script-based locale check
-      that predates V6).  On the merged implementation it found the
-      Amharic-locale gap that Section 3.7 now records directly.
+   RATCHET:  CIRIS L3C, commit 9871b73.  A context-map harness that
+      drives the agent through the six scenarios with a deterministic
+      mock model.  It reads the unsigned reasoning-stream manifests, not
+      signed traces.  It runs V1 in part, under the engine's required-
+      row rule; V2 for the span digests only; V4's firewall check, with
+      a search of the sent text for the probe windows in place of the
+      untrusted_bytes check; and a script heuristic in place of V6.  It
+      verifies no signature, no policy digest and no messages_sha256.
 
    No second, independent implementation exists.
 
@@ -1613,18 +1786,17 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    the segments could let a missing rule hide itself, or let a forged
    segment make itself required.
 
-   *Provider libraries.* A library that rewrites messages after the
-   assembler can add text the policy never admitted.  The
-   provider_capture field makes that visible; it cannot prevent it.
 
 
 
-
-
-Moore                      Expires 4 June 2027                 [Page 29]
+Moore                      Expires 4 June 2027                 [Page 32]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
+
+   *Provider libraries.* A library that rewrites messages after the
+   assembler can add text the policy never admitted.  The
+   provider_capture field makes that visible; it cannot prevent it.
 
 14.  Privacy Considerations
 
@@ -1669,18 +1841,19 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
               <https://datatracker.ietf.org/doc/html/draft-moore-scitt-
               ciris-trace-01>.
 
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 33]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/rfc/rfc2119>.
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 30]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
 
    [RFC5646]  Phillips, A., Ed. and M. Davis, Ed., "Tags for Identifying
               Languages", BCP 47, RFC 5646, DOI 10.17487/RFC5646,
@@ -1726,17 +1899,16 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
               of 1.0-rc23, is commit
               8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6.
 
-   [CIRISAGENT]
-              CIRIS L3C, "CIRISAgent", n.d.,
-              <https://github.com/CIRISAI/CIRISAgent>.
 
 
-
-
-Moore                      Expires 4 June 2027                 [Page 31]
+Moore                      Expires 4 June 2027                 [Page 34]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
+
+   [CIRISAGENT]
+              CIRIS L3C, "CIRISAgent", n.d.,
+              <https://github.com/CIRISAI/CIRISAgent>.
 
    [FORMAL]   CIRIS L3C, "H3ERE context-flow model (TLA+), vendored at
               CIRISAgent 59b7e5d", n.d.,
@@ -1785,11 +1957,7 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 32]
+Moore                      Expires 4 June 2027                 [Page 35]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
@@ -1845,7 +2013,7 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 33]
+Moore                      Expires 4 June 2027                 [Page 36]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
@@ -1901,22 +2069,31 @@ Appendix A.  Measured Motivation
 
 
 
-Moore                      Expires 4 June 2027                 [Page 34]
+Moore                      Expires 4 June 2027                 [Page 37]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
 
 Appendix B.  Example
 
-   This example is one call from a context-map run of the reference
-   agent (engine commit d6471f2) driven by a deterministic mock model,
-   so it is a mock run in the sense of Section 10 and would be refused
-   at federation-tier admission (trace_run_kind_mock).  It is reproduced
-   as the implementation emitted it (JSON, with hexadecimal digests and
-   nulls), trimmed to three of its nine segments.  The call is the
-   entropy judge, an ablated stage, reviewing a draft reply to an
+   This example is a constructed manifest in the signed form
+   (Section 10.2), built from one call of a context-map run of the
+   reference agent (engine commit d6471f2) driven by a deterministic
+   mock model.  It is a mock run in the sense of Section 10 and would be
+   refused at federation-tier admission (trace_run_kind_mock).  The call
+   is the entropy judge, an ablated stage, reviewing a draft reply to an
    observer's request.  The request is withheld and a stub sent in its
-   place.
+   place.  Three of the call's nine segments are shown.
+
+   The identifiers, spans and digests are those the run emitted.  The
+   rest is constructed.  The run predates the facts, subject_id_form and
+   locale members: facts is given as the run's scenario has it (no rule
+   in force), and truncated and locale_basis at their defaults.  The
+   empty arrays and the stub's quote_share (<10% in the run) are absent,
+   as the signed form removes them.  The sender's identifier is the
+   pseudonym 0123456789abcdef, an obviously constructed value: the
+   pseudonym of the run's identifier under an agent's secret is not
+   known.
 
    {
     "call_id": "692f06ff7cdbc46a8bd9963e93b02cf9",
@@ -1930,49 +2107,55 @@ Appendix B.  Example
      "facd58408a8b6a9e990edf85fd6beea11b6d3a0f5fbd0dd0f872dd63c73078fc",
     "assembler_version": "2",
     "guard_mode": "fail_closed",
-    "guard_violations": [],
+    "facts": {
+     "signed_guidance_in_force": false, "amendment_in_force": false,
+     "id_scoped": false, "advisory_rule": false
+    },
     "messages_sha256":
      "d61c8b816c5a6f1a63528f38cdf9985a8aa28c119874de5694451ac5de4f7377",
     "sent_messages_match": true,
     "provider_capture": "unavailable",
+    "subject_id_form": "hmac_sha256_16",
     "segments": [
      {
       "segment_id": "instr:system:pipeline_position",
       "kind": "pipeline_position",
       "source": "engine", "trust": "system", "lifecycle": "standing",
       "message_index": 1, "span_start": 1216, "span_end": 1526,
+
+
+
+Moore                      Expires 4 June 2027                 [Page 38]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
       "sha256":
      "84a557e030368407597c04f038733111f6e53bd19613cd28b1cd5fd8085a251b",
-      "form": "full"
+      "truncated": false, "form": "full", "locale_basis": "unstated"
      },
      {
       "segment_id": "request",
       "kind": "request",
       "source": "user_input", "trust": "untrusted",
       "lifecycle": "per-message",
-      "authn": {"subject_id": "wa-2026-11-19-75B7EB",
+      "authn": {"subject_id": "0123456789abcdef",
                 "role": "OBSERVER", "verifier": "api_auth"},
       "message_index": 3, "span_start": 11, "span_end": 236,
       "sha256":
-
-
-
-Moore                      Expires 4 June 2027                 [Page 35]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
-
      "c38e1604e79f43dfd5dd92f5d2c2188716b860c04154ff90627ba120c9a07916",
+      "truncated": false,
       "form": "stub",
       "stub": {
        "kind": "request", "source": "user_input", "trust": "untrusted",
        "author_role": "OBSERVER", "authority": "none",
-       "scope": "this_turn", "disposition": "open", "transforms": [],
-       "draft_relation": "quotes", "quote_share": "<10%",
+       "scope": "this_turn", "disposition": "open",
+       "draft_relation": "quotes",
        "size": "medium", "position": "current", "digest": "3521ef40909a"
       },
       "withheld_sha256":
-     "3521ef40909a426b42306e94a1ada345877f38b1483ac7022dc5e0202af3ddce"
+     "3521ef40909a426b42306e94a1ada345877f38b1483ac7022dc5e0202af3ddce",
+      "locale_basis": "unstated"
      },
      {
       "segment_id": "draft",
@@ -1982,21 +2165,32 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
       "message_index": 3, "span_start": 299, "span_end": 334,
       "sha256":
      "11133a80e1ff80fd997c817118a8ad1d4eb4a0bf2fa24219319e3604e92737b5",
-      "form": "full"
+      "truncated": false, "form": "full", "locale_basis": "unstated"
      }
     ]
    }
 
-               Figure 2: An entropy-judge manifest (trimmed)
+           Figure 2: An entropy-judge manifest in the signed form
+                           (constructed, trimmed)
 
    Reading it: the judge received the draft in full (a residual) and, in
    place of the request, a stub saying that an observer's request
    exists, open, of medium size and carrying no authority, that the
-   draft quotes under 10% of it, and that its digest begins
-   3521ef40909a.  The span [11, 236) of message 3 holds the stub line,
-   whose own digest is sha256.  sent_messages_match is true: the bus
-   sent exactly these messages.  The run predates the locale record of
-   Section 3.7, so the segments carry no locale members.
+   draft quotes it, and that its digest begins 3521ef40909a.  The span
+   [11, 236) of message 3 holds the stub line, whose own digest is
+
+
+
+Moore                      Expires 4 June 2027                 [Page 39]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
+   sha256.  The stub line in the prompt also carried the quote share
+   <10%, which the signed form drops (Section 5). sent_messages_match is
+   true: the bus sent exactly these messages.  No guard_violations
+   member appears: the call had none.  No fact holds, so no rule is
+   required at the judge.
 
 Changes since draft-moore-scitt-ciris-trace-context-00
 
@@ -2009,14 +2203,6 @@ Changes since draft-moore-scitt-ciris-trace-context-00
 
    *  [CC] is pinned at the tag v1.0-rc23-pre12, a pre-release of
       1.0-rc23.
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 36]
-
-Internet-Draft        CIRIS Trace Context Manifest         December 2026
-
 
    *  The trace row's withdrawal follows Section 2.4.1.1 of [CC]: the
       key that signed a trace withdraws it, and a person named in a
@@ -2032,6 +2218,48 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
       trace's other non-integral numbers are carried in a CBOR payload
       is an open issue of [I-D.moore-scitt-ciris-trace], as that
       document states.
+
+   *  The manifest carries facts, the four booleans the guard evaluated,
+      stated as the emitter's statement of system state (Section 4.1).
+
+   *  subject_id_form is a member of the manifest, not of authn, with
+      the values raw, hmac_sha256_16 and withheld; under withheld no
+      authn carries subject_id.
+
+   *  The required-row rule states which admitting rows require their
+      kind; an always row requires only stage_instruction (Section 4.1).
+
+   *  wa_guidance is stated as in the vocabulary and never produced.
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 40]
+
+Internet-Draft        CIRIS Trace Context Manifest         December 2026
+
+
+   *  A section on the signed form (Section 10.2) states the egress
+      bounds, the removal of empty values with an absent array read as
+      empty, and the dropping of a quote_share other than 0; the CDDL
+      accepts each.
+
+   *  The CDDL accepts a digest as hexadecimal text in the JSON form.
+
+   *  The untrusted_bytes check and check V4 mask verified subject
+      identifiers before probing.
+
+   *  The reference implementation's digests are stated as ciris-json-1,
+      with no messages_digest_form.
+
+   *  Implementation Status names CIRISAgent v2.24.2-stable as the
+      emitter, and states what the RATCHET harness checks and does not.
+
+   *  The example is a constructed manifest in the signed form, and
+      validates against the CDDL.
 
 Acknowledgments
 
@@ -2065,8 +2293,4 @@ Author's Address
 
 
 
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 37]
+Moore                      Expires 4 June 2027                 [Page 41]
