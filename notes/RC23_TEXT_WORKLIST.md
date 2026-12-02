@@ -2467,3 +2467,26 @@ Schema gaps to close from Kernel's maps: payload tables for `consent:replication
 - Steward for consent is the granter of the one live owner-binding only (CC 3.4.7.3); Kernel 0.6.9 removes its unused delegator hook. No text change.
 - Purge: carry what ran. The notice is the signed, replicated object; the selection list is its digest's preimage; the tombstone is a node's own record, one per record, referenced per plane (attestation: row id; bytes: content digest; trace: trace id). TEXT OWED: reword CC 4.5.3 "One tombstone row" to say so, and that a file row carrying `bytes` drops on either reference. Not a 62.0.3 blocker.
 - An owner's replication grant names one node in `for_key_id`; none is malformed (in the lane's second task).
+
+## MLS return (Edge, 2026-12-01) — text owed before Edge builds
+
+Confirmed from CC 5.1: MLS never keys a chat body; call media MUST be MLS-keyed (`ciris-stream-dek/v1`); edge 47.0.0's room-key stream key is a divergence. Group ids are Verify 23.9's: SHA-256 over CDE(["CEG-mls-group/2", room]) and (["CEG-mls-call-group/2", room, call]).
+What ran before the rebuild (edge 138f5afa): `chat:key_package:v1`, `chat:commit:v1`, `chat:welcome:v1` rows in the room carrying `mls_bytes`; no MLS transport.
+TEXT OWED:
+- Register and table those three rows (family, payload, who signs, placement).
+- Concurrent commits at one epoch: a commit names the epoch head it extends; rule from causal order (CC 2.7.7), never earliest claim or lowest key id.
+- Removal coalescing drives one Commit per window T; a community removal drives an MLS Remove; who commits.
+- Welcome signature: bind label, inviter, invitee, group id, ciphertext with `enc`; verify key; one X-Wing identifier (CC 8.3.4 open rows). Settle bytes with Verify.
+- Was the Welcome wrap on the chat path? Before: calls only.
+
+## Disclosure store (Persist C17–C21, Kernel) — text owed
+
+- No local erasure basis; the admitted withdrawal or notice is what replicates; each node's tombstone per disclosure digest.
+- Disclosures travel as any bytes; the statement is the naming row for the blob gates (Kernel 0.6.10 `names_digest`).
+- Disclosures of self/family rows are sealed at rest under the content cascade.
+- A withdrawal cuts disclosures, a recant does not.
+- Duty-holder takedown reaches disclosures (bytes) and never the statement; steward purge any plane.
+- Legal hold is a caller-supplied property; edition-2 shape of a hold not tabled.
+
+## SCITT list as of 1 Dec 21:17 UTC (read from the public archive)
+TMIF thread moved to RegPolicy as a digest of the registered policy, offline verification versus policy currency (RFC 9943 5.1.1.1). Other threads touching ceg-05: RFC 9942 tree size not authenticated for RFC9162_SHA256 (Atwood, Gilda); Steven Mih's common-layer -00 and charter text due Dec 4 (identifier rules differ across implementations); MMR profile -01 (every leaf binds its position). No message names CEG or CIRIS.
