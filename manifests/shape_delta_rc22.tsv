@@ -5,6 +5,8 @@ genesis (genesis-charter)	"suites"	genesis-suites	where the charter names its su
 genesis (genesis-suites)	"signature"	[+ int]	always	2.6.1.13 2.6.1.7 2.6.1.2	added
 genesis (genesis-suites)	"key_exchange"	[+ tstr]	always	2.6.1.13 3.3.2 2.6.1.2	added
 genesis (genesis-suites)	"digest"	[+ int]	always	2.6.1.13 2.6.1.3 2.6.1.2	added
+roster (geographic-constraint)	"cell_id"	tstr .size 15	always	3.2 2.6.6	added
+roster (geographic-constraint)	"cell_resolution"	0..15	always	3.2 2.6.6	added
 membership (membership-resignation)	"author"	identity-ref	always	3.1.3.2 3.3.4	added
 membership (membership-resignation)	"dimension"	tstr	always	3.1.3.2	added
 membership (membership-resignation)	"group_kind"	"family" / "community"	always	3.1.3.2	added
@@ -19,6 +21,93 @@ membership (membership-resignation)	"asserted_at"	ms-time	always	2.6.2	added
 membership (membership-reply)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
 membership (membership-reply)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 membership (membership-reply)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+takedown (takedown-notice)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 4.5.5	added
+takedown (takedown-notice)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+takedown (takedown-notice)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+takedown (takedown-notice)	"refs"	refs	always	4.5.5 4.5.3 2.4.1.1 3.1.1	changed:required_when
+reconsideration (reconsideration-row)	"author"	identity-ref	always	4.5.5 3.1.9.2	added
+reconsideration (reconsideration-row)	"dimension"	tstr	always	3.1.9.2	added
+reconsideration (reconsideration-row)	"outcome"	"reversed" / "partial" / "upheld"	on a ruling, and on no filing	3.1.9.2 4.5.3	added
+reconsideration (reconsideration-row)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 4.5.5	added
+reconsideration (reconsideration-row)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+reconsideration (reconsideration-row)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+reconsideration (reconsideration-row)	"refs"	refs	always	4.5.5 4.5.3 2.6.1.3	added
+reconsideration (reconsideration-row)	"asserted_at"	ms-time	always	2.6.2	added
+quarantine (quarantine-marker)	"author"	identity-ref	always	3.1.9.2 4.5.5	added
+quarantine (quarantine-marker)	"dimension"	tstr	always	3.1.9.2	added
+quarantine (quarantine-marker)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1	added
+quarantine (quarantine-marker)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+quarantine (quarantine-marker)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+quarantine (quarantine-marker)	"refs"	refs	on a release, and where the marker is about a row	3.1.9.2 2.6.1.3	added
+quarantine (quarantine-marker)	"asserted_at"	ms-time	always	2.6.2	added
+slashing (slashing-verdict)	"author"	identity-ref	always	3.1.9.2 4.5.5	added
+slashing (slashing-verdict)	"dimension"	tstr	always	3.1.9.2	added
+slashing (slashing-verdict)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1	added
+slashing (slashing-verdict)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+slashing (slashing-verdict)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+slashing (slashing-verdict)	"refs"	refs	where the verdict names a row	3.1.9.2 2.6.1.3	added
+slashing (slashing-verdict)	"asserted_at"	ms-time	always	2.6.2	added
+content_class (content-class-label)	"author"	identity-ref	always	3.3.12	added
+content_class (content-class-label)	"dimension"	tstr	always	3.3.12	added
+content_class (content-class-label)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.3.12	added
+content_class (content-class-label)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+content_class (content-class-label)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+content_class (content-class-label)	"refs"	refs	on reported, and where the label is about a row	3.3.12 4.5.13 2.6.1.3	added
+content_class (content-class-label)	"asserted_at"	ms-time	always	2.6.2	added
+mls_key_package (mls-key-package)	"author"	identity-ref	always	5.1 3.1.4	added
+mls_key_package (mls-key-package)	"dimension"	tstr	always	3.1.4	added
+mls_key_package (mls-key-package)	"message"	bstr	always	5.1 2.6.1.10	added
+mls_key_package (mls-key-package)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	added
+mls_key_package (mls-key-package)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+mls_key_package (mls-key-package)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+mls_key_package (mls-key-package)	"refs"	refs	iff a room key signs	2.6.1.11 2.6.1.3	added
+mls_key_package (mls-key-package)	"asserted_at"	ms-time	always	2.6.2	added
+mls_commit (mls-commit)	"author"	identity-ref	always	5.1 3.1.4	added
+mls_commit (mls-commit)	"dimension"	tstr	always	3.1.4	added
+mls_commit (mls-commit)	"message"	bstr	always	5.1 2.6.1.10	added
+mls_commit (mls-commit)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	added
+mls_commit (mls-commit)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+mls_commit (mls-commit)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+mls_commit (mls-commit)	"refs"	refs	always	5.1 2.6.1.3 2.7.7	added
+mls_commit (mls-commit)	"asserted_at"	ms-time	always	2.6.2	added
+mls_welcome (mls-welcome)	"author"	identity-ref	always	5.1 3.1.4	added
+mls_welcome (mls-welcome)	"dimension"	tstr	always	3.1.4	added
+mls_welcome (mls-welcome)	"message"	bstr	always	5.1 5.4.4 2.6.1.10	added
+mls_welcome (mls-welcome)	"cohort_scope"	"self"	always	2.1 5.1	added
+mls_welcome (mls-welcome)	"refs"	refs	always	5.1 2.6.1.3	added
+mls_welcome (mls-welcome)	"asserted_at"	ms-time	always	2.6.2	added
+content_body (content-body-private)	"epoch"	uint	always	3.1.3.2 5.1	added
+content_body (content-body-private)	"minter"	identity-ref	always	3.1.3.2 4.4.3.16	added
+content_body (content-body-private)	"sealed"	bstr	where it is disclosed	3.1.3.2 2.6.1.10	added
+content_body (content-body-private)	redacted_claim_keys	[+ bstr .size 32]	where sealed was minted blind	2.6.1.10	added
+content_body (chat-body-text)	"t"	"text"	always	3.1.3.2	added
+content_body (chat-body-text)	"text"	tstr	where it is disclosed	3.1.3.2 2.6.1.10	added
+content_body (chat-body-text)	redacted_claim_keys	[+ bstr .size 32]	where text was minted blind	2.6.1.10	added
+content_body (chat-body-reaction)	"t"	"reaction"	always	3.1.3.2	added
+content_body (chat-body-reaction)	"emoji"	tstr	where it is disclosed	3.1.3.2 2.6.1.10	added
+content_body (chat-body-reaction)	redacted_claim_keys	[+ bstr .size 32]	where emoji was minted blind	2.6.1.10	added
+content_body (chat-body-call)	"t"	"call"	always	3.1.3.2	added
+content_body (chat-body-call)	"call_id"	tstr	always	3.1.3.2	added
+content_body (chat-body-call)	"video"	bool	always	3.1.3.2	added
+content_body (chat-body-call)	"alert"	bool	always	3.1.3.2	added
+location_proof (location-proof)	"author"	identity-ref	always	3.3.3 4.5.9	added
+location_proof (location-proof)	"dimension"	tstr	always	3.3.3	added
+location_proof (location-proof)	"cell_id"	tstr .size 15	always	3.3.3 2.6.6	added
+location_proof (location-proof)	"cell_resolution"	0..7	always	3.3.3 2.6.6.1	added
+location_proof (location-proof)	"attestation_evidence"	bstr	where it is disclosed	3.3.3 2.6.1.10	added
+location_proof (location-proof)	redacted_claim_keys	[+ bstr .size 32]	where attestation_evidence was minted blind	2.6.1.10	added
+location_proof (location-proof)	"valid_until"	ms-time	where the proof states its end	3.3.3 2.1	added
+location_proof (location-proof)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.3.3	added
+location_proof (location-proof)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+location_proof (location-proof)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+location_proof (location-proof)	"asserted_at"	ms-time	always	2.6.2	added
+view_consent (view-consent)	"author"	identity-ref	always	4.5.13 3.1.9.2	added
+view_consent (view-consent)	"dimension"	tstr	always	3.1.9.2	added
+view_consent (view-consent)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 4.5.13	added
+view_consent (view-consent)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+view_consent (view-consent)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+view_consent (view-consent)	"refs"	refs	always	4.5.13 2.6.1.3	added
+view_consent (view-consent)	"asserted_at"	ms-time	always	2.6.2	added
 grant (trust-confers)	"cohort_scope"	"federation"	always	2.1 3.1.2.1	added
 mesh_config (mesh-config-row)	"author"	identity-ref	on the emergency form	4.2.1 2.6.1.3	added
 mesh_config (mesh-config-row)	"dimension"	tstr	always	3.1.9.2	added

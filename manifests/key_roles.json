@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "55bbc439b652bde0cf933400d04dca276059ea87459edbf5f6448f07b24426aa",
-   "formal/derivation/signer_kind.tsv": "8edd7be049259f4ebd155d178b5869cfd7e121324b53595aaf92eb968c86152a"
+   "manifests/transitions.json": "b1112604b0374e36adaff061f8391aa7ca83e203f85000286b81b90277377dc0",
+   "formal/derivation/signer_kind.tsv": "9fc23d0c104ad1d10bfcd6ff73a8a78ad1ed5ae871c019ce712e75451cd8f48a"
   },
   "kinds": [
    "person",
@@ -63,8 +63,8 @@
    ]
   },
   "counts": {
-   "uses": 510,
-   "transitions": 469,
+   "uses": 515,
+   "transitions": 474,
    "open_uses": 0,
    "open_questions": 0
   },
@@ -6656,6 +6656,44 @@
    "at": "P3:710, P3:2585, P3:2613"
   },
   {
+   "use": "mls:commit#attest:none>admitted",
+   "family": "mls:commit",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "self"
+   ],
+   "kinds": [
+    "agent",
+    "person",
+    "room"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "actor_content",
+   "cc_ref": "CC 3.1.4 (registry); CC 5.1 one member's device key signs the Commit row, never a node key",
+   "at": "P3:489, P5:95"
+  },
+  {
+   "use": "mls:key_package#attest:none>admitted",
+   "family": "mls:key_package",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "self"
+   ],
+   "kinds": [
+    "agent",
+    "person",
+    "room"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "actor_content",
+   "cc_ref": "CC 3.1.4 (registry); CC 5.1 the member's device key signs the KeyPackage row, never a node key",
+   "at": "P3:488, P5:93"
+  },
+  {
    "use": "mls:leaf_vouch#attest:none>admitted",
    "family": "mls:leaf_vouch",
    "verb": "attest",
@@ -6692,6 +6730,25 @@
    "rule": "actor_content",
    "cc_ref": "CC 3.1.4 (registry); CC 5.1 the member's device key signs the vouch, never a node key",
    "at": "P3:461, P5:80"
+  },
+  {
+   "use": "mls:welcome#attest:none>admitted",
+   "family": "mls:welcome",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "self"
+   ],
+   "kinds": [
+    "agent",
+    "person",
+    "room"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "actor_content",
+   "cc_ref": "CC 3.1.4 (registry); CC 5.1 the committer's device key signs the Welcome row, never a node key",
+   "at": "P3:490, P5:99"
   },
   {
    "use": "model_3d:*#attest:none>admitted",
@@ -9093,6 +9150,42 @@
    "at": "P3:629, P3:2585, P3:2613"
   },
   {
+   "use": "view_consent:{class}#attest:none>admitted",
+   "family": "view_consent:{class}",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "self"
+   ],
+   "kinds": [
+    "agent",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "actor_content",
+   "cc_ref": "CC 3.1.9.2 (registry); CC 4.5.13 the viewer signs its own row, never a node key",
+   "at": "P3:776, P4:2131"
+  },
+  {
+   "use": "view_consent:{class}#withdraw:admitted>withdrawn",
+   "family": "view_consent:{class}",
+   "verb": "withdraw",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "actor_content",
+   "cc_ref": "CC 3.1.9.2 (registry); CC 4.5.13 the viewer withdraws its own row",
+   "at": "P3:776, P4:2131"
+  },
+  {
    "use": "vote:{contribution_id}#attest:none>admitted",
    "family": "vote:{contribution_id}",
    "verb": "attest",
@@ -9634,8 +9727,11 @@
    "method:{approach_id}:{substrate_rung}#attest:none>admitted",
    "method:{approach_id}:{substrate_rung}#supersede:admitted>superseded",
    "method:{approach_id}:{substrate_rung}#withdraw:admitted>withdrawn",
+   "mls:commit#attest:none>admitted",
+   "mls:key_package#attest:none>admitted",
    "mls:leaf_vouch#attest:none>admitted",
    "mls:leaf_vouch#withdraw:admitted>withdrawn",
+   "mls:welcome#attest:none>admitted",
    "model_3d:*#attest:none>admitted",
    "model_3d:*#recant:admitted>recanted",
    "model_3d:*#supersede:admitted>superseded",
@@ -9747,6 +9843,8 @@
    "video:*#recant:admitted>recanted",
    "video:*#supersede:admitted>superseded",
    "video:*#withdraw:admitted>withdrawn",
+   "view_consent:{class}#attest:none>admitted",
+   "view_consent:{class}#withdraw:admitted>withdrawn",
    "vote:{contribution_id}#attest:none>admitted",
    "vote:{contribution_id}#recant:admitted>recanted",
    "vote:{contribution_id}#withdraw:admitted>withdrawn",
@@ -10014,8 +10112,11 @@
    "method:{approach_id}:{substrate_rung}#attest:none>admitted",
    "method:{approach_id}:{substrate_rung}#supersede:admitted>superseded",
    "method:{approach_id}:{substrate_rung}#withdraw:admitted>withdrawn",
+   "mls:commit#attest:none>admitted",
+   "mls:key_package#attest:none>admitted",
    "mls:leaf_vouch#attest:none>admitted",
    "mls:leaf_vouch#withdraw:admitted>withdrawn",
+   "mls:welcome#attest:none>admitted",
    "model_3d:*#attest:none>admitted",
    "model_3d:*#recant:admitted>recanted",
    "model_3d:*#supersede:admitted>superseded",
@@ -10117,6 +10218,8 @@
    "video:*#recant:admitted>recanted",
    "video:*#supersede:admitted>superseded",
    "video:*#withdraw:admitted>withdrawn",
+   "view_consent:{class}#attest:none>admitted",
+   "view_consent:{class}#withdraw:admitted>withdrawn",
    "watchlist:{id}#attest:none>admitted",
    "watchlist:{id}#supersede:admitted>superseded",
    "watchlist:{id}#withdraw:admitted>withdrawn",
@@ -10331,8 +10434,11 @@
    "@mls_leaf",
    "@room_row",
    "key_grant:{axis}#attest:none>admitted",
+   "mls:commit#attest:none>admitted",
+   "mls:key_package#attest:none>admitted",
    "mls:leaf_vouch#attest:none>admitted",
-   "mls:leaf_vouch#withdraw:admitted>withdrawn"
+   "mls:leaf_vouch#withdraw:admitted>withdrawn",
+   "mls:welcome#attest:none>admitted"
   ],
   "ephemeral": [
    "@chunk_key",

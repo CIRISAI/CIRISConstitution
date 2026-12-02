@@ -40,6 +40,12 @@ holon:claim	cosign_rule	none	CC 3.1.11	One signature carries the row, and no sec
 mls:leaf_vouch	cosign_rule	none	CC 5.1	The member's device key signs one vouching row for that key and signs no MLS message.
 window:{state}	cosign_rule	none	CC 3.3.6.4	One key signs each row, and no second signer signs it.
 mls:leaf_vouch	placement	self_collective | targeted_room	CC 5.1	It is placed at that room's scope and reaches that room's audience. A row that vouches for several rooms is placed at `self`, and each room sees only its presentation.
+mls:key_package	cosign_rule	none	CC 5.1	A KeyPackage row is authored by a member's device key, and the KeyPackage it carries is signed by the leaf key that device's vouch names.
+mls:key_package	placement	targeted_room	CC 5.1	A seated member's KeyPackage row is placed at the room's scope.
+mls:commit	cosign_rule	none	CC 5.1	A Commit row is authored by one member's device and is never counted.
+mls:commit	placement	targeted_room	CC 5.1	It is placed at the room's scope.
+mls:welcome	cosign_rule	none	CC 5.1	A Welcome row is authored by the committer, and its `sub` is the one joiner.
+mls:welcome	placement	addressed	CC 5.1	It is placed at `self` with the joiner named, and is held by the committer's own nodes and the joiner alone.
 act:ack	placement	self_collective | targeted_family | targeted_room | commons	CC 2.7.5	A receipt is placed at the scope of the acts it names and reaches their audience only
 admission:unit	placement	self_collective | targeted_family | targeted_room | commons	CC 2.7.11	A counted row takes any scope its signers choose
 contribution:{subject_kind}	placement	commons	CC 3.1.9.3	The node signs it under its own key, at federation scope.
@@ -62,3 +68,24 @@ custody:{kind}	placement	self_collective | targeted_family | targeted_room | com
 duty:{kind}	placement	self_collective | targeted_family | targeted_room | commons; follows: the scope of the permission it attaches to, or narrower	CC 3.1.1	A duty MUST NOT be placed wider than the permission it attaches to
 stream:head	placement	self_collective | targeted_family | targeted_room | commons; follows: the scope of the stream it heads	CC 5.3.3.8	A stream's head row is placed at the scope of the stream it heads and is served to whoever is served its chunks.
 ownership:{relation}:{target_kind}:{version}	placement	self_collective | targeted_family | targeted_room | commons	CC 3.1.1	An ownership row is placed where the owner-binding it mirrors is placed, and the owner-binding itself is placed by its own scope.
+chat:*	blind	body.text	CC 3.1.3.2	So `text` and `emoji` are minted blind
+chat:*	blind	body.emoji	CC 3.1.3.2	So `text` and `emoji` are minted blind
+chat:*	blind	body.sealed	CC 3.1.3.2	A message's words are minted blind in every room, as clear text in a public room and as ciphertext in a private one, and the key and epoch references stay sealed.
+file:{version}	blind	body.name	CC 3.1.3.2	A file's `name` in its public body is minted blind.
+file:{version}	blind	body.sealed	CC 3.1.3.2	`sealed` the ciphertext, a byte string minted blind
+audio:*	blind	body.sealed	CC 3.1.3.2	`sealed` the ciphertext, a byte string minted blind
+blog:*	blind	body.sealed	CC 3.1.3.2	`sealed` the ciphertext, a byte string minted blind
+collection:{kind}	blind	body.sealed	CC 3.1.3.2	`sealed` the ciphertext, a byte string minted blind
+encyclopedia:*	blind	body.sealed	CC 3.1.3.2	`sealed` the ciphertext, a byte string minted blind
+film:*	blind	body.sealed	CC 3.1.3.2	`sealed` the ciphertext, a byte string minted blind
+image:*	blind	body.sealed	CC 3.1.3.2	`sealed` the ciphertext, a byte string minted blind
+model_3d:*	blind	body.sealed	CC 3.1.3.2	`sealed` the ciphertext, a byte string minted blind
+news:*	blind	body.sealed	CC 3.1.3.2	`sealed` the ciphertext, a byte string minted blind
+video:*	blind	body.sealed	CC 3.1.3.2	`sealed` the ciphertext, a byte string minted blind
+location_proof:{version}	blind	attestation_evidence	CC 3.3.3	`attestation_evidence` is minted blind
+location_proof:{version}	cosign_rule	none	CC 4.5.9	is emitted **only** by the subject themselves
+location_proof:{version}	freshness	receipt future-skew <=5 min; ends at its own valid_until	CC 3.3.3	`asserted_at` + optional `valid_until` per envelope
+location_proof:{version}	lifecycle	withdraws_by: {attester} | retraction_class: peer | supersedes: same_attester | expires: valid_until honoured | rotation_on_removal: no	CC 3.3.3	Only its signer's `withdraws` ends it, and no proxy or delegate signs one.
+location_proof:{version}	erasure_route	dsar (the subject's request) | purge	CC 3.3.3	a subject who wants to withdraw their location_proof AND compel deletion from substrate may emit a `consent_record`
+view_consent:{class}	cosign_rule	none	CC 4.5.13	Clicking it **publishes the viewer's own signed row naming the item**, a claim that binds nobody but the viewer
+view_consent:{class}	placement	self_collective | targeted_family | targeted_room | commons; follows: the item's scope	CC 3.1.9.2	placed where the item is placed

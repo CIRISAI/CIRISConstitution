@@ -44,7 +44,11 @@ FORWARD_PAYLOAD = OrderedDict([("group-roster", "group:roster"), ("membership-ch
                                ("act-ack", "act:ack"), ("objection-vote", "objection:{state}"),
                                ("owner-binding", "ownership:{relation}:{target_kind}:{version}"),
                                ("holon-claim", "holon:claim"),
-                               ("leaf-vouch", "mls:leaf_vouch"),
+                               ("leaf-vouch", "mls:leaf_vouch"), ("mls-key-package", "mls:key_package"),
+                               ("mls-commit", "mls:commit"), ("mls-welcome", "mls:welcome"),
+                               ("location-proof", "location_proof:{version}"), ("view-consent", "view_consent:{class}"),
+                               ("reconsideration-row", "reconsideration:{grounds}"), ("quarantine-marker", "quarantine:{state}"),
+                               ("slashing-verdict", "slashing:{outcome}"), ("content-class-label", "content_class:{class}"),
                                ("window-step", "window:{state}")])
 FORWARD_PARTIAL = {"deferral:response:{outcome}", "deferral:request", "transport:canonical_rebind", "trust:{job}:{version}"}   # the rule names some members; the cell's others stay
 FORWARD_LEAVES = {"membership:{stage}": ("widening", "removal", "acceptance", "decline"),   # the leaves the rules state; the others keep their cell
@@ -1046,7 +1050,8 @@ def main():
                                       "cc_ref": OrderedDict((stg, st["cc_ref"]) for stg, _, st in parsed), "code": code}
                 q = OrderedDict((stg, txt["qualifier"]) for stg, txt, _ in parsed if txt.get("qualifier"))
                 if q: row["signer_rule"]["qualifier"] = q
-        for ct in cell_text.pop(fam, []):
+        blind_text = [c for c in cell_text.get(fam, []) if c["column"] == "blind"]
+        for ct in [c for c in cell_text.pop(fam, []) if c["column"] != "blind"]:
             col = ct["column"]
             if col not in CENSUS_MAP or col == "signer_rule":
                 print(f"cell_text.tsv: {fam} names the column {col}, which is not one this table fills"); return 1
@@ -1136,6 +1141,16 @@ def main():
             row["blind"] = {"value": [], "source": "derived", "note": "from erasure_route: sealed"}
         else:
             row["blind"] = {"value": ["body.note"], "source": "derived", "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"}
+        # A member the text states is minted blind (formal/derivation/cell_text.tsv, column blind, value one member path)
+        # joins the derived set; the quote must stand in the cited section, and the cell then names the text as its source.
+        for ct in blind_text:
+            span = section_span(ct["cc_ref"])
+            if span is None or ct["quote"] not in span:
+                print(f"cell_text.tsv: {fam} blind: the quoted words do not stand in {ct['cc_ref']}"); return 1
+            row["blind"]["value"] = sorted(set(row["blind"]["value"]) | {ct["value"].strip()})
+            row["blind"]["source"] = "cc-table"
+            row["blind"].setdefault("cc_ref", [])
+            if ct["cc_ref"] not in row["blind"]["cc_ref"]: row["blind"]["cc_ref"].append(ct["cc_ref"])
         if z:
             vc = [v.strip() for v in z.get("verbs_admitted", "").split(",") if v.strip()]
             row["verbs_code"] = {"value": vc, "delta_vs_cc": z.get("verbs_delta", ""), "source": "code-v61"}

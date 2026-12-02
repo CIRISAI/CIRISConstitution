@@ -1,7 +1,7 @@
 {
  "_meta": {
   "cc_version": "1.0-rc23",
-  "family_model_sha256": "73ee34a1b73fdd85e9ee00ace930d1fb355b00c8bc80c1710204c0db3edb01f6",
+  "family_model_sha256": "e225a1792d2ea389d510f50c6d89c97c56e09c350fcdfa0347dea3c34bcde1ba",
   "generator": "tools/cc_family_select.py",
   "contract": "every consumer replays these against its own evaluator: for each vector, bind the leaf of `dimension` under `family` (null: the leaf is unknown), take verb, identity, group, seats and act from `ctx` (an absent key is unknown), and read the `cell`. `expect` is the answer: a count's doors, authored or counted, the second signers as [{role, member}], `unknown`, `gap`, or null where every arm reads false; `decided_by` is the deciding arm's index. An arm is false if any test is false, else unknown if any test is unknown; an unknown arm before the decider makes the answer unknown. Where the answer is `subject`, `admits` says whether the statement is admitted: true when ctx `iss` equals ctx `sub`, false when it differs, `unknown` when either is absent. A vector with `voice` offers a statement in that role over the row: `admits` is true only when the second_signers answer names the role",
   "keys": {
@@ -16,13 +16,13 @@
   },
   "counts": {
    "false_beats_unknown": 8,
-   "holds": 96,
+   "holds": 101,
    "no_arm": 2,
    "not_holds": 72,
    "order": 2,
-   "subject_holds": 1,
-   "subject_refused": 1,
-   "subject_unknown": 1,
+   "subject_holds": 2,
+   "subject_refused": 2,
+   "subject_unknown": 2,
    "unknown": 48,
    "unknown_after_decider": 8,
    "voice_admitted": 11,
@@ -1677,10 +1677,46 @@
    "why": "the `*` arm holds for every row, and an earlier arm decides first"
   },
   {
+   "family": "mls:commit",
+   "cell": "count",
+   "dimension": "mls:commit:v1",
+   "matcher_family": "mls:commit",
+   "leaf": "",
+   "ctx": {},
+   "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "mls:key_package",
+   "cell": "count",
+   "dimension": "mls:key_package:v1",
+   "matcher_family": "mls:key_package",
+   "leaf": "",
+   "ctx": {},
+   "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
    "family": "mls:leaf_vouch",
    "cell": "count",
    "dimension": "mls:leaf_vouch:v1",
    "matcher_family": "mls:leaf_vouch",
+   "leaf": "",
+   "ctx": {},
+   "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "mls:welcome",
+   "cell": "count",
+   "dimension": "mls:welcome:v1",
+   "matcher_family": "mls:welcome",
    "leaf": "",
    "ctx": {},
    "expect": "none",
@@ -3189,6 +3225,30 @@
    "why": "no dimension, so the leaf is unknown and entry 1 (leaf=confers) answers unknown"
   },
   {
+   "family": "view_consent:{class}",
+   "cell": "count",
+   "dimension": "view_consent:sample:v1",
+   "matcher_family": "view_consent:{class}",
+   "leaf": "sample",
+   "ctx": {},
+   "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "view_consent:{class}",
+   "cell": "authorship",
+   "dimension": "view_consent:sample:v1",
+   "matcher_family": "view_consent:{class}",
+   "leaf": "sample",
+   "ctx": {},
+   "expect": "subject",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
    "family": "wa_adjudication:{state}",
    "cell": "authorship",
    "dimension": "wa_adjudication:abandonment:v1",
@@ -3298,6 +3358,53 @@
    "dimension": "location_proof:v1",
    "matcher_family": "location_proof:{version}",
    "leaf": "",
+   "ctx": {
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 0,
+   "kind": "subject_unknown",
+   "why": "no iss is supplied, so whether the author is the subject is unknown",
+   "admits": "unknown"
+  },
+  {
+   "family": "view_consent:{class}",
+   "cell": "authorship",
+   "dimension": "view_consent:sample:v1",
+   "matcher_family": "view_consent:{class}",
+   "leaf": "sample",
+   "ctx": {
+    "iss": "key_a",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 0,
+   "kind": "subject_holds",
+   "why": "the statement's iss is the attested key (sub): the author is the subject",
+   "admits": true
+  },
+  {
+   "family": "view_consent:{class}",
+   "cell": "authorship",
+   "dimension": "view_consent:sample:v1",
+   "matcher_family": "view_consent:{class}",
+   "leaf": "sample",
+   "ctx": {
+    "iss": "key_b",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 0,
+   "kind": "subject_refused",
+   "why": "the statement's iss is another key than the attested key (sub): refused",
+   "admits": false
+  },
+  {
+   "family": "view_consent:{class}",
+   "cell": "authorship",
+   "dimension": "view_consent:sample:v1",
+   "matcher_family": "view_consent:{class}",
+   "leaf": "sample",
    "ctx": {
     "sub": "key_a"
    },

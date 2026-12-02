@@ -308,7 +308,7 @@ licensure:{authority_id}	withdraw	admitted	withdrawn	author	selfAct	false	attest
 licensure:{authority_id}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
 locality:decision:{scale}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 location_proof:{version}	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
-location_proof:{version}	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+location_proof:{version}	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 manifold_conformity:{cohort}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 manifold_conformity:{cohort}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 manifold_conformity:{cohort}	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
@@ -321,8 +321,11 @@ mesh_config:{key}	supersede	admitted	superseded	author	selfAct	true	supersede	se
 method:{approach_id}:{substrate_rung}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 method:{approach_id}:{substrate_rung}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 method:{approach_id}:{substrate_rung}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
+mls:commit	attest	none	admitted	self	selfAct	true	none		true	derived	cc-table	cc-table
+mls:key_package	attest	none	admitted	self	selfAct	true	none		true	derived	cc-table	cc-table
 mls:leaf_vouch	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
 mls:leaf_vouch	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+mls:welcome	attest	none	admitted	self	selfAct	false	none		true	derived	cc-table	cc-table
 model_3d:*	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 model_3d:*	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 model_3d:*	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
@@ -454,6 +457,8 @@ video:*	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	deriv
 video:*	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 video:*	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
 video:*	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
+view_consent:{class}	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
+view_consent:{class}	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
 vote:{contribution_id}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 vote:{contribution_id}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 vote:{contribution_id}	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived

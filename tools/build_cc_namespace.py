@@ -271,6 +271,9 @@ def _reserved_rules():
         # CC 2.7 / CC 3.3.6.4: the held row and the landing of a window that binds others.
         (lambda p, c: p == "window:{state}",
          "a key seated in the counted set at the head the opener names; for the self roster, a key of the roster; a landing by any other key concludes nothing", "CC 3.3.6.4"),
+        # CC 4.5.13: a viewer's own consent to view an item behind the interstitial.
+        (lambda p, c: p.startswith("view_consent:"),
+         "self: attester == subject == the viewer; nobody signs one for another; placed where the item is placed", "CC 4.5.13"),
         (lambda p, c: p.startswith("membership:"),
          "per-leaf: proposal = an inviter (founder_only: an active founder; else any active member); acceptance/decline = the invitee only (signer_acts_for to subject_key_ids[0]); widening/removal = cosigned under the group's consensus_protocol; resignation = the leaving member; keeps = counted under the group's consensus_protocol", "CC 3.1.3.2"),
         # CC 3.4.6: a SUBSCRIBER's signed acknowledgement, membership-gated — the row says

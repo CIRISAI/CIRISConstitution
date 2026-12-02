@@ -48,11 +48,12 @@ consent:deletion_sla:{days}	accord-agent	Rules	THING	attest,replace,withdraw	M	p
 consent:partnership_accept	accord-agent	Rules	THING	attest,withdraw	H	producer side of a grant	no	pre:Identity
 consent:partnership_grant	accord-agent	Rules	THING	attest,withdraw	H	subject side of a grant	no	pre:Identity
 consent:replication:{version}	accord-agent	Rules	THING	attest,replace,withdraw	H	directed replication grant	no	pre:Identity
-consent:scope:{kind}	accord-agent	Rules	THING	attest	M	descriptive scope; the real scope arrives via state:granted	no	pre:Identity
+consent:scope:{kind}	accord-agent	Facts	ACCOUNT	attest	M	descriptive scope, which no fold reads and which confers nothing; the real scope arrives via state:granted	no	pre:Identity
 consent:state:{stance}	accord-agent	Rules	THING	attest,replace,withdraw	H	subject's stance on a Contribution: allowed or not	no	pre:Identity
 consent:stream:{kind}	accord-agent	Rules	THING	attest,replace,withdraw	M	pre-packaged bundle of grants	no	pre:Identity
 consent:{kind}	accord-agent	Rules	THING	attest,replace,withdraw	H	umbrella: subject consent authority	no	pre:Identity
 content_class:{class}	node	Identity	THING	attest,withdraw	M	classifies content: what it is called	no	—
+view_consent:{class}	node	Facts	ACCOUNT	attest,withdraw	M	a viewer's own record that it chose to view an item behind the interstitial; binds nobody but the viewer	no	—
 content_rating:{scheme}:{rating}	node	Rules	THING	attest,replace,withdraw	M	scheme rating gates audiences; borderline Model (scheme)	no	—
 corpus_health:n_eff_measurable	persist	Confidence	ACCOUNT	attest,withdraw	M	whether effective sample is measurable: how sure	no	—
 credits:{domain}:{language}:{subject}	node	Priorities	ACCOUNT	attest,withdraw	M	commons credit confers standing/weight	no	—
@@ -187,4 +188,7 @@ location_proof:{version}	persist	Circumstances	THING	attest,withdraw	M	the subje
 admission:unit	persist	Rules	THING	attest,withdraw	M	a person's, or a counted group's, admission of one unit digest to execute with named capabilities until an instant; renewal is a later row	no	—
 holon:claim	holon	Facts	ACCOUNT	attest,replace,withdraw,recant	M	a signer's statement that a declaration's checks held over the digests it cites (kind Facts about the record)	no	—
 mls:leaf_vouch	transport-delivery	Identity	THING	attest,withdraw	M	a member's vouch for the MLS leaf key of one of its devices, in the rooms it names	no	—
+mls:key_package	transport-delivery	Identity	THING	attest	M	a member's KeyPackage for the MLS leaf of one of its devices, spent by a standing Commit that names it	no	—
+mls:commit	transport-delivery	Process	THING	attest	M	one member's MLS Commit in a room's group, realising the roster head it names; never counted	no	—
+mls:welcome	transport-delivery	Process	THING	attest	M	the committer's MLS Welcome to one joiner, naming the Commit it follows	no	—
 window:{state}	persist	Facts	ACCOUNT	attest	M	the held row and the landing of a window that binds others: a key says it holds the opener, then states the outcome the policy gives over its own past (kind Facts about the record)	no	—

@@ -20,7 +20,7 @@ group-roster = {
   "consensus_protocol": tstr,               ; One of the closed vocabulary of CC 3.3.4.
   ? "consensus_protocol_entrenched": bool,  ; Absent reads false. (where the group entrenches its protocol)
   ? "cohort_subkind": tstr,                 ; The community's subkind: open vocabulary. (on a community's record)
-  ? "cohort_subkind_payload": { * tstr => ceg-value }, ; The subkind's members, such as a geographic community's constraint. (where the subkind carries members of its own)
+  ? "cohort_subkind_payload": { * tstr => ceg-value }, ; The subkind's members: a geographic community's geographic_constraint, whose members the rule geographic-constraint tables, and the members of another subkind. (where the subkind carries members of its own)
   ? "membership": "private" / "public",     ; Absent reads public. (where a community declares how its roster is seated)
   ? "dissolved_at": ms-time,                ; POSIX milliseconds. (where the group is dissolved)
   ? "policy": { * tstr => ceg-value },      ; The members the record declares at creation beyond those above. (where the record carries the group's policy)
@@ -37,6 +37,13 @@ roster-member = {
   "key": identity-ref,                      ; The member's identity, never an occurrence.
   "joined_at": ms-time,                     ; POSIX milliseconds.
   ? "role": tstr,                           ; founder or member; absent, never null. (where the record gives the member a role)
+}
+
+; A geographic community's constraint (CC 3.2): its H3 cell, at any resolution of 0 to 15, equal to the one decoded from the cell.
+geographic-constraint = {
+  "cell_id": tstr .size 15,                 ; The community's H3 cell: 15 lower-case hexadecimal characters.
+  "cell_resolution": 0..15,                 ; The cell's resolution, any of 0 to 15; the bound of 7 is a location proof's, not a community's.
+  * tstr => ceg-value,
 }
 
 ; membership:{stage}, the stages widening and removal: counted, with no author; sub is the member.
@@ -84,17 +91,17 @@ membership-resignation = {
   * tstr => ceg-value,
 }
 
-; membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): authored by the invitee, or on the reply to a grant by the owner of the key the grant names, at federation scope, where sub is the grantee and never the author. It names the one row it answers in refs.answers, and no head and no target.
+; membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): a reply answers one row, a membership proposal, a duty conferral or a root's grant, and is placed as the row it answers. On a reply to a proposal or a conferral, author and sub are the one replying. On a reply to a root's grant (trust:confers) the author is the owner of the key the grant names, the sub is the grantee, and the row is placed at federation. Which of the three it is, is read with the answered row held, never from the absence of group. It names the one row it answers in refs.answers, and no head and no target.
 membership-reply = {
-  "author": identity-ref,                   ; The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key. On the reply to a grant the CWT sub is the grantee, never the author.
+  "author": identity-ref,                   ; The one replying, to one row: a membership proposal, a duty conferral or a root's grant. On a reply to a proposal or a conferral, author and sub are the one replying. On a reply to a root's grant (trust:confers), the author is the owner of the key the grant names and the sub is the grantee.
   "dimension": tstr,                        ; membership:acceptance:v1 or membership:decline:v1.
   ? "group_kind": "family" / "community",   ; Which group the proposal is to. (where the reply answers a membership proposal)
   ? "group": group-ref,                     ; The group's id, the group the proposal targets. (where the reply answers a membership proposal)
   ? "role": tstr,                           ; The role the proposal offered. (on an acceptance that restates the role offered)
-  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a reply to a grant is placed at federation.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: as the row it answers.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The one row answered, under answers: the proposal, or the grant. A reply names no head and no target. One that carries proposal_hash is refused.
+  "refs": refs,                             ; The one row answered, under answers: a membership proposal, a duty conferral or a root's grant. Which of the three it is, is read with the answered row held, never from the absence of group. A reply names no head and no target. One that carries proposal_hash is refused. An acceptance into a room names the joiner's KeyPackage, where it carries one, under the also role cites.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -137,7 +144,7 @@ entity-revocation = {
   * tstr => ceg-value,
 }
 
-; takedown_notice:{basis}: authored, or counted where an affiliation has one deciding seat (CC 4.4.3.12), with sub the claimant; or on a steward purge counted over the holders of the bundle in force, with no author and no claimant, sub the lineage's name and the bundle in refs.head.
+; takedown_notice:{basis}: authored, or counted where an affiliation has one deciding seat (CC 4.4.3.12), with sub the claimant; or on a steward purge counted over the holders of the bundle in force, with no author and no claimant, sub the lineage's name and the bundle in refs.head. Every other notice names the content row in refs.target, and is placed where that content is placed.
 takedown-notice = {
   ? "author": identity-ref,                 ; A steward purge is counted and carries none, and so is the notice of an affiliation with one deciding seat. (iff the notice is authored)
   "dimension": tstr,                        ; takedown_notice:{basis} with its version.
@@ -153,7 +160,10 @@ takedown-notice = {
   ? "counter_notice_channel": tstr,         ; A URI where counter-notices may be filed. (where the notice names one)
   ? "selection_counts": { * tstr => ceg-value }, ; The counts of the purge's selection by plane. (on a steward purge that states its counts)
   ? "expires_at": ms-time,                  ; POSIX milliseconds. (where the notice states its own end)
-  ? "refs": refs,                           ; The bundle in force, under head: the purge is counted over its holders. (on a steward purge)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: where the content it reaches is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The content row, the establishing attestation, under target, on every notice but a steward purge. Under head: the head of the standing exercised, on a duty holder's or a delegate's notice; none on a content subject's own; on a steward purge, the bundle in force.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -161,6 +171,55 @@ takedown-notice = {
 legal-basis = "dmca512" / "dsa_article16" / "tvec_terrorist" / "ncmec_csam" / "gifct_cip"
             / "community_standards" / "perceptual_hash_csam" / "osa_illegal_content"
             / "avmsd_age_inappropriate" / "court_order" / "steward_purge"
+
+; reconsideration:{grounds} (CC 3.1.9.2, CC 4.5.5): authored by the filer, or on a ruling by a holder of the review duty; type scores. It names the action contested in refs.target; a ruling states its outcome and names the head of the review standing in refs.head. Placed as the action it contests.
+reconsideration-row = {
+  "author": identity-ref,                   ; The filer, or on a ruling the holder of the review duty.
+  "dimension": tstr,                        ; reconsideration:{grounds} with its version; the row's type is scores.
+  ? "outcome": "reversed" / "partial" / "upheld", ; The ruling's outcome: a closed set. (on a ruling, and on no filing)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: where the action it contests is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The action contested, under target; on a ruling, the head of the review standing exercised, under head.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; quarantine:{state} (CC 3.1.9.2): authored by a holder of the slash duty; type scores; sub is the subject the marker is scoped to. A release names the withhold it lifts in refs.target.
+quarantine-marker = {
+  "author": identity-ref,                   ; The holder of the slash duty. The CWT sub is the subject the marker is scoped to.
+  "dimension": tstr,                        ; quarantine:{state} with its version; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  ? "refs": refs,                           ; On a release, the withhold it lifts, under target; the row the marker is about, under the also role cites. (on a release, and where the marker is about a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; slashing:{outcome} (CC 3.1.9.2): authored by a holder of the slash duty; type scores; sub is the subject of the verdict.
+slashing-verdict = {
+  "author": identity-ref,                   ; The holder of the slash duty. The CWT sub is the subject of the verdict.
+  "dimension": tstr,                        ; slashing:{outcome} with its version; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  ? "refs": refs,                           ; The rows of the proven ground it rests on, under the also role cites. (where the verdict names a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; content_class:{class} (CC 3.3.12): authored by the producer, or on reported by the member of the room who raises it; type scores. The row it labels stands under the also role cites; a reported row is placed at the room's scope.
+content-class-label = {
+  "author": identity-ref,                   ; The producer; on reported, the member of the room who raises it.
+  "dimension": tstr,                        ; content_class:{class} with its version; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: on reported, the room's scope.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  ? "refs": refs,                           ; The row it labels, under the also role cites. A ballot:moderation_action names a reported row in refs.answers. (on reported, and where the label is about a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
 
 ; custody:{kind}: the device's own report; author, iss and sub are the device.
 custody-ack = {
@@ -211,6 +270,105 @@ leaf-vouch = {
   "valid_from": ms-time,                    ; The start of the vouch, POSIX milliseconds.
   "valid_until": ms-time,                   ; Required. Later than valid_from, and at most leaf_vouch_max_secs after it.
   ? "refs": refs,                           ; The head of the signer's voice roster, under the also role voice, and no other row. (iff a room key signs)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names, and a last-resort one carries RFC 9420's last_resort extension inside it. It names no row, but for a room key the head of its voice roster.
+mls-key-package = {
+  "author": identity-ref,                   ; The member whose leaf it is, under its device key: author, iss and sub are the member.
+  "dimension": tstr,                        ; mls:key_package:v1; the row's type is scores.
+  "message": bstr,                          ; The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind. A last-resort KeyPackage carries RFC 9420's own last_resort extension inside it.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  ? "refs": refs,                           ; The head of the signer's voice roster, under the also role voice, and no other row. (iff a room key signs)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It names the roster head it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends under the also role cites.
+mls-commit = {
+  "author": identity-ref,                   ; The one member whose device commits; the row is never counted.
+  "dimension": tstr,                        ; mls:commit:v1; the row's type is scores.
+  "message": bstr,                          ; The serialized Commit: a sealed member, never blind.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the room's scope.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The roster head it realises, under head; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev; each KeyPackage it spends, under the also role cites.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; mls:welcome (CC 5.1, CC 5.4.4): authored by the committer, whose row signature is the Welcome's sender authentication; type scores; sub is the one joiner. Placed at self with the joiner named. It names the one Commit it follows under the also role cites, and no head. Its message is the deterministic encoding of [enc, ct], enc exactly 1120 bytes.
+mls-welcome = {
+  "author": identity-ref,                   ; The committer. The CWT sub is the one joiner.
+  "dimension": tstr,                        ; mls:welcome:v1; the row's type is scores.
+  "message": bstr,                          ; The deterministic encoding of the two-element array [enc, ct]: enc the X-Wing encapsulation, a byte string of exactly 1120 bytes, and ct the AEAD ciphertext, a byte string (CC 5.4.4). A sealed member, never blind.
+  "cohort_scope": "self",                   ; Where the row is placed: self, with the joiner named; held by the committer's own nodes and the joiner alone.
+  "refs": refs,                             ; The Commit it follows, under the also role cites.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; The body of a content row in a private room (CC 3.1.3.2): the epoch and the minter sealed, the ciphertext minted blind.
+content-body-private = {
+  "epoch": uint,                            ; The epoch of the key that seals the body: sealed, never blind.
+  "minter": identity-ref,                   ; The identity reference of the writing voice's room key: sealed, never blind.
+  ? "sealed": bstr,                         ; The ciphertext of the row's content: minted blind, so the map carries its digest and the value travels as a disclosure. (where it is disclosed)
+  ? redacted_claim_keys => [+ bstr .size 32], ; SD-CWT simple(59): the digest of sealed's disclosure. (where sealed was minted blind)
+  * tstr => ceg-value,
+}
+
+; A message's body in a public room (CC 3.1.3.2), the form text: its words minted blind.
+chat-body-text = {
+  "t": "text",                              ; The body's form: sealed, never blind.
+  ? "text": tstr,                           ; The message's words in clear text: minted blind. (where it is disclosed)
+  ? redacted_claim_keys => [+ bstr .size 32], ; SD-CWT simple(59): the digest of text's disclosure. (where text was minted blind)
+  * tstr => ceg-value,
+}
+
+; A reaction's body in a public room (CC 3.1.3.2): the emoji minted blind.
+chat-body-reaction = {
+  "t": "reaction",                          ; The body's form: sealed, never blind.
+  ? "emoji": tstr,                          ; The reaction: minted blind. (where it is disclosed)
+  ? redacted_claim_keys => [+ bstr .size 32], ; SD-CWT simple(59): the digest of emoji's disclosure. (where emoji was minted blind)
+  * tstr => ceg-value,
+}
+
+; A call's body in a public room (CC 3.1.3.2): nothing blind.
+chat-body-call = {
+  "t": "call",                              ; The body's form: sealed, never blind.
+  "call_id": tstr,                          ; The call the message announces: sealed.
+  "video": bool,                            ; Whether the call carries video: sealed.
+  "alert": bool,                            ; Whether the call alerts its audience: sealed.
+  * tstr => ceg-value,
+}
+
+; location_proof:{version} (CC 3.3.3, CC 4.5.9): authored by its subject alone, author and sub the subject; type scores. Its cell is 15 lower-case hex characters, at resolution 7 or coarser and equal to the one decoded from the cell. Its evidence is minted blind, and it names no row. Only its signer's withdrawal ends it.
+location-proof = {
+  "author": identity-ref,                   ; The subject: author, iss and sub are the subject; no proxy or delegate signs one.
+  "dimension": tstr,                        ; location_proof:v1; the row's type is scores.
+  "cell_id": tstr .size 15,                 ; The H3 cell: 15 lower-case hexadecimal characters.
+  "cell_resolution": 0..7,                  ; The cell's resolution, at most 7, equal to the resolution decoded from cell_id.
+  ? "attestation_evidence": bstr,           ; A hardware-attested location claim: minted blind. (where it is disclosed)
+  ? redacted_claim_keys => [+ bstr .size 32], ; SD-CWT simple(59): the digest of attestation_evidence's disclosure. (where attestation_evidence was minted blind)
+  ? "valid_until": ms-time,                 ; POSIX milliseconds. Absent means the proof states no end; never null. (where the proof states its end)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: federation typically, or a community the subject chooses.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; view_consent:{class} (CC 4.5.13, CC 3.1.9.2): authored by the viewer, author and sub the viewer, and by nobody for another; type scores. It names the one item it answers under the also role cites, and is placed where the item is placed.
+view-consent = {
+  "author": identity-ref,                   ; The viewer: author, iss and sub are the viewer; nobody signs one for another.
+  "dimension": tstr,                        ; view_consent:{class} with its version, the class the flag it answers; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: where the item is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The item, under the also role cites, and no other row.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -486,7 +644,7 @@ consent-leaf = {
 config-row = {
   "author": identity-ref,                   ; The node, or its live owner. The CWT sub is the node.
   "dimension": tstr,                        ; config:{scope} with its version; the row's type is scores.
-  "body": body,                             ; The configuration value the node is running.
+  "body": body,                             ; The configuration value the node is running. For the scope admission it MAY carry refused_peers, a set of identity references the node refuses rows from.
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: self for a leaf whose content structural invisibility protects.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)

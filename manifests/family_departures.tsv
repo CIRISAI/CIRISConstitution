@@ -184,12 +184,10 @@ ledger:promotion:{version}	subject_rule	one_ledger	{"attested_party": ["Targeted
 licensure:{authority_id}	lifecycle	adverse	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}
 location_proof:{version}	placement	unbuilt	["commons", "targeted_room"]
 location_proof:{version}	subject_rule	unbuilt	null
-location_proof:{version}	cosign_rule	unbuilt	null
-location_proof:{version}	freshness	unbuilt	null
-location_proof:{version}	lifecycle	unbuilt	null
+location_proof:{version}	lifecycle	unbuilt	{"expires": "valid_until honoured", "retraction_class": "peer", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}
 location_proof:{version}	replication	unbuilt	null
 location_proof:{version}	projection	unbuilt	null
-location_proof:{version}	erasure_route	unbuilt	null
+location_proof:{version}	erasure_route	unbuilt	["dsar (the subject's request)", "purge"]
 location_proof:{version}	governance	unbuilt	null
 membership:{stage}	placement	two_consents	["targeted_family", "targeted_room"]
 membership:{stage}	subject_rule	two_consents	{"proposal": "cardinality exactly 1 invitee (0 for a standing offer in an open public room), expires_at <= 30 d", "reply": "attested = invitee"}
@@ -199,6 +197,22 @@ membership:{stage}	replication	group_plane	{"audience": "may_receive_group_plane
 membership:{stage}	projection	typed_view	{"rebuild": "byte_equal", "table": "federation_{family,community}_membership_{widenings,revocations}"}
 membership:{stage}	governance	room_door_policy	"none (community_invite / community_remove rows vendored, not read)"
 mesh_config:{key}	lifecycle	read_note	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": ["no", "read-time clamp (fold_mesh_config)"], "supersedes": "same_attester", "withdraws_by": "{attester, subject}"}
+mls:commit	placement	unbuilt	"targeted_room"
+mls:commit	subject_rule	unbuilt	null
+mls:commit	freshness	unbuilt	null
+mls:commit	lifecycle	unbuilt	null
+mls:commit	replication	unbuilt	null
+mls:commit	projection	unbuilt	null
+mls:commit	erasure_route	unbuilt	null
+mls:commit	governance	unbuilt	null
+mls:key_package	placement	unbuilt	"targeted_room"
+mls:key_package	subject_rule	unbuilt	null
+mls:key_package	freshness	unbuilt	null
+mls:key_package	lifecycle	unbuilt	null
+mls:key_package	replication	unbuilt	null
+mls:key_package	projection	unbuilt	null
+mls:key_package	erasure_route	unbuilt	null
+mls:key_package	governance	unbuilt	null
 mls:leaf_vouch	placement	unbuilt	["self_collective", "targeted_room"]
 mls:leaf_vouch	subject_rule	unbuilt	null
 mls:leaf_vouch	freshness	unbuilt	null
@@ -207,6 +221,14 @@ mls:leaf_vouch	replication	unbuilt	null
 mls:leaf_vouch	projection	unbuilt	null
 mls:leaf_vouch	erasure_route	unbuilt	null
 mls:leaf_vouch	governance	unbuilt	null
+mls:welcome	placement	unbuilt	"addressed"
+mls:welcome	subject_rule	unbuilt	null
+mls:welcome	freshness	unbuilt	null
+mls:welcome	lifecycle	unbuilt	null
+mls:welcome	replication	unbuilt	null
+mls:welcome	projection	unbuilt	null
+mls:welcome	erasure_route	unbuilt	null
+mls:welcome	governance	unbuilt	null
 moderation:{allegation_type}	lifecycle	adverse; accountability	{"expires": "expires_at honoured", "retraction_class": "duty_record", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}
 moderation:{allegation_type}	erasure_route	accountability	"none (accountability record, unpurgeable: migration.rs:606)"
 moderation:{allegation_type}	governance	room_door_policy	"none (moderation_action mirror row vendored, not read)"
@@ -270,6 +292,14 @@ transport:canonical_rebind	cosign_rule	quorum	"holder quorum (CC 5.3.4)"
 trust:{job}:{version}	subject_rule	trust_edge_is_a_delegation	"delegation term required, no cycle, node agency scopes infra-only"
 trust:{job}:{version}	cosign_rule	quorum	"family charter witness quorum (check_charter_witness_quorum)"
 trust:{job}:{version}	freshness	standing_at_signing	{"W": "attach freshness window W (check_attach_freshness, CC 2.6.7); charter/cycle read received_at", "judged_at": "signed_instant_with_W"}
+view_consent:{class}	placement	unbuilt	["self_collective", "targeted_family", "targeted_room", "commons"]
+view_consent:{class}	subject_rule	unbuilt	null
+view_consent:{class}	freshness	unbuilt	null
+view_consent:{class}	lifecycle	unbuilt	null
+view_consent:{class}	replication	unbuilt	null
+view_consent:{class}	projection	unbuilt	null
+view_consent:{class}	erasure_route	unbuilt	null
+view_consent:{class}	governance	unbuilt	null
 wa_adjudication:{state}	cosign_rule	quorum	"WA quorum re-derived (no vocabulary value; CC moderator_quorum? no)"
 watchlist:{id}	placement	watchlist_per_group	"targeted_room"
 window:{state}	placement	unbuilt	["self_collective", "targeted_family", "targeted_room"]
