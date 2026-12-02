@@ -2616,3 +2616,7 @@ Text questions the models raised, to read and rule:
 - `membership:{stage}` `attest` confirm cell needs an arm by stage: decline and resignation are exits, one step.
 - Withdraw's way back (attest again) needs the bytes: where a node cuts them on withdraw the item has no way back and is confirmed. State it in CC 4.5.13, and decide after the roll whether a node keeps the signer's own copy at `self` on the signer's own withdraw (CC 2.4 "What the signer keeps").
 - A contact add at 0.6 signs no row; the first open of a pair room is the confirmed step.
+
+## Holon claim placement (2026-12-02, awaiting Eric's approval)
+
+- CC 3.1.11 pins `holon:claim` to `federation`. Proposed: a claim MAY be placed at any `cohort_scope` its signer chooses, blobs held for that scope; a claim at a narrower scope is no evidence to a reader outside it; placement cell changes from `commons`. Then a declaration meets a room's report, review and consent gate where it is placed in one. Check the licence gate against the family when writing it. Tell Holon the tag; its draft draft-moore-ciris-holon-decl updates its paragraph and reference.
