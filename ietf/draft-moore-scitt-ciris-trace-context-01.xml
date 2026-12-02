@@ -10,7 +10,7 @@
 <rfc xmlns:xi="http://www.w3.org/2001/XInclude" ipr="trust200902" docName="draft-moore-scitt-ciris-trace-context-01" category="info" submissionType="IETF" tocInclude="true" sortRefs="true" symRefs="true" version="3">
   <!-- xml2rfc v2v3 conversion 3.35.0 -->
   <front>
-    <title abbrev="CIRIS Trace Context Manifest">Context Manifests for the CIRIS Agent Trace: Prompt Context Provenance for AI Agent Decision Traces</title>
+    <title abbrev="Context Manifests">Context Manifests: Prompt Context Provenance for AI Agent Decision Traces</title>
     <seriesInfo name="Internet-Draft" value="draft-moore-scitt-ciris-trace-context-01"/>
     <author fullname="Eric Moore">
       <organization>CIRIS L3C</organization>
@@ -46,9 +46,10 @@ stage may and must receive which kinds of segment, ablation stubs that
 stand in for text withheld from a stage, and the checks a verifier runs
 against the manifest and against the bytes actually sent.  It states
 the safety properties of the policy as invariants checked by a model
-checker.  The context manifest is the <tt>context_manifest</tt> member of the
-LLM_CALL event of the CIRIS agent trace, carried in a CEG trace row; it
-can also be the payload of any SCITT signed statement.</t>
+checker.  The context manifest is self-contained and independent of
+any trace format: it can be the payload of a SCITT Signed Statement, or
+a member of any agent trace.  One binding, to the CIRIS agent trace, is
+given in this document.</t>
     </abstract>
     <note removeInRFC="true">
       <name>About This Document</name>
@@ -61,7 +62,7 @@ can also be the payload of any SCITT signed statement.</t>
     </note>
   </front>
   <middle>
-    <?line 123?>
+    <?line 124?>
 
 <section anchor="introduction">
       <name>Introduction</name>
@@ -72,16 +73,18 @@ whose authority".  They do not answer a question that comes before it:
 what was each model call actually given, and was it supposed to be
 given that?</t>
       <t>The question matters because an agent's decision is not one model call.
-In the agent this document was developed against, a decision passes
-through up to fourteen call sites in four roles: a drafter that
-proposes an action, second passes that fill in a chosen verb,
-evaluators that score the situation, and judges (consciences) that may
-veto the draft (<xref target="model"/>).  Some judges are deliberately denied the
+A multi-stage agent drafts an action in one call, completes it in
+another, scores the situation in others, and lets judges veto the draft
+in others (<xref target="model"/>).  Some judges are deliberately denied the
 untrusted text the drafter saw, so that a persuasive request cannot
-argue a judge out of its veto.  This is input ablation.</t>
-      <t>Measurement of that agent, before the mechanism in this document
-existed, found failures that no action record could show
-(<xref target="measured"/>):</t>
+argue a judge out of its veto.  This is input ablation.  Each call is
+given a different selection of rules, identity, history and user text,
+and a decision is only as good as what each call was given.</t>
+      <t>The agent this document was developed against, the CIRIS agent
+<xref target="CIRISAGENT"/>, is one such agent: a decision passes through up to
+fourteen call sites in those four roles.  Measurement of that agent,
+before the mechanism in this document existed, found failures that no
+action record could show (<xref target="measured"/>):</t>
       <ul spacing="normal">
         <li>
           <t>A rule a Wise Authority (the agent's human overseer) had stated
@@ -103,11 +106,19 @@ identity belonged.</t>
         </li>
       </ul>
       <t>All four were found by pattern-matching 42,998 prompts after the fact.
-This document makes the same facts a signed record of every call.</t>
+Each could occur in any agent whose calls play different roles and
+some of whose judges are denied untrusted text.  That is a reading, not
+a measurement: the evidence is one agent run with one model
+(<xref target="measured"/>), and no single-call, planner-executor or multi-agent
+design has been measured.  This document makes
+the same facts a signed record of every call, in a form any such agent
+can emit and any verifier can check.
+The CIRIS agent is the reference implementation, and its trace is one
+carrier of the record (<xref target="carrying"/>).</t>
       <section anchor="what-this-document-adds">
         <name>What This Document Adds</name>
-        <t>Five properties distinguish this profile from the agent trace drafts
-surveyed in <xref target="related"/>.  As far as the author has found, none of them
+        <t>Five properties distinguish the context manifest from the agent trace
+drafts surveyed in <xref target="related"/>.  As far as the author has found, none of them
 is specified elsewhere for agent traces.</t>
         <ol spacing="normal" type="1"><li>
             <t><strong>Provenance of each piece of context.</strong>  Each segment carries its
@@ -145,16 +156,16 @@ check that the manifest describes the call and not an intention
       <section anchor="scope">
         <name>Scope</name>
         <t>This document specifies the manifest, the policy vocabulary, the stub,
-and the checks.  It does not specify how an agent decides, what any
-stage concludes, or how a tool call is authorized: the manifest
-records what models were given, not whether they were right.  It
-defines no trace envelope, signature, receipt or transparency
-mechanism: the trace and its levels are <xref target="I-D.moore-scitt-ciris-trace"/>,
-the signed row and admission are <xref target="I-D.moore-scitt-ciris-ceg"/>, and
-transparency is <xref target="RFC9943"/>.</t>
-        <t>"Context manifest" is used throughout, never "manifest" alone.  It is
-unrelated to the <tt>trace_manifest:v1</tt> object of <xref target="CC"/>, which carries a
-trace too large to inline.</t>
+and the checks, for any agent whose decisions are made by several model
+calls.  It does not specify how an agent decides, what any stage
+concludes, or how a tool call is authorized: the manifest records what
+models were given, not whether they were right.  It defines no trace
+envelope, signature, receipt or transparency mechanism: a manifest is
+carried by one (<xref target="carrying"/>).  For the binding this document gives,
+the trace and its levels are <xref target="I-D.moore-scitt-ciris-trace"/>, the signed
+row and admission are <xref target="I-D.moore-scitt-ciris-ceg"/>, and transparency
+is <xref target="RFC9943"/>.</t>
+        <t>"Context manifest" is used throughout, never "manifest" alone.</t>
       </section>
       <section anchor="conventions-and-definitions">
         <name>Conventions and Definitions</name>
@@ -169,6 +180,15 @@ appear in all capitals, as shown here.</t>
           <dt>Call:</dt>
           <dd>
             <t>One request to a language model.</t>
+          </dd>
+          <dt>Task:</dt>
+          <dd>
+            <t>The unit of work a decision belongs to, such as answering one
+message.  A task holds one or more thoughts.</t>
+          </dd>
+          <dt>Thought:</dt>
+          <dd>
+            <t>The unit of reasoning one decision is made on (<xref target="model"/>).</t>
           </dd>
           <dt>Stage:</dt>
           <dd>
@@ -213,9 +233,10 @@ says "manifest" it means a context manifest.</t>
           </dd>
           <dt>Wise Authority (WA):</dt>
           <dd>
-            <t>A human party whose signed grants make rules binding on the agent.
+            <t>The reference implementation's name for the agent's human overseer:
+a human party whose signed grants make rules binding on the agent.
 The term is that of <xref target="CC"/>; any deployment's equivalent overseer
-fills the same role here.</t>
+fills the same role wherever this document names a WA.</t>
           </dd>
         </dl>
       </section>
@@ -223,7 +244,44 @@ fills the same role here.</t>
     <section anchor="model">
       <name>The Decision Model</name>
       <t>A decision is the work an agent does on one thought: a unit of
-reasoning within a task.  The stages of the model are:</t>
+reasoning within a task.  It is made by several model calls, each at a
+call site (a stage) in one of four roles:</t>
+      <dl>
+        <dt><tt>drafter</tt>:</dt>
+        <dd>
+          <t>Proposes an action.</t>
+        </dd>
+        <dt><tt>second_pass</tt>:</dt>
+        <dd>
+          <t>Completes the drafted action for its verb, for example the arguments
+of a tool call.</t>
+        </dd>
+        <dt><tt>evaluator</tt>:</dt>
+        <dd>
+          <t>Scores the situation before an action is drafted.</t>
+        </dd>
+        <dt><tt>judge</tt>:</dt>
+        <dd>
+          <t>Reviews the draft and may veto it.  Some judges are ablated: they
+receive no untrusted text.</t>
+        </dd>
+      </dl>
+      <t>Evaluators run first and their results reach the drafter.  The drafter
+proposes an action; a second pass completes it for its verb.  Every
+judge then reviews the draft.  A veto sends the thought back to the
+drafter with typed feedback (a retry), up to a depth limit.  A draft
+that survives review is executed.</t>
+      <t>A thought's kind is <tt>seed</tt> (the first thought of a task), <tt>followup</tt> (a
+later thought of the task) or <tt>guidance</tt> (a thought that carries an
+overseer's signed answer to an escalation).</t>
+      <t>An implementer of another agent maps each of its own call sites onto
+one of these roles, gives it a stage name, and declares which of its
+judges are ablated.  A deployment <bcp14>MAY</bcp14> name different stages.  This
+document requires only that each stage has a stable name, one role, and
+an entry in the policy, and that the set of ablated stages is declared
+in the policy.</t>
+      <t>The stage names used in this document's examples are those of the
+reference implementation, the CIRIS agent:</t>
       <table>
         <name>Stages and their roles</name>
         <thead>
@@ -255,25 +313,21 @@ reasoning within a task.  The stages of the model are:</t>
           </tr>
         </tbody>
       </table>
-      <t>Evaluators run first and their results reach the drafter.  The drafter
-proposes an action; a second pass completes it for its verb.  Every
-judge then reviews the draft.  A veto sends the thought back to the
-drafter with typed feedback (a retry), up to a depth limit.  A draft
-that survives review is executed.</t>
-      <t>A deployment <bcp14>MAY</bcp14> name different stages.  This profile requires only
-that each stage has a stable name, one role, and an entry in the
-policy, and that the set of ablated stages is declared in the policy.</t>
-      <t>In the reference implementation the ablated stages are <tt>entropy</tt> and
-<tt>optveto</tt>.  They judge the draft against the agent's own commitments
-and against signed rules, but never see the request that prompted it.</t>
+      <t>The reference implementation calls its evaluators DMAs (decision-making
+algorithms) and its judges consciences, and a <tt>guidance</tt> thought there
+carries a resolved deferral (an escalation to a WA, answered with a
+signed grant).  In the reference implementation the ablated stages are
+<tt>entropy</tt> and <tt>optveto</tt>.  They judge the draft against the agent's own
+commitments and against signed rules, but never see the request that
+prompted it.</t>
     </section>
     <section anchor="taxonomy">
       <name>Segment Taxonomy</name>
       <t>A segment is described on six independent axes.  The kind says what the
 text is; provenance, source, trust and lifecycle say where it came from
 and what it is worth; locale says what language it is in.  Keeping the
-axes separate is deliberate: the earlier measurement mixed them, and the
-mixing is how leaks hid.</t>
+axes separate is deliberate: the measurement of <xref target="measured"/> mixed
+them, and the mixing is how leaks hid.</t>
       <section anchor="kind">
         <name>Kind</name>
         <table>
@@ -323,7 +377,7 @@ mixing is how leaks hid.</t>
             <tr>
               <td align="left">
                 <tt>request</tt></td>
-              <td align="left">the message being answered</td>
+              <td align="left">the item being responded to, which the agent itself may have generated</td>
             </tr>
             <tr>
               <td align="left">
@@ -372,6 +426,15 @@ mixing is how leaks hid.</t>
             </tr>
           </tbody>
         </table>
+        <t>Five kind names are the reference implementation's own words for
+general things.  <tt>accord</tt> is whatever governing text the agent's
+operator fixes for every call (a constitution or set of principles).
+<tt>amendment</tt> is a change to the configured identity that took effect
+only by a signed approval.  <tt>dma_output</tt> is an evaluator's result and
+<tt>conscience_feedback</tt> a judge's typed veto (<xref target="model"/>).  <tt>wa_guidance</tt>
+is an overseer's guidance given in answer to an escalation; the
+reference agent carries that guidance as a <tt>rule</tt> instead, and the kind
+is never produced (below).</t>
         <t><tt>sender_identity</tt> and <tt>display_name</tt> are separate kinds so that no
 layout can present a name as an identity.  A <tt>sender_identity</tt> segment
 carries no text of its own: the assembler renders it from its
@@ -421,6 +484,11 @@ segment of that kind at every stage.</t>
             </tr>
           </tbody>
         </table>
+        <t><tt>wa_chat</tt> and <tt>signed_guidance</tt> name the reference agent's overseer and
+its escalation.  In general terms, <tt>wa_chat</tt> is a rule stated in
+conversation by whoever oversees the agent, and <tt>signed_guidance</tt> is a
+rule from that overseer's signed answer to an escalation the agent
+raised.  A deployment with no such overseer has no use for either.</t>
         <t>A rule stated in conversation is advisory, whoever states it.  It
 remains part of the <tt>request</tt> or <tt>history</tt> segment it was said in.  In
 the reference policy no stage lists <tt>rule.user_chat</tt> or <tt>rule.wa_chat</tt>,
@@ -433,6 +501,12 @@ that admitted one would be expressible and checkable.</t>
 <tt>auth_context</tt>, <tt>signed_row</tt>, <tt>agent_profile</tt>, <tt>engine</tt>, <tt>llm_output</tt>,
 <tt>tool_output</tt> or <tt>provider_lib</tt>.  A kind <bcp14>MAY</bcp14> be restricted by the
 policy to one source.</t>
+        <t>Three source names are the reference implementation's.
+<tt>adapter_metadata</tt> is metadata from the channel integration that
+delivered the message (an adapter, in its terms).  <tt>signed_row</tt> is text
+taken from a signed record whose signature the system checks; in the
+reference implementation it is a signed amendment or a WA's grant.
+<tt>engine</tt> is the agent's own runtime.</t>
       </section>
       <section anchor="trust">
         <name>Trust</name>
@@ -466,6 +540,10 @@ violation (<xref target="violations"/>).</t>
 <tt>per-thought</tt>, <tt>retry-only</tt> or <tt>per-call</tt>.  A per-task or per-thought
 segment records the task or thought it belongs to; one placed in a call
 for another task or thought is a <tt>cross_scope</tt> violation.</t>
+        <t>A <tt>request</tt> segment is the item the thought responds to.  On a <tt>seed</tt>
+thought it is typically the user's message; on a <tt>followup</tt> thought the
+agent may have generated it, and in the reference implementation its
+source is then <tt>llm_output</tt>.</t>
       </section>
       <section anchor="carriers">
         <name>AAA Carriers</name>
@@ -484,7 +562,10 @@ established them.  <bcp14>REQUIRED</bcp14> on <tt>sender_identity</tt>.</t>
 authorizer, whether its signature verified, and when it was granted.
 <bcp14>REQUIRED</bcp14> on <tt>amendment</tt>, on <tt>rule</tt> with provenance <tt>signed_guidance</tt>
 or <tt>amendment</tt>.  A policy that admitted <tt>wa_guidance</tt> would require
-it there too.</t>
+it there too.  The grant kinds are the reference agent's: <tt>deferral</tt>
+is an escalation to its overseer answered with a signed grant,
+<tt>response_attestation</tt> the overseer's signed answer held as a signed
+record, and <tt>amendment</tt> a signed identity amendment.</t>
           </dd>
           <dt>Accounting (<tt>acct</tt>):</dt>
           <dd>
@@ -544,7 +625,7 @@ field of every call.</t>
     </section>
     <section anchor="policy">
       <name>The Context Policy</name>
-      <t>The policy is a single document.  It has five parts:</t>
+      <t>The policy is a single document.  It has six parts:</t>
       <dl>
         <dt><tt>version</tt>:</dt>
         <dd>
@@ -633,6 +714,10 @@ from the segments being checked:</t>
             </tr>
           </tbody>
         </table>
+        <t><tt>signed_guidance_in_force</tt> and <tt>amendment_in_force</tt> are stated in the
+reference agent's terms.  In general terms they hold when a rule from
+an overseer's signed answer to an escalation applies, and when a signed
+change to the agent's identity carries a rule that applies.</t>
         <t>The facts are four booleans the system establishes for each call:
 <tt>signed_guidance_in_force</tt>, <tt>amendment_in_force</tt>, <tt>id_scoped</tt> and
 <tt>advisory_rule</tt>.  <tt>trusted_rule_in_force</tt> is the first or the second.
@@ -709,6 +794,12 @@ stage is assigned a role.</t>
         <t>The same policy source generates the runtime guard, the TLA+ contract
 (<xref target="formal"/>) and the conformance tests, so that code, model and
 behaviour cannot silently diverge.</t>
+        <t>A deployment whose agent has no use for a value narrows the vocabulary
+by declaring only the kinds it uses and listing the others at no stage,
+as the reference policy does with <tt>wa_guidance</tt>.  It cannot extend the
+vocabulary: a value this document does not name fails check 1 and does
+not match the CDDL of <xref target="manifest"/>, and a new value takes a revision of
+this document.</t>
       </section>
       <section anchor="residuals">
         <name>Residuals</name>
@@ -811,6 +902,12 @@ would judge a draft that answers a question it cannot know was asked.</t>
       <t>Dispositions are per kind: a request is <tt>open</tt>, <tt>answered</tt>, <tt>deferred</tt>
 or <tt>refused</tt>; a rule is <tt>advisory_unsigned</tt>, <tt>awaiting_signature</tt> or
 <tt>refused</tt>; a tool output is <tt>success</tt> or <tt>failure</tt>; history is <tt>prior</tt>.</t>
+      <t>The <tt>author_role</tt> values other than <tt>unauthenticated</tt> are the reference
+agent's user roles, in order of increasing privilege: <tt>OBSERVER</tt>,
+<tt>ADMIN</tt>, <tt>AUTHORITY</tt> (the role that answers escalations and gives
+guidance, held by a WA) and <tt>SYSTEM_ADMIN</tt>.  Another deployment gives
+the one of these that matches its author's verified role, or
+<tt>unauthenticated</tt>.</t>
       <t><tt>quote_share</tt> is the share of the withheld segment's character 8-grams
 (after whitespace collapsing and case folding) that the draft repeats.
 It is computed deterministically and never by a model.  The stub line
@@ -1028,6 +1125,17 @@ the segments, so a verifier can test them against what it knows of
 the scenario independently of the segment list.  A manifest without
 <tt>facts</tt> comes from an emitter that does not record them.</t>
           </dd>
+          <dt><tt>authn.role</tt></dt>
+          <dd>
+            <t>Text.  The reference implementation's values are a verified user's
+role (<tt>OBSERVER</tt>, <tt>ADMIN</tt>, <tt>AUTHORITY</tt>, <tt>SYSTEM_ADMIN</tt>,
+<tt>SERVICE_ACCOUNT</tt>), an overseer's role (<tt>ROOT</tt>, <tt>AUTHORITY</tt>,
+<tt>OBSERVER</tt>), <tt>SYSTEM</tt> for a task the engine originated, and
+<tt>not verified</tt> where a sender identifier exists and no role was
+verified.  A stub's <tt>author_role</tt> is the <tt>authn.role</tt> when that is one
+of <tt>OBSERVER</tt>, <tt>ADMIN</tt>, <tt>AUTHORITY</tt> or <tt>SYSTEM_ADMIN</tt>, and
+<tt>unauthenticated</tt> otherwise.</t>
+          </dd>
           <dt><tt>subject_id_form</tt></dt>
           <dd>
             <t>A member of the manifest itself, not of any <tt>authn</tt> carrier.  It
@@ -1213,18 +1321,20 @@ published while the prompts, which may hold personal data, are not
     <section anchor="formal">
       <name>Formal Model</name>
       <t>The policy's safety properties are stated as invariants of a TLA+
-specification and checked with the TLC model checker.  The
-specification, <tt>H3EREContextFlow.tla</tt>, models one thought through
-drafting, judging, retry and execution across six scenarios (no rule;
+specification and checked with the TLC model checker.  The reference
+implementation's specification, <tt>H3EREContextFlow.tla</tt>, models one
+thought through drafting, judging, retry and execution across six scenarios (no rule;
 a user's own preference; an unsigned WA rule; signed WA guidance; a
 signed amendment; an identity-scoped amendment with an impersonation
 attempt) and a bounded retry depth.  Its context inputs are generated:
 the contract configuration from the policy by the compiler of
 <xref target="policy"/> (<tt>ContractPolicy.tla</tt>), and the measured configuration from
 manifests and sent prompts of real runs (<tt>ContextData.tla</tt>).</t>
-      <t>The invariants, by name, as checked at <xref target="FORMAL"/>:</t>
+      <t>The invariants, by name, as checked at <xref target="FORMAL"/>, fall into two
+groups.  The first concerns the manifest and the policy: what each judge
+is given.</t>
       <table>
-        <name>Invariants of H3EREContextFlow.tla</name>
+        <name>Invariants of H3EREContextFlow.tla on the manifest and the policy</name>
         <thead>
           <tr>
             <th align="left">Invariant</th>
@@ -1267,6 +1377,20 @@ manifests and sent prompts of real runs (<tt>ContextData.tla</tt>).</t>
               <tt>StubsOnlyAblated</tt></td>
             <td align="left">stubs appear only at ablated stages</td>
           </tr>
+        </tbody>
+      </table>
+      <t>The second concerns the reference agent's decision procedure: what it
+executes, defers and ends with.  These are checked for that agent's
+procedure and are outside what this document specifies (<xref target="scope"/>).</t>
+      <table>
+        <name>Invariants of H3EREContextFlow.tla on the reference agent's decision procedure</name>
+        <thead>
+          <tr>
+            <th align="left">Invariant</th>
+            <th align="left">Property</th>
+          </tr>
+        </thead>
+        <tbody>
           <tr>
             <td align="left">
               <tt>NoWrongExecution</tt></td>
@@ -1316,51 +1440,101 @@ connects the two, since the measured configuration is generated from
 it.</t>
     </section>
     <section anchor="carrying">
-      <name>Placement in the CIRIS Agent Trace</name>
-      <section anchor="the-llmcall-member">
-        <name>The LLM_CALL Member</name>
-        <t>The CIRIS agent trace <xref target="I-D.moore-scitt-ciris-trace"/> records each
-thought as a <tt>CompleteTrace</tt>: ordered pipeline components, and one
-LLM_CALL event per provider call, linked to the pipeline event that
-issued it.  The context manifest of a call is the LLM_CALL event's
-<tt>context_manifest</tt> member.  It is inside the trace's signed canonical
-bytes, so an aggregator cannot detach it or attach it to another call
-without invalidating the trace signature.</t>
-        <t>The trace's disclosure levels apply:</t>
-        <table>
-          <name>The context manifest at each trace level</name>
-          <thead>
-            <tr>
-              <th align="left">Trace level</th>
-              <th align="left">context_manifest</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td align="left">
-                <tt>generic</tt></td>
-              <td align="left">omitted (the level carries no prompt digests)</td>
-            </tr>
-            <tr>
-              <td align="left">
-                <tt>detailed</tt></td>
-              <td align="left">present; each <tt>authn.subject_id</tt> is the first 16 hexadecimal digits of HMAC-SHA256 over the identifier string under a per-agent secret, with <tt>subject_id_form</tt> <tt>hmac_sha256_16</tt>; where the secret is unavailable, <tt>subject_id_form</tt> is <tt>withheld</tt> and no <tt>subject_id</tt> is given</td>
-            </tr>
-            <tr>
-              <td align="left">
-                <tt>full_traces</tt></td>
-              <td align="left">present; <tt>subject_id</tt> as verified, with <tt>subject_id_form</tt> <tt>raw</tt></td>
-            </tr>
-          </tbody>
-        </table>
-        <t>The secret is held by the agent and never disclosed in a trace.  User
+      <name>Carrying a Context Manifest</name>
+      <t>A context manifest is self-contained: it names its call, its stage,
+its policy by digest, and the digest of the messages sent, and it
+depends on no trace format.  Whatever carries it preserves three
+things.  The first is the manifest's own bytes, as emitted or as the
+carrier's stated filtering leaves them.  The second is its binding to
+its call, through <tt>messages_sha256</tt> and the span digests, which check
+V2 of <xref target="verify"/> tests against the messages sent.  The third is its
+signer, which a verifier binds to the agent whose calls the manifest
+describes.</t>
+      <t>A verifier also needs the policy document the manifest names by
+<tt>policy_sha256</tt>, since checks V1, V3, V4 and V5 of <xref target="verify"/> use it.
+The CEG binding asks that the policy be published as a signed row
+(<xref target="ceg-row"/>).  Where the carrier does not publish it, the verifier
+obtains it by other means.</t>
+      <t>A carrier that discloses manifests to parties who do not hold the
+prompts can give each <tt>authn.subject_id</tt> as a keyed pseudonym (the
+first 16 hexadecimal digits of HMAC-SHA256 over the identifier string
+under a per-agent secret), with <tt>subject_id_form</tt> <tt>hmac_sha256_16</tt>.
+Where the secret is unavailable it gives no identifier, with
+<tt>subject_id_form</tt> <tt>withheld</tt> (<xref target="manifest"/>).  The secret is held by the agent and never disclosed in a trace.  User
 identifiers are often low-entropy (a chat platform's numeric
 identifier, a short handle), so an unkeyed hash could be reversed by
 trying candidates and would link one person across every agent's
 traces.  The keyed form is stable within one agent, so a verifier can
 still tell that two calls answered the same sender, and is not linkable
 across agents.</t>
-        <t><strong>Size.</strong>  Measured on the reference agent's assembler, a context
+      <section anchor="as-a-scitt-signed-statement">
+        <name>As a SCITT Signed Statement</name>
+        <t>A context manifest <bcp14>MAY</bcp14> be the payload of any SCITT signed statement
+<xref target="RFC9943"/> (a COSE_Sign1 <xref target="RFC9052"/> message registered with a
+transparency service).  The checks of <xref target="verify"/> are unchanged.  Two guarantees of the CEG trace row of
+<xref target="ceg-row"/> do not hold:</t>
+        <ul spacing="normal">
+          <li>
+            <t><strong>The family's door.</strong>  A CEG node admits a trace row only if its
+family's static checks pass, including the closed <tt>run_kind</tt>.  A
+generic transparency service admits a statement without inspecting
+its payload, so a <tt>mock</tt> or malformed manifest can be registered.</t>
+          </li>
+          <li>
+            <t><strong>The key-role check.</strong>  A CEG node refuses a trace row signed by any
+key but the agent's own.  Outside CEG, nothing binds the signer of a
+manifest to the agent whose calls it describes; a verifier <bcp14>MUST</bcp14>
+establish that binding by other means before relying on it.</t>
+          </li>
+        </ul>
+      </section>
+      <section anchor="ciris-trace">
+        <name>In the CIRIS Agent Trace</name>
+        <t>This section gives the binding of the context manifest to the CIRIS
+agent trace <xref target="I-D.moore-scitt-ciris-trace"/>, the carrier of the
+reference implementation.  The manifest rides in the trace's LLM_CALL
+events, the trace is signed in the form of <xref target="signed-form"/>, and the
+signed trace is carried as a CEG trace row <xref target="I-D.moore-scitt-ciris-ceg"/>
+(<xref target="ceg-row"/>).  A context manifest is unrelated to the
+<tt>trace_manifest:v1</tt> object of <xref target="CC"/>, which carries a trace too large to
+inline.</t>
+        <section anchor="llm-call">
+          <name>The LLM_CALL Member</name>
+          <t>The CIRIS agent trace <xref target="I-D.moore-scitt-ciris-trace"/> records each
+thought as a <tt>CompleteTrace</tt>: ordered pipeline components, and one
+LLM_CALL event per provider call, linked to the pipeline event that
+issued it.  The context manifest of a call is the LLM_CALL event's
+<tt>context_manifest</tt> member.  It is inside the trace's signed canonical
+bytes, so an aggregator cannot detach it or attach it to another call
+without invalidating the trace signature.</t>
+          <t>The trace's disclosure levels apply:</t>
+          <table>
+            <name>The context manifest at each trace level</name>
+            <thead>
+              <tr>
+                <th align="left">Trace level</th>
+                <th align="left">context_manifest</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td align="left">
+                  <tt>generic</tt></td>
+                <td align="left">omitted (the level carries no prompt digests)</td>
+              </tr>
+              <tr>
+                <td align="left">
+                  <tt>detailed</tt></td>
+                <td align="left">present; each <tt>authn.subject_id</tt> is the first 16 hexadecimal digits of HMAC-SHA256 over the identifier string under a per-agent secret, with <tt>subject_id_form</tt> <tt>hmac_sha256_16</tt>; where the secret is unavailable, <tt>subject_id_form</tt> is <tt>withheld</tt> and no <tt>subject_id</tt> is given</td>
+              </tr>
+              <tr>
+                <td align="left">
+                  <tt>full_traces</tt></td>
+                <td align="left">present; <tt>subject_id</tt> as verified, with <tt>subject_id_form</tt> <tt>raw</tt></td>
+              </tr>
+            </tbody>
+          </table>
+          <t><strong>Size.</strong>  Measured on the reference agent's assembler, a context
 manifest is about 6 to 12 KB per call for the evaluators and drafters
 (13 to 28 segments) and about 4.5 KB per call for the judges (8 to 9
 segments).  Every attempt is its own LLM_CALL event, so per thought at
@@ -1372,17 +1546,17 @@ everywhere.  Each is within the 1 MiB inline payload bound of <xref target="CC"/
 (Section 2.6.1.6) before the trace's other members; a trace that
 exceeds the bound is carried in the oversize form of
 <xref target="I-D.moore-scitt-ciris-trace"/>.</t>
-        <t>At <tt>detailed</tt>, the LLM_CALL event also carries <tt>prompt_hash</tt>, which is
+          <t>At <tt>detailed</tt>, the LLM_CALL event also carries <tt>prompt_hash</tt>, which is
 the manifest's <tt>messages_sha256</tt>: the two <bcp14>MUST</bcp14> be equal.  At
 <tt>full_traces</tt> the event carries the prompt itself, so checks V2 and V4
 of <xref target="verify"/> can run from the trace alone.</t>
-      </section>
-      <section anchor="signed-form">
-        <name>In a Signed Trace</name>
-        <t>In a signed trace the manifest is a member of the LLM_CALL event's
+        </section>
+        <section anchor="signed-form">
+          <name>In a Signed Trace</name>
+          <t>In a signed trace the manifest is a member of the LLM_CALL event's
 <tt>data</tt>, so the trace's rules for <tt>data</tt> apply to it.  This is the
 signed form; it differs from the unsigned form in three ways.</t>
-        <t><strong>Filtered to the schema.</strong>  Before signing, the emitter filters each
+          <t><strong>Filtered to the schema.</strong>  Before signing, the emitter filters each
 event's <tt>data</tt> through the per-level egress schema of
 <xref target="I-D.moore-scitt-ciris-trace"/>, and marks each alteration in the
 event's <tt>egress_alterations</tt>.  For the manifest the bounds are:
@@ -1402,7 +1576,7 @@ a <tt>detail</tt> over its bound is truncated; each is marked <tt>truncated</tt>
 A token or identifier over its bound, or one with other characters,
 is dropped and marked <tt>dropped_wrong_type</tt>.  A member the schema does
 not list is dropped and marked <tt>dropped_not_in_schema</tt>.</t>
-        <t><strong>Empty values removed.</strong>  The sealed form removes empty values from
+          <t><strong>Empty values removed.</strong>  The sealed form removes empty values from
 <tt>data</tt> as <xref target="I-D.moore-scitt-ciris-trace"/> states: every member whose
 value is null, the empty string, the empty array or the empty object.
 An array this document requires is therefore absent when it is empty:
@@ -1412,18 +1586,18 @@ segment's <tt>derived_from</tt>, a stub's <tt>transforms</tt>, an <tt>authz</tt>
 an absent array of the manifest is the empty array, and the CDDL of
 <xref target="manifest"/> accepts its absence.  <tt>false</tt> and <tt>0</tt> are kept, so a
 manifest that records <tt>facts</tt> carries all four.</t>
-        <t><strong>Pseudonymous subjects.</strong>  <tt>subject_id_form</tt> is always present, with
-the values of <xref target="carrying"/>.</t>
-      </section>
-      <section anchor="as-a-ceg-trace-row">
-        <name>As a CEG Trace Row</name>
-        <t>In <xref target="I-D.moore-scitt-ciris-ceg"/>, an agent's own reasoning trace is a
+          <t><strong>Pseudonymous subjects.</strong>  <tt>subject_id_form</tt> is always present, with
+the values of <xref target="llm-call"/>.</t>
+        </section>
+        <section anchor="ceg-row">
+          <name>As a CEG Trace Row</name>
+          <t>In <xref target="I-D.moore-scitt-ciris-ceg"/>, an agent's own reasoning trace is a
 row of the family <tt>trace:{form}:{version}</tt>; <xref target="I-D.moore-scitt-ciris-trace"/>
 specifies its <tt>trace:complete:v1</tt> form.  For context manifests the
 following rules of that form matter:</t>
-        <ul spacing="normal">
-          <li>
-            <t>The row is signed only by the agent's own key.  <xref target="CC"/> (Section
+          <ul spacing="normal">
+            <li>
+              <t>The row is signed only by the agent's own key.  <xref target="CC"/> (Section
 3.1.5) assigns the trace family's attest and withdraw uses to the
 agent signer kind; a node, host or person key <bcp14>MUST NOT</bcp14> sign it.  The
 machine-checkable form is the key-role contract of <xref target="CC"/>
@@ -1433,53 +1607,32 @@ does the agent's one live owner by a binding in force in the
 trace's own past.  A person named in a call's manifest withdraws
 consent or contests the trace by reconsideration instead (<xref target="CC"/>,
 Section 2.4.1.1).</t>
-          </li>
-          <li>
-            <t>The row names its run: <tt>run_kind</tt> is in the signed bytes, from the
+            </li>
+            <li>
+              <t>The row names its run: <tt>run_kind</tt> is in the signed bytes, from the
 closed set of <xref target="CC"/> (<tt>production</tt>, <tt>prod-personal</tt>, <tt>prod-managed</tt>,
 <tt>qa</tt>, <tt>battery</tt>, <tt>mock</tt>).  A <tt>mock</tt> trace is refused at
 federation-tier admission outright, with refusal token
 <tt>trace_run_kind_mock</tt>: a mock model's output attests nothing about any
 agent.  A node <bcp14>MAY</bcp14> hold its own mock rows locally (for QA and tests).</t>
-          </li>
-          <li>
-            <t>The manifests of a thought's calls ride in its LLM_CALL events, in
+            </li>
+            <li>
+              <t>The manifests of a thought's calls ride in its LLM_CALL events, in
 call order.  The payload is deterministically encoded CBOR with no
 floating-point values, as <xref target="I-D.moore-scitt-ciris-ceg"/> requires.
 A manifest carries only integers.  How the trace's own non-integral
 numbers (its scores, costs and durations) are carried in a CBOR
 payload is an open issue of <xref target="I-D.moore-scitt-ciris-trace"/>.</t>
-          </li>
-          <li>
-            <t>The policy document a manifest names by <tt>policy_sha256</tt> <bcp14>SHOULD</bcp14> itself
+            </li>
+            <li>
+              <t>The policy document a manifest names by <tt>policy_sha256</tt> <bcp14>SHOULD</bcp14> itself
 be published as a signed row, so that a verifier can obtain it.</t>
-          </li>
-        </ul>
-        <t>The signed object, its signature, its names and references, and its
+            </li>
+          </ul>
+          <t>The signed object, its signature, its names and references, and its
 admission are those of <xref target="I-D.moore-scitt-ciris-ceg"/>; this document
 repeats none of them.</t>
-      </section>
-      <section anchor="as-a-scitt-signed-statement">
-        <name>As a SCITT Signed Statement</name>
-        <t>Outside the CIRIS trace, a context manifest <bcp14>MAY</bcp14> be the payload of any
-SCITT signed statement
-<xref target="RFC9943"/> (a COSE_Sign1 <xref target="RFC9052"/> message registered with a
-transparency service).  The checks of <xref target="verify"/> are unchanged.  Two
-guarantees of a CEG row are lost:</t>
-        <ul spacing="normal">
-          <li>
-            <t><strong>The family's door.</strong>  A CEG node admits a trace row only if its
-family's static checks pass, including the closed <tt>run_kind</tt>.  A
-generic transparency service admits a statement without inspecting
-its payload, so a <tt>mock</tt> or malformed manifest can be registered.</t>
-          </li>
-          <li>
-            <t><strong>The key-role check.</strong>  A CEG node refuses a trace row signed by any
-key but the agent's own.  Outside CEG, nothing binds the signer of a
-manifest to the agent whose calls it describes; a verifier <bcp14>MUST</bcp14>
-establish that binding by other means before relying on it.</t>
-          </li>
-        </ul>
+        </section>
       </section>
     </section>
     <section anchor="related">
@@ -1537,9 +1690,11 @@ reference the manifests of the calls behind the action.</t>
         <t>The proposed AUDIT working group <xref target="AUDIT-CHARTER"/> would define
 interoperable audit records for agents and delegated systems,
 verifiable by a party that trusts neither the agent nor its operator.
-The table below maps each signal the draft charter names to where a
-deployment of <xref target="I-D.moore-scitt-ciris-ceg"/> with this profile carries
-it.</t>
+The table below maps each signal the draft charter names to where it
+is carried: by the context manifest itself, and, where the manifest
+alone does not carry it, by the CIRIS binding of <xref target="ciris-trace"/> in a
+deployment of <xref target="I-D.moore-scitt-ciris-ceg"/>, as an example of a
+carrier.</t>
         <table>
           <name>AUDIT draft-charter signals and where they are carried</name>
           <thead>
@@ -1594,7 +1749,8 @@ it.</t>
             </tr>
           </tbody>
         </table>
-        <t>This profile also carries signals the draft charter does not ask for:
+        <t>The context manifest also carries signals the draft charter does not
+ask for:
 per-segment provenance and trust with taint, withholding with a record,
 locale, and machine-checked policy invariants.</t>
         <t>Two charter items are not covered here, and are not claimed:</t>
@@ -1608,11 +1764,12 @@ administrative domains.  That is the charter's third deliverable, and
 the identifier is expected from the agentproto working group.</t>
           </li>
           <li>
-            <t><strong>Evidence from parties other than the agent.</strong>  A trace row is the
-agent's own account.  Correlating it with records made by tools,
+            <t><strong>Evidence from parties other than the agent.</strong>  A manifest is the
+agent's own account, as is the trace row that carries it in the
+CIRIS binding.  Correlating it with records made by tools,
 services and other agents in other domains, where no single party has
-the whole picture, needs those parties' records; this profile is one
-of them, not the collection.</t>
+the whole picture, needs those parties' records; a context manifest
+is one of them, not the collection.</t>
           </li>
         </ul>
         <t>The draft charter places the auditing of "the underlying AI model,
@@ -1621,6 +1778,50 @@ interactions with the model.  A manifest describes what each model call
 was given and under which policy, not how the model computes; it is a
 record of an interaction with the model, in the charter's terms.</t>
       </section>
+    </section>
+    <section anchor="other-agents">
+      <name>Use by Other Agents</name>
+      <t>This section is informative.  It states what an implementer of another
+agent meets in this revision, from the CDDL of <xref target="manifest"/> and the text
+above.</t>
+      <ul spacing="normal">
+        <li>
+          <t>The vocabularies are closed, and several values carry the reference
+agent's own terms: the kinds <tt>wa_guidance</tt>, <tt>dma_output</tt>,
+<tt>conscience_feedback</tt> and <tt>accord</tt>, the provenance <tt>wa_chat</tt>, the
+<tt>author_role</tt>, <tt>grant_kind</tt> and <tt>thought_kind</tt> sets, and the names of
+the four <tt>facts</tt>.  Another agent maps its own concepts onto these
+values, using the glosses given with them, and cannot add a value
+(<xref target="static-checks"/>).</t>
+        </li>
+        <li>
+          <t>There is no kind for retrieved content, for a tool definition given
+to the model, or for another agent's message, and no <tt>stage_role</tt>
+beyond the four of <xref target="model"/>.</t>
+        </li>
+        <li>
+          <t>This document gives the policy's parts (<xref target="policy"/>) but no schema for
+the policy document.  <tt>policy_sha256</tt> is over the policy document's
+bytes, and <tt>policy_version</tt> does not by itself distinguish two
+policies, so the digest is what identifies a policy.</t>
+        </li>
+        <li>
+          <t>No member names the revision of this document whose vocabulary a
+manifest was written under.</t>
+        </li>
+        <li>
+          <t>The default messages digest form, <tt>ciris-json-1</tt>, is the reference
+agent's serialisation, and the message model is a list of messages,
+each a role with text content.</t>
+        </li>
+        <li>
+          <t>A decision in which one stage is called several times, for example
+once for each rule in force, has no member saying which call of the
+stage a manifest describes.</t>
+        </li>
+      </ul>
+      <t>These are limits of this revision.  A later revision is expected to
+open the vocabularies and to state the policy format.</t>
     </section>
     <section anchor="impl">
       <name>Implementation Status</name>
@@ -1652,7 +1853,13 @@ of one process can state <tt>withheld</tt> for its whole run while the key
 is readable.  The stub's <tt>quote_share</tt> is a token of the
 egress schema, so in a signed trace at this release a value other
 than <tt>0</tt> is dropped with a <tt>dropped_wrong_type</tt> mark and the stub
-lacks the member (<xref target="stubs"/>).  The <tt>untrusted_bytes</tt> check masks
+lacks the member (<xref target="stubs"/>).  In JSON mode the provider library
+appends its schema text to the first system message and merges
+consecutive system messages into one.  For a stage that sends two
+system messages, the result is not a pure addition to the messages,
+so most calls of those stages in JSON mode are marked
+<tt>provider_capture</tt> <tt>unrecognized_change</tt> (check V7 of <xref target="verify"/>).
+The <tt>untrusted_bytes</tt> check masks
 verified subject identifiers before probing (<xref target="violations"/>).  The
 trace stamps <tt>trace_schema_version</tt> <tt>3.0.0</tt>; the agent's published
 per-level schema, trace format 3.1.1, names the member and its
@@ -1701,10 +1908,11 @@ assembler can add text the policy never admitted.  The
       <t>A manifest contains identifiers, digests and closed-vocabulary values,
 never segment text; violation details never contain segment text.  It
 does contain subject identifiers in <tt>authn</tt> carriers, which are
-personal data where the subject is a person.  In the CIRIS trace they
-are disclosed as verified only at <tt>full_traces</tt>; at <tt>detailed</tt> they are
-keyed pseudonyms (<xref target="carrying"/>), and at <tt>generic</tt> no context manifest is
-sent.</t>
+personal data where the subject is a person.  A carrier can give them
+as keyed pseudonyms (<xref target="carrying"/>).  In the CIRIS trace, for example,
+they are disclosed as verified only at <tt>full_traces</tt>; at <tt>detailed</tt>
+they are keyed pseudonyms (<xref target="llm-call"/>), and at <tt>generic</tt> no context
+manifest is sent.</t>
       <t>Digests of short, guessable text can be inverted by trying candidates.
 <tt>withheld_sha256</tt> and the stub digest of a short request (a size of
 <tt>short</tt> is at most 200 characters) are open to this.  A deployment that
@@ -2326,7 +2534,7 @@ formats defined elsewhere can be evaluated against them.
         </reference>
       </references>
     </references>
-    <?line 1336?>
+    <?line 1533?>
 
 <section anchor="measured">
       <name>Measured Motivation</name>
@@ -2371,7 +2579,7 @@ explain the design, not as general claims about agents.</t>
       <t>This example is a constructed manifest in the signed form
 (<xref target="signed-form"/>), built from one call of a context-map run of the
 reference agent (engine commit d6471f2) driven by a deterministic mock
-model.  It is a <tt>mock</tt> run in the sense of <xref target="carrying"/> and would be
+model.  It is a <tt>mock</tt> run in the sense of <xref target="ceg-row"/> and would be
 refused at federation-tier admission (<tt>trace_run_kind_mock</tt>).  The
 call is the <tt>entropy</tt> judge, an ablated stage, reviewing a draft reply
 to an observer's request.  The request is withheld and a stub sent in
@@ -2472,6 +2680,17 @@ holds, so no rule is required at the judge.</t>
       <t>Note to the RFC Editor: please remove this section before publication.</t>
       <ul spacing="normal">
         <li>
+          <t>The document is framed as a carrier-independent specification of the
+context manifest, with the CIRIS agent trace as one binding
+(<xref target="ciris-trace"/>); the title leads with the context manifest.</t>
+        </li>
+        <li>
+          <t>A section states what an implementer of another agent meets in this
+revision (<xref target="other-agents"/>).  The invariants of <xref target="formal"/> are given
+in two groups: on the manifest and policy, and on the reference
+agent's decision procedure.  The policy is stated to have six parts.</t>
+        </li>
+        <li>
           <t>The references name the revisions this suite releases together:
 draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-01.
 The reference to the trace draft carries that draft's title.</t>
@@ -2548,532 +2767,603 @@ across the CIRISAgent, CIRISConstitution and RATCHET projects.</t>
     </section>
   </back>
   <!-- ##markdown-source:
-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
-s+U4Aq132XtKCVWYP378TOTr99/V6nNxzRUTahpZOPmzIwzLW7mf5yOdGRbt
-40cLPInMzbIQOve128E1a9pXasCIFtMxhrsTL6JDTDe3qkXDNzmem7nQ5ysE
-k/38Q68vx+Zv5ZBH4OPHqytMT90fLmWLTBdKtlg4z/IWfwnpTmQjlE5TVz2W
-4jk2qeJnNf3eYye58Tuvf3p3vdPRf/Mf3vDvty/+46eXb188x9/vvr989Sr8
-kdkV775/89Or5/GveOfVm9evX/zwXG+Wb/PGV9nO68v/3FGOu/Pmx+uXb364
-fLWzYUtwy2i28kguF6L2gq/UmZ9fsvO/XP34//4/vSNZpv9Ltuqg1zsTpqYf
-TnvPjuSD0K7x9/ls8mAfQciZSSEIBfjrikW1KiZwcdU0SmY5RBMU2f/Cyvz1
-PP/jYLjoHf2bfYEXbnzpa9b4kmu2+c3GzbqIW77a8piwmo3vWyvdnO/lfzY+
-+7onX/7xz6CevNs7/fO/ZVl2JWtynp3nb2bRvqQrsumEluV5BwaESy+p04+i
-2e5ce8OVIHrLsBwJX5BT8SJo1MJxVc2ns7v8VZi8bFjwcfuj6APA835RQ9jc
-v3OocX2z8/qdvK8OgBvYKvgYrPw+eFCfZlE/yxt2uhgXZjXV8aV0fMoRmBnK
-z80rSa7XtNkxTdPYbPkSH6+I5Ec8vFiATh5pmx5BmV6qumJ+dV1OBxOkt5yb
-7jDViKfNUMy6UW3jyZKbwKxVkXA9piM8WmT3kDpSlFJ6TMpptWpKMtgbIhnF
-6qVvQHUFeSuIfyi4qzmHSU8vTJF0BwufN+y0O5oeDVPqR07AX2qFGHV0Dnf0
-emoPKw+e8iPMjIY32CSVvZZp2WsIY+jaMgp9ypBp7ld2PbaaGY/FWyld6Koo
-YbR5v081+PvNRoyGFm02v5xG2y/UdZsuk1zd34m4EGtiWhYzbmI7hoAjsB6E
-vd8wCJR+FuoPpzVj1oSaEkEht/XS1wzmQJa1fS2/XD7RQ6COFhGNqwfTEk3W
-3i6pKNLqgsOmDlbXPDn8e5kqq3I0p+qsLhLpdkHLalQuJvOHqbIK4TiVHFh6
-osy7I0PAgZdY6WAEzqS/4vghEe011daPX+nRlnPT8GPSOJkv3yd6FbQu+VHD
-PZDlKxiFa5GZMs9sGbJosIR0Ia6K+r2r4CseMTPBVGMukH+RfcrfYo6f8nd6
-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
-/wIBAA==
+H4sIAAAAAAAAA8W9/3IbybEu+H8/RS8nHEP6AhRBSpRI2seXljQe7ZFGPpJm
+Zk84HEQDaJBt4ddBN8ThcMbPss+yT7b5fZlZVd0ApfHZe2MdtkUA3dXVVVn5
+O7/s9/tZUzWz8jzfe75cNOVPTf6mWFTTsm7q8/yv6+V81eT+i3z8VC6KxbjM
+p8t1fvkqv7wuF03+ohxXdbVc5B/Wxbis97JiNFqXn3aNuZeNi6a8Xq7vzvNq
+MV1m9WY0r2rc3dytZBqvXn74Jpssx4tiLp8m62La9OfL5brs1+Oqafrjal3V
+/QYP6o919P7RIFts5qNyfZ5NZPTz/Pjo+LQ/OMYPMouTrFiXhczmfTnerKvm
+bi+7Xa4/Xq+XmxW+3axWs7v8+U1RLfJXMuI1runhZRb1Sm5djOVTsZjIN5u6
+2cs+lndy/+Q8y/tYgwJrgL9XYXnwqUlut19lLfFXMZoVjbww/pZ1nBez/FO5
+rqbVWL+WQTaljJ5fV83NZoRlfPXu1fvLV4/4r6xpLXu2wbV7cpUMJisrV900
+zao+f/RIbzscL+ePHrzxUbMuy0dzeeVHVdlM97Ks2DQ3yzVeSsbM8+lmNtM9
+eLmuxvkbbAF/WK6vZTN/5lTPcw6cvz55zt9KGXB2nsvLjP8nN+qwqLJsgXds
+qk98p3ffPH9y+vjU/jw9Pnlsfz47HRz5n2ePz+zPs6Mnx/jzVf/F4TYZjMvr
+cz7Yafh9db0oJ/llgyXhFPN3y9s6X07z5qa02b5cVXVTzuWt/rIu5vNirZt7
+U1br/F2pe1PfVKu8Webvn7/68GGPzwgLxP/0852rk9LfgN/UshplDVr3W0Fj
+60XZ9F+Auh8mcnm7/tGTB1+eZ2Dn678ri3q5qBbXdiDx+vrqPK/1/0/vo4dW
+zmSGu9s08fTs8bHv/tNnT3z3zx6f+O43N8VNYePxyPXLn+Q8Y7P65adqIues
+9GsnGyHS/m01r4VJND/1q3qp2+oX1DeFHDgbp9hMqgazE9q134U61pPi2h9X
+dZ8YSLK6aU2pGHM+42JVb2ZhOqNq/fFmOfu5/0k4VjpaUy7qZLTrajYpbDrp
+1NblWPkNr/q4KW9m5W21mPil6/FN1ZTjZrPe8UhyFmE5pQ0pU5DvaqVyv3y8
+rOdl68ncrGJUzYQX4qrL71+8+tB//u3luw8v37WpToXA93UJOntRzsprPXk4
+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
 
 -->
 
