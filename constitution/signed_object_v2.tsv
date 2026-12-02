@@ -177,11 +177,25 @@ membership	membership-keeps	"group"	family_key_id, community_key_id	payload	grou
 membership	membership-keeps	"member"	-	payload	identity-ref	always	3.1.3.2	The member whose content the row keeps.
 membership	membership-keeps	"refs"	-	payload	refs	always	3.1.3.2 2.6.1.9	The roster head the row is counted over in refs.head; exactly one end of that member's seat under the also role cites; 1 to 64 tips in trusted_through.
 membership	membership-keeps	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
-membership	membership-reply	"author"	attesting_key_id	payload	identity-ref	always	3.1.3.2 3.1.2.1	The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key.
+membership	membership-resignation	"author"	attesting_key_id	payload	identity-ref	always	3.1.3.2 3.3.4	The leaving member, who alone signs; equal to member.
+membership	membership-resignation	"dimension"	dimension	payload	tstr	always	3.1.3.2	membership:resignation:v1.
+membership	membership-resignation	"group_kind"	group_kind	payload	"family" / "community"	always	3.1.3.2	Which group the member leaves.
+membership	membership-resignation	"group"	family_key_id, community_key_id	payload	group-ref	always	3.1.3.2	The group's id.
+membership	membership-resignation	"member"	-	payload	identity-ref	always	3.1.3.2 3.3.4	The leaving member, equal to the CWT sub.
+membership	membership-resignation	"reason"	reason	payload	uint	where the resignation carries a reason	2.6.1.10	A code from the closed registry; free text stands in body.note.
+membership	membership-resignation	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed.
+membership	membership-resignation	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+membership	membership-resignation	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+membership	membership-resignation	"refs"	-	payload	refs	always	3.1.3.2 3.3.4 2.4.1.1 2.6.1.9	The roster head the member acts from in refs.head; other rows it names under the also role cites; it MAY carry trusted_through, the member's content rows held good.
+membership	membership-resignation	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+membership	membership-reply	"author"	attesting_key_id	payload	identity-ref	always	3.1.3.2 3.1.2.1	The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key. On the reply to a grant the CWT sub is the grantee, never the author.
 membership	membership-reply	"dimension"	dimension	payload	tstr	always	3.1.3.2	membership:acceptance:v1 or membership:decline:v1.
 membership	membership-reply	"group_kind"	group_kind	payload	"family" / "community"	where the reply answers a membership proposal	3.1.3.2	Which group the proposal is to.
 membership	membership-reply	"group"	family_key_id, community_key_id	payload	group-ref	where the reply answers a membership proposal	3.1.3.2	The group's id, the group the proposal targets.
 membership	membership-reply	"role"	role	payload	tstr	on an acceptance that restates the role offered	3.1.3.2	The role the proposal offered.
+membership	membership-reply	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed: a reply to a grant is placed at federation.
+membership	membership-reply	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+membership	membership-reply	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 membership	membership-reply	"refs"	-	payload	refs	always	3.1.3.2 3.1.2.1 2.6.1.3	The one row answered, under answers: the proposal, or the grant. A reply names no head and no target. One that carries proposal_hash is refused.
 membership	membership-reply	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 occurrence_revocation	occurrence-revocation	"author"	attesting_key_id	payload	identity-ref	unless the occurrence is of a user self	3.1.3 3.3.6.4	The revoker; a user self's revocation is counted over its roster at the head refs names and carries none.
@@ -366,6 +380,7 @@ build_manifest	build-descriptor	"manifest_size"	-	payload	uint .ge 1	always	3.1.
 grant	trust-confers	"dimension"	dimension	payload	tstr	always	3.1.1	trust:confers:v1.
 grant	trust-confers	"scope"	scope	payload	[+ tstr]	always	2.1 4.5.5	A set of scope tokens; a pipeline's holds infra:attest:provenance:build_manifest or infra:attest and no other.
 grant	trust-confers	"projects"	-	payload	[+ tstr]	on a build pipeline's grant	3.1.2.1 2.6.1.2	A set of project names; absent, the grant confers a build manifest for no project.
+grant	trust-confers	"cohort_scope"	cohort_scope	payload	"federation"	always	2.1 3.1.2.1	Where the row is placed: a root's grant is placed at federation.
 grant	trust-confers	"refs"	-	payload	refs	always	4.2.1 2.6.1.9	The bundle in force the grant is counted over, in refs.head.
 grant	trust-confers	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 grant_withdrawal	grant-withdrawal	"refs"	-	payload	refs	always	4.2.1 2.4.1.1	The grant withdrawn, under target; the head the withdrawal acts from, under head.
@@ -437,3 +452,37 @@ mesh_config	mesh-config-row	"valid_until"	valid_until	payload	ms-time	on the eme
 mesh_config	mesh-config-row	"grounds"	grounds	payload	tstr	where the row states its grounds	4.2.1	Why the root relieves. No rule reads it.
 mesh_config	mesh-config-row	"refs"	-	payload	refs	always	4.2.1 2.6.1.3	The bundle in force, under head. A row signed under a root grant names the acceptance it stands on under the also role stands_on.
 mesh_config	mesh-config-row	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+consent_replication	consent-replication	"author"	attesting_key_id	payload	identity-ref	always	3.3.7 3.3.1	The granting node, or the owner on an owner's grant. The CWT sub is the recipient peer.
+consent_replication	consent-replication	"dimension"	dimension	payload	tstr	always	3.3.7	consent:replication:v1; the row's type is scores.
+consent_replication	consent-replication	"subject_kind"	subject_kind	payload	"consent_replication"	always	3.3.7 2.3.2.3	The constant consent_replication.
+consent_replication	consent-replication	"grants"	-	payload	"replication"	always	3.3.7	The constant replication.
+consent_replication	consent-replication	"attestation_prefixes"	-	payload	[+ tstr]	always	3.3.7 2.6.1.2	The namespace prefixes the grant lets flow, trailing colon significant: a set of at least one.
+consent_replication	consent-replication	"subject_key_ids"	subject_key_ids	payload	[identity-ref]	always	3.3.7	The one recipient peer, equal to the CWT sub.
+consent_replication	consent-replication	"for_key_id"	for_key_id	payload	identity-ref	on an owner's grant for one of their own nodes, and on no other	3.3.7	The one node the owner's grant is for; the grant moves that node's rows only.
+consent_replication	consent-replication	"cohorts"	-	payload	[* replication-cohort]	where an owner's grant carries the node's cohort allow list	3.3.7 6.1.5.3 2.6.1.2	The cohorts whose content the node receives: a set. Empty means none; absent means the class default. Only where for_key_id is present.
+consent_replication	consent-replication	"valid_until"	valid_until	payload	ms-time	where the peering is time-boxed	3.3.7 3.3.5 2.6.2	POSIX milliseconds, later than asserted_at.
+consent_replication	consent-replication	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed: federation, or self on an owner's cohorts grant and where a node is unannounced.
+consent_replication	consent-replication	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+consent_replication	consent-replication	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+consent_replication	consent-replication	"refs"	-	payload	refs	where the grant is placed at federation, or supersedes a grant	3.3.7 2.6.1.3	The federation owner-binding of each of its two nodes, under the also role cites; a changed or renewed grant names the grant it supersedes under target.
+consent_replication	consent-replication	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+consent_replication	replication-cohort	"scope"	-	payload	"self" / "family" / "community" / "affiliations"	always	3.3.7	The cohort's scope: a closed set.
+consent_replication	replication-cohort	"target"	-	payload	group-ref	unless scope is self	3.3.7	The group's id, byte-exact; absent on self.
+consent	consent-leaf	"author"	attesting_key_id	payload	identity-ref	always	3.3.1 3.4.5	The emitter the leaf's class names. The CWT sub is the subject.
+consent	consent-leaf	"dimension"	dimension	payload	tstr	always	3.3.1	A consent leaf of the catalogue other than replication, with its version; the row's type is scores.
+consent	consent-leaf	"scope"	scope	payload	tstr / [* tstr]	on consent:state:granted, and on no other leaf	3.3.1 2.6.1.2	What the grant covers: a bare token or a set of tokens. One that names no token matches nothing; a granted row without it is malformed.
+consent	consent-leaf	"for_key_id"	for_key_id	payload	identity-ref	where the leaf names one key it is for	3.3.1	The one key the row is for.
+consent	consent-leaf	"valid_until"	valid_until	payload	ms-time	where the row states its own end	3.3.1 2.6.2	POSIX milliseconds; a grant lapses at this instant.
+consent	consent-leaf	"body"	-	payload	body	where the leaf carries one	3.3.1 2.6.1.10	The leaf's body.
+consent	consent-leaf	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed.
+consent	consent-leaf	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+consent	consent-leaf	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+consent	consent-leaf	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+config	config-row	"author"	attesting_key_id	payload	identity-ref	always	3.4.5 3.1.9	The node, or its live owner. The CWT sub is the node.
+config	config-row	"dimension"	dimension	payload	tstr	always	3.1.9	config:{scope} with its version; the row's type is scores.
+config	config-row	"body"	-	payload	body	always	3.1.9 2.6.1.10	The configuration value the node is running.
+config	config-row	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed: self for a leaf whose content structural invisibility protects.
+config	config-row	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+config	config-row	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+config	config-row	"refs"	-	payload	refs	where the row supersedes an earlier one	3.4.5.1 2.6.1.3	The row it supersedes, under target.
+config	config-row	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.

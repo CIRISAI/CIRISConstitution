@@ -715,7 +715,7 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 
 **Why.** The grant is the granting node's own consent, and the peer it names is its subject. The text gives the grant no recipient field.
 
-**Text.** CC 3.3.7: "the recipient peer is named in `subject_key_ids[] = [P]`"
+**Text.** CC 3.3.7: "The recipient peer P is the row's `sub` and the one entry of `subject_key_ids`."
 
 **Build.** The text states this and the pinned build does not enforce it; the cell records the build. The pinned build also reads a recipient field naming the node the grant is for. That reading is the build's and no rule of the text.
 
