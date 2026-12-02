@@ -2496,3 +2496,19 @@ TMIF thread moved to RegPolicy as a digest of the registered policy, offline ver
 CC 2.4.1.1 rules 3 and 4 (withdrawal by a proxy for a keyless party, and by a delegate) and the act-on-behalf kinds of CC 4.4.3.19 all ride a `delegates_to` row carrying a `scope` set. CC 2.6.1.4 tables a scoped delegation only as the owner-binding and the root grant; the store produces only those two. So rules 3 and 4 are unbuilt at 62, and the guardian's withdrawal for a minor with no key (CC 4.4.3.12) has no wire.
 To write: the row's family and dimension, its members (`sub` the delegate, `author` the delegator or the signer that sets a proxy up, `scope` a set, a term), how a canonical-hash party is named as delegator, how a chain links (`refs`), and the sentence that rule 4's delegation bears `consent_revocation` and no other scope carries a right to withdraw. Read how the duty conferral rows are tabled first; ask Kernel what its seat lane reads for a scoped edge.
 Also: kept list = family model `subject_may_withdraw` false, binding rules 2 to 4 only.
+
+## pre11 cut 2026-12-02 (commit c43bf0a2, tag object 3058e735) and what is owed after it
+
+Corrections I sent to Kernel and Persist (CC 3.3.1 already says them, no text change): `consent:state` folds by the per-party boundary fold, not the grant fold; a `consent:scope:{kind}` row is admitted and read by nothing; an owner's config row names the owner-binding in `refs.head` (landed in CC 3.4.5). Replication keeps its own fold (CC 3.3.7, cut=whole).
+
+Text owed for the next tag (pre12), all ruled:
+- MLS rows: KeyPackage, Commit, Welcome in the `mls:` family, authored, MLS bytes as a byte string, no blind members. Commit: `refs.head` roster head realised, `refs.prev` Commit extended, spends KeyPackages under `also.cites`; fork = slot rule, later Commit naming both decides; a Commit stands only where it realises every removal concluded in its head's past; a call key only from a standing branch; "roster head's author commits first" is a producer convention. Consume-once: spent when in a standing Commit's past; last-resort package exception to write. KeyPackage of a person not seated sits in their `self` room. Model it. Welcome signed bytes + X-Wing identifier wait on Verify.
+- Takedown notice table: `refs.target` the content row, `refs.head` the standing's head on a duty holder's notice (none on an author's own), `cohort_scope` + group ids. An authored notice is admitted at the door and concluded by CC 4.5.5 (a)/(b); only steward purge and one-seat affiliation notices are counted.
+- `reconsideration:{grounds}` table: `author`, `outcome` on a ruling only, `refs.target` the action, `refs.head` the review standing on a ruling, placement as the action's.
+- Tables for `quarantine:{state}`, `slashing:{outcome}`, `content_class:{class}` (flagged item under `also.cites`; ballots name the flag in `refs.answers`).
+- Takedown windows into constants.tsv (10/14/14/30 days, none for immediate, 72 h purge).
+- A notice or purge cuts a row's disclosures too; self/family disclosures served to no peer until the content key cascade exists.
+- Viewer reveal: `consent:state:granted` with `view` in `scope`, at `self` (what ran); passes no age gate.
+- Rule 4 delegation bears `consent_revocation`; scoped delegation row: READ CC 4.4.3.19 FIRST, it is named as that row's entry.
+Waiting on Persist for what ran: throttle, `revocation:peer_admission:{reason}`, DESCEND; and whether a chat message's text is a row member or a digest-named object (decides whether a duty holder's notice reaches a message).
+Stale after pre11: CC 3.3.7's three conformance bullets still in earlier member names (pinned by check_rule_entries); departure reason `replication_grant_names_peer` why/build_note out of date now `for_key_id` is stated; FORWARD_PAYLOAD lacks keeps and resignation.
