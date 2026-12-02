@@ -180,11 +180,11 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    Appendix C.  The Earlier Form . . . . . . . . . . . . . . . . . .  80
    Changes since draft-moore-scitt-ciris-ceg-04  . . . . . . . . . .  80
    Changes since draft-moore-scitt-ciris-ceg-03  . . . . . . . . . .  82
-   Changes since draft-moore-scitt-ciris-ceg-02  . . . . . . . . . .  84
+   Changes since draft-moore-scitt-ciris-ceg-02  . . . . . . . . . .  85
    Changes since draft-moore-scitt-ciris-ceg-01  . . . . . . . . . .  85
-   Changes since draft-moore-scitt-ciris-ceg-00  . . . . . . . . . .  85
+   Changes since draft-moore-scitt-ciris-ceg-00  . . . . . . . . . .  86
    Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  86
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  86
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  87
 
 1.  Introduction
 
@@ -718,10 +718,10 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    see it.
 
    Erasure drops a disclosure and alters no signed byte.  Which members
-   are blind is fixed by the family in [CC].  No fold, verdict or
-   admission reads a member that can be blinded.
-
-
+   are blind is fixed by the family in [CC], so a row that seals a
+   member its family blinds is refused at the door, blind_member_sealed
+   (Section 8.2).  No fold, verdict or admission reads a member that can
+   be blinded.
 
 
 
@@ -1160,16 +1160,16 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       of the key is of another identity, or the record names no
       predecessor, or the chain does not reach the genesis key, or the
       rotation is contested, or the occurrence that binds the key is of
-      another identity or evicted.  Where a link fails only by its
-      predecessor's own revoked_after, the reason carries the detail
+      another identity.  It is also Invalid, kid_not_of_iss, where an
+      occurrence of iss is evicted by a concluded eviction, the
+      statement is after that eviction, and no later occurrence of iss
+      is held.  Where a link fails only by its predecessor's own
+      revoked_after, the reason carries the detail
       rotation_after_revocation.
 
       Waiting is the answer for a key that is not yet shown to be a key
-      of iss: the statement is held and what it waits on is asked for
-      again.  Invalid is the answer for a key that the rows held show is
-      not one.
 
-   After a revocation.  A statement whose asserted_at is at or after the
+
 
 
 
@@ -1178,6 +1178,11 @@ Moore                      Expires 4 June 2027                 [Page 21]
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
+      of iss: the statement is held and what it waits on is asked for
+      again.  Invalid is the answer for a key that the rows held show is
+      not one.
+
+   After a revocation.  A statement whose asserted_at is at or after the
       revoked_after of a revocation of its key is Invalid,
       kid_not_of_iss, with the detail statement_after_revocation.  The
       revocation is one of the statement's key, whoever of the three
@@ -1221,11 +1226,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    schemes is broken.  The break of a suite is the first instant at
    which a party other than a key's holder can sign, open or collide
    under it.  No row marks the break, so this section protects only what
-   was registered before it.
-
-
-
-
 
 
 
@@ -1233,6 +1233,8 @@ Moore                      Expires 4 June 2027                 [Page 22]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
+
+   was registered before it.
 
    The logs of this section are the serve seats of the genesis bundle in
    force (Section 7.2): n seats, each keeping a log with its
@@ -1250,9 +1252,11 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    suites is a map of exactly three members, each a non-empty set:
    signature, of COSE algorithm identifiers; key_exchange, of
    wrap_algorithm wire strings; and digest, of COSE hash algorithm
-   identifiers.  An empty map, a missing or empty member, or any other
-   member is malformed: the bundle is Invalid, genesis_bundle_malformed,
-   with the detail genesis_bundle_schema (Section 7.2).
+   identifiers.  Each member is a set (Section 4), so one out of order
+   or holding a repeat is federation_set_semantics_unsorted.  An empty
+   map, a missing or empty member, or any other member is malformed: the
+   bundle is Invalid, genesis_bundle_malformed, with the detail
+   genesis_bundle_schema (Section 7.2).
 
    A reader MUST NOT hold a row, wrap or reference under a suite or
    digest form that is not in force for it, or that its software does
@@ -1275,10 +1279,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    recovery commitment made again, under a suite that stays in force.
    The retiring bundle MUST join every honest tip its signers hold, and
    its statements MAY be under the suite it retires.
-
-
-
-
 
 
 
@@ -1516,7 +1516,10 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
    8.   Check that kid's key is a key of iss (Section 6.2.3).  Answer
         Waiting on a chain link, a statement, the bundle in force or an
-        occurrence that is not held; otherwise Invalid, kid_not_of_iss.
+        occurrence that is not held or does not cover the statement.
+        Answer Invalid, kid_not_of_iss, after a concluded eviction of an
+        occurrence of iss where no later one is held; otherwise Invalid,
+        kid_not_of_iss.
 
    9.   Check iss against author, or against the party of a role the
         family names (Section 5.4).  For a withdraws or a recants row,
@@ -1549,9 +1552,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    A Waiting answer says what is missing.  The vectors of Appendix B
    write it as waiting:, the kind of thing missing and, in some files,
    what identifies it.
-
-
-
 
 
 
@@ -1919,7 +1919,10 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       stream's epoch, its tree size and its root.  A stream's id is av-
       or file- followed by 64 lowercase hexadecimal digits.  An inline
       blob's one-leaf log is named by 64 hexadecimal digits alone, and
-      an inline file publishes no head.
+      an inline file publishes no head.  An inline file of more than
+      16,384 bytes is a separate blob of one leaf.  One of at most
+      16,384 bytes is carried in its row as bytes and has no separate
+      blob (CC 3.1.3.4).
 
       A head that carries room is accountable, and one without it is
       best-effort.  A room may name transparency_services and
@@ -1948,12 +1951,9 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    verifier reports invalid: followed by the reason, and the vectors of
    Appendix B carry the same strings.
 
-   +====+=======================+=====================================+
-   |Step| Check                 | Reason                              |
-   +====+=======================+=====================================+
-   |1   | The statement is a    | not_cose_sign1                      |
-   |    | COSE_Sign1 under tag  |                                     |
-   |    | 18                    |                                     |
+
+
+
 
 
 
@@ -1962,6 +1962,12 @@ Moore                      Expires 4 June 2027                 [Page 35]
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
+   +====+=======================+=====================================+
+   |Step| Check                 | Reason                              |
+   +====+=======================+=====================================+
+   |1   | The statement is a    | not_cose_sign1                      |
+   |    | COSE_Sign1 under tag  |                                     |
+   |    | 18                    |                                     |
    +----+-----------------------+-------------------------------------+
    |1   | Statement, protected  | not_deterministic:<part>            |
    |    | header and payload    |                                     |
@@ -2004,12 +2010,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    |    | duplicates            |                                     |
    +----+-----------------------+-------------------------------------+
    |3   | A number is within    | body_number_unrepresentable         |
-   |    | CBOR's integer range  |                                     |
-   |    | (Section 4.5)         |                                     |
-   +----+-----------------------+-------------------------------------+
-   |3   | Each disclosure is    | malformed:sd-disclosure             |
-   |    | well formed           |                                     |
-   +----+-----------------------+-------------------------------------+
 
 
 
@@ -2018,6 +2018,12 @@ Moore                      Expires 4 June 2027                 [Page 36]
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
+   |    | CBOR's integer range  |                                     |
+   |    | (Section 4.5)         |                                     |
+   +----+-----------------------+-------------------------------------+
+   |3   | Each disclosure is    | malformed:sd-disclosure             |
+   |    | well formed           |                                     |
+   +----+-----------------------+-------------------------------------+
    |3   | Each disclosure opens | disclosure_unmatched                |
    |    | one digest the        |                                     |
    |    | payload carries, once |                                     |
@@ -2060,12 +2066,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    |5   | A key record meets    | key_record_out_of_window            |
    |    | its end rule          |                                     |
    |    | (Section 6.2.1)       |                                     |
-   +----+-----------------------+-------------------------------------+
-   |5   | A key record's        | key_record_bad_pq_custody           |
-   |    | attestation_evidence  |                                     |
-   |    | is a map, and its     |                                     |
-   |    | pq_custody, where     |                                     |
-   |    | present, one of the   |                                     |
 
 
 
@@ -2074,6 +2074,12 @@ Moore                      Expires 4 June 2027                 [Page 37]
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
+   +----+-----------------------+-------------------------------------+
+   |5   | A key record's        | key_record_bad_pq_custody           |
+   |    | attestation_evidence  |                                     |
+   |    | is a map, and its     |                                     |
+   |    | pq_custody, where     |                                     |
+   |    | present, one of the   |                                     |
    |    | three values          |                                     |
    +----+-----------------------+-------------------------------------+
    |5   | A key record of a     | key_record_bad_attestation_evidence |
@@ -2116,12 +2122,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    |    | family names          |                                     |
    +----+-----------------------+-------------------------------------+
    |9   | A family that scores  | dimension_missing                   |
-   |    | a dimension carries   |                                     |
-   |    | one                   |                                     |
-   +----+-----------------------+-------------------------------------+
-   |9   | A row supplied as the | target_mismatch                     |
-   |    | target of a withdraws |                                     |
-   |    | or a recants is the   |                                     |
 
 
 
@@ -2130,6 +2130,12 @@ Moore                      Expires 4 June 2027                 [Page 38]
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
+   |    | a dimension carries   |                                     |
+   |    | one                   |                                     |
+   +----+-----------------------+-------------------------------------+
+   |9   | A row supplied as the | target_mismatch                     |
+   |    | target of a withdraws |                                     |
+   |    | or a recants is the   |                                     |
    |    | row refs.target names |                                     |
    +----+-----------------------+-------------------------------------+
 
@@ -2172,12 +2178,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
    *  A fault in an element of an array is reported under the member
       that holds the array.
-
-
-
-
-
-
 
 
 
@@ -2265,24 +2265,24 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       | Withdrawal meets       | federation_withdraws_not_admitted  |
       | Section 8.3            |                                    |
       +------------------------+------------------------------------+
+      | No member its family   | blind_member_sealed                |
+      | blinds is sealed       |                                    |
+      | (Section 4.8)          |                                    |
+      +------------------------+------------------------------------+
 
                  Table 5: Admission checks and their tokens
 
    The first check needs no verification: a Substrate refuses at its
-   ceiling without completing the decode.  The last two are made on a
-   statement that verified.
+   ceiling without completing the decode.  The checks of a termed
+   delegation and of a withdrawal are made on a statement that verified.
+   The check of blind members is made at the door: a row carries each
+   member its family blinds absent or blind, and one that carries such a
+   member clear is malformed (CC 2.6.1.10, CC 2.7.1).
 
-   The other three are faults that verification also finds, so a
-   statement that has one never verifies.  A verifier and a Substrate
-   then name one fault in two vocabularies, and neither name is a second
-   check:
-
-
-
-
-
-
-
+   The checks of the type, of a null member and of a set are faults that
+   verification also finds, so a statement that has one never verifies.
+   A verifier and a Substrate then name one fault in two vocabularies,
+   and neither name is a second check:
 
 
 
@@ -3264,11 +3264,11 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 17.2.  Informative References
 
    [CC]       CIRIS L3C, "CIRIS Constitution, pre-release tag
-              v1.0-rc23-pre9", November 2026,
+              v1.0-rc23-pre11", November 2026,
               <https://github.com/CIRISAI/CIRISConstitution/tree/
-              v1.0-rc23-pre9>.  The tag v1.0-rc23-pre9, a pre-release of
-              1.0-rc23, is commit
-              45434457471074af25933c34c7cb075c5c0d484b.
+              v1.0-rc23-pre11>.  The tag v1.0-rc23-pre11, a pre-release
+              of 1.0-rc23, is commit
+              c43bf0a203cc75d3e4fa558cabe4ef574180b153.
 
    [CC-VECTORS]
               CIRIS L3C, "CIRISVerify v23.4.1",
@@ -4205,8 +4205,8 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 Appendix B.  Test Vectors
 
    The known-answer vectors of this form are the verifier's
-   [CC-VECTORS].  [CC] is the tag v1.0-rc23-pre9, a pre-release of
-   1.0-rc23, commit 45434457471074af25933c34c7cb075c5c0d484b.  It
+   [CC-VECTORS].  [CC] is the tag v1.0-rc23-pre11, a pre-release of
+   1.0-rc23, commit c43bf0a203cc75d3e4fa558cabe4ef574180b153.  It
    vendors the models and proofs of its causal kernel (CC 2.7), the
    proof of the key-of-issuer check of Section 6.2.3 among them, from
    the repository CIRISKernel at the tag kernel-v0.4.0, commit
@@ -4497,6 +4497,11 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       of iss is held and asked for again; one that the rows held show is
       not one is Invalid (Section 6.2.3).
 
+   *  Step 8 answers Waiting on an occurrence that does not cover the
+      statement, and Invalid, kid_not_of_iss, after a concluded eviction
+      of an occurrence of iss where no later one is held (Section 6.5,
+      Section 6.2.3).
+
    *  The Waiting answer of a withdraws or a recants row read under its
       family is step 9, and Table 3 lists it (Section 6.5).
 
@@ -4511,13 +4516,27 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       retired by a later bundle.  It states how a key, a grant and a
       digest name stand across a retirement, what a retirement costs,
       and the bounds at which [CC] checks the rule.  Step 2 of
-      Section 6.5 reads alg against the signature suites in force.
+      Section 6.5 reads alg against the signature suites in force.  Each
+      member of suites is a set, and one out of order or holding a
+      repeat is federation_set_semantics_unsorted.
+
+   *  A row that seals a member its family blinds is refused at the
+      door, blind_member_sealed, and Table 5 lists it (Section 4.8).
 
    *  Section 8.3 adds rule 5 of [CC]: an agent's one live owner, by a
       binding in force in the row's own past, withdraws the rows the
       agent signed, traces included.
 
    Other signed objects and receipts:
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 81]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
 
    *  A later genesis bundle may join tips by further_prev, and the
       join's rules are stated (Section 7, Section 5.3).
@@ -4530,13 +4549,8 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    *  A Receipt's iat is REQUIRED, and a Receipt without one is refused,
       receipt_no_instant (Section 7.4).
 
-
-
-
-Moore                      Expires 4 June 2027                 [Page 81]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
+   *  An inline file of at most 16,384 bytes is carried in its row and
+      has no separate blob (Section 7.5).
 
    Relationship to SCITT:
 
@@ -4549,7 +4563,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       proposals for a third trust relation, a companion reference and
       the statement-references scheme are listed (Section 12).
 
-   *  [CC] is pinned at the tag v1.0-rc23-pre9, a pre-release of
+   *  [CC] is pinned at the tag v1.0-rc23-pre11, a pre-release of
       1.0-rc23, whose kernel proofs are those of kernel-v0.4.0.  The
       vector files stay at the verifier's tag v23.4.1, and [CC] lists
       the row statements and key-of-issuer files this document pins
@@ -4573,6 +4587,13 @@ Changes since draft-moore-scitt-ciris-ceg-03
 
    Those five:
 
+
+
+Moore                      Expires 4 June 2027                 [Page 82]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  A rotation is stated in full.  A rotation record names the old
       key's record in refs.target, carries the new key's own statement
       and the old key's, keeps the old record's iss, and is made inside
@@ -4586,13 +4607,6 @@ Changes since draft-moore-scitt-ciris-ceg-03
       verifier that holds bare keys (Section 6.2.3).  Waiting is said to
       name a key at step 6 and a row at step 8, in every section
       (Section 6.5).
-
-
-
-Moore                      Expires 4 June 2027                 [Page 82]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  A key's liveness at the statement's instant is read at step 6.  A
       record covers an instant up to and not including its end, each key
@@ -4629,6 +4643,13 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    *  A trust root is the lineage of a genesis bundle, and the bundle's
       charter carries its parameters (Section 7).
 
+
+
+Moore                      Expires 4 June 2027                 [Page 83]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  Transparency follows SCITT throughout.  A service keeps its own
       log and issues its own Receipt; a root's charter and a room's
       record name the services heads are registered with, at a receipt
@@ -4642,13 +4663,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    *  refs gains further_prev and the also roles under, stands_on and
       voice, and head, answers and trusted_through are stated in full
       (Section 5.3).
-
-
-
-Moore                      Expires 4 June 2027                 [Page 83]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  On a row a room key signs, iss is the voice (Section 2.3).
 
@@ -4683,6 +4697,15 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
    *  The CDDL of Appendix A is the schema of [CC] 1.0-rc22.
 
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 84]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
 Changes since draft-moore-scitt-ciris-ceg-02
 
    Note to the RFC Editor: please remove this section before
@@ -4698,13 +4721,6 @@ Changes since draft-moore-scitt-ciris-ceg-02
 
    *  Every check has a reason or token, in one lower-case style, and
       the two tables of Section 8 are the complete list.
-
-
-
-Moore                      Expires 4 June 2027                 [Page 84]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  [CC] and each vector file are pinned by commit, each vector file
       also by SHA-256, and one row id known answer is given in full
@@ -4737,6 +4753,15 @@ Changes since draft-moore-scitt-ciris-ceg-01
    *  A fork of two first bundles under a thumbprint anchor roots on
       neither, and the holders a bundle seats name distinct devices.
 
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 85]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  refs.target names every row it can target, and the state a
       verifier reports for a superseded, withdrawn or recanted row is
       stated (Section 3, Section 5.3).
@@ -4751,16 +4776,6 @@ Changes since draft-moore-scitt-ciris-ceg-00
    *  The signed object is now the CBOR and COSE form of [CC] 1.0-rc20:
       a COSE_Sign1 over a deterministically encoded payload, with one
       composite ML-DSA-65 and Ed25519 signature.
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 85]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  The JSON, JCS and nested-signature sections are replaced by
       Section 4, Section 5 and Section 6.  The earlier form is reduced
@@ -4796,6 +4811,13 @@ Acknowledgments
    read, the two names of a row type outside the five, and the rule for
    naming a member in a reason are the result.
 
+
+
+Moore                      Expires 4 June 2027                 [Page 86]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    A reader of revision -03 pointed out that the statement id was named
    as if [RFC9943] defined it, that the text did not say how it stands
    to the COSE Sig_structure, and that a match on an id could be taken
@@ -4810,29 +4832,7 @@ Author's Address
 
    Eric Moore
    CIRIS L3C
-
-
-
-Moore                      Expires 4 June 2027                 [Page 86]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
-
    Email: eric@ciris.ai
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

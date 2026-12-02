@@ -62,12 +62,12 @@ informative:
   RFC9964:
   SD-CWT: I-D.draft-ietf-spice-sd-cwt-09
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre9"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre11"
     author:
       org: CIRIS L3C
     date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre9
-    annotation: "The tag v1.0-rc23-pre9, a pre-release of 1.0-rc23, is commit 45434457471074af25933c34c7cb075c5c0d484b."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre11
+    annotation: "The tag v1.0-rc23-pre11, a pre-release of 1.0-rc23, is commit c43bf0a203cc75d3e4fa558cabe4ef574180b153."
   I-D.moore-scitt-ciris-trace:
     title: "Signed Reasoning Traces of CIRIS Agents"
     author:
@@ -575,8 +575,10 @@ the unprotected header's `sd_claims` (label 17), only to one who may
 see it.
 
 Erasure drops a disclosure and alters no signed byte.  Which members
-are blind is fixed by the family in {{CC}}.  No fold, verdict or
-admission reads a member that can be blinded.
+are blind is fixed by the family in {{CC}}, so a row that seals a
+member its family blinds is refused at the door,
+`blind_member_sealed` ({{tokens}}).  No fold, verdict or admission
+reads a member that can be blinded.
 
 # Names {#names}
 
@@ -867,10 +869,12 @@ Invalid.
   the verifier could name is missing: each held record of the key is
   of another identity, or the record names no predecessor, or the
   chain does not reach the genesis key, or the rotation is contested,
-  or the occurrence that binds the key is of another identity or
-  evicted.  Where a link fails only by its predecessor's own
-  `revoked_after`, the reason carries the detail
-  `rotation_after_revocation`.
+  or the occurrence that binds the key is of another identity.  It is
+  also Invalid, `kid_not_of_iss`, where an occurrence of `iss` is
+  evicted by a concluded eviction, the statement is after that
+  eviction, and no later occurrence of `iss` is held.  Where a link
+  fails only by its predecessor's own `revoked_after`, the reason
+  carries the detail `rotation_after_revocation`.
 
 : Waiting is the answer for a key that is not yet shown to be a key
   of `iss`: the statement is held and what it waits on is asked for
@@ -939,7 +943,9 @@ of {{row-id}}.
 `suites` is a map of exactly three members, each a non-empty set:
 `signature`, of COSE algorithm identifiers; `key_exchange`, of
 `wrap_algorithm` wire strings; and `digest`, of COSE hash algorithm
-identifiers.  An empty map, a missing or empty member, or any other
+identifiers.  Each member is a set ({{canon}}), so one out of order
+or holding a repeat is `federation_set_semantics_unsorted`.  An
+empty map, a missing or empty member, or any other
 member is malformed: the bundle is Invalid,
 `genesis_bundle_malformed`, with the detail `genesis_bundle_schema`
 ({{genesis}}).
@@ -1139,7 +1145,10 @@ A verifier proceeds in this order:
 7. Verify the composite signature over the bytes received.
 8. Check that `kid`'s key is a key of `iss` ({{key-of-iss}}).  Answer
    Waiting on a chain link, a statement, the bundle in force or an
-   occurrence that is not held; otherwise Invalid, `kid_not_of_iss`.
+   occurrence that is not held or does not cover the statement.
+   Answer Invalid, `kid_not_of_iss`, after a concluded eviction of an
+   occurrence of `iss` where no later one is held; otherwise Invalid,
+   `kid_not_of_iss`.
 9. Check `iss` against `author`, or against the party of a role the
    family names ({{author}}).  For a `withdraws` or a `recants` row,
    whose family is its target's ({{family}}), answer Waiting on the
@@ -1434,7 +1443,9 @@ Stream heads.
   and its root.  A stream's id is `av-` or `file-` followed by 64
   lowercase hexadecimal digits.  An inline blob's one-leaf log is
   named by 64 hexadecimal digits alone, and an inline file publishes
-  no head.
+  no head.  An inline file of more than 16,384 bytes is a separate
+  blob of one leaf.  One of at most 16,384 bytes is carried in its row
+  as `bytes` and has no separate blob (CC 3.1.3.4).
 
 : A head that carries `room` is accountable, and one without it is
   best-effort.  A room may name `transparency_services` and
@@ -1587,14 +1598,18 @@ A Substrate refuses a row with a token.  {{CC}} names the tokens of
 | Each set is sorted and without duplicates ({{canon}}) | `federation_set_semantics_unsorted`, naming the member |
 | Termed delegation within 365 days ({{types}}) | `delegation_term_required` |
 | Withdrawal meets {{withdraw-rule}} | `federation_withdraws_not_admitted` |
+| No member its family blinds is sealed ({{erasable}}) | `blind_member_sealed` |
 {: #tab-admit title="Admission checks and their tokens"}
 
 The first check needs no verification: a Substrate refuses at its
-ceiling without completing the decode.  The last two are made on a
-statement that verified.
+ceiling without completing the decode.  The checks of a termed
+delegation and of a withdrawal are made on a statement that verified.
+The check of blind members is made at the door: a row carries each
+member its family blinds absent or blind, and one that carries such a
+member clear is malformed (CC 2.6.1.10, CC 2.7.1).
 
-The other three are faults that verification also finds, so a
-statement that has one never verifies.  A verifier and a Substrate
+The checks of the type, of a null member and of a set are faults that
+verification also finds, so a statement that has one never verifies.  A verifier and a Substrate
 then name one fault in two vocabularies, and neither name is a second
 check:
 
@@ -2329,8 +2344,8 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre9`, a pre-release of
-1.0-rc23, commit 45434457471074af25933c34c7cb075c5c0d484b.  It vendors
+{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre11`, a pre-release of
+1.0-rc23, commit c43bf0a203cc75d3e4fa558cabe4ef574180b153.  It vendors
 the models and proofs of its causal kernel (CC 2.7), the proof of the
 key-of-issuer check of {{key-of-iss}} among them, from the repository
 CIRISKernel at the tag `kernel-v0.4.0`, commit e53eb23587ac.
@@ -2577,6 +2592,10 @@ Verification:
   end of the record ({{verify}}).  A key not yet shown to be a key of
   `iss` is held and asked for again; one that the rows held show is
   not one is Invalid ({{key-of-iss}}).
+- Step 8 answers Waiting on an occurrence that does not cover the
+  statement, and Invalid, `kid_not_of_iss`, after a concluded eviction
+  of an occurrence of `iss` where no later one is held ({{verify}},
+  {{key-of-iss}}).
 - The Waiting answer of a `withdraws` or a `recants` row read under
   its family is step 9, and {{tab-waiting}} lists it ({{verify}}).
 - The list of reasons gains the detail `statement_after_revocation`,
@@ -2590,7 +2609,11 @@ Keys, suites and withdrawal:
   later bundle.  It states how a key, a grant and a digest name stand
   across a retirement, what a retirement costs, and the bounds at
   which {{CC}} checks the rule.  Step 2 of {{verify}} reads `alg`
-  against the signature suites in force.
+  against the signature suites in force.  Each member of `suites` is
+  a set, and one out of order or holding a repeat is
+  `federation_set_semantics_unsorted`.
+- A row that seals a member its family blinds is refused at the door,
+  `blind_member_sealed`, and {{tab-admit}} lists it ({{erasable}}).
 - {{withdraw-rule}} adds rule 5 of {{CC}}: an agent's one live owner,
   by a binding in force in the row's own past, withdraws the rows the
   agent signed, traces included.
@@ -2605,6 +2628,8 @@ Other signed objects and receipts:
   carry one ({{objects}}).
 - A Receipt's `iat` is REQUIRED, and a Receipt without one is
   refused, `receipt_no_instant` ({{receipts}}).
+- An inline file of at most 16,384 bytes is carried in its row and
+  has no separate blob ({{heads}}).
 
 Relationship to SCITT:
 
@@ -2616,7 +2641,7 @@ Open issues and the submission:
 - The open issues are restated: those above are closed, and the
   proposals for a third trust relation, a companion reference and
   the statement-references scheme are listed ({{open}}).
-- {{CC}} is pinned at the tag `v1.0-rc23-pre9`, a pre-release of
+- {{CC}} is pinned at the tag `v1.0-rc23-pre11`, a pre-release of
   1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`.  The
   vector files stay at the verifier's tag v23.4.1, and {{CC}} lists
   the row statements and key-of-issuer files this document pins
