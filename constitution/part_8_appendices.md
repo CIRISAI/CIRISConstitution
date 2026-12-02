@@ -3063,7 +3063,7 @@ In time:
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
-| attest | member | selfAct | true (by_scope) | true (always) | none |
+| attest | self | selfAct | true (by_scope) | true (always) | none |
 
 Count: `none` (CC 5.1)
 
@@ -3094,7 +3094,7 @@ Body: `author`, `dimension`, `suite`, `leaves`, `valid_from`, `valid_until`, `re
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
-| attest | member | selfAct | false | true (always) | none |
+| attest | self | selfAct | false | true (always) | none |
 
 Count: `none` (CC 5.1)
 

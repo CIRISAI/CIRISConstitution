@@ -3,7 +3,7 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "82ce399c12f718a9f07cb7fd9b280c3d54af6e37983ffc469aafbf583c005a1f",
+   "manifests/transitions.json": "a147ed3bd81940c61dcc67b92b16089759cc4c15d410356a49fa596a5c8d465e",
    "formal/derivation/signer_kind.tsv": "895bd9397e8a4e89e27c09f5a89ed4ce336567d6acaf786bd71a6c28f36235a0"
   },
   "kinds": [
@@ -6661,7 +6661,7 @@
    "verb": "attest",
    "leaf": null,
    "roles": [
-    "member"
+    "self"
    ],
    "kinds": [
     "agent",
@@ -6737,7 +6737,7 @@
    "verb": "attest",
    "leaf": null,
    "roles": [
-    "member"
+    "self"
    ],
    "kinds": [
     "agent",

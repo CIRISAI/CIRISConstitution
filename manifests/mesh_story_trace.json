@@ -1,9 +1,9 @@
 {
  "_meta": {
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",
-  "transitions_sha256": "82ce399c12f718a9f07cb7fd9b280c3d54af6e37983ffc469aafbf583c005a1f",
+  "transitions_sha256": "a147ed3bd81940c61dcc67b92b16089759cc4c15d410356a49fa596a5c8d465e",
   "policy_sha256": "85750784201150059aef28f3db8224deaf8f447f58c8adcce660759de12de99a",
-  "steps": 142,
+  "steps": 141,
   "rows": 104,
   "errors": []
  },
@@ -1007,32 +1007,15 @@
   },
   {
    "n": 37,
-   "note": "A stranger tries to commit in the room's group: refused, a Commit is a member's",
-   "actor": "erin",
-   "standing": [],
-   "view": {
-    "object": "commit:1",
-    "family": "mls:commit",
-    "state_before": null,
-    "state_after": "none",
-    "atoms": {}
-   },
-   "queue": [],
-   "chosen": null,
-   "refused": true,
-   "row": null
-  },
-  {
-   "n": 38,
    "note": "Bob's phone commits the roster head the room's count reached, spending Dave's KeyPackage: one member's row, never counted",
    "actor": "bob",
    "standing": [
-    "member"
+    "self"
    ],
    "view": {
     "object": "commit:1",
     "family": "mls:commit",
-    "state_before": "none",
+    "state_before": null,
     "state_after": "admitted",
     "atoms": {
      "last_attest_by": "bob"
@@ -1052,11 +1035,11 @@
    }
   },
   {
-   "n": 39,
+   "n": 38,
    "note": "Bob's phone sends Dave the Welcome that follows its Commit, placed at self with Dave named",
    "actor": "bob",
    "standing": [
-    "member"
+    "self"
    ],
    "view": {
     "object": "welcome:1",
@@ -1081,7 +1064,7 @@
    }
   },
   {
-   "n": 40,
+   "n": 39,
    "note": "Dave signs a claim that a holon declaration's checks held over the digests he cites; the reader's trust set weighs it",
    "actor": "dave",
    "standing": [
@@ -1110,7 +1093,7 @@
    }
   },
   {
-   "n": 41,
+   "n": 40,
    "note": "Carol vouches for the room by her regard for its listing, placed in public; it is her own word and no count",
    "actor": "carol",
    "standing": [
@@ -1139,7 +1122,7 @@
    }
   },
   {
-   "n": 42,
+   "n": 41,
    "note": "Bob's agent defers a question it should not decide alone",
    "actor": "agent:bob",
    "standing": [
@@ -1168,7 +1151,7 @@
    }
   },
   {
-   "n": 43,
+   "n": 42,
    "note": "Bob, the agent's steward, seats Grace over the agent's deferrals: his own delegation, bearing the answering as its scope",
    "actor": "bob",
    "standing": [
@@ -1198,7 +1181,7 @@
    }
   },
   {
-   "n": 44,
+   "n": 43,
    "note": "The agent tries to answer its own deferral: refused, no seat is the agent's to hold over itself",
    "actor": "agent:bob",
    "standing": [
@@ -1217,7 +1200,7 @@
    "row": null
   },
   {
-   "n": 45,
+   "n": 44,
    "note": "Dave, whom nobody seated, tries to answer: refused as unseated",
    "actor": "dave",
    "standing": [
@@ -1237,7 +1220,7 @@
    "row": null
   },
   {
-   "n": 46,
+   "n": 45,
    "note": "Grace answers from the seat Bob conferred",
    "actor": "grace",
    "standing": [
@@ -1266,7 +1249,7 @@
    }
   },
   {
-   "n": 47,
+   "n": 46,
    "note": "The agent defers again",
    "actor": "agent:bob",
    "standing": [
@@ -1295,7 +1278,7 @@
    }
   },
   {
-   "n": 48,
+   "n": 47,
    "note": "Bob answers this one himself: the conferrer keeps the duty he delegates",
    "actor": "bob",
    "standing": [
@@ -1324,7 +1307,7 @@
    }
   },
   {
-   "n": 49,
+   "n": 48,
    "note": "Dave tries to grant Carol's partnership for her: refused, the grant is her own",
    "actor": "dave",
    "standing": [
@@ -1344,7 +1327,7 @@
    "row": null
   },
   {
-   "n": 50,
+   "n": 49,
    "note": "Carol offers Bob's agent a partnership: her own grant",
    "actor": "carol",
    "standing": [
@@ -1373,7 +1356,7 @@
    }
   },
   {
-   "n": 51,
+   "n": 50,
    "note": "Carol tries to accept for the agent: refused, the acceptance is the other side's",
    "actor": "carol",
    "standing": [
@@ -1392,7 +1375,7 @@
    "row": null
   },
   {
-   "n": 52,
+   "n": 51,
    "note": "The agent accepts: the producer's own row",
    "actor": "agent:bob",
    "standing": [
@@ -1421,7 +1404,7 @@
    }
   },
   {
-   "n": 53,
+   "n": 52,
    "note": "Carol says what the partnership may be used for",
    "actor": "carol",
    "standing": [
@@ -1450,7 +1433,7 @@
    }
   },
   {
-   "n": 54,
+   "n": 53,
    "note": "Carol grants a bundle of her streams",
    "actor": "carol",
    "standing": [
@@ -1479,7 +1462,7 @@
    }
   },
   {
-   "n": 55,
+   "n": 54,
    "note": "The agent commits to how fast it deletes",
    "actor": "agent:bob",
    "standing": [
@@ -1508,7 +1491,7 @@
    }
   },
   {
-   "n": 56,
+   "n": 55,
    "note": "Carol withdraws the partnership: forward only",
    "actor": "carol",
    "standing": [
@@ -1538,7 +1521,7 @@
    }
   },
   {
-   "n": 57,
+   "n": 56,
    "note": "The agent reports the decay of what it held, stage by stage",
    "actor": "agent:bob",
    "standing": [
@@ -1567,7 +1550,7 @@
    }
   },
   {
-   "n": 58,
+   "n": 57,
    "note": "Carol tries to sign that the deletion is done: refused, that report is the producer's",
    "actor": "carol",
    "standing": [
@@ -1587,7 +1570,7 @@
    "row": null
   },
   {
-   "n": 59,
+   "n": 58,
    "note": "The agent reports the deletion complete",
    "actor": "agent:bob",
    "standing": [
@@ -1616,7 +1599,7 @@
    }
   },
   {
-   "n": 60,
+   "n": 59,
    "note": "Dave tries to grant the capture of Bob's node's traces: refused, that grant is the node owner's",
    "actor": "dave",
    "standing": [
@@ -1638,7 +1621,7 @@
    "row": null
   },
   {
-   "n": 61,
+   "n": 60,
    "note": "Bob grants it for the node he owns",
    "actor": "bob",
    "standing": [
@@ -1668,7 +1651,7 @@
    }
   },
   {
-   "n": 62,
+   "n": 61,
    "note": "The agent signs a summary of its own trace",
    "actor": "agent:bob",
    "standing": [
@@ -1697,7 +1680,7 @@
    }
   },
   {
-   "n": 63,
+   "n": 62,
    "note": "Bob's node returns its share of the census to a serve seat",
    "actor": "node:bob",
    "standing": [
@@ -1726,7 +1709,7 @@
    }
   },
   {
-   "n": 64,
+   "n": 63,
    "note": "Dave's stream publishes its signed head",
    "actor": "dave",
    "standing": [
@@ -1755,7 +1738,7 @@
    }
   },
   {
-   "n": 65,
+   "n": 64,
    "note": "Carol, a member of the room, acknowledges an act done there",
    "actor": "carol",
    "standing": [
@@ -1785,7 +1768,7 @@
    }
   },
   {
-   "n": 66,
+   "n": 65,
    "note": "Dave declares his own age band",
    "actor": "dave",
    "standing": [
@@ -1814,7 +1797,7 @@
    }
   },
   {
-   "n": 67,
+   "n": 66,
    "note": "Dave's key reports where its seed lives",
    "actor": "dave",
    "standing": [
@@ -1843,7 +1826,7 @@
    }
   },
   {
-   "n": 68,
+   "n": 67,
    "note": "Bob's node attests the verifier it runs",
    "actor": "node:bob",
    "standing": [
@@ -1872,7 +1855,7 @@
    }
   },
   {
-   "n": 69,
+   "n": 68,
    "note": "Bob's node, holding infra:attest, publishes an evidence row",
    "actor": "node:bob",
    "standing": [
@@ -1901,7 +1884,7 @@
    }
   },
   {
-   "n": 70,
+   "n": 69,
    "note": "Bob tries to sign a hard case himself: refused, the record is the admitting node's",
    "actor": "bob",
    "standing": [
@@ -1921,7 +1904,7 @@
    "row": null
   },
   {
-   "n": 71,
+   "n": 70,
    "note": "Bob's node, which admitted the row, records a hard case under infra:attest",
    "actor": "node:bob",
    "standing": [
@@ -1950,7 +1933,7 @@
    }
   },
   {
-   "n": 72,
+   "n": 71,
    "note": "Bob's node reports on itself",
    "actor": "node:bob",
    "standing": [
@@ -1979,7 +1962,7 @@
    }
   },
   {
-   "n": 73,
+   "n": 72,
    "note": "Bob's node reports the continuity of its audit chain",
    "actor": "node:bob",
    "standing": [
@@ -2008,7 +1991,7 @@
    }
   },
   {
-   "n": 74,
+   "n": 73,
    "note": "Bob's node reports whether its corpus has a measurable effective count",
    "actor": "node:bob",
    "standing": [
@@ -2037,7 +2020,7 @@
    }
   },
   {
-   "n": 75,
+   "n": 74,
    "note": "Bob's node reports its replication lag",
    "actor": "node:bob",
    "standing": [
@@ -2066,7 +2049,7 @@
    }
   },
   {
-   "n": 76,
+   "n": 75,
    "note": "Bob's node reports its relational anchor",
    "actor": "node:bob",
    "standing": [
@@ -2095,7 +2078,7 @@
    }
   },
   {
-   "n": 77,
+   "n": 76,
    "note": "Bob's node tries to sign a detection: refused, a detection is a detector's, under infra:detect",
    "actor": "node:bob",
    "standing": [
@@ -2114,7 +2097,7 @@
    "row": null
   },
   {
-   "n": 78,
+   "n": 77,
    "note": "A detector the root seated signs a detection under infra:detect",
    "actor": "detector:r",
    "standing": [
@@ -2143,7 +2126,7 @@
    }
   },
   {
-   "n": 79,
+   "n": 78,
    "note": "The detector reports correlated action",
    "actor": "detector:r",
    "standing": [
@@ -2172,7 +2155,7 @@
    }
   },
   {
-   "n": 80,
+   "n": 79,
    "note": "The detector reports a concentration of access",
    "actor": "detector:r",
    "standing": [
@@ -2201,7 +2184,7 @@
    }
   },
   {
-   "n": 81,
+   "n": 80,
    "note": "The detector reports a break in a hash chain",
    "actor": "detector:r",
    "standing": [
@@ -2230,7 +2213,7 @@
    }
   },
   {
-   "n": 82,
+   "n": 81,
    "note": "The detector reports an agent's acts against its stated reasons",
    "actor": "detector:r",
    "standing": [
@@ -2259,7 +2242,7 @@
    }
   },
   {
-   "n": 83,
+   "n": 82,
    "note": "Frank, holding the slash duty, signs a slashing verdict",
    "actor": "frank",
    "standing": [
@@ -2289,7 +2272,7 @@
    }
   },
   {
-   "n": 84,
+   "n": 83,
    "note": "Frank, the room's moderator, enables a watchlist for the room",
    "actor": "frank",
    "standing": [
@@ -2319,7 +2302,7 @@
    }
   },
   {
-   "n": 85,
+   "n": 84,
    "note": "Bob's node files a Contribution for a vote to name",
    "actor": "node:bob",
    "standing": [
@@ -2348,7 +2331,7 @@
    }
   },
   {
-   "n": 86,
+   "n": 85,
    "note": "Bob tries to publish a seat's sum: refused, a sum is a serve seat's",
    "actor": "bob",
    "standing": [
@@ -2368,7 +2351,7 @@
    "row": null
   },
   {
-   "n": 87,
+   "n": 86,
    "note": "A serve seat publishes the sum of the shares it accepted",
    "actor": "seat:1",
    "standing": [
@@ -2397,7 +2380,7 @@
    }
   },
   {
-   "n": 88,
+   "n": 87,
    "note": "The seat publishes the count the two sums make",
    "actor": "seat:1",
    "standing": [
@@ -2426,7 +2409,7 @@
    }
   },
   {
-   "n": 89,
+   "n": 88,
    "note": "Dave sends his community cell to a tally member, as every member does every period",
    "actor": "dave",
    "standing": [
@@ -2455,7 +2438,7 @@
    }
   },
   {
-   "n": 90,
+   "n": 89,
    "note": "Dave tries to publish a tally member's sum: refused, he was not drawn",
    "actor": "dave",
    "standing": [
@@ -2474,7 +2457,7 @@
    "row": null
   },
   {
-   "n": 91,
+   "n": 90,
    "note": "Carol, drawn as a tally member, publishes her sum into the room",
    "actor": "carol",
    "standing": [
@@ -2504,7 +2487,7 @@
    }
   },
   {
-   "n": 92,
+   "n": 91,
    "note": "Carol publishes how many members the room expects to be active",
    "actor": "carol",
    "standing": [
@@ -2534,7 +2517,7 @@
    }
   },
   {
-   "n": 93,
+   "n": 92,
    "note": "Carol publishes a poll's tally",
    "actor": "carol",
    "standing": [
@@ -2564,7 +2547,7 @@
    }
   },
   {
-   "n": 94,
+   "n": 93,
    "note": "A stranger tries to cast a ballot for moderator: refused, a ballot is a live member's",
    "actor": "erin",
    "standing": [],
@@ -2581,7 +2564,7 @@
    "row": null
   },
   {
-   "n": 95,
+   "n": 94,
    "note": "Dave ranks his choices for moderator",
    "actor": "dave",
    "standing": [
@@ -2610,7 +2593,7 @@
    }
   },
   {
-   "n": 96,
+   "n": 95,
    "note": "Carol casts her ballot",
    "actor": "carol",
    "standing": [
@@ -2639,7 +2622,7 @@
    }
   },
   {
-   "n": 97,
+   "n": 96,
    "note": "Carol withdraws her ballot: her own act, counted as withdrawn",
    "actor": "carol",
    "standing": [
@@ -2669,7 +2652,7 @@
    }
   },
   {
-   "n": 98,
+   "n": 97,
    "note": "A stranger tries to vote on a moderation action: refused, a ballot is a live member's",
    "actor": "erin",
    "standing": [],
@@ -2686,7 +2669,7 @@
    "row": null
   },
   {
-   "n": 99,
+   "n": 98,
    "note": "Carol votes against a moderation action no moderator took",
    "actor": "carol",
    "standing": [
@@ -2715,7 +2698,7 @@
    }
   },
   {
-   "n": 100,
+   "n": 99,
    "note": "Dave tries to accept the seat: refused, the count did not yield him",
    "actor": "dave",
    "standing": [
@@ -2734,7 +2717,7 @@
    "row": null
   },
   {
-   "n": 101,
+   "n": 100,
    "note": "Frank, whom the count yields, accepts and binds the ballots he was seated on",
    "actor": "frank",
    "standing": [
@@ -2764,7 +2747,7 @@
    }
   },
   {
-   "n": 102,
+   "n": 101,
    "note": "Dave tries to list the room: refused, a listing is signed by a holder of the room's moderate duty",
    "actor": "dave",
    "standing": [
@@ -2783,7 +2766,7 @@
    "row": null
   },
   {
-   "n": 103,
+   "n": 102,
    "note": "Frank, who holds the moderate duty, lists the room",
    "actor": "frank",
    "standing": [
@@ -2813,7 +2796,7 @@
    }
   },
   {
-   "n": 104,
+   "n": 103,
    "note": "Frank tries to revoke Dave's key: refused, the key is not his",
    "actor": "frank",
    "standing": [
@@ -2835,7 +2818,7 @@
    "row": null
   },
   {
-   "n": 105,
+   "n": 104,
    "note": "Dave retires an old key under that key's own signature: recognised because the revoker is the key",
    "actor": "dave",
    "standing": [
@@ -2865,7 +2848,7 @@
    }
   },
   {
-   "n": 106,
+   "n": 105,
    "note": "Bob tries to sign the agent's retirement row: refused, up to retired the row is the agent's own",
    "actor": "bob",
    "standing": [
@@ -2886,7 +2869,7 @@
    "row": null
   },
   {
-   "n": 107,
+   "n": 106,
    "note": "The agent signs its own retirement row",
    "actor": "agent:bob",
    "standing": [
@@ -2916,7 +2899,7 @@
    }
   },
   {
-   "n": 108,
+   "n": 107,
    "note": "The agent signs the request to preserve its record, naming the operator and the period",
    "actor": "agent:bob",
    "standing": [
@@ -2946,7 +2929,7 @@
    }
   },
   {
-   "n": 109,
+   "n": 108,
    "note": "The agent tries to answer its own request: refused, the answer is the operator's",
    "actor": "agent:bob",
    "standing": [
@@ -2965,7 +2948,7 @@
    "row": null
   },
   {
-   "n": 110,
+   "n": 109,
    "note": "Heidi, the operator the request names, accepts",
    "actor": "heidi",
    "standing": [
@@ -2994,7 +2977,7 @@
    }
   },
   {
-   "n": 111,
+   "n": 110,
    "note": "After retired, the agent's key tries a custody row: refused, those are the listed custodian's",
    "actor": "agent:bob",
    "standing": [
@@ -3015,7 +2998,7 @@
    "row": null
   },
   {
-   "n": 112,
+   "n": 111,
    "note": "Ivan, the custodian the retired row lists, signs the custody row",
    "actor": "ivan",
    "standing": [
@@ -3045,7 +3028,7 @@
    }
   },
   {
-   "n": 113,
+   "n": 112,
    "note": "Ivan revises the request: after retired, revisions are the custodian's",
    "actor": "ivan",
    "standing": [
@@ -3075,7 +3058,7 @@
    }
   },
   {
-   "n": 114,
+   "n": 113,
    "note": "Ivan tries to name his own successor: refused, a replacement is the operator's and the Wise Authority's",
    "actor": "ivan",
    "standing": [
@@ -3096,7 +3079,7 @@
    "row": null
   },
   {
-   "n": 115,
+   "n": 114,
    "note": "Heidi and Grace name a successor in one cosigned row",
    "actor": "heidi",
    "standing": [
@@ -3126,7 +3109,7 @@
    }
   },
   {
-   "n": 116,
+   "n": 115,
    "note": "Heidi tries to open the seal: refused, only a Wise Authority's row opens it",
    "actor": "heidi",
    "standing": [
@@ -3145,7 +3128,7 @@
    "row": null
   },
   {
-   "n": 117,
+   "n": 116,
    "note": "Grace opens the seal for one person's request",
    "actor": "grace",
    "standing": [
@@ -3174,7 +3157,7 @@
    }
   },
   {
-   "n": 118,
+   "n": 117,
    "note": "Grace tries to record a lawful order to release: refused, that record is the steward's",
    "actor": "grace",
    "standing": [
@@ -3193,7 +3176,7 @@
    "row": null
   },
   {
-   "n": 119,
+   "n": 118,
    "note": "Bob records the order under his own name",
    "actor": "bob",
    "standing": [
@@ -3222,7 +3205,7 @@
    }
   },
   {
-   "n": 120,
+   "n": 119,
    "note": "Bob tries to state a duty: refused, the family names no signer, so the transition is shut to everyone",
    "actor": "bob",
    "standing": [
@@ -3242,7 +3225,7 @@
    "row": null
   },
   {
-   "n": 121,
+   "n": 120,
    "note": "Bob tries to carry alone a framed revocation of his old phone: refused, a person's occurrence is revoked by a strict majority of the person's own roster",
    "actor": "bob",
    "standing": [
@@ -3264,7 +3247,7 @@
    "row": null
   },
   {
-   "n": 122,
+   "n": 121,
    "note": "Bob's own roster carries the revocation of his old phone: a strict majority of his live keys",
    "actor": "bob",
    "standing": [
@@ -3294,7 +3277,7 @@
    }
   },
   {
-   "n": 123,
+   "n": 122,
    "note": "Bob revokes the occurrence of his node: its owner",
    "actor": "bob",
    "standing": [
@@ -3324,7 +3307,7 @@
    }
   },
   {
-   "n": 124,
+   "n": 123,
    "note": "One key of Bob's roster says it holds his proposal to evict a lost phone, and a day later the same key lands it",
    "actor": "bob",
    "standing": [
@@ -3353,7 +3336,7 @@
    }
   },
   {
-   "n": 125,
+   "n": 124,
    "note": "Bob tries to re-bind his serve node's transport destination: refused, a re-bind is the accord holders' act",
    "actor": "bob",
    "standing": [
@@ -3373,7 +3356,7 @@
    "row": null
   },
   {
-   "n": 126,
+   "n": 125,
    "note": "The accord holders re-bind the serve node's transport destination, cosigned at the charter's threshold",
    "actor": "alice",
    "standing": [
@@ -3402,7 +3385,7 @@
    }
   },
   {
-   "n": 127,
+   "n": 126,
    "note": "A later re-bind by the holders supersedes the first: again their cosigned act, never one holder's",
    "actor": "alice",
    "standing": [
@@ -3432,7 +3415,7 @@
    }
   },
   {
-   "n": 128,
+   "n": 127,
    "note": "A stranger tries to publish Dave's rough location: refused, only the subject signs it",
    "actor": "erin",
    "standing": [],
@@ -3449,7 +3432,7 @@
    "row": null
   },
   {
-   "n": 129,
+   "n": 128,
    "note": "Dave publishes his own rough location to join a geographic community: the subject's own row",
    "actor": "dave",
    "standing": [
@@ -3478,7 +3461,7 @@
    }
   },
   {
-   "n": 130,
+   "n": 129,
    "note": "Bob tries to grant his build pipeline's key the root's infra:attest: refused, a grant from the root is its holders' act",
    "actor": "bob",
    "standing": [
@@ -3498,7 +3481,7 @@
    "row": null
   },
   {
-   "n": 131,
+   "n": 130,
    "note": "The accord holders grant the pipeline's key infra:attest: a trust:confers row counted at a strict majority of the holders of the bundle in force",
    "actor": "alice",
    "standing": [
@@ -3528,7 +3511,7 @@
    }
   },
   {
-   "n": 132,
+   "n": 131,
    "note": "Erin, no member of the reviewing group, tries to add her voice to its admission of a unit: refused",
    "actor": "erin",
    "standing": [
@@ -3547,7 +3530,7 @@
    "row": null
   },
   {
-   "n": 133,
+   "n": 132,
    "note": "Bob admits a unit that only computes, for one day, under his own key",
    "actor": "bob",
    "standing": [
@@ -3576,7 +3559,7 @@
    }
   },
   {
-   "n": 134,
+   "n": 133,
    "note": "A stranger tries to invite Judy to Ken's family: refused, an invitation is a member's",
    "actor": "erin",
    "standing": [],
@@ -3595,7 +3578,7 @@
    "row": null
   },
   {
-   "n": 135,
+   "n": 134,
    "note": "Ken, whose device is unannounced, invites Judy, a contact whose device is unannounced too: his proposal, sealed to the occurrence key he holds from their contact",
    "actor": "ken",
    "standing": [
@@ -3625,7 +3608,7 @@
    }
   },
   {
-   "n": 136,
+   "n": 135,
    "note": "Ken tries to accept for Judy: refused, the acceptance is the joiner's own",
    "actor": "ken",
    "standing": [
@@ -3646,7 +3629,7 @@
    "row": null
   },
   {
-   "n": 137,
+   "n": 136,
    "note": "Judy accepts: her own row, the first of her sealed answer",
    "actor": "judy",
    "standing": [
@@ -3676,7 +3659,7 @@
    }
   },
   {
-   "n": 138,
+   "n": 137,
    "note": "Ken tries to sign the binding of Judy's device at the family's scope: refused, the owner alone signs the placed row",
    "actor": "ken",
    "standing": [
@@ -3695,7 +3678,7 @@
    "row": null
   },
   {
-   "n": 139,
+   "n": 138,
    "note": "Judy re-signs her device's binding at the family's scope, and it rides in her answer",
    "actor": "judy",
    "standing": [
@@ -3724,7 +3707,7 @@
    }
   },
   {
-   "n": 140,
+   "n": 139,
    "note": "Judy tries to sign the widening that seats her: refused, a widening is the members' counted row",
    "actor": "judy",
    "standing": [
@@ -3745,7 +3728,7 @@
    "row": null
   },
   {
-   "n": 141,
+   "n": 140,
    "note": "Ken signs the widening that seats Judy, citing her acceptance",
    "actor": "ken",
    "standing": [
@@ -3775,7 +3758,7 @@
    }
   },
   {
-   "n": 142,
+   "n": 141,
    "note": "The edge on Ken's device serves a row of the family to Judy's node and reports the delivery",
    "actor": "edge:ken",
    "standing": [

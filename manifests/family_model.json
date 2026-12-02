@@ -60161,7 +60161,7 @@
    },
    "signer_rule": {
     "value": {
-     "who": "roster_member(at)",
+     "who": "self",
      "via": "none",
      "conditions": []
     },
@@ -60171,7 +60171,7 @@
      "value": null,
      "source": "gap"
     },
-    "qualifier": "one member of the room, under its own key on the device; never counted"
+    "qualifier": "the committing member, under its own key on the device; never counted"
    },
    "subject_rule": {
     "value": null,
@@ -60302,7 +60302,7 @@
     "registry": "positive-only"
    },
    "emitter_class": {
-    "value": "roster",
+    "value": "self",
     "source": "derived"
    },
    "derived": {
@@ -61201,7 +61201,7 @@
    },
    "signer_rule": {
     "value": {
-     "who": "roster_member(at)",
+     "who": "self",
      "via": "none",
      "conditions": []
     },
@@ -61326,7 +61326,7 @@
     "registry": "positive-only"
    },
    "emitter_class": {
-    "value": "roster",
+    "value": "self",
     "source": "derived"
    },
    "derived": {
@@ -61369,7 +61369,7 @@
     "source": "ruled",
     "from": "formal/derivation/names_head_text.tsv",
     "note": "a Welcome names the Commit it follows under the also role cites, and no head",
-    "derived": "standing",
+    "derived": "none",
     "cc_ref": "CC 2.4.1.1"
    },
    "shape": {

@@ -128,7 +128,10 @@ manifold_conformity:{cohort}	self_collective|targeted_family|targeted_room|commo
 membership:{stage}	targeted_family|targeted_room		attest|replace|withdraw	yes	@stage=acceptance|decline: key=proposal_id,attesting_key_id; pick=once|@stage=resignation: cut=forward; feeds=group:roster|feeds=group:roster|@stage=removal: over=others@named/person|@cohort_subkind=infrastructure: over=founders@named/person|@cohort_subkind=infrastructure: over=founders@named/person; reads=own&direct|reads=own&direct|@group_kind=affiliation: over=deciding_seats@named/person|@stage=removal: bound=raise_only(revision); pick=union	CC 3.1.3.2
 mesh_config:{key}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	yes	bound=narrow_only(value)	CC 3.4.5.1
 method:{approach_id}:{substrate_rung}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
+mls:commit	targeted_room		attest	no		CC 5.1
+mls:key_package	targeted_room		attest	no		CC 5.1
 mls:leaf_vouch	self_collective|targeted_room		attest|withdraw	no		CC 5.1
+mls:welcome	addressed		attest	no		CC 5.1
 model_3d:*	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no		CC 3.4.5.1
 moderation:{allegation_type}	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no	over=present@named/person	CC 3.4.5.1
 moderation_track_record:{community_key_id}	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no	feeds=ballot:moderator|reads=truth_grounding:{subject}+witness_diversity:{contribution_id}+commitment_fulfillment:{prior_contribution_id}+hard_case:{kind}; key=community_key_id,attested_key_id,dimension,attesting_key_id; by=reader|key=community_key_id,attested_key_id,attesting_key_id; result=vector(community_key_id); by=reader	CC 3.4.5.1
