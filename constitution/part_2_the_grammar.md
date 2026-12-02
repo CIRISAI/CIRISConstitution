@@ -872,13 +872,19 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `family_key_id`, `community_key_id` | `"group"` | payload | `group-ref` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | The group's id. |
 | — | `"member"` | payload | `identity-ref` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.3.4](part_3_the_namespace.md#3.3.4) | The leaving member, equal to the CWT sub. |
 | `reason` | `"reason"` | payload | `uint` | where the resignation carries a reason | [2.6.1.10](#2.6.1.10) | A code from the closed registry; free text stands in body.note. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
 | — | `"refs"` | payload | `refs` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.3.4](part_3_the_namespace.md#3.3.4) [2.4.1.1](#2.4.1.1) [2.6.1.9](#2.6.1.9) | The roster head the member acts from in refs.head; other rows it names under the also role cites; it MAY carry trusted_through, the member's content rows held good. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
-| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key. |
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key. On the reply to a grant the CWT sub is the grantee, never the author. |
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | membership:acceptance:v1 or membership:decline:v1. |
 | `group_kind` | `"group_kind"` | payload | `"family" / "community"` | where the reply answers a membership proposal | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | Which group the proposal is to. |
 | `family_key_id`, `community_key_id` | `"group"` | payload | `group-ref` | where the reply answers a membership proposal | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | The group's id, the group the proposal targets. |
 | `role` | `"role"` | payload | `tstr` | on an acceptance that restates the role offered | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | The role the proposal offered. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed: a reply to a grant is placed at federation. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
 | — | `"refs"` | payload | `refs` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.3](#2.6.1.3) | The one row answered, under answers: the proposal, or the grant. A reply names no head and no target. One that carries proposal_hash is refused. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
@@ -1007,6 +1013,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.1](part_3_the_namespace.md#3.1.1) | trust:confers:v1. |
 | `scope` | `"scope"` | payload | `[+ tstr]` | always | [2.1](#2.1) [4.5.5](part_4_composition_governance.md#4.5.5) | A set of scope tokens; a pipeline's holds infra:attest:provenance:build_manifest or infra:attest and no other. |
 | — | `"projects"` | payload | `[+ tstr]` | on a build pipeline's grant | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.2](#2.6.1.2) | A set of project names; absent, the grant confers a build manifest for no project. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"federation"` | always | [2.1](#2.1) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | Where the row is placed: a root's grant is placed at federation. |
 | — | `"refs"` | payload | `refs` | always | [4.2.1](part_4_composition_governance.md#4.2.1) [2.6.1.9](#2.6.1.9) | The bundle in force the grant is counted over, in refs.head. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
@@ -1076,6 +1083,9 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `for_key_id` | `"for_key_id"` | payload | `identity-ref` | on an owner's grant for one of their own nodes, and on no other | [3.3.7](part_3_the_namespace.md#3.3.7) | The one node the owner's grant is for; the grant moves that node's rows only. |
 | — | `"cohorts"` | payload | `[* replication-cohort]` | where an owner's grant carries the node's cohort allow list | [3.3.7](part_3_the_namespace.md#3.3.7) [6.1.5.3](part_6_the_coherence_mathematics.md#6.1.5.3) [2.6.1.2](#2.6.1.2) | The cohorts whose content the node receives: a set. Empty means none; absent means the class default. Only where for_key_id is present. |
 | `valid_until` | `"valid_until"` | payload | `ms-time` | where the peering is time-boxed | [3.3.7](part_3_the_namespace.md#3.3.7) [3.3.5](part_3_the_namespace.md#3.3.5) [2.6.2](#2.6.2) | POSIX milliseconds, later than asserted_at. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed: federation, or self on an owner's cohorts grant and where a node is unannounced. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
 | — | `"refs"` | payload | `refs` | where the grant is placed at federation, or supersedes a grant | [3.3.7](part_3_the_namespace.md#3.3.7) [2.6.1.3](#2.6.1.3) | The federation owner-binding of each of its two nodes, under the also role cites; a changed or renewed grant names the grant it supersedes under target. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 | — | `"scope"` | payload | `"self" / "family" / "community" / "affiliations"` | always | [3.3.7](part_3_the_namespace.md#3.3.7) | The cohort's scope: a closed set. |
@@ -1091,6 +1101,9 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `for_key_id` | `"for_key_id"` | payload | `identity-ref` | where the leaf names one key it is for | [3.3.1](part_3_the_namespace.md#3.3.1) | The one key the row is for. |
 | `valid_until` | `"valid_until"` | payload | `ms-time` | where the row states its own end | [3.3.1](part_3_the_namespace.md#3.3.1) [2.6.2](#2.6.2) | POSIX milliseconds; a grant lapses at this instant. |
 | — | `"body"` | payload | `body` | where the leaf carries one | [3.3.1](part_3_the_namespace.md#3.3.1) [2.6.1.10](#2.6.1.10) | The leaf's body. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **A node's configuration: the payload of a `config:{scope}` row**
@@ -1100,6 +1113,9 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [3.1.9](part_3_the_namespace.md#3.1.9) | The node, or its live owner. The CWT sub is the node. |
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.9](part_3_the_namespace.md#3.1.9) | config:{scope} with its version; the row's type is scores. |
 | — | `"body"` | payload | `body` | always | [3.1.9](part_3_the_namespace.md#3.1.9) [2.6.1.10](#2.6.1.10) | The configuration value the node is running. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed: self for a leaf whose content structural invisibility protects. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
 | — | `"refs"` | payload | `refs` | where the row supersedes an earlier one | [3.4.5.1](part_3_the_namespace.md#3.4.5.1) [2.6.1.3](#2.6.1.3) | The row it supersedes, under target. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 

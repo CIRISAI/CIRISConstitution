@@ -58370,6 +58370,33 @@
        "rule": "membership-reply"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "rule": "membership-reply"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "rule": "membership-reply"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "rule": "membership-reply"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "required",

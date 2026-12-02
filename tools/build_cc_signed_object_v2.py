@@ -659,17 +659,19 @@ def family_payloads():
             "asserted_at": t}),
         "membership-resignation": ("membership:.stage", {
             "author": iref(2), "dimension": "membership:resignation:v1", "group_kind": "community", "group": gref(5),
-            "member": iref(2), "refs": {"head": _ref(1), "also": {"cites": [_ref(24)]}}, "asserted_at": t}),
+            "member": iref(2), "cohort_scope": "community", "community_id": gref(5),
+            "refs": {"head": _ref(1), "also": {"cites": [_ref(24)]}}, "asserted_at": t}),
         "consent-replication": ("consent:replication:.version", {
             "author": iref(3), "dimension": "consent:replication:v1", "subject_kind": "consent_replication",
             "grants": "replication", "attestation_prefixes": sorted(["capacity:", "observation:"], key=cde),
-            "subject_key_ids": [iref(4)], "refs": {"also": {"cites": sorted([_ref(31), _ref(32)], key=cde)}},
+            "subject_key_ids": [iref(4)], "cohort_scope": "federation", "refs": {"also": {"cites": sorted([_ref(31), _ref(32)], key=cde)}},
             "asserted_at": t, "valid_until": t + 86400000}),
         "consent-leaf": ("consent:.leaf", {
             "author": iref(2), "dimension": "consent:state:granted:v1", "scope": sorted(["analyze", "retain"], key=cde),
-            "asserted_at": t}),
+            "cohort_scope": "self", "asserted_at": t}),
         "config-row": ("config:.scope", {
-            "author": iref(3), "dimension": "config:load:v1", "body": {"state": "shedding"}, "asserted_at": t}),
+            "author": iref(3), "dimension": "config:load:v1", "body": {"state": "shedding"}, "cohort_scope": "self",
+            "asserted_at": t}),
         "occurrence-revocation": ("identity:occurrence_revocation", {
             "author": iref(0), "identity_key_id": iref(0), "occurrence_key_id": iref(3), "revoked_at": t, "effective_at": t,
             "refs": {"head": _ref(10), "also": {"cites": sorted([_ref(13), _ref(14)], key=cde)}}, "asserted_at": t}),
@@ -719,10 +721,11 @@ def family_payloads():
             "evidence_refs": [dig], "refs": {"head": _ref(9), "also": {"stands_on": [_ref(15)]}}, "asserted_at": t}),
         "trust-confers": ("trust:.job:.version", {
             "dimension": "trust:confers:v1", "scope": [PIPELINE_SCOPE],
-            "projects": sorted(["ciris-agent", "ciris-verify"], key=cde), "refs": {"head": _ref(9)}, "asserted_at": t}),
+            "projects": sorted(["ciris-agent", "ciris-verify"], key=cde), "cohort_scope": "federation", "refs": {"head": _ref(9)},
+            "asserted_at": t}),
         "membership-reply": ("membership:.stage", {
             "author": iref(2), "dimension": "membership:acceptance:v1", "group_kind": "family", "group": gref(5),
-            "role": "member", "refs": {"answers": _ref(20)}, "asserted_at": t}),
+            "role": "member", "cohort_scope": "family", "family_id": gref(5), "refs": {"answers": _ref(20)}, "asserted_at": t}),
         "grant-withdrawal": ("trust:.job:.version", {
             "refs": {"head": _ref(9), "target": _ref(15)}, "lifts": True, "asserted_at": t}),
         "act-ack": ("act:ack", {
@@ -793,8 +796,8 @@ def window_landing(**change):
 
 def grant_reply(**change):
     """The reply to a grant (CC 3.1.2.1): the membership-reply payload with no group members, by the grantee's owner."""
-    p = _without(family_payloads()["membership-reply"][1], "group_kind", "group", "role")
-    return dict(dict(p, author=iref(0), refs={"answers": _ref(15), "also": {"cites": [_ref(20)]}}), **change)
+    p = _without(family_payloads()["membership-reply"][1], "group_kind", "group", "role", "family_id")
+    return dict(dict(p, author=iref(0), cohort_scope="federation", refs={"answers": _ref(15), "also": {"cites": [_ref(20)]}}), **change)
 
 
 def _without(p, *keys):
@@ -828,20 +831,24 @@ def family_payload_samples():
             ("a grant naming two peers", W("consent-replication", subject_key_ids=[iref(4), iref(5)])),
             ("a grant of another kind", W("consent-replication", grants="analysis")),
             ("a grant with no author", D("consent-replication", "author")),
+            ("a grant with no cohort_scope", D("consent-replication", "cohort_scope")),
             ("a cohort of an unknown scope", W("consent-replication", for_key_id=iref(6), cohorts=[{"scope": "federation", "target": gref(5)}])),
             ("a cohort with a further member", W("consent-replication", for_key_id=iref(6), cohorts=[{"scope": "self", "note": "x"}]))]),
         ("consent-leaf", "consent:state:granted payload", cde(P["consent-leaf"]), [
             ("a consent row with no author", D("consent-leaf", "author")),
+            ("a consent row at an unknown scope", W("consent-leaf", cohort_scope="world")),
             ("a scope as a number", W("consent-leaf", scope=3)),
             ("a consent row with no instant", D("consent-leaf", "asserted_at"))]),
         ("config-row", "config:{scope} payload", cde(P["config-row"]), [
             ("a configuration with no value", D("config-row", "body")),
             ("a configuration with no author", D("config-row", "author")),
+            ("a configuration placed at no scope", D("config-row", "cohort_scope")),
             ("a configuration value as bare text", W("config-row", body="shedding"))]),
         ("membership-resignation", "membership:resignation payload", cde(P["membership-resignation"]), [
             ("a resignation with no refs", D("membership-resignation", "refs")),
             ("a resignation naming no member", D("membership-resignation", "member")),
             ("a resignation with no author", D("membership-resignation", "author")),
+            ("a resignation with no cohort_scope", D("membership-resignation", "cohort_scope")),
             ("a resignation from a group of another kind", W("membership-resignation", group_kind="room")),
             ("a reason in free text", W("membership-resignation", reason="moving"))]),
         ("occurrence-revocation", "identity:occurrence_revocation payload", cde(P["occurrence-revocation"]), [
@@ -942,7 +949,8 @@ def family_payload_samples():
             ("a reply with no author", D("membership-reply", "author")),
             ("a reply with no refs", D("membership-reply", "refs")),
             ("a reply to a group of another kind", W("membership-reply", group_kind="room")),
-            ("a reply whose group is a key id", W("membership-reply", group="A1"))]),
+            ("a reply whose group is a key id", W("membership-reply", group="A1")),
+            ("a reply with no cohort_scope", D("membership-reply", "cohort_scope"))]),
         ("membership-reply", "membership:acceptance payload answering a grant", cde(grant_reply()), [
             ("an acceptance of a grant with no author", cde(_without(grant_reply(), "author"))),
             ("an acceptance naming no grant", cde(_without(grant_reply(), "refs")))]),
@@ -1060,6 +1068,9 @@ def family_payload_rule(root, p, family=None):
     if family is not None and any(family.startswith(stem) for stem in retired_stems()):
         return FAMILY_UNREGISTERED                        # no family stands under the stem: the payload is never read
     dim = p.get("dimension", "")
+    cs = p.get("cohort_scope")
+    if cs is not None and (("community_id" in p) != (cs in ("community", "affiliations")) or ("family_id" in p) != (cs == "family")):
+        return PAYLOAD_INVALID                            # the group member the scope asks, and no other (CC 2.1)
     if len(p.get("refs", {}).get("trusted_through", [])) > TIPS_MAX:
         return TIPS_TOO_MANY                              # at most 64 tips on any row (CC 3.1.3.2)
     if root == "membership-keeps":
@@ -1449,6 +1460,9 @@ def family_payload_rule_checks():
         ("membership-keeps", dict(P["membership-keeps"][1], refs=_without(P["membership-keeps"][1]["refs"], "trusted_through")), None),
         ("membership-keeps", dict(P["membership-keeps"][1], dimension="membership:removal:v1"), None),
         ("membership-resignation", dict(P["membership-resignation"][1], dimension="membership:removal:v1"), None),
+        ("membership-resignation", _without(P["membership-resignation"][1], "community_id"), None),
+        ("membership-reply", dict(P["membership-reply"][1], cohort_scope="community"), None),
+        ("config-row", dict(P["config-row"][1], family_id=gref(5)), None),
         ("consent-replication", dict(P["consent-replication"][1], attestation_prefixes=["observation:", "capacity:"]), None),
         ("consent-replication", dict(P["consent-replication"][1], cohorts=[{"scope": "self"}]), None),
         ("consent-replication", dict(P["consent-replication"][1], for_key_id=iref(6), cohorts=[{"scope": "family"}]), None),
@@ -1651,7 +1665,7 @@ FAMILY_RULE_HEAD = {
     "build-manifest-row": "provenance:build_manifest:{target} (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores; the manifest blob is unsigned and cited by its digest.",
     "build-descriptor": "The descriptor of a manifest blob (CC 3.1.2.1, CC 5.3.2.11): a closed map of exactly four members.",
     "trust-confers": "trust:confers (CC 3.1.2.1, CC 4.2.1): a delegates_to row counted over the holders of the bundle in force, with no author; sub is the key the grant names.",
-    "membership-reply": "membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): authored by the invitee, or on the reply to a grant by the owner of the key the grant names, at federation scope. It names the one row it answers in refs.answers, and no head and no target.",
+    "membership-reply": "membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): authored by the invitee, or on the reply to a grant by the owner of the key the grant names, at federation scope, where sub is the grantee and never the author. It names the one row it answers in refs.answers, and no head and no target.",
     "grant-withdrawal": "The withdraws row that ends a grant (CC 4.2.1, CC 2.4.1.1): counted over the holders of the bundle in force, with no author.",
     "act-ack": "act:ack (CC 3.1.3, CC 2.7.5): a receipt, type scores; one voice's, or a body's count with no author. It names 1 to 256 acts under refs.also ack, and no head. In a private room a seated duty holder's receipt of a joiner's acceptance, under its room key, is its acknowledgement of that joiner's binding, and the widening cites it (CC 4.5.5).",
     "owner-binding": "ownership:{relation}:{target_kind}:{version} (CC 3.2): the owner-binding, a delegates_to row authored by the owner; sub is the key owned, whose own statement over the same payload is the first-binding cosign. Its placement is cohort_scope with the group member that scope asks; a key held for an organisation names its affiliation in on_behalf_of.",

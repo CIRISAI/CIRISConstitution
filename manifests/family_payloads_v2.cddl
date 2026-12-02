@@ -76,18 +76,24 @@ membership-resignation = {
   "group": group-ref,                       ; The group's id.
   "member": identity-ref,                   ; The leaving member, equal to the CWT sub.
   ? "reason": uint,                         ; A code from the closed registry; free text stands in body.note. (where the resignation carries a reason)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "refs": refs,                             ; The roster head the member acts from in refs.head; other rows it names under the also role cites; it MAY carry trusted_through, the member's content rows held good.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
 
-; membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): authored by the invitee, or on the reply to a grant by the owner of the key the grant names, at federation scope. It names the one row it answers in refs.answers, and no head and no target.
+; membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): authored by the invitee, or on the reply to a grant by the owner of the key the grant names, at federation scope, where sub is the grantee and never the author. It names the one row it answers in refs.answers, and no head and no target.
 membership-reply = {
-  "author": identity-ref,                   ; The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key.
+  "author": identity-ref,                   ; The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key. On the reply to a grant the CWT sub is the grantee, never the author.
   "dimension": tstr,                        ; membership:acceptance:v1 or membership:decline:v1.
   ? "group_kind": "family" / "community",   ; Which group the proposal is to. (where the reply answers a membership proposal)
   ? "group": group-ref,                     ; The group's id, the group the proposal targets. (where the reply answers a membership proposal)
   ? "role": tstr,                           ; The role the proposal offered. (on an acceptance that restates the role offered)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a reply to a grant is placed at federation.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "refs": refs,                             ; The one row answered, under answers: the proposal, or the grant. A reply names no head and no target. One that carries proposal_hash is refused.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -332,6 +338,7 @@ trust-confers = {
   "dimension": tstr,                        ; trust:confers:v1.
   "scope": [+ tstr],                        ; A set of scope tokens; a pipeline's holds infra:attest:provenance:build_manifest or infra:attest and no other.
   ? "projects": [+ tstr],                   ; A set of project names; absent, the grant confers a build manifest for no project. (on a build pipeline's grant)
+  "cohort_scope": "federation",             ; Where the row is placed: a root's grant is placed at federation.
   "refs": refs,                             ; The bundle in force the grant is counted over, in refs.head.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -446,6 +453,9 @@ consent-replication = {
   ? "for_key_id": identity-ref,             ; The one node the owner's grant is for; the grant moves that node's rows only. (on an owner's grant for one of their own nodes, and on no other)
   ? "cohorts": [* replication-cohort],      ; The cohorts whose content the node receives: a set. Empty means none; absent means the class default. Only where for_key_id is present. (where an owner's grant carries the node's cohort allow list)
   ? "valid_until": ms-time,                 ; POSIX milliseconds, later than asserted_at. (where the peering is time-boxed)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: federation, or self on an owner's cohorts grant and where a node is unannounced.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "refs": refs,                           ; The federation owner-binding of each of its two nodes, under the also role cites; a changed or renewed grant names the grant it supersedes under target. (where the grant is placed at federation, or supersedes a grant)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -465,6 +475,9 @@ consent-leaf = {
   ? "for_key_id": identity-ref,             ; The one key the row is for. (where the leaf names one key it is for)
   ? "valid_until": ms-time,                 ; POSIX milliseconds; a grant lapses at this instant. (where the row states its own end)
   ? "body": body,                           ; The leaf's body. (where the leaf carries one)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -474,6 +487,9 @@ config-row = {
   "author": identity-ref,                   ; The node, or its live owner. The CWT sub is the node.
   "dimension": tstr,                        ; config:{scope} with its version; the row's type is scores.
   "body": body,                             ; The configuration value the node is running.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: self for a leaf whose content structural invisibility protects.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "refs": refs,                           ; The row it supersedes, under target. (where the row supersedes an earlier one)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
