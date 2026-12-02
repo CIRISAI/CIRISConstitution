@@ -32,14 +32,14 @@
    "invariants": 291,
    "claims": 608,
    "entries": 20,
-   "refusal_tokens": 158
+   "refusal_tokens": 162
   },
   "not_here": {
    "trace_step_refusals": "the per-step refused map of each T0–T19 trace is CIRISServer's harness output (packaging/csd4/traces.json vendored in CIRISClient); CC indexes the tokens it names by section under refusal_tokens",
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "d20cdff289c147adbbf06bf4301164efbc3133192560166c8a23822f9a9197c3"
+  "chain_sha256": "fa30c907dc8aba3e0ac4e82076a951597ebbd8f517b12cb15d91c8d079dabcb2"
  },
  "chain": [
   {
@@ -56148,6 +56148,7 @@
    "4.5.4": "after_refusal"
   },
   "edition2_payload_invalid": {
+   "2.1": "after_refusal",
    "2.6.1.11": "after_refusal",
    "2.6.1.4": "after_refusal",
    "3.1.3.4": "after_refusal"
@@ -56186,6 +56187,7 @@
    "2.6.8": "after_refusal"
   },
   "federation_addressed_not_recipient": {
+   "2.1": "after_refusal",
    "3.1.3": "after_refusal",
    "6.1.9": "after_refusal"
   },
@@ -56215,6 +56217,12 @@
   "federation_withdraws_not_admitted": {
    "2.4.1.1": "after_refusal",
    "8.11.9": "after_refusal"
+  },
+  "file_head_not_the_producers": {
+   "3.1.3.4": "after_refusal"
+  },
+  "file_manifest_not_bound_to_head": {
+   "3.1.3.4": "after_refusal"
   },
   "fold_source_count_exceeded": {
    "6.1.2.3": "after_refusal"
@@ -56361,6 +56369,9 @@
   "no_file_row": {
    "3.1.3.3": "after_refusal"
   },
+  "not_in_force": {
+   "2.6.1.13": "after_refusal"
+  },
   "onion_hop_ml_kem_768_reuse": {
    "3.3.6.2": "after_refusal"
   },
@@ -56470,6 +56481,9 @@
   },
   "stream_head_room_mismatch": {
    "5.3.3.8": "after_refusal"
+  },
+  "suite_refused": {
+   "2.6.1.13": "after_refusal"
   },
   "trace_field_shape_violation": {
    "3.1.5": "after_refusal"

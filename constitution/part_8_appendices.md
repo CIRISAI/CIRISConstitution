@@ -2777,7 +2777,7 @@ In time:
 - landing of `window`: by self as `window:{state}`; a late answer counts (CC 3.3.6.4)
 - while `window` is open: binds nobody until it lands (CC 3.3.6.4)
 
-Body: `author`, `identity_key_id`, `occurrence_key_id`, `device_class`, `hardware_attestation`, `transport_destination`, `encryption_pubkeys`, `room_binding_xwing_pubkey`, `build_manifest_hash`, `dial_hints`, `refs`, `asserted_at`, `valid_until`
+Body: `author`, `identity_key_id`, `occurrence_key_id`, `device_class`, `hardware_attestation`, `transport_destination`, `encryption_pubkeys`, `room_binding_xwing_pubkey`, `build_manifest_hash`, `for_key_id`, `dial_hints`, `refs`, `asserted_at`, `valid_until`
 
 **`identity:occurrence_revocation`** — Identity, thing
 
@@ -2793,7 +2793,7 @@ Change:
 - attest: `attest[scope:community|affiliations]: key=rotate_epoch` (CC 4.4.3.22)
 - attest: `attest[scope:self]: key=stop_wrap` (CC 4.4.3.22)
 
-Body: `author`, `identity_key_id`, `occurrence_key_id`, `revoked_at`, `effective_at`, `witness_set`, `reason`, `refs`, `asserted_at`
+Body: `author`, `identity_key_id`, `occurrence_key_id`, `revoked_at`, `effective_at`, `witness_set`, `reason`, `for_key_id`, `refs`, `asserted_at`
 
 **`identity_amendment`** — Identity, thing
 
@@ -3071,7 +3071,7 @@ In time:
 
 Count: `none` (CC 5.1)
 
-Body: `author`, `dimension`, `message`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `message`, `group`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`mls:key_package`** — Identity, thing
 
@@ -3081,7 +3081,7 @@ Body: `author`, `dimension`, `message`, `cohort_scope`, `community_id`, `family_
 
 Count: `none` (CC 5.1)
 
-Body: `author`, `dimension`, `message`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `message`, `kem_xwing_pubkey`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`mls:leaf_vouch`** — Identity, thing
 
@@ -3092,7 +3092,7 @@ Body: `author`, `dimension`, `message`, `cohort_scope`, `community_id`, `family_
 
 Count: `none` (CC 5.1)
 
-Body: `author`, `dimension`, `suite`, `leaves`, `valid_from`, `valid_until`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `suite`, `leaves`, `cohort_scope`, `community_id`, `family_id`, `valid_from`, `valid_until`, `refs`, `asserted_at`
 
 **`mls:welcome`** — Process, thing
 
@@ -3159,7 +3159,7 @@ Fold:
 - `@state=assent: weight=1` (CC 3.1.9.2)
 - `@state=raised: weight=-1` (CC 3.1.9.2)
 
-Body: `author`, `dimension`, `cohort`, `cohort_key_id`, `grounds`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `cohort`, `cohort_key_id`, `cohort_scope`, `community_id`, `family_id`, `grounds`, `refs`, `asserted_at`
 
 **`observation:access_assumption`** — Premises, account
 
@@ -3211,7 +3211,7 @@ Fold:
 - `key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less` (CC 3.2)
 - `reads=own` (CC 3.2)
 
-Body: `author`, `dimension`, `delegation_purpose`, `scope`, `delegation_valid_from`, `delegation_valid_until`, `cohort_scope`, `community_id`, `family_id`, `on_behalf_of`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `delegation_purpose`, `scope`, `delegation_valid_from`, `delegation_valid_until`, `cohort_scope`, `community_id`, `family_id`, `on_behalf_of`, `for_key_id`, `refs`, `asserted_at`
 
 **`preserve_response`** — Process, thing
 
