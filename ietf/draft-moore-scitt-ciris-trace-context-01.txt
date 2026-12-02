@@ -1144,7 +1144,8 @@ Internet-Draft              Context Manifests              December 2026
      ? "transforms": [* "sanitized" / "truncated" / "normalized" /
                         "redacted" / "coalesced"],  ; may be absent
      "draft_relation": "none" / "responds_to" / "quotes",
-     ? "quote_share": "0" / "<10%" / "10-50%" / ">50%",
+     ? "quote_share": "0" / "lt10" / "10to50" / "gt50" /  ; signed
+                      "<10%" / "10-50%" / ">50%",         ; unsigned
      "size": "short" / "medium" / "long",
      "position": tstr .regexp "current|prior_[0-9]{1,4}",
      "digest": bstr .size 6 / tstr .regexp "[0-9a-f]{12}",
@@ -1168,7 +1169,6 @@ Internet-Draft              Context Manifests              December 2026
                       "unrecognized_change" / "unavailable"
 
                        Figure 1: The context manifest
-
 
 
 
@@ -2500,6 +2500,10 @@ Internet-Draft              Context Manifests              December 2026
 
    *  The CDDL accepts a digest as hexadecimal text in the JSON form.
 
+   *  The CDDL's quote_share accepts lt10, 10to50 and gt50, the names a
+      signed trace gives the shares <10%, 10-50% and >50%; the unsigned
+      form keeps <10%, 10-50% and >50%.
+
    *  The untrusted_bytes check and check V4 mask verified subject
       identifiers before probing.
 
@@ -2509,10 +2513,6 @@ Internet-Draft              Context Manifests              December 2026
    *  Implementation Status names CIRISAgent v2.24.2-stable as the
       emitter, and states what the RATCHET harness checks and does not.
 
-   *  The example is a constructed manifest in the signed form, and
-      validates against the CDDL.
-
-
 
 
 
@@ -2521,6 +2521,9 @@ Moore                      Expires 4 June 2027                 [Page 45]
 
 Internet-Draft              Context Manifests              December 2026
 
+
+   *  The example is a constructed manifest in the signed form, and
+      validates against the CDDL.
 
 Acknowledgments
 
@@ -2532,9 +2535,6 @@ Author's Address
    Eric Moore
    CIRIS L3C
    Email: eric@ciris.ai
-
-
-
 
 
 

@@ -853,7 +853,8 @@ stub = {
   ? "transforms": [* "sanitized" / "truncated" / "normalized" /
                      "redacted" / "coalesced"],  ; may be absent
   "draft_relation": "none" / "responds_to" / "quotes",
-  ? "quote_share": "0" / "<10%" / "10-50%" / ">50%",
+  ? "quote_share": "0" / "lt10" / "10to50" / "gt50" /  ; signed
+                   "<10%" / "10-50%" / ">50%",         ; unsigned
   "size": "short" / "medium" / "long",
   "position": tstr .regexp "current|prior_[0-9]{1,4}",
   "digest": bstr .size 6 / tstr .regexp "[0-9a-f]{12}",
@@ -1686,6 +1687,10 @@ Note to the RFC Editor: please remove this section before publication.
   accepts each.
 
 * The CDDL accepts a digest as hexadecimal text in the JSON form.
+
+* The CDDL's `quote_share` accepts `lt10`, `10to50` and `gt50`, the
+  names a signed trace gives the shares `<10%`, `10-50%` and `>50%`;
+  the unsigned form keeps `<10%`, `10-50%` and `>50%`.
 
 * The `untrusted_bytes` check and check V4 mask verified subject
   identifiers before probing.
