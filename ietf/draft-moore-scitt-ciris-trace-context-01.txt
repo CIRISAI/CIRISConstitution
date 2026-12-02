@@ -1720,11 +1720,11 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
               preparation/blob/main/audit-charter.md>.
 
    [CC]       CIRIS L3C, "CIRIS Constitution, pre-release tag
-              v1.0-rc23-pre11", November 2026,
+              v1.0-rc23-pre12", November 2026,
               <https://github.com/CIRISAI/CIRISConstitution/tree/
-              v1.0-rc23-pre11>.  The tag v1.0-rc23-pre11, a pre-release
+              v1.0-rc23-pre12>.  The tag v1.0-rc23-pre12, a pre-release
               of 1.0-rc23, is commit
-              c43bf0a203cc75d3e4fa558cabe4ef574180b153.
+              8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6.
 
    [CIRISAGENT]
               CIRIS L3C, "CIRISAgent", n.d.,
@@ -2007,7 +2007,7 @@ Changes since draft-moore-scitt-ciris-trace-context-00
       draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-
       01.  The reference to the trace draft carries that draft's title.
 
-   *  [CC] is pinned at the tag v1.0-rc23-pre11, a pre-release of
+   *  [CC] is pinned at the tag v1.0-rc23-pre12, a pre-release of
       1.0-rc23.
 
 
