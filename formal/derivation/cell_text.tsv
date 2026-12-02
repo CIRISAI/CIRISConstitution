@@ -40,6 +40,12 @@ holon:claim	cosign_rule	none	CC 3.1.11	One signature carries the row, and no sec
 mls:leaf_vouch	cosign_rule	none	CC 5.1	The member's device key signs one vouching row for that key and signs no MLS message.
 window:{state}	cosign_rule	none	CC 3.3.6.4	One key signs each row, and no second signer signs it.
 mls:leaf_vouch	placement	self_collective | targeted_room	CC 5.1	It is placed at that room's scope and reaches that room's audience. A row that vouches for several rooms is placed at `self`, and each room sees only its presentation.
+mls:key_package	cosign_rule	none	CC 5.1	A KeyPackage row is authored by a member's device key, and the KeyPackage it carries is signed by the leaf key that device's vouch names.
+mls:key_package	placement	targeted_room	CC 5.1	A seated member's KeyPackage row is placed at the room's scope.
+mls:commit	cosign_rule	none	CC 5.1	A Commit row is authored by one member's device and is never counted.
+mls:commit	placement	targeted_room	CC 5.1	It is placed at the room's scope.
+mls:welcome	cosign_rule	none	CC 5.1	A Welcome row is authored by the committer, and its `sub` is the one joiner.
+mls:welcome	placement	addressed	CC 5.1	It is placed at `self` with the joiner named, and is held by the committer's own nodes and the joiner alone.
 act:ack	placement	self_collective | targeted_family | targeted_room | commons	CC 2.7.5	A receipt is placed at the scope of the acts it names and reaches their audience only
 admission:unit	placement	self_collective | targeted_family | targeted_room | commons	CC 2.7.11	A counted row takes any scope its signers choose
 contribution:{subject_kind}	placement	commons	CC 3.1.9.3	The node signs it under its own key, at federation scope.

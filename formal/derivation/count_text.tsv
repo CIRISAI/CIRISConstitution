@@ -50,6 +50,9 @@ act:ack	act=group	cosigned_act@signer_group	CC 3.1.3	One voice signs it, or a bo
 act:ack	*	none	CC 3.1.3	One voice signs it, or a body's count does.
 holon:claim	*	none	CC 3.1.11	One signature carries the row, and no second signer signs it.
 mls:leaf_vouch	*	none	CC 5.1	The member's device key signs one vouching row for that key and signs no MLS message.
+mls:key_package	*	none	CC 5.1	A KeyPackage row is authored by a member's device key, and the KeyPackage it carries is signed by the leaf key that device's vouch names.
+mls:commit	*	none	CC 5.1	A Commit row is authored by one member's device and is never counted.
+mls:welcome	*	none	CC 5.1	A Welcome row is authored by the committer, and its `sub` is the one joiner.
 window:{state}	*	none	CC 3.3.6.4	One key signs each row, and no second signer signs it.
 mesh_config:{key}	act=group	accord_majority@trust_root	CC 4.2.1	It is a row counted over a strict majority of the holders of the bundle in force, and it names that bundle in `refs.head`.
 mesh_config:{key}	*	none	CC 4.2.1	Emergency relief is one holder's row, TTL ≤ 72 h.

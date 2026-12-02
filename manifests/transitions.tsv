@@ -321,8 +321,11 @@ mesh_config:{key}	supersede	admitted	superseded	author	selfAct	true	supersede	se
 method:{approach_id}:{substrate_rung}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 method:{approach_id}:{substrate_rung}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 method:{approach_id}:{substrate_rung}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
+mls:commit	attest	none	admitted	member	selfAct	true	none		true	derived	cc-table	cc-table
+mls:key_package	attest	none	admitted	self	selfAct	true	none		true	derived	cc-table	cc-table
 mls:leaf_vouch	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
 mls:leaf_vouch	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+mls:welcome	attest	none	admitted	member	selfAct	false	none		true	derived	cc-table	cc-table
 model_3d:*	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 model_3d:*	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 model_3d:*	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived

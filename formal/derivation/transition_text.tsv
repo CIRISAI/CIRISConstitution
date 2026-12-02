@@ -108,3 +108,6 @@ mls:leaf_vouch	withdraw	policy		selfAct	CC 5.1	the signer's withdrawal ends a vo
 window:{state}	attest	widens		false	CC 3.3.6.4
 window:{state}	attest	policy		selfAct	CC 3.3.6.4
 mls:leaf_vouch	attest	widens		by_scope	CC 5.1	It is placed at that room's scope and reaches that room's audience.
+mls:key_package	attest	widens		by_scope	CC 5.1	A seated member's KeyPackage row is placed at the room's scope.
+mls:commit	attest	widens		by_scope	CC 5.1	It is placed at the room's scope.
+mls:welcome	attest	widens		false	CC 5.1	It is placed at `self` with the joiner named, and is held by the committer's own nodes and the joiner alone.

@@ -101,6 +101,9 @@ OBJECTS = [
     ("owner_binding", "An owner-binding: the payload of an `ownership:{relation}:{target_kind}:{version}` row"),
     ("holon_claim", "A holon claim: the payload of a `holon:claim` row"),
     ("leaf_vouch", "A leaf vouch: the payload of an `mls:leaf_vouch` row"),
+    ("mls_key_package", "A KeyPackage: the payload of an `mls:key_package` row"),
+    ("mls_commit", "A Commit: the payload of an `mls:commit` row"),
+    ("mls_welcome", "A Welcome: the payload of an `mls:welcome` row"),
     ("occurrence", "An occurrence: the payload of an `identity:occurrence` row"),
     ("amendment", "An identity amendment: the payload of an `identity_amendment` row"),
     ("admission", "An admission of a unit: the members of an `admission:unit` row"),
@@ -747,6 +750,16 @@ def family_payloads():
         "leaf-vouch": ("mls:leaf_vouch", {
             "author": iref(1), "dimension": "mls:leaf_vouch:v1", "suite": 77, "leaves": [Tag(60, bytes([i]) * 32) for i in range(8)],
             "valid_from": t, "valid_until": t + LEAF_VOUCH_MAX_MS, "asserted_at": t}),
+        "mls-key-package": ("mls:key_package", {
+            "author": iref(1), "dimension": "mls:key_package:v1", "message": bytes([0, 1, 0, 5]) + bytes(60),
+            "cohort_scope": "community", "community_id": gref(5), "asserted_at": t}),
+        "mls-commit": ("mls:commit", {
+            "author": iref(1), "dimension": "mls:commit:v1", "message": bytes([0, 1, 0, 1]) + bytes(60),
+            "cohort_scope": "community", "community_id": gref(5),
+            "refs": {"head": _ref(1), "prev": _ref(33), "also": {"cites": [_ref(34)]}}, "asserted_at": t}),
+        "mls-welcome": ("mls:welcome", {
+            "author": iref(1), "dimension": "mls:welcome:v1", "message": bytes(1120 + 3373 + 64),
+            "cohort_scope": "self", "refs": {"also": {"cites": [_ref(35)]}}, "asserted_at": t}),
         "holon-claim": ("holon:claim", {
             "author": iref(1), "dimension": "holon:claim:v1", "spec": "ciris/holon-decl/0", "holon": "sample.holon",
             "view": "sample.view", "consumer": "sample.consumer", "kind": "bound", "declaration": dig,
@@ -1022,6 +1035,27 @@ def family_payload_samples():
             ("a digest of 31 bytes", W("leaf-vouch", leaves=[Tag(60, bytes(31))]))]),
         ("leaf-vouch", "mls:leaf_vouch payload of thirty-two entries",
          W("leaf-vouch", leaves=[Tag(60, bytes([i]) * 32) for i in range(32)]), []),
+        ("mls-key-package", "mls:key_package payload", cde(P["mls-key-package"]), [
+            ("a KeyPackage row with no author", D("mls-key-package", "author")),
+            ("a KeyPackage row carrying no message", D("mls-key-package", "message")),
+            ("a KeyPackage as text", W("mls-key-package", message="AAEABQ==")),
+            ("a KeyPackage row placed at no scope", D("mls-key-package", "cohort_scope")),
+            ("last_resort written as false", W("mls-key-package", last_resort=False))]),
+        ("mls-key-package", "mls:key_package payload of a last-resort KeyPackage", W("mls-key-package", last_resort=True), []),
+        ("mls-commit", "mls:commit payload", cde(P["mls-commit"]), [
+            ("a Commit with no author", D("mls-commit", "author")),
+            ("a Commit carrying no message", D("mls-commit", "message")),
+            ("a Commit naming no row", D("mls-commit", "refs")),
+            ("a Commit placed at no scope", D("mls-commit", "cohort_scope")),
+            ("a predecessor named as a sequence", W("mls-commit", refs=dict(P["mls-commit"]["refs"], prev=[_ref(33)])))]),
+        ("mls-commit", "mls:commit payload of a Commit that names two branches",
+         W("mls-commit", refs=dict(P["mls-commit"]["refs"], further_prev=[_ref(36)])), [
+            ("a further branch as one bare reference", W("mls-commit", refs=dict(P["mls-commit"]["refs"], further_prev=_ref(36))))]),
+        ("mls-welcome", "mls:welcome payload", cde(P["mls-welcome"]), [
+            ("a Welcome with no author", D("mls-welcome", "author")),
+            ("a Welcome carrying no message", D("mls-welcome", "message")),
+            ("a Welcome naming no Commit", D("mls-welcome", "refs")),
+            ("a Welcome placed in a room", W("mls-welcome", cohort_scope="community", community_id=gref(5)))]),
         ("objection-vote", "objection:{state} payload", cde(P["objection-vote"]), [
             ("a vote with no author", D("objection-vote", "author")),
             ("a vote with no cohort", D("objection-vote", "cohort")),
@@ -1205,6 +1239,19 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # a required end, at most leaf_vouch_max_secs after the start (CC 5.1)
         if len(p["leaves"]) not in (1, 8, 32) or len(set(cde(x) for x in p["leaves"])) != len(p["leaves"]):
             return PAYLOAD_INVALID                        # exactly 1, 8 or 32 digests, no two alike
+    if root == "mls-key-package":
+        if dim != "mls:key_package:v1" or refs:
+            return PAYLOAD_INVALID                        # the one leaf; it names no row but a room key's voice head, set aside above
+    if root == "mls-commit":
+        if dim != "mls:commit:v1" or "author" not in p or "head" not in refs:
+            return PAYLOAD_INVALID                        # one member's, never counted; the roster head it realises (CC 5.1)
+        if not set(refs) <= {"head", "prev", "further_prev", "also"} or ("further_prev" in refs and "prev" not in refs):
+            return PAYLOAD_INVALID                        # the Commit it extends under prev, the other branch beside it
+        if "also" in refs and set(refs["also"]) != {"cites"}:
+            return PAYLOAD_INVALID                        # the KeyPackages it spends stand under cites, and under no other role
+    if root == "mls-welcome":
+        if dim != "mls:welcome:v1" or set(refs) != {"also"} or set(refs["also"]) != {"cites"} or len(refs["also"]["cites"]) != 1:
+            return PAYLOAD_INVALID                        # names the one Commit it follows under cites, and no head (CC 5.1)
     if root == "act-ack":
         acks = refs.get("also", {}).get("ack", [])
         if len(acks) > ACK_MAX:
@@ -1435,6 +1482,14 @@ def family_payload_rule_checks():
         bad.append("a room key's vouch of one entry breaks its prose rule")
     if family_payload_rule("leaf-vouch", dict(P["leaf-vouch"][1], valid_until=P["leaf-vouch"][1]["valid_from"] + 1)) is not None:
         bad.append("a vouch with a short term breaks its prose rule")
+    if family_payload_rule("mls-commit", dict(P["mls-commit"][1], refs={"head": _ref(1), "also": {"cites": [_ref(34)]}})) is not None:
+        bad.append("a group's first Commit breaks its prose rule")
+    if family_payload_rule("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], further_prev=[_ref(36)]))) is not None:
+        bad.append("a Commit that names two branches breaks its prose rule")
+    if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], last_resort=True)) is not None:
+        bad.append("a last-resort KeyPackage breaks its prose rule")
+    if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"voice": [_ref(30)]}})) is not None:
+        bad.append("a room key's KeyPackage breaks its prose rule")
     if family_payload_rule("act-ack", dict(P["act-ack"][1], refs={"also": dict(P["act-ack"][1]["refs"]["also"], voice=[_ref(30)])})) is not None:
         bad.append("a receipt of a private room that names its signer's voice head breaks its prose rule")
     if family_payload_rule("objection-vote", dict(P["objection-vote"][1], dimension="objection:assent:v1")) is not None:
@@ -1540,6 +1595,19 @@ def family_payload_rule_checks():
         ("leaf-vouch", dict(P["leaf-vouch"][1], refs={"also": {"cites": [_ref(9)]}}), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], leaves=[Tag(60, bytes(32))] * 8), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], leaves=[Tag(60, bytes([i]) * 32) for i in range(2)]), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], dimension="mls:key_package:v2"), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"cites": [_ref(33)]}}), None),
+        ("mls-key-package", _without(P["mls-key-package"][1], "community_id"), None),
+        ("mls-commit", dict(P["mls-commit"][1], dimension="mls:welcome:v1"), None),
+        ("mls-commit", _without(P["mls-commit"][1], "author"), None),
+        ("mls-commit", dict(P["mls-commit"][1], refs={"prev": _ref(33)}), None),
+        ("mls-commit", dict(P["mls-commit"][1], refs={"head": _ref(1), "further_prev": [_ref(36)]}), None),
+        ("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], answers=_ref(33))), None),
+        ("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], also={"ack": [_ref(34)]})), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], dimension="mls:commit:v1"), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], refs={"head": _ref(1), "also": {"cites": [_ref(35)]}}), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], refs={"also": {"cites": sorted([_ref(35), _ref(36)], key=cde)}}), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], refs={"prev": _ref(35)}), None),
         ("act-ack", dict(P["act-ack"][1], refs={"also": {"cites": [_ref(21)]}}), None),
         ("act-ack", dict(P["act-ack"][1], refs={"also": dict(P["act-ack"][1]["refs"]["also"], voice=sorted([_ref(30), _ref(31)], key=cde))}), None),
         ("act-ack", dict(P["act-ack"][1], refs={"also": {"voice": [_ref(30)]}}), None),
@@ -1641,7 +1709,7 @@ def family_cddl_checks(text, ftext):
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
                   "build_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "leaf_vouch", "window_step", "mesh_config",
-                  "consent_replication", "consent", "config")
+                  "consent_replication", "consent", "config", "mls_key_package", "mls_commit", "mls_welcome")
 FAMILY_RULE_HEAD = {
     "group-roster": "group:roster: a counted row, with no author; sub is the group's identity reference.",
     "roster-member": "A member of a roster version: a closed map.",
@@ -1672,6 +1740,9 @@ FAMILY_RULE_HEAD = {
     "holon-claim": "holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration is an unsigned blob cited by its digest, which is among evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; no head.",
     "holon-claim-body": "The body of a holon:claim that states a bound (CC 3.1.11); a claim of exact agreement carries no body.",
     "leaf-vouch": "mls:leaf_vouch (CC 5.1, CC 3.1.4): authored by the member whose leaf it is and signed under that member's device key; type scores; author, iss and sub are the member. It vouches for the device's MLS leaf key in each room it names, as blinded elements; a presentation discloses one. It names no row, but for a room key the head of its voice roster.",
+    "mls-key-package": "mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names. It names no row, but for a room key the head of its voice roster.",
+    "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It names the roster head it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends under the also role cites.",
+    "mls-welcome": "mls:welcome (CC 5.1, CC 5.4.4): authored by the committer; type scores; sub is the one joiner. Placed at self with the joiner named. It names the Commit it follows under the also role cites, and no head.",
     "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.",
     "mesh-config-row": "mesh_config:{key} (CC 4.2.1, CC 3.1.9.2): the emergency form is one holder's relief, authored and bounded by valid_until; the durable form is counted over a strict majority of the holders of the bundle in force, with no author. Type scores, with no score; it names the bundle in force under refs.head.",
     "objection-vote": "objection:{state}, the states assent and raised (CC 3.1.9.2, CC 3.3.6.4): authored by the voter; it names in refs.answers the one proposal it answers or act it objects to.",

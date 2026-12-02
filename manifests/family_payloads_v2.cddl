@@ -215,6 +215,44 @@ leaf-vouch = {
   * tstr => ceg-value,
 }
 
+; mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names. It names no row, but for a room key the head of its voice roster.
+mls-key-package = {
+  "author": identity-ref,                   ; The member whose leaf it is, under its device key: author, iss and sub are the member.
+  "dimension": tstr,                        ; mls:key_package:v1; the row's type is scores.
+  "message": bstr,                          ; The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind.
+  ? "last_resort": true,                    ; Present only as true. Served while no other KeyPackage of that device is unspent; use does not spend it. (on a last-resort KeyPackage)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a seated member's at the room's scope.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  ? "refs": refs,                           ; The head of the signer's voice roster, under the also role voice, and no other row. (iff a room key signs)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It names the roster head it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends under the also role cites.
+mls-commit = {
+  "author": identity-ref,                   ; The one member whose device commits; the row is never counted.
+  "dimension": tstr,                        ; mls:commit:v1; the row's type is scores.
+  "message": bstr,                          ; The serialized Commit: a sealed member, never blind.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the room's scope.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The roster head it realises, under head; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev; each KeyPackage it spends, under the also role cites.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; mls:welcome (CC 5.1, CC 5.4.4): authored by the committer; type scores; sub is the one joiner. Placed at self with the joiner named. It names the Commit it follows under the also role cites, and no head.
+mls-welcome = {
+  "author": identity-ref,                   ; The committer. The CWT sub is the one joiner.
+  "dimension": tstr,                        ; mls:welcome:v1; the row's type is scores.
+  "message": bstr,                          ; The Welcome, wrapped and signed as CC 5.4.4 states: a sealed member, never blind.
+  "cohort_scope": "self",                   ; Where the row is placed: self, with the joiner named; held by the committer's own nodes and the joiner alone.
+  "refs": refs,                             ; The Commit it follows, under the also role cites.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
 ; identity:occurrence (CC 3.3.6): authored by a live roster key of the identity; the occurrence key's own statement is the second voice. Its binding members (the X-Wing keys, the opt-out) are those of transport-destination-binding.
 identity-occurrence = {
   "author": identity-ref,                   ; A live roster key's identity: the identity named by identity_key_id.

@@ -792,3 +792,4 @@ licensure_authority_locked	concludes_nothing		the text says concludes nothing
 overseen_by	not_a_token		payload or envelope member
 room_row_voice_head_malformed	refusal		the text says refused
 room_row_owner_binding_malformed	refusal		the text says refused
+last_resort	not_a_token		a payload member marking a last-resort KeyPackage

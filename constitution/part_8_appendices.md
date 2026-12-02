@@ -1667,7 +1667,7 @@ The build writes this section from the family model, the transitions table and t
 
 **Standing (normative).** Where a card states a value, the card is this document's statement of that value. A description of the family in [Part 3](part_3_the_namespace.md) gives the family's purpose and reasons. A card and a description MUST NOT differ on a value. The build takes a value the text states from words quoted from the text, and fails when those words change. A value the text does not state is read from the shipped store, and a difference between the store and the text is a listed departure (`manifests/divergences.tsv`). An `else` arm of a guard names one reason. Where a section also gives a RETRYABLE reason for that clause, that reason is the one reported while the row the clause waits for is not held.
 
-A family with no card states none of these beyond the default row. Cards: 126 of 189 families.
+A family with no card states none of these beyond the default row. Cards: 129 of 192 families.
 
 **`accord:*`** — Rules, thing
 
@@ -3059,6 +3059,26 @@ Fold:
 In time:
 - [emergency] expiry required `valid_until` max `mesh_config_emergency_ttl_secs` (CC 4.2.1.4, CC 4.2.1, CC 3.1.9.2)
 
+**`mls:commit`** — Process, thing
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | member | selfAct | true (by_scope) | true (always) | none |
+
+Count: `none` (CC 5.1)
+
+Body: `author`, `dimension`, `message`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+
+**`mls:key_package`** — Identity, thing
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | self | selfAct | true (by_scope) | true (always) | none |
+
+Count: `none` (CC 5.1)
+
+Body: `author`, `dimension`, `message`, `last_resort`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+
 **`mls:leaf_vouch`** — Identity, thing
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
@@ -3069,6 +3089,16 @@ In time:
 Count: `none` (CC 5.1)
 
 Body: `author`, `dimension`, `suite`, `leaves`, `valid_from`, `valid_until`, `refs`, `asserted_at`
+
+**`mls:welcome`** — Process, thing
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | member | selfAct | false | true (always) | none |
+
+Count: `none` (CC 5.1)
+
+Body: `author`, `dimension`, `message`, `cohort_scope`, `refs`, `asserted_at`
 
 **`model_3d:*`** — Facts, account
 
