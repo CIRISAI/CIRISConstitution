@@ -43,8 +43,10 @@ holder's custody reports, as the sender holds them at that moment).
 8. A node receives a blob only where it holds a standing file row naming the digest and is in that row's audience, or the blob is refused, `unsolicited_blob`.
    Checked by: `Inv_AudienceOnly` in `ReceiptGate_rogue_t0` and `ReceiptGate_rogue` (the rogue hands the outsider the file row and the bytes); plant `ReceiptGate_recv_no_audience` fails it; witness `ReceiptGate_W_Unsolicited`.
 
-9. It also holds a receipt by the sender for the blob, or the blob is refused, `sender_no_receipt`, and is never held.
-   Checked by: `Inv_RecvUnderReceipt` in every closing world; plant `ReceiptGate_recv_no_sender_receipt` fails it (the receiver takes the bytes before the sender's `here` reached it); witness `ReceiptGate_W_SenderNoReceipt`.
+9. It also holds a receipt by the sender for the blob. Where the sender is in that row's audience and its receipt is not yet held, the blob waits, `sender_receipt_pending`, and its bytes are not held while it waits. Where the sender is outside that audience or its receipt is ended, the blob is refused, `sender_no_receipt`, and is never held.
+   Checked by: `Inv_RecvUnderReceipt` in every closing world; plant `ReceiptGate_recv_no_sender_receipt` fails it (the receiver takes the bytes before the sender's `here` reached it); witness `ReceiptGate_W_SenderNoReceipt` (a sender whose `here` is held and ended).
+   The wait is a state of its own (`pend`), distinct from the refusal: `Inv_WaitHoldsNoBytes` (no bytes held while waiting) and `Inv_WaitInAudience` (only a sender in the audience is waited on) in every closing world; plants `ReceiptGate_wait_holds_bytes` and `ReceiptGate_outsider_waits` fail them; witness `ReceiptGate_W_SenderReceiptPending`.
+   The wait ends in the blob held under the sender's receipt or in a refusal: `Act_WaitEnds` in every closing world (an ended wait has the bytes held, or the gate now answers a refusal; held bytes fall under `Inv_RecvUnderReceipt`); plant `ReceiptGate_wait_lapses` fails it. Every wait ends: `ReceiptGate_wait_live` closes (`Prop_WaitEnds`, under weak fairness of each node's custody reports reaching a receiver and of a wait's answer); plant `ReceiptGate_wait_never_ends` fails it.
 
 10. The plane allows it as for an offer.
     Checked by: as sentence 5 (the rogue and the honest sender meet the same plane at the receiver).
@@ -111,7 +113,8 @@ Worlds: one row with two blinded members (`m2`), two rows with one (`i2`), two r
 - A delivery receipt of CC 5.3.3.11 is no receipt for a blob: the model has no delivery receipt row.
 - The check that the bytes verify against the digest (CC 5.3.2.11), and every node's keyless check that SHA-256 of `bytes` equals `digest` and its length equals `size`: bytes are never corrupt here, and the row form is one bit.
 - The offer's "a file row naming the digest stands": the offer gate reads it, but no plant isolates it, because a node that takes in the erasure record cuts the bytes in the same step and the receive gate refuses as well.
-- Which of several failing conditions an offer or a receipt names first: the text names three answers of the offer and two of the receipt; the model's order is one choice.
+- Which of several failing conditions an offer or a receipt names first: the text names three answers of the offer and three of the receipt; the model's order is one choice.
+- How a waiting blob's bytes come again once the sender's receipt is held: the text says only that they are not held while it waits. The model has the sender send them again, so a wait answered `ok` ends held only while the sender still holds the bytes.
 - `bytes` is a sealed member, not a blind one, and no fold, verdict or admission reads it beyond its form.
 - Chunked files (the row names a stream and never carries `bytes`), streams and heads; an inline file of more than 16,384 bytes as a blob of one leaf.
 - `large_row_bytes`: between an offering pair a row of more than 64 KiB rides the unshaped link. Row sizes are not modelled.
