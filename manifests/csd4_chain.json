@@ -3,7 +3,7 @@
   "source": "tools/build_csd4_chain.py",
   "pins": {
    "state_table_sha256": "49806bf07e99955b159a5dbc4939e46ea976b30c93ea7e2580ec2a101a60de9f",
-   "invariants_sha256": "e1b09d1e61ee68e403e252962d2b975b4a9ace0d28a9c3ff69ab1afd4c3c32cc",
+   "invariants_sha256": "676ba2c27042f2e257e5cec3d2973957b4784967275d08337bc7f8d83f8aaa13",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
    "claims_sha256": "e77dc8c984fb34af270b159264433fcb5d53cc10b4481e3586545b0fd9623f4f",
@@ -29,7 +29,7 @@
   "counts": {
    "atoms": 156,
    "states": 242,
-   "invariants": 272,
+   "invariants": 282,
    "claims": 608,
    "entries": 20,
    "refusal_tokens": 157
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "fc9650b0d1d2234a6a96a78f24cd8747c2e0809363a8a5f2076a77c59527e0d5"
+  "chain_sha256": "1b8802861f0b3384c00b7cc13688b9cc9971e4aa81cc221c54235b19d6707af7"
  },
  "chain": [
   {
@@ -13636,6 +13636,15 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-root-restricts-only",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
     }
    ],
    "claims": [
@@ -14486,6 +14495,15 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-root-restricts-only",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
     }
    ],
    "claims": [
@@ -15229,6 +15247,69 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
     }
    ],
    "claims": [
@@ -15301,6 +15382,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     }
@@ -15371,6 +15476,69 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
     }
    ],
    "claims": [
@@ -15443,6 +15611,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     }
@@ -15578,6 +15770,69 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
     }
    ],
    "claims": [
@@ -15650,6 +15905,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     }
@@ -15730,6 +16009,69 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
     },
     {
      "inv_id": "WA.goodhart",
@@ -15892,6 +16234,33 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.form",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RowForm",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant form_unchecked fails"
+    },
+    {
+     "inv_id": "BD.clear",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_NoClearAdmitted",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant door_admits_clear fails"
+    },
+    {
+     "inv_id": "BD.same",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_SameVerdict",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant fold_reads_blind fails"
     }
    ],
    "claims": [
@@ -15964,6 +16333,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     },
@@ -16684,6 +17077,69 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
     }
    ],
    "claims": [
@@ -16756,6 +17212,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     }
@@ -38921,6 +39401,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.form",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RowForm",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant form_unchecked fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "BD.clear",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_NoClearAdmitted",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant door_admits_clear fails"
+    },
+    {
+     "inv_id": "BD.same",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_SameVerdict",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant fold_reads_blind fails"
     }
    ],
    "claims": [
@@ -39092,6 +39608,18 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
       }
      ]
     },
@@ -39372,6 +39900,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.form",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RowForm",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant form_unchecked fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "BD.clear",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_NoClearAdmitted",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant door_admits_clear fails"
+    },
+    {
+     "inv_id": "BD.same",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_SameVerdict",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant fold_reads_blind fails"
     }
    ],
    "claims": [
@@ -39543,6 +40107,18 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
       }
      ]
     },
@@ -39912,6 +40488,69 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
     }
    ],
    "claims": [
@@ -39984,6 +40623,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     },
@@ -40409,6 +41072,15 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-root-restricts-only",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
     }
    ],
    "claims": [
@@ -40567,6 +41239,15 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-root-restricts-only",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
     }
    ],
    "claims": [
@@ -47583,6 +48264,69 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
     }
    ],
    "claims": [
@@ -47655,6 +48399,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     },
