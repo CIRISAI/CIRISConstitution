@@ -3079,7 +3079,7 @@ Body: `author`, `dimension`, `message`, `cohort_scope`, `community_id`, `family_
 
 Count: `none` (CC 5.1)
 
-Body: `author`, `dimension`, `message`, `last_resort`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `message`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`mls:leaf_vouch`** — Identity, thing
 

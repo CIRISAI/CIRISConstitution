@@ -267,12 +267,11 @@ leaf-vouch = {
   * tstr => ceg-value,
 }
 
-; mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names. It names no row, but for a room key the head of its voice roster.
+; mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names, and a last-resort one carries RFC 9420's last_resort extension inside it. It names no row, but for a room key the head of its voice roster.
 mls-key-package = {
   "author": identity-ref,                   ; The member whose leaf it is, under its device key: author, iss and sub are the member.
   "dimension": tstr,                        ; mls:key_package:v1; the row's type is scores.
-  "message": bstr,                          ; The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind.
-  ? "last_resort": true,                    ; Present only as true. Served while no other KeyPackage of that device is unspent; use does not spend it. (on a last-resort KeyPackage)
+  "message": bstr,                          ; The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind. A last-resort KeyPackage carries RFC 9420's own last_resort extension inside it.
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
@@ -294,11 +293,11 @@ mls-commit = {
   * tstr => ceg-value,
 }
 
-; mls:welcome (CC 5.1, CC 5.4.4): authored by the committer; type scores; sub is the one joiner. Placed at self with the joiner named. It names the Commit it follows under the also role cites, and no head.
+; mls:welcome (CC 5.1, CC 5.4.4): authored by the committer, whose row signature is the Welcome's sender authentication; type scores; sub is the one joiner. Placed at self with the joiner named. It names the one Commit it follows under the also role cites, and no head. Its message is the deterministic encoding of [enc, ct], enc exactly 1120 bytes.
 mls-welcome = {
   "author": identity-ref,                   ; The committer. The CWT sub is the one joiner.
   "dimension": tstr,                        ; mls:welcome:v1; the row's type is scores.
-  "message": bstr,                          ; The Welcome, wrapped and signed as CC 5.4.4 states: a sealed member, never blind.
+  "message": bstr,                          ; The deterministic encoding of the two-element array [enc, ct]: enc the X-Wing encapsulation, a byte string of exactly 1120 bytes, and ct the AEAD ciphertext, a byte string (CC 5.4.4). A sealed member, never blind.
   "cohort_scope": "self",                   ; Where the row is placed: self, with the joiner named; held by the committer's own nodes and the joiner alone.
   "refs": refs,                             ; The Commit it follows, under the also role cites.
   "asserted_at": ms-time,                   ; POSIX milliseconds.

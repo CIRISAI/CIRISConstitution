@@ -1230,8 +1230,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 |---|---|---|---|---|---|---|
 | `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [5.1](part_5_transport_substrate.md#5.1) [3.1.4](part_3_the_namespace.md#3.1.4) | The member whose leaf it is, under its device key: author, iss and sub are the member. |
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | mls:key_package:v1; the row's type is scores. |
-| — | `"message"` | payload | `bstr` | always | [5.1](part_5_transport_substrate.md#5.1) [2.6.1.10](#2.6.1.10) | The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind. |
-| — | `"last_resort"` | payload | `true` | on a last-resort KeyPackage | [5.1](part_5_transport_substrate.md#5.1) | Present only as true. Served while no other KeyPackage of that device is unspent; use does not spend it. |
+| — | `"message"` | payload | `bstr` | always | [5.1](part_5_transport_substrate.md#5.1) [2.6.1.10](#2.6.1.10) | The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind. A last-resort KeyPackage carries RFC 9420's own last_resort extension inside it. |
 | `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [5.1](part_5_transport_substrate.md#5.1) | Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
@@ -1257,7 +1256,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 |---|---|---|---|---|---|---|
 | `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [5.1](part_5_transport_substrate.md#5.1) [3.1.4](part_3_the_namespace.md#3.1.4) | The committer. The CWT sub is the one joiner. |
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | mls:welcome:v1; the row's type is scores. |
-| — | `"message"` | payload | `bstr` | always | [5.1](part_5_transport_substrate.md#5.1) [5.4.4](part_5_transport_substrate.md#5.4.4) [2.6.1.10](#2.6.1.10) | The Welcome, wrapped and signed as CC 5.4.4 states: a sealed member, never blind. |
+| — | `"message"` | payload | `bstr` | always | [5.1](part_5_transport_substrate.md#5.1) [5.4.4](part_5_transport_substrate.md#5.4.4) [2.6.1.10](#2.6.1.10) | The deterministic encoding of the two-element array [enc, ct]: enc the X-Wing encapsulation, a byte string of exactly 1120 bytes, and ct the AEAD ciphertext, a byte string (CC 5.4.4). A sealed member, never blind. |
 | `cohort_scope` | `"cohort_scope"` | payload | `"self"` | always | [2.1](#2.1) [5.1](part_5_transport_substrate.md#5.1) | Where the row is placed: self, with the joiner named; held by the committer's own nodes and the joiner alone. |
 | — | `"refs"` | payload | `refs` | always | [5.1](part_5_transport_substrate.md#5.1) [2.6.1.3](#2.6.1.3) | The Commit it follows, under the also role cites. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |

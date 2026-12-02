@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "a362989af498aad44228f66a438f3605627012cbcc4dc1a96f2e1599315c7a64",
+  "registry_sha256": "efda93da39a4d9aee8dfabfab1dff8412c48ea5376512adb2ecdfdfdb89bb21c",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -60616,14 +60616,6 @@
        "type": "bstr",
        "presence": "required",
        "when": "always",
-       "in_cddl": true,
-       "cc_ref": "CC 5.1"
-      },
-      {
-       "member": "last_resort",
-       "type": "true",
-       "presence": "optional",
-       "when": "on a last-resort KeyPackage",
        "in_cddl": true,
        "cc_ref": "CC 5.1"
       },

@@ -324,6 +324,22 @@ class Tag:
         self.tag, self.value = tag, value
 
 
+def _welcome_message_ok(m):
+    """A Welcome row's message is the deterministic encoding of [enc, ct]: enc a byte string of exactly 1120
+    bytes, ct a byte string, and nothing after them (CC 5.4.4)."""
+    if not isinstance(m, (bytes, bytearray)) or len(m) < 4 or m[0] != 0x82 or m[1:4] != b"\x59\x04\x60":
+        return False
+    rest = bytes(m[4 + 1120:])
+    if len(m) < 4 + 1120 or not rest or rest[0] >> 5 != 2:
+        return False
+    n, ai = rest[0] & 0x1f, 1
+    if n == 24: n, ai = rest[1], 2
+    elif n == 25: n, ai = int.from_bytes(rest[1:3], "big"), 3
+    elif n == 26: n, ai = int.from_bytes(rest[1:5], "big"), 5
+    elif n > 26: return False
+    return len(rest) == ai + n and cde(rest[ai:]) == rest
+
+
 def cde(v):
     """CBOR deterministic encoding for the types the sample uses: shortest heads, definite lengths,
     map keys sorted by their encoded bytes."""
@@ -775,7 +791,7 @@ def family_payloads():
             "cohort_scope": "community", "community_id": gref(5),
             "refs": {"head": _ref(1), "prev": _ref(33), "also": {"cites": [_ref(34)]}}, "asserted_at": t}),
         "mls-welcome": ("mls:welcome", {
-            "author": iref(1), "dimension": "mls:welcome:v1", "message": bytes(1120 + 3373 + 64),
+            "author": iref(1), "dimension": "mls:welcome:v1", "message": cde([bytes(1120), bytes(3373 + 64)]),
             "cohort_scope": "self", "refs": {"also": {"cites": [_ref(35)]}}, "asserted_at": t}),
         "holon-claim": ("holon:claim", {
             "author": iref(1), "dimension": "holon:claim:v1", "spec": "ciris/holon-decl/0", "holon": "sample.holon",
@@ -1075,9 +1091,7 @@ def family_payload_samples():
             ("a KeyPackage row with no author", D("mls-key-package", "author")),
             ("a KeyPackage row carrying no message", D("mls-key-package", "message")),
             ("a KeyPackage as text", W("mls-key-package", message="AAEABQ==")),
-            ("a KeyPackage row placed at no scope", D("mls-key-package", "cohort_scope")),
-            ("last_resort written as false", W("mls-key-package", last_resort=False))]),
-        ("mls-key-package", "mls:key_package payload of a last-resort KeyPackage", W("mls-key-package", last_resort=True), []),
+            ("a KeyPackage row placed at no scope", D("mls-key-package", "cohort_scope"))]),
         ("mls-commit", "mls:commit payload", cde(P["mls-commit"]), [
             ("a Commit with no author", D("mls-commit", "author")),
             ("a Commit carrying no message", D("mls-commit", "message")),
@@ -1308,6 +1322,8 @@ def family_payload_rule(root, p, family=None):
     if root == "mls-welcome":
         if dim != "mls:welcome:v1" or set(refs) != {"also"} or set(refs["also"]) != {"cites"} or len(refs["also"]["cites"]) != 1:
             return PAYLOAD_INVALID                        # names the one Commit it follows under cites, and no head (CC 5.1)
+        if not _welcome_message_ok(p.get("message")):
+            return PAYLOAD_INVALID                        # [enc, ct], enc exactly 1120 bytes (CC 5.4.4)
     if root == "act-ack":
         acks = refs.get("also", {}).get("ack", [])
         if len(acks) > ACK_MAX:
@@ -1544,8 +1560,6 @@ def family_payload_rule_checks():
         bad.append("a Commit that names two branches breaks its prose rule")
     if family_payload_rule("membership-reply", dict(P["membership-reply"][1], refs={"answers": _ref(20), "also": {"cites": [_ref(43)]}})) is not None:
         bad.append("an acceptance that names the joiner's KeyPackage breaks its prose rule")
-    if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], last_resort=True)) is not None:
-        bad.append("a last-resort KeyPackage breaks its prose rule")
     if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"voice": [_ref(30)]}})) is not None:
         bad.append("a room key's KeyPackage breaks its prose rule")
     if family_payload_rule("reconsideration-row", dict(P["reconsideration-row"][1], outcome="reversed", refs={"head": _ref(41), "target": _ref(39)})) is not None:
@@ -1682,6 +1696,10 @@ def family_payload_rule_checks():
         ("mls-welcome", dict(P["mls-welcome"][1], refs={"head": _ref(1), "also": {"cites": [_ref(35)]}}), None),
         ("mls-welcome", dict(P["mls-welcome"][1], refs={"also": {"cites": sorted([_ref(35), _ref(36)], key=cde)}}), None),
         ("mls-welcome", dict(P["mls-welcome"][1], refs={"prev": _ref(35)}), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], message=bytes(1120 + 3373 + 64)), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], message=cde([bytes(1119), bytes(64)])), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], message=cde([bytes(1120), bytes(64), bytes(1)])), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], message=cde([bytes(1120), "ct"])), None),
         ("act-ack", dict(P["act-ack"][1], refs={"also": {"cites": [_ref(21)]}}), None),
         ("act-ack", dict(P["act-ack"][1], refs={"also": dict(P["act-ack"][1]["refs"]["also"], voice=sorted([_ref(30), _ref(31)], key=cde))}), None),
         ("act-ack", dict(P["act-ack"][1], refs={"also": {"voice": [_ref(30)]}}), None),
@@ -1819,9 +1837,9 @@ FAMILY_RULE_HEAD = {
     "holon-claim": "holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration is an unsigned blob cited by its digest, which is among evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; no head.",
     "holon-claim-body": "The body of a holon:claim that states a bound (CC 3.1.11); a claim of exact agreement carries no body.",
     "leaf-vouch": "mls:leaf_vouch (CC 5.1, CC 3.1.4): authored by the member whose leaf it is and signed under that member's device key; type scores; author, iss and sub are the member. It vouches for the device's MLS leaf key in each room it names, as blinded elements; a presentation discloses one. It names no row, but for a room key the head of its voice roster.",
-    "mls-key-package": "mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names. It names no row, but for a room key the head of its voice roster.",
+    "mls-key-package": "mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names, and a last-resort one carries RFC 9420's last_resort extension inside it. It names no row, but for a room key the head of its voice roster.",
     "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It names the roster head it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends under the also role cites.",
-    "mls-welcome": "mls:welcome (CC 5.1, CC 5.4.4): authored by the committer; type scores; sub is the one joiner. Placed at self with the joiner named. It names the Commit it follows under the also role cites, and no head.",
+    "mls-welcome": "mls:welcome (CC 5.1, CC 5.4.4): authored by the committer, whose row signature is the Welcome's sender authentication; type scores; sub is the one joiner. Placed at self with the joiner named. It names the one Commit it follows under the also role cites, and no head. Its message is the deterministic encoding of [enc, ct], enc exactly 1120 bytes.",
     "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.",
     "mesh-config-row": "mesh_config:{key} (CC 4.2.1, CC 3.1.9.2): the emergency form is one holder's relief, authored and bounded by valid_until; the durable form is counted over a strict majority of the holders of the bundle in force, with no author. Type scores, with no score; it names the bundle in force under refs.head.",
     "objection-vote": "objection:{state}, the states assent and raised (CC 3.1.9.2, CC 3.3.6.4): authored by the voter; it names in refs.answers the one proposal it answers or act it objects to.",

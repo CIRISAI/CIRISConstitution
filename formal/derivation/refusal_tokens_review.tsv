@@ -793,3 +793,4 @@ overseen_by	not_a_token		payload or envelope member
 room_row_voice_head_malformed	refusal		the text says refused
 room_row_owner_binding_malformed	refusal		the text says refused
 last_resort	not_a_token		a payload member marking a last-resort KeyPackage
+mls_welcome_unopened	concludes_nothing	5.4.4	a Welcome that does not open under its row's info and aad concludes nothing at the joiner; the row stays Valid

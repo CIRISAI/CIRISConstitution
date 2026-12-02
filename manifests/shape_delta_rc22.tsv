@@ -55,7 +55,6 @@ content_class (content-class-label)	"asserted_at"	ms-time	always	2.6.2	added
 mls_key_package (mls-key-package)	"author"	identity-ref	always	5.1 3.1.4	added
 mls_key_package (mls-key-package)	"dimension"	tstr	always	3.1.4	added
 mls_key_package (mls-key-package)	"message"	bstr	always	5.1 2.6.1.10	added
-mls_key_package (mls-key-package)	"last_resort"	true	on a last-resort KeyPackage	5.1	added
 mls_key_package (mls-key-package)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	added
 mls_key_package (mls-key-package)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 mls_key_package (mls-key-package)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added

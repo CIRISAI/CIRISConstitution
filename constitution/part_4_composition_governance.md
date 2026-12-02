@@ -1827,6 +1827,8 @@ One grammar covers a group chat, a classroom (teacher = delegated `moderate`), a
 
 Otherwise it **concludes nothing**. **Absence of a principal field is NOT a condition to count**. Counting requires (a) or (b) to hold positively. A verifier MUST NOT read "no field present" as "as-self". This is the faithful mirror of `consent_revocation` ([CC 2.4.1.1 rule 3](part_2_the_grammar.md)), which derives its principal from the existing `subject_key_ids` relationship + the chain, never a side-field. Substrate SHOULD record which rule + which root admitted the action (the CC 2.4.1.1 per-rule audit metadata).
 
+An authored notice is a Valid statement on its signature and shape, and no group or seat is read to verify it. Whether it counts is rule (a) or (b), and a notice that meets neither concludes nothing. Only a steward purge and an affiliation's notice with one deciding seat are counted rows.
+
 **Target → duty-holder resolution — makes the rule substrate-enforceable.** "Holds the duty over the target" is resolved by mapping the action's target to its duty-holder set, then checking the two predicates against it:
 
 | Action and target | Duty-holder set |
