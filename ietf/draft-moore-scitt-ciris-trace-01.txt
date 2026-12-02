@@ -99,13 +99,13 @@ Table of Contents
      4.1.  Empty Values  . . . . . . . . . . . . . . . . . . . . . .  12
    5.  Event Types . . . . . . . . . . . . . . . . . . . . . . . . .  13
      5.1.  THOUGHT_START . . . . . . . . . . . . . . . . . . . . . .  13
-     5.2.  SNAPSHOT_AND_CONTEXT  . . . . . . . . . . . . . . . . . .  13
-     5.3.  DMA_RESULTS . . . . . . . . . . . . . . . . . . . . . . .  14
-     5.4.  IDMA_RESULT . . . . . . . . . . . . . . . . . . . . . . .  15
-     5.5.  ASPDMA_RESULT . . . . . . . . . . . . . . . . . . . . . .  16
-     5.6.  TSASPDMA_RESULT (Deprecated)  . . . . . . . . . . . . . .  17
-     5.7.  VERB_SECOND_PASS_RESULT . . . . . . . . . . . . . . . . .  17
-     5.8.  CONSCIENCE_RESULT . . . . . . . . . . . . . . . . . . . .  18
+     5.2.  SNAPSHOT_AND_CONTEXT  . . . . . . . . . . . . . . . . . .  14
+     5.3.  DMA_RESULTS . . . . . . . . . . . . . . . . . . . . . . .  15
+     5.4.  IDMA_RESULT . . . . . . . . . . . . . . . . . . . . . . .  17
+     5.5.  ASPDMA_RESULT . . . . . . . . . . . . . . . . . . . . . .  18
+     5.6.  TSASPDMA_RESULT (Deprecated)  . . . . . . . . . . . . . .  19
+     5.7.  VERB_SECOND_PASS_RESULT . . . . . . . . . . . . . . . . .  20
+     5.8.  CONSCIENCE_RESULT . . . . . . . . . . . . . . . . . . . .  21
 
 
 
@@ -114,40 +114,40 @@ Moore                      Expires 4 June 2027                  [Page 2]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
-     5.9.  ACTION_RESULT . . . . . . . . . . . . . . . . . . . . . .  19
-     5.10. LLM_CALL  . . . . . . . . . . . . . . . . . . . . . . . .  20
-     5.11. Other Event Types . . . . . . . . . . . . . . . . . . . .  22
-   6.  attempt_index . . . . . . . . . . . . . . . . . . . . . . . .  23
-   7.  Trace Levels as a Disclosure Profile  . . . . . . . . . . . .  23
-   8.  Signatures  . . . . . . . . . . . . . . . . . . . . . . . . .  25
-     8.1.  The Normative Signature . . . . . . . . . . . . . . . . .  25
-     8.2.  The Current Form: Per-Trace Ed25519 . . . . . . . . . . .  26
-       8.2.1.  What Is Signed  . . . . . . . . . . . . . . . . . . .  26
-       8.2.2.  Canonical Shapes by Version . . . . . . . . . . . . .  27
-       8.2.3.  Keys  . . . . . . . . . . . . . . . . . . . . . . . .  27
-       8.2.4.  Verification  . . . . . . . . . . . . . . . . . . . .  28
-   9.  Carriage as a CEG Row . . . . . . . . . . . . . . . . . . . .  28
-     9.1.  The trace:complete:v1 Row . . . . . . . . . . . . . . . .  28
-     9.2.  The Run Kind  . . . . . . . . . . . . . . . . . . . . . .  30
-     9.3.  The Oversize Form . . . . . . . . . . . . . . . . . . . .  31
-     9.4.  trace_summary . . . . . . . . . . . . . . . . . . . . . .  32
-     9.5.  Numbers in the Row  . . . . . . . . . . . . . . . . . . .  32
-   10. The Action Anchor and Orphan Purge  . . . . . . . . . . . . .  32
-   11. Validation by a Consumer  . . . . . . . . . . . . . . . . . .  33
-   12. Relationship to Other Work  . . . . . . . . . . . . . . . . .  34
-   13. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  35
-   14. Implementation Status . . . . . . . . . . . . . . . . . . . .  37
-   15. Security Considerations . . . . . . . . . . . . . . . . . . .  38
-   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  39
-   17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  40
-   18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  40
-     18.1.  Normative References . . . . . . . . . . . . . . . . . .  40
-     18.2.  Informative References . . . . . . . . . . . . . . . . .  42
-   Appendix A.  Divergences Between the Sources  . . . . . . . . . .  45
-   Appendix B.  Example  . . . . . . . . . . . . . . . . . . . . . .  48
-   Changes since draft-moore-scitt-ciris-trace-00  . . . . . . . . .  53
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  53
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  54
+     5.9.  ACTION_RESULT . . . . . . . . . . . . . . . . . . . . . .  22
+     5.10. LLM_CALL  . . . . . . . . . . . . . . . . . . . . . . . .  23
+     5.11. Other Event Types . . . . . . . . . . . . . . . . . . . .  25
+   6.  attempt_index . . . . . . . . . . . . . . . . . . . . . . . .  26
+   7.  Trace Levels as a Disclosure Profile  . . . . . . . . . . . .  26
+   8.  Signatures  . . . . . . . . . . . . . . . . . . . . . . . . .  28
+     8.1.  The Normative Signature . . . . . . . . . . . . . . . . .  29
+     8.2.  The Current Form: Per-Trace Ed25519 . . . . . . . . . . .  29
+       8.2.1.  What Is Signed  . . . . . . . . . . . . . . . . . . .  29
+       8.2.2.  Canonical Shapes by Version . . . . . . . . . . . . .  30
+       8.2.3.  Keys  . . . . . . . . . . . . . . . . . . . . . . . .  31
+       8.2.4.  Verification  . . . . . . . . . . . . . . . . . . . .  31
+   9.  Carriage as a CEG Row . . . . . . . . . . . . . . . . . . . .  32
+     9.1.  The trace:complete:v1 Row . . . . . . . . . . . . . . . .  32
+     9.2.  The Run Kind  . . . . . . . . . . . . . . . . . . . . . .  34
+     9.3.  The Oversize Form . . . . . . . . . . . . . . . . . . . .  35
+     9.4.  trace_summary . . . . . . . . . . . . . . . . . . . . . .  36
+     9.5.  Numbers in the Row  . . . . . . . . . . . . . . . . . . .  36
+   10. The Action Anchor and Orphan Purge  . . . . . . . . . . . . .  36
+   11. Validation by a Consumer  . . . . . . . . . . . . . . . . . .  37
+   12. Relationship to Other Work  . . . . . . . . . . . . . . . . .  38
+   13. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  39
+   14. Implementation Status . . . . . . . . . . . . . . . . . . . .  41
+   15. Security Considerations . . . . . . . . . . . . . . . . . . .  42
+   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  43
+   17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  45
+   18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  45
+     18.1.  Normative References . . . . . . . . . . . . . . . . . .  45
+     18.2.  Informative References . . . . . . . . . . . . . . . . .  46
+   Appendix A.  Divergences Between the Sources  . . . . . . . . . .  50
+   Appendix B.  Example  . . . . . . . . . . . . . . . . . . . . . .  52
+   Changes since draft-moore-scitt-ciris-trace-00  . . . . . . . . .  57
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  58
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  59
 
 1.  Introduction
 
@@ -212,12 +212,12 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    The normative content of this document mirrors the agent's wire
    contract [FSD-TRACE], its JSON Schema [TRACE-SCHEMA-JSON], the per-
    level egress schema [EGRESS-SCHEMA] and the producing code, all at
-   CIRISAgent release v2.23.0-stable (commit 2b6a85c), and the trace
+   CIRISAgent release v2.24.2-stable (commit b173f09), and the trace
    rules of the CIRIS Constitution [CC] (Sections 3.1.5 and 5.3.2).  The
-   JSON Schema at that release is generated from the egress schema; its
-   SHA-256 digest is
-   bc2dd9ac2626f1f4c7e977e1f783baf228e966b71fe972dc1d3f207b8d4fe1c3.
-   Appendix A records where these sources disagreed at the earlier
+   JSON Schema at that release is the published trace format 3.1.1,
+   trace_format_v3_1_1.json; its LLM_CALL and context-manifest
+   definitions are generated from the egress schema, and 3.1.1 adds the
+   context manifest's facts.  Its SHA-256 digest is
 
 
 
@@ -226,9 +226,11 @@ Moore                      Expires 4 June 2027                  [Page 4]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
-   commit 59b7e5d and what the release changed.  Where the Constitution
-   states a rule the implementation does not yet meet, this document
-   states the rule and labels it as not implemented.
+   ec828b530404d14a96a658b10cce2a26a596483fec93842916e9512ad57a9b44.
+   Appendix A records where these sources disagreed at the earlier
+   commit 59b7e5d and what release v2.23.0 changed.  Where the
+   Constitution states a rule the implementation does not yet meet, this
+   document states the rule and labels it as not implemented.
 
 1.2.  Scope
 
@@ -272,8 +274,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       agent's behalf, under the agent's key.
 
    Consumer:  Any party that verifies or relies on a trace: an admitting
-      CEG node, a collector, an auditor.
-
 
 
 
@@ -281,6 +281,8 @@ Moore                      Expires 4 June 2027                  [Page 5]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
+
+      CEG node, a collector, an auditor.
 
    Seal:  The act of closing a trace when its terminal event arrives,
       then computing its signature.
@@ -328,8 +330,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    |                      |           |          | declared labels    |
    |                      |           |          | (Section 3.3)      |
    +----------------------+-----------+----------+--------------------+
-   | components           | array     | yes      | The events, in     |
-   |                      |           |          | receipt order      |
 
 
 
@@ -338,6 +338,8 @@ Moore                      Expires 4 June 2027                  [Page 6]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
+   | components           | array     | yes      | The events, in     |
+   |                      |           |          | receipt order      |
    |                      |           |          | (Section 4)        |
    +----------------------+-----------+----------+--------------------+
    | signature            | text      | yes      | Base64 Ed25519     |
@@ -363,8 +365,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    the author (Section 13).  A consumer MUST NOT treat these members as
    part of the Ed25519 signed bytes and MUST NOT rely on them until they
    are specified.
-
-
 
 
 
@@ -538,14 +538,14 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    Section 3.1.5; Section 7).  This document does not fix a value of
    trace_schema_version.
 
-   Today the emitter stamps trace_schema_version 3.0.0, and the verifier
-   of the current signature form selects its canonicalizer by that
-   string (Section 8.2).  The version survives the move to statement
-   signatures: the storage engine's release 62.0 accepts 3.1.0, which
-   names the context_manifest member, and the server's release 0.6
-   stamps it.  The trace format remains named by the row family's leaf
-   trace:complete:v1; an additive member needs no new leaf.  Neither
-   release had shipped at the time of writing (Section 13).
+   The emitter stamps trace_schema_version 3.0.0, and the verifier of
+   the current signature form selects its canonicalizer by that string
+   (Section 8.2).  The agent's published per-level schema is trace
+   format 3.1.1 [TRACE-SCHEMA-JSON], which names the context_manifest
+   member of LLM_CALL and, at 3.1.1, the manifest's facts.  That file
+   states the version 3.1.1; the traces of the same release are stamped
+   3.0.0.  The trace format is named by the row family's leaf
+   trace:complete:v1; an additive member needs no new leaf (Section 13).
 
 4.  Components and the Pipeline
 
@@ -681,11 +681,17 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    or F).  The levels are those of the implementation's egress schema
    [EGRESS-SCHEMA]; where the wire contract assigns a different level,
    Appendix A says so.  Every component's data also carries
-   attempt_index (Section 6), inserted by the emitter at every level.
-   From v2.23.0 every component's data also carries run_kind
+   attempt_index (Section 6), inserted by the sealing component at every
+   level.  From v2.23.0 every component's data also carries run_kind
    (Section 9.2) and, when the emitter's filter altered it,
    egress_alterations (Section 7).  All members are optional unless
    stated: what is absent was not emitted.
+
+   Event data is open: each map below ends in * tstr => any, and a later
+   schema version can name further members.  A consumer MUST ignore a
+   member of data it does not know, and MUST NOT reject a component for
+   carrying one.  This openness is of the format; the emitter of a given
+   release carries only the members its egress schema lists (Section 7).
 
 5.1.  THOUGHT_START
 
@@ -706,7 +712,23 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? task_description: tstr,         ; F
      ? initial_context: any,           ; F
      ? thought_content: tstr,          ; F  at most 500 characters
+     * tstr => any,                    ; open, see the text
    }
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 13]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
 5.2.  SNAPSHOT_AND_CONTEXT
 
@@ -719,16 +741,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    the same facts written by the agent, not by a model; it is the one
    text member carried at generic, and it is not authoritative: the
    booleans are.
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 13]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    snapshot-and-context = {
      attempt_index: uint,
@@ -762,20 +774,8 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? gathered_context: any,          ; F
      ? relevant_memories: any,         ; F
      ? conversation_history: any,      ; F
+     * tstr => any,                    ; open, see the text
    }
-
-5.3.  DMA_RESULTS
-
-   The three evaluators that run in parallel: common sense (CSDMA),
-   domain-specific (DSDMA) and principled (PDMA).  Scores are in [0, 1].
-   When an evaluator is re-run on a low score, only the surviving result
-   appears here; every run appears as an LLM_CALL.
-
-
-
-
-
-
 
 
 
@@ -785,6 +785,13 @@ Moore                      Expires 4 June 2027                 [Page 14]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
+
+5.3.  DMA_RESULTS
+
+   The three evaluators that run in parallel: common sense (CSDMA),
+   domain-specific (DSDMA) and principled (PDMA).  Scores are in [0, 1].
+   When an evaluator is re-run on a low score, only the surviving result
+   appears here; every run appears as an LLM_CALL.
 
    dma-results = {
      attempt_index: uint,
@@ -809,11 +816,93 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
        ? reasoning: tstr,              ; F
        ? prompt_used: tstr,            ; F
      },
+     ? idma: idma-members,             ; G and above, by member
      ? csdma_plausibility_score: number,  ; G  flat copy
      ? dsdma_domain_alignment: number,    ; G  flat copy
      ? dsdma_domain: tstr,                ; D  flat copy
      ? combined_analysis: any,            ; F
+     * tstr => any,                    ; open, see the text
    }
+
+   idma-members = {
+     idma-group,
+     * tstr => any,
+   }
+
+   idma-group = (
+     ; generic
+     ? k_eff: number,
+     ? effective_source_count: number,
+     ? correlation_risk: number,
+
+
+
+Moore                      Expires 4 June 2027                 [Page 15]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
+     ? source_overlap: number,
+     ? fragility_flag: bool,
+     ? reasoning_is_fragile: bool,
+     ? phase: tstr,
+     ? reasoning_state: tstr,
+     ; detailed
+     ? k_raw: int,
+     ? raw_source_count: int,
+     ? rho_mean: number,
+     ? phase_confidence: number,
+     ? collapse_margin: number,
+     ? safety_margin: number,
+     ? sources_identified: [* tstr],
+     ? source_ids: [* tstr],
+     ? source_types: [* tstr],
+     ? source_independence_scores: [* number],
+     ? source_type_counts: [* tstr],
+     ? correlation_factors: [* tstr],
+     ? top_correlation_factors: [* tstr],
+     ? pairwise_correlation_summary: [* tstr],
+     ? rho_intra: number,
+     ? rho_inter: number,
+     ? module_count: int,
+     ? effective_module_count: number,
+     ? source_clusters: [* tstr],
+     ? common_cause_flags: [* tstr],
+     ? intervention_recommendation: tstr,  ; at most 500 characters
+     ? next_best_recovery_step: tstr,      ; at most 500 characters
+     ? delta_k_eff: number,
+     ? delta_rho_mean: number,
+     ? phase_persistence_steps: int,
+     ? time_in_fragile_state_ms: number,
+     ? moving_variance: number,
+     ? rho_critical: number,
+     ? k_required: number,
+     ? defense_function: number,
+     ? collapse_rate: number,
+     ? time_to_truth: number,
+     ? time_to_entropy: number,
+     ? time_to_capture: number,
+     ; full_traces
+     ? reasoning: tstr,
+     ? prompt_used: tstr,
+   )
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 16]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
+   idma is the identity check's result (Section 5.4) nested in
+   DMA_RESULTS.  Every member is optional, and each is carried from the
+   level its comment group names: the generic members at generic, the
+   detailed members from detailed, reasoning and prompt_used at
+   full_traces.
 
 5.4.  IDMA_RESULT
 
@@ -827,53 +916,99 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    the model's own estimate; this document makes no claim about their
    accuracy.
 
-
-
-
-
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 15]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
    idma-result = {
      attempt_index: uint,
-     ? k_eff: number,                  ; G
-     ? effective_source_count: number, ; G
-     ? correlation_risk: number,       ; G
-     ? source_overlap: number,         ; G
-     ? fragility_flag: bool,           ; G
-     ? reasoning_is_fragile: bool,     ; G
-     ? phase: tstr,                    ; G
-     ? reasoning_state: tstr,          ; G
      ? idma_k_eff: number,             ; G  flat copy
      ? idma_correlation_risk: number,  ; G  flat copy
      ? idma_fragility_flag: bool,      ; G  flat copy
      ? idma_phase: tstr,               ; G  flat copy
-     ? k_raw: uint,                    ; D
-     ? rho_mean: number,               ; D
-     ? sources_identified: [* tstr],   ; D
-     ? source_independence_scores: [* number], ; D
-     * tstr => any,                    ; further D members, see text
-     ? reasoning: tstr,                ; F
-     ? prompt_used: tstr,              ; F
+     idma-group,                       ; as in DMA_RESULTS
+     * tstr => any,                    ; open, see the text
    }
 
-   The further detailed members are listed in [EGRESS-SCHEMA]
-   (_IDMA_DETAILED); they are numbers, integers, short lists of labels
-   and two capped text members.
+   idma-group = (
+     ; generic
+     ? k_eff: number,
+     ? effective_source_count: number,
+     ? correlation_risk: number,
+     ? source_overlap: number,
+     ? fragility_flag: bool,
+     ? reasoning_is_fragile: bool,
+     ? phase: tstr,
+     ? reasoning_state: tstr,
+     ; detailed
+     ? k_raw: int,
+     ? raw_source_count: int,
+     ? rho_mean: number,
+     ? phase_confidence: number,
+     ? collapse_margin: number,
+     ? safety_margin: number,
+     ? sources_identified: [* tstr],
+     ? source_ids: [* tstr],
+     ? source_types: [* tstr],
+
+
+
+Moore                      Expires 4 June 2027                 [Page 17]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
+     ? source_independence_scores: [* number],
+     ? source_type_counts: [* tstr],
+     ? correlation_factors: [* tstr],
+     ? top_correlation_factors: [* tstr],
+     ? pairwise_correlation_summary: [* tstr],
+     ? rho_intra: number,
+     ? rho_inter: number,
+     ? module_count: int,
+     ? effective_module_count: number,
+     ? source_clusters: [* tstr],
+     ? common_cause_flags: [* tstr],
+     ? intervention_recommendation: tstr,  ; at most 500 characters
+     ? next_best_recovery_step: tstr,      ; at most 500 characters
+     ? delta_k_eff: number,
+     ? delta_rho_mean: number,
+     ? phase_persistence_steps: int,
+     ? time_in_fragile_state_ms: number,
+     ? moving_variance: number,
+     ? rho_critical: number,
+     ? k_required: number,
+     ? defense_function: number,
+     ? collapse_rate: number,
+     ? time_to_truth: number,
+     ? time_to_entropy: number,
+     ? time_to_capture: number,
+     ; full_traces
+     ? reasoning: tstr,
+     ? prompt_used: tstr,
+   )
+
+   The members of idma-group are those of the idma member of
+   DMA_RESULTS, carried at the same levels.
 
 5.5.  ASPDMA_RESULT
 
    One action selection.  The first carries is_recursive false and
    attempt_index 0; each reselection after a conscience override carries
    is_recursive true and the next attempt_index.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 18]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    aspdma-result = {
      attempt_index: uint,
@@ -888,15 +1023,8 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? aspdma_prompt: tstr,            ; F
      ? aspdma_system_prompt: tstr,     ; F
      ? raw_llm_response: tstr,         ; F  at most 1000 characters
+     * tstr => any,                    ; open, see the text
    }
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 16]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    The spelling of selected_action is not stable across sources
    (Appendix A); from v2.23.0 the implementation emits the action's
@@ -922,7 +1050,21 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? aspdma_rationale: tstr,         ; F
      ? tsaspdma_rationale: tstr,       ; F
      ? tsaspdma_prompt: tstr,          ; F
+     * tstr => any,                    ; open, see the text
    }
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 19]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
 5.7.  VERB_SECOND_PASS_RESULT
 
@@ -932,27 +1074,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    consumer MUST NOT reject an event because it does not recognise the
    verb, and MUST treat verb_specific_data as opaque apart from the
    members it recognises.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 17]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    verb-second-pass-result = {
      attempt_index: uint,
@@ -984,7 +1105,22 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? final_reasoning: tstr,          ; F
      ? second_pass_prompt: tstr,       ; F
      ? second_pass_system_prompt: tstr, ; F
+     * tstr => any,                    ; open, see the text
    }
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 20]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
 5.8.  CONSCIENCE_RESULT
 
@@ -1005,7 +1141,39 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 18]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 21]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -1044,6 +1212,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? updated_status_content: tstr,   ; F
      ? optimization_veto_justification: tstr,    ; F
      ? epistemic_humility_justification: tstr,   ; F
+     * tstr => any,                    ; open, see the text
    }
 
 5.9.  ACTION_RESULT
@@ -1060,8 +1229,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-
-Moore                      Expires 4 June 2027                 [Page 19]
+Moore                      Expires 4 June 2027                 [Page 22]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -1091,6 +1259,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? audit_signature: tstr,          ; D
      ? action_parameters: any,         ; F
      ? positive_moment: tstr,          ; F  at most 500 characters
+     * tstr => any,                    ; open, see the text
    }
 
 5.10.  LLM_CALL
@@ -1116,8 +1285,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-
-Moore                      Expires 4 June 2027                 [Page 20]
+Moore                      Expires 4 June 2027                 [Page 23]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -1132,8 +1300,9 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    *  At detailed it is HMAC-SHA256 [RFC2104] of the identifier string
       under a per-agent secret that the agent holds and never discloses,
       truncated to 16 hexadecimal characters, with subject_id_form
-      hmac_sha256_16.  Where the secret is unavailable the identifier is
-      omitted, never sent as it is.
+      hmac_sha256_16.  Where the secret cannot be read or created,
+      subject_id_form is withheld and the identifier is omitted, never
+      sent as it is.
 
    *  At full_traces it is the identifier as verified, with
       subject_id_form raw.
@@ -1145,12 +1314,10 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    one person across every agent that saw them.  The keyed value is
    stable within one agent and cannot be linked across agents.
 
-   The member is additive: event data stays open to further members, so
-   a trace carrying it is admitted under the current 3.0.0.  It is
-   emitted from CIRISAgent v2.23.0; no trace carrying it is published
-   yet.  It is named in the per-level schema at 3.1.0, accepted by the
-   storage engine's release 62.0 and stamped by the server's release
-   0.6, neither shipped at the time of writing (Section 13).
+   The member is additive: event data is open to further members, so a
+   trace carrying it is admitted under 3.0.0.  It is named in the
+   agent's published per-level schema, trace format 3.1.1
+   [TRACE-SCHEMA-JSON], together with its facts (Section 13).
 
 
 
@@ -1173,7 +1340,8 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 21]
+
+Moore                      Expires 4 June 2027                 [Page 24]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -1203,9 +1371,10 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? parent_event_type: tstr,        ; G
      ? parent_attempt_index: uint,     ; G
      ? prompt_hash: tstr,              ; D  64 lowercase hex
-     ? context_manifest: any,          ; D  from v2.23.0
+     ? context_manifest: any,          ; D
      ? prompt: tstr,                   ; F
      ? response_text: tstr,            ; F
+     * tstr => any,                    ; open, see the text
    }
 
    llm-status = "ok" / "timeout" / "rate_limited"
@@ -1217,22 +1386,34 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    and deferral system: DEFERRAL_ROUTED, DEFERRAL_RECEIVED,
    DEFERRAL_RESOLVED, GRATITUDE_SIGNALED and CREDIT_GENERATED, each with
    a component type of the same name in lowercase.  The reference
-   implementation does not capture them into traces by default, and this
-   document does not specify them (Appendix A).  A consumer of a trace
-   that contains one MUST reject the trace unless it implements their
-   shapes.
+   implementation does not capture them into traces by default
+   (Appendix A).
+
+   DEFERRAL_ROUTED records a deferral the agent routed to a Wise
+   Authority; it joins the deferring thought's trace.  Its published
+   shape is DeferralRoutedData of [TRACE-SCHEMA-JSON]:
 
 
 
 
 
-
-
-
-Moore                      Expires 4 June 2027                 [Page 22]
+Moore                      Expires 4 June 2027                 [Page 25]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
+
+   deferral-routed = {
+     attempt_index: uint,
+     run_kind: tstr,                   ; G  required by the schema
+     ? defer_until: tstr,              ; G  timestamp
+     ? reason: tstr,                   ; D  at most 500 characters
+     ? egress_alterations: [* any],    ; G
+     * tstr => any,                    ; open, see the text
+   }
+
+   This document does not specify the other four.  A consumer of a trace
+   that contains one MUST reject the trace unless it implements its
+   shape.
 
 6.  attempt_index
 
@@ -1272,20 +1453,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 23]
+Moore                      Expires 4 June 2027                 [Page 26]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -1320,8 +1488,10 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
                            Table 3: Trace levels
 
    The default level is generic.  The implementation lowers a configured
-   full_traces to detailed when the substrate cannot scrub personal data
-   from text.
+   full_traces to detailed, with a warning, when its node does not scrub
+   personal data from full traces.  At CIRISAgent v2.24.2-stable the
+   node does not, so every trace that release signs is generic or
+   detailed.
 
    The per-level field schema, which says which members each level
    carries, their types, and their string and list bounds, is the
@@ -1335,17 +1505,18 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    at most 65536, lists at most 32 items, maps at most 64, and opaque
    JSON at most depth 8, 256 items and 8192 characters per string.
 
-   A trace that violates the pinned schema MUST be refused, never
-   truncated, with the refusal token trace_field_shape_violation ([CC],
-   Section 3.1.5): a truncated row is a silently altered signed record.
 
 
 
-Moore                      Expires 4 June 2027                 [Page 24]
+
+Moore                      Expires 4 June 2027                 [Page 27]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
+   A trace that violates the pinned schema MUST be refused, never
+   truncated, with the refusal token trace_field_shape_violation ([CC],
+   Section 3.1.5): a truncated row is a silently altered signed record.
    The rule binds the admitter.  The implementation's emitter filters
    each component before signing instead: it drops a member the level
    does not allow or whose type does not fit, truncates over-long text
@@ -1355,31 +1526,49 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    in the signed bytes.
 
    From v2.23.0 the emitter records each alteration in the component's
-   signed data, as egress_alterations: a list of at most 64 marks, with
-   a count of any beyond that.  A mark gives the member's path, the kind
-   of alteration (truncated, dropped_wrong_type or
-   dropped_not_in_schema), and the original_length; a truncated mark
-   also gives sha256, the SHA-256 digest of the original value.  A
-   dropped value gets no digest: it was content in the wrong place, and
-   a digest of a short value can be confirmed by guessing.  A member
-   above the trace level is not an alteration and is not marked.  The
-   emitter discards any egress_alterations a producer supplies before
-   filtering, so the marks are the filter's own.  With the marks, an
-   emitter's cut is declared in what the agent signs rather than silent;
-   the admitter's rule is unchanged.  [CC] (Section 3.1.5) states the
-   admitter's rule and does not state whether an emitter may shape a
-   component to the schema before signing where it marks each alteration
-   in the signed data.  That, and how the emitter's and admitter's
-   schemas are bound by one pinned hash, are open (Section 13).
+   signed data, as egress_alterations: a list of at most 64 marks.  When
+   there are more than 64 alterations, a 65th mark {"path": "*", "kind":
+   "more"} follows, whose original_length is the number of alterations
+   not listed.  A mark gives the member's path, the kind of alteration
+   (truncated, dropped_wrong_type or dropped_not_in_schema), and
+   original_length, the length of the original value; original_length is
+   present only where that value was text, a list or a map, and is
+   absent for a number or a boolean.  A truncated mark also gives
+   sha256, the SHA-256 digest of the original value.  A dropped value
+   gets no digest: it was content in the wrong place, and a digest of a
+   short value can be confirmed by guessing.  A member above the trace
+   level is not an alteration and is not marked.  The emitter discards
+   any egress_alterations a producer supplies before filtering, so the
+   marks are the filter's own.  With the marks, an emitter's cut is
+   declared in what the agent signs rather than silent; the admitter's
+   rule is unchanged.  [CC] (Section 3.1.5) states the admitter's rule
+   and does not state whether an emitter may shape a component to the
+   schema before signing where it marks each alteration in the signed
+   data.  That, and how the emitter's and admitter's schemas are bound
+   by one pinned hash, are open (Section 13).
 
    egress-alteration = {
-     path: tstr,
-     kind: "truncated" / "dropped_wrong_type" / "dropped_not_in_schema",
-     original_length: uint,
+     path: tstr,                      ; "*" with kind "more"
+     kind: "truncated" / "dropped_wrong_type" / "dropped_not_in_schema"
+         / "more",
+     ? original_length: uint,         ; text, list or map; for "more",
+                                      ; the count not listed
      ? sha256: tstr,                  ; truncated only
    }
 
 8.  Signatures
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 28]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
 8.1.  The Normative Signature
 
@@ -1393,14 +1582,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    statement at the door.  The agent withdraws a trace, and so does the
    agent's owner (Section 9).  A node, host or person key MUST NOT sign
    a trace.
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 25]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    Because the statement signature covers the whole payload, it covers
    everything the current form covers (Section 8.2): the trace level,
@@ -1427,6 +1608,24 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    canonicalization [RFC8785] of the following JSON object, built from
    the trace:
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 29]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    {
      "trace_id":             trace.trace_id,
      "thought_id":           trace.thought_id,
@@ -1451,13 +1650,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ]
    }
 
-
-
-Moore                      Expires 4 June 2027                 [Page 26]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
    Exactly these members are present, and no others: an unknown member
    of the envelope or of a component is not signed, and a verifier MUST
    NOT add it to the canonical object.  strip_empty is the removal of
@@ -1472,6 +1664,23 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    The verifier of this form selects the canonical shape and the
    canonicalizer from trace_schema_version, which is itself inside the
    signed bytes:
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 30]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
      +=========+====================+================+===============+
      | Version | Envelope members   | Component      | Canonicalizer |
@@ -1504,16 +1713,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    The key of this form is the agent's own signing key, the same key
    that signs the agent's audit entries.
 
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 27]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
    signature_key_id names the key for lookup.  How a consumer obtains
    the public key for a signature_key_id is not specified by the current
    sources: the registration path of the wire contract has been retired
@@ -1531,6 +1730,13 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
    3.  selects the shape and canonicalizer from trace_schema_version,
        rejecting an unsupported version;
+
+
+
+Moore                      Expires 4 June 2027                 [Page 31]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    4.  builds the canonical object from the received trace and
        canonicalizes it;
@@ -1557,19 +1763,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    1.  *Identifiers.* The envelope carries a non-empty trace_id and a
        non-empty agent_id_hash, equal to those of the trace.
 
-
-
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 28]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
    2.  *Exactly one body.* The envelope carries exactly one of an inline
        trace (the CompleteTrace), within the 1 MiB payload bound of [CC]
        (Section 2.6.1.6), or a manifest object of schema
@@ -1589,6 +1782,17 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
        Constitution's evidence pins and vendored by tag by every
        substrate that admits traces.  A row that violates it is refused,
        never truncated, with trace_field_shape_violation (Section 7).
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 32]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    5.  *Run kind.* The trace carries run_kind in the signed bytes
        (Section 9.2).  A mock row is refused at federation-tier
@@ -1616,16 +1820,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
        nothing, and it reaches no copy another party holds under a
        consent grant.
 
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 29]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
    8.  *Contest and the named party's copy.* A party named in a trace
        does not withdraw it.  Its path is withdrawing consent, which
        starts the deletion clock, and it contests a held trace by
@@ -1635,6 +1829,26 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
        self scope.  A node serves that copy to no one, it counts toward
        no score, standing or grant, and it gives way to every duty to
        delete ([CC], Section 2.4.1.1).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 33]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    trace-row-payload = {
      dimension: "trace:complete:v1",
@@ -1672,16 +1886,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    agent.  The refusal is at federation tier only: a node MAY hold its
    own mock rows locally, for tests.
 
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 30]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
    *Implementation.* Before v2.23.0 the implementation carries the run
    kind inside deployment_profile.deployment_type, which is signed, as
    one of mock, qa or battery overriding the operator's value, with no
@@ -1694,7 +1898,15 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    prod-managed under the agent's deployment manager and prod-personal
    elsewhere.  deployment_type is unchanged.  The value is in the signed
    bytes but in each component, not as a member of the envelope or of
-   the CEG row.  The trace format 3.1.0 schema [TRACE-SCHEMA-JSON]
+
+
+
+Moore                      Expires 4 June 2027                 [Page 34]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
+   the CEG row.  The trace format 3.1.1 schema [TRACE-SCHEMA-JSON]
    requires it in every event's data.  [CC] (Section 3.1.5) states the
    closed set and the refusal of mock, and does not state how an
    admitter reads a value carried in each component.  This document
@@ -1704,12 +1916,19 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    1.  If any component carries mock, the trace is refused with
        trace_run_kind_mock.
 
-   2.  Otherwise every component MUST carry the same run_kind value.  A
-       trace any of whose components differ, or of which any component
-       lacks run_kind, is refused with trace_field_shape_violation.
-       This check compares values exactly: a trace mixing prod-personal
-       and production is refused.  The three production values are
-       treated alike only at admission, after this check passes.
+   2.  Otherwise, if any component carries run_kind, every component
+       MUST carry the same value.  A trace any of whose components
+       differ, or of which some components carry run_kind and others
+       lack it, is refused with trace_field_shape_violation.  This check
+       compares values exactly: a trace mixing prod-personal and
+       production is refused.  The three production values are treated
+       alike only at admission, after this check passes.
+
+   3.  A trace none of whose components states run_kind comes from an
+       emitter earlier than the release that introduced the member; no
+       schema version separates the two, since both stamp 3.0.0.  A
+       consumer MUST NOT count such a trace as a live run, and MAY read
+       it as a legacy trace.  The example of Appendix B is one.
 
    The value can change within a trace for one reason: the agent's mock
    model can engage partway through a thought, so that earlier
@@ -1730,19 +1949,18 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    schema:  The literal trace_manifest:v1.
 
    content_hash:  sha256: followed by the lowercase hexadecimal SHA-256
-
-
-
-Moore                      Expires 4 June 2027                 [Page 31]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
       of the trace's canonical bytes.
 
    byte_len:  The length of those bytes, a positive integer.
 
    component_count:  The number of components in the trace.
+
+
+
+Moore                      Expires 4 June 2027                 [Page 35]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    The trace's bytes travel on the blob plane of [CC] and are named by
    hash in the row's evidence_refs.
@@ -1787,14 +2005,18 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    anchored on the record of an act.  Reasoning that produced no act is
    working state, not history.
 
+   [CC] states the rule as duties:
 
 
-Moore                      Expires 4 June 2027                 [Page 32]
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 36]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
-
-   [CC] states the rule as duties:
 
    *  Every execution path that produces an external effect (every
       utterance, every tool call, every emission through an adapter)
@@ -1845,7 +2067,9 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 33]
+
+
+Moore                      Expires 4 June 2027                 [Page 37]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -1901,7 +2125,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 34]
+Moore                      Expires 4 June 2027                 [Page 38]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -1942,7 +2166,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       does not state whether an emitter may shape a component before
       signing where it marks each alteration, nor how the emitter's and
       admitter's schemas are bound by one pinned hash; the per-level
-      schema of trace format 3.1.0 is not among its evidence pins.
+      schema of trace format 3.1.1 is not among its evidence pins.
 
 
 
@@ -1957,7 +2181,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 4 June 2027                 [Page 35]
+Moore                      Expires 4 June 2027                 [Page 39]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2004,27 +2228,19 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       kept inside the payload during the change, and for how long, is
       not settled.
 
+   *  *Schema version.* 3.0.0 is the stamped value, and the current
+      form's verifier dispatches canonicalization on it.  The agent's
+      published per-level schema is trace format 3.1.1, which states
+      3.1.1 and names context_manifest and its facts.  Which value a
+      trace states when it is carried under that schema, and the
+      schema's evidence pin in [CC], are not settled.
 
 
 
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 36]
+Moore                      Expires 4 June 2027                 [Page 40]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
-
-   *  *Schema version.* 3.0.0 is what is stamped today, and the current
-      form's verifier dispatches canonicalization on it.  3.1.0, naming
-      context_manifest, is accepted by the storage engine's release 62.0
-      and stamped by the server's release 0.6; neither had shipped at
-      the time of writing, and the per-level schema for it (the pinned
-      trace_format_v{n}.json) and its evidence re-pin in [CC] land with
-      them.
 
    *  *conscience_guidance_mode.* The implementation hands each
       component a member conscience_guidance_mode outside data.  Whether
@@ -2046,34 +2262,43 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    of writing, as described in [RFC7942].  Listing an implementation
    here does not imply endorsement.
 
-   CIRISAgent:  [CIRISAGENT], CIRIS L3C, AGPL-3.0, release
-      v2.23.0-stable at commit 2b6a85c.  The agent subscribes to its
-      reasoning-event stream, builds each component's data under the
+   CIRISAgent:  [CIRISAGENT], CIRIS L3C, AGPL-3.0.  The emitter is
+      release v2.24.2-stable (commit b173f09).  The agent subscribes to
+      its reasoning-event stream, builds each component's data under the
       configured trace level, filters it through its egress schema,
       derives agent_id_hash from its signing key (refusing a component
       when it has none), stamps the signed run_kind in every component,
       records each egress alteration, and hands each component to the
-      substrate library below.  It keeps traces from mock runs out of
-      its federation store.  Its wire contract is [FSD-TRACE].
+      sealing library below.  It passes its deployment_profile to that
+      library at construction.  It keeps traces from mock runs out of
+      its federation store.  It lowers a configured full_traces level to
+      detailed, with a warning, because its node does not scrub full
+      traces, so the traces it signs are generic or detailed.  It holds
+      DEFERRAL_ROUTED back from capture unless an operator turns that
+      capture on.  Its wire contract is [FSD-TRACE] and its published
+      per-level schema is [TRACE-SCHEMA-JSON].
 
-   ciris-lens-core:  CIRIS L3C.  Named by the agent's sources as the
-      library that owns partial-trace assembly, attempt_index, the seal
-      on ACTION_RESULT, the consent gate, the canonical bytes, the
-      Ed25519 signature, the orphan sweep and handing sealed traces to
-      storage.  It stamps trace_schema_version 3.0.0 and selects the JCS
-      canonicalizer by the same version rule a verifier uses.
+   ciris-lens-core:  CIRIS L3C.  The sealing library, which the agent at
+      v2.24.2-stable loads from the CIRIS server package.  The agent's
+      sources name it as the owner of partial-trace assembly,
+      attempt_index, the seal on ACTION_RESULT, trace_id, the stamping
+      of the deployment_profile the agent passes it, the consent gate,
+      the canonical bytes, the Ed25519 and ML-DSA-65 signatures with
+      their key members, the orphan sweep and handing sealed traces to
+      storage.  The agent at v2.24.2-stable removes no empty values
+      itself: its filter keeps nulls and empty lists, and the removal of
+      Section 4.1 is a property of the sealed form.  It stamps
+      trace_schema_version 3.0.0 and selects the JCS canonicalizer by
+      the same version rule a verifier uses.
 
-   ciris-persist:  CIRIS L3C.  Named by the wire contract as the store
 
 
-
-
-
-Moore                      Expires 4 June 2027                 [Page 37]
+Moore                      Expires 4 June 2027                 [Page 41]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
+   ciris-persist:  CIRIS L3C.  Named by the wire contract as the store
       that verifies a trace's current-form signature by version-selected
       canonicalizer before storing it, and that keys stored components
       on the tuple of Section 6.  Its version 62 removes that
@@ -2089,9 +2314,9 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    No implementation emits the CBOR row of [I-D.moore-scitt-ciris-ceg]
    for a trace or the envelope's run_kind member.  The context_manifest
    member, the per-component run_kind and the egress_alterations marks
-   are emitted from CIRISAgent v2.23.0; no trace carrying them is
-   published yet.  No second, independent implementation of the emitter
-   or the verifier exists.
+   are emitted by CIRISAgent v2.24.2-stable; no trace carrying them is
+   published.  No second, independent implementation of the emitter or
+   the verifier exists.
 
 15.  Security Considerations
 
@@ -2120,15 +2345,17 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    forbids it.  At 2.7.0, members a later version signs are unsigned,
    and a verifier that read them would accept injected values.
 
-   *Level confusion.* The level is signed, so a trace cannot be
-   presented as having been produced under a different level.
 
 
 
-Moore                      Expires 4 June 2027                 [Page 38]
+
+Moore                      Expires 4 June 2027                 [Page 42]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
+
+   *Level confusion.* The level is signed, so a trace cannot be
+   presented as having been produced under a different level.
 
    *Parent links.* The link from a model call to its step is signed.  A
    collector cannot reattribute a call's cost, latency or failure to
@@ -2169,6 +2396,20 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    A trace describes how an agent handled a person's request, so it can
    carry personal data ([RFC6973]).  The trace level decides how much.
 
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 43]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    *generic.* No prompt, completion or reasoning text.  It does carry
    the agent's name, model and handler names, timings, token counts and
    costs, which can reveal activity patterns, and the agent-written
@@ -2177,14 +2418,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    dsdma_domain label "theology / philosophy of suffering", which
    describes the subject of the person's request, and the provider
    endpoint base_url.  The current schema moves both to detailed.
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 39]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    *detailed.* Adds channel identifiers, key identifiers and
    fingerprints, provider endpoints, short reasons written by a model
@@ -2222,6 +2455,17 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    traces, under consent, are outside the CompleteTrace and its
    signature and are not specified here.
 
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 44]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
 17.  IANA Considerations
 
    This document has no IANA actions.
@@ -2229,18 +2473,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 18.  References
 
 18.1.  Normative References
-
-
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 40]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    [I-D.moore-scitt-ciris-ceg]
               Moore, E., "Signed Attestation Rows of the CIRIS Epistemic
@@ -2281,22 +2513,19 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
               May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 45]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    [RFC8259]  Bray, T., Ed., "The JavaScript Object Notation (JSON) Data
               Interchange Format", STD 90, RFC 8259,
               DOI 10.17487/RFC8259, December 2017,
               <https://www.rfc-editor.org/rfc/rfc8259>.
-
-
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 41]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    [RFC8610]  Birkholz, H., Vigano, C., and C. Bormann, "Concise Data
               Definition Language (CDDL): A Notational Convention to
@@ -2325,16 +2554,29 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    [EGRESS-SCHEMA]
               CIRIS L3C, "Per-level trace egress schema
               (ciris_adapters/ciris_accord_metrics/egress_schema.py),
-              CIRISAgent v2.23.0-stable", n.d.,
-              <https://github.com/CIRISAI/CIRISAgent/blob/v2.23.0-
+              CIRISAgent v2.24.2-stable", n.d.,
+              <https://github.com/CIRISAI/CIRISAgent/blob/v2.24.2-
               stable/ciris_adapters/ciris_accord_metrics/
               egress_schema.py>.
 
    [FSD-TRACE]
               CIRIS L3C, "CIRIS Trace Wire Format Specification (FSD/
-              TRACE_WIRE_FORMAT.md), CIRISAgent v2.23.0-stable", n.d.,
-              <https://github.com/CIRISAI/CIRISAgent/blob/v2.23.0-
+              TRACE_WIRE_FORMAT.md), CIRISAgent v2.24.2-stable", n.d.,
+              <https://github.com/CIRISAI/CIRISAgent/blob/v2.24.2-
               stable/FSD/TRACE_WIRE_FORMAT.md>.
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 46]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    [I-D.birkholz-vcon-ai-agent-extension]
               Birkholz, H., Petrie, D., McCarthy-Howe, T., Rosenberg,
@@ -2343,16 +2585,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               draft-birkholz-vcon-ai-agent-extension-00, 2 November
               2026, <https://datatracker.ietf.org/doc/html/draft-
               birkholz-vcon-ai-agent-extension-00>.
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 42]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    [I-D.birkholz-verifiable-agent-conversations]
               Birkholz, H., Heldt, T., and O. Steele, "Verifiable Agent
@@ -2394,6 +2626,14 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    [I-D.laurie-scitt-tmif-profile]
               Laurie, B., Mathur, A., Santoro, T., Anthonysamy, P., and
               S. de. Haas, "A SCITT Profile for Falsifiable System
+
+
+
+Moore                      Expires 4 June 2027                 [Page 47]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
               Transparency and Software Provenance", Work in Progress,
               Internet-Draft, draft-laurie-scitt-tmif-profile-00, 30
               November 2026, <https://datatracker.ietf.org/doc/draft-
@@ -2402,14 +2642,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    [I-D.mih-scitt-agent-action-capsule]
               Mih, S., "An Agent Action Capsule Profile for SCITT", Work
               in Progress, Internet-Draft, draft-mih-scitt-agent-action-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 43]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
               capsule-06, 25 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-scitt-
               agent-action-capsule-06>.
@@ -2448,6 +2680,16 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               DOI 10.17487/RFC6973, July 2013,
               <https://www.rfc-editor.org/rfc/rfc6973>.
 
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 48]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
               Code: The Implementation Status Section", BCP 205,
               RFC 7942, DOI 10.17487/RFC7942, July 2016,
@@ -2457,14 +2699,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               "Handling Long Lines in Content of Internet-Drafts and
               RFCs", RFC 8792, DOI 10.17487/RFC8792, June 2020,
               <https://www.rfc-editor.org/rfc/rfc8792>.
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 44]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    [RFC8949]  Bormann, C. and P. Hoffman, "Concise Binary Object
               Representation (CBOR)", STD 94, RFC 8949,
@@ -2482,12 +2716,12 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               <https://www.rfc-editor.org/rfc/rfc9943>.
 
    [TRACE-SCHEMA-JSON]
-              CIRIS L3C, "CIRIS Reasoning Trace v3.1.0 JSON Schema
+              CIRIS L3C, "CIRIS Reasoning Trace v3.1.1 JSON Schema
               (ciris_adapters/ciris_accord_metrics/schemas/
-              trace_format_v3_1_0.json), CIRISAgent v2.23.0-stable",
-              n.d., <https://github.com/CIRISAI/CIRISAgent/blob/v2.23.0-
+              trace_format_v3_1_1.json), CIRISAgent v2.24.2-stable",
+              n.d., <https://github.com/CIRISAI/CIRISAgent/blob/v2.24.2-
               stable/ciris_adapters/ciris_accord_metrics/schemas/
-              trace_format_v3_1_0.json>.
+              trace_format_v3_1_1.json>.
 
    [TRACE-SCHEMA-JSON-270]
               CIRIS L3C, "CIRIS Reasoning Trace v2.7.0 JSON Schema
@@ -2496,6 +2730,21 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               <https://github.com/CIRISAI/CIRISAgent/blob/59b7e5d/ciris_
               adapters/ciris_accord_metrics/schemas/
               trace_format_v2_7_0.json>.
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 49]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
 Appendix A.  Divergences Between the Sources
 
@@ -2513,15 +2762,6 @@ Appendix A.  Divergences Between the Sources
    code.
 
    Transport:  Specified: HTTP POST of batches to a collector, with key
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 45]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
       registration.  Shipped: HTTP shipping and registration retired;
       sealing, signing and storage moved to ciris-lens-core.  Status:
       contract corrected to the code in v2.23.0 (Section 0).
@@ -2555,6 +2795,13 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       the credit and deferral types.  Status: contract corrected and
       JSON Schema regenerated from the code in v2.23.0.
 
+
+
+Moore                      Expires 4 June 2027                 [Page 50]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    Component type unknown:  Specified: listed in the contract.  Shipped:
       no event maps to it.  Status: contract corrected to the code in
       v2.23.0 (Section 0).
@@ -2567,17 +2814,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       member remains open.
 
    Field schema enforcement:  Specified: refuse, never truncate ([CC]).
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 46]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
       Shipped: emitter drops and truncates before signing.  Status:
       v2.23.0 declares each cut and drop in the signed data
       (egress_alterations); whether the Constitution accepts a declared
@@ -2615,6 +2851,13 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       fixed in v2.23.0: selected_action and final_action carry the
       action's value, speak.
 
+
+
+Moore                      Expires 4 June 2027                 [Page 51]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    thought_type:  Specified: seed, follow_up, retry (JSON Schema).
       Shipped: standard.  Status: contract corrected to the code in
       v2.23.0 (Section 0).
@@ -2625,15 +2868,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       code in v2.23.0 (Section 0).
 
    audit_entry_hash:  Specified: a SHA-256 digest, encoding unstated
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 47]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
       (contract).  Shipped: base64 in the emitted trace.  Status:
       contract corrected to the code in v2.23.0 (Section 0).
 
@@ -2655,12 +2889,30 @@ Appendix B.  Example
    running on a real model (meta-llama/llama-4-scout through
    OpenRouter), and is committed to the agent's repository as docker/
    research-traces/default/lens-batch-00000000.json (commit 901266144).
-   The sibling directories accord_detailed and accord_full hold the same
-   thought captured at detailed and full_traces by two other emitter
-   instances, each with its own signature, and each directory holds the
-   earlier-form CEG rows that carried its traces.  Its deployment_type
-   is production; release 2.9.9 predates the run-kind marker, so the
-   trace carries no run-kind information.
+   The sibling directories accord_detailed and accord_full hold, in
+   their lens-batch files, the same thought captured at detailed and
+   full_traces by two other emitter instances, each with its own
+   signature.  Each directory also holds a ceg-seal file of earlier-form
+   CEG rows.  In all three directories that file carries the same
+   generic trace, with the signature shown below, although the files
+   under accord_detailed and accord_full are labelled detailed and
+   full_traces.  A consumer reads trace_level from the trace, never from
+   a directory or file label.  Its deployment_type is production;
+   release 2.9.9 predates the run-kind marker, so the trace carries no
+   run-kind information.
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 52]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    It is shown at level generic, with these changes only: the two ML-
    DSA-65 values (2604 and 4412 characters) are elided as "..."; nine of
@@ -2682,14 +2934,6 @@ Appendix B.  Example
       "data": {
        "attempt_index": 0,
        "round_number": 0,
-
-
-
-Moore                      Expires 4 June 2027                 [Page 48]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
        "task_priority": 0,
        "thought_depth": 0,
        "thought_type": "standard",
@@ -2718,6 +2962,14 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
        "response_model": "DSDMAResult",
        "retry_count": 0,
        "service_name": "ciris_primary",
+
+
+
+Moore                      Expires 4 June 2027                 [Page 53]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
        "status": "ok"
       },
       "event_type": "LLM_CALL",
@@ -2738,14 +2990,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
        "dsdma": {
         "domain_alignment": 0.5
        },
-
-
-
-Moore                      Expires 4 June 2027                 [Page 49]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
        "dsdma_domain": "theology / philosophy of suffering",
        "dsdma_domain_alignment": 0.5,
        "pdma": {
@@ -2774,6 +3018,14 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
        "source_overlap": 0.0
       },
       "event_type": "IDMA_RESULT",
+
+
+
+Moore                      Expires 4 June 2027                 [Page 54]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
       "timestamp": "2026-08-01T02:54:57.129347+00:00"
      },
      ... components 10 to 13 elided: LLM_CALL attempts 5 to 8,
@@ -2794,14 +3046,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      {
       "agent_id_hash": "9bff02b556cd84cb",
       "component_type": "conscience",
-
-
-
-Moore                      Expires 4 June 2027                 [Page 50]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
       "data": {
        "action_was_overridden": false,
        "attempt_index": 0,
@@ -2830,6 +3074,14 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       "agent_id_hash": "9bff02b556cd84cb",
       "component_type": "action",
       "data": {
+
+
+
+Moore                      Expires 4 June 2027                 [Page 55]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
        "action_executed": "speak",
        "attempt_index": 0,
        "audit_entry_hash":
@@ -2850,14 +3102,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       },
       "event_type": "ACTION_RESULT",
       "timestamp": "2026-08-01T02:55:05.156598+00:00"
-
-
-
-Moore                      Expires 4 June 2027                 [Page 51]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
      }
     ],
     "deployment_profile": {
@@ -2886,6 +3130,14 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
    *  trace_id equals thought_id.
 
+
+
+
+Moore                      Expires 4 June 2027                 [Page 56]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    *  Components are in receipt order.  The model call issued for action
       selection (timestamp 02:54:59.759) precedes the DMA_RESULTS
       component (02:54:57.129), and ASPDMA_RESULT (02:54:59.778) follows
@@ -2903,16 +3155,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    task_complete.  Its CONSCIENCE_RESULT carries no entropy, coherence,
    optimization-veto or epistemic-humility members, because those checks
    did not run for that action.
-
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 52]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
 Changes since draft-moore-scitt-ciris-trace-00
 
@@ -2944,6 +3186,14 @@ Changes since draft-moore-scitt-ciris-trace-00
       of traces shows that one is missing.  The entry on truncation
       names the egress_alterations marks.
 
+
+
+
+Moore                      Expires 4 June 2027                 [Page 57]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    *  The order in which an admitter reads a run_kind carried in each
       component (Section 9.2) is stated as this document's, and
       Section 7 says that [CC] does not state whether an emitter may
@@ -2957,6 +3207,36 @@ Changes since draft-moore-scitt-ciris-trace-00
       agent's trace sequence, and how it would map onto the
       runtime_record_log artifact of [I-D.laurie-scitt-tmif-profile].
 
+   *  The sources are CIRISAgent v2.24.2-stable and its published
+      schema, trace format 3.1.1, which adds the context manifest's
+      facts; the stamped trace_schema_version stays 3.0.0 and this
+      document fixes no value.
+
+   *  DMA_RESULTS carries idma, a nested map whose generic, detailed and
+      full_traces members are listed with their types; IDMA_RESULT lists
+      the same members.
+
+   *  Event data is open: each event map ends in an open tail, and a
+      consumer ignores a member it does not know.
+
+   *  egress_alterations has a fourth kind, more, after 64 marks, and
+      original_length is present only for text, a list or a map.
+
+   *  DEFERRAL_ROUTED is given its published shape.
+
+   *  A trace with no run_kind is read as a legacy trace and is never
+      counted as a live run (Section 9.2).
+
+   *  The example's artifact is described as it is: its ceg-seal files
+      carry one generic trace whatever the directory, and trace_level is
+      read from the trace.
+
+   *  A configured full_traces level is stated as lowered to detailed at
+      v2.24.2-stable, and the withheld subject form is named.
+
+   *  Implementation Status names CIRISAgent v2.24.2-stable as the
+      emitter and the sealing library's members as the sealer's.
+
 Acknowledgments
 
    The wire contract this document mirrors was written by the CIRIS
@@ -2965,7 +3245,7 @@ Acknowledgments
 
 
 
-Moore                      Expires 4 June 2027                 [Page 53]
+Moore                      Expires 4 June 2027                 [Page 58]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3021,4 +3301,4 @@ Author's Address
 
 
 
-Moore                      Expires 4 June 2027                 [Page 54]
+Moore                      Expires 4 June 2027                 [Page 59]
