@@ -1736,8 +1736,9 @@ CIRISAgent:
   federation store.  It lowers a configured `full_traces` level to
   `detailed`, with a warning, because its node does not scrub full
   traces, so the traces it signs are `generic` or `detailed`.  It
-  holds `DEFERRAL_ROUTED` back from capture unless an operator turns
-  that capture on.  Its wire contract is {{FSD-TRACE}} and its
+  holds `DEFERRAL_ROUTED` back from capture until its store accepts
+  that event type, and an operator can turn the capture on for a
+  validation run.  Its wire contract is {{FSD-TRACE}} and its
   published per-level schema is {{TRACE-SCHEMA-JSON}}.
 
 ciris-lens-core:
@@ -1931,7 +1932,7 @@ Envelope members:
 : Specified: MUST be the key derivation.  Shipped: falls back to a hash of the agent name, or `unknown`, without a signing engine.  Status: fixed in v2.23.0: with no signing engine the component is refused and counted, never captured under a name hash or `unknown`.
 
 Event types:
-: Specified: 10, closed.  Shipped: 15 in the taxonomy (five credit and deferral types), capture of `DEFERRAL_ROUTED` off by default.  Status: contract corrected and JSON Schema regenerated from the code in v2.23.0.
+: Specified: 10, closed.  Shipped: 15 in the taxonomy (five credit and deferral types), capture of `DEFERRAL_ROUTED` held until the store accepts the event type.  Status: contract corrected and JSON Schema regenerated from the code in v2.23.0.
 
 Components per trace:
 : Specified: at most 6 components and five component types in the JSON Schema.  Shipped: 16 components in the example; seven component types in the core pipeline, twelve with the credit and deferral types.  Status: contract corrected and JSON Schema regenerated from the code in v2.23.0.

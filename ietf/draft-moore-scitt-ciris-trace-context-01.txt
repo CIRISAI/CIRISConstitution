@@ -1742,15 +1742,17 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
       lowers a configured full_traces level to detailed, with a warning,
       because its node does not scrub full traces; its signed traces are
       therefore detailed, and their subject_id_form is hmac_sha256_16 or
-      withheld, never raw.  The stub's quote_share is a token of the
-      egress schema, so in a signed trace at this release a value other
-      than 0 is dropped with a dropped_wrong_type mark and the stub
-      lacks the member (Section 5).  The untrusted_bytes check masks
-      verified subject identifiers before probing (Section 7).  The
-      trace stamps trace_schema_version 3.0.0; the agent's published
-      per-level schema, trace format 3.1.1, names the member and its
-      facts.  The reference policy compiler and the TLA+ specification
-      are in formal/h3ere_ctxflow/ of the same repository.
+      withheld, never raw.  At this release one of several trace sinks
+      of one process can state withheld for its whole run while the key
+      is readable.  The stub's quote_share is a token of the egress
+      schema, so in a signed trace at this release a value other than 0
+      is dropped with a dropped_wrong_type mark and the stub lacks the
+      member (Section 5).  The untrusted_bytes check masks verified
+      subject identifiers before probing (Section 7).  The trace stamps
+      trace_schema_version 3.0.0; the agent's published per-level
+      schema, trace format 3.1.1, names the member and its facts.  The
+      reference policy compiler and the TLA+ specification are in
+      formal/h3ere_ctxflow/ of the same repository.
 
    RATCHET:  CIRIS L3C, commit 9871b73.  A context-map harness that
       drives the agent through the six scenarios with a deterministic
@@ -1781,10 +1783,8 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    how much of it the draft repeats.  The field set is closed so that
    what leaks is known.
 
-   *Facts versus segments.* Policy predicates are evaluated against
-   facts from trusted state.  An implementation that derived them from
-   the segments could let a missing rule hide itself, or let a forged
-   segment make itself required.
+
+
 
 
 
@@ -1793,6 +1793,11 @@ Moore                      Expires 4 June 2027                 [Page 32]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
+
+   *Facts versus segments.* Policy predicates are evaluated against
+   facts from trusted state.  An implementation that derived them from
+   the segments could let a missing rule hide itself, or let a forged
+   segment make itself required.
 
    *Provider libraries.* A library that rewrites messages after the
    assembler can add text the policy never admitted.  The
@@ -1837,11 +1842,6 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
    [I-D.moore-scitt-ciris-trace]
               Moore, E., "Signed Reasoning Traces of CIRIS Agents", Work
               in Progress, Internet-Draft, draft-moore-scitt-ciris-
-              trace-01, November 2026,
-              <https://datatracker.ietf.org/doc/html/draft-moore-scitt-
-              ciris-trace-01>.
-
-
 
 
 
@@ -1849,6 +1849,10 @@ Moore                      Expires 4 June 2027                 [Page 33]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
+
+              trace-01, November 2026,
+              <https://datatracker.ietf.org/doc/html/draft-moore-scitt-
+              ciris-trace-01>.
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -1892,12 +1896,8 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
               (draft)", 2026, <https://github.com/mirjak/audit-bof-
               preparation/blob/main/audit-charter.md>.
 
-   [CC]       CIRIS L3C, "CIRIS Constitution, pre-release tag
-              v1.0-rc23-pre12", November 2026,
-              <https://github.com/CIRISAI/CIRISConstitution/tree/
-              v1.0-rc23-pre12>.  The tag v1.0-rc23-pre12, a pre-release
-              of 1.0-rc23, is commit
-              8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6.
+
+
 
 
 
@@ -1905,6 +1905,13 @@ Moore                      Expires 4 June 2027                 [Page 34]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
+
+   [CC]       CIRIS L3C, "CIRIS Constitution, pre-release tag
+              v1.0-rc23-pre12", November 2026,
+              <https://github.com/CIRISAI/CIRISConstitution/tree/
+              v1.0-rc23-pre12>.  The tag v1.0-rc23-pre12, a pre-release
+              of 1.0-rc23, is commit
+              8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6.
 
    [CIRISAGENT]
               CIRIS L3C, "CIRISAgent", n.d.,
@@ -1946,13 +1953,6 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
               <https://datatracker.ietf.org/doc/html/draft-durga-wimse-
               ctx-isolation-00>.
 
-   [I-D.emirdag-scitt-ai-agent-execution]
-              Emirdag, P. and D. Feichtinger, "AI Agent Execution
-              Profile of SCITT", Work in Progress, Internet-Draft,
-              draft-emirdag-scitt-ai-agent-execution-01, 12 October
-              2026, <https://datatracker.ietf.org/doc/html/draft-
-              emirdag-scitt-ai-agent-execution-01>.
-
 
 
 
@@ -1961,6 +1961,13 @@ Moore                      Expires 4 June 2027                 [Page 35]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
+
+   [I-D.emirdag-scitt-ai-agent-execution]
+              Emirdag, P. and D. Feichtinger, "AI Agent Execution
+              Profile of SCITT", Work in Progress, Internet-Draft,
+              draft-emirdag-scitt-ai-agent-execution-01, 12 October
+              2026, <https://datatracker.ietf.org/doc/html/draft-
+              emirdag-scitt-ai-agent-execution-01>.
 
    [I-D.gilda-audit-agent-audit-record]
               Gilda, S., "An Audit Record Format for AI Agent
@@ -2004,19 +2011,17 @@ Internet-Draft        CIRIS Trace Context Manifest         December 2026
               Systems", n.d.,
               <https://opentelemetry.io/docs/specs/semconv/gen-ai/>.
 
-   [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
-              Code: The Implementation Status Section", BCP 205,
-              RFC 7942, DOI 10.17487/RFC7942, July 2016,
-              <https://www.rfc-editor.org/rfc/rfc7942>.
-
-
-
 
 
 Moore                      Expires 4 June 2027                 [Page 36]
 
 Internet-Draft        CIRIS Trace Context Manifest         December 2026
 
+
+   [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
+              Code: The Implementation Status Section", BCP 205,
+              RFC 7942, DOI 10.17487/RFC7942, July 2016,
+              <https://www.rfc-editor.org/rfc/rfc7942>.
 
    [RFC8785]  Rundgren, A., Jordan, B., and S. Erdtman, "JSON
               Canonicalization Scheme (JCS)", RFC 8785,
@@ -2060,11 +2065,6 @@ Appendix A.  Measured Motivation
     +--------------------------------------+-------------------------+
 
               Table 10: Findings that motivated the manifest
-
-
-
-
-
 
 
 

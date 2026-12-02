@@ -1240,7 +1240,9 @@ CIRISAgent:
   `full_traces` level to `detailed`, with a warning, because its node
   does not scrub full traces; its signed traces are therefore
   `detailed`, and their `subject_id_form` is `hmac_sha256_16` or
-  `withheld`, never `raw`.  The stub's `quote_share` is a token of the
+  `withheld`, never `raw`.  At this release one of several trace sinks
+  of one process can state `withheld` for its whole run while the key
+  is readable.  The stub's `quote_share` is a token of the
   egress schema, so in a signed trace at this release a value other
   than `0` is dropped with a `dropped_wrong_type` mark and the stub
   lacks the member ({{stubs}}).  The `untrusted_bytes` check masks

@@ -138,7 +138,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    13. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  39
    14. Implementation Status . . . . . . . . . . . . . . . . . . . .  41
    15. Security Considerations . . . . . . . . . . . . . . . . . . .  42
-   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  43
+   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  44
    17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  45
    18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  45
      18.1.  Normative References . . . . . . . . . . . . . . . . . .  45
@@ -2274,11 +2274,30 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       its federation store.  It lowers a configured full_traces level to
       detailed, with a warning, because its node does not scrub full
       traces, so the traces it signs are generic or detailed.  It holds
-      DEFERRAL_ROUTED back from capture unless an operator turns that
-      capture on.  Its wire contract is [FSD-TRACE] and its published
-      per-level schema is [TRACE-SCHEMA-JSON].
+      DEFERRAL_ROUTED back from capture until its store accepts that
+      event type, and an operator can turn the capture on for a
+      validation run.  Its wire contract is [FSD-TRACE] and its
+      published per-level schema is [TRACE-SCHEMA-JSON].
 
    ciris-lens-core:  CIRIS L3C.  The sealing library, which the agent at
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 4 June 2027                 [Page 41]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
       v2.24.2-stable loads from the CIRIS server package.  The agent's
       sources name it as the owner of partial-trace assembly,
       attempt_index, the seal on ACTION_RESULT, trace_id, the stamping
@@ -2290,13 +2309,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       Section 4.1 is a property of the sealed form.  It stamps
       trace_schema_version 3.0.0 and selects the JCS canonicalizer by
       the same version rule a verifier uses.
-
-
-
-Moore                      Expires 4 June 2027                 [Page 41]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    ciris-persist:  CIRIS L3C.  Named by the wire contract as the store
       that verifies a trace's current-form signature by version-selected
@@ -2335,6 +2347,13 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    the signature with the full key, and MUST NOT accept a trace on a
    matching agent_id_hash alone.
 
+
+
+Moore                      Expires 4 June 2027                 [Page 42]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    *Agent-controlled identifiers.* trace_id and thought_id are chosen by
    the agent.  Keying stored components without agent_id_hash would let
    one agent pre-claim keys another agent's traces need.
@@ -2344,15 +2363,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    verifies would let an attacker choose the interpretation; Section 8.2
    forbids it.  At 2.7.0, members a later version signs are unsigned,
    and a verifier that read them would accept injected values.
-
-
-
-
-
-Moore                      Expires 4 June 2027                 [Page 42]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    *Level confusion.* The level is signed, so a trace cannot be
    presented as having been produced under a different level.
@@ -2391,16 +2401,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    of traces shows that a trace of the same agent was left out
    (Section 13).
 
-16.  Privacy Considerations
-
-   A trace describes how an agent handled a person's request, so it can
-   carry personal data ([RFC6973]).  The trace level decides how much.
-
-
-
-
-
-
 
 
 
@@ -2409,6 +2409,11 @@ Moore                      Expires 4 June 2027                 [Page 43]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
+
+16.  Privacy Considerations
+
+   A trace describes how an agent handled a person's request, so it can
+   carry personal data ([RFC6973]).  The trace level decides how much.
 
    *generic.* No prompt, completion or reasoning text.  It does carry
    the agent's name, model and handler names, timings, token counts and
@@ -2451,11 +2456,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    may keep it at self scope, served to no one, and that copy gives way
    to every duty to delete ([CC], Section 2.4.1.1).
 
-   Location and timezone metadata that the implementation sends beside
-   traces, under consent, are outside the CompleteTrace and its
-   signature and are not specified here.
-
-
 
 
 
@@ -2465,6 +2465,10 @@ Moore                      Expires 4 June 2027                 [Page 44]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
+
+   Location and timezone metadata that the implementation sends beside
+   traces, under consent, are outside the CompleteTrace and its
+   signature and are not specified here.
 
 17.  IANA Considerations
 
@@ -2509,10 +2513,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               DOI 10.17487/RFC8032, January 2017,
               <https://www.rfc-editor.org/rfc/rfc8032>.
 
-   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
-              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
-              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
-
 
 
 
@@ -2521,6 +2521,10 @@ Moore                      Expires 4 June 2027                 [Page 45]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
+
+   [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
+              2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
+              May 2017, <https://www.rfc-editor.org/rfc/rfc8174>.
 
    [RFC8259]  Bray, T., Ed., "The JavaScript Object Notation (JSON) Data
               Interchange Format", STD 90, RFC 8259,
@@ -2564,10 +2568,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               TRACE_WIRE_FORMAT.md), CIRISAgent v2.24.2-stable", n.d.,
               <https://github.com/CIRISAI/CIRISAgent/blob/v2.24.2-
               stable/FSD/TRACE_WIRE_FORMAT.md>.
-
-
-
-
 
 
 
@@ -2785,9 +2785,9 @@ Appendix A.  Divergences Between the Sources
       hash or unknown.
 
    Event types:  Specified: 10, closed.  Shipped: 15 in the taxonomy
-      (five credit and deferral types), capture of DEFERRAL_ROUTED off
-      by default.  Status: contract corrected and JSON Schema
-      regenerated from the code in v2.23.0.
+      (five credit and deferral types), capture of DEFERRAL_ROUTED held
+      until the store accepts the event type.  Status: contract
+      corrected and JSON Schema regenerated from the code in v2.23.0.
 
    Components per trace:  Specified: at most 6 components and five
       component types in the JSON Schema.  Shipped: 16 components in the
