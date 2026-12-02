@@ -2490,3 +2490,9 @@ TEXT OWED:
 
 ## SCITT list as of 1 Dec 21:17 UTC (read from the public archive)
 TMIF thread moved to RegPolicy as a digest of the registered policy, offline verification versus policy currency (RFC 9943 5.1.1.1). Other threads touching ceg-05: RFC 9942 tree size not authenticated for RFC9162_SHA256 (Atwood, Gilda); Steven Mih's common-layer -00 and charter text due Dec 4 (identifier rules differ across implementations); MMR profile -01 (every leaf binds its position). No message names CEG or CIRIS.
+
+## Scoped delegation row: no table, no producer (2026-12-01) — TEXT OWED, not optional
+
+CC 2.4.1.1 rules 3 and 4 (withdrawal by a proxy for a keyless party, and by a delegate) and the act-on-behalf kinds of CC 4.4.3.19 all ride a `delegates_to` row carrying a `scope` set. CC 2.6.1.4 tables a scoped delegation only as the owner-binding and the root grant; the store produces only those two. So rules 3 and 4 are unbuilt at 62, and the guardian's withdrawal for a minor with no key (CC 4.4.3.12) has no wire.
+To write: the row's family and dimension, its members (`sub` the delegate, `author` the delegator or the signer that sets a proxy up, `scope` a set, a term), how a canonical-hash party is named as delegator, how a chain links (`refs`), and the sentence that rule 4's delegation bears `consent_revocation` and no other scope carries a right to withdraw. Read how the duty conferral rows are tabled first; ask Kernel what its seat lane reads for a scoped edge.
+Also: kept list = family model `subject_may_withdraw` false, binding rules 2 to 4 only.
