@@ -15,7 +15,9 @@ of those is either closed inside the file or is another manifest's vocabulary. T
   7. a law cites a CC section, a manifest, a member of one, or a theorem of
      formal/event_lifecycle that is not there;
   8. `write_outcomes` is not `pending`, `failed` and `done`, its `pending` and `failed` are not
-     outcomes a read has too, or no primitive carries the law of a write in flight's Stop.
+     outcomes a read has too, or no primitive carries the law of a write in flight's Stop;
+  9. `model.breaks` names a break formal/screen does not plant and catch (formal/screen/screen_expected.tsv),
+     or leaves out a break of a write in flight (property 7 there).
 
   python3 tools/check_ui_primitives.py
 """
@@ -91,6 +93,12 @@ def main():
     stop = [law for law, text in ui["laws"].items() if text.startswith("Stop is an exit.")]
     if len(stop) != 1 or not any(stop[0] in prim.get("laws", ()) for prim in ui["primitives"].values()):
         errs.append("no primitive carries the one law of a write in flight's Stop")
+    planted = [l.split("\t") for l in (ROOT / "formal/screen/screen_expected.tsv").read_text().splitlines()[1:] if not l.startswith("#")]
+    listed = set(ui["model"].get("breaks", {}))
+    for b in sorted(listed - {b for _, b, v in planted if v == "caught"}):
+        errs.append(f"model.breaks: {b} is not a break formal/screen plants and catches")
+    for b in sorted({b for p, b, _ in planted if p == "7"} - listed):
+        errs.append(f"model.breaks: the write-in-flight break {b} of formal/screen is not listed")
 
     headings = set()
     for part in (ROOT / "constitution").glob("part_*.md"):
@@ -121,7 +129,7 @@ def main():
                 errs.append(f"builds_on.{key}: {path} is not there")
 
     print(f"ui primitives: CSD/5 draft {ui['_meta']['draft']}: {len(ui['primitives'])} primitives, "
-          f"{len(owner)} prefixes each with one owner, {len(ui['states'])} states, {len(ui.get('write_outcomes', {}))} write outcomes, {len(ui['laws'])} laws, "
+          f"{len(owner)} prefixes each with one owner, {len(ui['states'])} states, {len(ui.get('write_outcomes', {}))} write outcomes, {len(ui['laws'])} laws, {len(listed)} breaks planted, "
           f"{cited} citations resolve, confirm is one value on each of {sum(not k[2] for k in cell)} family-verb pairs "
           f"and {sum(bool(k[2]) for k in cell)} stage arms")
     if errs:
