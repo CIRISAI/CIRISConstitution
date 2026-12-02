@@ -2512,3 +2512,5 @@ Text owed for the next tag (pre12), all ruled:
 - Rule 4 delegation bears `consent_revocation`; scoped delegation row: READ CC 4.4.3.19 FIRST, it is named as that row's entry.
 Waiting on Persist for what ran: throttle, `revocation:peer_admission:{reason}`, DESCEND; and whether a chat message's text is a row member or a digest-named object (decides whether a duty holder's notice reaches a message).
 Stale after pre11: CC 3.3.7's three conformance bullets still in earlier member names (pinned by check_rule_entries); departure reason `replication_grant_names_peer` why/build_note out of date now `for_key_id` is stated; FORWARD_PAYLOAD lacks keeps and resignation.
+- Family model: `consent:scope:{kind}` has kind `Rules`, so the kernel's generator reads it as a permission family a duty row may follow. CC 3.3.1 says no fold reads it. Change the cell (to a descriptive kind) in pre12; Kernel hard-excludes meanwhile.
+- Boundary fold "naming the revocation it follows" = every admitted revocation of the party is in the grant's causal past (confirmed to Kernel).
