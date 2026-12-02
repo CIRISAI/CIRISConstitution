@@ -720,11 +720,7 @@ idma-result = {
   ? idma_correlation_risk: number,  ; G  flat copy
   ? idma_fragility_flag: bool,      ; G  flat copy
   ? idma_phase: tstr,               ; G  flat copy
-  idma-group,                       ; as in DMA_RESULTS
-  * tstr => any,                    ; open, see the text
-}
-
-idma-group = (
+  ; the members of idma-group (DMA_RESULTS), written out
   ; generic
   ? k_eff: number,
   ? effective_source_count: number,
@@ -772,7 +768,8 @@ idma-group = (
   ; full_traces
   ? reasoning: tstr,
   ? prompt_used: tstr,
-)
+  * tstr => any,                    ; open, see the text
+}
 ~~~
 
 The members of `idma-group` are those of the `idma` member of

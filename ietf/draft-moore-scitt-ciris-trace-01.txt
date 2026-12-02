@@ -922,11 +922,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? idma_correlation_risk: number,  ; G  flat copy
      ? idma_fragility_flag: bool,      ; G  flat copy
      ? idma_phase: tstr,               ; G  flat copy
-     idma-group,                       ; as in DMA_RESULTS
-     * tstr => any,                    ; open, see the text
-   }
-
-   idma-group = (
+     ; the members of idma-group (DMA_RESULTS), written out
      ; generic
      ? k_eff: number,
      ? effective_source_count: number,
@@ -946,6 +942,10 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? sources_identified: [* tstr],
      ? source_ids: [* tstr],
      ? source_types: [* tstr],
+     ? source_independence_scores: [* number],
+     ? source_type_counts: [* tstr],
+     ? correlation_factors: [* tstr],
+     ? top_correlation_factors: [* tstr],
 
 
 
@@ -954,10 +954,6 @@ Moore                      Expires 4 June 2027                 [Page 17]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
-     ? source_independence_scores: [* number],
-     ? source_type_counts: [* tstr],
-     ? correlation_factors: [* tstr],
-     ? top_correlation_factors: [* tstr],
      ? pairwise_correlation_summary: [* tstr],
      ? rho_intra: number,
      ? rho_inter: number,
@@ -982,7 +978,8 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ; full_traces
      ? reasoning: tstr,
      ? prompt_used: tstr,
-   )
+     * tstr => any,                    ; open, see the text
+   }
 
    The members of idma-group are those of the idma member of
    DMA_RESULTS, carried at the same levels.
@@ -992,6 +989,9 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    One action selection.  The first carries is_recursive false and
    attempt_index 0; each reselection after a conscience override carries
    is_recursive true and the next attempt_index.
+
+
+
 
 
 
