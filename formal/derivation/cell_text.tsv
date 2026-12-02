@@ -55,7 +55,7 @@ admission:unit	placement	self_collective | targeted_family | targeted_room | com
 contribution:{subject_kind}	placement	commons	CC 3.1.9.3	The node signs it under its own key, at federation scope.
 location_proof:{version}	placement	commons | targeted_room	CC 3.3.3	Producers MAY scope to `community` with a specific `community_id`
 window:{state}	placement	self_collective | targeted_family | targeted_room	CC 3.1.3	A row of this family is placed at the scope of its opener: the room, the family or the self whose object the opener is about.
-identity:occurrence	placement	self_collective | targeted_family | targeted_room | addressed | commons	CC 5.4.6	An identity occurrence is placed at the cohorts its owner's bindings are placed at
+identity:occurrence	placement	self_collective | targeted_family | targeted_room | addressed | commons	CC 5.4.6	An identity occurrence is served by its stated `cohort_scope` alone, and no reader derives its placement from bindings
 identity:occurrence_revocation	placement	self_collective | targeted_family | targeted_room | addressed | commons	CC 3.1.3	It is placed where the occurrence it revokes is placed
 key:record	placement	commons | targeted_family | targeted_room	CC 3.1.3	A key record is placed at federation scope, and a room key's record is placed in its room, a family's room as a community's
 key:revocation	placement	commons | targeted_family | targeted_room	CC 3.1.3	A revocation is placed where the record of the key it revokes is placed.

@@ -9,7 +9,7 @@ The run is a breadth-first enumeration in Python over a stated bound. It is not 
 | Rule | Where |
 |---|---|
 | An owner-binding is first written at the scope its owner first places the node at, `self` or `federation`, and is re-signed per group. The re-signed row stands beside the first. | CC 3.2 "Where the row is placed" |
-| A person's own occurrences are placed wherever a binding of any node that person owns is placed. A seat in a room places no device there. | CC 5.4.6 "An occurrence follows its bindings" |
+| The owner's nodes sign one occurrence row of each device at each cohort where a binding of any node the owner owns is placed. A seat in a room places no device there. | CC 5.4.6 "An occurrence follows its bindings" |
 | A binding placed at `self`, a family or a room is no allegiance row. It crosses no link by virtue of the link. | CC 5.3.4, text not yet merged |
 | An invitation is a sealed envelope carrying the membership proposal and the inviter's occurrences, and nothing of the roster. | CC 3.1.3.2, text not yet merged |
 | Its answer is a sealed envelope carrying the acceptance, the joiner's occurrences and the joiner's binding re-signed at the room. | CC 3.1.3.2, text not yet merged |
