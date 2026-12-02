@@ -75,9 +75,10 @@ transport:canonical_rebind	attest	undo		withdraw:cosigned	CC 2.4.1.1	a quorum's 
 transport:canonical_rebind	supersede	roles		holder	CC 3.1.3	**Yes — the accord holders, a strict majority of the bundle in force**; never a single holder, never the node itself
 transport:canonical_rebind	supersede	policy		cosigned:accord_majority	CC 3.1.3	**Yes — the accord holders, a strict majority of the bundle in force**; never a single holder, never the node itself
 weighted_aggregate:{contribution_id}	attest	undo		withdraw:selfAct	CC 2.4.1.1	the key that signed `T` (`T.attesting_key_id`) | none
-location_proof:{version}	withdraw	policy		selfAct	CC 3.1.3
-location_proof:{version}	withdraw	roles		author	CC 3.1.3
 location_proof:{version}	attest	widens		by_scope	CC 3.3.3	Producers MAY scope to `community` with a specific `community_id`
+view_consent:{class}	withdraw	policy		selfAct	CC 3.1.9.2
+view_consent:{class}	withdraw	roles		author	CC 3.1.9.2
+view_consent:{class}	attest	widens		by_scope	CC 3.1.9.2	placed where the item is placed
 admission:unit	attest	roles		author,member	CC 2.7.11
 admission:unit	attest	widens		by_scope	CC 3.1.3
 admission:unit	withdraw	roles		author,member	CC 2.4.1.1

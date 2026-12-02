@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "33a0195844d74f253e064d6ae7afbfa64ed23c106cd73945f2d5fb7020ce2123",
-   "formal/derivation/signer_kind.tsv": "895bd9397e8a4e89e27c09f5a89ed4ce336567d6acaf786bd71a6c28f36235a0"
+   "manifests/transitions.json": "b1112604b0374e36adaff061f8391aa7ca83e203f85000286b81b90277377dc0",
+   "formal/derivation/signer_kind.tsv": "9fc23d0c104ad1d10bfcd6ff73a8a78ad1ed5ae871c019ce712e75451cd8f48a"
   },
   "kinds": [
    "person",
@@ -63,8 +63,8 @@
    ]
   },
   "counts": {
-   "uses": 513,
-   "transitions": 472,
+   "uses": 515,
+   "transitions": 474,
    "open_uses": 0,
    "open_questions": 0
   },
@@ -9150,6 +9150,42 @@
    "at": "P3:629, P3:2585, P3:2613"
   },
   {
+   "use": "view_consent:{class}#attest:none>admitted",
+   "family": "view_consent:{class}",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "self"
+   ],
+   "kinds": [
+    "agent",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "actor_content",
+   "cc_ref": "CC 3.1.9.2 (registry); CC 4.5.13 the viewer signs its own row, never a node key",
+   "at": "P3:776, P4:2131"
+  },
+  {
+   "use": "view_consent:{class}#withdraw:admitted>withdrawn",
+   "family": "view_consent:{class}",
+   "verb": "withdraw",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "actor_content",
+   "cc_ref": "CC 3.1.9.2 (registry); CC 4.5.13 the viewer withdraws its own row",
+   "at": "P3:776, P4:2131"
+  },
+  {
    "use": "vote:{contribution_id}#attest:none>admitted",
    "family": "vote:{contribution_id}",
    "verb": "attest",
@@ -9807,6 +9843,8 @@
    "video:*#recant:admitted>recanted",
    "video:*#supersede:admitted>superseded",
    "video:*#withdraw:admitted>withdrawn",
+   "view_consent:{class}#attest:none>admitted",
+   "view_consent:{class}#withdraw:admitted>withdrawn",
    "vote:{contribution_id}#attest:none>admitted",
    "vote:{contribution_id}#recant:admitted>recanted",
    "vote:{contribution_id}#withdraw:admitted>withdrawn",
@@ -10180,6 +10218,8 @@
    "video:*#recant:admitted>recanted",
    "video:*#supersede:admitted>superseded",
    "video:*#withdraw:admitted>withdrawn",
+   "view_consent:{class}#attest:none>admitted",
+   "view_consent:{class}#withdraw:admitted>withdrawn",
    "watchlist:{id}#attest:none>admitted",
    "watchlist:{id}#supersede:admitted>superseded",
    "watchlist:{id}#withdraw:admitted>withdrawn",

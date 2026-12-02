@@ -21,6 +21,7 @@ ballot:moderator_acceptance	*	moderator_election@subject_group!result	CC 4.5.13	
 retirement:{state}	leaf=custodian_minted	custodian_replace	CC 7.5.5	That act is the governance table's `custodian_replace` row
 retirement:{state}	*	none	CC 7.5.5	one cosigned `retirement:custodian_minted:v1` row
 content_class:{class}	leaf=reported	moderation_action@subject_group	CC 4.5.13	On their absence, the community vote carries.
+view_consent:{class}	*	none	CC 4.5.13	Clicking it **publishes the viewer's own signed row naming the item**, a claim that binds nobody but the viewer
 objection:{state}	*	none	CC 3.1.9.2	a signed, roster-pinned vote on a pending act
 takedown_notice:{basis}	leaf=steward_purge	cosigned_act@trust_root	CC 2.4.1.1	authorised by a cosigned `takedown_notice` under the trust root's `consensus_protocol` with basis `steward_purge`
 takedown_notice:{basis}	group=affiliations & seats=one	affiliation_member_action@subject_group	CC 4.4.3.12	Where an affiliation has exactly one officer, an act against a member

@@ -308,7 +308,7 @@ licensure:{authority_id}	withdraw	admitted	withdrawn	author	selfAct	false	attest
 licensure:{authority_id}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
 locality:decision:{scale}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 location_proof:{version}	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
-location_proof:{version}	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+location_proof:{version}	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 manifold_conformity:{cohort}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 manifold_conformity:{cohort}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 manifold_conformity:{cohort}	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
@@ -457,6 +457,8 @@ video:*	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	deriv
 video:*	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 video:*	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
 video:*	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
+view_consent:{class}	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
+view_consent:{class}	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
 vote:{contribution_id}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 vote:{contribution_id}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 vote:{contribution_id}	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived

@@ -146,7 +146,7 @@ roster	group-roster	"nonce"	-	payload	bstr .size 32	on the first version, and on
 roster	group-roster	"consensus_protocol"	consensus_protocol	payload	tstr	always	3.3.4	One of the closed vocabulary of CC 3.3.4.
 roster	group-roster	"consensus_protocol_entrenched"	consensus_protocol_entrenched	payload	bool	where the group entrenches its protocol	3.3.4	Absent reads false.
 roster	group-roster	"cohort_subkind"	cohort_subkind	payload	tstr	on a community's record	3.2	The community's subkind: open vocabulary.
-roster	group-roster	"cohort_subkind_payload"	cohort_subkind_payload	payload	{ * tstr => ceg-value }	where the subkind carries members of its own	3.2	The subkind's members, such as a geographic community's constraint.
+roster	group-roster	"cohort_subkind_payload"	cohort_subkind_payload	payload	{ * tstr => ceg-value }	where the subkind carries members of its own	3.2	The subkind's members: a geographic community's geographic_constraint, whose members the rule geographic-constraint tables, and the members of another subkind.
 roster	group-roster	"membership"	membership	payload	"private" / "public"	where a community declares how its roster is seated	3.1.3.2	Absent reads public.
 roster	group-roster	"dissolved_at"	-	payload	ms-time	where the group is dissolved	3.3.4 2.6.2	POSIX milliseconds.
 roster	group-roster	"policy"	-	payload	{ * tstr => ceg-value }	where the record carries the group's policy	4.4.3.12	The members the record declares at creation beyond those above.
@@ -158,6 +158,8 @@ roster	group-roster	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX
 roster	roster-member	"key"	key_id	payload	identity-ref	always	3.2 3.3.4	The member's identity, never an occurrence.
 roster	roster-member	"joined_at"	joined_at	payload	ms-time	always	3.2 3.3.4 2.6.2	POSIX milliseconds.
 roster	roster-member	"role"	role	payload	tstr	where the record gives the member a role	3.3.4	founder or member; absent, never null.
+roster	geographic-constraint	"cell_id"	-	payload	tstr .size 15	always	3.2 2.6.6	The community's H3 cell: 15 lower-case hexadecimal characters.
+roster	geographic-constraint	"cell_resolution"	-	payload	0..15	always	3.2 2.6.6	The cell's resolution, any of 0 to 15; the bound of 7 is a location proof's, not a community's.
 membership	membership-change	"dimension"	dimension	payload	tstr	always	3.1.3.2	membership:widening:v1 or membership:removal:v1.
 membership	membership-change	"group_kind"	group_kind	payload	"family" / "community"	always	3.1.3.2	Which group the change is to.
 membership	membership-change	"group"	family_key_id, community_key_id	payload	group-ref	always	3.1.3.2	The group's id.
@@ -188,15 +190,15 @@ membership	membership-resignation	"community_id"	community_id	payload	group-ref	
 membership	membership-resignation	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 membership	membership-resignation	"refs"	-	payload	refs	always	3.1.3.2 3.3.4 2.4.1.1 2.6.1.9	The roster head the member acts from in refs.head; other rows it names under the also role cites; it MAY carry trusted_through, the member's content rows held good.
 membership	membership-resignation	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
-membership	membership-reply	"author"	attesting_key_id	payload	identity-ref	always	3.1.3.2 3.1.2.1	The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key. On the reply to a grant the CWT sub is the grantee, never the author.
+membership	membership-reply	"author"	attesting_key_id	payload	identity-ref	always	3.1.3.2 3.1.2.1	The one replying, to one row: a membership proposal, a duty conferral or a root's grant. On a reply to a proposal or a conferral, author and sub are the one replying. On a reply to a root's grant (trust:confers), the author is the owner of the key the grant names and the sub is the grantee.
 membership	membership-reply	"dimension"	dimension	payload	tstr	always	3.1.3.2	membership:acceptance:v1 or membership:decline:v1.
 membership	membership-reply	"group_kind"	group_kind	payload	"family" / "community"	where the reply answers a membership proposal	3.1.3.2	Which group the proposal is to.
 membership	membership-reply	"group"	family_key_id, community_key_id	payload	group-ref	where the reply answers a membership proposal	3.1.3.2	The group's id, the group the proposal targets.
 membership	membership-reply	"role"	role	payload	tstr	on an acceptance that restates the role offered	3.1.3.2	The role the proposal offered.
-membership	membership-reply	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed: a reply to a grant is placed at federation.
+membership	membership-reply	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed: as the row it answers.
 membership	membership-reply	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
 membership	membership-reply	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
-membership	membership-reply	"refs"	-	payload	refs	always	3.1.3.2 3.1.2.1 2.6.1.3	The one row answered, under answers: the proposal, or the grant. A reply names no head and no target. One that carries proposal_hash is refused. An acceptance into a room names the joiner's KeyPackage, where it carries one, under the also role cites.
+membership	membership-reply	"refs"	-	payload	refs	always	3.1.3.2 3.1.2.1 2.6.1.3	The one row answered, under answers: a membership proposal, a duty conferral or a root's grant. Which of the three it is, is read with the answered row held, never from the absence of group. A reply names no head and no target. One that carries proposal_hash is refused. An acceptance into a room names the joiner's KeyPackage, where it carries one, under the also role cites.
 membership	membership-reply	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 occurrence_revocation	occurrence-revocation	"author"	attesting_key_id	payload	identity-ref	unless the occurrence is of a user self	3.1.3 3.3.6.4	The revoker; a user self's revocation is counted over its roster at the head refs names and carries none.
 occurrence_revocation	occurrence-revocation	"identity_key_id"	identity_key_id	payload	identity-ref	always	3.3.6.4	The identity whose occurrence is revoked.
@@ -321,6 +323,38 @@ mls_welcome	mls-welcome	"message"	-	payload	bstr	always	5.1 5.4.4 2.6.1.10	The d
 mls_welcome	mls-welcome	"cohort_scope"	cohort_scope	payload	"self"	always	2.1 5.1	Where the row is placed: self, with the joiner named; held by the committer's own nodes and the joiner alone.
 mls_welcome	mls-welcome	"refs"	-	payload	refs	always	5.1 2.6.1.3	The Commit it follows, under the also role cites.
 mls_welcome	mls-welcome	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+content_body	content-body-private	"epoch"	-	payload:body	uint	always	3.1.3.2 5.1	The epoch of the key that seals the body: sealed, never blind.
+content_body	content-body-private	"minter"	-	payload:body	identity-ref	always	3.1.3.2 4.4.3.16	The identity reference of the writing voice's room key: sealed, never blind.
+content_body	content-body-private	"sealed"	-	payload:body	bstr	where it is disclosed	3.1.3.2 2.6.1.10	The ciphertext of the row's content: minted blind, so the map carries its digest and the value travels as a disclosure.
+content_body	content-body-private	redacted_claim_keys	-	payload:body	[+ bstr .size 32]	where sealed was minted blind	2.6.1.10	SD-CWT simple(59): the digest of sealed's disclosure.
+content_body	chat-body-text	"t"	-	payload:body	"text"	always	3.1.3.2	The body's form: sealed, never blind.
+content_body	chat-body-text	"text"	-	payload:body	tstr	where it is disclosed	3.1.3.2 2.6.1.10	The message's words in clear text: minted blind.
+content_body	chat-body-text	redacted_claim_keys	-	payload:body	[+ bstr .size 32]	where text was minted blind	2.6.1.10	SD-CWT simple(59): the digest of text's disclosure.
+content_body	chat-body-reaction	"t"	-	payload:body	"reaction"	always	3.1.3.2	The body's form: sealed, never blind.
+content_body	chat-body-reaction	"emoji"	-	payload:body	tstr	where it is disclosed	3.1.3.2 2.6.1.10	The reaction: minted blind.
+content_body	chat-body-reaction	redacted_claim_keys	-	payload:body	[+ bstr .size 32]	where emoji was minted blind	2.6.1.10	SD-CWT simple(59): the digest of emoji's disclosure.
+content_body	chat-body-call	"t"	-	payload:body	"call"	always	3.1.3.2	The body's form: sealed, never blind.
+content_body	chat-body-call	"call_id"	-	payload:body	tstr	always	3.1.3.2	The call the message announces: sealed.
+content_body	chat-body-call	"video"	-	payload:body	bool	always	3.1.3.2	Whether the call carries video: sealed.
+content_body	chat-body-call	"alert"	-	payload:body	bool	always	3.1.3.2	Whether the call alerts its audience: sealed.
+location_proof	location-proof	"author"	attesting_key_id	payload	identity-ref	always	3.3.3 4.5.9	The subject: author, iss and sub are the subject; no proxy or delegate signs one.
+location_proof	location-proof	"dimension"	dimension	payload	tstr	always	3.3.3	location_proof:v1; the row's type is scores.
+location_proof	location-proof	"cell_id"	-	payload	tstr .size 15	always	3.3.3 2.6.6	The H3 cell: 15 lower-case hexadecimal characters.
+location_proof	location-proof	"cell_resolution"	-	payload	0..7	always	3.3.3 2.6.6.1	The cell's resolution, at most 7, equal to the resolution decoded from cell_id.
+location_proof	location-proof	"attestation_evidence"	-	payload	bstr	where it is disclosed	3.3.3 2.6.1.10	A hardware-attested location claim: minted blind.
+location_proof	location-proof	redacted_claim_keys	-	payload	[+ bstr .size 32]	where attestation_evidence was minted blind	2.6.1.10	SD-CWT simple(59): the digest of attestation_evidence's disclosure.
+location_proof	location-proof	"valid_until"	valid_until	payload	ms-time	where the proof states its end	3.3.3 2.1	POSIX milliseconds. Absent means the proof states no end; never null.
+location_proof	location-proof	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.3.3	Where the row is placed: federation typically, or a community the subject chooses.
+location_proof	location-proof	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+location_proof	location-proof	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+location_proof	location-proof	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+view_consent	view-consent	"author"	attesting_key_id	payload	identity-ref	always	4.5.13 3.1.9.2	The viewer: author, iss and sub are the viewer; nobody signs one for another.
+view_consent	view-consent	"dimension"	dimension	payload	tstr	always	3.1.9.2	view_consent:{class} with its version, the class the flag it answers; the row's type is scores.
+view_consent	view-consent	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 4.5.13	Where the row is placed: where the item is placed.
+view_consent	view-consent	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+view_consent	view-consent	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+view_consent	view-consent	"refs"	-	payload	refs	always	4.5.13 2.6.1.3	The item, under the also role cites, and no other row.
+view_consent	view-consent	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 occurrence	identity-occurrence	"author"	attesting_key_id	payload	identity-ref	always	3.3.6	A live roster key's identity: the identity named by identity_key_id.
 occurrence	identity-occurrence	"identity_key_id"	identity_key_id	payload	identity-ref	always	3.3.6	The identity the occurrence speaks for: a person's, or an agent's own; on a row that seats a further room key, the voice.
 occurrence	identity-occurrence	"occurrence_key_id"	occurrence_key_id	payload	identity-ref	always	3.3.6	The participant's key, equal to the CWT sub; its own statement over the payload is the second voice.
@@ -534,7 +568,7 @@ consent	consent-leaf	"family_id"	family_id	payload	group-ref	iff cohort_scope is
 consent	consent-leaf	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 config	config-row	"author"	attesting_key_id	payload	identity-ref	always	3.4.5 3.1.9	The node, or its live owner. The CWT sub is the node.
 config	config-row	"dimension"	dimension	payload	tstr	always	3.1.9	config:{scope} with its version; the row's type is scores.
-config	config-row	"body"	-	payload	body	always	3.1.9 2.6.1.10	The configuration value the node is running.
+config	config-row	"body"	-	payload	body	always	3.1.9 2.6.1.10	The configuration value the node is running. For the scope admission it MAY carry refused_peers, a set of identity references the node refuses rows from.
 config	config-row	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed: self for a leaf whose content structural invisibility protects.
 config	config-row	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
 config	config-row	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.

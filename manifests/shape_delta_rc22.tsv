@@ -5,6 +5,8 @@ genesis (genesis-charter)	"suites"	genesis-suites	where the charter names its su
 genesis (genesis-suites)	"signature"	[+ int]	always	2.6.1.13 2.6.1.7 2.6.1.2	added
 genesis (genesis-suites)	"key_exchange"	[+ tstr]	always	2.6.1.13 3.3.2 2.6.1.2	added
 genesis (genesis-suites)	"digest"	[+ int]	always	2.6.1.13 2.6.1.3 2.6.1.2	added
+roster (geographic-constraint)	"cell_id"	tstr .size 15	always	3.2 2.6.6	added
+roster (geographic-constraint)	"cell_resolution"	0..15	always	3.2 2.6.6	added
 membership (membership-resignation)	"author"	identity-ref	always	3.1.3.2 3.3.4	added
 membership (membership-resignation)	"dimension"	tstr	always	3.1.3.2	added
 membership (membership-resignation)	"group_kind"	"family" / "community"	always	3.1.3.2	added
@@ -74,6 +76,38 @@ mls_welcome (mls-welcome)	"message"	bstr	always	5.1 5.4.4 2.6.1.10	added
 mls_welcome (mls-welcome)	"cohort_scope"	"self"	always	2.1 5.1	added
 mls_welcome (mls-welcome)	"refs"	refs	always	5.1 2.6.1.3	added
 mls_welcome (mls-welcome)	"asserted_at"	ms-time	always	2.6.2	added
+content_body (content-body-private)	"epoch"	uint	always	3.1.3.2 5.1	added
+content_body (content-body-private)	"minter"	identity-ref	always	3.1.3.2 4.4.3.16	added
+content_body (content-body-private)	"sealed"	bstr	where it is disclosed	3.1.3.2 2.6.1.10	added
+content_body (content-body-private)	redacted_claim_keys	[+ bstr .size 32]	where sealed was minted blind	2.6.1.10	added
+content_body (chat-body-text)	"t"	"text"	always	3.1.3.2	added
+content_body (chat-body-text)	"text"	tstr	where it is disclosed	3.1.3.2 2.6.1.10	added
+content_body (chat-body-text)	redacted_claim_keys	[+ bstr .size 32]	where text was minted blind	2.6.1.10	added
+content_body (chat-body-reaction)	"t"	"reaction"	always	3.1.3.2	added
+content_body (chat-body-reaction)	"emoji"	tstr	where it is disclosed	3.1.3.2 2.6.1.10	added
+content_body (chat-body-reaction)	redacted_claim_keys	[+ bstr .size 32]	where emoji was minted blind	2.6.1.10	added
+content_body (chat-body-call)	"t"	"call"	always	3.1.3.2	added
+content_body (chat-body-call)	"call_id"	tstr	always	3.1.3.2	added
+content_body (chat-body-call)	"video"	bool	always	3.1.3.2	added
+content_body (chat-body-call)	"alert"	bool	always	3.1.3.2	added
+location_proof (location-proof)	"author"	identity-ref	always	3.3.3 4.5.9	added
+location_proof (location-proof)	"dimension"	tstr	always	3.3.3	added
+location_proof (location-proof)	"cell_id"	tstr .size 15	always	3.3.3 2.6.6	added
+location_proof (location-proof)	"cell_resolution"	0..7	always	3.3.3 2.6.6.1	added
+location_proof (location-proof)	"attestation_evidence"	bstr	where it is disclosed	3.3.3 2.6.1.10	added
+location_proof (location-proof)	redacted_claim_keys	[+ bstr .size 32]	where attestation_evidence was minted blind	2.6.1.10	added
+location_proof (location-proof)	"valid_until"	ms-time	where the proof states its end	3.3.3 2.1	added
+location_proof (location-proof)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.3.3	added
+location_proof (location-proof)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+location_proof (location-proof)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+location_proof (location-proof)	"asserted_at"	ms-time	always	2.6.2	added
+view_consent (view-consent)	"author"	identity-ref	always	4.5.13 3.1.9.2	added
+view_consent (view-consent)	"dimension"	tstr	always	3.1.9.2	added
+view_consent (view-consent)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 4.5.13	added
+view_consent (view-consent)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+view_consent (view-consent)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+view_consent (view-consent)	"refs"	refs	always	4.5.13 2.6.1.3	added
+view_consent (view-consent)	"asserted_at"	ms-time	always	2.6.2	added
 grant (trust-confers)	"cohort_scope"	"federation"	always	2.1 3.1.2.1	added
 mesh_config (mesh-config-row)	"author"	identity-ref	on the emergency form	4.2.1 2.6.1.3	added
 mesh_config (mesh-config-row)	"dimension"	tstr	always	3.1.9.2	added

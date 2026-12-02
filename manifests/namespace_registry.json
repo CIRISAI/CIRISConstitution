@@ -257,7 +257,7 @@
     "generator": "tools/build_cc_namespace.py",
     "n_components": 10,
     "n_components_normative": 8,
-    "n_families": 192,
+    "n_families": 193,
     "per_component": {
       "accord-agent": 36,
       "anti-sybil": 6,
@@ -265,7 +265,7 @@
       "cirisbench": 1,
       "holon": 1,
       "lens": 9,
-      "node": 52,
+      "node": 53,
       "persist": 38,
       "registry": 20,
       "transport-delivery": 11
@@ -328,7 +328,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "62a86a9ddc3d89a8650e375343e7c119d97797c304448d85da9c0fc02947a556",
+    "registry_sha256": "ed76400b394f657968c9bb12b8d846ee28bfc460ea606960ef1247845dabd9b7",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -343,7 +343,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "e32a724f83679f1de25932b539605540497c2a9a58f90ff5f98966dcbffa897b"
+    "source_sha256": "ea0deefde3d0b7246b34fb747b7fad2e4016b78dec67001f06be23fc0f59ab5f"
   },
   "families": [
     {
@@ -4872,6 +4872,29 @@
           "class": "wildcard",
           "segment": "*",
           "variadic": true
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.9.2",
+      "description": "A viewer's consent to view an item behind the interstitial (CC 4.5.13): {class} is the flag it answers, canonical reported and infohazard.",
+      "owning_component": "node",
+      "owning_repo": "CIRISNodeCore",
+      "polarity": "positive-only",
+      "prefix": "view_consent:{class}",
+      "reserved": true,
+      "reserved_rule": {
+        "cc_ref": "CC 4.5.13",
+        "rule": "self: attester == subject == the viewer; nobody signs one for another; placed where the item is placed"
+      },
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "view_consent"
+        },
+        {
+          "class": "vocab",
+          "segment": "{class}"
         }
       ]
     },

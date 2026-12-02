@@ -163,6 +163,8 @@ consent:{kind}	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	consent_p
 consent:{kind}	supersede	admitted	superseded	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:383, P3:383	
 content_class:{class}	attest	none	admitted	*	any-of(agent,person)	actor_content	CC 3.1.9.2 (registry); CC 3.4.7.3 Clause C, Clause E	P3:650, P3:2585, P3:2613	
 content_class:{class}	withdraw	admitted	withdrawn	*	any-of(agent,person)	actor_content	CC 3.1.9.2 (registry); CC 3.4.7.3 Clause C, Clause E	P3:650, P3:2585, P3:2613	
+view_consent:{class}	attest	none	admitted	*	any-of(agent,person)	actor_content	CC 3.1.9.2 (registry); CC 4.5.13 the viewer signs its own row, never a node key	P3:776, P4:2131	
+view_consent:{class}	withdraw	admitted	withdrawn	*	any-of(agent,person)	actor_content	CC 3.1.9.2 (registry); CC 4.5.13 the viewer withdraws its own row	P3:776, P4:2131	
 content_rating:{scheme}:{rating}	attest	none	admitted	*	any-of(agent,person)	actor_content	CC 3.1.9.2 (registry); CC 3.4.7.3 Clause C, Clause E	P3:649, P3:2585, P3:2613	
 content_rating:{scheme}:{rating}	withdraw	admitted	withdrawn	*	any-of(agent,person)	actor_content	CC 3.1.9.2 (registry); CC 3.4.7.3 Clause C, Clause E	P3:649, P3:2585, P3:2613	
 content_rating:{scheme}:{rating}	supersede	admitted	superseded	*	any-of(agent,person)	actor_content	CC 3.1.9.2 (registry); CC 3.4.7.3 Clause C, Clause E	P3:649, P3:2585, P3:2613	

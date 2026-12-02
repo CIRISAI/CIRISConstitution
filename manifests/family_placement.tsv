@@ -185,6 +185,7 @@ transport:{kind}	self_collective|targeted_family|targeted_room|commons		attest|r
 trust:{job}:{version}	self_collective|targeted_family|targeted_room|commons		authorize|replace|withdraw	no	@job=accepts: reads=own+head&live; result=state(rooted|stalled|not_rooted); absent=refuse; by=node|@job=accepts: absent=refuse	CC 3.4.5.1
 truth_grounding:{subject}	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no		CC 3.4.5.1
 video:*	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no		CC 3.4.5.1
+view_consent:{class}	self_collective|targeted_family|targeted_room|commons	the item's scope	attest|withdraw	no		CC 3.1.9.2
 vote:{contribution_id}	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no	weight=credits*expertise_multiplier|key=contribution_id,person; pick=agree; by=node	CC 3.4.5.1
 wa_adjudication:{state}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no	over=seated@named/person	CC 3.4.5.1
 watchlist:{id}	targeted_room		attest|replace|withdraw	no		CC 3.1.9.4

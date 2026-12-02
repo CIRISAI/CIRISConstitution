@@ -794,3 +794,5 @@ room_row_voice_head_malformed	refusal		the text says refused
 room_row_owner_binding_malformed	refusal		the text says refused
 last_resort	not_a_token		a payload member marking a last-resort KeyPackage
 mls_welcome_unopened	concludes_nothing	5.4.4	a Welcome that does not open under its row's info and aad concludes nothing at the joiner; the row stays Valid
+acceptance_other_scope	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing
+refused_peers	not_a_token		a body member of a config:admission row

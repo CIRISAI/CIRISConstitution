@@ -12,6 +12,7 @@ census:partial:{class}	*	standing	the seat's owner-binding row, or the bundle th
 device:label	*	none	an owner naming their own device acts as themselves
 ownership:{relation}:{target_kind}:{version}	*	none	an owner binding their own key acts as themselves; a binding that names an affiliation names that affiliation's roster version
 location_proof:{version}	*	none	the subject's own row
+view_consent:{class}	*	none	the viewer's own row; it names the item under the also role cites
 trust:{job}:{version}	leaf=accepts	none	an acceptance is the acceptor's own consent; the attached head stays the envelope member it is
 trust:{job}:{version}	leaf=confers	standing	the bundle in force, by its object id
 trust:{job}:{version}	leaf=charter	none	a root's charter is its bundle's member

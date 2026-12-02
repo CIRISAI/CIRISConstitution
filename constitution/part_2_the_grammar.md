@@ -830,7 +830,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `consensus_protocol` | `"consensus_protocol"` | payload | `tstr` | always | [3.3.4](part_3_the_namespace.md#3.3.4) | One of the closed vocabulary of CC 3.3.4. |
 | `consensus_protocol_entrenched` | `"consensus_protocol_entrenched"` | payload | `bool` | where the group entrenches its protocol | [3.3.4](part_3_the_namespace.md#3.3.4) | Absent reads false. |
 | `cohort_subkind` | `"cohort_subkind"` | payload | `tstr` | on a community's record | [3.2](part_3_the_namespace.md#3.2) | The community's subkind: open vocabulary. |
-| `cohort_subkind_payload` | `"cohort_subkind_payload"` | payload | `{ * tstr => ceg-value }` | where the subkind carries members of its own | [3.2](part_3_the_namespace.md#3.2) | The subkind's members, such as a geographic community's constraint. |
+| `cohort_subkind_payload` | `"cohort_subkind_payload"` | payload | `{ * tstr => ceg-value }` | where the subkind carries members of its own | [3.2](part_3_the_namespace.md#3.2) | The subkind's members: a geographic community's geographic_constraint, whose members the rule geographic-constraint tables, and the members of another subkind. |
 | `membership` | `"membership"` | payload | `"private" / "public"` | where a community declares how its roster is seated | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | Absent reads public. |
 | — | `"dissolved_at"` | payload | `ms-time` | where the group is dissolved | [3.3.4](part_3_the_namespace.md#3.3.4) [2.6.2](#2.6.2) | POSIX milliseconds. |
 | — | `"policy"` | payload | `{ * tstr => ceg-value }` | where the record carries the group's policy | [4.4.3.12](part_4_composition_governance.md#4.4.3.12) | The members the record declares at creation beyond those above. |
@@ -842,6 +842,8 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `key_id` | `"key"` | payload | `identity-ref` | always | [3.2](part_3_the_namespace.md#3.2) [3.3.4](part_3_the_namespace.md#3.3.4) | The member's identity, never an occurrence. |
 | `joined_at` | `"joined_at"` | payload | `ms-time` | always | [3.2](part_3_the_namespace.md#3.2) [3.3.4](part_3_the_namespace.md#3.3.4) [2.6.2](#2.6.2) | POSIX milliseconds. |
 | `role` | `"role"` | payload | `tstr` | where the record gives the member a role | [3.3.4](part_3_the_namespace.md#3.3.4) | founder or member; absent, never null. |
+| — | `"cell_id"` | payload | `tstr .size 15` | always | [3.2](part_3_the_namespace.md#3.2) [2.6.6](#2.6.6) | The community's H3 cell: 15 lower-case hexadecimal characters. |
+| — | `"cell_resolution"` | payload | `0..15` | always | [3.2](part_3_the_namespace.md#3.2) [2.6.6](#2.6.6) | The cell's resolution, any of 0 to 15; the bound of 7 is a location proof's, not a community's. |
 
 **A membership change, a keeps row, a resignation and a reply: the payloads of a `membership:{stage}` row at the stages `widening`, `removal`, `keeps`, `resignation`, `acceptance` and `decline`**
 
@@ -877,15 +879,15 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
 | — | `"refs"` | payload | `refs` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.3.4](part_3_the_namespace.md#3.3.4) [2.4.1.1](#2.4.1.1) [2.6.1.9](#2.6.1.9) | The roster head the member acts from in refs.head; other rows it names under the also role cites; it MAY carry trusted_through, the member's content rows held good. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
-| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | The invitee; on the reply to a grant, the owner of the key the grant names: a person, never the grantee's own key. On the reply to a grant the CWT sub is the grantee, never the author. |
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | The one replying, to one row: a membership proposal, a duty conferral or a root's grant. On a reply to a proposal or a conferral, author and sub are the one replying. On a reply to a root's grant (trust:confers), the author is the owner of the key the grant names and the sub is the grantee. |
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | membership:acceptance:v1 or membership:decline:v1. |
 | `group_kind` | `"group_kind"` | payload | `"family" / "community"` | where the reply answers a membership proposal | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | Which group the proposal is to. |
 | `family_key_id`, `community_key_id` | `"group"` | payload | `group-ref` | where the reply answers a membership proposal | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | The group's id, the group the proposal targets. |
 | `role` | `"role"` | payload | `tstr` | on an acceptance that restates the role offered | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | The role the proposal offered. |
-| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed: a reply to a grant is placed at federation. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed: as the row it answers. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
-| — | `"refs"` | payload | `refs` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.3](#2.6.1.3) | The one row answered, under answers: the proposal, or the grant. A reply names no head and no target. One that carries proposal_hash is refused. An acceptance into a room names the joiner's KeyPackage, where it carries one, under the also role cites. |
+| — | `"refs"` | payload | `refs` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.3](#2.6.1.3) | The one row answered, under answers: a membership proposal, a duty conferral or a root's grant. Which of the three it is, is read with the answered row held, never from the absence of group. A reply names no head and no target. One that carries proposal_hash is refused. An acceptance into a room names the joiner's KeyPackage, where it carries one, under the also role cites. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **An occurrence revocation: the payload of an `identity:occurrence_revocation` row**
@@ -1164,7 +1166,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 |---|---|---|---|---|---|---|
 | `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [3.1.9](part_3_the_namespace.md#3.1.9) | The node, or its live owner. The CWT sub is the node. |
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.9](part_3_the_namespace.md#3.1.9) | config:{scope} with its version; the row's type is scores. |
-| — | `"body"` | payload | `body` | always | [3.1.9](part_3_the_namespace.md#3.1.9) [2.6.1.10](#2.6.1.10) | The configuration value the node is running. |
+| — | `"body"` | payload | `body` | always | [3.1.9](part_3_the_namespace.md#3.1.9) [2.6.1.10](#2.6.1.10) | The configuration value the node is running. For the scope admission it MAY carry refused_peers, a set of identity references the node refuses rows from. |
 | `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed: self for a leaf whose content structural invisibility protects. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
@@ -1259,6 +1261,53 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | — | `"message"` | payload | `bstr` | always | [5.1](part_5_transport_substrate.md#5.1) [5.4.4](part_5_transport_substrate.md#5.4.4) [2.6.1.10](#2.6.1.10) | The deterministic encoding of the two-element array [enc, ct]: enc the X-Wing encapsulation, a byte string of exactly 1120 bytes, and ct the AEAD ciphertext, a byte string (CC 5.4.4). A sealed member, never blind. |
 | `cohort_scope` | `"cohort_scope"` | payload | `"self"` | always | [2.1](#2.1) [5.1](part_5_transport_substrate.md#5.1) | Where the row is placed: self, with the joiner named; held by the committer's own nodes and the joiner alone. |
 | — | `"refs"` | payload | `refs` | always | [5.1](part_5_transport_substrate.md#5.1) [2.6.1.3](#2.6.1.3) | The Commit it follows, under the also role cites. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**The body of a room's content row: a private room's, and a public room's message by its form**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| — | `"epoch"` | payload:body | `uint` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [5.1](part_5_transport_substrate.md#5.1) | The epoch of the key that seals the body: sealed, never blind. |
+| — | `"minter"` | payload:body | `identity-ref` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [4.4.3.16](part_4_composition_governance.md#4.4.3.16) | The identity reference of the writing voice's room key: sealed, never blind. |
+| — | `"sealed"` | payload:body | `bstr` | where it is disclosed | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [2.6.1.10](#2.6.1.10) | The ciphertext of the row's content: minted blind, so the map carries its digest and the value travels as a disclosure. |
+| — | `redacted_claim_keys` | payload:body | `[+ bstr .size 32]` | where sealed was minted blind | [2.6.1.10](#2.6.1.10) | SD-CWT simple(59): the digest of sealed's disclosure. |
+| — | `"t"` | payload:body | `"text"` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | The body's form: sealed, never blind. |
+| — | `"text"` | payload:body | `tstr` | where it is disclosed | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [2.6.1.10](#2.6.1.10) | The message's words in clear text: minted blind. |
+| — | `redacted_claim_keys` | payload:body | `[+ bstr .size 32]` | where text was minted blind | [2.6.1.10](#2.6.1.10) | SD-CWT simple(59): the digest of text's disclosure. |
+| — | `"t"` | payload:body | `"reaction"` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | The body's form: sealed, never blind. |
+| — | `"emoji"` | payload:body | `tstr` | where it is disclosed | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [2.6.1.10](#2.6.1.10) | The reaction: minted blind. |
+| — | `redacted_claim_keys` | payload:body | `[+ bstr .size 32]` | where emoji was minted blind | [2.6.1.10](#2.6.1.10) | SD-CWT simple(59): the digest of emoji's disclosure. |
+| — | `"t"` | payload:body | `"call"` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | The body's form: sealed, never blind. |
+| — | `"call_id"` | payload:body | `tstr` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | The call the message announces: sealed. |
+| — | `"video"` | payload:body | `bool` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | Whether the call carries video: sealed. |
+| — | `"alert"` | payload:body | `bool` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) | Whether the call alerts its audience: sealed. |
+
+**A location proof: the payload of a `location_proof:{version}` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.3.3](part_3_the_namespace.md#3.3.3) [4.5.9](part_4_composition_governance.md#4.5.9) | The subject: author, iss and sub are the subject; no proxy or delegate signs one. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.3.3](part_3_the_namespace.md#3.3.3) | location_proof:v1; the row's type is scores. |
+| — | `"cell_id"` | payload | `tstr .size 15` | always | [3.3.3](part_3_the_namespace.md#3.3.3) [2.6.6](#2.6.6) | The H3 cell: 15 lower-case hexadecimal characters. |
+| — | `"cell_resolution"` | payload | `0..7` | always | [3.3.3](part_3_the_namespace.md#3.3.3) [2.6.6.1](#2.6.6.1) | The cell's resolution, at most 7, equal to the resolution decoded from cell_id. |
+| — | `"attestation_evidence"` | payload | `bstr` | where it is disclosed | [3.3.3](part_3_the_namespace.md#3.3.3) [2.6.1.10](#2.6.1.10) | A hardware-attested location claim: minted blind. |
+| — | `redacted_claim_keys` | payload | `[+ bstr .size 32]` | where attestation_evidence was minted blind | [2.6.1.10](#2.6.1.10) | SD-CWT simple(59): the digest of attestation_evidence's disclosure. |
+| `valid_until` | `"valid_until"` | payload | `ms-time` | where the proof states its end | [3.3.3](part_3_the_namespace.md#3.3.3) [2.1](#2.1) | POSIX milliseconds. Absent means the proof states no end; never null. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [3.3.3](part_3_the_namespace.md#3.3.3) | Where the row is placed: federation typically, or a community the subject chooses. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A viewer's consent to view: the payload of a `view_consent:{class}` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [3.1.9.2](part_3_the_namespace.md#3.1.9.2) | The viewer: author, iss and sub are the viewer; nobody signs one for another. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.9.2](part_3_the_namespace.md#3.1.9.2) | view_consent:{class} with its version, the class the flag it answers; the row's type is scores. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [4.5.13](part_4_composition_governance.md#4.5.13) | Where the row is placed: where the item is placed. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"refs"` | payload | `refs` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [2.6.1.3](#2.6.1.3) | The item, under the also role cites, and no other row. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **An occurrence: the payload of an `identity:occurrence` row**
@@ -2178,7 +2227,7 @@ Nothing that reads `now` is frozen. A node keeps the instant it first held each 
 - a retirement record under an accepted preserve request ([CC 7.5.5](part_7_lifecycle_stewardship.md#7.5.5));
 - a tombstone ([CC 4.5.3](part_4_composition_governance.md#4.5.3)).
 
-A deletion duty outranks a kept copy ([CC 4.5.3](part_4_composition_governance.md#4.5.3), [CC 3.3.1](part_3_the_namespace.md#3.3.1)). Only a `legal_hold` or an `erasure_exempt` class suspends consent-driven descent ([CC 4.4.3.29](part_4_composition_governance.md#4.4.3.29)). After a purge a node still serves its audience what it owes. A node holding bytes in custody for others drops only those whose custody has ended.
+A deletion duty outranks a kept copy ([CC 4.5.3](part_4_composition_governance.md#4.5.3), [CC 3.3.1](part_3_the_namespace.md#3.3.1)). Only a `legal_hold` or an `erasure_exempt` class suspends consent-driven descent ([CC 4.4.3.29](part_4_composition_governance.md#4.4.3.29)). After a purge a node still serves its audience what it owes. A node holding bytes in custody for others drops only those whose custody has ended. What a holder drops on a withdrawal is its family's `descends_on_withdrawal` cell, and it never drops what the list above keeps.
 
 **Scope.** This section concerns a node's own storage and answers. A new reader taking a group's past on a member's vouch performs a different act ([CC 3.3.4](part_3_the_namespace.md#3.3.4)).
 

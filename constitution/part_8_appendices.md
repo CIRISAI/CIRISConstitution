@@ -1667,7 +1667,7 @@ The build writes this section from the family model, the transitions table and t
 
 **Standing (normative).** Where a card states a value, the card is this document's statement of that value. A description of the family in [Part 3](part_3_the_namespace.md) gives the family's purpose and reasons. A card and a description MUST NOT differ on a value. The build takes a value the text states from words quoted from the text, and fails when those words change. A value the text does not state is read from the shipped store, and a difference between the store and the text is a listed departure (`manifests/divergences.tsv`). An `else` arm of a guard names one reason. Where a section also gives a RETRYABLE reason for that clause, that reason is the one reported while the row the clause waits for is not held.
 
-A family with no card states none of these beyond the default row. Cards: 130 of 192 families.
+A family with no card states none of these beyond the default row. Cards: 131 of 193 families.
 
 **`accord:*`** — Rules, thing
 
@@ -2974,6 +2974,8 @@ Count: `none` (CC 4.5.9)
 
 Authorship: `subject` (CC 4.5.9)
 
+Body: `author`, `dimension`, `cell_id`, `cell_resolution`, `attestation_evidence`, `redacted_claim_keys`, `valid_until`, `cohort_scope`, `community_id`, `family_id`, `asserted_at`
+
 **`manifold_conformity:{cohort}`** — Confidence, account
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
@@ -3688,6 +3690,19 @@ Body: `author`, `dimension`, `attached_head_digest`, `trust_classes`, `trust_dep
 Count: `none`
 
 Body: `captions` (text only), `derived_from` (text only), `duration` (text only), `resolution` (text only), `stream_id` (text only)
+
+**`view_consent:{class}`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | self | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+
+Count: `none` (CC 4.5.13)
+
+Authorship: `subject` (CC 4.5.13)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`vote:{contribution_id}`** — Priorities, account
 
