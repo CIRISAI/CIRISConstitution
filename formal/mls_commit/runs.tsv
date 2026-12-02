@@ -1,0 +1,12 @@
+# spec	configuration	expected (closes, or the property TLC must report violated)
+MlsCommit	MlsCommit_all	closes
+MlsCommit	MlsCommit_skip_removal	Inv_NoRemovedLeaf
+MlsCommit	MlsCommit_rank_by_arrival	Inv_OrderFree
+MlsCommit	MlsCommit_rank_by_instant	Inv_InstantFree
+MlsCommit	MlsCommit_rank_by_digest	Inv_DigestFree
+MlsCommit	MlsCommit_join_reads_prev_only	Inv_DecidedOneHead
+MlsCommit	MlsCommit_key_from_held	Inv_KeyFromStanding
+MlsCommit	MlsCommit_W_TwoBranches	W_TwoBranches
+MlsCommit	MlsCommit_W_Decided	W_Decided
+MlsCommit	MlsCommit_W_KeyOnFork	W_KeyOnFork
+MlsCommit	MlsCommit_names_need_not_stand	Inv_LineageClean

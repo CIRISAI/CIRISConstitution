@@ -148,14 +148,31 @@ counts too (a recovery), until a later counted bundle no longer seats it; whethe
 model's answer, taken as given. Two rival rotations hand on nothing until a rotation names both, and a rival counts
 only where it concluded (it names a valid record of the predecessor covering its own instant). A record covers
 `vf <= t < vu`. A rotation or occurrence that lacks a voice waits for it. A fourth way: a live, admitted, not evicted
-occurrence of `iss` binds the key, never a node or agent key under a person's identity. Thirty-five scenarios run in
-every arrival order with each chain row withheld in turn (it waits), against verdicts written by hand, and fifteen
-plants are caught: any held key accepted, a record of another identity accepted, a rotation without the
-predecessor's statement accepted, a rotated successor refused, a link after the predecessor's own revocation kept, a
-key seated only by a bundle not counted accepted, a seat a later counted bundle ended kept, a rotation with a rival
-handing on, an uncovered rival blocking a rotation, a record's end read as covered, the occurrence way skipped, an
-occurrence accepted whatever its signer, an evicted occurrence kept, an agent key accepted under a person, and an
-occurrence admitted without the bound key's own voice.
+occurrence of `iss` binds the key, never a node or agent key under a person's identity. Step 8's occurrence arms
+(`occurrence_answer`): a held occurrence of `iss` binding the key that does not cover the statement refutes nothing
+and the statement waits; the statement is Invalid, `kid_not_of_iss`, where such an occurrence is evicted by a
+concluded eviction, the statement is after it and no later occurrence binding the key is held; an occurrence of
+another identity refutes nothing. Forty-three scenarios run in every arrival order with each chain row withheld in
+turn (it waits), against verdicts written by hand, and twenty-one plants are caught: any held key accepted, a record
+of another identity accepted, a rotation without the predecessor's statement accepted, a rotated successor refused,
+a link after the predecessor's own revocation kept, a key seated only by a bundle not counted accepted, a seat a later
+counted bundle ended kept, a rotation with a rival handing on, an uncovered rival blocking a rotation, a record's end
+read as covered, the occurrence way skipped, an occurrence accepted whatever its signer, an evicted occurrence kept,
+an eviction it cannot resolve counted, an eviction without proof kept, an agent key accepted under a person, an
+occurrence admitted without the bound key's own voice, an occurrence that does not cover the statement refuting it,
+a statement after a concluded eviction left waiting, a later occurrence not read, and an evicted occurrence of
+another identity refuting. "After the eviction" and "a later occurrence" are run two ways, by instants (the
+default) and by what the rows name; the two disagree on three scenarios, recorded as `of_iss_reading` lines. Under
+both, a statement made inside an occurrence before its eviction waits once the eviction is held, since an evicted
+occurrence binds nothing.
+
+**A member is not the body's voice** (`check_body_voice.py`). CC 2.7.5: where a body places a duty its consent is
+a count, and the bound voice that ends the relation alone is the body, never one of its members. Read by the
+kernel's seat model in place: a duty conferred by the duty holders' count and an admission by the room's count
+stand after a lone withdrawal by the member who signed the row or one who cosigned it, and end at the holder's own
+withdrawal, in every arrival order. The plant `member_as_body` replaces the clause of `seat.py` that keeps the
+signer of a counted row from ending it alone (in a copy loaded in memory; the vendored file is not touched), and
+three cases change.
 
 **Checkpoint and purge** (`purge.py`, `check_purge.py`, `purge_expected.tsv`). Answers are indexed by head: whether an
 act counts at the head it names, and whether it is still in force at a later head. A node signs a checkpoint under
@@ -182,4 +199,4 @@ older head that is not a roster version. This is a run over a model the authors 
 Run: `python3 -I formal/causal_kernel/check.py` (add `--bound 5` for a short run),
 `python3 -I formal/causal_kernel/check_cut.py`, `python3 -I formal/causal_kernel/check_lock.py`,
 `python3 -I formal/causal_kernel/check_attacks.py`, `python3 -I formal/causal_kernel/check_roomkey.py` and
-`python3 -I formal/causal_kernel/kernel_path.py check_rosters`, `python3 -I formal/causal_kernel/check_door.py` , `python3 -I formal/causal_kernel/check_time.py` `python3 -I formal/causal_kernel/check_shapes.py` `python3 -I formal/causal_kernel/check_key_end.py` and `python3 -I formal/causal_kernel/check_purge.py`
+`python3 -I formal/causal_kernel/kernel_path.py check_rosters`, `python3 -I formal/causal_kernel/check_door.py` , `python3 -I formal/causal_kernel/check_time.py` `python3 -I formal/causal_kernel/check_shapes.py` `python3 -I formal/causal_kernel/check_key_end.py` `python3 -I formal/causal_kernel/check_body_voice.py` and `python3 -I formal/causal_kernel/check_purge.py`
