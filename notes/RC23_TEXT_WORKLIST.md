@@ -2533,3 +2533,7 @@ Text questions the models raised, to read and rule:
 - CC 3.1.3.3 "answered `bytes_in_row`" against CC 3.1.3.4 "answered from its row" for a small file asked by digest.
 - The offer gate names no refusal for audience or plane and no order when several conditions fail.
 - Vendored Edge files still say 64 KiB shaped images (ONION_ROOMS_MODEL.md, onion_rooms.py); constants.tsv cites TRANSPORT_TIERS_MODEL.md for `shaped_file_max_bytes` though that file does not state it: cite formal/transport_tiers/frame_ab.py and formal/receipt_gate. Cellular p95 computes 87.55 (text 87.6; Edge said 87.54). Claim CLM-small-images-shaped-by-size wording stale; 2.6.1.10 has no claim.
+- CORRECTION to the admin-ladder line above: no `revocation:peer_admission` row and no registry change. A node refusing a peer's writes is its own `config:admission:v1` row at `self`, `body` carrying the refused set (member name to state; `refused_peers` in use), changed by `supersedes`.
+- Tombstone of a carried members' vote: names the proposal (`content_class:reported` row) id where a notice id would stand, plane `bytes`, target digest; basis CommunityStandards (30-day withhold); waits where the carried count is not held. Sentences owed in CC 4.5.3 / 4.5.13.
+- Joiner's KeyPackage: placed as the joiner's `membership:acceptance`, cited from it; no `self` room publication (lane writing).
+- Signer's own node on its own withdrawal: descent by default, MAY keep at `self` served to no one, deletion duty outranks. A re-offered dropped row is answered `purge_tombstoned`, never Invalid.
