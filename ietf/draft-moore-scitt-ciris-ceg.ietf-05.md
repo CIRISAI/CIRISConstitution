@@ -62,12 +62,12 @@ informative:
   RFC9964:
   SD-CWT: I-D.draft-ietf-spice-sd-cwt-09
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre11"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre12"
     author:
       org: CIRIS L3C
     date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre11
-    annotation: "The tag v1.0-rc23-pre11, a pre-release of 1.0-rc23, is commit c43bf0a203cc75d3e4fa558cabe4ef574180b153."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre12
+    annotation: "The tag v1.0-rc23-pre12, a pre-release of 1.0-rc23, is commit 8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6."
   I-D.moore-scitt-ciris-trace:
     title: "Signed Reasoning Traces of CIRIS Agents"
     author:
@@ -570,9 +570,12 @@ order.
 
 A blinded array element is tag 60 over its disclosure's digest, and
 its disclosure is `[salt, value]`.  A digest is SHA-256 over the
-disclosure's bytes.  A disclosure travels beside its statement, in
-the unprotected header's `sd_claims` (label 17), only to one who may
-see it.
+disclosure's bytes.  A row's disclosures are its disclosure set, held
+apart from its statement.  A set of at most 16 KiB (16,384 bytes), by
+its whole encoded size, travels beside its statement, in the
+unprotected header's `sd_claims` (label 17), only to one who may see
+it.  A larger set moves on the bytes plane, with the statement as its
+naming row (CC 2.6.1.10).
 
 Erasure drops a disclosure and alters no signed byte.  Which members
 are blind is fixed by the family in {{CC}}, so a row that seals a
@@ -1257,6 +1260,18 @@ service, and the transport binding of each seat.  `holders`,
 `serve_nodes` and `transparency_services` are disjoint.  A seat
 stands by the bundle that names it, and the end of the seat's key
 record does not unseat it (CC 2.6.1.11).
+
+A row the first bundle of a lineage names MAY state no
+`cohort_scope`, and a later bundle of that lineage MAY name it again.
+Every other row a bundle names states one.  A bundle Valid under the
+reader's anchor places such a row at `federation`, and a bundle
+merely held places nothing.  A key record or seat binding that states
+no `cohort_scope` waits on a Valid bundle that names it; a row of any
+other family that states none is Invalid.  A record a bundle names by
+row id serves that bundle when a later record supersedes it.  An
+accord invocation and an accord lifecycle row state no
+`cohort_scope`, since their payloads are closed, and a reader reads
+each at `federation` (CC 2.6.1.11).
 
 The bundle is counted: one statement for each holder, over one
 payload.  Each statement carries `iat`, equal to the payload's
@@ -2344,8 +2359,8 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre11`, a pre-release of
-1.0-rc23, commit c43bf0a203cc75d3e4fa558cabe4ef574180b153.  It vendors
+{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre12`, a pre-release of
+1.0-rc23, commit 8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6.  It vendors
 the models and proofs of its causal kernel (CC 2.7), the proof of the
 key-of-issuer check of {{key-of-iss}} among them, from the repository
 CIRISKernel at the tag `kernel-v0.4.0`, commit e53eb23587ac.
@@ -2614,6 +2629,8 @@ Keys, suites and withdrawal:
   `federation_set_semantics_unsorted`.
 - A row that seals a member its family blinds is refused at the door,
   `blind_member_sealed`, and {{tab-admit}} lists it ({{erasable}}).
+- A disclosure set of at most 16 KiB travels in `sd_claims` beside
+  its statement, and a larger one on the bytes plane ({{erasable}}).
 - {{withdraw-rule}} adds rule 5 of {{CC}}: an agent's one live owner,
   by a binding in force in the row's own past, withdraws the rows the
   agent signed, traces included.
@@ -2622,6 +2639,10 @@ Other signed objects and receipts:
 
 - A later genesis bundle may join tips by `further_prev`, and the
   join's rules are stated ({{objects}}, {{refs}}).
+- A row the first bundle of a lineage names MAY state no
+  `cohort_scope`, and a Valid bundle places it at `federation`.  An
+  accord invocation and an accord lifecycle row state none and are
+  read at `federation` ({{genesis}}).
 - The CWT claims of an object that is not a row are closed and
   include an optional `sub`.  A genesis bundle's `sub` equals its
   `family_key_id`; a revocation snapshot and a boot manifest SHOULD
@@ -2641,7 +2662,7 @@ Open issues and the submission:
 - The open issues are restated: those above are closed, and the
   proposals for a third trust relation, a companion reference and
   the statement-references scheme are listed ({{open}}).
-- {{CC}} is pinned at the tag `v1.0-rc23-pre11`, a pre-release of
+- {{CC}} is pinned at the tag `v1.0-rc23-pre12`, a pre-release of
   1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`.  The
   vector files stay at the verifier's tag v23.4.1, and {{CC}} lists
   the row statements and key-of-issuer files this document pins
