@@ -2627,3 +2627,10 @@ Text questions the models raised, to read and rule:
 - CC 4.5.13 moderation fallback: state that the three outcomes come from the count and never from the landing's state name; an against-carried `refused` writes no tombstone; a contested window changes nothing (no gate, no tombstone). The recount is CC 3.3.6.4's, over the landing's past and what is concurrent.
 - CC 4.5.13: the confirm test for a withdraw keys on the signer's own copy; a withdraw is one step where the signer's node keeps it.
 - CC 5.4.6: add by bare fedID reaches announced nodes only; no store-and-forward for an unannounced identity (already the text; no change, record the reading).
+
+## Landed on rc23 at 92ebbf4 (2026-12-02)
+
+- Widening read from the surface a row is entered on (definition of `by_scope`, CC 4.5.13 sentences, L6); `membership:{stage}` attest arms for decline and resignation; a withdrawal is one step where the signer's node keeps its own copy.
+- CSD/5 registry draft 4: `write_outcomes`, `in_flight: true`, `scope:` on a write, L13 (Stop is an exit); screen model property 7.
+- Still open from that work: the resignation's way back in the table is the family-wide cosigned withdraw, which the text does not tie to a resignation; CHANGELOG line and CC 8.3.4 ledger not written; check_claims fails on six claim rows staged on closed tickets (CIRISAgent#1331, CIRISServer#318/#326/#536/#537/#859).
+- Eric 2026-12-02: a person's stop of their own agent is one step (reversible); the screen's stop is a pause of the runtime with resume, not a shutdown.
