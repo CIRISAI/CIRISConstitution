@@ -5330,7 +5330,7 @@
    "text": {
     "value": "addressed",
     "cc_ref": "CC 6.1.9",
-    "quote": "held by the author's node and the recipient's node and by no other",
+    "quote": "placed at the signer's own `self` and at that recipient, and nowhere else",
     "param": {
      "family": "census:share:{class}",
      "audience": "addressed"

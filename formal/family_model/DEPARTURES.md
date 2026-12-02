@@ -181,7 +181,7 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 
 **Why.** One share alone tells its holder nothing. A share that travelled further could be joined with its twin and the member's answer read, so only the sender's node and the recipient's node hold it.
 
-**Text.** CC 6.1.9: "a row whose signed `for_key_id` names one recipient is held by the author's node and the recipient's node and by no other"
+**Text.** CC 6.1.9: "a row whose signed `for_key_id` names one recipient is placed at the signer's own `self` and at that recipient, and nowhere else"
 
 **Build.** The text states this and the pinned build does not enforce it; the cell records the text.
 

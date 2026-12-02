@@ -5,7 +5,10 @@ TLA+ models of three rules of the text:
 - **The receipt gates** ([CC 3.1.3.3](../../constitution/part_3_the_namespace.md#3.1.3.3)). A node offers a blob
   only under a standing file row naming the digest, to a peer in that row's audience, on a plane that allows the
   file's whole size, and while it holds its own `here`; it receives one only under a standing file row, inside the
-  audience, and while it holds a `here` by the sender. A receipt counts while held and not ended by its holder's
+  audience, and while it holds a `here` by the sender. A blob from a sender in the audience whose `here` is not yet
+  held waits, `sender_receipt_pending`, with its bytes not held; the wait ends in the blob held under the
+  sender's receipt or in a refusal. A sender outside the audience, or whose `here` is ended, is refused
+  `sender_no_receipt`. A receipt counts while held and not ended by its holder's
   withdrawal or by a `none` at the same or a later instant. No gate reads a clock: the 72-hour window is for the
   display and the consumer's choice of holder.
 - **A small file in its row** ([CC 3.1.3.4](../../constitution/part_3_the_namespace.md#3.1.3.4),

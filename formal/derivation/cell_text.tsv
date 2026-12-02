@@ -39,13 +39,13 @@ regard:{subject_kind}	placement	self_collective | targeted_family | targeted_roo
 holon:claim	cosign_rule	none	CC 3.1.11	One signature carries the row, and no second signer signs it.
 mls:leaf_vouch	cosign_rule	none	CC 5.1	The member's device key signs one vouching row for that key and signs no MLS message.
 window:{state}	cosign_rule	none	CC 3.3.6.4	One key signs each row, and no second signer signs it.
-mls:leaf_vouch	placement	self_collective | targeted_room	CC 5.1	It is placed at that room's scope and reaches that room's audience. A row that vouches for several rooms is placed at `self`, and each room sees only its presentation.
+mls:leaf_vouch	placement	self_collective | targeted_family | targeted_room	CC 5.1	It is placed at that room's scope and reaches that room's audience. A row that vouches for several rooms is placed at `self`, and each room sees only its presentation.
 mls:leaf_vouch	blind	leaves	CC 5.1	The row carries `leaves`, an array of blinded elements
 mls:key_package	cosign_rule	none	CC 5.1	A KeyPackage row is authored by a member's device key, and the KeyPackage it carries is signed by the leaf key that device's vouch names.
-mls:key_package	placement	targeted_room	CC 5.1	A seated member's KeyPackage row is placed at the room's scope.
+mls:key_package	placement	targeted_family | targeted_room	CC 5.1	A seated member's KeyPackage row is placed at the room's scope.
 mls:key_package	blind	none	CC 5.1	It is a sealed member, not a blind one
 mls:commit	cosign_rule	none	CC 5.1	A Commit row is authored by one member's device and is never counted.
-mls:commit	placement	targeted_room	CC 5.1	It is placed at the room's scope.
+mls:commit	placement	targeted_family | targeted_room	CC 5.1	It is placed at the room's scope.
 mls:commit	blind	none	CC 5.1	It is a sealed member, not a blind one
 mls:welcome	cosign_rule	none	CC 5.1	A Welcome row is authored by the committer, and its `sub` is the one joiner.
 mls:welcome	placement	addressed	CC 5.1	It is placed at `self` with the joiner named, and is held by the committer's own nodes and the joiner alone.
@@ -56,7 +56,7 @@ contribution:{subject_kind}	placement	commons	CC 3.1.9.3	The node signs it under
 location_proof:{version}	placement	commons | targeted_room	CC 3.3.3	Producers MAY scope to `community` with a specific `community_id`
 window:{state}	placement	self_collective | targeted_family | targeted_room	CC 3.1.3	A row of this family is placed at the scope of its opener: the room, the family or the self whose object the opener is about.
 identity:occurrence	placement	self_collective | targeted_family | targeted_room | addressed | commons	CC 5.4.6	An identity occurrence is served by its stated `cohort_scope` alone, and no reader derives its placement from bindings
-identity:occurrence_revocation	placement	self_collective | targeted_family | targeted_room | addressed | commons	CC 3.1.3	It is placed where the occurrence it revokes is placed
+identity:occurrence_revocation	placement	self_collective | targeted_family | targeted_room | addressed | commons	CC 3.1.3	Its producer signs it at the scope the occurrence it revokes states
 key:record	placement	commons | targeted_family | targeted_room	CC 3.1.3	A key record is placed at federation scope, and a room key's record is placed in its room, a family's room as a community's
 key:revocation	placement	commons | targeted_family | targeted_room	CC 3.1.3	A revocation is placed where the record of the key it revokes is placed.
 key_grant:{axis}	placement	self_collective | targeted_family | targeted_room	CC 3.3.2	the row is placed at the content's scope and reaches the recipient's node because the row *refers to* it

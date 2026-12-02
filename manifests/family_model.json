@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "f41cbd942dd10a38794447a663d0408241eaf392a9ac730457f6b36dead9c013",
+  "registry_sha256": "8aefea8e9fd6bb07633eb5359ba129a1ef584fce3868cf501ecf1024fd833cf5",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -1375,7 +1375,7 @@
      "why": "One share alone tells its holder nothing. A share that travelled further could be joined with its twin and the member's answer read, so only the sender's node and the recipient's node hold it.",
      "basis": "text",
      "cc_ref": "CC 6.1.9",
-     "quote": "a row whose signed `for_key_id` names one recipient is held by the author's node and the recipient's node and by no other",
+     "quote": "a row whose signed `for_key_id` names one recipient is placed at the signer's own `self` and at that recipient, and nowhere else",
      "cells": 4
     },
     {
@@ -49113,6 +49113,30 @@
        "cc_ref": "CC 2.1"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "optional",
+       "when": "unless the row is a seat's binding the first bundle of a lineage names",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "dial_hints",
        "type": "[1*8 [uint .le 255, bstr .size (0..255)]]",
        "presence": "optional",
@@ -49781,6 +49805,30 @@
        "type": "identity-ref",
        "presence": "optional",
        "when": "where the row is addressed to one contact",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
        "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
@@ -60418,8 +60466,13 @@
     "source": "cc-table"
    },
    "placement": {
-    "value": "targeted_room",
+    "value": [
+     "targeted_family",
+     "targeted_room"
+    ],
     "source": "cc-table",
+    "closed": "targeted_family | targeted_room",
+    "note": "targeted_family | targeted_room",
     "cc_ref": "CC 5.1",
     "code": {
      "value": null,
@@ -60769,8 +60822,13 @@
     "source": "cc-table"
    },
    "placement": {
-    "value": "targeted_room",
+    "value": [
+     "targeted_family",
+     "targeted_room"
+    ],
     "source": "cc-table",
+    "closed": "targeted_family | targeted_room",
+    "note": "targeted_family | targeted_room",
     "cc_ref": "CC 5.1",
     "code": {
      "value": null,
@@ -61123,11 +61181,12 @@
    "placement": {
     "value": [
      "self_collective",
+     "targeted_family",
      "targeted_room"
     ],
     "source": "cc-table",
-    "closed": "self_collective | targeted_room",
-    "note": "self_collective | targeted_room",
+    "closed": "self_collective | targeted_family | targeted_room",
+    "note": "self_collective | targeted_family | targeted_room",
     "cc_ref": "CC 5.1",
     "code": {
      "value": null,

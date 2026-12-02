@@ -116,6 +116,9 @@ occurrence-revocation = {
   ? "witness_set": [* identity-ref],        ; A set. (where the revocation names its witnesses)
   ? "reason": uint,                         ; A code from the closed registry. (where the revocation carries a reason)
   ? "for_key_id": identity-ref,             ; The one contact the row is addressed to. Such a row states self, and it is placed at the signer's self and at that contact (CC 2.1). (where the row is addressed to one contact)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the scope the occurrence it revokes states.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "refs": eviction-refs,                    ; The self-roster head the revocation is counted over, a merge's further tips, and the proof of its signers.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -391,6 +394,9 @@ identity-occurrence = {
   ? "room_binding_xwing_pubkey": bstr .size 1216, ; The identity's binding key on this device: an X-Wing public key, the ML-KEM-768 key of 1184 bytes then the X25519 key of 32 bytes. Neither half repeats a half of another KEM key on the row. (where the identity makes bindings in private rooms)
   ? "build_manifest_hash": hash-digest,     ; The hash of the pipeline-signed manifest. (where the occurrence names its build)
   ? "for_key_id": identity-ref,             ; The one contact the row is addressed to. Such a row states self, and it is placed at the signer's self and at that contact (CC 2.1). (where the row is addressed to one contact)
+  ? "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: each cohort where a binding of a node its owner owns is placed, and self. A seat's binding the first bundle of a lineage names may state none. (unless the row is a seat's binding the first bundle of a lineage names)
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "dial_hints": [1*8 [uint .le 255, bstr .size (0..255)]], ; An ordered sequence, most preferred first, of at most eight hints. Each is a type and a body, the body byte for byte that of the node code (CC 2.6.8). Never empty: absence is its one encoding. (where the occurrence gives places to dial; on a serve seat's binding in a genesis bundle)
   "refs": self-roster-refs,                 ; The self-roster head the signer stood on; a merge's further tips; and the rows the occurrence cites.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
