@@ -434,3 +434,47 @@ mesh-config-row = {
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
+
+; consent:replication:{version} (CC 3.3.7): authored by the granting node, or by the owner on an owner's grant, which names its node in for_key_id; type scores; sub is the recipient peer, the one entry of subject_key_ids. At federation it cites the federation owner-binding of each of its two nodes.
+consent-replication = {
+  "author": identity-ref,                   ; The granting node, or the owner on an owner's grant. The CWT sub is the recipient peer.
+  "dimension": tstr,                        ; consent:replication:v1; the row's type is scores.
+  "subject_kind": "consent_replication",    ; The constant consent_replication.
+  "grants": "replication",                  ; The constant replication.
+  "attestation_prefixes": [+ tstr],         ; The namespace prefixes the grant lets flow, trailing colon significant: a set of at least one.
+  "subject_key_ids": [identity-ref],        ; The one recipient peer, equal to the CWT sub.
+  ? "for_key_id": identity-ref,             ; The one node the owner's grant is for; the grant moves that node's rows only. (on an owner's grant for one of their own nodes, and on no other)
+  ? "cohorts": [* replication-cohort],      ; The cohorts whose content the node receives: a set. Empty means none; absent means the class default. Only where for_key_id is present. (where an owner's grant carries the node's cohort allow list)
+  ? "valid_until": ms-time,                 ; POSIX milliseconds, later than asserted_at. (where the peering is time-boxed)
+  ? "refs": refs,                           ; The federation owner-binding of each of its two nodes, under the also role cites; a changed or renewed grant names the grant it supersedes under target. (where the grant is placed at federation, or supersedes a grant)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; An entry of an owner's cohort allow list (CC 3.3.7): a closed map; target is absent on self.
+replication-cohort = {
+  "scope": "self" / "family" / "community" / "affiliations", ; The cohort's scope: a closed set.
+  ? "target": group-ref,                    ; The group's id, byte-exact; absent on self. (unless scope is self)
+}
+
+; consent:{leaf} other than replication (CC 3.3.1): authored by the emitter the leaf's class names; type scores; sub is the subject. scope is on consent:state:granted and on no other leaf.
+consent-leaf = {
+  "author": identity-ref,                   ; The emitter the leaf's class names. The CWT sub is the subject.
+  "dimension": tstr,                        ; A consent leaf of the catalogue other than replication, with its version; the row's type is scores.
+  ? "scope": tstr / [* tstr],               ; What the grant covers: a bare token or a set of tokens. One that names no token matches nothing; a granted row without it is malformed. (on consent:state:granted, and on no other leaf)
+  ? "for_key_id": identity-ref,             ; The one key the row is for. (where the leaf names one key it is for)
+  ? "valid_until": ms-time,                 ; POSIX milliseconds; a grant lapses at this instant. (where the row states its own end)
+  ? "body": body,                           ; The leaf's body. (where the leaf carries one)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; config:{scope} (CC 3.1.9, CC 3.4.5): authored by the node or its live owner; type scores; sub is the node. The configuration value is the body.
+config-row = {
+  "author": identity-ref,                   ; The node, or its live owner. The CWT sub is the node.
+  "dimension": tstr,                        ; config:{scope} with its version; the row's type is scores.
+  "body": body,                             ; The configuration value the node is running.
+  ? "refs": refs,                           ; The row it supersedes, under target. (where the row supersedes an earlier one)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}

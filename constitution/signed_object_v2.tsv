@@ -445,3 +445,28 @@ mesh_config	mesh-config-row	"valid_until"	valid_until	payload	ms-time	on the eme
 mesh_config	mesh-config-row	"grounds"	grounds	payload	tstr	where the row states its grounds	4.2.1	Why the root relieves. No rule reads it.
 mesh_config	mesh-config-row	"refs"	-	payload	refs	always	4.2.1 2.6.1.3	The bundle in force, under head. A row signed under a root grant names the acceptance it stands on under the also role stands_on.
 mesh_config	mesh-config-row	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+consent_replication	consent-replication	"author"	attesting_key_id	payload	identity-ref	always	3.3.7 3.3.1	The granting node, or the owner on an owner's grant. The CWT sub is the recipient peer.
+consent_replication	consent-replication	"dimension"	dimension	payload	tstr	always	3.3.7	consent:replication:v1; the row's type is scores.
+consent_replication	consent-replication	"subject_kind"	subject_kind	payload	"consent_replication"	always	3.3.7 2.3.2.3	The constant consent_replication.
+consent_replication	consent-replication	"grants"	-	payload	"replication"	always	3.3.7	The constant replication.
+consent_replication	consent-replication	"attestation_prefixes"	-	payload	[+ tstr]	always	3.3.7 2.6.1.2	The namespace prefixes the grant lets flow, trailing colon significant: a set of at least one.
+consent_replication	consent-replication	"subject_key_ids"	subject_key_ids	payload	[identity-ref]	always	3.3.7	The one recipient peer, equal to the CWT sub.
+consent_replication	consent-replication	"for_key_id"	for_key_id	payload	identity-ref	on an owner's grant for one of their own nodes, and on no other	3.3.7	The one node the owner's grant is for; the grant moves that node's rows only.
+consent_replication	consent-replication	"cohorts"	-	payload	[* replication-cohort]	where an owner's grant carries the node's cohort allow list	3.3.7 6.1.5.3 2.6.1.2	The cohorts whose content the node receives: a set. Empty means none; absent means the class default. Only where for_key_id is present.
+consent_replication	consent-replication	"valid_until"	valid_until	payload	ms-time	where the peering is time-boxed	3.3.7 3.3.5 2.6.2	POSIX milliseconds, later than asserted_at.
+consent_replication	consent-replication	"refs"	-	payload	refs	where the grant is placed at federation, or supersedes a grant	3.3.7 2.6.1.3	The federation owner-binding of each of its two nodes, under the also role cites; a changed or renewed grant names the grant it supersedes under target.
+consent_replication	consent-replication	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+consent_replication	replication-cohort	"scope"	-	payload	"self" / "family" / "community" / "affiliations"	always	3.3.7	The cohort's scope: a closed set.
+consent_replication	replication-cohort	"target"	-	payload	group-ref	unless scope is self	3.3.7	The group's id, byte-exact; absent on self.
+consent	consent-leaf	"author"	attesting_key_id	payload	identity-ref	always	3.3.1 3.4.5	The emitter the leaf's class names. The CWT sub is the subject.
+consent	consent-leaf	"dimension"	dimension	payload	tstr	always	3.3.1	A consent leaf of the catalogue other than replication, with its version; the row's type is scores.
+consent	consent-leaf	"scope"	scope	payload	tstr / [* tstr]	on consent:state:granted, and on no other leaf	3.3.1 2.6.1.2	What the grant covers: a bare token or a set of tokens. One that names no token matches nothing; a granted row without it is malformed.
+consent	consent-leaf	"for_key_id"	for_key_id	payload	identity-ref	where the leaf names one key it is for	3.3.1	The one key the row is for.
+consent	consent-leaf	"valid_until"	valid_until	payload	ms-time	where the row states its own end	3.3.1 2.6.2	POSIX milliseconds; a grant lapses at this instant.
+consent	consent-leaf	"body"	-	payload	body	where the leaf carries one	3.3.1 2.6.1.10	The leaf's body.
+consent	consent-leaf	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+config	config-row	"author"	attesting_key_id	payload	identity-ref	always	3.4.5 3.1.9	The node, or its live owner. The CWT sub is the node.
+config	config-row	"dimension"	dimension	payload	tstr	always	3.1.9	config:{scope} with its version; the row's type is scores.
+config	config-row	"body"	-	payload	body	always	3.1.9 2.6.1.10	The configuration value the node is running.
+config	config-row	"refs"	-	payload	refs	where the row supersedes an earlier one	3.4.5.1 2.6.1.3	The row it supersedes, under target.
+config	config-row	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.

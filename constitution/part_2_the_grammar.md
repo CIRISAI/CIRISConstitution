@@ -1063,6 +1063,46 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | — | `"refs"` | payload | `refs` | always | [4.2.1](part_4_composition_governance.md#4.2.1) [2.6.1.3](#2.6.1.3) | The bundle in force, under head. A row signed under a root grant names the acceptance it stands on under the also role stands_on. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
+**A replication grant: the payload of a `consent:replication:{version}` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.3.7](part_3_the_namespace.md#3.3.7) [3.3.1](part_3_the_namespace.md#3.3.1) | The granting node, or the owner on an owner's grant. The CWT sub is the recipient peer. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.3.7](part_3_the_namespace.md#3.3.7) | consent:replication:v1; the row's type is scores. |
+| `subject_kind` | `"subject_kind"` | payload | `"consent_replication"` | always | [3.3.7](part_3_the_namespace.md#3.3.7) [2.3.2.3](#2.3.2.3) | The constant consent_replication. |
+| — | `"grants"` | payload | `"replication"` | always | [3.3.7](part_3_the_namespace.md#3.3.7) | The constant replication. |
+| — | `"attestation_prefixes"` | payload | `[+ tstr]` | always | [3.3.7](part_3_the_namespace.md#3.3.7) [2.6.1.2](#2.6.1.2) | The namespace prefixes the grant lets flow, trailing colon significant: a set of at least one. |
+| `subject_key_ids` | `"subject_key_ids"` | payload | `[identity-ref]` | always | [3.3.7](part_3_the_namespace.md#3.3.7) | The one recipient peer, equal to the CWT sub. |
+| `for_key_id` | `"for_key_id"` | payload | `identity-ref` | on an owner's grant for one of their own nodes, and on no other | [3.3.7](part_3_the_namespace.md#3.3.7) | The one node the owner's grant is for; the grant moves that node's rows only. |
+| — | `"cohorts"` | payload | `[* replication-cohort]` | where an owner's grant carries the node's cohort allow list | [3.3.7](part_3_the_namespace.md#3.3.7) [6.1.5.3](part_6_the_coherence_mathematics.md#6.1.5.3) [2.6.1.2](#2.6.1.2) | The cohorts whose content the node receives: a set. Empty means none; absent means the class default. Only where for_key_id is present. |
+| `valid_until` | `"valid_until"` | payload | `ms-time` | where the peering is time-boxed | [3.3.7](part_3_the_namespace.md#3.3.7) [3.3.5](part_3_the_namespace.md#3.3.5) [2.6.2](#2.6.2) | POSIX milliseconds, later than asserted_at. |
+| — | `"refs"` | payload | `refs` | where the grant is placed at federation, or supersedes a grant | [3.3.7](part_3_the_namespace.md#3.3.7) [2.6.1.3](#2.6.1.3) | The federation owner-binding of each of its two nodes, under the also role cites; a changed or renewed grant names the grant it supersedes under target. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+| — | `"scope"` | payload | `"self" / "family" / "community" / "affiliations"` | always | [3.3.7](part_3_the_namespace.md#3.3.7) | The cohort's scope: a closed set. |
+| — | `"target"` | payload | `group-ref` | unless scope is self | [3.3.7](part_3_the_namespace.md#3.3.7) | The group's id, byte-exact; absent on self. |
+
+**A consent row of any other leaf: the payload of a `consent:*` row other than `consent:replication`**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.3.1](part_3_the_namespace.md#3.3.1) [3.4.5](part_3_the_namespace.md#3.4.5) | The emitter the leaf's class names. The CWT sub is the subject. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.3.1](part_3_the_namespace.md#3.3.1) | A consent leaf of the catalogue other than replication, with its version; the row's type is scores. |
+| `scope` | `"scope"` | payload | `tstr / [* tstr]` | on consent:state:granted, and on no other leaf | [3.3.1](part_3_the_namespace.md#3.3.1) [2.6.1.2](#2.6.1.2) | What the grant covers: a bare token or a set of tokens. One that names no token matches nothing; a granted row without it is malformed. |
+| `for_key_id` | `"for_key_id"` | payload | `identity-ref` | where the leaf names one key it is for | [3.3.1](part_3_the_namespace.md#3.3.1) | The one key the row is for. |
+| `valid_until` | `"valid_until"` | payload | `ms-time` | where the row states its own end | [3.3.1](part_3_the_namespace.md#3.3.1) [2.6.2](#2.6.2) | POSIX milliseconds; a grant lapses at this instant. |
+| — | `"body"` | payload | `body` | where the leaf carries one | [3.3.1](part_3_the_namespace.md#3.3.1) [2.6.1.10](#2.6.1.10) | The leaf's body. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A node's configuration: the payload of a `config:{scope}` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [3.1.9](part_3_the_namespace.md#3.1.9) | The node, or its live owner. The CWT sub is the node. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.9](part_3_the_namespace.md#3.1.9) | config:{scope} with its version; the row's type is scores. |
+| — | `"body"` | payload | `body` | always | [3.1.9](part_3_the_namespace.md#3.1.9) [2.6.1.10](#2.6.1.10) | The configuration value the node is running. |
+| — | `"refs"` | payload | `refs` | where the row supersedes an earlier one | [3.4.5.1](part_3_the_namespace.md#3.4.5.1) [2.6.1.3](#2.6.1.3) | The row it supersedes, under target. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
 **An owner-binding: the payload of an `ownership:{relation}:{target_kind}:{version}` row**
 
 | Logical name | CBOR member | Placement | Type | Required when | CC | Note |

@@ -899,7 +899,7 @@
    "why": "The grant is the granting node's own consent, and the peer it names is its subject. The text gives the grant no recipient field.",
    "basis": "text",
    "cc_ref": "CC 3.3.7",
-   "quote": "the recipient peer is named in `subject_key_ids[] = [P]`",
+   "quote": "The recipient peer P is the row's `sub` and the one entry of `subject_key_ids`.",
    "enforced": false,
    "cell": "build",
    "build_note": "The pinned build also reads a recipient field naming the node the grant is for. That reading is the build's and no rule of the text.",
