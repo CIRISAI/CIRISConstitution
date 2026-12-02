@@ -94,7 +94,7 @@ membership-reply = {
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a reply to a grant is placed at federation.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The one row answered, under answers: the proposal, or the grant. A reply names no head and no target. One that carries proposal_hash is refused.
+  "refs": refs,                             ; The one row answered, under answers: the proposal, or the grant. A reply names no head and no target. One that carries proposal_hash is refused. An acceptance into a room names the joiner's KeyPackage, where it carries one, under the also role cites.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -137,7 +137,7 @@ entity-revocation = {
   * tstr => ceg-value,
 }
 
-; takedown_notice:{basis}: authored, or counted where an affiliation has one deciding seat (CC 4.4.3.12), with sub the claimant; or on a steward purge counted over the holders of the bundle in force, with no author and no claimant, sub the lineage's name and the bundle in refs.head.
+; takedown_notice:{basis}: authored, or counted where an affiliation has one deciding seat (CC 4.4.3.12), with sub the claimant; or on a steward purge counted over the holders of the bundle in force, with no author and no claimant, sub the lineage's name and the bundle in refs.head. Every other notice names the content row in refs.target, and is placed where that content is placed.
 takedown-notice = {
   ? "author": identity-ref,                 ; A steward purge is counted and carries none, and so is the notice of an affiliation with one deciding seat. (iff the notice is authored)
   "dimension": tstr,                        ; takedown_notice:{basis} with its version.
@@ -153,7 +153,10 @@ takedown-notice = {
   ? "counter_notice_channel": tstr,         ; A URI where counter-notices may be filed. (where the notice names one)
   ? "selection_counts": { * tstr => ceg-value }, ; The counts of the purge's selection by plane. (on a steward purge that states its counts)
   ? "expires_at": ms-time,                  ; POSIX milliseconds. (where the notice states its own end)
-  ? "refs": refs,                           ; The bundle in force, under head: the purge is counted over its holders. (on a steward purge)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: where the content it reaches is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The content row, the establishing attestation, under target, on every notice but a steward purge. Under head: the head of the standing exercised, on a duty holder's or a delegate's notice; none on a content subject's own; on a steward purge, the bundle in force.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -161,6 +164,55 @@ takedown-notice = {
 legal-basis = "dmca512" / "dsa_article16" / "tvec_terrorist" / "ncmec_csam" / "gifct_cip"
             / "community_standards" / "perceptual_hash_csam" / "osa_illegal_content"
             / "avmsd_age_inappropriate" / "court_order" / "steward_purge"
+
+; reconsideration:{grounds} (CC 3.1.9.2, CC 4.5.5): authored by the filer, or on a ruling by a holder of the review duty; type scores. It names the action contested in refs.target; a ruling states its outcome and names the head of the review standing in refs.head. Placed as the action it contests.
+reconsideration-row = {
+  "author": identity-ref,                   ; The filer, or on a ruling the holder of the review duty.
+  "dimension": tstr,                        ; reconsideration:{grounds} with its version; the row's type is scores.
+  ? "outcome": "reversed" / "partial" / "upheld", ; The ruling's outcome: a closed set. (on a ruling, and on no filing)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: where the action it contests is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The action contested, under target; on a ruling, the head of the review standing exercised, under head.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; quarantine:{state} (CC 3.1.9.2): authored by a holder of the slash duty; type scores; sub is the subject the marker is scoped to. A release names the withhold it lifts in refs.target.
+quarantine-marker = {
+  "author": identity-ref,                   ; The holder of the slash duty. The CWT sub is the subject the marker is scoped to.
+  "dimension": tstr,                        ; quarantine:{state} with its version; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  ? "refs": refs,                           ; On a release, the withhold it lifts, under target; the row the marker is about, under the also role cites. (on a release, and where the marker is about a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; slashing:{outcome} (CC 3.1.9.2): authored by a holder of the slash duty; type scores; sub is the subject of the verdict.
+slashing-verdict = {
+  "author": identity-ref,                   ; The holder of the slash duty. The CWT sub is the subject of the verdict.
+  "dimension": tstr,                        ; slashing:{outcome} with its version; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  ? "refs": refs,                           ; The rows of the proven ground it rests on, under the also role cites. (where the verdict names a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; content_class:{class} (CC 3.3.12): authored by the producer, or on reported by the member of the room who raises it; type scores. The row it labels stands under the also role cites; a reported row is placed at the room's scope.
+content-class-label = {
+  "author": identity-ref,                   ; The producer; on reported, the member of the room who raises it.
+  "dimension": tstr,                        ; content_class:{class} with its version; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: on reported, the room's scope.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  ? "refs": refs,                           ; The row it labels, under the also role cites. A ballot:moderation_action names a reported row in refs.answers. (on reported, and where the label is about a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
 
 ; custody:{kind}: the device's own report; author, iss and sub are the device.
 custody-ack = {
@@ -221,7 +273,7 @@ mls-key-package = {
   "dimension": tstr,                        ; mls:key_package:v1; the row's type is scores.
   "message": bstr,                          ; The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind.
   ? "last_resort": true,                    ; Present only as true. Served while no other KeyPackage of that device is unspent; use does not spend it. (on a last-resort KeyPackage)
-  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a seated member's at the room's scope.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "refs": refs,                           ; The head of the signer's voice roster, under the also role voice, and no other row. (iff a room key signs)

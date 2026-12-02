@@ -885,7 +885,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed: a reply to a grant is placed at federation. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
-| — | `"refs"` | payload | `refs` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.3](#2.6.1.3) | The one row answered, under answers: the proposal, or the grant. A reply names no head and no target. One that carries proposal_hash is refused. |
+| — | `"refs"` | payload | `refs` | always | [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.3](#2.6.1.3) | The one row answered, under answers: the proposal, or the grant. A reply names no head and no target. One that carries proposal_hash is refused. An acceptance into a room names the joiner's KeyPackage, where it carries one, under the also role cites. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **An occurrence revocation: the payload of an `identity:occurrence_revocation` row**
@@ -936,7 +936,59 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `counter_notice_channel` | `"counter_notice_channel"` | payload | `tstr` | where the notice names one | [3.3.2](part_3_the_namespace.md#3.3.2) | A URI where counter-notices may be filed. |
 | — | `"selection_counts"` | payload | `{ * tstr => ceg-value }` | on a steward purge that states its counts | [3.3.2](part_3_the_namespace.md#3.3.2) | The counts of the purge's selection by plane. |
 | `expires_at` | `"expires_at"` | payload | `ms-time` | where the notice states its own end | [3.3.2](part_3_the_namespace.md#3.3.2) [2.6.2](#2.6.2) | POSIX milliseconds. |
-| — | `"refs"` | payload | `refs` | on a steward purge | [2.4.1.1](#2.4.1.1) [3.1.1](part_3_the_namespace.md#3.1.1) | The bundle in force, under head: the purge is counted over its holders. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [4.5.5](part_4_composition_governance.md#4.5.5) | Where the row is placed: where the content it reaches is placed. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"refs"` | payload | `refs` | always | [4.5.5](part_4_composition_governance.md#4.5.5) [4.5.3](part_4_composition_governance.md#4.5.3) [2.4.1.1](#2.4.1.1) [3.1.1](part_3_the_namespace.md#3.1.1) | The content row, the establishing attestation, under target, on every notice but a steward purge. Under head: the head of the standing exercised, on a duty holder's or a delegate's notice; none on a content subject's own; on a steward purge, the bundle in force. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A reconsideration: the payload of a `reconsideration:{grounds}` row, a filing or a ruling**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [4.5.5](part_4_composition_governance.md#4.5.5) [3.1.9.2](part_3_the_namespace.md#3.1.9.2) | The filer, or on a ruling the holder of the review duty. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.9.2](part_3_the_namespace.md#3.1.9.2) | reconsideration:{grounds} with its version; the row's type is scores. |
+| — | `"outcome"` | payload | `"reversed" / "partial" / "upheld"` | on a ruling, and on no filing | [3.1.9.2](part_3_the_namespace.md#3.1.9.2) [4.5.3](part_4_composition_governance.md#4.5.3) | The ruling's outcome: a closed set. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [4.5.5](part_4_composition_governance.md#4.5.5) | Where the row is placed: where the action it contests is placed. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"refs"` | payload | `refs` | always | [4.5.5](part_4_composition_governance.md#4.5.5) [4.5.3](part_4_composition_governance.md#4.5.3) [2.6.1.3](#2.6.1.3) | The action contested, under target; on a ruling, the head of the review standing exercised, under head. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A quarantine marker: the payload of a `quarantine:{state}` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.9.2](part_3_the_namespace.md#3.1.9.2) [4.5.5](part_4_composition_governance.md#4.5.5) | The holder of the slash duty. The CWT sub is the subject the marker is scoped to. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.9.2](part_3_the_namespace.md#3.1.9.2) | quarantine:{state} with its version; the row's type is scores. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) | Where the row is placed. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"refs"` | payload | `refs` | on a release, and where the marker is about a row | [3.1.9.2](part_3_the_namespace.md#3.1.9.2) [2.6.1.3](#2.6.1.3) | On a release, the withhold it lifts, under target; the row the marker is about, under the also role cites. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A slashing verdict: the payload of a `slashing:{outcome}` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.9.2](part_3_the_namespace.md#3.1.9.2) [4.5.5](part_4_composition_governance.md#4.5.5) | The holder of the slash duty. The CWT sub is the subject of the verdict. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.9.2](part_3_the_namespace.md#3.1.9.2) | slashing:{outcome} with its version; the row's type is scores. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) | Where the row is placed. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"refs"` | payload | `refs` | where the verdict names a row | [3.1.9.2](part_3_the_namespace.md#3.1.9.2) [2.6.1.3](#2.6.1.3) | The rows of the proven ground it rests on, under the also role cites. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A content class: the payload of a `content_class:{class}` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.3.12](part_3_the_namespace.md#3.3.12) | The producer; on reported, the member of the room who raises it. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.3.12](part_3_the_namespace.md#3.3.12) | content_class:{class} with its version; the row's type is scores. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [3.3.12](part_3_the_namespace.md#3.3.12) | Where the row is placed: on reported, the room's scope. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"refs"` | payload | `refs` | on reported, and where the label is about a row | [3.3.12](part_3_the_namespace.md#3.3.12) [4.5.13](part_4_composition_governance.md#4.5.13) [2.6.1.3](#2.6.1.3) | The row it labels, under the also role cites. A ballot:moderation_action names a reported row in refs.answers. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **A custody report: the payload of a `custody:{kind}` row**
@@ -1180,7 +1232,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | mls:key_package:v1; the row's type is scores. |
 | — | `"message"` | payload | `bstr` | always | [5.1](part_5_transport_substrate.md#5.1) [2.6.1.10](#2.6.1.10) | The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind. |
 | — | `"last_resort"` | payload | `true` | on a last-resort KeyPackage | [5.1](part_5_transport_substrate.md#5.1) | Present only as true. Served while no other KeyPackage of that device is unspent; use does not spend it. |
-| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [5.1](part_5_transport_substrate.md#5.1) | Where the row is placed: a seated member's at the room's scope. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [5.1](part_5_transport_substrate.md#5.1) | Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
 | — | `"refs"` | payload | `refs` | iff a room key signs | [2.6.1.11](#2.6.1.11) [2.6.1.3](#2.6.1.3) | The head of the signer's voice roster, under the also role voice, and no other row. |

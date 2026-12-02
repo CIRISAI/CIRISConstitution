@@ -46,6 +46,8 @@ FORWARD_PAYLOAD = OrderedDict([("group-roster", "group:roster"), ("membership-ch
                                ("holon-claim", "holon:claim"),
                                ("leaf-vouch", "mls:leaf_vouch"), ("mls-key-package", "mls:key_package"),
                                ("mls-commit", "mls:commit"), ("mls-welcome", "mls:welcome"),
+                               ("reconsideration-row", "reconsideration:{grounds}"), ("quarantine-marker", "quarantine:{state}"),
+                               ("slashing-verdict", "slashing:{outcome}"), ("content-class-label", "content_class:{class}"),
                                ("window-step", "window:{state}")])
 FORWARD_PARTIAL = {"deferral:response:{outcome}", "deferral:request", "transport:canonical_rebind", "trust:{job}:{version}"}   # the rule names some members; the cell's others stay
 FORWARD_LEAVES = {"membership:{stage}": ("widening", "removal", "acceptance", "decline"),   # the leaves the rules state; the others keep their cell

@@ -1667,7 +1667,7 @@ The build writes this section from the family model, the transitions table and t
 
 **Standing (normative).** Where a card states a value, the card is this document's statement of that value. A description of the family in [Part 3](part_3_the_namespace.md) gives the family's purpose and reasons. A card and a description MUST NOT differ on a value. The build takes a value the text states from words quoted from the text, and fails when those words change. A value the text does not state is read from the shipped store, and a difference between the store and the text is a listed departure (`manifests/divergences.tsv`). An `else` arm of a guard names one reason. Where a section also gives a RETRYABLE reason for that clause, that reason is the one reported while the row the clause waits for is not held.
 
-A family with no card states none of these beyond the default row. Cards: 129 of 192 families.
+A family with no card states none of these beyond the default row. Cards: 130 of 192 families.
 
 **`accord:*`** — Rules, thing
 
@@ -2427,6 +2427,8 @@ In time:
 - [reported] on close(window) unless fold(keep_decided): read withdrawn (CC 4.5.13)
 - [reported] landing of `window`: by member as `window:{state}`; a late answer counts (CC 4.5.13)
 - [reported] while `window` is open: binds nobody until it lands (CC 4.5.13)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`contribution:{subject_kind}`** — Priorities, account
 
@@ -3304,6 +3306,8 @@ Authorship: `group=affiliations & seats=one => counted ; authored` (CC 4.4.3.12,
 Fold:
 - `key=attested_key_id; pick=rank(withhold>release)` (CC 3.1.9.2)
 
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+
 **`ratchet:flag:coordinated_voting_cluster`** — Facts, account
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
@@ -3382,6 +3386,17 @@ Count: `none`
 
 Fold:
 - `by=advisory` (CC 3.1.6)
+
+**`reconsideration:{grounds}`** — Process, thing
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | review, subject (filing: review, subject; ruling: review) | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author, subject | selfAct | false | false | attest |
+
+Count: `none`
+
+Body: `author`, `dimension`, `outcome`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`regard:{subject_kind}`** — Priorities, account
 
@@ -3537,6 +3552,8 @@ Guard:
 - attest: `one other(seed_holder_voting_alignment:{cell})@named[id=ref:evidence_refs] else void` (CC 3.1.9.4)
 - attest: `one other(testimonial_witness:{kind})@named[id=ref:evidence_refs] else void` (CC 3.1.9.3, CC 4.4.1)
 
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+
 **`stream:head`** — Facts, account; keeps the Record
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
@@ -3583,7 +3600,7 @@ In time:
 - [OsaIllegalContent] while `withhold` is open: in force at each node from its own first holding (CC 4.5.3)
 - [CommunityStandards] while `withhold` is open: in force at each node from its own first holding (CC 4.5.3)
 
-Body: `author`, `dimension`, `legal_basis`, `claimant`, `content_sha256`, `content_holders`, `jurisdiction`, `good_faith_statement`, `claim_text`, `evidence_refs`, `perceptual_hash`, `counter_notice_channel`, `selection_counts`, `expires_at`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `legal_basis`, `claimant`, `content_sha256`, `content_holders`, `jurisdiction`, `good_faith_statement`, `claim_text`, `evidence_refs`, `perceptual_hash`, `counter_notice_channel`, `selection_counts`, `expires_at`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`topical_relation:{kind}`** — Identity, thing
 

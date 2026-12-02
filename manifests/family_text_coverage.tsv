@@ -1264,7 +1264,7 @@ content_class:{class}	projection	unstated	code-v61
 content_class:{class}	governance	unstated	code-v61
 content_class:{class}	freshness	unstated	generic
 content_class:{class}	replication	unstated	mixed
-content_class:{class}	body	open	gap
+content_class:{class}	body	text	cc-table
 content_class:{class}	fold	unstated	generic
 content_class:{class}	subject_may_withdraw	text	derived
 content_class:{class}	accountability_record	text	derived
@@ -2936,7 +2936,7 @@ quarantine:{state}	projection	unstated	code-v61
 quarantine:{state}	governance	unstated	code-v61
 quarantine:{state}	freshness	unstated	generic
 quarantine:{state}	replication	unstated	mixed
-quarantine:{state}	body	open	gap
+quarantine:{state}	body	text	cc-table
 quarantine:{state}	fold	text	cc-table
 quarantine:{state}	subject_may_withdraw	cited	quote
 quarantine:{state}	accountability_record	text	derived
@@ -3069,7 +3069,7 @@ reconsideration:{grounds}	projection	unstated	code-v61
 reconsideration:{grounds}	governance	unstated	code-v61
 reconsideration:{grounds}	freshness	unstated	generic
 reconsideration:{grounds}	replication	unstated	mixed
-reconsideration:{grounds}	body	open	gap
+reconsideration:{grounds}	body	text	cc-table
 reconsideration:{grounds}	fold	unstated	generic
 reconsideration:{grounds}	subject_may_withdraw	text	derived
 reconsideration:{grounds}	accountability_record	text	derived
@@ -3297,7 +3297,7 @@ slashing:{outcome}	projection	unstated	code-v61
 slashing:{outcome}	governance	unstated	code-v61
 slashing:{outcome}	freshness	unstated	generic
 slashing:{outcome}	replication	unstated	mixed
-slashing:{outcome}	body	open	gap
+slashing:{outcome}	body	text	cc-table
 slashing:{outcome}	fold	unstated	generic
 slashing:{outcome}	subject_may_withdraw	cited	quote
 slashing:{outcome}	accountability_record	text	derived
