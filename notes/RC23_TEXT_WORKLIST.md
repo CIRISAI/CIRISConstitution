@@ -2613,3 +2613,6 @@ Text questions the models raised, to read and rule:
 - A withdraw is one step unless the same press destroys the signer's only copy; state it.
 - CSD/5 draft 4: a write may declare `in_flight: true` (outcomes pending, failed, done; L6 and L12 decided at the starting press; L3 on progress; Stop states what it leaves). Registry, checker and screen model in one commit.
 - CSD5_GUIDE (Client's): shared surfaces by instance, no instance declared by two cards.
+- `membership:{stage}` `attest` confirm cell needs an arm by stage: decline and resignation are exits, one step.
+- Withdraw's way back (attest again) needs the bytes: where a node cuts them on withdraw the item has no way back and is confirmed. State it in CC 4.5.13, and decide after the roll whether a node keeps the signer's own copy at `self` on the signer's own withdraw (CC 2.4 "What the signer keeps").
+- A contact add at 0.6 signs no row; the first open of a pair room is the confirmed step.
