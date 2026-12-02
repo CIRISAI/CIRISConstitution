@@ -1,6 +1,25 @@
 family_or_object	member	type	required	cc_ref	change
 object (object-claims)	2	tstr	on a genesis bundle	2.6.1.11	added
 genesis (genesis-refs)	"further_prev"	row-ref-set	on a join, beside prev	2.6.1.11 3.2 2.6.1.3	added
+genesis (genesis-charter)	"suites"	genesis-suites	where the charter names its suites	2.6.1.13 2.6.1.11	added
+genesis (genesis-suites)	"signature"	[+ int]	always	2.6.1.13 2.6.1.7 2.6.1.2	added
+genesis (genesis-suites)	"key_exchange"	[+ tstr]	always	2.6.1.13 3.3.2 2.6.1.2	added
+genesis (genesis-suites)	"digest"	[+ int]	always	2.6.1.13 2.6.1.3 2.6.1.2	added
+membership (membership-resignation)	"author"	identity-ref	always	3.1.3.2 3.3.4	added
+membership (membership-resignation)	"dimension"	tstr	always	3.1.3.2	added
+membership (membership-resignation)	"group_kind"	"family" / "community"	always	3.1.3.2	added
+membership (membership-resignation)	"group"	group-ref	always	3.1.3.2	added
+membership (membership-resignation)	"member"	identity-ref	always	3.1.3.2 3.3.4	added
+membership (membership-resignation)	"reason"	uint	where the resignation carries a reason	2.6.1.10	added
+membership (membership-resignation)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
+membership (membership-resignation)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+membership (membership-resignation)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+membership (membership-resignation)	"refs"	refs	always	3.1.3.2 3.3.4 2.4.1.1 2.6.1.9	added
+membership (membership-resignation)	"asserted_at"	ms-time	always	2.6.2	added
+membership (membership-reply)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
+membership (membership-reply)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+membership (membership-reply)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+grant (trust-confers)	"cohort_scope"	"federation"	always	2.1 3.1.2.1	added
 mesh_config (mesh-config-row)	"author"	identity-ref	on the emergency form	4.2.1 2.6.1.3	added
 mesh_config (mesh-config-row)	"dimension"	tstr	always	3.1.9.2	added
 mesh_config (mesh-config-row)	"mesh_config_key"	tstr	always	4.2.1 3.1.9.2	added
@@ -11,3 +30,37 @@ mesh_config (mesh-config-row)	"valid_until"	ms-time	on the emergency form	4.2.1 
 mesh_config (mesh-config-row)	"grounds"	tstr	where the row states its grounds	4.2.1	added
 mesh_config (mesh-config-row)	"refs"	refs	always	4.2.1 2.6.1.3	added
 mesh_config (mesh-config-row)	"asserted_at"	ms-time	always	2.6.2	added
+consent_replication (consent-replication)	"author"	identity-ref	always	3.3.7 3.3.1	added
+consent_replication (consent-replication)	"dimension"	tstr	always	3.3.7	added
+consent_replication (consent-replication)	"subject_kind"	"consent_replication"	always	3.3.7 2.3.2.3	added
+consent_replication (consent-replication)	"grants"	"replication"	always	3.3.7	added
+consent_replication (consent-replication)	"attestation_prefixes"	[+ tstr]	always	3.3.7 2.6.1.2	added
+consent_replication (consent-replication)	"subject_key_ids"	[identity-ref]	always	3.3.7	added
+consent_replication (consent-replication)	"for_key_id"	identity-ref	on an owner's grant for one of their own nodes, and on no other	3.3.7	added
+consent_replication (consent-replication)	"cohorts"	[* replication-cohort]	where an owner's grant carries the node's cohort allow list	3.3.7 6.1.5.3 2.6.1.2	added
+consent_replication (consent-replication)	"valid_until"	ms-time	where the peering is time-boxed	3.3.7 3.3.5 2.6.2	added
+consent_replication (consent-replication)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
+consent_replication (consent-replication)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+consent_replication (consent-replication)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+consent_replication (consent-replication)	"refs"	refs	where the grant is placed at federation, or supersedes a grant	3.3.7 2.6.1.3	added
+consent_replication (consent-replication)	"asserted_at"	ms-time	always	2.6.2	added
+consent_replication (replication-cohort)	"scope"	"self" / "family" / "community" / "affiliations"	always	3.3.7	added
+consent_replication (replication-cohort)	"target"	group-ref	unless scope is self	3.3.7	added
+consent (consent-leaf)	"author"	identity-ref	always	3.3.1 3.4.5	added
+consent (consent-leaf)	"dimension"	tstr	always	3.3.1	added
+consent (consent-leaf)	"scope"	tstr / [* tstr]	on consent:state:granted, and on no other leaf	3.3.1 2.6.1.2	added
+consent (consent-leaf)	"for_key_id"	identity-ref	where the leaf names one key it is for	3.3.1	added
+consent (consent-leaf)	"valid_until"	ms-time	where the row states its own end	3.3.1 2.6.2	added
+consent (consent-leaf)	"body"	body	where the leaf carries one	3.3.1 2.6.1.10	added
+consent (consent-leaf)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
+consent (consent-leaf)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+consent (consent-leaf)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+consent (consent-leaf)	"asserted_at"	ms-time	always	2.6.2	added
+config (config-row)	"author"	identity-ref	always	3.4.5 3.1.9	added
+config (config-row)	"dimension"	tstr	always	3.1.9	added
+config (config-row)	"body"	body	always	3.1.9 2.6.1.10	added
+config (config-row)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
+config (config-row)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+config (config-row)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+config (config-row)	"refs"	refs	where the row supersedes an earlier one	3.4.5.1 2.6.1.3	added
+config (config-row)	"asserted_at"	ms-time	always	2.6.2	added
