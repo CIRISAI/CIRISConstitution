@@ -3307,12 +3307,11 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
    [I-D.moore-scitt-ciris-trace-context]
-              Moore, E., "Context Manifests for the CIRIS Agent Trace:
-              Prompt Context Provenance for AI Agent Decision Traces",
-              Work in Progress, Internet-Draft, draft-moore-scitt-ciris-
-              trace-context-01, November 2026,
-              <https://datatracker.ietf.org/doc/html/draft-moore-scitt-
-              ciris-trace-context-01>.
+              Moore, E., "Context Manifests: Prompt Context Provenance
+              for AI Agent Decision Traces", Work in Progress, Internet-
+              Draft, draft-moore-scitt-ciris-trace-context-01, November
+              2026, <https://datatracker.ietf.org/doc/html/draft-moore-
+              scitt-ciris-trace-context-01>.
 
    [I-D.sparysh-pala-audit]
               Sparysh, A., "PALA-1: A Tamper-Evident Audit Record Format
@@ -3354,6 +3353,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
               Fournet, "CBOR Object Signing and Encryption (COSE)
               Receipts", RFC 9942, DOI 10.17487/RFC9942, June 2026,
               <https://www.rfc-editor.org/rfc/rfc9942>.
+
 
 
 

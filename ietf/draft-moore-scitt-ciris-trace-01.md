@@ -52,7 +52,7 @@ informative:
   RFC9162:
   RFC9943:
   I-D.moore-scitt-ciris-trace-context:
-    title: "Context Manifests for the CIRIS Agent Trace: Prompt Context Provenance for AI Agent Decision Traces"
+    title: "Context Manifests: Prompt Context Provenance for AI Agent Decision Traces"
     author:
       - name: Eric Moore
     date: 2026-11
@@ -497,14 +497,18 @@ nonetheless inside the signed bytes and MUST be preserved.
 
 ## Empty Values {#strip}
 
-Before signing, the emitter removes from `data`, recursively, every
-member whose value is null, the empty string, the empty array or the
-empty object.  The values `0` and `false` are kept.  A consumer MUST
-read an absent member as "not emitted at this level or for this
-event", never as null.
+Before signing, the sealing component removes from each component's
+`data`, recursively, every member whose value is null, the empty
+string, the empty array or the empty object.  The values `0` and
+`false` are kept.  A consumer MUST read an absent member as "not
+emitted at this level or for this event", never as null.
 
-Whether a container left empty by this removal is itself removed is
-not stated by the sources ({{open}}).
+The removal works from the inside out: a member whose value becomes an
+empty object or an empty array by this removal is itself removed.
+Inside an array only null elements are removed; an empty string or an
+empty object that is an array element stays.  The removal applies to
+`data` only, never to the top-level members of the trace, and `data`
+itself always remains because it carries `attempt_index`.
 
 # Event Types {#events}
 
@@ -1679,9 +1683,6 @@ Note to the RFC Editor: please remove this section before publication.
 - **Key discovery.**  How a consumer resolves `signature_key_id` to a
   public key after the retirement of the registration endpoint.
 
-- **Empty containers.**  Whether `strip_empty` removes a container
-  that becomes empty only after its members are removed.
-
 - **trace_summary payload.**  The members of `trace_summary:{kind}`.
 
 - **Signature transition.**  The normative signature is the agent's
@@ -1747,9 +1748,10 @@ ciris-lens-core:
   canonical bytes, the Ed25519 and ML-DSA-65 signatures with their key
   members, the orphan sweep and handing sealed traces to storage.  The
   agent at v2.24.2-stable removes no empty values itself: its filter
-  keeps nulls and empty lists, and the removal of {{strip}} is a
-  property of the sealed form.  It stamps `trace_schema_version`
-  `3.0.0` and selects the JCS canonicalizer by the same version rule a
+  keeps nulls and empty lists, and the removal of {{strip}} is done by
+  this library when it seals.  It copies into the trace the
+  `trace_schema_version` the agent passes it, which is `3.0.0` at that
+  release, and selects the JCS canonicalizer by the same version rule a
   verifier uses.
 
 ciris-persist:

@@ -1219,7 +1219,7 @@ A token or identifier over its bound, or one with other characters,
 is dropped and marked `dropped_wrong_type`.  A member the schema does
 not list is dropped and marked `dropped_not_in_schema`.
 
-**Empty values removed.**  The sealed form removes empty values from
+**Empty values removed.**  The sealing component removes empty values from
 `data` as {{I-D.moore-scitt-ciris-trace}} states: every member whose
 value is null, the empty string, the empty array or the empty object.
 An array this document requires is therefore absent when it is empty:

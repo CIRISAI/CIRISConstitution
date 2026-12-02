@@ -77,7 +77,7 @@ informative:
     seriesinfo:
       Internet-Draft: draft-moore-scitt-ciris-trace-01
   I-D.moore-scitt-ciris-trace-context:
-    title: "Context Manifests for the CIRIS Agent Trace: Prompt Context Provenance for AI Agent Decision Traces"
+    title: "Context Manifests: Prompt Context Provenance for AI Agent Decision Traces"
     author:
       ins: E. Moore
       name: Eric Moore
