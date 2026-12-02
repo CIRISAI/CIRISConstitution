@@ -2606,3 +2606,10 @@ Text questions the models raised, to read and rule:
 - Removal window: the previous epoch's key is allowed for T from the removal's first-held instant, then refused until a standing Commit realises it.
 - Part 8 open-items list: remove the Welcome line and the KEM-revision line, both closed by the text.
 - KeyPackage door (CC 5.1): the store holds no MLS parser, so at the roll the inner signature and the vouch match are checked at Add by the node that parses MLS. Record as a departure with its reason; choose a host callback at admission or move the sentence to the Add path. A package failing the check is never spent and is passed over for the last-resort rule.
+
+## Confirm cells and CSD/5 (2026-12-02)
+
+- `widens` is relative to where a row is entered: a row placed at the scope of the surface it is entered on (a message, file or call in a room) does not widen. Change the build rule and the `chat:*`, `file:{version}` and call cells; state the sentence in CC 4.5.13. Derived reading, to confirm with Eric.
+- A withdraw is one step unless the same press destroys the signer's only copy; state it.
+- CSD/5 draft 4: a write may declare `in_flight: true` (outcomes pending, failed, done; L6 and L12 decided at the starting press; L3 on progress; Stop states what it leaves). Registry, checker and screen model in one commit.
+- CSD5_GUIDE (Client's): shared surfaces by instance, no instance declared by two cards.
