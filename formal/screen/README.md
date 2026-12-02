@@ -17,6 +17,7 @@ viewer the screen draws:
 | facts | `wire` and `by_rule` facts with their value, a `not_sent` fact as not sent | `manifests/choice_item.cddl` |
 | waiting | every held row the viewer may see that is not kept, with the rows it waits on | `causal_kernel.kept`, `route.needs` |
 | inert | every kept object or act that concludes nothing, as counting for nothing | the conclusion layer |
+| flights | every write in flight the viewer started, in its one outcome (`pending`, `failed`, `done`), with how it started and what it sends as the press fixed them, its progress as the node answered it, its Stop while pending, and the node's answer | `manifests/ui_primitives.json` `write_outcomes`, laws L3, L6, L12, L13 |
 
 Standing over an object is read from the rows: `author` and `subject` off the row, `member` and the four duty
 scopes from the live seats over its room (CC 4.5.4), `self` on the viewer's own slots, `registered` for every
@@ -33,14 +34,18 @@ key. `now` is read only against a row's own stated end, which draws an admitted 
 | 4 | the view is the rows: every arrival order draws the same screen, a row outside the viewer's audience changes nothing drawn, and now moves only a lapsed state | `first_held`, `ignore_audience` |
 | 5 | a fact not sent is never drawn as sent | `not_sent_as_value` |
 | 6 | waiting is drawn as waiting, with what it waits on, never as refused and never as done | `waiting_as_refused`, `waiting_as_done`, `waiting_unnamed` |
+| 7 | a write in flight is drawn in its one outcome; how it started and what it sends are the press's; progress only while pending and only as the node answered; a Stop only while pending, one step, naming the withdraw that follows or that the rows remain; failed is no answer and never a refusal; a refusal ends in done and is drawn | `progress_unanswered`, `progress_after_end`, `failed_as_refused`, `stop_after_end`, `stop_unnamed`, `stop_confirmed`, `resend_at_answer` |
 
-They run over three sets of worlds. **story**: the (view, standing) pairs of `manifests/mesh_story_trace.json`,
+Properties 1 to 6 run over three sets of worlds. **story**: the (view, standing) pairs of `manifests/mesh_story_trace.json`,
 where the items drawn must equal the queue the story served. **grid**: every family, lifecycle state, standing
 (no role, each role token alone, every token), stage (none, and each stage a roles, widens or confirm cell names) and
 place (a row at self entered on self, at community on community, at community on self), where `may` must also equal the door
 as `tools/mesh_story.py` runs it. **worlds**: generated rows at a small bound, a room founded by two duty holders,
 a third key admitted or not and removed or not, one object of one of six families at self or community scope, a
 subset of acts on it, and a row that waits or not, seen by the two holders, the third key and a stranger.
+Property 7 runs over **flights**: a write in flight entered on its own scope and on a narrower surface, in each
+outcome, with and without a progress answer, with and without rows already admitted, with each thing a Stop may
+leave, with and without a refusal, and with the person's input unchanged or changed since the press.
 `screen_expected.tsv` records the verdict of every break and the counts.
 
 **Measured.** 25 transitions have a way back that the text states (CC 2.4.1.1 rules 0 and 1) and that no
@@ -50,7 +55,8 @@ screen built from the table can draw those ways back. The check prints the count
 **Not modelled.** Signatures, layout and wording; a supersede that promotes its scope (the check reads it only
 at the scope it replaces); more than one object per world; standings that come from seats other than membership
 and the duties (`holder`, `owner`, `wa` and the others come in only through the story and the grid);
-`manifests/reactions.json`, whose verdicts the screen would draw through `formal/derivation/verdict_state.tsv`.
+`manifests/reactions.json`, whose verdicts the screen would draw through `formal/derivation/verdict_state.tsv`;
+how long a write in flight runs, and the rows a Stop leaves being withdrawn (the withdraw is an ordinary item).
 
   python3 formal/screen/check_screen.py            # exit 1 on a breach, a break not caught or a changed verdict
   python3 formal/screen/check_screen.py --write    # rewrite screen_expected.tsv

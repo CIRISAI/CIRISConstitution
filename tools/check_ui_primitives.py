@@ -13,7 +13,9 @@ of those is either closed inside the file or is another manifest's vocabulary. T
   5. a state names a read outcome the file does not list, or a primitive a law it does not state;
   6. `@states` is a slot of a primitive that is bound to no read;
   7. a law cites a CC section, a manifest, a member of one, or a theorem of
-     formal/event_lifecycle that is not there.
+     formal/event_lifecycle that is not there;
+  8. `write_outcomes` is not `pending`, `failed` and `done`, its `pending` and `failed` are not
+     outcomes a read has too, or no primitive carries the law of a write in flight's Stop.
 
   python3 tools/check_ui_primitives.py
 """
@@ -80,6 +82,15 @@ def main():
     for name, st in ui["states"].items():
         if st["outcome"] not in ui["read_outcomes"]:
             errs.append(f"state {name}: outcome {st['outcome']!r} is not a read outcome")
+    wo = ui.get("write_outcomes", {})
+    if sorted(wo) != ["done", "failed", "pending"]:
+        errs.append(f"write_outcomes {sorted(wo)} is not done, failed and pending")
+    for o in ("pending", "failed"):
+        if o not in ui["read_outcomes"]:
+            errs.append(f"write outcome {o!r} is not an outcome a read has too")
+    stop = [law for law, text in ui["laws"].items() if text.startswith("Stop is an exit.")]
+    if len(stop) != 1 or not any(stop[0] in prim.get("laws", ()) for prim in ui["primitives"].values()):
+        errs.append("no primitive carries the one law of a write in flight's Stop")
 
     headings = set()
     for part in (ROOT / "constitution").glob("part_*.md"):
@@ -110,7 +121,7 @@ def main():
                 errs.append(f"builds_on.{key}: {path} is not there")
 
     print(f"ui primitives: CSD/5 draft {ui['_meta']['draft']}: {len(ui['primitives'])} primitives, "
-          f"{len(owner)} prefixes each with one owner, {len(ui['states'])} states, {len(ui['laws'])} laws, "
+          f"{len(owner)} prefixes each with one owner, {len(ui['states'])} states, {len(ui.get('write_outcomes', {}))} write outcomes, {len(ui['laws'])} laws, "
           f"{cited} citations resolve, confirm is one value on each of {sum(not k[2] for k in cell)} family-verb pairs "
           f"and {sum(bool(k[2]) for k in cell)} stage arms")
     if errs:

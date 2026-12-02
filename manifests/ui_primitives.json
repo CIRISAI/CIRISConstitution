@@ -1,7 +1,7 @@
 {
  "_meta": {
   "standard": "CSD/5",
-  "draft": 3,
+  "draft": 4,
   "status": "draft. Hand-written, and the standard's one copy: a client vendors this file at a pinned commit of this repository and checks its screens against it.",
   "says": "A screen is a function of the node's answers, the person's input and the context it is opened in. This file names the parts a screen is built from, the states a part bound to a read may be in, and the laws every screen keeps.",
   "builds_on": {
@@ -53,6 +53,11 @@
   "pending": "asked, no answer yet",
   "failed": "no answer arrived, or it could not be parsed",
   "ok": "the node answered; a refusal and a non-2xx status that carries a body are answers"
+ },
+ "write_outcomes": {
+  "pending": "started at the press, no answer yet",
+  "failed": "no answer arrived, or it could not be parsed; never drawn as a refusal",
+  "done": "the node answered; a refusal is an answer, and the write ends here with the refusal drawn, as `ok` of `read_outcomes` treats it"
  },
  "local_types": {
   "bool": [
@@ -162,16 +167,17 @@
  "laws": {
   "L1": "One owner. Every tag prefix has exactly one owning primitive, and every derived tag names exactly one instance.",
   "L2": "Exactly one state. A StateBlock that is present is in exactly one of its declared states, in every reachable state of the card.",
-  "L3": "An honest zero. A StateBlock's state belongs to the outcome of the read it is bound to: `error` only when the read failed, `loading` only while it is pending, and never `empty` or `populated` unless the node answered. Anything else drawn from a read is present only when that read was answered, and anything drawn from a preview only while the preview is held.",
+  "L3": "An honest zero. A StateBlock's state belongs to the outcome of the read it is bound to: `error` only when the read failed, `loading` only while it is pending, and never `empty` or `populated` unless the node answered. Anything else drawn from a read is present only when that read was answered, and anything drawn from a preview only while the preview is held. Anything drawn from the progress of a write in flight is present only while that write is `pending`, and a number in it is drawn only from what the node answered.",
   "L4": "An honest number. A Metric shows a value only when its read was answered and the value was sent.",
   "L5": "A reasoned refusal. An Action that is present and disabled names the reason it shows. An act that is not the reader's to know is absent. A card writes `reason: null` for a disabled Action that draws no reason today; each is counted in the baseline and the count may only fall.",
-  "L6": "Confirmed when it widens or has no way back, and only then. A write is `confirm: true` when CIRISConstitution manifests/transitions.json says so for its family and verb: the row widens, or the table offers no way back (CC 4.5.13). Such a write is sent only from the confirm of a ConfirmSheet. Every other write takes one step: an Action sends it and no sheet stands in front of it, so withdrawing a consent or leaving a membership is never slowed by a confirm. Every write says which it is. (CC formal/event_lifecycle: confirm_is_lookup, exit_is_one_step.)",
+  "L6": "Confirmed when it widens or has no way back, and only then. A write is `confirm: true` when CIRISConstitution manifests/transitions.json says so for its family and verb, at its stage where the cell answers one: the row widens, or the table offers no way back (CC 4.5.13). Where the cell's `when` is `if_widens`, the row widens exactly when the scope it is placed at is neither `self` nor the scope of the surface it is entered on: the circle the card is opened in, and its group where the circle has more than one. Such a write is sent only from the confirm of a ConfirmSheet. Every other write takes one step: an Action sends it and no sheet stands in front of it, so withdrawing a consent or leaving a membership is never slowed by a confirm. A write in flight is decided once, at the press that starts it, and never again while it runs; a confirmed one starts only from its ConfirmSheet. Every write says which it is. (CC formal/event_lifecycle: confirm_is_lookup, exit_is_one_step.)",
   "L7": "The preview is the execution. A write that has a preview is sent only while that preview is held, and sends only values the preview covered (CC formal/event_lifecycle preview_is_execution).",
   "L8": "A function of its inputs. What is drawn is decided by the card's context, local state and read outcomes and by nothing else; a guard names only what the card declares.",
   "L9": "Nothing declared is unreachable. Every instance is present in some reachable state and every declared state of a StateBlock is reached.",
   "L10": "Media is never drawn bare. A Media instance has alt text and an AI-disclosure value or it is not drawn.",
   "L11": "An answer is about its question. A read's answer, and a preview, are held only while every input they were taken over still has the value it had when they were asked. Changing an input drops them; an answer that arrives for an older question is not drawn.",
-  "L12": "Shown is sent. A write is sent only from something the person answered, the confirm of a ConfirmSheet or an Action, and at that moment every value it sends is drawn: by a Field or Choice that is present and bound to the value, or by the sheet or Action itself, which lists it under `shows:`. (CC manifests/choice_item.cddl: an answer's `shown_digest` covers what was shown.)"
+  "L12": "Shown is sent. A write is sent only from something the person answered, the confirm of a ConfirmSheet or an Action, and at that moment every value it sends is drawn: by a Field or Choice that is present and bound to the value, or by the sheet or Action itself, which lists it under `shows:`. A write in flight is sent at the press that starts it: every value it will send is drawn at that moment, and none is drawn again while it runs. (CC manifests/choice_item.cddl: an answer's `shown_digest` covers what was shown.)",
+  "L13": "Stop is an exit. A write in flight may carry one Action, its Stop, which is present only while the write is `pending`. Stop takes one step. The card states what a Stop leaves: rows the node already admitted stay admitted until withdrawn, so a Stop that leaves rows names the withdraw that follows or says that they remain."
  },
  "primitives": {
   "CardShell": {
@@ -268,9 +274,10 @@
    "laws": [
     "L5",
     "L6",
-    "L12"
+    "L12",
+    "L13"
    ],
-   "note": "`btn` is a control on the surface, `mi` the same act inside a menu. Present and disabled means the reason is drawn."
+   "note": "`btn` is a control on the surface, `mi` the same act inside a menu. Present and disabled means the reason is drawn. The Stop of a write in flight is an Action (L13)."
   },
   "ReceiptSheet": {
    "basis": "B07",
@@ -587,10 +594,10 @@
   }
  },
  "model": {
-  "state": "context (fixed for a run), the card's local values, each read's outcome and what its answer carries, each preview (none or taken), which ConfirmSheet is open, and for each read and preview the inputs it was taken over",
+  "state": "context (fixed for a run), the card's local values, each read's outcome and what its answer carries, each preview (none or taken), which ConfirmSheet is open, and for each read and preview the inputs it was taken over, and each write in flight's outcome with the values it was started with",
   "text": "A text value is `blank` or `filled`. A guard may only ask whether it is blank. Against each answer taken over it the model also keeps whether the text still equals what was asked (`same`), differs (`diff`), or the asked value was blank (`blank`), which is exactly what two distinct non-blank values would show.",
   "lives_while": "A local value, a preview or an open sheet may declare the guard under which it lives; when the guard is false it returns to its initial value. This is how a value held by a part of the screen that is not drawn is written down.",
-  "transitions": "the person edits a Field, picks a Choice option, or presses an Action that is present and enabled; a pending read fails or is answered with any value combination the card's `where:` allows; a write that is issued is done (`on_ok`), is refused by the node (`on_refused`, when the card declares it) or gets no answer (`on_fail`); a preview that is called is taken (`on_ok`), is refused (`on_refused`, when declared) or gets no answer (`on_fail`), and in every case the one held before is let go. While a ConfirmSheet is open only its confirm and cancel act.",
+  "transitions": "the person edits a Field, picks a Choice option, or presses an Action that is present and enabled; a pending read fails or is answered with any value combination the card's `where:` allows; a write that is issued is done (`on_ok`), is refused by the node (`on_refused`, when the card declares it) or gets no answer (`on_fail`); a preview that is called is taken (`on_ok`), is refused (`on_refused`, when declared) or gets no answer (`on_fail`), and in every case the one held before is let go. While a ConfirmSheet is open only its confirm and cancel act. A write declared `in_flight` is `pending` once issued and then `done` (on_ok, or on_refused with the refusal drawn) or `failed` (on_fail); its Stop, pressed while it is pending, ends it in one step.",
   "not_modelled": [
    "how long anything takes",
    "what a write's answer says beyond done, refused or unanswered",
@@ -605,9 +612,9 @@
    "call": "ask the node for a preview; branches on_ok / on_refused / on_fail",
    "drop": "let go of a read, a preview or a local value",
    "open": "open a ConfirmSheet",
-   "issue": "send a write; from a ConfirmSheet's confirm or an Action's effect and from nothing else (L12), from a confirm exactly when the write is `confirm: true` (L6); branches on_ok / on_refused / on_fail",
+   "issue": "send a write; from a ConfirmSheet's confirm or an Action's effect and from nothing else (L12), from a confirm exactly when the write is `confirm: true` (L6); branches on_ok / on_refused / on_fail; a write declared `in_flight` is `pending` until it branches",
    "leave": "leave the screen"
   },
-  "writes": "A write declares `sends:` (and `adds:`) the local values it carries, `confirm:` true or false, and `row:` the family and verb of the row it lands, or null when it lands none. The family is a family of manifests/namespace_registry.json; `confirm` is the cell of manifests/transitions.json for that family and verb, which is one value for each pair, so a card's copy is checked by lookup."
+  "writes": "A write declares `sends:` (and `adds:`) the local values it carries, `confirm:` true or false, `row:` the family and verb of the row it lands, or null when it lands none, and `scope:` the scope it places the row at where the cell turns on it; a write that declares no `scope:` is read by the cell's value, which never under-states. A write that runs past its press (an upload, a call join) declares `in_flight: true` and has the outcomes of `write_outcomes`; a write that declares nothing is instantaneous and has none. The family is a family of manifests/namespace_registry.json; `confirm` is the cell of manifests/transitions.json for that family and verb, at the write's stage where the cell answers one and narrowed by its `when` (L6), which is one value for each, so a card's copy is checked by lookup."
  }
 }

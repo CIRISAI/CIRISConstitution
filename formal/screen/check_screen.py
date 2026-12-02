@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_screen.py: the six properties of formal/screen/screen.py over three sets of worlds, each with its breaks.
+"""check_screen.py: the seven properties of formal/screen/screen.py over four sets of worlds, each with its breaks.
 
   story   the 98 (view, standing) pairs of manifests/mesh_story_trace.json: the items drawn are the queue the story
           served, and properties 1 to 3 hold at every step.
@@ -10,7 +10,9 @@
   worlds  generated rows over the kernel at a small bound: a room founded by two duty holders, a third key
           admitted or not and removed or not, one object of one of six families signed by a holder or by the
           third key at self or community scope, a subset of acts on it, a row that waits or not. Four viewers
-          (the two holders, the third key, a stranger). All six properties.
+          (the two holders, the third key, a stranger). Properties 1 to 6.
+  flights every write in flight at a small bound (two places, each outcome, the node's progress answer or none,
+          rows already admitted or none, what a Stop leaves, a refusal or none, the input since the press): property 7.
 
 The properties:
   1 nothing drawn that the door refuses       every item drawn is a transition the viewer's standing admits
@@ -25,6 +27,11 @@ The properties:
   5 a fact not sent is never drawn as sent
   6 waiting is shown as waiting               a held row that waits on a missing row is drawn as waiting, with the
                                               rows it waits on, never as refused and never as done
+  7 a write in flight                         drawn in its one outcome of `write_outcomes`; how it started and what
+                                              it sends are those of the press; progress only while pending and only
+                                              as the node answered; a Stop only while pending, one step, naming the
+                                              withdraw that follows or that the rows remain; failed is no answer and
+                                              never a refusal; a refusal ends in done and is drawn
 
 Every break of screen.MUT is run against the set its property reads and must be caught. Writes or checks
 formal/screen/screen_expected.tsv. No output line carries the word the gate reads as failure.
@@ -60,6 +67,8 @@ BREAKS = {  # break -> the property that must catch it
     "widens_from_self": 3, "confirm_ignores_stage": 3,
     "first_held": 4, "ignore_audience": 4, "not_sent_as_value": 5,
     "waiting_as_refused": 6, "waiting_as_done": 6, "waiting_unnamed": 6,
+    "progress_unanswered": 7, "progress_after_end": 7, "failed_as_refused": 7, "stop_after_end": 7,
+    "stop_unnamed": 7, "stop_confirmed": 7, "resend_at_answer": 7,
 }
 
 
@@ -194,7 +203,7 @@ def run_worlds(errs, limit=None, only=None):
         for viewer in VIEWERS:
             if only and viewer not in only: continue
             scr = views(rows, viewer, 0)
-            objects, waiting, inert, slots = scr
+            objects, waiting, inert, slots, _ = scr
             where = f"world {key} viewer {viewer}"
             for oid, fam, state, drawn_state, items, facts in objects:
                 o = S.by[oid]
@@ -234,11 +243,58 @@ def run_worlds(errs, limit=None, only=None):
     return n
 
 
+# ---- writes in flight ------------------------------------------------------------------------------------
+FLIGHT_PLACES = (("chat:*", "community", "community"), ("chat:*", "self", "community"))   # (family, surface, scope)
+
+
+def flights():
+    """Every write in flight at a small bound: a place, an outcome, the node's progress answer or none, rows the node
+    already admitted or none, what a Stop leaves, a refusal or none (on done), and the person's input since the press."""
+    sends = {"body": "filled", "file": "filled"}
+    for fam, surface, scope in FLIGHT_PLACES:
+        for outcome in SC.WRITE_OUTCOMES:
+            for progress in (None, 40):
+                for admitted in ((), ("r1",)):
+                    for on_stop in ("withdraw", "remain"):
+                        for refusal in (None, "envelope_too_large"):
+                            if refusal and outcome != "done": continue
+                            for now in (sends, {"body": "blank", "file": "filled"}):
+                                f = SC.press("w1", fam, "attest", scope, surface, sends)
+                                f.update(outcome=outcome, progress=progress, admitted=admitted, on_stop=on_stop, refusal=refusal)
+                                yield f, sends, now
+
+
+def run_flights(errs):
+    n = 0
+    for f, sends, now in flights():
+        n += 1
+        t = next(x for x in SC.FAM[f["family"]]["transitions"] if x["verb"] == f["verb"])
+        drawn = SC.screen([], "A", 0, flights=(f,), inputs=now)[4]
+        where = f"flight {f['family']} {f['scope']} on {f['surface']} {f['outcome']} progress={f['progress']} admitted={f['admitted']} {f['on_stop']} {f['refusal']}"
+        if len(drawn) != 1: errs[7].append(f"{where}: drawn {len(drawn)} times"); continue
+        _, o, started, sent, prog, stop, result = drawn[0]
+        if o != f["outcome"] or o not in SC.WRITE_OUTCOMES: errs[7].append(f"{where}: drawn {o}")
+        if started != ("sheet" if test_4513(t, f["scope"], None, f["surface"]) else "one_step"):
+            errs[7].append(f"{where}: started {started}, CC 4.5.13 at the press gives otherwise")
+        if sent != tuple(sorted(sends.items())): errs[7].append(f"{where}: sends {sent}, not what the press drew")
+        if o == "pending":
+            if prog != f["progress"]: errs[7].append(f"{where}: progress {prog}, the node answered {f['progress']}")
+            want = (f["on_stop"], f["admitted"]) if f["admitted"] else ("nothing",)
+            if stop != ("stop", "one_step", want): errs[7].append(f"{where}: Stop drawn {stop}")
+            if result is not None: errs[7].append(f"{where}: a result while pending")
+        else:
+            if stop is not None: errs[7].append(f"{where}: a Stop after the write ended")
+            if prog is not None: errs[7].append(f"{where}: progress after the write ended")
+            want = ("no_answer",) if o == "failed" else (("refused", f["refusal"]) if f["refusal"] else ("admitted", f["admitted"]))
+            if result != want: errs[7].append(f"{where}: result {result}, the outcome gives {want}")
+    return n
+
+
 def run(breaks=None, limit=None):
     """The property suites with the breaks in `breaks` switched on; returns (counts, errs)."""
     SC.MUT.clear(); SC.MUT.update(breaks or ())
-    errs = {p: [] for p in range(1, 7)}
-    counts = {"story": run_story(errs),
+    errs = {p: [] for p in range(1, 8)}
+    counts = {"flights": run_flights(errs), "story": run_story(errs),
               "grid": run_grid(errs, families=list(SC.FAMILIES_FOR_BREAKS) if breaks else None),
               "worlds": run_worlds(errs, limit=limit)}
     SC.MUT.clear()
@@ -251,7 +307,7 @@ def main():
     counts, errs = run()
     rows = []
     breach = sum(len(v) for v in errs.values())
-    for p in range(1, 7):
+    for p in range(1, 8):
         for e in errs[p][:5]: print(f"  property {p} breached: {e}")
     for b, p in sorted(BREAKS.items()):
         _, e = run({b}, limit=BREAK_WORLDS)
@@ -260,12 +316,12 @@ def main():
     out = ["property\tbreak\tverdict"] + [f"{p}\t{b}\t{v}" for p, b, v, _ in sorted(rows)]
     stated = sorted(f"{r['family']} {t['verb']}" for r in SC.TR["rows"] for t in r["transitions"]
                     if t["undo"].get("stated") and t["undo"]["via"] not in {u["verb"] for u in r["transitions"]})
-    out += [f"#\tstory steps\t{counts['story']}", f"#\tgrid views\t{counts['grid']}", f"#\tgenerated worlds\t{counts['worlds']}",
+    out += [f"#\tstory steps\t{counts['story']}", f"#\tgrid views\t{counts['grid']}", f"#\tgenerated worlds\t{counts['worlds']}", f"#\twrites in flight\t{counts['flights']}",
             f"#\tbreaches\t{breach}",
             f"#\tways back the text states that no transition of the table offers (not drawable)\t{len(stated)}"]
     text = "\n".join(out) + "\n"
     print(f"screen: {counts['story']} story steps, {counts['grid']} grid views, {counts['worlds']} generated worlds x "
-          f"{len(VIEWERS)} viewers; breaches {breach}")
+          f"{len(VIEWERS)} viewers, {counts['flights']} writes in flight; breaches {breach}")
     for p, b, v, n in sorted(rows):
         print(f"  property {p}: break {b:22s} {v} ({n} views)")
     print(f"  measured: {len(stated)} transitions have a way back the text states (CC 2.4.1.1) and no transition of the "
