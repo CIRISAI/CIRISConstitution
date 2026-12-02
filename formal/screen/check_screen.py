@@ -5,21 +5,23 @@
           served, and properties 1 to 3 hold at every step.
   grid    every family x lifecycle state x standing (no role, each role token alone, every token) x the stage
           its cells answer (none, and each stage a roles, widens or confirm cell names) x where the row is placed
-          and the surface it is entered on (self on self, community on community, community on self):
+          and its `entered_at` (self on self, community on community, community on self, community with none):
           properties 1 to 3, and `may` equals the door as tools/mesh_story.py runs it.
   worlds  generated rows over the kernel at a small bound: a room founded by two duty holders, a third key
           admitted or not and removed or not, one object of one of six families signed by a holder or by the
           third key at self or community scope, a subset of acts on it, a row that waits or not. Four viewers
           (the two holders, the third key, a stranger). Properties 1 to 6.
-  flights every write in flight at a small bound (two places, each outcome, the node's progress answer or none,
-          rows already admitted or none, what a Stop leaves, a refusal or none, the input since the press): property 7.
+  flights every write in flight at a small bound (three places, each outcome, the node's progress answer or none,
+          this device's count of what it sent or none, rows already admitted or none, what a Stop leaves, a refusal
+          or none, the input since the press), and two starts of one write: property 7.
 
 The properties:
   1 nothing drawn that the door refuses       every item drawn is a transition the viewer's standing admits
   2 nothing admitted undrawn                  every transition admitted is drawn, or the manifest lists it as not
                                               surfaced with its reason
   3 a confirm sheet iff confirm               an item shows a sheet exactly when its rows widen, read from the
-                                              surface they are entered on, or have no way back (CC 4.5.13,
+                                              surface they are entered on (by the boolean where none is
+                                              declared), or have no way back (CC 4.5.13,
                                               computed from widens and undo at the view's stage, not from the
                                               confirm cell), and an exit is always one step
   4 the view is the rows                      every arrival order draws the same screen, and a row outside the
@@ -27,9 +29,10 @@ The properties:
   5 a fact not sent is never drawn as sent
   6 waiting is shown as waiting               a held row that waits on a missing row is drawn as waiting, with the
                                               rows it waits on, never as refused and never as done
-  7 a write in flight                         drawn in its one outcome of `write_outcomes`; how it started and what
-                                              it sends are those of the press; progress only while pending and only
-                                              as the node answered; a Stop only while pending, one step, naming the
+  7 a write in flight                         each start drawn in its own one outcome of `write_outcomes`; how it
+                                              started and what it sends are those of the press; progress only while
+                                              pending, a number only as the node answered or as this device's count
+                                              drawn as sent; a Stop only while pending, one step, naming the
                                               withdraw that follows or that the rows remain; failed is no answer and
                                               never a refusal; a refusal ends in done and is drawn
 
@@ -61,25 +64,25 @@ FAMILIES = ("chat:*", "capacity:relay_delivery", "ballot:moderator", "age_self_d
 SLOTS = (("chat:*", "self", "self"), ("chat:*", "community", "community"), ("chat:*", "self", "community"),
          ("moderation:{allegation_type}", "community", "community"), ("takedown_notice:{basis}", "community", "community"),
          ("ballot:moderator", "community", "community"))       # (family, the surface it is opened on, the scope placed at)
-PLACES = (("self", "self"), ("community", "community"), ("self", "community"))   # (surface, scope) in the grid
+PLACES = (("self", "self"), ("community", "community"), ("self", "community"), (None, "community"))   # (entered_at, scope); None: undeclared
 BREAKS = {  # break -> the property that must catch it
     "draw_all": 1, "drop_exits": 2, "confirm_exit": 3, "confirm_ignores_when": 3, "confirm_none": 3,
-    "widens_from_self": 3, "confirm_ignores_stage": 3,
+    "widens_from_self": 3, "confirm_ignores_stage": 3, "undeclared_as_own": 3,
     "first_held": 4, "ignore_audience": 4, "not_sent_as_value": 5,
     "waiting_as_refused": 6, "waiting_as_done": 6, "waiting_unnamed": 6,
     "progress_unanswered": 7, "progress_after_end": 7, "failed_as_refused": 7, "stop_after_end": 7,
-    "stop_unnamed": 7, "stop_confirmed": 7, "resend_at_answer": 7,
+    "stop_unnamed": 7, "stop_confirmed": 7, "resend_at_answer": 7, "sent_as_received": 7,
 }
 
 
 # ---- the truth each property is held to -----------------------------------------------------------------
-def test_4513(t, scope, prior=None, surface=None, atoms=None):
+def test_4513(t, scope, prior=None, entered_at=None, atoms=None):
     """CC 4.5.13, from the cells it names: confirmed when the rows widen, read from the surface they are entered on,
     or have no way back."""
-    return SC.widens_at(t, scope, prior, surface, atoms) or not t["undo"]["value"]
+    return SC.widens_at(t, scope, prior, entered_at, atoms) or not t["undo"]["value"]
 
 
-def check_items(drawn, family, state, toks, atoms, scope, where, errs, surface=None):
+def check_items(drawn, family, state, toks, atoms, scope, where, errs, entered_at=None):
     """Properties 1 to 3 for the items drawn on one view."""
     admitted = {t["verb"]: t for t in SC.may(family, state, toks, atoms)}
     got = {v: (to, how) for v, to, how, *_ in drawn}
@@ -91,7 +94,7 @@ def check_items(drawn, family, state, toks, atoms, scope, where, errs, surface=N
     for v, (to, how) in got.items():
         t = admitted.get(v)
         if t is None: continue
-        want = "sheet" if test_4513(t, scope, None, surface, atoms) else "one_step"
+        want = "sheet" if test_4513(t, scope, None, entered_at, atoms) else "one_step"
         if v in SC.EXITS and how != "one_step": errs[3].append(f"{where}: the exit {v} is not one step")
         elif how != want: errs[3].append(f"{where}: {v} drawn {how}, CC 4.5.13 gives {want}")
 
@@ -134,10 +137,10 @@ def run_grid(errs, families=None):
                     if door != sorted(t["verb"] for t in SC.may(fam, state, toks)):
                         errs[1].append(f"{fam} {state} {sorted(toks)}: may and the story's door differ")
                 for atoms in stages_of(fam):
-                    for surface, scope in PLACES:
+                    for entered_at, scope in PLACES:
                         n += 1
-                        check_items(SC.draw_items(fam, state, toks, atoms, scope, surface=surface), fam, state, toks, atoms,
-                                    scope, f"{fam} {state} {sorted(toks)} {atoms} {scope} on {surface}", errs, surface)
+                        check_items(SC.draw_items(fam, state, toks, atoms, scope, entered_at=entered_at), fam, state, toks, atoms,
+                                    scope, f"{fam} {state} {sorted(toks)} {atoms} {scope} on {entered_at}", errs, entered_at)
     return n
 
 
@@ -211,10 +214,10 @@ def run_worlds(errs, limit=None, only=None):
                 for f, (name, value, prov) in zip(facts, sorted(o["facts"])):
                     if prov == "not_sent" and f != (name, "not_sent"): errs[5].append(f"{where}: {name} not sent and drawn {f}")
                     if prov != "not_sent" and f != (name, "sent", value): errs[5].append(f"{where}: {name} drawn {f}")
-            for fam, surface, scope, items in slots:
+            for fam, entered_at, scope, items in slots:
                 toks = frozenset({"self", "registered"}) | (SC.standing(viewer, {"signer": None, "subjects": (), "scope": scope,
                                                                                  "room": RT.ROOM}, Q) if scope != "self" else frozenset())
-                check_items(items, fam, "none", toks, {}, scope, where + f" slot {fam} on {surface}", errs, surface)
+                check_items(items, fam, "none", toks, {}, scope, where + f" slot {fam} on {entered_at}", errs, entered_at)
             # 6: what waits
             kept = set(S.by)
             for r in rows:
@@ -244,23 +247,23 @@ def run_worlds(errs, limit=None, only=None):
 
 
 # ---- writes in flight ------------------------------------------------------------------------------------
-FLIGHT_PLACES = (("chat:*", "community", "community"), ("chat:*", "self", "community"))   # (family, surface, scope)
+FLIGHT_PLACES = (("chat:*", "community", "community"), ("chat:*", "self", "community"), ("chat:*", None, "community"))   # (family, entered_at, scope)
 
 
 def flights():
     """Every write in flight at a small bound: a place, an outcome, the node's progress answer or none, rows the node
     already admitted or none, what a Stop leaves, a refusal or none (on done), and the person's input since the press."""
     sends = {"body": "filled", "file": "filled"}
-    for fam, surface, scope in FLIGHT_PLACES:
+    for fam, entered_at, scope in FLIGHT_PLACES:
         for outcome in SC.WRITE_OUTCOMES:
-            for progress in (None, 40):
+            for progress, sent in itertools.product((None, 40), (None, 30)):
                 for admitted in ((), ("r1",)):
                     for on_stop in ("withdraw", "remain"):
                         for refusal in (None, "envelope_too_large"):
                             if refusal and outcome != "done": continue
                             for now in (sends, {"body": "blank", "file": "filled"}):
-                                f = SC.press("w1", fam, "attest", scope, surface, sends)
-                                f.update(outcome=outcome, progress=progress, admitted=admitted, on_stop=on_stop, refusal=refusal)
+                                f = SC.press("w1", fam, "attest", scope, entered_at, sends)
+                                f.update(outcome=outcome, progress=progress, sent=sent, admitted=admitted, on_stop=on_stop, refusal=refusal)
                                 yield f, sends, now
 
 
@@ -270,15 +273,16 @@ def run_flights(errs):
         n += 1
         t = next(x for x in SC.FAM[f["family"]]["transitions"] if x["verb"] == f["verb"])
         drawn = SC.screen([], "A", 0, flights=(f,), inputs=now)[4]
-        where = f"flight {f['family']} {f['scope']} on {f['surface']} {f['outcome']} progress={f['progress']} admitted={f['admitted']} {f['on_stop']} {f['refusal']}"
+        where = f"flight {f['family']} {f['scope']} on {f['entered_at']} {f['outcome']} progress={f['progress']} admitted={f['admitted']} {f['on_stop']} {f['refusal']}"
         if len(drawn) != 1: errs[7].append(f"{where}: drawn {len(drawn)} times"); continue
         _, o, started, sent, prog, stop, result = drawn[0]
         if o != f["outcome"] or o not in SC.WRITE_OUTCOMES: errs[7].append(f"{where}: drawn {o}")
-        if started != ("sheet" if test_4513(t, f["scope"], None, f["surface"]) else "one_step"):
+        if started != ("sheet" if test_4513(t, f["scope"], None, f["entered_at"]) else "one_step"):
             errs[7].append(f"{where}: started {started}, CC 4.5.13 at the press gives otherwise")
         if sent != tuple(sorted(sends.items())): errs[7].append(f"{where}: sends {sent}, not what the press drew")
         if o == "pending":
-            if prog != f["progress"]: errs[7].append(f"{where}: progress {prog}, the node answered {f['progress']}")
+            want = (f["progress"], None if f["sent"] is None else ("sent", f["sent"]))
+            if prog != want: errs[7].append(f"{where}: progress {prog}, the node answered {f['progress']} and this device sent {f['sent']}")
             want = (f["on_stop"], f["admitted"]) if f["admitted"] else ("nothing",)
             if stop != ("stop", "one_step", want): errs[7].append(f"{where}: Stop drawn {stop}")
             if result is not None: errs[7].append(f"{where}: a result while pending")
@@ -287,6 +291,12 @@ def run_flights(errs):
             if prog is not None: errs[7].append(f"{where}: progress after the write ended")
             want = ("no_answer",) if o == "failed" else (("refused", f["refusal"]) if f["refusal"] else ("admitted", f["admitted"]))
             if result != want: errs[7].append(f"{where}: result {result}, the outcome gives {want}")
+    # the same write started again while an earlier start is pending: each start is drawn in its own outcome (L6)
+    sends = {"body": "filled", "file": "filled"}
+    a, b = SC.press("w1", "chat:*", "attest", "community", "community", sends), SC.press("w2", "chat:*", "attest", "community", "community", sends)
+    b.update(outcome="done")
+    if sorted((d[0], d[1]) for d in SC.screen([], "A", 0, flights=(a, b), inputs=sends)[4]) != [("w1", "pending"), ("w2", "done")]:
+        errs[7].append("two starts of one write are not each drawn in their own outcome")
     return n
 
 
