@@ -2570,3 +2570,4 @@ Text questions the models raised, to read and rule:
 - family_placement.tsv: `key:record` and `key:revocation` gain `targeted_family` (a family room's key record is placed in its room, CC 3.1.3). Ruled to Persist; cell not a door check meanwhile.
 - A row first named by a later bundle states `federation` and may be signed before the bundle exists (ruled to Persist); say so beside CC 2.6.1.11.
 - Kernel names a reason `placement_unstated`; not registered. Wire token is `edition2_payload_invalid` detail `cohort_scope`. Awaiting Kernel on where it surfaces.
+- Persist 62.0.3 closes the occurrence producer gap with a planner (drafts per missing device×cohort, withdrawal drafts when a binding leaves a cohort; `self` always). Told Persist: a node's own occurrence is signed at `federation` only where its live owner-binding sits there, otherwise `self`; cohorts come from bindings only; an addressed binding yields an addressed occurrence.
