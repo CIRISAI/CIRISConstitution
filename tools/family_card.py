@@ -37,6 +37,8 @@ def card(fam, fm, tr, rx):
         pol = t["policy"]["value"]; ptxt = pol["policy"] + (" " + ", ".join(f"`{x}`" for x in pol["rows"]) if pol["rows"] else "")
         w = str(t["widens"]["value"]).lower() + (f" ({t['widens']['when']})" if t["widens"].get("when") else "")
         c = str(t["confirm"]["value"]).lower() + (f" ({t['confirm']['when']})" if t["confirm"].get("when") else "")
+        arms = lambda cell: " (" + "; ".join(f"{k}: {str(v).lower()}" for k, v in cell["stages"].items()) + ")" if cell.get("stages") else ""
+        w, c = w + arms(t["widens"]), c + arms(t["confirm"])
         u = (f"{t['undo'].get('via')}" if t["undo"]["value"] else "none")
         out.append(f"| {t['verb']} | {roles.replace('|', chr(92) + '|')} | {ptxt} | {w} | {c} | {u} |")
     cnt = r["count"]

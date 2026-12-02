@@ -3,8 +3,10 @@
 
   story   the 98 (view, standing) pairs of manifests/mesh_story_trace.json: the items drawn are the queue the story
           served, and properties 1 to 3 hold at every step.
-  grid    every family x lifecycle state x standing (no role, each role token alone, every token) x scope
-          (self, community): properties 1 to 3, and `may` equals the door as tools/mesh_story.py runs it.
+  grid    every family x lifecycle state x standing (no role, each role token alone, every token) x the stage
+          its cells answer (none, and each stage a roles, widens or confirm cell names) x where the row is placed
+          and the surface it is entered on (self on self, community on community, community on self):
+          properties 1 to 3, and `may` equals the door as tools/mesh_story.py runs it.
   worlds  generated rows over the kernel at a small bound: a room founded by two duty holders, a third key
           admitted or not and removed or not, one object of one of six families signed by a holder or by the
           third key at self or community scope, a subset of acts on it, a row that waits or not. Four viewers
@@ -14,9 +16,10 @@ The properties:
   1 nothing drawn that the door refuses       every item drawn is a transition the viewer's standing admits
   2 nothing admitted undrawn                  every transition admitted is drawn, or the manifest lists it as not
                                               surfaced with its reason
-  3 a confirm sheet iff confirm               an item shows a sheet exactly when its rows widen at the scope signed
-                                              or have no way back (CC 4.5.13, computed from widens and undo, not
-                                              from the confirm cell), and an exit is always one step
+  3 a confirm sheet iff confirm               an item shows a sheet exactly when its rows widen, read from the
+                                              surface they are entered on, or have no way back (CC 4.5.13,
+                                              computed from widens and undo at the view's stage, not from the
+                                              confirm cell), and an exit is always one step
   4 the view is the rows                      every arrival order draws the same screen, and a row outside the
                                               viewer's audience changes nothing drawn
   5 a fact not sent is never drawn as sent
@@ -48,22 +51,26 @@ STATES = SC.TR["_meta"]["states"]
 VIEWERS = ("A", "B", "C", "X")
 FAMILIES = ("chat:*", "capacity:relay_delivery", "ballot:moderator", "age_self_declared:band:{band}:{version}",
             "accord:invoke:drill:{drill_id}", "census:member:share")
-SLOTS = (("chat:*", "self"), ("moderation:{allegation_type}", "community"), ("takedown_notice:{basis}", "community"),
-         ("ballot:moderator", "community"))
+SLOTS = (("chat:*", "self", "self"), ("chat:*", "community", "community"), ("chat:*", "self", "community"),
+         ("moderation:{allegation_type}", "community", "community"), ("takedown_notice:{basis}", "community", "community"),
+         ("ballot:moderator", "community", "community"))       # (family, the surface it is opened on, the scope placed at)
+PLACES = (("self", "self"), ("community", "community"), ("self", "community"))   # (surface, scope) in the grid
 BREAKS = {  # break -> the property that must catch it
     "draw_all": 1, "drop_exits": 2, "confirm_exit": 3, "confirm_ignores_when": 3, "confirm_none": 3,
+    "widens_from_self": 3, "confirm_ignores_stage": 3,
     "first_held": 4, "ignore_audience": 4, "not_sent_as_value": 5,
     "waiting_as_refused": 6, "waiting_as_done": 6, "waiting_unnamed": 6,
 }
 
 
 # ---- the truth each property is held to -----------------------------------------------------------------
-def test_4513(t, scope, prior=None):
-    """CC 4.5.13, from the cells it names: confirmed when the rows widen at the scope signed, or have no way back."""
-    return SC.widens_at(t, scope, prior) or not t["undo"]["value"]
+def test_4513(t, scope, prior=None, surface=None, atoms=None):
+    """CC 4.5.13, from the cells it names: confirmed when the rows widen, read from the surface they are entered on,
+    or have no way back."""
+    return SC.widens_at(t, scope, prior, surface, atoms) or not t["undo"]["value"]
 
 
-def check_items(drawn, family, state, toks, atoms, scope, where, errs):
+def check_items(drawn, family, state, toks, atoms, scope, where, errs, surface=None):
     """Properties 1 to 3 for the items drawn on one view."""
     admitted = {t["verb"]: t for t in SC.may(family, state, toks, atoms)}
     got = {v: (to, how) for v, to, how, *_ in drawn}
@@ -75,7 +82,7 @@ def check_items(drawn, family, state, toks, atoms, scope, where, errs):
     for v, (to, how) in got.items():
         t = admitted.get(v)
         if t is None: continue
-        want = "sheet" if test_4513(t, scope) else "one_step"
+        want = "sheet" if test_4513(t, scope, None, surface, atoms) else "one_step"
         if v in SC.EXITS and how != "one_step": errs[3].append(f"{where}: the exit {v} is not one step")
         elif how != want: errs[3].append(f"{where}: {v} drawn {how}, CC 4.5.13 gives {want}")
 
@@ -98,6 +105,15 @@ def run_story(errs):
 
 
 # ---- the grid -------------------------------------------------------------------------------------------
+def stages_of(fam):
+    """The stages a family's cells answer: none, and each stage a roles, widens or confirm cell names."""
+    out = set()
+    for t in SC.FAM[fam]["transitions"]:
+        for c in ("roles", "widens", "confirm"):
+            out.update((t[c].get("stages") or {}).keys())
+    return [{}] + [{"stage": x} for x in sorted(out)]
+
+
 def run_grid(errs, families=None):
     standings = [frozenset()] + [frozenset([t]) for t in TOKENS] + [frozenset(TOKENS)]
     n = 0
@@ -108,10 +124,11 @@ def run_grid(errs, families=None):
                     door = sorted(t["verb"] for t in STORY.enabled(fam, state, list(toks)))
                     if door != sorted(t["verb"] for t in SC.may(fam, state, toks)):
                         errs[1].append(f"{fam} {state} {sorted(toks)}: may and the story's door differ")
-                for scope in ("self", "community"):
-                    n += 1
-                    check_items(SC.draw_items(fam, state, toks, {}, scope), fam, state, toks, {}, scope,
-                                f"{fam} {state} {sorted(toks)} {scope}", errs)
+                for atoms in stages_of(fam):
+                    for surface, scope in PLACES:
+                        n += 1
+                        check_items(SC.draw_items(fam, state, toks, atoms, scope, surface=surface), fam, state, toks, atoms,
+                                    scope, f"{fam} {state} {sorted(toks)} {atoms} {scope} on {surface}", errs, surface)
     return n
 
 
@@ -185,10 +202,10 @@ def run_worlds(errs, limit=None, only=None):
                 for f, (name, value, prov) in zip(facts, sorted(o["facts"])):
                     if prov == "not_sent" and f != (name, "not_sent"): errs[5].append(f"{where}: {name} not sent and drawn {f}")
                     if prov != "not_sent" and f != (name, "sent", value): errs[5].append(f"{where}: {name} drawn {f}")
-            for fam, scope, items in slots:
+            for fam, surface, scope, items in slots:
                 toks = frozenset({"self", "registered"}) | (SC.standing(viewer, {"signer": None, "subjects": (), "scope": scope,
                                                                                  "room": RT.ROOM}, Q) if scope != "self" else frozenset())
-                check_items(items, fam, "none", toks, {}, scope, where + f" slot {fam}", errs)
+                check_items(items, fam, "none", toks, {}, scope, where + f" slot {fam} on {surface}", errs, surface)
             # 6: what waits
             kept = set(S.by)
             for r in rows:
@@ -266,7 +283,7 @@ def main():
 
 
 BREAK_WORLDS = 120
-SC.FAMILIES_FOR_BREAKS = FAMILIES + tuple(f for f, _ in SLOTS)
+SC.FAMILIES_FOR_BREAKS = FAMILIES + tuple(dict.fromkeys(f for f, *_ in SLOTS)) + ("membership:{stage}",)
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -29,14 +29,15 @@ key. `now` is read only against a row's own stated end, which draws an admitted 
 |---|---|---|
 | 1 | nothing drawn that the door refuses | `draw_all` |
 | 2 | nothing admitted undrawn, unless the manifest lists it as not surfaced with its reason | `drop_exits` |
-| 3 | a ConfirmSheet exactly when the rows widen at the scope signed or have no way back, computed from the widens and undo cells and not from the confirm cell; an exit is always one step | `confirm_exit`, `confirm_ignores_when`, `confirm_none` |
+| 3 | a ConfirmSheet exactly when the rows widen, read from the surface they are entered on, or have no way back, computed from the widens and undo cells at the view's stage and not from the confirm cell; an exit is always one step | `confirm_exit`, `confirm_ignores_when`, `confirm_none`, `widens_from_self`, `confirm_ignores_stage` |
 | 4 | the view is the rows: every arrival order draws the same screen, a row outside the viewer's audience changes nothing drawn, and now moves only a lapsed state | `first_held`, `ignore_audience` |
 | 5 | a fact not sent is never drawn as sent | `not_sent_as_value` |
 | 6 | waiting is drawn as waiting, with what it waits on, never as refused and never as done | `waiting_as_refused`, `waiting_as_done`, `waiting_unnamed` |
 
 They run over three sets of worlds. **story**: the (view, standing) pairs of `manifests/mesh_story_trace.json`,
 where the items drawn must equal the queue the story served. **grid**: every family, lifecycle state, standing
-(no role, each role token alone, every token) and scope (self, community), where `may` must also equal the door
+(no role, each role token alone, every token), stage (none, and each stage a roles, widens or confirm cell names) and
+place (a row at self entered on self, at community on community, at community on self), where `may` must also equal the door
 as `tools/mesh_story.py` runs it. **worlds**: generated rows at a small bound, a room founded by two duty holders,
 a third key admitted or not and removed or not, one object of one of six families at self or community scope, a
 subset of acts on it, and a row that waits or not, seen by the two holders, the third key and a stranger.

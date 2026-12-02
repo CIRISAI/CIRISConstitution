@@ -7,8 +7,8 @@ of those is either closed inside the file or is another manifest's vocabulary. T
   1. the circles of `context` are not the scopes of manifests/view.cddl and the circles of
      manifests/choice_item.cddl;
   2. `write_verbs` is not the set of verbs manifests/transitions.json carries;
-  3. the `confirm` cell of manifests/transitions.json is not one value for each family and verb,
-     so that a card's copy could not be checked by lookup (L6);
+  3. the `confirm` cell of manifests/transitions.json is not one value for each family, verb and
+     stage, or its `when` is not one L6 reads, so that a card's copy could not be checked by lookup (L6);
   4. a tag prefix has two owners, among primitives and the shell (L1);
   5. a state names a read outcome the file does not list, or a primitive a law it does not state;
   6. `@states` is a slot of a primitive that is bound to no read;
@@ -45,7 +45,12 @@ def main():
     for r in rows:
         for t in r["transitions"]:
             verbs.add(t["verb"])
-            cell.setdefault((r["family"], t["verb"]), set()).add(t["confirm"]["value"])
+            c = t["confirm"]
+            cell.setdefault((r["family"], t["verb"], ""), set()).add((c["value"], c.get("when")))
+            for stg, v in (c.get("stages") or {}).items():
+                cell.setdefault((r["family"], t["verb"], stg), set()).add((v, None))
+            if c.get("when") not in (None, "always", "if_widens"):
+                errs.append(f"confirm of {r['family']} {t['verb']} has a `when` L6 does not read: {c['when']}")
     if sorted(verbs) != sorted(ui["write_verbs"]):
         errs.append(f"write_verbs {sorted(ui['write_verbs'])} is not the transitions' verbs {sorted(verbs)}")
     item_verbs = enum_after(item, "verb")
@@ -53,7 +58,7 @@ def main():
         errs.append(f"choice_item.cddl write.verb {sorted(item_verbs)} is not the transitions' verbs {sorted(verbs)}")
     for pair, vals in sorted(cell.items()):
         if len(vals) != 1:
-            errs.append(f"confirm is not one value for {pair[0]} {pair[1]}")
+            errs.append(f"confirm is not one value for {pair[0]} {pair[1]}" + (f" at {pair[2]}" if pair[2] else ""))
 
     owner = {p: "the shell" for p in ui["shell_prefixes"]}
     for name, prim in ui["primitives"].items():
@@ -106,7 +111,8 @@ def main():
 
     print(f"ui primitives: CSD/5 draft {ui['_meta']['draft']}: {len(ui['primitives'])} primitives, "
           f"{len(owner)} prefixes each with one owner, {len(ui['states'])} states, {len(ui['laws'])} laws, "
-          f"{cited} citations resolve, confirm is one value on each of {len(cell)} family-verb pairs")
+          f"{cited} citations resolve, confirm is one value on each of {sum(not k[2] for k in cell)} family-verb pairs "
+          f"and {sum(bool(k[2]) for k in cell)} stage arms")
     if errs:
         print("ui primitives: FAIL"); [print("  " + e) for e in errs]
         return 1
