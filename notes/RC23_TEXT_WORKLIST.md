@@ -2620,3 +2620,10 @@ Text questions the models raised, to read and rule:
 ## Holon claim placement (2026-12-02, awaiting Eric's approval)
 
 - CC 3.1.11 pins `holon:claim` to `federation`. Proposed: a claim MAY be placed at any `cohort_scope` its signer chooses, blobs held for that scope; a claim at a narrower scope is no evidence to a reader outside it; placement cell changes from `commons`. Then a declaration meets a room's report, review and consent gate where it is placed in one. Check the licence gate against the family when writing it. Tell Holon the tag; its draft draft-moore-ciris-holon-decl updates its paragraph and reference.
+
+## Readings of 2026-12-02 (later), for the tag after pre12
+
+- CC 3.1.3.3 Receive: a sender's receipt not yet held, the sender in the file row's audience, is a wait (`sender_receipt_pending`, to register); the bytes are not held while it waits. `sender_no_receipt` stays a refusal where the sender is outside the audience or its receipt is ended.
+- CC 4.5.13 moderation fallback: state that the three outcomes come from the count and never from the landing's state name; an against-carried `refused` writes no tombstone; a contested window changes nothing (no gate, no tombstone). The recount is CC 3.3.6.4's, over the landing's past and what is concurrent.
+- CC 4.5.13: the confirm test for a withdraw keys on the signer's own copy; a withdraw is one step where the signer's node keeps it.
+- CC 5.4.6: add by bare fedID reaches announced nodes only; no store-and-forward for an unannounced identity (already the text; no change, record the reading).
