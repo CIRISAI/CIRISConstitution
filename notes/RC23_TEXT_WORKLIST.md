@@ -2605,3 +2605,4 @@ Text questions the models raised, to read and rule:
 - Call groups: Adds spend room-scope KeyPackages; `refs.head` is the room's roster head; record the call id encoding (32 bytes, hex in the public-room body).
 - Removal window: the previous epoch's key is allowed for T from the removal's first-held instant, then refused until a standing Commit realises it.
 - Part 8 open-items list: remove the Welcome line and the KEM-revision line, both closed by the text.
+- KeyPackage door (CC 5.1): the store holds no MLS parser, so at the roll the inner signature and the vouch match are checked at Add by the node that parses MLS. Record as a departure with its reason; choose a host callback at admission or move the sentence to the Add path. A package failing the check is never spent and is passed over for the last-resort rule.
