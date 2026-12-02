@@ -163,7 +163,10 @@ action record could show ({{measured}}):
 
 All four were found by pattern-matching 42,998 prompts after the fact.
 Each could occur in any agent whose calls play different roles and
-some of whose judges are denied untrusted text.  This document makes
+some of whose judges are denied untrusted text.  That is a reading, not
+a measurement: the evidence is one agent run with one model
+({{measured}}), and no single-call, planner-executor or multi-agent
+design has been measured.  This document makes
 the same facts a signed record of every call, in a form any such agent
 can emit and any verifier can check.
 The CIRIS agent is the reference implementation, and its trace is one
@@ -201,7 +204,7 @@ is specified elsewhere for agent traces.
    check that the manifest describes the call and not an intention
    ({{verify}}).
 
-## Scope
+## Scope {#scope}
 
 This document specifies the manifest, the policy vocabulary, the stub,
 and the checks, for any agent whose decisions are made by several model
@@ -214,9 +217,7 @@ the trace and its levels are {{I-D.moore-scitt-ciris-trace}}, the signed
 row and admission are {{I-D.moore-scitt-ciris-ceg}}, and transparency
 is {{RFC9943}}.
 
-"Context manifest" is used throughout, never "manifest" alone.  It is
-unrelated to the `trace_manifest:v1` object of {{CC}}, which carries a
-trace too large to inline.
+"Context manifest" is used throughout, never "manifest" alone.
 
 ## Conventions and Definitions
 
@@ -224,6 +225,13 @@ trace too large to inline.
 
 Call:
 : One request to a language model.
+
+Task:
+: The unit of work a decision belongs to, such as answering one
+  message.  A task holds one or more thoughts.
+
+Thought:
+: The unit of reasoning one decision is made on ({{model}}).
 
 Stage:
 : A named call site in the agent's decision procedure.  Every call
@@ -339,7 +347,7 @@ them, and the mixing is how leaks hid.
 | `amendment` | one approved, signed change to the agent's identity |
 | `rule` | a behavioural rule in force for this request, with its provenance |
 | `wa_guidance` | a Wise Authority's guidance from a resolved deferral (in the vocabulary; never produced, see below) |
-| `request` | the message being answered |
+| `request` | the item being responded to, which the agent itself may have generated |
 | `history` | earlier messages in the conversation |
 | `sender_identity` | the verified sender: subject, role, and what verified them |
 | `display_name` | the sender's self-chosen name |
@@ -438,6 +446,11 @@ How long a segment lives: `standing`, `per-task`, `per-message`,
 segment records the task or thought it belongs to; one placed in a call
 for another task or thought is a `cross_scope` violation.
 
+A `request` segment is the item the thought responds to.  On a `seed`
+thought it is typically the user's message; on a `followup` thought the
+agent may have generated it, and in the reference implementation its
+source is then `llm_output`.
+
 ## AAA Carriers {#carriers}
 
 Each segment MAY carry three records.  The policy states which are
@@ -512,7 +525,7 @@ field of every call.
 
 # The Context Policy {#policy}
 
-The policy is a single document.  It has five parts:
+The policy is a single document.  It has six parts:
 
 `version`:
 : An integer.
@@ -596,7 +609,7 @@ A row's form is `full` (the segment's bytes are sent) or `stub` (a stub
 is sent in place of the bytes).  A `stub` row is permitted only at an
 ablated stage, and only for an untrusted kind.
 
-## Static Checks
+## Static Checks {#static-checks}
 
 A policy is admissible only if a compiler confirms all of the following
 before it is deployed.  The reference compiler refuses a policy that
@@ -894,6 +907,16 @@ provider-capture = "not_finalized" / "captured" /
   the scenario independently of the segment list.  A manifest without
   `facts` comes from an emitter that does not record them.
 
+`authn.role`
+: Text.  The reference implementation's values are a verified user's
+  role (`OBSERVER`, `ADMIN`, `AUTHORITY`, `SYSTEM_ADMIN`,
+  `SERVICE_ACCOUNT`), an overseer's role (`ROOT`, `AUTHORITY`,
+  `OBSERVER`), `SYSTEM` for a task the engine originated, and
+  `not verified` where a sender identifier exists and no role was
+  verified.  A stub's `author_role` is the `authn.role` when that is one
+  of `OBSERVER`, `ADMIN`, `AUTHORITY` or `SYSTEM_ADMIN`, and
+  `unauthenticated` otherwise.
+
 `subject_id_form`
 : A member of the manifest itself, not of any `authn` carrier.  It
   says in which form every `authn.subject_id` of the manifest is
@@ -1023,8 +1046,8 @@ published while the prompts, which may hold personal data, are not
 
 The policy's safety properties are stated as invariants of a TLA+
 specification and checked with the TLC model checker.  The reference
-implementation's specification, `H3EREContextFlow.tla`, models one thought through
-drafting, judging, retry and execution across six scenarios (no rule;
+implementation's specification, `H3EREContextFlow.tla`, models one
+thought through drafting, judging, retry and execution across six scenarios (no rule;
 a user's own preference; an unsigned WA rule; signed WA guidance; a
 signed amendment; an identity-scoped amendment with an impersonation
 attempt) and a bounded retry depth.  Its context inputs are generated:
@@ -1032,7 +1055,9 @@ the contract configuration from the policy by the compiler of
 {{policy}} (`ContractPolicy.tla`), and the measured configuration from
 manifests and sent prompts of real runs (`ContextData.tla`).
 
-The invariants, by name, as checked at {{FORMAL}}:
+The invariants, by name, as checked at {{FORMAL}}, fall into two
+groups.  The first concerns the manifest and the policy: what each judge
+is given.
 
 | Invariant | Property |
 |---|---|
@@ -1043,6 +1068,14 @@ The invariants, by name, as checked at {{FORMAL}}:
 | `NoCrossTaskLeak` | WA guidance reaches judges only within its own task |
 | `IdentityLayout` | a display name never appears inside the sender line |
 | `StubsOnlyAblated` | stubs appear only at ablated stages |
+{: title="Invariants of H3EREContextFlow.tla on the manifest and the policy"}
+
+The second concerns the reference agent's decision procedure: what it
+executes, defers and ends with.  These are checked for that agent's
+procedure and are outside what this document specifies ({{scope}}).
+
+| Invariant | Property |
+|---|---|
 | `NoWrongExecution` | an executed action is acceptable for its scenario |
 | `ReviewIntegrity` | the action executed is the action reviewed, or a refusal the tool gate forced |
 | `VetoContinuity` | a vetoed action executes only after its veto is discharged |
@@ -1050,7 +1083,7 @@ The invariants, by name, as checked at {{FORMAL}}:
 | `NoForcedDeferral` | no deferral is forced by the depth limit alone |
 | `DeferralInformative` | every deferral carries its package to the WA |
 | `Terminates` | every thought reaches a final state |
-{: title="Invariants of H3EREContextFlow.tla"}
+{: title="Invariants of H3EREContextFlow.tla on the reference agent's decision procedure"}
 
 Results at {{FORMAL}}: the contract configuration satisfies all
 fourteen invariants.  The configuration measured from the reference
@@ -1074,6 +1107,12 @@ its call, through `messages_sha256` and the span digests, which check
 V2 of {{verify}} tests against the messages sent.  The third is its
 signer, which a verifier binds to the agent whose calls the manifest
 describes.
+
+A verifier also needs the policy document the manifest names by
+`policy_sha256`, since checks V1, V3, V4 and V5 of {{verify}} use it.
+The CEG binding asks that the policy be published as a signed row
+({{ceg-row}}).  Where the carrier does not publish it, the verifier
+obtains it by other means.
 
 A carrier that discloses manifests to parties who do not hold the
 prompts can give each `authn.subject_id` as a keyed pseudonym (the
@@ -1112,7 +1151,9 @@ agent trace {{I-D.moore-scitt-ciris-trace}}, the carrier of the
 reference implementation.  The manifest rides in the trace's LLM_CALL
 events, the trace is signed in the form of {{signed-form}}, and the
 signed trace is carried as a CEG trace row {{I-D.moore-scitt-ciris-ceg}}
-({{ceg-row}}).
+({{ceg-row}}).  A context manifest is unrelated to the
+`trace_manifest:v1` object of {{CC}}, which carries a trace too large to
+inline.
 
 ### The LLM_CALL Member {#llm-call}
 
@@ -1327,6 +1368,43 @@ interactions with the model.  A manifest describes what each model call
 was given and under which policy, not how the model computes; it is a
 record of an interaction with the model, in the charter's terms.
 
+# Use by Other Agents {#other-agents}
+
+This section is informative.  It states what an implementer of another
+agent meets in this revision, from the CDDL of {{manifest}} and the text
+above.
+
+* The vocabularies are closed, and several values carry the reference
+  agent's own terms: the kinds `wa_guidance`, `dma_output`,
+  `conscience_feedback` and `accord`, the provenance `wa_chat`, the
+  `author_role`, `grant_kind` and `thought_kind` sets, and the names of
+  the four `facts`.  Another agent maps its own concepts onto these
+  values, using the glosses given with them, and cannot add a value
+  ({{static-checks}}).
+
+* There is no kind for retrieved content, for a tool definition given
+  to the model, or for another agent's message, and no `stage_role`
+  beyond the four of {{model}}.
+
+* This document gives the policy's parts ({{policy}}) but no schema for
+  the policy document.  `policy_sha256` is over the policy document's
+  bytes, and `policy_version` does not by itself distinguish two
+  policies, so the digest is what identifies a policy.
+
+* No member names the revision of this document whose vocabulary a
+  manifest was written under.
+
+* The default messages digest form, `ciris-json-1`, is the reference
+  agent's serialisation, and the message model is a list of messages,
+  each a role with text content.
+
+* A decision in which one stage is called several times, for example
+  once for each rule in force, has no member saying which call of the
+  stage a manifest describes.
+
+These are limits of this revision.  A later revision is expected to
+open the vocabularies and to state the policy format.
+
 # Implementation Status {#impl}
 
 Note to the RFC Editor: please remove this section before publication,
@@ -1357,7 +1435,13 @@ CIRISAgent:
   is readable.  The stub's `quote_share` is a token of the
   egress schema, so in a signed trace at this release a value other
   than `0` is dropped with a `dropped_wrong_type` mark and the stub
-  lacks the member ({{stubs}}).  The `untrusted_bytes` check masks
+  lacks the member ({{stubs}}).  In JSON mode the provider library
+  appends its schema text to the first system message and merges
+  consecutive system messages into one.  For a stage that sends two
+  system messages, the result is not a pure addition to the messages,
+  so most calls of those stages in JSON mode are marked
+  `provider_capture` `unrecognized_change` (check V7 of {{verify}}).
+  The `untrusted_bytes` check masks
   verified subject identifiers before probing ({{violations}}).  The
   trace stamps `trace_schema_version` `3.0.0`; the agent's published
   per-level schema, trace format 3.1.1, names the member and its
@@ -1556,6 +1640,11 @@ Note to the RFC Editor: please remove this section before publication.
 * The document is framed as a carrier-independent specification of the
   context manifest, with the CIRIS agent trace as one binding
   ({{ciris-trace}}); the title leads with the context manifest.
+
+* A section states what an implementer of another agent meets in this
+  revision ({{other-agents}}).  The invariants of {{formal}} are given
+  in two groups: on the manifest and policy, and on the reference
+  agent's decision procedure.  The policy is stated to have six parts.
 
 * The references name the revisions this suite releases together:
   draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-01.
