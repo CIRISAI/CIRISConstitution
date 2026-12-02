@@ -190,6 +190,18 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 | placement | `census:share:{class}`, `census:member:share` |
 | subject_rule | `census:share:{class}`, `census:member:share` |
 
+## An owner-binding may be addressed to one contact
+
+**When.** The binding states self and names one contact in its recipient field.
+
+**Why.** An owner may show one contact which nodes it answers for without placing the binding in any cohort. The row is then held by the signer's own self and that contact alone.
+
+**Text.** CC 3.1.1: "An owner-binding addressed to one contact is placed as an addressed row"
+
+| column | families |
+|---|---|
+| placement | `ownership:{relation}:{target_kind}:{version}` |
+
 ## A federation count is published to everyone
 
 **When.** The row is a counter's partial sum for a federation class, or the total made from the two partial sums.

@@ -122,6 +122,7 @@ OBJECTS = [
     ("room_binding", "The binding of a voice to its person, and what a wrap to a room key seals"),
     ("mls_group", "A room's MLS group ids: what each is derived from"),
     ("group_id", "The id of a group: what its first version derives it from"),
+    ("chunk_manifest", "The manifest of a chunked file: a JSON blob named by its digest, at version 1 and at version 4"),
     ("disclosure", "A disclosure of a blinded member"),
     ("logical", "Logical names with no member of their own"),
 ]
@@ -520,7 +521,35 @@ def leaf_and_group_samples():
             ("a chat group id over a room string", cde(["CEG-mls-group/2", "chat:room:v1:abc"]))]), "chat group id input"),
         ("mls-call-group-id-input", (cde(["CEG-mls-call-group/2", gref(5), bytes(32)]), [
             ("a call group id with no call", cde(["CEG-mls-call-group/2", gref(5)])),
+            ("a call id of 31 bytes", cde(["CEG-mls-call-group/2", gref(5), bytes(31)])),
+            ("a call id as its hex text", cde(["CEG-mls-call-group/2", gref(5), "00" * 32])),
             ("a call group id under the chat label", cde(["CEG-mls-group/2", gref(5), bytes(32)]))]), "call group id input"),
+    ] + chunk_manifest_samples()
+
+
+def chunk_manifest_samples():
+    """[(root, (valid, broken), what)]: the manifest of a chunked file (CC 3.1.3.4), versions 1 and 4. The manifest is
+    JSON; its rules are checked here over the same data model in CBOR, which the schema reads alike."""
+    sha = lambda n: format(n, "02x") * 32
+    v1 = {"chunks": [{"sha": sha(1), "size": 524288}, {"sha": sha(2), "size": 100}], "total_size": 524388, "v": 1}
+    c4 = [{"epoch": 0, "seq": 0, "sha": sha(1), "size": 524316}, {"epoch": 0, "seq": 1, "sha": sha(2), "size": 128}]
+    v4 = {"chunk_keys": "stream_epoch", "chunk_tier": "community_dek", "chunks": c4,
+          "stream_id": "file-" + "ab" * 32, "total_size": 524444, "v": 4}
+    return [
+        ("chunk-manifest", (cde(v1), [
+            ("a version 1 manifest with no chunks", cde(dict(v1, chunks=[]))),
+            ("a chunk address in upper-case hex", cde(dict(v1, chunks=[{"sha": "AB" * 32, "size": 1}]))),
+            ("a chunk address of 31 bytes", cde(dict(v1, chunks=[{"sha": "ab" * 31, "size": 1}]))),
+            ("a version 1 manifest that names its stream", cde(dict(v1, stream_id="file-" + "ab" * 32))),
+            ("a version 1 chunk that carries a seq", cde(dict(v1, chunks=[{"seq": 0, "sha": sha(1), "size": 1}]))),
+            ("a manifest of version 2", cde(dict(v1, v=2)))]), "chunk manifest of version 1"),
+        ("chunk-manifest", (cde(v4), [
+            ("a version 4 manifest with no chunk_keys", cde(_without(v4, "chunk_keys"))),
+            ("a version 4 manifest naming no stream", cde(_without(v4, "stream_id"))),
+            ("a stream id in its av- form", cde(dict(v4, stream_id="av-" + "ab" * 32))),
+            ("a version 4 chunk with no epoch", cde(dict(v4, chunks=[{"seq": 0, "sha": sha(1), "size": 1}]))),
+            ("a version 4 chunk with no seq", cde(dict(v4, chunks=[{"epoch": 0, "sha": sha(1), "size": 1}]))),
+            ("a tier outside the three", cde(dict(v4, chunk_tier="community")))]), "chunk manifest of version 4"),
     ]
 
 
@@ -772,7 +801,7 @@ def family_payloads():
             "refs": {"also": {"ack": sorted([_ref(21), _ref(22)], key=cde)}}, "asserted_at": t}),
         "objection-vote": ("objection:.state", {
             "author": iref(1), "dimension": "objection:raised:v1", "cohort": "self", "cohort_key_id": "fed-1",
-            "grounds": "sample", "refs": {"answers": _ref(23)}, "asserted_at": t}),
+            "cohort_scope": "self", "grounds": "sample", "refs": {"answers": _ref(23)}, "asserted_at": t}),
         "window-step": ("window:.state", {
             "author": iref(1), "dimension": "window:held:v1", "refs": {"target": _ref(27)}, "asserted_at": t}),
         "mesh-config-row": ("mesh_config:.key", {
@@ -785,7 +814,7 @@ def family_payloads():
             "cohort_scope": "self", "asserted_at": t}),
         "leaf-vouch": ("mls:leaf_vouch", {
             "author": iref(1), "dimension": "mls:leaf_vouch:v1", "suite": 77, "leaves": [Tag(60, bytes([i]) * 32) for i in range(8)],
-            "valid_from": t, "valid_until": t + LEAF_VOUCH_MAX_MS, "asserted_at": t}),
+            "cohort_scope": "self", "valid_from": t, "valid_until": t + LEAF_VOUCH_MAX_MS, "asserted_at": t}),
         "mls-key-package": ("mls:key_package", {
             "author": iref(1), "dimension": "mls:key_package:v1", "message": bytes([0, 1, 0, 5]) + bytes(60),
             "cohort_scope": "community", "community_id": gref(5), "asserted_at": t}),
@@ -907,6 +936,8 @@ def family_payload_samples():
             ("a resignation with no cohort_scope", D("membership-resignation", "cohort_scope")),
             ("a resignation from a group of another kind", W("membership-resignation", group_kind="room")),
             ("a reason in free text", W("membership-resignation", reason="moving"))]),
+        ("occurrence-revocation", "identity:occurrence_revocation payload addressed to one contact", W("occurrence-revocation", for_key_id=iref(6)), [
+            ("a contact named by a bare key", W("occurrence-revocation", for_key_id=bytes(32)))]),
         ("occurrence-revocation", "identity:occurrence_revocation payload", cde(P["occurrence-revocation"]), [
             ("a revocation with no occurrence_key_id", D("occurrence-revocation", "occurrence_key_id")),
             ("an effective_at as text", W("occurrence-revocation", effective_at="2026-11-14T00:00:00Z")),
@@ -953,6 +984,8 @@ def family_payload_samples():
             ("a wrap under an unnamed X-Wing string", W("key-grant", wrap_algorithm="xwing_aes256_gcm"))]),
         ("identity-occurrence", "a seat's binding as an identity:occurrence", binding_samples()[0], [
             ("a seat binding without refs.head", cde(_seat_binding_without_head()))]),
+        ("identity-occurrence", "identity:occurrence payload addressed to one contact", W("identity-occurrence", for_key_id=iref(6)), [
+            ("a contact named by a bare key", W("identity-occurrence", for_key_id=bytes(32)))]),
         ("identity-occurrence", "identity:occurrence payload", cde(P["identity-occurrence"]), [
             ("an occurrence of an unlisted device class", W("identity-occurrence", device_class="tablet")),
             ("an ML-KEM-768 key of 1183 bytes", W("identity-occurrence", encryption_pubkeys={"x25519": bytes(32), "ml_kem_768": bytes(1183)})),
@@ -1036,6 +1069,9 @@ def family_payload_samples():
             ("a receipt with no dimension", D("act-ack", "dimension")),
             ("acts as one bare reference", W("act-ack", refs={"also": {"ack": _ref(21)}})),
             ("an empty set of acts", W("act-ack", refs={"also": {"ack": []}}))]),
+        ("owner-binding", "ownership:responsible_party:node payload addressed to one contact", W("owner-binding", for_key_id=iref(6)), [
+            ("a contact named by a bare key", W("owner-binding", for_key_id=bytes(32))),
+            ("two contacts", W("owner-binding", for_key_id=[iref(6), iref(7)]))]),
         ("owner-binding", "ownership:responsible_party:node payload", cde(P["owner-binding"]), [
             ("a binding with no author", D("owner-binding", "author")),
             ("a binding with no purpose", D("owner-binding", "delegation_purpose")),
@@ -1092,8 +1128,10 @@ def family_payload_samples():
             ("a leaf entry in the clear", W("leaf-vouch", leaves=[[bytes(32), gref(5), 77]])),
             ("a bare digest for an entry", W("leaf-vouch", leaves=[bytes(32)]))]),
         ("leaf-vouch", "mls:leaf_vouch payload of a room key's vouch, one entry",
-         W("leaf-vouch", leaves=[Tag(60, bytes(32))], refs={"also": {"voice": [_ref(30)]}}), [
-            ("a digest of 31 bytes", W("leaf-vouch", leaves=[Tag(60, bytes(31))]))]),
+         W("leaf-vouch", leaves=[Tag(60, bytes(32))], cohort_scope="community", community_id=gref(5), refs={"also": {"voice": [_ref(30)]}}), [
+            ("a digest of 31 bytes", W("leaf-vouch", leaves=[Tag(60, bytes(31))])),
+            ("a vouch placed at no scope", D("leaf-vouch", "cohort_scope")),
+            ("a vouch placed at a scope outside the seven", W("leaf-vouch", cohort_scope="room"))]),
         ("leaf-vouch", "mls:leaf_vouch payload of thirty-two entries",
          W("leaf-vouch", leaves=[Tag(60, bytes([i]) * 32) for i in range(32)]), []),
         ("mls-key-package", "mls:key_package payload", cde(P["mls-key-package"]), [
@@ -1101,12 +1139,20 @@ def family_payload_samples():
             ("a KeyPackage row carrying no message", D("mls-key-package", "message")),
             ("a KeyPackage as text", W("mls-key-package", message="AAEABQ==")),
             ("a KeyPackage row placed at no scope", D("mls-key-package", "cohort_scope"))]),
+        ("mls-key-package", "mls:key_package payload of a joiner outside a private room, with its static X-Wing key",
+         W("mls-key-package", kem_xwing_pubkey=bytes([7]) * 1216), [
+            ("a static key of 1215 bytes", W("mls-key-package", kem_xwing_pubkey=bytes([7]) * 1215)),
+            ("a static key as the content pair", W("mls-key-package", kem_xwing_pubkey={"x25519": bytes(32), "ml_kem_768": bytes(1184)}))]),
         ("mls-commit", "mls:commit payload", cde(P["mls-commit"]), [
             ("a Commit with no author", D("mls-commit", "author")),
             ("a Commit carrying no message", D("mls-commit", "message")),
             ("a Commit naming no row", D("mls-commit", "refs")),
             ("a Commit placed at no scope", D("mls-commit", "cohort_scope")),
             ("a predecessor named as a sequence", W("mls-commit", refs=dict(P["mls-commit"]["refs"], prev=[_ref(33)])))]),
+        ("mls-commit", "mls:commit payload of a Commit that names its group",
+         W("mls-commit", group=bytes([3]) * 32), [
+            ("a group id of 31 bytes", W("mls-commit", group=bytes([3]) * 31)),
+            ("a group id as a group reference", W("mls-commit", group=gref(5)))]),
         ("mls-commit", "mls:commit payload of a Commit that names two branches",
          W("mls-commit", refs=dict(P["mls-commit"]["refs"], further_prev=[_ref(36)])), [
             ("a further branch as one bare reference", W("mls-commit", refs=dict(P["mls-commit"]["refs"], further_prev=_ref(36))))]),
@@ -1121,9 +1167,11 @@ def family_payload_samples():
             ("a message with no form", cde({Simple(59): [bytes(32)]}))]),
         ("chat-body-reaction", "a public room's reaction", cde({"t": "reaction", "emoji": "x"}), [
             ("a reaction as bytes", cde({"t": "reaction", "emoji": b"x"}))]),
-        ("chat-body-call", "a public room's call", cde({"t": "call", "call_id": "c-1", "video": True, "alert": False}), [
+        ("chat-body-call", "a public room's call", cde({"t": "call", "call_id": "0c" * 32, "video": True, "alert": False}), [
             ("a call with no id", cde({"t": "call", "video": True, "alert": False})),
-            ("video as text", cde({"t": "call", "call_id": "c-1", "video": "yes", "alert": False}))]),
+            ("a call id that is not 64 hex digits", cde({"t": "call", "call_id": "c-1", "video": True, "alert": False})),
+            ("a call id as bytes", cde({"t": "call", "call_id": bytes(32), "video": True, "alert": False})),
+            ("video as text", cde({"t": "call", "call_id": "0c" * 32, "video": "yes", "alert": False}))]),
         ("location-proof", "location_proof payload", cde(P["location-proof"]), [
             ("a proof with no author", D("location-proof", "author")),
             ("a cell id of 16 characters", W("location-proof", cell_id="0872830828ffffff")),
@@ -1142,6 +1190,7 @@ def family_payload_samples():
             ("a vote with no cohort", D("objection-vote", "cohort")),
             ("a vote with no cohort_key_id", D("objection-vote", "cohort_key_id")),
             ("a vote with no refs", D("objection-vote", "refs")),
+            ("a vote placed at no scope", D("objection-vote", "cohort_scope")),
             ("grounds as a number", W("objection-vote", grounds=7))]),
         ("mesh-config-row", "mesh_config:{key} payload of an emergency relief", cde(P["mesh-config-row"]), [
             ("a relief with no value", D("mesh-config-row", "value")),

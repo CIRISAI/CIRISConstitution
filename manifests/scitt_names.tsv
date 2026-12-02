@@ -51,4 +51,5 @@ member	attestation-envelope receipter	new		who acknowledges the acts exercised u
 token	receipter	new		the offer's member, as the text names it	As above.
 token	receipt_no_instant	keep		a Receipt that carries no instant of issue	The verifier already refuses a head Receipt so; the text extends it to every Receipt.
 token	own_receipt_pending	new		an offer of a blob waiting for the offering node's own custody report	A receipt here is a holder's `here` custody report (CC 3.1.3.3), not the Receipt of RFC 9943.
-token	sender_no_receipt	new		a blob received from a sender whose custody report for it is not held	As above.
+token	sender_no_receipt	new		a blob received from a sender outside the file row's audience, or whose custody report for it is ended	As above.
+token	sender_receipt_pending	new		a blob from a sender in the file row's audience waiting for that sender's custody report	As above.

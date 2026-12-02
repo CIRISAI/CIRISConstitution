@@ -115,6 +115,7 @@ occurrence-revocation = {
   "effective_at": ms-time,                  ; POSIX milliseconds; may be later than asserted_at.
   ? "witness_set": [* identity-ref],        ; A set. (where the revocation names its witnesses)
   ? "reason": uint,                         ; A code from the closed registry. (where the revocation carries a reason)
+  ? "for_key_id": identity-ref,             ; The one contact the row is addressed to. Such a row states self, and it is placed at the signer's self and at that contact (CC 2.1). (where the row is addressed to one contact)
   "refs": eviction-refs,                    ; The self-roster head the revocation is counted over, a merge's further tips, and the proof of its signers.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -267,6 +268,9 @@ leaf-vouch = {
   "dimension": tstr,                        ; mls:leaf_vouch:v1; the row's type is scores.
   "suite": 77,                              ; The MLS ciphersuite the vouched leaf signs under: the constant 0x004D, as an unsigned integer.
   "leaves": [1*1 redacted-element] / [8*8 redacted-element] / [32*32 redacted-element], ; One blinded element for each room vouched for, padded with random digests to exactly 1, 8 or 32: a sequence. Each discloses as a leaf-vouch-entry.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a row of one entry at its room's scope, and a joiner's as its acceptance and KeyPackage are placed. A row that vouches for several rooms is placed at self.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "valid_from": ms-time,                    ; The start of the vouch, POSIX milliseconds.
   "valid_until": ms-time,                   ; Required. Later than valid_from, and at most leaf_vouch_max_secs after it.
   ? "refs": refs,                           ; The head of the signer's voice roster, under the also role voice, and no other row. (iff a room key signs)
@@ -279,6 +283,7 @@ mls-key-package = {
   "author": identity-ref,                   ; The member whose leaf it is, under its device key: author, iss and sub are the member.
   "dimension": tstr,                        ; mls:key_package:v1; the row's type is scores.
   "message": bstr,                          ; The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind. A last-resort KeyPackage carries RFC 9420's own last_resort extension inside it.
+  ? "kem_xwing_pubkey": bstr .size 1216,    ; The device's static X-Wing public key, from its own seed. The Welcome that spends this KeyPackage is sealed to it. (on a joiner's row outside a private room)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
@@ -292,6 +297,7 @@ mls-commit = {
   "author": identity-ref,                   ; The one member whose device commits; the row is never counted.
   "dimension": tstr,                        ; mls:commit:v1; the row's type is scores.
   "message": bstr,                          ; The serialized Commit: a sealed member, never blind.
+  ? "group": bstr .size 32,                 ; The MLS group id of the group the Commit is of: equal to the id inside the message and to its derivation (CC 2.6.1.11). Absent, the Commit is read as the chat group's. A mismatch is refused edition2_payload_invalid. (where the row names its group)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the room's scope.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
@@ -339,7 +345,7 @@ chat-body-reaction = {
 ; A call's body in a public room (CC 3.1.3.2): nothing blind.
 chat-body-call = {
   "t": "call",                              ; The body's form: sealed, never blind.
-  "call_id": tstr,                          ; The call the message announces: sealed.
+  "call_id": tstr .regexp "[0-9a-f]{64}",   ; The call the message announces: its 32-byte id as 64 lowercase hexadecimal digits, sealed.
   "video": bool,                            ; Whether the call carries video: sealed.
   "alert": bool,                            ; Whether the call alerts its audience: sealed.
   * tstr => ceg-value,
@@ -384,6 +390,7 @@ identity-occurrence = {
   ? "encryption_pubkeys": encryption-pubkeys, ; The content-KEM keys. (where the occurrence is a wrap target)
   ? "room_binding_xwing_pubkey": bstr .size 1216, ; The identity's binding key on this device: an X-Wing public key, the ML-KEM-768 key of 1184 bytes then the X25519 key of 32 bytes. Neither half repeats a half of another KEM key on the row. (where the identity makes bindings in private rooms)
   ? "build_manifest_hash": hash-digest,     ; The hash of the pipeline-signed manifest. (where the occurrence names its build)
+  ? "for_key_id": identity-ref,             ; The one contact the row is addressed to. Such a row states self, and it is placed at the signer's self and at that contact (CC 2.1). (where the row is addressed to one contact)
   ? "dial_hints": [1*8 [uint .le 255, bstr .size (0..255)]], ; An ordered sequence, most preferred first, of at most eight hints. Each is a type and a body, the body byte for byte that of the node code (CC 2.6.8). Never empty: absence is its one encoding. (where the occurrence gives places to dial; on a serve seat's binding in a genesis bundle)
   "refs": self-roster-refs,                 ; The self-roster head the signer stood on; a merge's further tips; and the rows the occurrence cites.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
@@ -525,6 +532,9 @@ objection-vote = {
   "dimension": tstr,                        ; objection:assent:v1 or objection:raised:v1; the states are closed at these two.
   "cohort": tstr,                           ; The scope of the standing set the vote is cast in; self for the self-roster door.
   "cohort_key_id": tstr,                    ; The standing set the vote is cast in; for the self-roster door the fedID.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a self-roster vote states self, with cohort self and cohort_key_id the fedID.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "grounds": tstr,                        ; The voter's grounds. (where the vote states its grounds)
   "refs": refs,                             ; Exactly one row, under answers: the proposal answered or the act objected to. A vote that carries objects_to_attestation_id or dismisses_objection_id is refused.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
@@ -543,6 +553,7 @@ owner-binding = {
   ? "community_id": group-ref,              ; The group the row is placed in. It places the row and says nothing of who answers for the key. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "on_behalf_of": group-ref,              ; The organisation's affiliation, which answers alongside the owner. One that names no affiliation is refused, owner_binding_not_an_affiliation. (where the owner holds the key for an organisation)
+  ? "for_key_id": identity-ref,             ; The one contact the row is addressed to. Such a row states self, and it is placed at the signer's self and at that contact (CC 2.1). (where the row is addressed to one contact)
   ? "refs": refs,                           ; The affiliation's roster version, under head, and no other role; the affiliation's voices are further statements counted at that head. (iff the row carries on_behalf_of)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,

@@ -305,6 +305,8 @@ federation_set_semantics_unsorted	refusal	2.6.1.2	a verifier refuses a set out o
 federation_trace_dimension_invalid	refusal		the text says refused
 federation_withdraws_not_admitted	refusal		the text says refused
 field_processor_matrix	not_a_token		constant or parameter name
+file_head_not_the_producers	refusal	3.1.3.4	a head of a chunked file's stream whose author is not the stream's producer
+file_manifest_not_bound_to_head	refusal	3.1.3.4	a chunked file's manifest whose chunk digests do not recompute the root of the head that seals its stream
 final_seq	not_a_token		payload or envelope member
 fold_source_count_exceeded	refusal		the text says refused
 for_key_id	not_a_token		payload or envelope member
@@ -492,6 +494,8 @@ no_row	detail		detail of admission_none or admission_receipt_missing
 node_id	not_a_token		payload or envelope member
 node_kid	not_a_token		payload or envelope member
 nodes_owned_by	not_a_token		function, predicate or rule name
+not_implemented	detail	2.6.1.13	detail of suite_refused: a suite the reader's software does not implement
+not_in_force	detail	2.6.1.13	detail of suite_refused: a suite not in force for the reader
 not_proven	not_a_token		enumeration value, not a fault
 not_sent	not_a_token		enumeration value, not a fault
 novel_context	hard_case		hard-case kind, spelt bare in the list of canonical kinds
@@ -624,7 +628,8 @@ selection_counts	not_a_token		payload or envelope member
 self_roster_evict	not_a_token		function, predicate or rule name
 self_verify	not_a_token		family or row-type name
 semantic_disambiguation	not_a_token		enumeration value, not a fault
-sender_no_receipt	refusal	3.1.3.3	a blob received from a sender whose receipt for it is not held
+sender_no_receipt	refusal	3.1.3.3	a blob from a sender outside the file row's audience, or whose receipt for it is ended
+sender_receipt_pending	hold	3.1.3.3	a blob from a sender in the file row's audience whose receipt is not yet held waits
 serve_nodes	not_a_token		charter or bundle member
 serve_seat_owner_unannounced	refusal		the text says refused
 serve_transit_pair_rotation_before_rebind	concludes_nothing		not counted
@@ -673,6 +678,7 @@ subject_of	not_a_token		function, predicate or rule name
 subject_outside_audience	concludes_nothing		the text says concludes nothing
 subject_target	not_a_token		payload or envelope member
 substrate_rung	not_a_token		payload or envelope member
+suite_refused	refusal	2.6.1.13	a row, wrap or reference under a suite not in force or not implemented, refused at the door
 supersession_reason	not_a_token		payload or envelope member
 surveillance_mass	not_a_token		enumeration value, not a fault
 symbol_envelope	not_a_token		payload or envelope member

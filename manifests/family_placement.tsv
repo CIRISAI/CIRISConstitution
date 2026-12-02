@@ -113,8 +113,8 @@ image:*	self_collective|targeted_family|targeted_room|commons		attest|replace|wi
 integrity:{aspect}	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no		CC 3.4.5.1
 judge_model:verdict:{model_id}	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no		CC 3.4.5.1
 justice:{aspect}	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no		CC 3.4.5.1
-key:record	commons|targeted_room		attest|replace	yes		CC 3.1.3
-key:revocation	commons|targeted_room		attest|replace	no	key=revoked_key_sha256_ed25519_raw; pick=union; bound=lower_only(revoked_after)|key=revoked_key_sha256_ed25519_raw; pick=union|key=revoked_key_sha256_ed25519_raw; pick=union; bound=lower_only(revoked_after); combine=min(revoked_after)|cut=boundary(revoked_after)	CC 3.1.3
+key:record	commons|targeted_family|targeted_room		attest|replace	yes		CC 3.1.3
+key:revocation	commons|targeted_family|targeted_room		attest|replace	no	key=revoked_key_sha256_ed25519_raw; pick=union; bound=lower_only(revoked_after)|key=revoked_key_sha256_ed25519_raw; pick=union|key=revoked_key_sha256_ed25519_raw; pick=union; bound=lower_only(revoked_after); combine=min(revoked_after)|cut=boundary(revoked_after)	CC 3.1.3
 key_boundary:{scope}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1
 key_grant:{axis}	self_collective|targeted_family|targeted_room		attest	no	key=dimension,attesting_key_id,attested_key_id,axis_identity; pick=union; cut=none; by=node|@axis=epoch|stream: key=stream_id; pick=union; bound=raise_only(epoch)	CC 3.3.2
 lawful_order:release	self_collective|targeted_family|targeted_room|commons		attest	no		CC 3.4.5.1
@@ -142,7 +142,7 @@ non_maleficence:{aspect}	self_collective|targeted_family|targeted_room|commons		
 objection:{state}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no	@state=assent: weight=1|@state=raised: weight=-1	CC 3.4.5.1
 observation:access_assumption	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1
 observation:reachability	self_collective|targeted_family|targeted_room|commons		attest|replace	no	key=attested_key_id; pick=union; by=reader	CC 3.4.5.1
-ownership:{relation}:{target_kind}:{version}	self_collective|targeted_family|targeted_room|commons		authorize|replace|withdraw	yes	reads=own&live&signer:owner; key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less; by=node|key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less|reads=own	CC 3.1.1
+ownership:{relation}:{target_kind}:{version}	self_collective|targeted_family|targeted_room|addressed|commons		authorize|replace|withdraw	yes	reads=own&live&signer:owner; key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less; by=node|key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less|reads=own	CC 3.1.1
 partner_role:{role}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
 peer_reachability:{network}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
 preserve_request	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1

@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "c97776b4ed144f361188c39f2d7b4140694c025d9a2520f9187b8344df027285",
+  "registry_sha256": "121a62286e6c112b308bc115ea866bc07207589718f0e013fdf55fbafa3950f2",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -319,7 +319,7 @@
     "gap": 0
    },
    "blind": {
-    "cc-table": 12,
+    "cc-table": 16,
     "code-v61": 0,
     "generic": 0,
     "prose": 0,
@@ -1231,8 +1231,8 @@
    "families_by_departures": {
     "0": 95,
     "1": 43,
-    "2": 10,
-    "3": 15,
+    "2": 9,
+    "3": 16,
     "4": 2,
     "5": 9,
     "6": 2,
@@ -1377,6 +1377,16 @@
      "cc_ref": "CC 6.1.9",
      "quote": "a row whose signed `for_key_id` names one recipient is held by the author's node and the recipient's node and by no other",
      "cells": 4
+    },
+    {
+     "id": "owner_binding_addressed",
+     "title": "An owner-binding may be addressed to one contact",
+     "when": "The binding states self and names one contact in its recipient field.",
+     "why": "An owner may show one contact which nodes it answers for without placing the binding in any cohort. The row is then held by the signer's own self and that contact alone.",
+     "basis": "text",
+     "cc_ref": "CC 3.1.1",
+     "quote": "An owner-binding addressed to one contact is placed as an addressed row",
+     "cells": 1
     },
     {
      "id": "census_published",
@@ -49095,6 +49105,14 @@
        "cc_ref": "CC 3.3.6"
       },
       {
+       "member": "for_key_id",
+       "type": "identity-ref",
+       "presence": "optional",
+       "when": "where the row is addressed to one contact",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "dial_hints",
        "type": "[1*8 [uint .le 255, bstr .size (0..255)]]",
        "presence": "optional",
@@ -49757,6 +49775,14 @@
        "when": "where the revocation carries a reason",
        "in_cddl": true,
        "cc_ref": "CC 2.6.1.10"
+      },
+      {
+       "member": "for_key_id",
+       "type": "identity-ref",
+       "presence": "optional",
+       "when": "where the row is addressed to one contact",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "refs",
@@ -52674,11 +52700,12 @@
    "placement": {
     "value": [
      "commons",
+     "targeted_family",
      "targeted_room"
     ],
     "source": "cc-table",
-    "closed": "commons | targeted_room",
-    "note": "commons | targeted_room",
+    "closed": "commons | targeted_family | targeted_room",
+    "note": "commons | targeted_family | targeted_room",
     "cc_ref": "CC 3.1.3",
     "code": {
      "value": "minted by the key plane",
@@ -53191,11 +53218,12 @@
    "placement": {
     "value": [
      "commons",
+     "targeted_family",
      "targeted_room"
     ],
     "source": "cc-table",
-    "closed": "commons | targeted_room",
-    "note": "commons | targeted_room",
+    "closed": "commons | targeted_family | targeted_room",
+    "note": "commons | targeted_family | targeted_room",
     "cc_ref": "CC 3.1.3",
     "code": {
      "value": "minted by the key plane",
@@ -60455,6 +60483,14 @@
        "cc_ref": "CC 5.1"
       },
       {
+       "member": "group",
+       "type": "bstr .size 32",
+       "presence": "optional",
+       "when": "where the row names its group",
+       "in_cddl": true,
+       "cc_ref": "CC 5.1"
+      },
+      {
        "member": "cohort_scope",
        "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
        "presence": "required",
@@ -60663,11 +60699,12 @@
     "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
    },
    "blind": {
-    "value": [
-     "body.note"
-    ],
-    "source": "derived",
-    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+    "value": [],
+    "source": "cc-table",
+    "note": "erasure_route unread: the members minted blind are those the text names",
+    "cc_ref": [
+     "CC 5.1"
+    ]
    },
    "departs": [
     "placement",
@@ -60793,6 +60830,14 @@
        "type": "bstr",
        "presence": "required",
        "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 5.1"
+      },
+      {
+       "member": "kem_xwing_pubkey",
+       "type": "bstr .size 1216",
+       "presence": "optional",
+       "when": "on a joiner's row outside a private room",
        "in_cddl": true,
        "cc_ref": "CC 5.1"
       },
@@ -61005,11 +61050,12 @@
     "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
    },
    "blind": {
-    "value": [
-     "body.note"
-    ],
-    "source": "derived",
-    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+    "value": [],
+    "source": "cc-table",
+    "note": "erasure_route unread: the members minted blind are those the text names",
+    "cc_ref": [
+     "CC 5.1"
+    ]
    },
    "departs": [
     "placement",
@@ -61151,6 +61197,30 @@
        "when": "always",
        "in_cddl": true,
        "cc_ref": "CC 5.1"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "valid_from",
@@ -61354,10 +61424,13 @@
    },
    "blind": {
     "value": [
-     "body.note"
+     "leaves"
     ],
-    "source": "derived",
-    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+    "source": "cc-table",
+    "note": "erasure_route unread: the members minted blind are those the text names",
+    "cc_ref": [
+     "CC 5.1"
+    ]
    },
    "departs": [
     "placement",
@@ -61679,11 +61752,12 @@
     "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
    },
    "blind": {
-    "value": [
-     "body.note"
-    ],
-    "source": "derived",
-    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+    "value": [],
+    "source": "cc-table",
+    "note": "erasure_route unread: the members minted blind are those the text names",
+    "cc_ref": [
+     "CC 5.1"
+    ]
    },
    "departs": [
     "placement",
@@ -64829,6 +64903,30 @@
        "cc_ref": "CC 3.1.9.2"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "grounds",
        "type": "tstr",
        "presence": "optional",
@@ -66086,11 +66184,12 @@
      "self_collective",
      "targeted_family",
      "targeted_room",
+     "addressed",
      "commons"
     ],
     "source": "cc-table",
-    "closed": "self_collective | targeted_family | targeted_room | commons",
-    "note": "self_collective | targeted_family | targeted_room | commons",
+    "closed": "self_collective | targeted_family | targeted_room | addressed | commons",
+    "note": "self_collective | targeted_family | targeted_room | addressed | commons",
     "cc_ref": "CC 3.1.1",
     "code": {
      "value": "affiliation named must admit the owner",
@@ -66200,6 +66299,14 @@
        "when": "where the owner holds the key for an organisation",
        "in_cddl": true,
        "cc_ref": "CC 3.2"
+      },
+      {
+       "member": "for_key_id",
+       "type": "identity-ref",
+       "presence": "optional",
+       "when": "where the row is addressed to one contact",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "refs",
@@ -66638,10 +66745,14 @@
     "sources": "src/federation/namespace/namespace_registry.json:3756; check_single_node_owner_admission@src/federation/admission.rs:12300; check_owner_binding_affiliation_admission@src/federation/admission.rs:12213; check_minor_owner_binding_not_announced@src/federation/admission.rs:17828; check_ownership_reclaim_admission@src/federation/ownership_reclaim.rs:976"
    },
    "departs": [
+    "placement",
     "subject_rule",
     "freshness"
    ],
    "because": {
+    "placement": [
+     "owner_binding_addressed"
+    ],
     "subject_rule": [
      "own_record",
      "minor_not_announced"

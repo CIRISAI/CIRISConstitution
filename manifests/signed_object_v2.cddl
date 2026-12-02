@@ -13,6 +13,7 @@ ceg-anything = ceg-statement / ceg-object-statement / second-consent / row-id-in
              / binding-info-input / binding-opening / room-sealed
              / leaf-vouch-entry / mls-group-id-input / mls-call-group-id-input
              / hpke-info / ceg-typ / accord-invocation / accord-lifecycle / transport-destination-binding
+             / chunk-manifest
 
 ; A signed statement is one COSE_Sign1 (RFC 9052 §4.2), as RFC 9943 §6 requires: ONE signer.
 ; A counted row is N statements over one payload, one per voice, found by the row id (below).
@@ -430,9 +431,38 @@ binding-confirmation = {
   "ct": bstr,                                ; the AEAD ciphertext over binding-opening
 }
 ; A room's MLS group ids (CC 5.1): each is SHA-256 over the deterministic encoding of its array, so a door recomputes
-; which room a group is of. `call` is the call's id; the member that carries it waits on its owner's submission.
+; which room a group is of. `call` is the call's id, 32 bytes the call's host mints; a public room's call body carries
+; it as `call_id`, its 64 lowercase hex digits. The member that carries it elsewhere waits on its owner's submission.
 mls-group-id-input = ["CEG-mls-group/2", room: group-ref]
-mls-call-group-id-input = ["CEG-mls-call-group/2", room: group-ref, call: bstr]
+mls-call-group-id-input = ["CEG-mls-call-group/2", room: group-ref, call: bstr .size 32]
+; The manifest of a chunked file (CC 3.1.3.4): a JSON blob in its RFC 8785 canonical form, named by the SHA-256 of
+; those bytes. Version 1 carries no position; version 4 is sealed under the stream's keys, one for each epoch, and
+; carries each chunk's epoch and seq. Each `size` is the chunk's stored length, and `total_size` is their sum, the
+; file row's `size`. The rules are stated in CDDL over the JSON data model, as RFC 8610 allows.
+chunk-manifest = chunk-manifest-v1 / chunk-manifest-v4
+chunk-manifest-v1 = {
+  "chunks": [+ chunk-v1],
+  "total_size": uint,
+  "v": 1,
+}
+chunk-v1 = {
+  "sha": tstr .regexp "[0-9a-f]{64}",
+  "size": uint,
+}
+chunk-manifest-v4 = {
+  "chunk_keys": "stream_epoch",
+  "chunk_tier": "plaintext" / "invisible_encrypted" / "community_dek",
+  "chunks": [+ chunk-v4],
+  "stream_id": tstr .regexp "file-[0-9a-f]{64}",
+  "total_size": uint,
+  "v": 4,
+}
+chunk-v4 = {
+  "epoch": uint,
+  "seq": uint,
+  "sha": tstr .regexp "[0-9a-f]{64}",
+  "size": uint,
+}
 ; The HPKE info of an invitation and of a wrap to a room key, as text. A confirmation's info is binding-info-input.
 ; The bytes of each are fixed with the verifier's known-answer vectors, not in this file.
 hpke-info = "CEG-invitation/2" / "CEG-room-wrap/2"

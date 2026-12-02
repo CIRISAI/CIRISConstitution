@@ -1143,11 +1143,15 @@ def main():
             row["blind"] = {"value": ["body.note"], "source": "derived", "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"}
         # A member the text states is minted blind (formal/derivation/cell_text.tsv, column blind, value one member path)
         # joins the derived set; the quote must stand in the cited section, and the cell then names the text as its source.
+        # Where the erasure route is unread, the text's rows are the whole cell in place of the fail-closed [body.note],
+        # and the value `none` states that the family mints no member blind.
+        if blind_text and row["blind"]["note"].startswith("erasure_route unread"):
+            row["blind"] = {"value": [], "source": "cc-table", "note": "erasure_route unread: the members minted blind are those the text names"}
         for ct in blind_text:
             span = section_span(ct["cc_ref"])
             if span is None or ct["quote"] not in span:
                 print(f"cell_text.tsv: {fam} blind: the quoted words do not stand in {ct['cc_ref']}"); return 1
-            row["blind"]["value"] = sorted(set(row["blind"]["value"]) | {ct["value"].strip()})
+            row["blind"]["value"] = sorted(set(row["blind"]["value"]) | ({ct["value"].strip()} - {"none"}))
             row["blind"]["source"] = "cc-table"
             row["blind"].setdefault("cc_ref", [])
             if ct["cc_ref"] not in row["blind"]["cc_ref"]: row["blind"]["cc_ref"].append(ct["cc_ref"])
