@@ -729,7 +729,8 @@ def family_payloads():
             "asserted_at": t}),
         "occurrence-revocation": ("identity:occurrence_revocation", {
             "author": iref(0), "identity_key_id": iref(0), "occurrence_key_id": iref(3), "revoked_at": t, "effective_at": t,
-            "refs": {"head": _ref(10), "also": {"cites": sorted([_ref(13), _ref(14)], key=cde)}}, "asserted_at": t}),
+            "refs": {"head": _ref(10), "also": {"cites": sorted([_ref(13), _ref(14)], key=cde)}}, "cohort_scope": "self",
+            "asserted_at": t}),
         "entity-revocation": ("revocation:.entity_type:.reason", {
             "author": iref(0), "dimension": "revocation:agent:compromised:v1", "revoked_at": t, "effective_at": t,
             "asserted_at": t}),
@@ -761,7 +762,7 @@ def family_payloads():
             "author": iref(0), "identity_key_id": iref(0), "occurrence_key_id": iref(3), "device_class": "phone",
             "encryption_pubkeys": {"x25519": bytes([5]) * 32, "ml_kem_768": bytes([6]) * 1184},
             "room_binding_xwing_pubkey": bytes([9]) * 1216, "build_manifest_hash": dig, "refs": {"head": _ref(10), "further_heads": [_ref(11)], "also": {"cites": [_ref(4)]}},
-            "asserted_at": t, "valid_until": t + 1}),
+            "cohort_scope": "self", "asserted_at": t, "valid_until": t + 1}),
         "identity-amendment": ("identity_amendment", {
             "author": iref(3), "amendment_digest": dig, "refs": {"also": {"cites": [_ref(5)]}}, "asserted_at": t}),
         "deferral-response": ("deferral:response:.outcome", {
@@ -940,6 +941,7 @@ def family_payload_samples():
             ("a contact named by a bare key", W("occurrence-revocation", for_key_id=bytes(32)))]),
         ("occurrence-revocation", "identity:occurrence_revocation payload", cde(P["occurrence-revocation"]), [
             ("a revocation with no occurrence_key_id", D("occurrence-revocation", "occurrence_key_id")),
+            ("a revocation that states no cohort_scope", D("occurrence-revocation", "cohort_scope")),
             ("an effective_at as text", W("occurrence-revocation", effective_at="2026-11-14T00:00:00Z")),
             ("a revocation naming no self-roster head", D("occurrence-revocation", "refs")),
             ("a revocation whose refs name tips but no head", W("occurrence-revocation", refs={"further_heads": [_ref(11)], "also": {"cites": [_ref(13)]}})),
