@@ -1,6 +1,6 @@
 ---
-title: "Context Manifests for the CIRIS Agent Trace: Prompt Context Provenance for AI Agent Decision Traces"
-abbrev: "CIRIS Trace Context Manifest"
+title: "Context Manifests: Prompt Context Provenance for AI Agent Decision Traces"
+abbrev: "Context Manifests"
 category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-trace-context-01
@@ -116,9 +116,10 @@ stage may and must receive which kinds of segment, ablation stubs that
 stand in for text withheld from a stage, and the checks a verifier runs
 against the manifest and against the bytes actually sent.  It states
 the safety properties of the policy as invariants checked by a model
-checker.  The context manifest is the `context_manifest` member of the
-LLM_CALL event of the CIRIS agent trace, carried in a CEG trace row; it
-can also be the payload of any SCITT signed statement.
+checker.  The context manifest is self-contained and independent of
+any trace format: it can be the payload of a SCITT Signed Statement, or
+a member of any agent trace.  One binding, to the CIRIS agent trace, is
+given in this document.
 
 --- middle
 
@@ -132,17 +133,19 @@ what was each model call actually given, and was it supposed to be
 given that?
 
 The question matters because an agent's decision is not one model call.
-In the agent this document was developed against, a decision passes
-through up to fourteen call sites in four roles: a drafter that
-proposes an action, second passes that fill in a chosen verb,
-evaluators that score the situation, and judges (consciences) that may
-veto the draft ({{model}}).  Some judges are deliberately denied the
+A multi-stage agent drafts an action in one call, completes it in
+another, scores the situation in others, and lets judges veto the draft
+in others ({{model}}).  Some judges are deliberately denied the
 untrusted text the drafter saw, so that a persuasive request cannot
-argue a judge out of its veto.  This is input ablation.
+argue a judge out of its veto.  This is input ablation.  Each call is
+given a different selection of rules, identity, history and user text,
+and a decision is only as good as what each call was given.
 
-Measurement of that agent, before the mechanism in this document
-existed, found failures that no action record could show
-({{measured}}):
+The agent this document was developed against, the CIRIS agent
+{{CIRISAGENT}}, is one such agent: a decision passes through up to
+fourteen call sites in those four roles.  Measurement of that agent,
+before the mechanism in this document existed, found failures that no
+action record could show ({{measured}}):
 
 * A rule a Wise Authority (the agent's human overseer) had stated
   reached the drafter, but almost never the two ablated judges.  The
@@ -159,12 +162,17 @@ existed, found failures that no action record could show
   identity belonged.
 
 All four were found by pattern-matching 42,998 prompts after the fact.
-This document makes the same facts a signed record of every call.
+Each could occur in any agent whose calls play different roles and
+some of whose judges are denied untrusted text.  This document makes
+the same facts a signed record of every call, in a form any such agent
+can emit and any verifier can check.
+The CIRIS agent is the reference implementation, and its trace is one
+carrier of the record ({{carrying}}).
 
 ## What This Document Adds
 
-Five properties distinguish this profile from the agent trace drafts
-surveyed in {{related}}.  As far as the author has found, none of them
+Five properties distinguish the context manifest from the agent trace
+drafts surveyed in {{related}}.  As far as the author has found, none of them
 is specified elsewhere for agent traces.
 
 1. **Provenance of each piece of context.**  Each segment carries its
@@ -196,13 +204,15 @@ is specified elsewhere for agent traces.
 ## Scope
 
 This document specifies the manifest, the policy vocabulary, the stub,
-and the checks.  It does not specify how an agent decides, what any
-stage concludes, or how a tool call is authorized: the manifest
-records what models were given, not whether they were right.  It
-defines no trace envelope, signature, receipt or transparency
-mechanism: the trace and its levels are {{I-D.moore-scitt-ciris-trace}},
-the signed row and admission are {{I-D.moore-scitt-ciris-ceg}}, and
-transparency is {{RFC9943}}.
+and the checks, for any agent whose decisions are made by several model
+calls.  It does not specify how an agent decides, what any stage
+concludes, or how a tool call is authorized: the manifest records what
+models were given, not whether they were right.  It defines no trace
+envelope, signature, receipt or transparency mechanism: a manifest is
+carried by one ({{carrying}}).  For the binding this document gives,
+the trace and its levels are {{I-D.moore-scitt-ciris-trace}}, the signed
+row and admission are {{I-D.moore-scitt-ciris-ceg}}, and transparency
+is {{RFC9943}}.
 
 "Context manifest" is used throughout, never "manifest" alone.  It is
 unrelated to the `trace_manifest:v1` object of {{CC}}, which carries a
@@ -249,14 +259,50 @@ Stub:
   ({{stubs}}).
 
 Wise Authority (WA):
-: A human party whose signed grants make rules binding on the agent.
+: The reference implementation's name for the agent's human overseer:
+  a human party whose signed grants make rules binding on the agent.
   The term is that of {{CC}}; any deployment's equivalent overseer
-  fills the same role here.
+  fills the same role wherever this document names a WA.
 
 # The Decision Model {#model}
 
 A decision is the work an agent does on one thought: a unit of
-reasoning within a task.  The stages of the model are:
+reasoning within a task.  It is made by several model calls, each at a
+call site (a stage) in one of four roles:
+
+`drafter`:
+: Proposes an action.
+
+`second_pass`:
+: Completes the drafted action for its verb, for example the arguments
+  of a tool call.
+
+`evaluator`:
+: Scores the situation before an action is drafted.
+
+`judge`:
+: Reviews the draft and may veto it.  Some judges are ablated: they
+  receive no untrusted text.
+
+Evaluators run first and their results reach the drafter.  The drafter
+proposes an action; a second pass completes it for its verb.  Every
+judge then reviews the draft.  A veto sends the thought back to the
+drafter with typed feedback (a retry), up to a depth limit.  A draft
+that survives review is executed.
+
+A thought's kind is `seed` (the first thought of a task), `followup` (a
+later thought of the task) or `guidance` (a thought that carries an
+overseer's signed answer to an escalation).
+
+An implementer of another agent maps each of its own call sites onto
+one of these roles, gives it a stage name, and declares which of its
+judges are ablated.  A deployment MAY name different stages.  This
+document requires only that each stage has a stable name, one role, and
+an entry in the policy, and that the set of ablated stages is declared
+in the policy.
+
+The stage names used in this document's examples are those of the
+reference implementation, the CIRIS agent:
 
 | Role | Stages in the reference implementation |
 |---|---|
@@ -266,27 +312,21 @@ reasoning within a task.  The stages of the model are:
 | judge | `coherence`, `epistemic`, `entropy`, `optveto` (optimization veto) |
 {: title="Stages and their roles"}
 
-Evaluators run first and their results reach the drafter.  The drafter
-proposes an action; a second pass completes it for its verb.  Every
-judge then reviews the draft.  A veto sends the thought back to the
-drafter with typed feedback (a retry), up to a depth limit.  A draft
-that survives review is executed.
-
-A deployment MAY name different stages.  This profile requires only
-that each stage has a stable name, one role, and an entry in the
-policy, and that the set of ablated stages is declared in the policy.
-
-In the reference implementation the ablated stages are `entropy` and
-`optveto`.  They judge the draft against the agent's own commitments
-and against signed rules, but never see the request that prompted it.
+The reference implementation calls its evaluators DMAs (decision-making
+algorithms) and its judges consciences, and a `guidance` thought there
+carries a resolved deferral (an escalation to a WA, answered with a
+signed grant).  In the reference implementation the ablated stages are
+`entropy` and `optveto`.  They judge the draft against the agent's own
+commitments and against signed rules, but never see the request that
+prompted it.
 
 # Segment Taxonomy {#taxonomy}
 
 A segment is described on six independent axes.  The kind says what the
 text is; provenance, source, trust and lifecycle say where it came from
 and what it is worth; locale says what language it is in.  Keeping the
-axes separate is deliberate: the earlier measurement mixed them, and the
-mixing is how leaks hid.
+axes separate is deliberate: the measurement of {{measured}} mixed
+them, and the mixing is how leaks hid.
 
 ## Kind
 
@@ -311,6 +351,16 @@ mixing is how leaks hid.
 | `pipeline_position` | where the stage sits and what it cannot see |
 {: title="Segment kinds"}
 
+Five kind names are the reference implementation's own words for
+general things.  `accord` is whatever governing text the agent's
+operator fixes for every call (a constitution or set of principles).
+`amendment` is a change to the configured identity that took effect
+only by a signed approval.  `dma_output` is an evaluator's result and
+`conscience_feedback` a judge's typed veto ({{model}}).  `wa_guidance`
+is an overseer's guidance given in answer to an escalation; the
+reference agent carries that guidance as a `rule` instead, and the kind
+is never produced (below).
+
 `sender_identity` and `display_name` are separate kinds so that no
 layout can present a name as an identity.  A `sender_identity` segment
 carries no text of its own: the assembler renders it from its
@@ -334,6 +384,12 @@ Provenance applies to `rule` segments only, and is REQUIRED on them.
 | `amendment` | from a landed, signed identity amendment | verified |
 {: title="Rule provenance"}
 
+`wa_chat` and `signed_guidance` name the reference agent's overseer and
+its escalation.  In general terms, `wa_chat` is a rule stated in
+conversation by whoever oversees the agent, and `signed_guidance` is a
+rule from that overseer's signed answer to an escalation the agent
+raised.  A deployment with no such overseer has no use for either.
+
 A rule stated in conversation is advisory, whoever states it.  It
 remains part of the `request` or `history` segment it was said in.  In
 the reference policy no stage lists `rule.user_chat` or `rule.wa_chat`,
@@ -346,6 +402,13 @@ Which component produced the bytes: `user_input`, `adapter_metadata`,
 `auth_context`, `signed_row`, `agent_profile`, `engine`, `llm_output`,
 `tool_output` or `provider_lib`.  A kind MAY be restricted by the
 policy to one source.
+
+Three source names are the reference implementation's.
+`adapter_metadata` is metadata from the channel integration that
+delivered the message (an adapter, in its terms).  `signed_row` is text
+taken from a signed record whose signature the system checks; in the
+reference implementation it is a signed amendment or a WA's grant.
+`engine` is the agent's own runtime.
 
 ## Trust {#trust}
 
@@ -390,7 +453,10 @@ Authorization (`authz`):
   authorizer, whether its signature verified, and when it was granted.
   REQUIRED on `amendment`, on `rule` with provenance `signed_guidance`
   or `amendment`.  A policy that admitted `wa_guidance` would require
-  it there too.
+  it there too.  The grant kinds are the reference agent's: `deferral`
+  is an escalation to its overseer answered with a signed grant,
+  `response_attestation` the overseer's signed answer held as a signed
+  record, and `amendment` a signed identity amendment.
 
 Accounting (`acct`):
 : The record tying the segment to the audit trail: audit entry, the
@@ -490,6 +556,11 @@ from the segments being checked:
 | `advisory_rule` | an unsigned rule was stated in conversation |
 {: title="Policy predicates"}
 
+`signed_guidance_in_force` and `amendment_in_force` are stated in the
+reference agent's terms.  In general terms they hold when a rule from
+an overseer's signed answer to an escalation applies, and when a signed
+change to the agent's identity carries a rule that applies.
+
 The facts are four booleans the system establishes for each call:
 `signed_guidance_in_force`, `amendment_in_force`, `id_scoped` and
 `advisory_rule`.  `trusted_rule_in_force` is the first or the second.
@@ -558,6 +629,13 @@ The same policy source generates the runtime guard, the TLA+ contract
 ({{formal}}) and the conformance tests, so that code, model and
 behaviour cannot silently diverge.
 
+A deployment whose agent has no use for a value narrows the vocabulary
+by declaring only the kinds it uses and listing the others at no stage,
+as the reference policy does with `wa_guidance`.  It cannot extend the
+vocabulary: a value this document does not name fails check 1 and does
+not match the CDDL of {{manifest}}, and a new value takes a revision of
+this document.
+
 ## Residuals {#residuals}
 
 Some untrusted text cannot be withheld from a judge without defeating
@@ -596,6 +674,13 @@ A stub's fields are drawn only from this closed set; a policy's
 Dispositions are per kind: a request is `open`, `answered`, `deferred`
 or `refused`; a rule is `advisory_unsigned`, `awaiting_signature` or
 `refused`; a tool output is `success` or `failure`; history is `prior`.
+
+The `author_role` values other than `unauthenticated` are the reference
+agent's user roles, in order of increasing privilege: `OBSERVER`,
+`ADMIN`, `AUTHORITY` (the role that answers escalations and gives
+guidance, held by a WA) and `SYSTEM_ADMIN`.  Another deployment gives
+the one of these that matches its author's verified role, or
+`unauthenticated`.
 
 `quote_share` is the share of the withheld segment's character 8-grams
 (after whitespace collapsing and case folding) that the draft repeats.
@@ -937,8 +1022,8 @@ published while the prompts, which may hold personal data, are not
 # Formal Model {#formal}
 
 The policy's safety properties are stated as invariants of a TLA+
-specification and checked with the TLC model checker.  The
-specification, `H3EREContextFlow.tla`, models one thought through
+specification and checked with the TLC model checker.  The reference
+implementation's specification, `H3EREContextFlow.tla`, models one thought through
 drafting, judging, retry and execution across six scenarios (no rule;
 a user's own preference; an unsigned WA rule; signed WA guidance; a
 signed amendment; an identity-scoped amendment with an impersonation
@@ -978,9 +1063,58 @@ abstraction, not proofs about the implementation; the manifest is what
 connects the two, since the measured configuration is generated from
 it.
 
-# Placement in the CIRIS Agent Trace {#carrying}
+# Carrying a Context Manifest {#carrying}
 
-## The LLM_CALL Member
+A context manifest is self-contained: it names its call, its stage,
+its policy by digest, and the digest of the messages sent, and it
+depends on no trace format.  Whatever carries it preserves three
+things.  The first is the manifest's own bytes, as emitted or as the
+carrier's stated filtering leaves them.  The second is its binding to
+its call, through `messages_sha256` and the span digests, which check
+V2 of {{verify}} tests against the messages sent.  The third is its
+signer, which a verifier binds to the agent whose calls the manifest
+describes.
+
+A carrier that discloses manifests to parties who do not hold the
+prompts can give each `authn.subject_id` as a keyed pseudonym (the
+first 16 hexadecimal digits of HMAC-SHA256 over the identifier string
+under a per-agent secret), with `subject_id_form` `hmac_sha256_16`.
+Where the secret is unavailable it gives no identifier, with
+`subject_id_form` `withheld` ({{manifest}}).  The secret is held by the agent and never disclosed in a trace.  User
+identifiers are often low-entropy (a chat platform's numeric
+identifier, a short handle), so an unkeyed hash could be reversed by
+trying candidates and would link one person across every agent's
+traces.  The keyed form is stable within one agent, so a verifier can
+still tell that two calls answered the same sender, and is not linkable
+across agents.
+
+## As a SCITT Signed Statement
+
+A context manifest MAY be the payload of any SCITT signed statement
+{{RFC9943}} (a COSE_Sign1 {{RFC9052}} message registered with a
+transparency service).  The checks of {{verify}} are unchanged.  Two guarantees of the CEG trace row of
+{{ceg-row}} do not hold:
+
+* **The family's door.**  A CEG node admits a trace row only if its
+  family's static checks pass, including the closed `run_kind`.  A
+  generic transparency service admits a statement without inspecting
+  its payload, so a `mock` or malformed manifest can be registered.
+
+* **The key-role check.**  A CEG node refuses a trace row signed by any
+  key but the agent's own.  Outside CEG, nothing binds the signer of a
+  manifest to the agent whose calls it describes; a verifier MUST
+  establish that binding by other means before relying on it.
+
+## In the CIRIS Agent Trace {#ciris-trace}
+
+This section gives the binding of the context manifest to the CIRIS
+agent trace {{I-D.moore-scitt-ciris-trace}}, the carrier of the
+reference implementation.  The manifest rides in the trace's LLM_CALL
+events, the trace is signed in the form of {{signed-form}}, and the
+signed trace is carried as a CEG trace row {{I-D.moore-scitt-ciris-ceg}}
+({{ceg-row}}).
+
+### The LLM_CALL Member {#llm-call}
 
 The CIRIS agent trace {{I-D.moore-scitt-ciris-trace}} records each
 thought as a `CompleteTrace`: ordered pipeline components, and one
@@ -998,14 +1132,6 @@ The trace's disclosure levels apply:
 | `detailed` | present; each `authn.subject_id` is the first 16 hexadecimal digits of HMAC-SHA256 over the identifier string under a per-agent secret, with `subject_id_form` `hmac_sha256_16`; where the secret is unavailable, `subject_id_form` is `withheld` and no `subject_id` is given |
 | `full_traces` | present; `subject_id` as verified, with `subject_id_form` `raw` |
 {: title="The context manifest at each trace level"}
-
-The secret is held by the agent and never disclosed in a trace.  User
-identifiers are often low-entropy (a chat platform's numeric
-identifier, a short handle), so an unkeyed hash could be reversed by
-trying candidates and would link one person across every agent's
-traces.  The keyed form is stable within one agent, so a verifier can
-still tell that two calls answered the same sender, and is not linkable
-across agents.
 
 **Size.**  Measured on the reference agent's assembler, a context
 manifest is about 6 to 12 KB per call for the evaluators and drafters
@@ -1025,7 +1151,7 @@ the manifest's `messages_sha256`: the two MUST be equal.  At
 `full_traces` the event carries the prompt itself, so checks V2 and V4
 of {{verify}} can run from the trace alone.
 
-## In a Signed Trace {#signed-form}
+### In a Signed Trace {#signed-form}
 
 In a signed trace the manifest is a member of the LLM_CALL event's
 `data`, so the trace's rules for `data` apply to it.  This is the
@@ -1064,9 +1190,9 @@ an absent array of the manifest is the empty array, and the CDDL of
 manifest that records `facts` carries all four.
 
 **Pseudonymous subjects.**  `subject_id_form` is always present, with
-the values of {{carrying}}.
+the values of {{llm-call}}.
 
-## As a CEG Trace Row
+### As a CEG Trace Row {#ceg-row}
 
 In {{I-D.moore-scitt-ciris-ceg}}, an agent's own reasoning trace is a
 row of the family `trace:{form}:{version}`; {{I-D.moore-scitt-ciris-trace}}
@@ -1104,24 +1230,6 @@ following rules of that form matter:
 The signed object, its signature, its names and references, and its
 admission are those of {{I-D.moore-scitt-ciris-ceg}}; this document
 repeats none of them.
-
-## As a SCITT Signed Statement
-
-Outside the CIRIS trace, a context manifest MAY be the payload of any
-SCITT signed statement
-{{RFC9943}} (a COSE_Sign1 {{RFC9052}} message registered with a
-transparency service).  The checks of {{verify}} are unchanged.  Two
-guarantees of a CEG row are lost:
-
-* **The family's door.**  A CEG node admits a trace row only if its
-  family's static checks pass, including the closed `run_kind`.  A
-  generic transparency service admits a statement without inspecting
-  its payload, so a `mock` or malformed manifest can be registered.
-
-* **The key-role check.**  A CEG node refuses a trace row signed by any
-  key but the agent's own.  Outside CEG, nothing binds the signer of a
-  manifest to the agent whose calls it describes; a verifier MUST
-  establish that binding by other means before relying on it.
 
 # Relationship to Other Work {#related}
 
@@ -1172,9 +1280,11 @@ reference the manifests of the calls behind the action.
 The proposed AUDIT working group {{AUDIT-CHARTER}} would define
 interoperable audit records for agents and delegated systems,
 verifiable by a party that trusts neither the agent nor its operator.
-The table below maps each signal the draft charter names to where a
-deployment of {{I-D.moore-scitt-ciris-ceg}} with this profile carries
-it.
+The table below maps each signal the draft charter names to where it
+is carried: by the context manifest itself, and, where the manifest
+alone does not carry it, by the CIRIS binding of {{ciris-trace}} in a
+deployment of {{I-D.moore-scitt-ciris-ceg}}, as an example of a
+carrier.
 
 | AUDIT signal | Carried by |
 |---|---|
@@ -1190,7 +1300,8 @@ it.
 | Privacy and selective disclosure without disclosing prompts | manifests carry identifiers, digests and closed-vocabulary values, never text; CEG members can be blinded (selective disclosure); V1, V3, V5, V6 and V7 run without the prompts |
 {: title="AUDIT draft-charter signals and where they are carried"}
 
-This profile also carries signals the draft charter does not ask for:
+The context manifest also carries signals the draft charter does not
+ask for:
 per-segment provenance and trust with taint, withholding with a record,
 locale, and machine-checked policy invariants.
 
@@ -1203,11 +1314,12 @@ Two charter items are not covered here, and are not claimed:
   administrative domains.  That is the charter's third deliverable, and
   the identifier is expected from the agentproto working group.
 
-* **Evidence from parties other than the agent.**  A trace row is the
-  agent's own account.  Correlating it with records made by tools,
+* **Evidence from parties other than the agent.**  A manifest is the
+  agent's own account, as is the trace row that carries it in the
+  CIRIS binding.  Correlating it with records made by tools,
   services and other agents in other domains, where no single party has
-  the whole picture, needs those parties' records; this profile is one
-  of them, not the collection.
+  the whole picture, needs those parties' records; a context manifest
+  is one of them, not the collection.
 
 The draft charter places the auditing of "the underlying AI model,
 training data, or inference mechanisms" out of scope while allowing
@@ -1296,10 +1408,11 @@ assembler can add text the policy never admitted.  The
 A manifest contains identifiers, digests and closed-vocabulary values,
 never segment text; violation details never contain segment text.  It
 does contain subject identifiers in `authn` carriers, which are
-personal data where the subject is a person.  In the CIRIS trace they
-are disclosed as verified only at `full_traces`; at `detailed` they are
-keyed pseudonyms ({{carrying}}), and at `generic` no context manifest is
-sent.
+personal data where the subject is a person.  A carrier can give them
+as keyed pseudonyms ({{carrying}}).  In the CIRIS trace, for example,
+they are disclosed as verified only at `full_traces`; at `detailed`
+they are keyed pseudonyms ({{llm-call}}), and at `generic` no context
+manifest is sent.
 
 Digests of short, guessable text can be inverted by trying candidates.
 `withheld_sha256` and the stub digest of a short request (a size of
@@ -1338,7 +1451,7 @@ explain the design, not as general claims about agents.
 This example is a constructed manifest in the signed form
 ({{signed-form}}), built from one call of a context-map run of the
 reference agent (engine commit d6471f2) driven by a deterministic mock
-model.  It is a `mock` run in the sense of {{carrying}} and would be
+model.  It is a `mock` run in the sense of {{ceg-row}} and would be
 refused at federation-tier admission (`trace_run_kind_mock`).  The
 call is the `entropy` judge, an ablated stage, reviewing a draft reply
 to an observer's request.  The request is withheld and a stub sent in
@@ -1439,6 +1552,10 @@ holds, so no rule is required at the judge.
 {:numbered="false"}
 
 Note to the RFC Editor: please remove this section before publication.
+
+* The document is framed as a carrier-independent specification of the
+  context manifest, with the CIRIS agent trace as one binding
+  ({{ciris-trace}}); the title leads with the context manifest.
 
 * The references name the revisions this suite releases together:
   draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-01.
