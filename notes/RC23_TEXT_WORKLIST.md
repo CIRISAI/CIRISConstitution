@@ -2560,3 +2560,4 @@ Text questions the models raised, to read and rule:
 - Drafts: lane `rc23-ietf-pre12` re-freezing ceg-05, trace-01, trace-context-01 at pre12; not submitted.
 - Drafts re-frozen at pre12 and merged to rc23 (6b1d996): ceg-05 gains the disclosure-set travel rule and the genesis and accord placement sentences; it covers no MLS, X-Wing or acceptance reasons, so none added. Not submitted.
 - CC 2.6.1.10 cites `large_row_bytes` at CC 5.4.3, but the name stands only in Part 2 and constants.tsv: name it in CC 5.4.3 or fix the citation.
+- CC 5.4.4 Welcome seal, precision only (no change of bytes; confirmed to Verify): the `aad` is the cited Commit's row id as its digest bytes alone (32 raw bytes under SHA-256, no row-ref wrapper); `group_id` in `info` is a byte string of 32 bytes, the MLS group id; `joiner` a text string. Say "raw bytes" and "byte string" in the next tag.
