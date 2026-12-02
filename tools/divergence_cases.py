@@ -310,7 +310,7 @@ def cases():
                            SEAT.unseat("u", "A", "B", "member", "g", "group", names=("g",), head=("g",), policy="occurrence_evict")],
                   "ask": {"answer": "stands", "key": "B", "scope": "member", "obj": "g"}})
     # ---- audience ----------------------------------------------------------------------------------------------------
-    for f, srcs, cc, q in [("census:share:{class}", ["C383"], "CC 6.1.9", "held by the author's node and the recipient's node and by no other"),
+    for f, srcs, cc, q in [("census:share:{class}", ["C383"], "CC 6.1.9", "placed at the signer's own `self` and at that recipient, and nowhere else"),
                            ("census:member:share", ["C465"], "CC 3.1.3", "**Yes — addressed:** a member of the room; reach is the named tally member only")]:
         E.append({"implementer": "persist", "family": f, "where": "replication.audience", "kind": "audience", "sources": srcs,
                   "cc_ref": cc, "quote": q, "text_value": "addressed", "census": (f, REPL[0]),

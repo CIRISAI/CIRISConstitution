@@ -1853,7 +1853,7 @@ The following documents are normatively cited; implementations MUST conform to t
 | [RFC-4648] | [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648) — The Base16, Base32, and Base64 Data Encodings; the base64 pin of [CC 8.11.3](part_8_appendices.md#8.11.3) and the base32 `key_id` fingerprint |
 | [RFC-8949] | [RFC 8949](https://www.rfc-editor.org/rfc/rfc8949) — Concise Binary Object Representation (CBOR); the signed object ([CC 2.6.1](#2.6.1)) and the deterministic-CBOR `record_id` profile ([CC 5.3.3.2](part_5_transport_substrate.md#5.3.3.2)) |
 | [RFC-5869] | [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869) — HMAC-based Extract-and-Expand Key Derivation Function (HKDF); every key derivation of Part 5 |
-| [X-Wing] | [draft-connolly-cfrg-xwing-kem](https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/) — X-Wing: general-purpose hybrid post-quantum KEM; the onion hop key and the hybrid KEM of Part 5 |
+| [X-Wing] | [draft-connolly-cfrg-xwing-kem-11](https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/11/) — X-Wing: general-purpose hybrid post-quantum KEM, revision 11; the onion hop key and the hybrid KEM of Part 5 |
 | [HPKE-PQ] | [draft-ietf-hpke-pq](https://datatracker.ietf.org/doc/draft-ietf-hpke-pq/) — Post-quantum and hybrid KEMs for HPKE; the X-Wing HPKE suite |
 | [XChaCha] | [draft-irtf-cfrg-xchacha](https://datatracker.ietf.org/doc/draft-irtf-cfrg-xchacha/) — XChaCha: eXtended-nonce ChaCha and AEAD_XChaCha20_Poly1305; the symbol and frame AEAD of Part 5 |
 | [hybrid-sig] | The **bound-hybrid signature** of the earlier signed object ([CC 8.11.12](part_8_appendices.md#8.11.12)) |
