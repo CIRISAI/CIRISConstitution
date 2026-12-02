@@ -266,6 +266,20 @@
    }
   },
   {
+   "id": "owner_binding_addressed",
+   "title": "An owner-binding may be addressed to one contact",
+   "when": "The binding states self and names one contact in its recipient field.",
+   "why": "An owner may show one contact which nodes it answers for without placing the binding in any cohort. The row is then held by the signer's own self and that contact alone.",
+   "basis": "text",
+   "cc_ref": "CC 3.1.1",
+   "quote": "An owner-binding addressed to one contact is placed as an addressed row",
+   "moves": {
+    "placement": [
+     "ownership:{relation}:{target_kind}:{version}"
+    ]
+   }
+  },
+  {
    "id": "census_published",
    "title": "A federation count is published to everyone",
    "when": "The row is a counter's partial sum for a federation class, or the total made from the two partial sums.",
