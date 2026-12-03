@@ -613,7 +613,7 @@ def cases():
         if f == "self:delegates_to":   # the text reads no cycle: the closing row concludes, the shipped door refuses it
             E[-1]["text_param"]["gate"] = E[-1]["text_value"] = [["any"]]
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
-        "While a tombstone stands, a node does not keep the record's bytes and never serves them", "a tombstoned record is refused at every admission door and never served",
-        "not keeping the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
+        "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
+        "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
         shipped_source="constitution/claims.tsv CLM-purge-whole-or-not (impl refuse_if_tombstoned_attestation; the summary before 6e90792)"))
     return E
