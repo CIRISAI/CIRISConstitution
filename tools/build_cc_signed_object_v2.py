@@ -1116,7 +1116,6 @@ def family_payload_samples():
         ("holon-claim", "holon:claim payload of a claim of exact agreement", D("holon-claim", "body"), [
             ("an exact claim with a score as a decimal", cde(dict(_without(P["holon-claim"], "body"), score=Tag(4, [-1, 5]))))]),
         ("holon-claim", "holon:claim payload placed in a community", W("holon-claim", cohort_scope="community", community_id=gref(5)), [
-            ("a claim placed in a community that names none", W("holon-claim", cohort_scope="community")),
             ("a claim that states no cohort_scope", D("holon-claim", "cohort_scope"))]),
         ("leaf-vouch", "mls:leaf_vouch payload", cde(P["leaf-vouch"]), [
             ("a vouch with no author", D("leaf-vouch", "author")),
@@ -1847,6 +1846,7 @@ def family_payload_rule_checks():
         ("window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "further_prev": [_ref(31)]}), None),
         ("grant-withdrawal", dict(P["grant-withdrawal"][1], refs={"target": _ref(15)}), None),
         ("grant-withdrawal", dict(P["grant-withdrawal"][1], refs={"head": _ref(9)}), None),
+        ("holon-claim", dict(P["holon-claim"][1], cohort_scope="community"), None),
     ]
     caught = 0
     for root, p, fam in breaks:
