@@ -569,6 +569,9 @@ owner-binding = {
 holon-claim = {
   "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the holon's id as text.
   "dimension": tstr,                        ; holon:claim:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a claim's blobs are held for that scope's audience.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "spec": tstr .size (1..128),              ; The declaration format whose checks were run, as ciris/holon-decl/0.
   "holon": tstr .size (1..128),             ; The holon's id: lower-case words joined by full stops, at most 128 bytes.
   "view": tstr .size (1..128),              ; The view's id, in the form of the holon's id.
