@@ -587,7 +587,7 @@ evaluate_subkind_admission(subkind, record, current, proposed):
       return true // unknown subkinds admit on consensus_protocol alone
 ```
 
-In a public room ([CC 3.2](part_3_the_namespace.md#3.2)) a joiner's acceptance counts only from a key whose occurrence sits on a node with a live federation-scope owner-binding. The room's rows are served to strangers, and an unannounced joiner's rows could not be ([CC 5.4.6](part_5_transport_substrate.md#5.4.6)).
+In a public room ([CC 3.2](part_3_the_namespace.md#3.2)) a joiner's acceptance counts only from a key whose occurrence sits on a node with a live federation-scope owner-binding. The room's rows are served to strangers, and an unannounced joiner's rows could not be ([CC 5.4.6](part_5_transport_substrate.md#5.4.6)). A person a row on record places in a minor band has no such key, since no node carrying their occurrence carries a federation-scope owner-binding. They take part in a public room only through a guardian's seat ([CC 3.4.13](part_3_the_namespace.md#3.4.13) Q5).
 
 A `cohort_subkind` outside this list brings no predicate of its own. Admission is decided by the group's declared protocol and by the predicates this section states, so every node reaches the same answer from the same rows.
 
