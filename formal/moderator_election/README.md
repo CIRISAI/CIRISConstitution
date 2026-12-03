@@ -20,6 +20,23 @@
 
 Worked examples by `decide`: a three-way tie for weakest that the declared count settles and the election's leaves unseated; a clear count both agree on in two listings; a repeated ballot changes nothing; a person with two different ballots drops out; a declining winner passes the duty to the next.
 
-**What it does not model.** The 24 h clock (per node, first held, as every window), the count running again after a tie, and the roster's inputs; the model takes the roster as given.
+**What it does not model.** The clocks of the ballot window and of each grace (`ElectionSeat.tla`, below), the count running again after a tie, and the roster's inputs; the model takes the roster as given.
 
 **Run.** `lean -M 6000 -T 200000 Election.lean` (exit 0, no `sorry`).
+
+## `ElectionSeat.tla` — the same rows seat the same member on every node
+
+**The rule (CC 4.5.13, "One result on every node").** The 24 h ballot window and each candidate's grace close by two rows of `window:{state}`, a held row and a landing, signed by one member of the roster the election names. An acceptance is counted only where the node holds the landing that closes the ballot window. A candidate is passed over only by a held landing that closes its grace, and an acceptance concurrent with that landing is counted with it.
+
+**The model.** Two nodes, three candidates in runoff order. Rows are signed anywhere and reach each node in any order: the ballot window's landing, each candidate's acceptance, the landings of the first two candidates' graces, the first candidate's decline, and an acceptance by the first candidate that has its grace's landing in its past (held only after that landing, and counted for nothing). A node's seat is a function of the rows it holds.
+
+| | Property | Config | Result |
+|---|---|---|---|
+| ME.same | two nodes that hold the same rows seat the same member | `ElectionSeat.cfg` | holds |
+| ME.close | nobody is seated before the node holds the ballot window's landing | `ElectionSeat.cfg` | holds |
+| ME.accept | the seated member accepted by its own row and did not decline | `ElectionSeat.cfg` | holds |
+| ME.pass | every candidate ahead of the seated one declined or a held landing closed its grace | `ElectionSeat.cfg` | holds |
+| planted break | a pass-over read from the node's own clock: once a node holds the ballot's close and no acceptance of a candidate, its grace may lapse there, and a later acceptance is not counted | `ElectionSeat_plant_clock.cfg` | `Inv_SameRowsSameSeat` violated |
+| witness | a landing closing the first candidate's grace seats the second | `ElectionSeat_witness_second.cfg` | `Wit_NeverSecond` violated |
+
+**Run.** `java -cp tla2tools.jar tlc2.TLC -deadlock -config ElectionSeat.cfg ElectionSeat.tla`, and the two configs that must fail.

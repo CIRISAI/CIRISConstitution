@@ -44,7 +44,8 @@ def num(g):
     """A stated figure as an integer: digits (with thousands commas) or a number word below twenty."""
     if g.replace(",", "").isdigit():
         return int(g.replace(",", ""))
-    return SMALL.index(g.lower()) if g.lower() in SMALL else g
+    tens = {w: n for n, w in WORDS.items()}
+    return SMALL.index(g.lower()) if g.lower() in SMALL else tens.get(g.lower(), g)
 
 
 def rows(p):
@@ -93,8 +94,8 @@ def main():
     checks = [
         ("formal/README.md", r"written as a property: (\d+) of them today, across (\d+) models", (c["properties"], c["models"])),
         ("formal/README.md", r"\((\d+) states over (\d+) variables in (\d+) planes\)", (c["states"], c["variables"], c["planes"])),
-        ("formal/README.md", r"\((\w+) entries, `T0`–`T(\d+)`", (WORDS.get(c["entries"], str(c["entries"])), last)),
-        ("formal/cewp_node/README.md", r"the (\w+) entries `T0`–`T(\d+)`", (WORDS.get(c["entries"], str(c["entries"])), last)),
+        ("formal/README.md", r"\((\w+) entries, `T0`–`T(\d+)`", (c["entries"], last)),
+        ("formal/cewp_node/README.md", r"the (\w+) entries `T0`–`T(\d+)`", (c["entries"], last)),
         ("formal/cewp_node/README.md", r"\((\d+) states, (\d+) variables, (\d+) planes\) and the (\d+) properties",
          (c["states"], c["variables"], c["planes"], c["properties"])),
         ("formal/cewp_node/README.md", r"the (\d+) atoms \(catalogue version (\d+)\)", (c["atoms"], c["catalogue_version"])),
@@ -116,7 +117,7 @@ def main():
                       r"\[agent\]\([^)]*\) (\d+), \[edge\]\([^)]*\) (\d+)\.",
          tuple(dimp.get(k, 0) for k in ("persist", "tooling", "agent", "edge"))),
         ("constitution/EXECUTIVE_SUMMARY.md", r"(\w+) machine-checked models, a table of every state", (c["models"],)),
-        ("constitution/EXECUTIVE_SUMMARY.md", r"and (\w+) test networks", (WORDS.get(c["entries"], str(c["entries"])),)),
+        ("constitution/EXECUTIVE_SUMMARY.md", r"and (\w+) test networks", (c["entries"],)),
         ("constitution/EXECUTIVE_SUMMARY.md", r"a published list of (\d+) cases", (dmeta["total"],)),
     ]
     if sum(dimp.values()) != dmeta["total"] or set(dimp) - {"persist", "tooling", "agent", "edge"}:

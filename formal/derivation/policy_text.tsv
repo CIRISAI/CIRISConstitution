@@ -82,10 +82,6 @@ default_content	counted_at	named	CC 2.7.4	A count is over the members at the hea
 default_standing	counted_at	named	CC 2.7.4	A count is over the members at the head its row names
 default_irreversible	counted_at	named	CC 2.7.4	A count is over the members at the head its row names
 community_invite	counted_at	named	CC 2.7.4	A count is over the members at the head its row names
-election_open	count_set	member	CC 4.5.13	An election for an ended duty seat is opened by a row counted over the room's members, by strict majority with a floor of two voices, or the roster's size if smaller.
-election_open	voice	person	CC 4.5.13	A vote counts once per person, whatever the number of their devices.
-election_open	voices	scrubs	CC 4.5.13	An election for an ended duty seat is opened by a row counted over the room's members, by strict majority with a floor of two voices, or the roster's size if smaller.
-election_open	counted_at	named	CC 2.4	judged on the *receiver's own* fold over the members at the roster head the row names
 moderation_action	voices	ballot	CC 4.5.13	is a row of the family `ballot:moderation_action`
 accord_halt	counted_at	named	CC 4.2.1.3	and the bundle it is counted over as `head`
 accord_majority	counted_at	named	CC 4.2.1.3	and the bundle it is counted over as `head`

@@ -238,6 +238,8 @@ These are settled. Each row names the gap, its terminal status, and the section 
 | A machine-readable description of every endpoint | Committed at [CC 5.3.5](part_5_transport_substrate.md#5.3.5). |
 | The members' vote on a moderation action | **CLOSED** in [CC 4.5.13](part_4_composition_governance.md#4.5.13): a member's vote is a `ballot:moderation_action` row, and the count is over the members who voted, floor two. The causal kernel's cases run it. |
 | Membership and the duty seat | **CLOSED** in [CC 4.5.4](part_4_composition_governance.md#4.5.4): an end of the holder's stay ends the duty seats conferred in its past, and a founder resigns one duty by a withdrawal that names it. The causal kernel's cases run it. |
+| The withhold window of an undefended report | **CLOSED** in [CC 4.5.13](part_4_composition_governance.md#4.5.13): the removal of an undefended report is withheld for the `CommunityStandards` window of [CC 4.5.3](part_4_composition_governance.md#4.5.3) before the bytes are deleted, and a lift by the members within it restores the item. |
+| An election's opening row | **CLOSED** in [CC 4.5.13](part_4_composition_governance.md#4.5.13): nothing signed opens an election, and no row opens one. |
 | A moderator's lone removal of an agent's key | **CLOSED** in [CC 4.5.13](part_4_composition_governance.md#4.5.13): the removal is in force by the end rule, and the members' lift is the row that seats the key again. The causal kernel's cases run it. |
 | A removed room key seated again | **CLOSED** in [CC 3.1.3.2](part_3_the_namespace.md#3.1.3.2): a room key whose end stands is not seated again. |
 | The Welcome's signed bytes and HPKE context | **CLOSED** in [CC 5.4.4](part_5_transport_substrate.md#5.4.4): the Welcome's sender authentication is its row's own signature, by the committer. The HPKE `info` binds a domain label, the group and the joiner, and the `aad` is the row id of the Commit the row cites. |
@@ -269,10 +271,9 @@ These are settled. Each row names the gap, its terminal status, and the section 
 | A proposal's stated end and the node's fuse in the door model ([CC 3.1.3.2](part_3_the_namespace.md#3.1.3.2), [CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The door model closes every window of the policy table by rows, and a count that is met needs no landing. An acceptance's signed instant is checked against the proposal's `expires_at` at the door, and no model runs that check. The halted node reads its fuse on its own clock, and the door model stands a landing in for that reading. |
 | A non-member's view of a public room's live stream ([CC 5.1](part_5_transport_substrate.md#5.1), [CC 5.3.3.5](part_5_transport_substrate.md#5.3.3.5), [CC 5.3.3.7](part_5_transport_substrate.md#5.3.3.7)) | **OPEN.** [CC 5.1](part_5_transport_substrate.md#5.1) states that a viewer of a public room's live stream needs no seat, and that the stream's key is granted to any requester. [CC 5.3.3.5](part_5_transport_substrate.md#5.3.3.5) closes an inbound link from a non-member. No sentence states the link by which a non-member receives the stream's chunks. |
 | A member's governance vote under an affiliation's charter ([CC 4.4.3.12](part_4_composition_governance.md#4.4.3.12)) | **OPEN.** The text says that members of an affiliation hold no governance vote unless its charter grants one. No member of the affiliation's record grants one, so no charter can, and its officers are the only voices. |
-| An election's opening row and a recall ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** An election for an ended duty seat is opened by a row counted over the room's members, and a recall is one row cosigned by the standing roster. No family carries either row. |
+| A recall's row ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** A recall is one row cosigned by more than two thirds of the standing roster. No family carries that row. |
 | The re-seating row of an agent's key ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The members' lift of a moderator's lone removal of an agent's key is a re-seating row that cites the removal and names the objections that are its voices. No family carries that row. |
 | Rejoining by an external commit ([CC 5.1](part_5_transport_substrate.md#5.1)) | **OPEN.** No family carries a GroupInfo, so no member rejoins by an external commit. A member off the deciding line rejoins only by applying that line or by another member's Add. |
-| The withhold window of an undefended report ([CC 4.5.13](part_4_composition_governance.md#4.5.13), [CC 4.5.3](part_4_composition_governance.md#4.5.3)) | **OPEN.** For a report undefended, each node writes the tombstone of [CC 4.5.3](part_4_composition_governance.md#4.5.3) naming the proposal where a notice's id would stand. The withhold windows are stated by basis, and that tombstone names none. |
 | Counted changes at one head by different voices ([CC 2.7.8](part_2_the_grammar.md#2.7.8)) | **OPEN.** Two counted changes to one body that name the same head, each met by a different set of voices, have no order the text states. |
 | A confirmation from a served value, and a write's answer a later item reads ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The client's items have no form for a confirmation that depends on a value the node serves, nor for a write whose answer carries members a later item branches on. |
 | The cap on a census count's nodes per owner ([CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9)) | **OPEN.** A count of the mesh counts nodes, at most eight per owner. No sentence says how that cap is enforced or by whom, and no refusal token names it. |
@@ -2737,7 +2738,7 @@ Body: `hardware_class` (text only)
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
-| attest | registered | selfAct | true | true (always) | withdraw |
+| attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
 | withdraw | author | selfAct | false | false | attest |
 | recant | author | selfAct | false | false | attest |
 | supersede | author | selfAct | false | false | supersede |
@@ -2747,7 +2748,7 @@ Count: `none` (CC 3.1.11)
 Fold:
 - `key=attesting_key_id,holon,view,consumer,kind; pick=tips; absent=none; by=reader` (CC 3.1.11)
 
-Body: `author`, `dimension`, `spec`, `holon`, `view`, `consumer`, `kind`, `declaration`, `evidence_refs`, `score`, `confidence`, `body`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `holon`, `view`, `consumer`, `kind`, `declaration`, `evidence_refs`, `score`, `confidence`, `body`, `refs`, `asserted_at`
 
 **`identity:canonical_binding:{canonical_hash}`** — Identity, thing
 

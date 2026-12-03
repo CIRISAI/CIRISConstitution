@@ -833,7 +833,7 @@ def family_payloads():
             "author": iref(1), "dimension": "view_consent:reported:v1", "cohort_scope": "community", "community_id": gref(5),
             "refs": {"also": {"cites": [_ref(44)]}}, "asserted_at": t}),
         "holon-claim": ("holon:claim", {
-            "author": iref(1), "dimension": "holon:claim:v1", "spec": "ciris/holon-decl/0", "holon": "sample.holon",
+            "author": iref(1), "dimension": "holon:claim:v1", "cohort_scope": "federation", "spec": "ciris/holon-decl/0", "holon": "sample.holon",
             "view": "sample.view", "consumer": "sample.consumer", "kind": "bound", "declaration": dig,
             "evidence_refs": [dig, [-16, bytes([8]) * 32]], "score": 1000000, "confidence": 900000,
             "body": {"bound": Tag(4, [-2, 5]), "unit": "ratio", "basis": "price"}, "asserted_at": t}),
@@ -1115,6 +1115,8 @@ def family_payload_samples():
             ("an empty refs", cde(holon_follows(refs={})))]),
         ("holon-claim", "holon:claim payload of a claim of exact agreement", D("holon-claim", "body"), [
             ("an exact claim with a score as a decimal", cde(dict(_without(P["holon-claim"], "body"), score=Tag(4, [-1, 5]))))]),
+        ("holon-claim", "holon:claim payload placed in a community", W("holon-claim", cohort_scope="community", community_id=gref(5)), [
+            ("a claim that states no cohort_scope", D("holon-claim", "cohort_scope"))]),
         ("leaf-vouch", "mls:leaf_vouch payload", cde(P["leaf-vouch"]), [
             ("a vouch with no author", D("leaf-vouch", "author")),
             ("a vouch with no suite", D("leaf-vouch", "suite")),
@@ -1844,6 +1846,7 @@ def family_payload_rule_checks():
         ("window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "further_prev": [_ref(31)]}), None),
         ("grant-withdrawal", dict(P["grant-withdrawal"][1], refs={"target": _ref(15)}), None),
         ("grant-withdrawal", dict(P["grant-withdrawal"][1], refs={"head": _ref(9)}), None),
+        ("holon-claim", dict(P["holon-claim"][1], cohort_scope="community"), None),
     ]
     caught = 0
     for root, p, fam in breaks:

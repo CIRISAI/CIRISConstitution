@@ -1206,6 +1206,9 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 |---|---|---|---|---|---|---|
 | `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The signer, under its own name. The CWT sub is the holon's id as text. |
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | holon:claim:v1; the row's type is scores. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [3.1.11](part_3_the_namespace.md#3.1.11) | Where the row is placed: any scope; a claim's blobs are held for that scope's audience. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
 | — | `"spec"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The declaration format whose checks were run, as ciris/holon-decl/0. |
 | — | `"holon"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The holon's id: lower-case words joined by full stops, at most 128 bytes. |
 | — | `"view"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The view's id, in the form of the holon's id. |

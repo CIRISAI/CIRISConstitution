@@ -527,6 +527,9 @@ owner_binding	owner-binding	"refs"	-	payload	refs	iff the row carries on_behalf_
 owner_binding	owner-binding	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 holon_claim	holon-claim	"author"	attesting_key_id	payload	identity-ref	always	3.1.11	The signer, under its own name. The CWT sub is the holon's id as text.
 holon_claim	holon-claim	"dimension"	dimension	payload	tstr	always	3.1.11	holon:claim:v1; the row's type is scores.
+holon_claim	holon-claim	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.11	Where the row is placed: any scope; a claim's blobs are held for that scope's audience.
+holon_claim	holon-claim	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+holon_claim	holon-claim	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 holon_claim	holon-claim	"spec"	-	payload	tstr .size (1..128)	always	3.1.11	The declaration format whose checks were run, as ciris/holon-decl/0.
 holon_claim	holon-claim	"holon"	-	payload	tstr .size (1..128)	always	3.1.11	The holon's id: lower-case words joined by full stops, at most 128 bytes.
 holon_claim	holon-claim	"view"	-	payload	tstr .size (1..128)	always	3.1.11	The view's id, in the form of the holon's id.

@@ -3,7 +3,7 @@
   "source": "tools/build_csd4_chain.py",
   "pins": {
    "state_table_sha256": "49806bf07e99955b159a5dbc4939e46ea976b30c93ea7e2580ec2a101a60de9f",
-   "invariants_sha256": "7a299a08d0c63e073c0d6aac903ed1bc579856fecaee7ff82f5d65df76c49eb7",
+   "invariants_sha256": "6e93cd0a71fe068bc6db187d078f4a143084eeacaa7eecd5cf99113cd78ec042",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
    "claims_sha256": "d37c6eaa8a4aa4f73ac5278cc7a03c6846f60daf7b5860f40e7b477035d106d1",
@@ -29,7 +29,7 @@
   "counts": {
    "atoms": 156,
    "states": 242,
-   "invariants": 295,
+   "invariants": 299,
    "claims": 608,
    "entries": 20,
    "refusal_tokens": 162
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "f671e40ae92caa5ba9d018d7ee9c91be5eb62f5410eadcd0203ad2a7110b5174"
+  "chain_sha256": "d88acdae1912f88893f045cb7fba7c4f42f210a859ffd170666a38c820da41cb"
  },
  "chain": [
   {
@@ -21659,6 +21659,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.same",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; the clock twin fails by design"
+    },
+    {
+     "inv_id": "ME.close",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAfterClose",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.accept",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAccepted",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.pass",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_PassedByRow",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; a landing passing over the first seats the second (witness)"
     }
    ],
    "claims": [
@@ -21679,6 +21715,18 @@
        "symbols": [
         "check_promotion_cohort_standing"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
       }
      ]
     },
@@ -36456,6 +36504,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.same",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; the clock twin fails by design"
+    },
+    {
+     "inv_id": "ME.close",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAfterClose",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.accept",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAccepted",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.pass",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_PassedByRow",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; a landing passing over the first seats the second (witness)"
     }
    ],
    "claims": [
@@ -36476,6 +36560,18 @@
        "symbols": [
         "check_promotion_cohort_standing"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
       }
      ]
     },
@@ -36617,6 +36713,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.same",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; the clock twin fails by design"
+    },
+    {
+     "inv_id": "ME.close",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAfterClose",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.accept",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAccepted",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.pass",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_PassedByRow",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; a landing passing over the first seats the second (witness)"
     }
    ],
    "claims": [
@@ -36637,6 +36769,18 @@
        "symbols": [
         "check_promotion_cohort_standing"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
       }
      ]
     },
@@ -36778,6 +36922,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.same",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; the clock twin fails by design"
+    },
+    {
+     "inv_id": "ME.close",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAfterClose",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.accept",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAccepted",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.pass",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_PassedByRow",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; a landing passing over the first seats the second (witness)"
     }
    ],
    "claims": [
@@ -36798,6 +36978,18 @@
        "symbols": [
         "check_promotion_cohort_standing"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
       }
      ]
     },

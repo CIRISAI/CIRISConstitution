@@ -14,7 +14,7 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 
 | column | families |
 |---|---|
-| placement | `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `location_proof:{version}`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `stream:head`, `view_consent:{class}`, `window:{state}` |
+| placement | `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `location_proof:{version}`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `stream:head`, `view_consent:{class}`, `window:{state}` |
 | subject_rule | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `lawful_order:release`, `location_proof:{version}`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `preserve_request`, `preserve_response`, `regard:{subject_kind}`, `retirement:{state}`, `stream:head`, `view_consent:{class}`, `window:{state}` |
 | cosign_rule | `act:ack`, `admission:unit`, `ballot:moderation_action`, `ballot:moderator_acceptance` |
 | freshness | `act:ack`, `admission:unit`, `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `regard:{subject_kind}`, `stream:head`, `view_consent:{class}`, `window:{state}` |
