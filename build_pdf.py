@@ -135,6 +135,8 @@ def preamble(title="The CIRIS Constitution", subtitle=None):
 % before it to end early: the emergency pass makes that break feasible instead of letting
 % the token run into the margin
 \tolerance=2000 \emergencystretch=3em \hbadness=10000
+% no paragraph leaves its first or last line alone at a page foot or top
+\widowpenalty=10000 \clubpenalty=10000 \makeatletter\@clubpenalty=10000\makeatother
 \titleformat{\section}{\LARGE\bfseries\color{accent}}{}{0pt}{}[\vspace{2pt}\hrule]
 % a heading never hyphenates its own title (subjec-/t-set) and never fills the measure
 \titleformat{\subsection}{\large\bfseries\color{accent!85}\raggedright\hyphenpenalty=10000}{}{0pt}{}
