@@ -2018,6 +2018,21 @@ CIRISAgent:
   per-level schema is {{TRACE-SCHEMA-JSON}}, and its conscience shards
   are described in {{FSD-SHARDS}}.
 
+CIRISAgent, next evaluator design (in development):
+: Not released.  On a branch from v2.24.4-stable two evaluators are
+  called in one pass.  The principled evaluator weighs the response
+  on principles, realism and scope and proposes no action; the common
+  sense and domain evaluators are not called, so `DMA_RESULTS`
+  carries no `csdma` and no `dsdma`.  The identity check
+  ({{idma-result}}) is replaced by a reading of what the signed rules
+  in force give the sender for the request and of what the action
+  record shows, and it no longer produces `k_eff`,
+  `correlation_risk`, `phase` or `fragility_flag`.  The members of
+  `DMA_RESULTS` and `IDMA_RESULT` in this document are those of
+  v2.24.4-stable.  This document gives the new members when a release
+  emits them under a trace format version; the branch's names may
+  change before then.
+
 ciris-lens-core:
 : CIRIS L3C.  The sealing library, which the agent at v2.24.4-stable
   loads from the CIRIS server package, version 0.5.255.  The agent's sources name it as
@@ -2692,6 +2707,10 @@ Points these components show:
 {:numbered="false"}
 
 Note to the RFC Editor: please remove this section before publication.
+
+* Implementation Status records a next evaluator design, in
+  development and not released, that will change the members of
+  `DMA_RESULTS` and `IDMA_RESULT`.  This revision changes none.
 
 * The references name the revisions this suite releases together:
   draft-moore-scitt-ciris-ceg-05 and

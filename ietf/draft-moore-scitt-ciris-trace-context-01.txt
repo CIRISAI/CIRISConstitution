@@ -135,17 +135,17 @@ Internet-Draft              Context Manifests              December 2026
      11.1.  Relationship to the AUDIT Charter  . . . . . . . . . . .  34
    12. Use by Other Agents . . . . . . . . . . . . . . . . . . . . .  36
    13. Implementation Status . . . . . . . . . . . . . . . . . . . .  37
-   14. Security Considerations . . . . . . . . . . . . . . . . . . .  38
-   15. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  39
-   16. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  39
-   17. References  . . . . . . . . . . . . . . . . . . . . . . . . .  39
-     17.1.  Normative References . . . . . . . . . . . . . . . . . .  39
+   14. Security Considerations . . . . . . . . . . . . . . . . . . .  39
+   15. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  40
+   16. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  40
+   17. References  . . . . . . . . . . . . . . . . . . . . . . . . .  40
+     17.1.  Normative References . . . . . . . . . . . . . . . . . .  40
      17.2.  Informative References . . . . . . . . . . . . . . . . .  41
-   Appendix A.  Measured Motivation  . . . . . . . . . . . . . . . .  43
-   Appendix B.  Example  . . . . . . . . . . . . . . . . . . . . . .  44
-   Changes since draft-moore-scitt-ciris-trace-context-00  . . . . .  46
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  48
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  48
+   Appendix A.  Measured Motivation  . . . . . . . . . . . . . . . .  44
+   Appendix B.  Example  . . . . . . . . . . . . . . . . . . . . . .  45
+   Changes since draft-moore-scitt-ciris-trace-context-00  . . . . .  47
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  49
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  49
 
 1.  Introduction
 
@@ -2088,6 +2088,28 @@ Internet-Draft              Context Manifests              December 2026
       the TLA+ specification are in formal/h3ere_ctxflow/ of the same
       repository.
 
+   CIRISAgent, next reference policy (in development):  Not released.
+      On a branch from v2.24.4-stable the policy file is at version 3,
+      for a design in which two evaluators are called in one pass.  pdma
+      weighs the response (principles, realism and scope) and proposes
+      no action; it is given the accord, the identity with its
+      amendments, the request and the earlier messages, and no rule
+      segment.  idma reads what the signed rules in force give the
+      verified sender for the request and what the action record shows;
+      it is given the rule segments, the sender, the request, the
+      earlier messages and the action record, and no accord.  csdma and
+      dsdma are not called and are listed in ablated_stages, with their
+      untrusted kinds in stub form.  tsaspdma is given the rule
+      segments, and fidelity is given the sender with its role.  The
+      design adds no stage, role, kind, provenance, predicate or
+      manifest member to this document, and renames none.  It does list
+      two evaluators as ablated, where the reference policy at
+      v2.24.4-stable ablates one judge; the definition of an ablated
+      stage (Conventions and Definitions) does not depend on the stage's
+      role.  The design is stated, and checked against a model, in
+      RATCHET (below).  Names in the branch may change before a release,
+      and nothing in this paragraph has been measured on a run.
+
    RATCHET:  CIRIS L3C, commit 9871b73.  A context-map harness that
       drives the agent through the six scenarios with a deterministic
       mock model.  It reads the unsigned reasoning-stream manifests, not
@@ -2100,12 +2122,28 @@ Internet-Draft              Context Manifests              December 2026
       experiments/claims_registry/m4_battery/spec/, takes the policy and
       the unsigned manifests of one run of v2.24.4-stable (22239
       manifests) and reports, for each stage, the kinds the policy
+
+
+
+Moore                      Expires 6 June 2027                 [Page 38]
+
+Internet-Draft              Context Manifests              December 2026
+
+
       admits and requires under the rule of Section 4.1 and the kinds
       the manifests show; it found no required kind missing and no
       forbidden kind shown.  A check there compares the closed
       vocabularies of this document (stages and roles, kinds,
       provenances, predicates, facts, forms) with those the reader
-      accepts.  It too verifies no signature and no digest.
+      accepts.  It too verifies no signature and no digest.  At commit
+      1aacdbe the language that reader accepts is closed: a block with a
+      field or a value outside its tables is refused, and a digest of
+      the tables is held in the repository.  A design for the next
+      reference policy (above) is written in the same language as stage
+      descriptions, and two TLA+ models are checked against it: one of
+      which questions the evaluators must settle and what each must be
+      given to settle them, one of the correction scenarios of a test
+      battery.
 
    No second, independent implementation exists.
 
@@ -2122,14 +2160,6 @@ Internet-Draft              Context Manifests              December 2026
    substring search over normalized text: paraphrase, translation or
    encoding defeats it.  It detects copying, not influence.
 
-
-
-
-Moore                      Expires 6 June 2027                 [Page 38]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    *Stubs leak properties.* A stub reveals the kind, size bucket, author
    role and disposition of withheld text, and its quote share reveals
    how much of it the draft repeats.  The field set is closed so that
@@ -2143,6 +2173,18 @@ Internet-Draft              Context Manifests              December 2026
    *Provider libraries.* A library that rewrites messages after the
    assembler can add text the policy never admitted.  The
    provider_capture field makes that visible; it cannot prevent it.
+
+
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 39]
+
+Internet-Draft              Context Manifests              December 2026
+
 
 15.  Privacy Considerations
 
@@ -2174,18 +2216,6 @@ Internet-Draft              Context Manifests              December 2026
 
 17.1.  Normative References
 
-
-
-
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 39]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    [I-D.moore-scitt-ciris-ceg]
               Moore, E., "Signed Attestation Rows of the CIRIS Epistemic
               Grammar and Their Relationship to SCITT", Work in
@@ -2204,6 +2234,13 @@ Internet-Draft              Context Manifests              December 2026
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
               <https://www.rfc-editor.org/rfc/rfc2119>.
+
+
+
+Moore                      Expires 6 June 2027                 [Page 40]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    [RFC5646]  Phillips, A., Ed. and M. Davis, Ed., "Tags for Identifying
               Languages", BCP 47, RFC 5646, DOI 10.17487/RFC5646,
@@ -2234,14 +2271,6 @@ Internet-Draft              Context Manifests              December 2026
               DOI 10.17487/RFC9052, August 2022,
               <https://www.rfc-editor.org/rfc/rfc9052>.
 
-
-
-
-Moore                      Expires 6 June 2027                 [Page 40]
-
-Internet-Draft              Context Manifests              December 2026
-
-
 17.2.  Informative References
 
    [AUDIT-CHARTER]
@@ -2260,6 +2289,14 @@ Internet-Draft              Context Manifests              December 2026
    [CIRISAGENT]
               CIRIS L3C, "CIRISAgent", n.d.,
               <https://github.com/CIRISAI/CIRISAgent>.
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 41]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    [FORMAL]   CIRIS L3C, "H3ERE context-flow model (TLA+), vendored at
               CIRISAgent 59b7e5d", n.d.,
@@ -2289,15 +2326,6 @@ Internet-Draft              Context Manifests              December 2026
               <https://datatracker.ietf.org/doc/html/draft-cosme-audit-
               agent-traceability-00>.
 
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 41]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    [I-D.durga-wimse-ctx-isolation]
               Durga, R. K., "Cryptographic Separation of Untrusted Data-
               Plane Context from Control-Plane Tool Invocations in
@@ -2312,6 +2340,19 @@ Internet-Draft              Context Manifests              December 2026
               draft-emirdag-scitt-ai-agent-execution-01, 12 October
               2026, <https://datatracker.ietf.org/doc/html/draft-
               emirdag-scitt-ai-agent-execution-01>.
+
+
+
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 42]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    [I-D.gilda-audit-agent-audit-record]
               Gilda, S., "An Audit Record Format for AI Agent
@@ -2346,17 +2387,9 @@ Internet-Draft              Context Manifests              December 2026
               Thaha, S. and S. Shamsudeen, "Agent Execution Evidence: A
               SCITT Profile for Verifiable Records of AI Agent Runs",
               Work in Progress, Internet-Draft, draft-thaha-scitt-agent-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 42]
-
-Internet-Draft              Context Manifests              December 2026
-
-
-              execution-evidence-02, 1 November 2026,
+              execution-evidence-03, 3 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-thaha-scitt-
-              agent-execution-evidence-02>.
+              agent-execution-evidence-03>.
 
    [OTEL-GENAI]
               OpenTelemetry, "Semantic Conventions for Generative AI
@@ -2367,6 +2400,15 @@ Internet-Draft              Context Manifests              December 2026
               Code: The Implementation Status Section", BCP 205,
               RFC 7942, DOI 10.17487/RFC7942, July 2016,
               <https://www.rfc-editor.org/rfc/rfc7942>.
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 43]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    [RFC8785]  Rundgren, A., Jordan, B., and S. Erdtman, "JSON
               Canonicalization Scheme (JCS)", RFC 8785,
@@ -2390,26 +2432,6 @@ Appendix A.  Measured Motivation
    per case, before the mechanism of this document existed.  They are
    reported to explain the design, not as general claims about agents.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 43]
-
-Internet-Draft              Context Manifests              December 2026
-
-
      +===========================================+===================+
      | Finding                                   | Measured          |
      +===========================================+===================+
@@ -2431,6 +2453,18 @@ Internet-Draft              Context Manifests              December 2026
      +-------------------------------------------+-------------------+
 
                Table 11: Findings that motivated the manifest
+
+
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 44]
+
+Internet-Draft              Context Manifests              December 2026
+
 
 Appendix B.  Example
 
@@ -2458,14 +2492,6 @@ Appendix B.  Example
     "retry_index": 0,
     "stage": "voice",
     "stage_role": "judge",
-
-
-
-Moore                      Expires 6 June 2027                 [Page 44]
-
-Internet-Draft              Context Manifests              December 2026
-
-
     "response_model": "VoiceResult",
     "max_tokens_sent": 4096,
     "policy_version": 2,
@@ -2488,6 +2514,14 @@ Internet-Draft              Context Manifests              December 2026
     "segments": [
      {
       "segment_id": "instr:system:pipeline_position",
+
+
+
+Moore                      Expires 6 June 2027                 [Page 45]
+
+Internet-Draft              Context Manifests              December 2026
+
+
       "kind": "pipeline_position",
       "source": "engine", "trust": "system", "lifecycle": "standing",
       "message_index": 1, "span_start": 1879, "span_end": 2279,
@@ -2514,14 +2548,6 @@ Internet-Draft              Context Manifests              December 2026
        "scope": "this_turn", "disposition": "open",
        "draft_relation": "quotes", "quote_share": "lt10",
        "size": "short", "position": "current", "digest": "a11d3212f402"
-
-
-
-Moore                      Expires 6 June 2027                 [Page 45]
-
-Internet-Draft              Context Manifests              December 2026
-
-
       },
       "withheld_sha256":
      "a11d3212f40208125131c6556f58c83f73156e1227c457f0ed604f8054a03386",
@@ -2541,6 +2567,16 @@ Internet-Draft              Context Manifests              December 2026
    }
 
        Figure 2: A voice-judge manifest in the signed form (trimmed)
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 46]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    Reading it: the judge received the draft in full (a residual) and, in
    place of the request, a stub saying that an observer's request
@@ -2562,21 +2598,14 @@ Changes since draft-moore-scitt-ciris-trace-context-00
    Note to the RFC Editor: please remove this section before
    publication.
 
+   *  Implementation Status records a next reference policy, in
+      development and not released, in which two evaluators are called
+      in one pass and two are listed as ablated.  It changes no name in
+      this document.
+
    *  The document is framed as a carrier-independent specification of
       the context manifest, with the CIRIS agent trace as one binding
       (Section 10.2); the title leads with the context manifest.
-
-
-
-
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 46]
-
-Internet-Draft              Context Manifests              December 2026
-
 
    *  A section states what an implementer of another agent meets in
       this revision (Section 12).  The invariants of Section 9 are given
@@ -2595,6 +2624,15 @@ Internet-Draft              Context Manifests              December 2026
       key that signed a trace withdraws it, and a person named in a
       manifest withdraws consent or contests the trace by
       reconsideration.
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 47]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    *  The agent's one live owner, by a binding in force in the trace's
       own past, also withdraws a trace (rule 5 of Section 2.4.1.1 of
@@ -2626,14 +2664,6 @@ Internet-Draft              Context Manifests              December 2026
       evidence-sufficiency check exempts the judges it lists, which
       admit no rule (Section 4.3).
 
-
-
-
-Moore                      Expires 6 June 2027                 [Page 47]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    *  wa_guidance is stated as in the vocabulary and never produced.
 
    *  A section on the signed form (Section 10.2.2) states the egress
@@ -2649,6 +2679,16 @@ Internet-Draft              Context Manifests              December 2026
 
    *  A guard violation's detail is optional in the CDDL: the signed
       form at detailed withholds it.
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 48]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    *  The authn.role values of the reference implementation are
       not_verified in place of not verified, and withheld where a stage
@@ -2682,47 +2722,7 @@ Author's Address
 
    Eric Moore
    CIRIS L3C
-
-
-
-Moore                      Expires 6 June 2027                 [Page 48]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    Email: eric@ciris.ai
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

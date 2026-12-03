@@ -1531,6 +1531,28 @@ CIRISAgent:
   TLA+ specification are in `formal/h3ere_ctxflow/` of the same
   repository.
 
+CIRISAgent, next reference policy (in development):
+: Not released.  On a branch from v2.24.4-stable the policy file is
+  at version 3, for a design in which two evaluators are called in
+  one pass.  `pdma` weighs the response (principles, realism and
+  scope) and proposes no action; it is given the accord, the identity
+  with its amendments, the request and the earlier messages, and no
+  rule segment.  `idma` reads what the signed rules in force give the
+  verified sender for the request and what the action record shows;
+  it is given the rule segments, the sender, the request, the earlier
+  messages and the action record, and no accord.  `csdma` and `dsdma`
+  are not called and are listed in `ablated_stages`, with their
+  untrusted kinds in stub form.  `tsaspdma` is given the rule
+  segments, and `fidelity` is given the sender with its role.  The
+  design adds no stage, role, kind, provenance, predicate or manifest
+  member to this document, and renames none.  It does list two
+  evaluators as ablated, where the reference policy at v2.24.4-stable
+  ablates one judge; the definition of an ablated stage
+  (Conventions and Definitions) does not depend on the stage's role.  The design is
+  stated, and checked against a model, in RATCHET (below).  Names in
+  the branch may change before a release, and nothing in this
+  paragraph has been measured on a run.
+
 RATCHET:
 : CIRIS L3C, commit 9871b73.  A context-map harness that drives the
   agent through the six scenarios with a deterministic mock model.  It
@@ -1548,7 +1570,14 @@ RATCHET:
   forbidden kind shown.  A check there compares the closed
   vocabularies of this document (stages and roles, kinds, provenances,
   predicates, facts, forms) with those the reader accepts.  It too
-  verifies no signature and no digest.
+  verifies no signature and no digest.  At commit 1aacdbe the
+  language that reader accepts is closed: a block with a field or a
+  value outside its tables is refused, and a digest of the tables is
+  held in the repository.  A design for the next reference policy
+  (above) is written in the same language as stage descriptions, and
+  two TLA+ models are checked against it: one of which questions the
+  evaluators must settle and what each must be given to settle them,
+  one of the correction scenarios of a test battery.
 
 No second, independent implementation exists.
 
@@ -1736,6 +1765,11 @@ and the segment list may not cover the call (check V7 of {{verify}}).
 {:numbered="false"}
 
 Note to the RFC Editor: please remove this section before publication.
+
+* Implementation Status records a next reference policy, in
+  development and not released, in which two evaluators are called in
+  one pass and two are listed as ablated.  It changes no name in this
+  document.
 
 * The document is framed as a carrier-independent specification of the
   context manifest, with the CIRIS agent trace as one binding
