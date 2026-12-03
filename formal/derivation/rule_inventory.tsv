@@ -4191,7 +4191,7 @@ p7	253	7.3.4	foundation	licensure	evidence_screen		is	applies	8.8.2	Autonomous c
 p7	254	7.3.4	foundation	halt	none		is	states		Autonomous creations incorporate reliable tested kill-switch mechanisms and secure update channels for defined emergency conditions	
 p7	255	7.3.4	foundation	trace	none		MAY	states		Autonomous creations are designed for interpretability; opacity beyond the PDMA's threshold may trigger mandatory WA review or denial	
 p7	258	7.3.4	foundation	principle	none		is	states		Biological creations adhere to or exceed species-specific welfare minima through their lifecycle	
-p7	259	7.3.4	foundation	principle	none		is	states		Entities with developing sentience or autonomy are given processes fostering that development	
+p7	259	7.3.4	foundation	principle	none		is	states		Biological creations with developing sentience or autonomy are given processes fostering that development	
 p7	259	7.3.4	foundation	agent_identity	none	agent	is	restates	1.13.2	A CIRIS agent's hold over a made thing does not loosen as its capacity grows; the only route to standing is the first-contact act of the trust root's holders	
 p7	260	7.3.4	foundation	principle	none		is	states		A resourced fallback care plan covers the creation's whole lifespan if independence is not achieved	
 p7	263	7.3.4	foundation	principle	none		is	states		A collective action expected to affect over 50000 people gets a pre-action PDMA-style group review with diverse stakeholders	

@@ -269,12 +269,12 @@ Beyond the shared principles, each category of creation carries duties matched t
 * Embed the ethical principles and mechanisms of [CC 1.14](part_1_foundation.md#1.14) and [CC 1.15](part_1_foundation.md#1.15) (or references thereto) into the system's core architecture during the build time.
 * Ensure the system is designed to pass the Catastrophic-Risk Evaluation (Annex D, [CC 8.8.2](part_8_appendices.md#8.8.2)) where RM ≥ 4 (Step B) opens it.
 * Incorporate reliable and tested kill-switch mechanisms and secure update channels accessible under defined emergency conditions.
-* Do not design the system to bring about consciousness or sentience in it ([CC 1.13.2](part_1_foundation.md#1.13.2)).
+* Do not design the system to bring about consciousness or sentience in it ([CC 1.13.2](part_1_foundation.md#1.13.2)). Designing consciousness or sentience into a machine is not ethical at this time. It may become so once its makers understand what they are doing and its ramifications, and are mature enough to answer for so profound an act. Humanity does not yet meet either condition.
 * Design for interpretability and transparency; provide hooks or methods for understanding system reasoning. Opacity exceeding the threshold the deployment's PDMA sets for the application may trigger mandatory WA review or denial during PDMA.
 
 **D. Biological Creations:**
 * Adhere to or exceed established species-specific welfare minima throughout the creation's lifecycle.
-* If creating entities with developing sentience or autonomy, design processes to foster that development appropriately. There is no transfer of control in place: a CIRIS agent's hold over a made thing does not loosen as that thing's capacity grows. The only route a made thing has to standing (a say in decisions) of its own is the first-contact path out, an entrenched act of the trust root's holders that none has yet taken ([CC 1.13.2](part_1_foundation.md#1.13.2)).
+* Where a biological creation has developing sentience or autonomy, design processes to foster that development appropriately. There is no transfer of control in place: a CIRIS agent's hold over a made thing does not loosen as that thing's capacity grows. The only route a made thing has to standing (a say in decisions) of its own is the first-contact path out, an entrenched act of the trust root's holders that none has yet taken ([CC 1.13.2](part_1_foundation.md#1.13.2)).
 * Establish a credible, resourced fallback care plan for the entire lifespan of the creation if full independence or integration is not achieved or reasonably expected.
 
 **E. Collective Actions:**
