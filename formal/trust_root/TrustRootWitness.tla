@@ -12,7 +12,7 @@ Wit_Stalled == ~(\E t \in Instants : VAt(t) = Stalled)
 (* Stalled -> Rooted by a holder's recovery: Rooted at an instant where the
    genesis keys alone would leave fewer live holders than a strict majority. *)
 Wit_RecoveredRooted ==
-    ~(\E t \in Instants : VAt(t) = Rooted /\ ~Maj({h \in Holders : t < krev[h]}))
+    ~(\E t \in Instants : VAt(t) = Rooted /\ ~Maj({h \in Holders : h \notin unb /\ t < krev[h]}))
 
 (* The node followed the lineage to a later bundle than the one its edge names. *)
 Wit_Adopted == ~(edge = "present" /\ cur \notin {NoHead, edgeHead} /\ edgeHead \in Chain(cur))
@@ -48,6 +48,20 @@ Wit_TipsWait ==
 
 (* No services named: Receipts are held and do not count. *)
 Wit_ReceiptsHeldUnnamed == ~(~Named /\ \E b \in held : rN[b] >= Quorum)
+
+(* A later bundle held on a lineage worn down to one holder whose key stands
+   (the premise of Inv_WornDown). *)
+Wit_WornDownHeld ==
+    ~(\E b \in held \ {G} : rec[b] = {} /\ Cardinality(Holders \ OutOf(b, held)) <= 1)
+
+(* A later bundle counted with the statement of a holder whose key another
+   key revoked: that revocation took nobody out of the count. *)
+Wit_ForeignVoiceCounts ==
+    ~(\E b \in held \ {G} : rec[b] = {} /\ Counted(b, held, {}) /\ sig[b] \cap fx # {})
+
+(* A holder whose key its own row revoked with no bound recovers its seat:
+   a recovery stands outside the count and its floor. *)
+Wit_RecoveredFromUnbounded == ~(\E b \in held \ {G} : rec[b] \cap unb # {})
 
 (* The third version is in force. *)
 Wit_ThirdVersion == ~(edge = "present" /\ cur = A3)
