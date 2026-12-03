@@ -81,6 +81,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 - Removals concluded within one coalescing window of 2 s are one epoch rotation by one Commit (5.1). The Welcome's HPKE inputs are typed: its `info` binds a domain label, the group and the joiner, and its `aad` is the cited Commit's row id (5.4.4). The moderation fallback closes by the rows of `window:{state}`, its outcome read from the count (4.5.13). A request to reach an identity with no announced node and no code is answered as not reachable, without saying whether it exists (5.4.6).
 - Draft 4 of the screen standard names a write's `entered_at` surface and reads a write that declares none by the boolean, lets a device count what it sent, and names the breaks a card must not make.
 - The ledger (8.3.4) closes the X-Wing revision in the reference list, now revision 11; a root's charter and further delegation; `suite_refused`; the chunk manifest; where an addressed row is placed; the large-row bound; and the wait on a sender's receipt. It narrows a non-member's view of a public room's live stream to the link that carries the chunks, and opens six rows the edition carries.
+- A minor takes part in a public room only through a guardian's seat: the guardian is on the roster and signs what the minor says there, and the minor's own key is never on it (3.4.13 Q5, 4.4.3.6, 5.4.6). The ledger (8.3.4) closes the row on a minor in a public room.
 
 ## 1.0-rc22 (released 2026-11-25, tag v1.0-rc22)
 
