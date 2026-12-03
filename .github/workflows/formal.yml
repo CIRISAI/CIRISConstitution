@@ -27,7 +27,7 @@ jobs:
   tlc:
     name: TLC — CC 3.2 T8 standing verdict
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4

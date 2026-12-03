@@ -16,6 +16,8 @@
 (*   - key revocations with their `revoked_after` bound: of each holder's   *)
 (*     genesis key and of the acceptance edge's signer; and a service's,    *)
 (*     as a Receipt that falls out of the count;                            *)
+(*   - a holder's genesis key revoked by its own row with no bound, and a   *)
+(*     revocation of a holder's key signed by another key (CC 2.6.1.11);    *)
 (*   - the acceptance edge: none, present (naming a head and carrying its   *)
 (*     own signed instant), withdrawn, recanted or tombstoned (T3).         *)
 (*                                                                          *)
@@ -93,6 +95,8 @@ VARIABLES
     sig,        \* [NonG -> SUBSET Holders]: whose statements over an amend are held
     rec,        \* [NonG -> SUBSET Holders]: the holder a recovery bundle recovers, or {}
     krev,       \* [Holders -> Bounds]: revoked_after of each holder's genesis key
+    unb,        \* the holders whose genesis key its own row revoked with no bound
+    fx,         \* the holders whose genesis key a row signed by another key revoked
     nrev,       \* how many key revocation rows of holders and the edge's signer were admitted
     rN,         \* [HeadIds -> 0..Quorum]: distinct services whose Receipt for a bundle counts
     rAt,        \* [HeadIds -> Bounds]: issue instant of the newest such Receipt
@@ -104,8 +108,8 @@ VARIABLES
     endAt,      \* read by one plant only: the instant the edge was ended
     cur         \* the bundle in force for this node: the head it has adopted
 
-rows == << clock, held, sig, rec, krev, nrev, rN, rAt, uncount, orev >>
-vars == << clock, held, sig, rec, krev, nrev, rN, rAt, uncount, orev,
+rows == << clock, held, sig, rec, krev, unb, fx, nrev, rN, rAt, uncount, orev >>
+vars == << clock, held, sig, rec, krev, unb, fx, nrev, rN, rAt, uncount, orev,
            edge, edgeHead, edgeAt, endAt, cur >>
 
 -----------------------------------------------------------------------------
@@ -117,22 +121,48 @@ vars == << clock, held, sig, rec, krev, nrev, rN, rAt, uncount, orev,
 RecBy(h, b, H) == \E a \in (Chain(b) \cap H) \ {G} : h \in rec[a]
 
 (* A statement under a genesis key stands iff the bundle's instant precedes the
-   key's revoked_after (CC 2.4.1.1). *)
+   key's revoked_after (CC 2.4.1.1), and no row of the key itself revoked it
+   with no bound. *)
 KeyGood(h, at) ==
-    IF Plant = "revocation_reaches_behind" THEN krev[h] = Never ELSE at < krev[h]
+    /\ h \notin unb
+    /\ IF Plant = "revocation_reaches_behind" THEN krev[h] = Never ELSE at < krev[h]
 
 (* h's statement over b counts, under the key b's predecessor seats for h. *)
 StmtOK(h, b, H) == h \in sig[b] /\ (RecBy(h, Prev(b), H) \/ KeyGood(h, HAt(b)))
 
+(* The count of a later bundle (CC 2.6.1.11), over the seats its predecessor
+   lists. `out` are the seats whose key its own row revoked with no bound,
+   `foreign` the seats whose key a row signed by another key revoked, and n
+   the statements that count. The base is the live holders: the seats less
+   `out` (R1). A revocation signed by another key takes nobody out (R2). The
+   floor is min(2, seats), the seats being those listed, whether or not their
+   keys stand (R3). *)
+Base(seats, out, foreign) ==
+    CASE Plant = "revoked_in_base"      -> seats
+      [] Plant = "foreign_shrinks_base" -> seats \ (out \cup foreign)
+      [] OTHER                          -> seats \ out
+Floor(seats) ==
+    IF Plant = "one_voice_concludes" \/ Cardinality(seats) < 2 THEN 1 ELSE 2
+MeetsN(seats, base, n) == 2 * n > Cardinality(base) /\ n >= Floor(seats)
+Meets(seats, out, foreign, voices) ==
+    LET base == Base(seats, out, foreign) IN MeetsN(seats, base, Cardinality(voices \cap base))
+
+(* The seats of b's predecessor whose key stands revoked with no bound, by its
+   own row or by another's: a recovered holder is seated at a new key. *)
+OutOf(b, H) == { h \in unb : ~RecBy(h, Prev(b), H) }
+ForeignOf(b, H) == { h \in fx : ~RecBy(h, Prev(b), H) }
+
 (* The first bundle counts once every holder it lists has made a valid
    statement over it, and a bound on a holder's key never unmakes that count
    (CC 2.6.1.11). The node holds g from the first state with every holder's
-   statement made under a key with no bound, so its count stands. *)
+   statement made under a key with no bound, so its count stands. A recovery
+   is one statement, the recovery key's, outside the count and its floor. *)
 Counted(b, H, X) ==
     IF b = G THEN Plant = "bound_unmakes_first" => \A h \in Holders : KeyGood(h, HAt(G))
     ELSE IF rec[b] # {} THEN TRUE                               \* one statement, the recovery key's
-    ELSE 2 * (Cardinality({h \in Holders : StmtOK(h, b, H)})
-              + (IF Plant = "seat_counts" /\ b \in X THEN 1 ELSE 0)) > Cardinality(Holders)
+    ELSE LET base == Base(Holders, OutOf(b, H), ForeignOf(b, H))
+             v == {h \in Holders : StmtOK(h, b, H)} \cap base
+         IN  MeetsN(Holders, base, Cardinality(v) + (IF Plant = "seat_counts" /\ b \in X THEN 1 ELSE 0))
 
 Verifies(b, H, X) == \A a \in Chain(b) : a \in H /\ Counted(a, H, X)
 
@@ -217,7 +247,7 @@ EdgeLive(t) ==
 
 (* A holder is live while the key the bundle in force seats for it has no
    revocation in effect. *)
-LiveHolders(c, t) == { h \in Holders : RecBy(h, c, held) \/ t < krev[h] }
+LiveHolders(c, t) == { h \in Holders : RecBy(h, c, held) \/ (h \notin unb /\ t < krev[h]) }
 
 Verdict(c, t, E) ==
     IF ~EdgeLive(t) \/ c = NoHead THEN NotRooted
@@ -235,6 +265,7 @@ Init ==
     /\ sig = [b \in NonG |-> {}]
     /\ rec = [b \in NonG |-> {}]
     /\ krev = [h \in Holders |-> Never]
+    /\ unb = {} /\ fx = {}
     /\ nrev = 0
     /\ rN = [b \in HeadIds |-> 0]
     /\ rAt = [b \in HeadIds |-> Never]
@@ -252,26 +283,27 @@ FreezeGuard == ~(Plant = "freeze_blocks_ends" /\ Frozen(held, {}))
 
 Tick ==
     /\ clock < MaxT /\ clock' = clock + 1
-    /\ UNCHANGED << held, sig, rec, krev, nrev, rN, rAt, uncount, orev >>
+    /\ UNCHANGED << held, sig, rec, krev, unb, fx, nrev, rN, rAt, uncount, orev >>
     /\ EdgeSame /\ Fix
 
-(* A later bundle: an amend, carrying the statements of a strict majority. *)
+(* A later bundle: an amend, carrying the statements of some holders. Whether
+   it counts is read at read time. *)
 Amend(b, S) ==
     /\ b \in NonG \ held /\ Prev(b) \in held /\ clock >= HAt(b)
-    /\ Maj(S)
+    /\ S # {}
     /\ held' = held \cup {b}
     /\ sig' = [sig EXCEPT ![b] = S]
-    /\ UNCHANGED << clock, rec, krev, nrev, rN, rAt, uncount, orev >>
+    /\ UNCHANGED << clock, rec, krev, unb, fx, nrev, rN, rAt, uncount, orev >>
     /\ EdgeSame /\ Fix
 
 (* A later bundle: one holder's recovery, under its recovery key. It changes
    that holder's seat only. Bounded to a holder whose key has a revocation. *)
 Recover(b, h) ==
     /\ b \in (NonG \ {B2}) \ held /\ Prev(b) \in held /\ clock >= HAt(b)
-    /\ krev[h] < Never /\ ~RecBy(h, Prev(b), held)
+    /\ (krev[h] < Never \/ h \in unb) /\ ~RecBy(h, Prev(b), held)
     /\ held' = held \cup {b}
     /\ rec' = [rec EXCEPT ![b] = {h}]
-    /\ UNCHANGED << clock, sig, krev, nrev, rN, rAt, uncount, orev >>
+    /\ UNCHANGED << clock, sig, krev, unb, fx, nrev, rN, rAt, uncount, orev >>
     /\ EdgeSame /\ Fix
 
 (* A key revocation of a holder's genesis key, or a lowering of its bound. *)
@@ -280,7 +312,27 @@ RevokeKey(h, r) ==
     /\ r \in Instants /\ r < krev[h] /\ nrev < MaxRevs
     /\ krev' = [krev EXCEPT ![h] = r]
     /\ nrev' = nrev + 1
-    /\ UNCHANGED << clock, held, sig, rec, rN, rAt, uncount, orev >>
+    /\ UNCHANGED << clock, held, sig, rec, unb, fx, rN, rAt, uncount, orev >>
+    /\ EdgeSame /\ Fix
+
+(* A holder's genesis key revoked by its own row with no bound: every
+   statement it made over a later bundle is void, and the holder leaves the
+   live holders (CC 2.4.1.1, CC 2.6.1.11). *)
+RevokeAll(h) ==
+    /\ FreezeGuard
+    /\ h \notin unb /\ nrev < MaxRevs
+    /\ unb' = unb \cup {h}
+    /\ nrev' = nrev + 1
+    /\ UNCHANGED << clock, held, sig, rec, krev, fx, rN, rAt, uncount, orev >>
+    /\ EdgeSame /\ Fix
+
+(* A revocation of a holder's genesis key signed by another key, with no
+   bound. It is admitted and moves nothing here (CC 2.4.1.1, CC 2.6.1.11). *)
+RevokeForeign(h) ==
+    /\ h \notin fx /\ nrev < MaxRevs
+    /\ fx' = fx \cup {h}
+    /\ nrev' = nrev + 1
+    /\ UNCHANGED << clock, held, sig, rec, krev, unb, rN, rAt, uncount, orev >>
     /\ EdgeSame /\ Fix
 
 (* A key revocation of the key that signs the acceptance edge. *)
@@ -289,7 +341,7 @@ RevokeOwner(r) ==
     /\ r \in Instants /\ r < orev /\ nrev < MaxRevs
     /\ orev' = r
     /\ nrev' = nrev + 1
-    /\ UNCHANGED << clock, held, sig, rec, krev, rN, rAt, uncount >>
+    /\ UNCHANGED << clock, held, sig, rec, krev, unb, fx, rN, rAt, uncount >>
     /\ EdgeSame /\ Fix
 
 (* One more service issues a Receipt for a bundle, or, at the quorum, a
@@ -304,7 +356,7 @@ Issue(b) ==
        /\ \A o \in held \ {b} : Ver(o) = Ver(b) => n + rN[o] <= NServices + Faulty
        /\ rN' = [rN EXCEPT ![b] = n]
     /\ rAt' = [rAt EXCEPT ![b] = clock]
-    /\ UNCHANGED << clock, held, sig, rec, krev, nrev, uncount, orev >>
+    /\ UNCHANGED << clock, held, sig, rec, krev, unb, fx, nrev, uncount, orev >>
     /\ EdgeSame /\ Fix
 
 (* A service's key is revoked below a Receipt it issued for b, and the Receipt
@@ -316,7 +368,7 @@ Uncount(b) ==
     /\ rN' = [rN EXCEPT ![b] = @ - 1]
     /\ rAt' = [rAt EXCEPT ![b] = Never]
     /\ uncount' = TRUE
-    /\ UNCHANGED << clock, held, sig, rec, krev, nrev, orev >>
+    /\ UNCHANGED << clock, held, sig, rec, krev, unb, fx, nrev, orev >>
     /\ EdgeSame /\ Fix
 
 (* T4a: a new acceptance edge, naming head b and carrying its own instant e. *)
@@ -349,6 +401,8 @@ Next ==
     \/ \E b \in NonG, S \in SUBSET Holders : Amend(b, S)
     \/ \E b \in NonG, h \in Holders : Recover(b, h)
     \/ \E h \in Holders, r \in Instants : RevokeKey(h, r)
+    \/ \E h \in Holders : RevokeAll(h)
+    \/ \E h \in Holders : RevokeForeign(h)
     \/ \E r \in Instants : RevokeOwner(r)
     \/ \E b \in HeadIds : Issue(b)
     \/ \E b \in HeadIds : Uncount(b)
@@ -362,6 +416,7 @@ Symm == Permutations(Holders)
 TypeOK ==
     /\ clock \in Instants /\ held \subseteq HeadIds /\ G \in held
     /\ krev \in [Holders -> Bounds] /\ orev \in Bounds
+    /\ unb \subseteq Holders /\ fx \subseteq Holders
     /\ rN \in [HeadIds -> 0..Quorum] /\ rAt \in [HeadIds -> Bounds]
     /\ edge \in {"none", "present"} \cup Ended
     /\ cur \in HeadIds \cup {NoHead}
@@ -392,8 +447,11 @@ Prop_ii == [][ clock' # clock => \A t \in Instants : VAt(t)' = VAt(t) ]_vars
    before its signer's bound keeps its count. *)
 Inv_iii ==
     \A b \in held \ {G} :
-        (rec[b] = {} /\ Maj({h \in sig[b] : RecBy(h, Prev(b), held) \/ HAt(b) < krev[h]}))
-            => Counted(b, held, {})
+        LET base == Holders \ OutOf(b, held)
+            v == {h \in sig[b] \cap base : RecBy(h, Prev(b), held) \/ HAt(b) < krev[h]}
+        IN  (rec[b] = {} /\ 2 * Cardinality(v) > Cardinality(base)
+             /\ Cardinality(v) >= (IF Cardinality(Holders) >= 2 THEN 2 ELSE 1))
+                => Counted(b, held, {})
 
 (* (iv) "The edge-written transition is enabled only on a head whose counted
    Receipts are fresh and at least receipt_quorum, or, where the charter it
@@ -461,7 +519,7 @@ Inv_T7 == \A t \in Instants, rm \in BOOLEAN : Verdict(cur, t, [BaseE EXCEPT !.ro
 Inv_Stalled ==
     \A t \in Instants :
         VAt(t) = Stalled <=> (edge = "present" /\ edgeAt < orev /\ cur # NoHead
-                              /\ ~Maj({h \in Holders : RecBy(h, cur, held) \/ t < krev[h]}))
+                              /\ ~Maj({h \in Holders : RecBy(h, cur, held) \/ (h \notin unb /\ t < krev[h])}))
 
 (* "a holder's recovery, a later bundle under its recovery key, that restores
    the majority (Stalled -> Rooted)": while a later bundle can still be made
@@ -476,7 +534,7 @@ Inv_RecoverEnabled ==
    attached." A step that changes only the clock and the Receipts never moves
    Rooted or Stalled to NotRooted. *)
 Prop_T4 ==
-    [][ (edge = "present" /\ UNCHANGED << edge, edgeHead, edgeAt, orev, krev, held, sig, rec >>)
+    [][ (edge = "present" /\ UNCHANGED << edge, edgeHead, edgeAt, orev, krev, unb, fx, held, sig, rec >>)
             => \A t \in Instants : VAt(t) # NotRooted => VAt(t)' # NotRooted ]_vars
 Inv_T4 == (edge = "present" /\ edgeAt < orev /\ cur # NoHead) => \A t \in Instants : VAt(t) # NotRooted
 
@@ -511,4 +569,42 @@ Prop_FreezeAdoptionOnly ==
 
 (* "A charter that carries none of them names no services, and no Receipt counts." *)
 Inv_NoServicesNoReceipt == ~Named => \A b \in held : ~Receipted(b)
+
+-----------------------------------------------------------------------------
+(* The count of a later bundle (CC 2.6.1.11) on the named cases, through the
+   operator Counted reads, over seats numbered from 1. *)
+S2 == {1, 2}
+S3 == {1, 2, 3}
+S5 == {1, 2, 3, 4, 5}
+
+(* R1, "A later bundle counts when a strict majority of its predecessor's live
+   holders have valid statements over it": five seats, three self-revoked with
+   no bound, the two that stand conclude; one self-revoked, two of four do not. *)
+Inv_R1_LiveBase ==
+    /\ Meets(S5, {3, 4, 5}, {}, {1, 2})
+    /\ ~Meets(S5, {5}, {}, {1, 2})
+
+(* R2, "A revocation of it signed by any other key takes nobody out of the
+   live holders": five seats, three revoked by another key, two voices are two
+   of five; three seats, two revoked by the third, its one voice is one of
+   three; three seats, one revoked by another, two voices conclude. *)
+Inv_R2_OwnRow ==
+    /\ ~Meets(S5, {}, {3, 4, 5}, {1, 2})
+    /\ ~Meets(S3, {}, {2, 3}, {1})
+    /\ Meets(S3, {}, {3}, {1, 2})
+
+(* R3, the floor: three seats with two self-revoked conclude nothing on the
+   third; a genesis of two seats, one self-revoked, concludes nothing on the
+   other; a predecessor seating one holder passes on its one voice. *)
+Inv_R3_Floor ==
+    /\ ~Meets(S3, {2, 3}, {}, {1})
+    /\ ~Meets(S2, {2}, {}, {1})
+    /\ Meets({1}, {}, {}, {1})
+
+(* R3, its consequence: "a lineage worn down to one holder whose key stands, of
+   several listed, concludes no later bundle but a holder's recovery." *)
+Inv_WornDown ==
+    \A b \in held \ {G} :
+        (rec[b] = {} /\ Cardinality(Holders) >= 2 /\ Cardinality(Holders \ OutOf(b, held)) <= 1)
+            => ~Counted(b, held, {})
 =============================================================================
