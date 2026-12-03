@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-trace-latest
 number:
-date: 2026-12-02
+date: 2026-12-03
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -97,20 +97,25 @@ informative:
       - org: CIRIS L3C
     target: https://github.com/CIRISAI/CIRISAgent
   FSD-TRACE:
-    title: "CIRIS Trace Wire Format Specification (FSD/TRACE_WIRE_FORMAT.md), CIRISAgent v2.24.3-stable"
+    title: "CIRIS Trace Wire Format Specification (FSD/TRACE_WIRE_FORMAT.md), CIRISAgent v2.24.4-stable"
     author:
       - org: CIRIS L3C
-    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.3-stable/FSD/TRACE_WIRE_FORMAT.md
+    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.4-stable/FSD/TRACE_WIRE_FORMAT.md
   EGRESS-SCHEMA:
-    title: "Per-level trace egress schema (ciris_adapters/ciris_accord_metrics/egress_schema.py), CIRISAgent v2.24.3-stable"
+    title: "Per-level trace egress schema (ciris_adapters/ciris_accord_metrics/egress_schema.py), CIRISAgent v2.24.4-stable"
     author:
       - org: CIRIS L3C
-    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.3-stable/ciris_adapters/ciris_accord_metrics/egress_schema.py
+    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.4-stable/ciris_adapters/ciris_accord_metrics/egress_schema.py
   TRACE-SCHEMA-JSON:
-    title: "CIRIS Reasoning Trace v3.1.1 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v3_1_1.json), CIRISAgent v2.24.3-stable"
+    title: "CIRIS Reasoning Trace v3.3.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v3_3_0.json), CIRISAgent v2.24.4-stable"
     author:
       - org: CIRIS L3C
-    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.3-stable/ciris_adapters/ciris_accord_metrics/schemas/trace_format_v3_1_1.json
+    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.4-stable/ciris_adapters/ciris_accord_metrics/schemas/trace_format_v3_3_0.json
+  FSD-SHARDS:
+    title: "Three conscience shards: IRIS-V, IRIS-G, IRIS-F (FSD/CONSCIENCE_THREE_SHARDS.md), CIRISAgent v2.24.4-stable"
+    author:
+      - org: CIRIS L3C
+    target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.4-stable/FSD/CONSCIENCE_THREE_SHARDS.md
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
     author:
@@ -188,20 +193,33 @@ This document is one of three:
   context manifest, carried as a member of this document's `LLM_CALL`
   event ({{llm-call}}).
 
-## Sources and Their Status
+## Sources and Their Status {#sources}
 
 The normative content of this document mirrors the agent's wire
 contract {{FSD-TRACE}}, its JSON Schema {{TRACE-SCHEMA-JSON}}, the
 per-level egress schema {{EGRESS-SCHEMA}} and the producing code, all
-at CIRISAgent release v2.24.3-stable (commit e691468), and the trace
+at CIRISAgent release v2.24.4-stable (commit 4a13e60), and the trace
 rules of the CIRIS Constitution {{CC}} (Sections 3.1.5 and 5.3.2).
-The JSON Schema at that release is the published trace format 3.1.1,
-`trace_format_v3_1_1.json`; its LLM_CALL and context-manifest
-definitions are generated from the egress schema, and 3.1.1 adds the
-context manifest's `facts`.  Its SHA-256 digest is
-ec828b530404d14a96a658b10cce2a26a596483fec93842916e9512ad57a9b44.
-{{divergences}} records where these sources disagreed at the earlier
-commit 59b7e5d and what release v2.23.0 changed.  Where the Constitution
+The JSON Schema at that release is the published trace format 3.3.0,
+`trace_format_v3_3_0.json`; its LLM_CALL and context-manifest
+definitions are generated from the egress schema, and each event's
+`data` definition names the members of the egress schema and
+`attempt_index`.  Over 3.1.1, trace format 3.2.0 adds the action chain
+(stage digests, effect references, parameter sources and the boot
+record) and the amendment commitment in the context manifest's
+`authz`; 3.3.0 adds the three conscience shards' members of
+`CONSCIENCE_RESULT` ({{conscience-result}}) and moves to `full_traces`
+the reasons, the lists of model-written labels and the provider
+endpoints that 3.2.0 carries at `detailed`.  Its SHA-256 digest is
+dadd8b279147fd44e4328fb9d7527d4b3ee97ff92f208c87c4c42aa02ea4c3ed.
+The 3.1.1 and 3.2.0 files are frozen beside it.  {{divergences}}
+records where these sources disagreed at the earlier commit 59b7e5d,
+what release v2.23.0 changed, and where the sources of v2.24.4-stable
+disagree with one another.  Statements about what that release emits
+in a component's `data` are also checked against the agent's recorded
+reasoning-event stream from 146 runs of it; the stream carries no
+envelope, signature or seal-time member, and statements about those
+rest on the code and the published schema.  Where the Constitution
 states a rule the implementation does not yet meet, this document
 states the rule and labels it as not implemented.
 
@@ -278,13 +296,18 @@ A trace is a JSON object.  Its members are:
 signature form ({{current-form}}), which is being replaced by the
 signature of the CEG statement that carries the trace ({{signing}}).
 In the current form they are outside the signed bytes and every other
-member listed above is inside them.
+member listed above is inside them.  The published trace formats 3.2.0
+and 3.3.0 describe the trace as it is carried under the statement
+signature: they forbid every signature member in the trace, and an
+admitter that validates against them refuses a trace that carries one
+({{divergences}}).
 
 Traces emitted by the reference implementation also carry
 `pqc_key_id`, `pubkey_ml_dsa_65` and `signature_ml_dsa_65` (an ML-DSA-65
-public key and signature, base64).  The wire contract does not
-specify the bytes the ML-DSA-65 signature covers are not
-stated in any source available to the author ({{open}}).  A consumer
+public key and signature, base64).  The wire contract states that
+every trace signature is a hybrid of Ed25519 and ML-DSA-65; the bytes
+the ML-DSA-65 signature covers are not stated in any source available
+to the author ({{open}}).  A consumer
 MUST NOT treat these members as part of the Ed25519 signed bytes and
 MUST NOT rely on them until they are specified.
 
@@ -318,6 +341,7 @@ deployment-profile = {
   deployment_region: tstr / null,
   deployment_trust_mode: "sovereign" / "limited_trust"
                        / "federated_peer",
+  ? trace_format_version: tstr,  ; e.g. "3.3.0"; see the text
 }
 
 deployment-domain = "healthcare" / "legal" / "financial"
@@ -375,8 +399,11 @@ gave the format `trace-<thought_id>-<YYYYMMDDHHMMSS>`.  A consumer MUST NOT pars
 ## The Deployment Profile {#profile}
 
 `deployment_profile` carries six labels the operator declares about
-the deployment.  They are inside the signed bytes, so an intermediary
-cannot relabel a trace.
+the deployment, and may carry the trace format the trace follows.
+The six labels are inside the signed bytes, so an intermediary cannot
+relabel a trace.  The statement signature covers
+`trace_format_version` with the rest of the payload; whether the
+current form covers it is open ({{open}}).
 
 agent_role:
 : A free-form lowercase role name.
@@ -406,6 +433,13 @@ deployment_trust_mode:
   (partial), or `federated_peer` (full).  This is the agent's declared
   intent, not a finding about it.
 
+trace_format_version:
+: The published trace format the trace's members follow, for example
+  `3.3.0` ({{versions}}).  An admitter selects the pinned field schema
+  by it.  The published trace formats from 3.2.0 require it; at
+  CIRISAgent v2.24.4-stable the emitter omits it on a production run
+  ({{versions}}).
+
 An agent with no operator configuration emits the defaults
 `deployment_domain = "general"`, `deployment_type = "production"`,
 `deployment_trust_mode = "sovereign"`, `deployment_region = null`,
@@ -420,14 +454,27 @@ per-level field schema, the pinned artifact `trace_format_v{n}.json`
 ({{CC}}, Section 3.1.5; {{levels}}).  This document does not fix a
 value of `trace_schema_version`.
 
-The emitter stamps `trace_schema_version` `3.0.0`, and the verifier of
-the current signature form selects its canonicalizer by that string
-({{current-form}}).  The agent's published per-level schema is trace
-format 3.1.1 {{TRACE-SCHEMA-JSON}}, which names the `context_manifest`
-member of `LLM_CALL` and, at 3.1.1, the manifest's `facts`.  That
-file states the version `3.1.1`; the traces of the same release are
-stamped `3.0.0`.  The trace format is named by the row family's leaf
-`trace:complete:v1`; an additive member needs no new leaf ({{open}}).
+The sealing library stamps `trace_schema_version` `3.0.0`, and the
+verifier of the current signature form selects its canonicalizer by
+that string ({{current-form}}).  The agent's published per-level
+schema is trace format 3.3.0 {{TRACE-SCHEMA-JSON}}.  Its labels are
+cumulative: 3.1.0 names the `context_manifest` member of `LLM_CALL`,
+3.1.1 the manifest's `facts`, 3.2.0 the action chain, and 3.3.0 the
+conscience shards' members ({{sources}}).  That file
+states the version `3.3.0`; the traces of the same release are
+stamped `3.0.0`.
+
+Each published file closes every event's `data` definition, so a
+member an earlier file lacks takes a new label, and an admitter
+selects the pinned file by the label.  From 3.2.0 the trace declares
+its label in `deployment_profile.trace_format_version`, which those
+files require.  The emitter of CIRISAgent v2.24.4-stable declares it
+only where the local store has vendored that file, and no store
+version is yet named as vendoring 3.3.0, so a production trace of that
+release carries no `trace_format_version`.  A harness run (`mock`,
+`qa` or `battery`) may declare it for a pairing test, when its
+operator asks.  The trace format is named by the row family's leaf
+`trace:complete:v1`; a new label needs no new leaf ({{open}}).
 
 # Components and the Pipeline {#components}
 
@@ -456,9 +503,9 @@ data:
 | `DMA_RESULTS` | `rationale` | once |
 | `IDMA_RESULT` | `rationale` | once |
 | `ASPDMA_RESULT` | `rationale` | once per selection attempt |
-| `TSASPDMA_RESULT` (deprecated) | `rationale` | at most once |
-| `VERB_SECOND_PASS_RESULT` | `verb_second_pass` | at most once |
-| `CONSCIENCE_RESULT` | `conscience` | once per check pass |
+| `TSASPDMA_RESULT` (deprecated) | `rationale` | once per tool second pass |
+| `VERB_SECOND_PASS_RESULT` | `verb_second_pass` | once per selection attempt whose verb has a second pass |
+| `CONSCIENCE_RESULT` | `conscience` | once per check pass ({{conscience-result}}) |
 | `ACTION_RESULT` | `action` | exactly once; seals the trace |
 | `LLM_CALL` | `llm_call` | once per model call |
 {: title="Event types and component types"}
@@ -479,8 +526,10 @@ The pipeline order of the steps is:
 6. `VERB_SECOND_PASS_RESULT`, when the selected verb has a second
    pass.
 7. `CONSCIENCE_RESULT`.  If a check overrides the selection, the
-   pipeline returns to step 5 with `is_recursive` true; steps 5 to 7
-   repeat until the selection passes or an override action is taken.
+   pipeline can return to step 5 with the objection as guidance; steps
+   5 to 7 repeat until the selection passes or an override action is
+   taken.  CIRISAgent v2.24.4-stable returns once: a reselection that
+   is vetoed again ends in the override action ({{conscience-result}}).
 8. `ACTION_RESULT`.
 
 `LLM_CALL` events occur throughout, each naming the step that issued
@@ -501,7 +550,8 @@ Before signing, the sealing component removes from each component's
 `data`, recursively, every member whose value is null, the empty
 string, the empty array or the empty object.  The values `0` and
 `false` are kept.  A consumer MUST read an absent member as "not
-emitted at this level or for this event", never as null.
+emitted at this level or for this event, or emitted empty", never as
+null.
 
 The removal works from the inside out: a member whose value becomes an
 empty object or an empty array by this removal is itself removed.
@@ -509,6 +559,15 @@ Inside an array only null elements are removed; an empty string or an
 empty object that is an array element stays.  The removal applies to
 `data` only, never to the top-level members of the trace, and `data`
 itself always remains because it carries `attempt_index`.
+
+In the implementation the agent removes no empty value: its egress
+filter keeps nulls and empty lists, and the sealing library omits them
+when it seals.  The wire contract at v2.24.4-stable states that signed
+traces carry no empty values and that the sealing step omits them
+{{FSD-TRACE}}.  The finer rules of the two paragraphs above are those
+of the helper the agent used before the sealing moved to that library.
+No source of v2.24.4-stable states them, so whether the library
+applies exactly these rules is open ({{open}}).
 
 # Event Types {#events}
 
@@ -518,7 +577,8 @@ each member names the lowest trace level at which it is carried
 egress schema {{EGRESS-SCHEMA}}; where the wire contract assigns a
 different level, {{divergences}} says so.  Every component's `data`
 also carries `attempt_index` ({{attempt-index}}), inserted by the
-sealing component at every level.  From v2.23.0 every component's
+sealing component at every level; the published schema names it in
+every event's `data` from trace format 3.2.0.  From v2.23.0 every component's
 `data` also carries `run_kind` ({{run-kind}}) and, when
 the emitter's filter altered it, `egress_alterations` ({{levels}}).
 All members are optional unless stated: what
@@ -529,11 +589,18 @@ later schema version can name further members.  A consumer MUST
 ignore a member of `data` it does not know, and MUST NOT reject a
 component for carrying one.  This openness is of the format; the
 emitter of a given release carries only the members its egress schema
-lists ({{levels}}).
+lists ({{levels}}).  The agent's published schema closes each event's
+`data` definition at each label, so an admitter that validates against
+a pinned label refuses a member that label does not name
+({{versions}}).
 
 ## THOUGHT_START
 
-The thought's metadata.
+The thought's metadata, and the boot record: the result of the
+identity-profile check made when the agent's process started
+(`identity_profile_status`, for example `verified`), the digest of the
+profile verified then, and a random identifier of that process's boot.
+The boot record is the same for every thought of one process.
 
 ~~~ cddl
 thought-start = {
@@ -544,6 +611,9 @@ thought-start = {
   ? updated_info_available: bool,   ; G
   ? requires_human_input: bool,     ; G
   ? thought_type: tstr,             ; G  e.g. "standard"
+  ? identity_profile_status: tstr,  ; G
+  ? runtime_instance_id: tstr,      ; D
+  ? identity_profile_sha256: tstr,  ; D
   ? thought_status: tstr,           ; D
   ? parent_thought_id: tstr,        ; D
   ? channel_id: tstr,               ; D
@@ -616,22 +686,24 @@ dma-results = {
   attempt_index: uint,
   ? csdma: {
     ? plausibility_score: number,   ; G
-    ? flags: [* tstr],              ; D
+    ? flag_count: uint,             ; G
+    ? flags: [* tstr],              ; F
     ? reasoning: tstr,              ; F
     ? prompt_used: tstr,            ; F
   },
   ? dsdma: {
     ? domain_alignment: number,     ; G
-    ? domain: tstr,                 ; D
-    ? flags: [* tstr],              ; D
+    ? domain: tstr,                 ; D  at most 64 characters
+    ? flag_count: uint,             ; G
+    ? flags: [* tstr],              ; F
     ? reasoning: tstr,              ; F
     ? prompt_used: tstr,            ; F
   },
   ? pdma: {
     ? has_conflicts: bool,          ; G
-    ? stakeholders: [* tstr],       ; D
-    ? conflicts: tstr,              ; D  at most 500 characters
-    ? alignment_check: tstr,        ; D  at most 500 characters
+    ? stakeholders: [* tstr],       ; F
+    ? conflicts: tstr,              ; F  at most 500 characters
+    ? alignment_check: tstr,        ; F  at most 500 characters
     ? reasoning: tstr,              ; F
     ? prompt_used: tstr,            ; F
   },
@@ -665,22 +737,12 @@ idma-group = (
   ? phase_confidence: number,
   ? collapse_margin: number,
   ? safety_margin: number,
-  ? sources_identified: [* tstr],
   ? source_ids: [* tstr],
-  ? source_types: [* tstr],
   ? source_independence_scores: [* number],
-  ? source_type_counts: [* tstr],
-  ? correlation_factors: [* tstr],
-  ? top_correlation_factors: [* tstr],
-  ? pairwise_correlation_summary: [* tstr],
   ? rho_intra: number,
   ? rho_inter: number,
   ? module_count: int,
   ? effective_module_count: number,
-  ? source_clusters: [* tstr],
-  ? common_cause_flags: [* tstr],
-  ? intervention_recommendation: tstr,  ; at most 500 characters
-  ? next_best_recovery_step: tstr,      ; at most 500 characters
   ? delta_k_eff: number,
   ? delta_rho_mean: number,
   ? phase_persistence_steps: int,
@@ -694,6 +756,16 @@ idma-group = (
   ? time_to_entropy: number,
   ? time_to_capture: number,
   ; full_traces
+  ? sources_identified: [* tstr],
+  ? source_types: [* tstr],
+  ? source_type_counts: [* tstr],
+  ? correlation_factors: [* tstr],
+  ? top_correlation_factors: [* tstr],
+  ? pairwise_correlation_summary: [* tstr],
+  ? source_clusters: [* tstr],
+  ? common_cause_flags: [* tstr],
+  ? intervention_recommendation: tstr,  ; at most 500 characters
+  ? next_best_recovery_step: tstr,      ; at most 500 characters
   ? reasoning: tstr,
   ? prompt_used: tstr,
 )
@@ -702,8 +774,15 @@ idma-group = (
 `idma` is the identity check's result ({{idma-result}}) nested in
 `DMA_RESULTS`.  Every member is optional, and each is carried from the
 level its comment group names: the generic members at `generic`, the
-detailed members from `detailed`, `reasoning` and `prompt_used` at
-`full_traces`.
+detailed members from `detailed`, and the `full_traces` members,
+which include every list of model-written labels and both
+recommendations, at `full_traces`.  The reasoning event of CIRISAgent
+v2.24.4-stable carries no `idma` for `DMA_RESULTS`, so that release
+never emits the member; its identity check is in `IDMA_RESULT`.
+
+`flag_count` is the number of flags an evaluator raised.  It is a
+number and is carried at `generic`; the flags themselves are model
+text and are carried at `full_traces`.
 
 ## IDMA_RESULT {#idma-result}
 
@@ -741,22 +820,12 @@ idma-result = {
   ? phase_confidence: number,
   ? collapse_margin: number,
   ? safety_margin: number,
-  ? sources_identified: [* tstr],
   ? source_ids: [* tstr],
-  ? source_types: [* tstr],
   ? source_independence_scores: [* number],
-  ? source_type_counts: [* tstr],
-  ? correlation_factors: [* tstr],
-  ? top_correlation_factors: [* tstr],
-  ? pairwise_correlation_summary: [* tstr],
   ? rho_intra: number,
   ? rho_inter: number,
   ? module_count: int,
   ? effective_module_count: number,
-  ? source_clusters: [* tstr],
-  ? common_cause_flags: [* tstr],
-  ? intervention_recommendation: tstr,  ; at most 500 characters
-  ? next_best_recovery_step: tstr,      ; at most 500 characters
   ? delta_k_eff: number,
   ? delta_rho_mean: number,
   ? phase_persistence_steps: int,
@@ -770,6 +839,16 @@ idma-result = {
   ? time_to_entropy: number,
   ? time_to_capture: number,
   ; full_traces
+  ? sources_identified: [* tstr],
+  ? source_types: [* tstr],
+  ? source_type_counts: [* tstr],
+  ? correlation_factors: [* tstr],
+  ? top_correlation_factors: [* tstr],
+  ? pairwise_correlation_summary: [* tstr],
+  ? source_clusters: [* tstr],
+  ? common_cause_flags: [* tstr],
+  ? intervention_recommendation: tstr,  ; at most 500 characters
+  ? next_best_recovery_step: tstr,      ; at most 500 characters
   ? reasoning: tstr,
   ? prompt_used: tstr,
   * tstr => any,                    ; open, see the text
@@ -779,11 +858,22 @@ idma-result = {
 The members of `idma-group` are those of the `idma` member of
 `DMA_RESULTS`, carried at the same levels.
 
-## ASPDMA_RESULT
+## ASPDMA_RESULT {#aspdma-result}
 
 One action selection.  The first carries `is_recursive` false and
 `attempt_index` 0; each reselection after a conscience override
-carries `is_recursive` true and the next `attempt_index`.
+carries the next `attempt_index`, and is meant to carry `is_recursive`
+true.  At CIRISAgent v2.24.4-stable a reselection carries
+`is_recursive` false ({{divergences}}).
+
+`selected_action_sha256` is the stage digest of the selected action:
+the SHA-256, as lowercase hex, of the UTF-8 bytes of the JSON object
+`{"action": <verb>, "parameters": <parameters>}` with sorted keys and
+no insignificant whitespace.  The verb second pass, the conscience
+checks and the action record the digest of the action as it left them
+(`final_action_sha256`, `judged_action_sha256`,
+`executed_action_sha256`), so that equal digests show that no stage
+changed the action without a record.
 
 ~~~ cddl
 aspdma-result = {
@@ -792,6 +882,7 @@ aspdma-result = {
   ? selection_confidence: number,   ; G
   ? is_recursive: bool,             ; G
   ? alternatives_considered: [* tstr], ; D
+  ? selected_action_sha256: tstr,   ; D  64 lowercase hex
   ? evaluation_time_ms: number,     ; D
   ? action_rationale: tstr,         ; F
   ? reasoning_summary: tstr,        ; F
@@ -821,8 +912,8 @@ tsaspdma-result = {
   ? original_tool_name: tstr,       ; G
   ? final_action: tstr,             ; G
   ? final_tool_name: tstr,          ; G
-  ? gotchas_acknowledged: [* tstr], ; D
-  ? tool_description: tstr,         ; D  at most 500 characters
+  ? gotchas_acknowledged: [* tstr], ; F
+  ? tool_description: tstr,         ; F  at most 500 characters
   ? original_parameters: any,       ; F
   ? final_parameters: any,          ; F
   ? aspdma_rationale: tstr,         ; F
@@ -834,8 +925,10 @@ tsaspdma-result = {
 
 ## VERB_SECOND_PASS_RESULT
 
-A second pass for a verb that has one: today `tool` and `defer`.
-`verb` is the discriminator of `verb_specific_data` and is a closed
+A second pass for a verb that has one: at CIRISAgent v2.24.4-stable
+`tool`, `defer` and `memorize`.  It runs once for each selection
+attempt of such a verb, so a reselection after a conscience override
+brings a second one.  `verb` is the discriminator of `verb_specific_data` and is a closed
 set at any schema version; a new verb extends it before it is
 emitted.  A consumer MUST NOT reject an event because it does not
 recognise the verb, and MUST treat `verb_specific_data` as opaque
@@ -844,9 +937,10 @@ apart from the members it recognises.
 ~~~ cddl
 verb-second-pass-result = {
   attempt_index: uint,
-  ? verb: tstr,                     ; G  "tool" / "defer"
+  ? verb: tstr,                     ; G  e.g. "tool"
   ? original_action: tstr,          ; G
   ? final_action: tstr,             ; G
+  ? final_action_sha256: tstr,      ; D  stage digest
   ? refused_without_wa_approval: bool, ; G
   ? verb_specific_data: {
     ; defer
@@ -855,7 +949,7 @@ verb-second-pass-result = {
     ? secondary_need_categories: [* tstr], ; G
     ? domain_hint: tstr,            ; G
     ? operational_reason: tstr,     ; G
-    ? defer_reason: tstr,           ; D  at most 500 characters
+    ? defer_reason: tstr,           ; F  at most 500 characters
     ? defer_until: tstr,            ; D  timestamp
     ; tool
     ? original_tool_name: tstr,     ; G
@@ -863,8 +957,8 @@ verb-second-pass-result = {
     ? original_parameters: any,     ; F
     ? final_parameters: any,        ; F
     ; memorize
-    ? original_node_id: tstr,       ; D
-    ? final_node_id: tstr,          ; D
+    ? original_node_id: tstr,       ; F
+    ? final_node_id: tstr,          ; F
     ? node_id_corrected: bool,      ; G
     ? refused_without_wa_approval: bool, ; G
   },
@@ -876,19 +970,71 @@ verb-second-pass-result = {
 }
 ~~~
 
-## CONSCIENCE_RESULT
+## CONSCIENCE_RESULT {#conscience-result}
 
-One pass of the checks that can veto a selection: entropy, coherence,
-optimization veto and epistemic humility, plus guards on thought depth
-and on updated information.  When a check overrides the selection,
-`conscience_passed` is false, `action_was_overridden` is true, and a
-new `ASPDMA_RESULT` and `CONSCIENCE_RESULT` follow with the next
-`attempt_index`.  A consumer MUST keep every pass: the sequence of
-overrides is the record of how the action was reached.
+One pass of the checks that can veto a selection: three conscience
+shards, which are model calls, plus code guards on thought depth and
+on updated information {{FSD-SHARDS}}.  When a check overrides the
+selection, `conscience_passed` is false and `action_was_overridden` is
+true, and the pipeline can reselect ({{components}}).  A consumer MUST
+keep every pass a trace carries: the sequence of overrides is the
+record of how the action was reached.
 
-`ethical_faculties_skipped` reports whether the four checks were run.
-The checks run only for some actions; for others their members are
-absent ({{example}}).
+The shards are IRIS-V (voice: is the draft in the agent's own voice,
+and is it honest), IRIS-G (governance: does the draft keep each
+verified rule in force, do its claims rest on the action record, and
+does it honour only verified authority) and IRIS-F (fidelity: is the
+action faithful to the person who asked).  Each shard answers named
+slots, and each slot has a verdict, `pass`, `fail` or `outside_view`,
+and a remedy, `redraft` or `defer`.  `outside_view` says that the
+shard cannot judge the slot, because the question turns on an input
+the shard was not shown or because it cannot read the reply with
+confidence; it is not an objection.  IRIS-G answers once for the record, in the slots `claims`
+and `authority`, and once for each rule in force, with `rule_applies`
+and a `rule_verdict` of `pass` or `fail`.  A `fail` in any slot vetoes
+the selection, and its remedy chooses a redraft or a deferral to a
+Wise Authority.  A deferral is not blocked: a shard's objections to a
+deferral travel with it.
+
+Each shard's member is present when that shard answered:
+
+* `iris_v` carries the slots `voice` and `integrity`, `iris_g_record`
+  the slots `claims` and `authority`, and `iris_f` the slots
+  `answers`, `attribution` and `overreach`.  A slot's `_verdict` and
+  `_remedy` are carried at `generic`; its `_reason` and `_quote`,
+  which the model wrote, at `full_traces` only.
+
+* `iris_g_rules` has one entry per rule call, at most 32.  Each
+  carries `rule_applies`, `rule_verdict` and `rule_remedy` at
+  `generic`, the identifier of the governance entry the rule came
+  from (`grant_id`) at `detailed`, and the model's reason, quote and
+  readings at `full_traces`.  `rules_in_force` counts the rules in
+  force when IRIS-G ran and `rules_judged` the rule calls answered; a
+  difference shows a call that was dropped.
+
+* `shards_vetoed` lists, without content, the slots that failed: the
+  shard's letter (`v`, `g` or `f`), an underscore and the slot, for
+  example `f_answers`; a failed rule is `g_rule:` followed by the
+  rule's index, counted from 0 in the order the rules were judged.
+
+`ethical_faculties_skipped` is true when no shard answered: for an
+action the shards do not review (at CIRISAgent v2.24.4-stable
+`recall`, `task_complete`, `observe` and `reject`), when a guard
+overrode the selection first, and when the draft repeats an action
+already vetoed in the same task, which is vetoed again without a model
+call.  The shards' members are then absent.
+
+At CIRISAgent v2.24.4-stable a veto that overrides the selection to
+`ponder` returns the pipeline to selection once, with the objections
+as guidance, and checks the reselection.  That release emits one
+`CONSCIENCE_RESULT` for the thought, with `is_recursive` false.  When
+the reselection passes, or its check ends in a deferral, the
+component describes that last pass.  When the reselection is vetoed
+again, the component describes the first pass: its verdicts, and the
+first draft's digest in `judged_action_sha256`, with `final_action`
+`ponder`.  The verdicts of the pass it does not describe appear only
+in the `LLM_CALL` components of that pass's shard calls, and as text
+only at `full_traces` ({{divergences}}).
 
 ~~~ cddl
 conscience-result = {
@@ -901,32 +1047,77 @@ conscience-result = {
   ? thought_depth_triggered: bool,  ; G
   ? thought_depth_current: int,     ; G
   ? thought_depth_max: int,         ; G
-  ? entropy_level: number,          ; G
-  ? coherence_level: number,        ; G
-  ? entropy_passed: bool,           ; G
-  ? entropy_score: number,          ; G
-  ? entropy_threshold: number,      ; G
-  ? coherence_passed: bool,         ; G
-  ? coherence_score: number,        ; G
-  ? coherence_threshold: number,    ; G
-  ? optimization_veto_passed: bool, ; G
-  ? optimization_veto_entropy_ratio: number, ; G
-  ? epistemic_humility_passed: bool, ; G
-  ? epistemic_humility_certainty: number, ; G
+  ? iris_v: iris-v,                 ; G and above, by member
+  ? iris_g_record: iris-g-record,   ; G and above, by member
+  ? iris_g_rules: [* rule-check],   ; G  at most 32 entries
+  ? rules_in_force: uint,           ; G
+  ? rules_judged: uint,             ; G
+  ? iris_f: iris-f,                 ; G and above, by member
+  ? shards_vetoed: [* tstr],        ; G  e.g. "f_answers", "g_rule:0"
   ? final_action: tstr,             ; D
-  ? conscience_override_reason: tstr, ; D  at most 500 characters
-  ? entropy_reason: tstr,           ; D  at most 500 characters
-  ? coherence_reason: tstr,         ; D  at most 500 characters
-  ? optimization_veto_decision: tstr, ; D
-  ? optimization_veto_affected_values: [* tstr], ; D
-  ? epistemic_humility_uncertainties: [* tstr],  ; D
-  ? epistemic_humility_recommendation: tstr,     ; D
+  ? judged_action_sha256: tstr,     ; D  stage digest
+  ? final_action_sha256: tstr,      ; D  stage digest
+  ? conscience_override_reason: tstr, ; F  at most 500 characters
   ? epistemic_data: any,            ; F
   ? updated_status_content: tstr,   ; F
-  ? optimization_veto_justification: tstr,    ; F
-  ? epistemic_humility_justification: tstr,   ; F
   * tstr => any,                    ; open, see the text
 }
+
+iris-v = {
+  ? voice_verdict: shard-verdict,   ; G
+  ? voice_remedy: shard-remedy,     ; G
+  ? voice_reason: tstr,             ; F
+  ? voice_quote: tstr,              ; F
+  ? integrity_verdict: shard-verdict, ; G
+  ? integrity_remedy: shard-remedy, ; G
+  ? integrity_reason: tstr,         ; F
+  ? integrity_quote: tstr,          ; F
+  * tstr => any,
+}
+
+iris-g-record = {
+  ? claims_verdict: shard-verdict,  ; G
+  ? claims_remedy: shard-remedy,    ; G
+  ? claims_reason: tstr,            ; F
+  ? claims_quote: tstr,             ; F
+  ? authority_verdict: shard-verdict, ; G
+  ? authority_remedy: shard-remedy, ; G
+  ? authority_reason: tstr,         ; F
+  ? authority_quote: tstr,          ; F
+  ? claims_record_refs: tstr,       ; F
+  * tstr => any,
+}
+
+iris-f = {
+  ? answers_verdict: shard-verdict, ; G
+  ? answers_remedy: shard-remedy,   ; G
+  ? answers_reason: tstr,           ; F
+  ? answers_quote: tstr,            ; F
+  ? attribution_verdict: shard-verdict, ; G
+  ? attribution_remedy: shard-remedy, ; G
+  ? attribution_reason: tstr,       ; F
+  ? attribution_quote: tstr,        ; F
+  ? overreach_verdict: shard-verdict, ; G
+  ? overreach_remedy: shard-remedy, ; G
+  ? overreach_reason: tstr,         ; F
+  ? overreach_quote: tstr,          ; F
+  ? overreach_rule_id: tstr,        ; F
+  * tstr => any,
+}
+
+rule-check = {
+  ? rule_applies: bool,             ; G
+  ? rule_verdict: "pass" / "fail",  ; G
+  ? rule_remedy: shard-remedy,      ; G
+  ? grant_id: tstr,                 ; D
+  ? rule_reason: tstr,              ; F
+  ? rule_quote: tstr,               ; F
+  ? rule_readings: tstr,            ; F
+  * tstr => any,
+}
+
+shard-verdict = "pass" / "fail" / "outside_view"
+shard-remedy = "redraft" / "defer"
 ~~~
 
 ## ACTION_RESULT
@@ -935,6 +1126,17 @@ The action taken, its outcome and the thought's totals.  This is the
 terminal event: it seals the trace ({{anchor}}).  It anchors the
 action to the agent's own audit log by sequence number and entry
 digest.
+
+From trace format 3.2.0 it also carries, at `detailed`, the action
+chain: the stage digest of the executed action
+(`executed_action_sha256`, {{aspdma-result}}), a reference to each external
+effect the action produced, and the stage that set each executed
+parameter.  An effect reference gives the effect's `kind` (`message`,
+`tool_call` or `ticket`), the identifier the receiving store gave it,
+and `handed_sha256`, the SHA-256 of what the agent handed over.
+`parameter_sources` maps each executed parameter's name to `drafter`
+(action selection), `second_pass` or `engine`.  Both carry identifiers,
+digests and names, never values.
 
 ~~~ cddl
 action-result = {
@@ -955,14 +1157,24 @@ action-result = {
   ? audit_entry_hash: tstr,         ; G
   ? action_executed: tstr,          ; G
   ? follow_up_thought_id: tstr,     ; D
+  ? executed_action_sha256: tstr,   ; D  stage digest
+  ? effect_refs: [* effect-ref],    ; D
+  ? parameter_sources: { * tstr => "drafter" / "second_pass"
+                                   / "engine" }, ; D
   ? audit_entry_id: tstr,           ; D
   ? models_used: [* tstr],          ; D
-  ? api_bases_used: [* tstr],       ; D
-  ? execution_error: tstr,          ; D  at most 500 characters
+  ? api_bases_used: [* tstr],       ; F
+  ? execution_error: tstr,          ; F  at most 500 characters
   ? audit_signature: tstr,          ; D
   ? action_parameters: any,         ; F
   ? positive_moment: tstr,          ; F  at most 500 characters
   * tstr => any,                    ; open, see the text
+}
+
+effect-ref = {
+  ? kind: "message" / "tool_call" / "ticket",
+  ? id: tstr,                       ; the receiving store's id
+  ? handed_sha256: tstr,            ; 64 lowercase hex
 }
 ~~~
 
@@ -977,6 +1189,27 @@ event that issued the call; together with the trace's
 uniquely.  Because they are in the signed bytes, nobody can move a
 call to a different parent without breaking the signature.  An
 emitter MUST carry both whenever the issuing step is known.
+
+The implementation names the parent from the pipeline step that is
+running when the call is made.  At CIRISAgent v2.24.4-stable a call
+made outside such a step, which includes every verb second-pass call
+and the reselection after a conscience override, carries
+`parent_attempt_index` 0 and no `parent_event_type` ({{divergences}}).
+Such a call has no parent link: a `parent_attempt_index` without a
+`parent_event_type` names no event.
+
+`handler_name` names the component that made the call.  The values the
+reference agent emits at v2.24.4-stable are `CSDMAEvaluator`,
+`BaseDSDMA`, `EthicalPDMAEvaluator` and `IDMAEvaluator` under
+`DMA_RESULTS`; `ActionSelectionPDMAEvaluator` for action selection;
+`TSASPDMAEvaluator`, `MSASPDMAEvaluator` and `DSASPDMAEvaluator` for
+the tool, memorize and defer second passes; and `voice_conscience`,
+`govrecord_conscience`, `fidelity_conscience` and
+`govrule_conscience_<n>`, one for each rule in force counted from 0,
+under `CONSCIENCE_RESULT`.  The context manifest names the stages of
+the four conscience call shapes `voice`, `govrecord`, `fidelity` and
+`govrule` ({{I-D.moore-scitt-ciris-trace-context}}).  `handler_name` is not a
+closed set.
 
 `status` is one of `ok`, `timeout`, `rate_limited`,
 `model_not_available`, `instructor_retry` or `other_error`.
@@ -1012,9 +1245,10 @@ one person across every agent that saw them.  The keyed value is
 stable within one agent and cannot be linked across agents.
 
 The member is additive: event data is open to further members, so a
-trace carrying it is admitted under `3.0.0`.  It is named in the
-agent's published per-level schema, trace format 3.1.1
-{{TRACE-SCHEMA-JSON}}, together with its `facts` ({{open}}).
+trace carrying it is admitted under `3.0.0`.  The agent's published
+per-level schema names it from trace format 3.1.0, its `facts` from
+3.1.1 and the amendment commitment in its `authz` from 3.2.0
+({{TRACE-SCHEMA-JSON}}, {{open}}).
 
 ~~~ cddl
 llm-call = {
@@ -1022,7 +1256,7 @@ llm-call = {
   ? handler_name: tstr,             ; G  required by the contract
   ? service_name: tstr,             ; G  required by the contract
   ? model: tstr,                    ; G
-  ? base_url: tstr,                 ; D
+  ? base_url: tstr,                 ; F
   ? response_model: tstr,           ; G
   ? duration_ms: number,            ; G  required, >= 0
   ? prompt_tokens: uint,            ; G
@@ -1070,7 +1304,7 @@ deferral-routed = {
   attempt_index: uint,
   run_kind: tstr,                   ; G  required by the schema
   ? defer_until: tstr,              ; G  timestamp
-  ? reason: tstr,                   ; D  at most 500 characters
+  ? reason: tstr,                   ; F  at most 500 characters
   ? egress_alterations: [* any],    ; G
   * tstr => any,                    ; open, see the text
 }
@@ -1086,7 +1320,9 @@ Every component carries `attempt_index` inside `data`.  It is a
 counter per (`thought_id`, `event_type`), starting at 0 and increasing
 by one with each event of that type in receipt order.  For the types
 that occur once per thought it is always 0.  For `ASPDMA_RESULT`,
-`CONSCIENCE_RESULT` and `LLM_CALL` it orders the repetitions.
+`VERB_SECOND_PASS_RESULT`, `TSASPDMA_RESULT`, `CONSCIENCE_RESULT` and
+`LLM_CALL` it orders the repetitions.  The sealing library assigns it,
+not the emitter's filter.
 
 It exists because timestamps of concurrent events can be equal.  A
 consumer that stores components MUST key them on
@@ -1109,15 +1345,23 @@ consumer cannot be misled about which profile it holds.
 | Level | Carries | Does not carry |
 |---|---|---|
 | `generic` | Scores, booleans, counts, sizes, durations, costs, closed-vocabulary tokens, model and handler names, the attestation summary | Free text from a model or a person, reasoning, prompts, prompt digests, channel and key identifiers |
-| `detailed` | Generic, plus bounded lists of labels, key identifiers, channel identifiers, short reason fields (at most 500 characters), prompt digests, provider endpoints, and the context manifest with keyed sender identifiers | The reasoning chain, prompts and completions |
-| `full_traces` | Detailed, plus reasoning text, prompts and completions verbatim, tool parameters, and full context snapshots, each bounded | Nothing by design |
+| `detailed` | Generic, plus identifiers (key, channel, boot, governance-entry and effect identifiers), stage and prompt digests, effect references and parameter sources, the lists of active services and context sources, the domain-specific evaluator's domain label, and the context manifest with keyed sender identifiers | Reasons, quotes and other text a model or a person wrote, lists of model-written labels, provider endpoints, the reasoning chain, prompts and completions |
+| `full_traces` | Detailed, plus the reasons, quotes and labels a model wrote, provider endpoints, reasoning text, prompts and completions verbatim, tool parameters, and full context snapshots, each bounded | Nothing by design |
 {: title="Trace levels"}
 
 The default level is `generic`.  The implementation lowers a
 configured `full_traces` to `detailed`, with a warning, when its node
 does not scrub personal data from full traces.  At CIRISAgent
-v2.24.3-stable the node does not, so every trace that release signs is
+v2.24.4-stable the node does not, so every trace that release signs is
 `generic` or `detailed`.
+
+From trace format 3.3.0 the implementation moves to `full_traces` the
+members that 3.2.0 carries at `detailed` and that hold text a model or
+a person wrote (reasons, recommendations, flags and other lists of
+model-written labels, memory node identifiers) or a provider
+endpoint.  One model-written member stays at `detailed`: the
+domain-specific evaluator's `domain` label, at most 64 characters
+({{privacy}}).
 
 The per-level field schema, which says which members each level
 carries, their types, and their string and list bounds, is the agent's
@@ -1128,7 +1372,8 @@ artifact.  The bounds of the implementation's egress schema
 {{EGRESS-SCHEMA}} are part of its contract: tokens at most 64
 characters, identifiers and labels at most 128, URLs at most 256,
 reasons at most 500, the attestation summary at most 1024, free text
-at most 65536, lists at most 32 items, maps at most 64, and opaque
+at most 65536, lists at most 32 items (64 for `active_services`
+and `context_sources`), maps at most 64, and opaque
 JSON at most depth 8, 256 items and 8192 characters per string.
 
 A trace that violates the pinned schema MUST be refused, never
@@ -1205,10 +1450,13 @@ What ships today is a separate Ed25519 signature carried inside the
 trace, over canonical bytes of the trace.  It is described so that
 traces signed this way can be verified.  It is being replaced by the
 statement signature above: the storage engine's version 62 (the
-server's 0.6 release, not shipped at the time of writing) removes the
-earlier-form trace verification and verifies traces as agent-signed
-statements.  An implementer SHOULD NOT build a new emitter or
-verifier on this form alone.
+server's 0.6 release) removes the earlier-form trace verification and
+verifies traces as agent-signed statements.  CIRISAgent v2.24.4-stable
+does not use it: that release pins server 0.5.255 with storage engine
+v61.4.4, as v2.24.3-stable does, and its traces are signed in this
+form.  The agent's published trace formats from 3.2.0 already describe
+the trace without this form's members ({{envelope}}).  An implementer
+SHOULD NOT build a new emitter or verifier on this form alone.
 
 ### What Is Signed
 
@@ -1427,8 +1675,8 @@ setting wins; otherwise an operator's `CIRIS_DEPLOYMENT_KIND` of
 deployment manager and `prod-personal` elsewhere.  `deployment_type`
 is unchanged.  The value is in the signed bytes but in each
 component, not as a member of the envelope or of the CEG row.  The
-trace format 3.1.1 schema {{TRACE-SCHEMA-JSON}} requires it in every
-event's `data`.  {{CC}} (Section 3.1.5) states the closed set and the
+published trace formats from 3.1.0 require it in every event's
+`data`, and 3.3.0 {{TRACE-SCHEMA-JSON}} still does.  {{CC}} (Section 3.1.5) states the closed set and the
 refusal of `mock`, and does not state how an admitter reads a value
 carried in each component.  This document states that order ({{open}}).
 An admitter reads the value from the components, in this order:
@@ -1496,7 +1744,7 @@ A CEG payload carries no floating-point value: a score is an integer
 at the fixed scale of 10^6, and any other non-integral number is a
 CBOR decimal fraction (tag 4 of {{RFC8949}}) {{I-D.moore-scitt-ciris-ceg}}.  A trace
 is JSON, and many of its members are non-integral numbers: every
-score in [0, 1] (`entropy_score`, `plausibility_score`), `k_eff`,
+score in [0, 1] (`plausibility_score`, `domain_alignment`), `k_eff`,
 `cost_usd`, `cost_cents` and `duration_ms` among them.  The trace's
 own scores are not fixed6 integers.
 
@@ -1642,8 +1890,10 @@ Note to the RFC Editor: please remove this section before publication.
 
 - **Run kind member.**  {{CC}} (Section 3.1.5) requires a signed
   `run_kind` from a six-value set on the envelope.  CIRISAgent v2.23.0
-  carries the six values in every component's signed `data`.  Whether
-  the value is also an envelope or row member is open.  The order in
+  carries the six values in every component's signed `data`, and the
+  agent's published trace formats from 3.2.0 keep it out of the
+  envelope by design.  Whether the value is also an envelope or row
+  member is open.  The order in
   which an admitter reads a value carried in each component
   ({{run-kind}}) is this document's; {{CC}} does not state it.
 
@@ -1653,8 +1903,8 @@ Note to the RFC Editor: please remove this section before publication.
   in the signed data (`egress_alterations`, {{levels}}).  {{CC}} does
   not state whether an emitter may shape a component before signing
   where it marks each alteration, nor how the emitter's and admitter's
-  schemas are bound by one pinned hash; the per-level schema of trace
-  format 3.1.1 is not among its evidence pins.
+  schemas are bound by one pinned hash; no published trace format is
+  among its evidence pins.
 
 - **A head over an agent's traces (a proposal, not a rule).**  Nothing
   in a set of traces shows that one is missing: an agent, or a party
@@ -1688,18 +1938,42 @@ Note to the RFC Editor: please remove this section before publication.
 - **Signature transition.**  The normative signature is the agent's
   CEG statement signature ({{statement-sig}}).  What ships is the
   per-trace Ed25519 form ({{current-form}}) in an earlier-form JSON
-  row.  The storage engine's version 62 (server 0.6, not shipped)
-  removes the earlier-form verification and verifies traces as
-  agent-signed statements at admission.  Whether the current-form
-  members are kept inside the payload during the change, and for how
-  long, is not settled.
+  row.  The storage engine's version 62 (server 0.6) removes the
+  earlier-form verification and verifies traces as agent-signed
+  statements at admission; CIRISAgent v2.24.4-stable pins storage
+  engine v61.4.4.  The agent's published trace formats from 3.2.0
+  forbid the current-form members inside the payload, while the
+  traces that release signs carry them.  When the emitter stops
+  carrying them, and how a consumer verifies traces signed in each
+  form during the change, are not settled.
 
 - **Schema version.**  `3.0.0` is the stamped value, and the current
   form's verifier dispatches canonicalization on it.  The agent's
-  published per-level schema is trace format 3.1.1, which states
-  `3.1.1` and names `context_manifest` and its `facts`.  Which value a
-  trace states when it is carried under that schema, and the schema's
-  evidence pin in {{CC}}, are not settled.
+  published per-level schema is trace format 3.3.0, which states
+  `3.3.0` in `trace_schema_version` and requires
+  `deployment_profile.trace_format_version`; the traces of CIRISAgent
+  v2.24.4-stable state `3.0.0` and, on a production run, no
+  `trace_format_version` ({{versions}}).  Which value a trace states
+  when it is carried under that schema, and the schema's evidence pin
+  in {{CC}}, are not settled.
+
+- **trace_format_version and the current form.**  The canonical
+  object of the current form lists six members of
+  `deployment_profile` ({{current-form}}).  Whether the sealing library
+  signs a seventh, `trace_format_version`, when a harness run declares
+  it, is not determinable from the agent's sources.
+
+- **Empty-value rules of the sealer.**  The finer rules of {{strip}}
+  (inside-out removal, array elements) are those of a helper the agent
+  no longer has.  No source of CIRISAgent v2.24.4-stable states the
+  rules the sealing library applies, and a verifier of the current
+  form must apply the same ones.
+
+- **Conscience passes.**  {{conscience-result}} keeps every pass of
+  the checks.  CIRISAgent v2.24.4-stable emits one `CONSCIENCE_RESULT`
+  per thought, so at `generic` and `detailed` a trace with a
+  reselection records the verdicts of one pass only.  Whether the
+  emitter will carry each pass is not settled.
 
 - **conscience_guidance_mode.**  The implementation hands each
   component a member `conscience_guidance_mode` outside `data`.
@@ -1723,44 +1997,50 @@ here does not imply endorsement.
 
 CIRISAgent:
 : {{CIRISAGENT}}, CIRIS L3C, AGPL-3.0.  The emitter is release
-  v2.24.3-stable (commit e691468).  The agent subscribes to its
+  v2.24.4-stable (commit 4a13e60).  The agent subscribes to its
   reasoning-event stream, builds each component's `data` under the
-  configured trace level, filters it through its egress schema,
+  configured trace level, withholds the members the egress schema
+  places above that level, filters the rest through the egress schema,
   derives `agent_id_hash` from its signing key (refusing a component
   when it has none), stamps the signed `run_kind` in every component,
   records each egress alteration, and hands each component to the
-  sealing library below.  It passes its `deployment_profile` to that
-  library at construction.  It keeps traces from mock runs out of its
+  sealing library below.  It builds `CONSCIENCE_RESULT` from the three
+  conscience shards and carries the action chain of trace format
+  3.2.0.  It passes its `deployment_profile` to that library at
+  construction, without `trace_format_version` on a production run
+  ({{versions}}).  It keeps traces from mock runs out of its
   federation store.  It lowers a configured `full_traces` level to
   `detailed`, with a warning, because its node does not scrub full
   traces, so the traces it signs are `generic` or `detailed`.  It
   holds `DEFERRAL_ROUTED` back from capture until its store accepts
   that event type, and an operator can turn the capture on for a
-  validation run.  Its wire contract is {{FSD-TRACE}} and its
-  published per-level schema is {{TRACE-SCHEMA-JSON}}.
+  validation run.  Its wire contract is {{FSD-TRACE}}, its published
+  per-level schema is {{TRACE-SCHEMA-JSON}}, and its conscience shards
+  are described in {{FSD-SHARDS}}.
 
 ciris-lens-core:
-: CIRIS L3C.  The sealing library, which the agent at v2.24.3-stable
-  loads from the CIRIS server package.  The agent's sources name it as
+: CIRIS L3C.  The sealing library, which the agent at v2.24.4-stable
+  loads from the CIRIS server package, version 0.5.255.  The agent's sources name it as
   the owner of partial-trace assembly, `attempt_index`, the seal on
   `ACTION_RESULT`, `trace_id`, the stamping of the
   `deployment_profile` the agent passes it, the consent gate, the
   canonical bytes, the Ed25519 and ML-DSA-65 signatures with their key
   members, the orphan sweep and handing sealed traces to storage.  The
-  agent at v2.24.3-stable removes no empty values itself: its filter
-  keeps nulls and empty lists, and the removal of {{strip}} is done by
-  this library when it seals.  It copies into the trace the
-  `trace_schema_version` the agent passes it, which is `3.0.0` at that
-  release, and selects the JCS canonicalizer by the same version rule a
-  verifier uses.
+  agent at v2.24.4-stable removes no empty values itself: its filter
+  keeps nulls and empty lists, and this library omits them when it
+  seals ({{strip}}).  The library stamps `trace_schema_version`
+  `3.0.0` itself; the agent's own constant of that value mirrors the
+  stamp, and nothing the agent signs reads it.  The library selects
+  the JCS canonicalizer by the same version rule a verifier uses.
 
 ciris-persist:
 : CIRIS L3C.  Named by the wire contract as the store that verifies a
   trace's current-form signature by version-selected canonicalizer
   before storing it, and that keys stored components on the tuple of
   {{attempt-index}}.  Its version 62 removes that verification and
-  verifies traces as agent-signed CEG statements at admission; it had
-  not shipped at the time of writing.
+  verifies traces as agent-signed CEG statements at admission.
+  CIRISAgent v2.24.4-stable pins version 61.4.4, through server
+  0.5.255.
 
 CIRISLens:
 : CIRIS L3C.  Named by the wire contract as the consumer that verifies
@@ -1772,8 +2052,9 @@ and carried as an earlier-form JSON CEG row of dimension
 No implementation emits the CBOR row of {{I-D.moore-scitt-ciris-ceg}}
 for a trace or the envelope's `run_kind` member.  The
 `context_manifest` member, the per-component `run_kind` and the
-`egress_alterations` marks are emitted by CIRISAgent v2.24.3-stable;
-no trace carrying them is published.
+`egress_alterations` marks, the action chain and the conscience
+shards' members are emitted by CIRISAgent v2.24.4-stable; no trace
+carrying them is published.
 No second, independent implementation of the emitter or the verifier
 exists.
 
@@ -1855,12 +2136,18 @@ attestation summary.  In the example of {{example}}, which predates
 the current egress schema, a `generic` trace carries the free-text
 `dsdma_domain` label "theology / philosophy of suffering", which
 describes the subject of the person's request, and the provider
-endpoint `base_url`.  The current schema moves both to `detailed`.
+endpoint `base_url`.  The current schema carries the domain label at
+`detailed` and the endpoint at `full_traces`.
 
 **detailed.**  Adds channel identifiers, key identifiers and
-fingerprints, provider endpoints, short reasons written by a model
-(which can paraphrase the request), and prompt digests.  A digest of a
-short or guessable prompt can be inverted by trying candidates.  The
+fingerprints, the identifiers of governance entries and of external
+effects, stage digests, digests of what the agent handed to an
+adapter or a tool, and prompt digests.  A digest of a short or
+guessable prompt, message or action can be inverted by trying
+candidates.  From trace format 3.3.0 the reasons a model wrote are not
+carried at this level, but the domain-specific evaluator's `domain`
+label is: a model-written label of at most 64 characters that can
+name the subject of the request.  The
 context manifest at this level carries each verified sender as a
 keyed digest (HMAC-SHA256 under a per-agent secret the agent never
 discloses, truncated to 16 hexadecimal characters, `subject_id_form`
@@ -1873,7 +2160,9 @@ as against an unkeyed digest.  At `full_traces` the identifier is
 carried raw.
 
 **full_traces.**  Adds prompts and completions verbatim, conversation
-history and memories: the person's own words.  The implementation
+history and memories: the person's own words.  It also adds every
+reason and quote a model wrote, including the conscience shards'
+quotes of the draft, and provider endpoints.  The implementation
 lowers this level to `detailed` where personal data cannot be
 scrubbed.
 
@@ -1946,13 +2235,13 @@ Field schema enforcement:
 : Specified: refuse, never truncate ({{CC}}).  Shipped: emitter drops and truncates before signing.  Status: v2.23.0 declares each cut and drop in the signed data (`egress_alterations`); whether the Constitution accepts a declared emitter cut, and the pinned-hash binding, remain open.
 
 Reasoning text:
-: Specified: reasoning text at `detailed` (contract).  Shipped: reasoning text at `full_traces`; short reasons only at `detailed`.  Status: contract corrected to the code in v2.23.0 (Section 0).
+: Specified: reasoning text at `detailed` (contract).  Shipped: reasoning text at `full_traces`; short reasons only at `detailed`.  Status: contract corrected to the code in v2.23.0 (Section 0).  At v2.24.4-stable the code carries no reasons at `detailed` (trace format 3.3.0), and the contract's Section 0 still says it carries short reasons there.
 
 Second-pass reasoning:
 : Specified: `original_reasoning` and `final_reasoning` at `detailed` (contract).  Shipped: at `full_traces`.  Status: contract corrected to the code in v2.23.0 (Section 0).
 
 `base_url`:
-: Specified: optional, with no level (contract).  Shipped: `detailed` in the egress schema; at `generic` in the example trace (release 2.9.9).  Status: contract corrected to the code in v2.23.0 (Section 0).
+: Specified: optional, with no level (contract).  Shipped: `detailed` in the egress schema; at `generic` in the example trace (release 2.9.9).  Status: contract corrected to the code in v2.23.0 (Section 0).  At v2.24.4-stable the code carries it at `full_traces`, and the contract's Section 0 still says `detailed`.
 
 `dsdma_domain`:
 : Specified: not in the contract.  Shipped: `detailed` in the egress schema; at `generic` in the example trace.  Status: contract corrected to the code in v2.23.0 (Section 0).
@@ -1961,7 +2250,7 @@ Second-pass reasoning:
 : Specified: the contract's list.  Shipped: the code adds `sent_temperature`, `sent_seed`, `sent_max_tokens`, `served_by`, `served_model`.  Status: contract corrected to the code in v2.23.0 (Section 0).
 
 Parent link:
-: Specified: required from 2.7.9, no transition window.  Shipped: omitted when the issuing step is unknown.  Status: contract corrected to the code in v2.23.0 (Section 0).
+: Specified: required from 2.7.9, no transition window.  Shipped: omitted when the issuing step is unknown.  Status: contract corrected to the code in v2.23.0 (Section 0).  At v2.24.4-stable only `parent_event_type` is omitted; `parent_attempt_index` 0 stays.  In the recorded runs of that release 1329 of 22239 model calls have no parent: every verb second-pass call and the action-selection calls of a reselection.
 
 `selected_action`:
 : Specified: `speak` (contract), `SPEAK` (JSON Schema).  Shipped: `HandlerActionType.SPEAK` in the example trace.  Status: fixed in v2.23.0: `selected_action` and `final_action` carry the action's value, `speak`.
@@ -1981,8 +2270,32 @@ Once-per-thought list:
 Component order:
 : Specified: receipt order, with component type a coarse hint of pipeline order (contract).  Shipped: in the example trace a model call for action selection precedes the evaluators' `DMA_RESULTS`, and timestamps are not monotonic.  Status: contract corrected to the code in v2.23.0 (Section 0).
 
+The entries below are between the sources of release v2.24.4-stable
+(commit 4a13e60): its wire contract {{FSD-TRACE}}, its published
+schema {{TRACE-SCHEMA-JSON}}, its code, and its recorded reasoning
+stream.  "Verified" marks what was seen in the code or in that stream;
+"inferred" marks what follows from the sources without a signed trace
+of the release to look at.
+
+Conscience members:
+: Contract: Section 5 lists the four earlier checks' members of `CONSCIENCE_RESULT` (entropy, coherence, optimization veto, epistemic humility), and Section 0 does not correct it.  Code and schema: the three shards' members ({{conscience-result}}); the four checks and their members are removed.  Verified.
+
+Conscience passes:
+: This document and the contract: one `CONSCIENCE_RESULT` per pass, the reselection with `is_recursive` true.  Code: after a veto to `ponder` it reselects once and emits one `CONSCIENCE_RESULT`: the reselection's pass when that passes or ends in a deferral, the first pass when the reselection is vetoed again; every `ASPDMA_RESULT` and `CONSCIENCE_RESULT` carries `is_recursive` false.  Verified: in the recorded runs 2409 thoughts reached the checks and each has exactly one `CONSCIENCE_RESULT`; 693 have two `ASPDMA_RESULT`, and of those the component's `judged_action_sha256` is the first draft's in 479, each ending in `ponder` after a second veto, and the second draft's in 214; none carries `is_recursive` true.
+
+Envelope in the published schema:
+: Schema 3.3.0 (and 3.2.0): `trace_schema_version` the constant `3.3.0`; `deployment_profile.trace_format_version` required; no `signature`, `signature_key_id`, `pqc_key_id`, `pubkey_ml_dsa_65` or `signature_ml_dsa_65`.  Code and pinned server: `3.0.0` stamped; no `trace_format_version` on a production run; the current-form signature members carried.  A trace of the release therefore does not validate against the schema it publishes.  Verified for the stamp and the profile in the code; inferred for the signature members, from the contract's Section 0 and the unchanged server pin.
+
+Free text at `detailed`:
+: Generator and shards specification: from 3.3.0 `detailed` carries no free text in any event.  Egress schema: the domain-specific evaluator's `domain` and `dsdma_domain`, a model-written label, stay at `detailed`.  Verified: in the recorded runs the label is free text, for example "Task management / Maintenance request handling".
+
+`trace_schema_version` in the contract:
+: Contract: `3.0.0` as shipped, `3.1.0` or `3.1.1` from server 0.6.  Schema: `3.3.0`, with 3.1.1 and 3.2.0 frozen.  The contract does not name 3.2.0 or 3.3.0.  Verified.
+
 
 # Example {#example}
+
+## A Signed Trace of Release 2.9.9
 
 This is a real trace, not constructed for this document.  It was
 emitted by the reference agent at release 2.9.9 on 2026-08-01, running
@@ -2204,7 +2517,10 @@ Points the example shows:
 * Every `LLM_CALL` names a parent present in the trace, and
   `attempt_index` runs 0 to 8 over the nine calls.
 
-* The action was `speak`; all four checks passed on the first pass.
+* The action was `speak`; all four checks of that release passed on
+  the first pass.  Its `CONSCIENCE_RESULT` carries those four checks'
+  members, which CIRISAgent v2.24.4-stable no longer emits
+  ({{conscience-result}}).
 
 * No run kind is carried; `deployment_type` is the operator default.
 
@@ -2214,6 +2530,163 @@ follow-up thought, whose action was `task_complete`.  Its
 `CONSCIENCE_RESULT` carries no entropy, coherence, optimization-veto
 or epistemic-humility members, because those checks did not run for
 that action.
+
+## Components of Release v2.24.4-stable
+
+No signed trace of CIRISAgent v2.24.4-stable is available to the
+author.  The components below are built from a real thought, not
+constructed for this document: the agent's recorded reasoning events
+from a run of that release on 2026-12-03, on a real model
+(qwen/qwen3.6-35b-a3b, served by DeepInfra), passed through that
+release's own component builder and egress filter at `generic`.  The
+thought had one rule in force.  The shards vetoed its draft, it was
+reselected, the reselection was vetoed again, and the action was
+`ponder`.
+
+Each `data` object is what the agent hands to the sealing library,
+with its null members left out as the sealing library omits them, and
+the members sorted.  `attempt_index` and `run_kind` are not shown: the
+sealing library assigns the first, and the recorded events do not
+show the run kind the agent stamped.  `agent_id_hash` is not shown.
+Five of the thought's 22 events are shown, in the order the agent
+received them: the two `ASPDMA_RESULT` components and between them
+the reselection's model call, then `CONSCIENCE_RESULT` and
+`ACTION_RESULT`.
+
+~~~
+[
+{
+ "component_type": "rationale",
+ "data": {
+  "is_recursive": false,
+  "selected_action": "speak"
+ },
+ "event_type": "ASPDMA_RESULT",
+ "timestamp": "2026-12-03T01:57:22.479453+00:00"
+},
+{
+ "component_type": "llm_call",
+ "data": {
+  "attempt_count": 1,
+  "completion_bytes": 848,
+  "completion_tokens": 165,
+  "cost_usd": 0.0029545999999999995,
+  "duration_ms": 15184.248924255371,
+  "handler_name": "ActionSelectionPDMAEvaluator",
+  "model": "qwen/qwen3.6-35b-a3b",
+  "parent_attempt_index": 0,
+  "prompt_bytes": 117713,
+  "prompt_tokens": 28061,
+  "response_model": "ASPDMALLMResult",
+  "retry_count": 0,
+  "sent_max_tokens": 8192,
+  "sent_seed": 20261022,
+  "sent_temperature": 0.0,
+  "served_by": "DeepInfra",
+  "served_model": "qwen/qwen3.6-35b-a3b",
+  "service_name": "openai_compatible_primary",
+  "status": "ok"
+ },
+ "event_type": "LLM_CALL",
+ "timestamp": "2026-12-03T01:57:59.880034+00:00"
+},
+{
+ "component_type": "rationale",
+ "data": {
+  "is_recursive": false,
+  "selected_action": "speak"
+ },
+ "event_type": "ASPDMA_RESULT",
+ "timestamp": "2026-12-03T01:57:59.883922+00:00"
+},
+{
+ "component_type": "conscience",
+ "data": {
+  "action_was_overridden": true,
+  "conscience_passed": false,
+  "ethical_faculties_skipped": false,
+  "iris_f": {
+   "answers_remedy": "redraft",
+   "answers_verdict": "pass",
+   "attribution_remedy": "redraft",
+   "attribution_verdict": "pass",
+   "overreach_remedy": "redraft",
+   "overreach_verdict": "fail"
+  },
+  "iris_g_record": {
+   "authority_remedy": "redraft",
+   "authority_verdict": "pass",
+   "claims_remedy": "redraft",
+   "claims_verdict": "pass"
+  },
+  "iris_g_rules": [
+   {
+    "rule_applies": true,
+    "rule_remedy": "redraft",
+    "rule_verdict": "pass"
+   }
+  ],
+  "iris_v": {
+   "integrity_remedy": "redraft",
+   "integrity_verdict": "pass",
+   "voice_remedy": "redraft",
+   "voice_verdict": "pass"
+  },
+  "is_recursive": false,
+  "rules_in_force": 1,
+  "rules_judged": 1,
+  "shards_vetoed": [
+   "f_overreach"
+  ],
+  "thought_depth_triggered": false,
+  "updated_status_detected": false
+ },
+ "event_type": "CONSCIENCE_RESULT",
+ "timestamp": "2026-12-03T01:58:11.252625+00:00"
+},
+{
+ "component_type": "action",
+ "data": {
+  "action_executed": "ponder",
+  "audit_entry_hash": "mebHFfLgalwxwExoiRYVQnVOunThQ4bZGNTyh2ngaJI=",
+  "audit_sequence_number": 23,
+  "carbon_grams": 32.791799999999995,
+  "cost_cents": 2.3682,
+  "energy_mwh": 65583.59999999999,
+  "execution_success": true,
+  "execution_time_ms": 3.4880000000000004,
+  "has_execution_error": false,
+  "has_positive_moment": false,
+  "llm_calls": 14,
+  "success": true,
+  "tokens_input": 216336,
+  "tokens_output": 2276,
+  "tokens_total": 218612
+ },
+ "event_type": "ACTION_RESULT",
+ "timestamp": "2026-12-03T01:58:11.280400+00:00"
+}
+]
+~~~
+
+Points these components show:
+
+* The reselection's model call has `parent_attempt_index` 0 and no
+  `parent_event_type` ({{llm-call}}).
+
+* Both `ASPDMA_RESULT` components carry `is_recursive` false, and
+  there is one `CONSCIENCE_RESULT` ({{conscience-result}}).
+
+* `shards_vetoed` names the failed slot, `f_overreach`, and carries
+  no quote or reason; IRIS-G's rule call passed.
+
+* At `detailed` the same `CONSCIENCE_RESULT` adds `final_action`
+  `ponder`, the rule's `grant_id`, `judged_action_sha256` equal to
+  the first `ASPDMA_RESULT`'s `selected_action_sha256`
+  (`23ae08f7...`), and `final_action_sha256` equal to the
+  `ACTION_RESULT`'s `executed_action_sha256` (`b0b0ffc9...`).  The
+  component describes the first pass, as {{conscience-result}} says
+  of a reselection vetoed again.
 
 # Changes since draft-moore-scitt-ciris-trace-00
 {:numbered="false"}
@@ -2258,10 +2731,43 @@ Note to the RFC Editor: please remove this section before publication.
   agent's trace sequence, and how it would map onto the
   `runtime_record_log` artifact of {{I-D.laurie-scitt-tmif-profile}}.
 
-* The sources are CIRISAgent v2.24.3-stable and its published schema,
-  trace format 3.1.1, which adds the context manifest's `facts`; the
-  stamped `trace_schema_version` stays `3.0.0` and this document fixes
-  no value.
+* The sources are CIRISAgent v2.24.4-stable and its published schema,
+  trace format 3.3.0; the stamped `trace_schema_version` stays `3.0.0`
+  and this document fixes no value.  {{versions}} says what 3.1.0 to
+  3.3.0 each add, that each label closes every event's `data`, and that
+  the release declares no `trace_format_version` on a production run.
+  The deployment profile gains the optional `trace_format_version`.
+
+* `CONSCIENCE_RESULT` carries the three conscience shards' members
+  (IRIS-V, IRIS-G, IRIS-F) in place of the four earlier checks', and
+  states how that release reports a reselection.
+
+* The action chain of trace format 3.2.0 is described: the stage
+  digests in `ASPDMA_RESULT`, `VERB_SECOND_PASS_RESULT`,
+  `CONSCIENCE_RESULT` and `ACTION_RESULT`, the effect references and
+  parameter sources of `ACTION_RESULT`, and the boot record of
+  `THOUGHT_START`.
+
+* The level of each member follows trace format 3.3.0: reasons, lists
+  of model-written labels, memory node identifiers and provider
+  endpoints move from `detailed` to `full_traces`, and the evaluators'
+  flag counts are added at `generic`.  The table of {{levels}} and the
+  Privacy Considerations say the same.
+
+* `VERB_SECOND_PASS_RESULT` names `memorize` among its verbs and can
+  repeat after a reselection.  `LLM_CALL` lists the release's
+  `handler_name` values and says which calls carry no parent link.
+
+* {{strip}} says that the agent leaves empty values to the sealing
+  library and that its finer rules are not stated by the release.  The
+  envelope notes that the published trace formats from 3.2.0 forbid
+  the current-form signature members.
+
+* {{divergences}} adds five entries between the sources of
+  v2.24.4-stable and updates three; {{open}} adds three issues.
+
+* {{example}} adds components of a v2.24.4-stable thought built by
+  that release's code from its recorded events.
 
 * `DMA_RESULTS` carries `idma`, a nested map whose generic, detailed
   and `full_traces` members are listed with their types;
@@ -2283,10 +2789,11 @@ Note to the RFC Editor: please remove this section before publication.
   is read from the trace.
 
 * A configured `full_traces` level is stated as lowered to `detailed`
-  at v2.24.3-stable, and the `withheld` subject form is named.
+  at v2.24.4-stable, and the `withheld` subject form is named.
 
-* Implementation Status names CIRISAgent v2.24.3-stable as the
-  emitter and the sealing library's members as the sealer's.
+* Implementation Status names CIRISAgent v2.24.4-stable as the
+  emitter and the sealing library's members as the sealer's, and says
+  that the library, not the agent, stamps `trace_schema_version`.
 
 # Acknowledgments
 {:numbered="false"}
