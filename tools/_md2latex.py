@@ -193,9 +193,11 @@ def table(header, rows):
             # once broke leaving one field alone at a page top)
             out.append(r'\Needspace*{6\baselineskip}')
             out.append(r'\par\medskip\noindent{\normalsize\textbf{%s}}\par\nopagebreak' % cell_tex(r[0]))
-            for h, c in zip(header[1:], r[1:]):
-                if c.strip():
-                    out.append(r'\textit{%s:} %s\par' % (inline(h), cell_tex(c)))
+            fields = [(h, c) for h, c in zip(header[1:], r[1:]) if c.strip()]
+            for k, (h, c) in enumerate(fields):
+                # the last field (a short status) stays on the page of the field before it
+                glue = r'\nopagebreak' if k and k == len(fields) - 1 else ''
+                out.append(glue + r'\textit{%s:} %s\par' % (inline(h), cell_tex(c)))
         out.append(r'\medskip}')
         return out
     colspec = '|' + '|'.join(f'p{{{w}cm}}' for w in ws) + '|'
@@ -214,6 +216,10 @@ def table(header, rows):
 HEAD = {1:r'\section*{%s}',2:r'\subsection*{%s}',3:r'\subsubsection*{%s}',
         4:r'\paragraph{%s}',5:r'\subparagraph{%s}',6:r'\subparagraph{%s}'}
 KEEP = r'\Needspace*{4\baselineskip}'   # a heading asks for itself and three lines of what it heads
+# before a list that a label or an item heads: LaTeX puts a page-break-inviting penalty in front of a
+# list, so the label would end a page; with @nobreak set the list's first item takes the no-break path
+NOBREAK = r'\par\nopagebreak\csname @nobreaktrue\endcsname'
+LIST_LINE = re.compile(r'^\s*([-*]|\d+\.)\s+')
 
 def block_start(ln):
     """True when a line opens a block of its own (heading, fence, table row, quote, list item,
@@ -344,6 +350,7 @@ def convert(md):
                 # bullets indented under this one (two or more spaces, or a tab) are its sub-points
                 # and nest one level; deeper indents stay at that level
                 if i < n and (d := bullet_indent(lines[i])) is not None and d > depth and d >= 2:
+                    out.append(NOBREAK)
                     out.append(r'\begin{itemize}\setlength\itemsep{0pt}')
                     while i < n and (d := bullet_indent(lines[i])) is not None and d > depth:
                         text, i = bullet_item(lines, i, n)
@@ -376,6 +383,7 @@ def convert(md):
                     if not (bullet or indented) or not (indented or item_follows(lines, j)):
                         break
                     if bullet:
+                        out.append(NOBREAK)
                         out.append(r'\begin{itemize}\setlength\itemsep{0pt}')
                         while j < n and (re.match(r'^\s*[-*]\s+', lines[j]) or
                                          (lines[j].strip() == '' and j + 1 < n and re.match(r'^\s*[-*]\s+', lines[j+1]))):
@@ -399,7 +407,8 @@ def convert(md):
         j = i
         while j < n and not lines[j].strip():
             j += 1
-        if len(txt) < 160 and re.fullmatch(r'\\textbf\{[^{}]*\}[.:]?', txt) and j < n and not block_start(lines[j]):
+        lead_list = j < n and LIST_LINE.match(lines[j]) is not None
+        if len(txt) < 160 and re.fullmatch(r'\\textbf\{[^{}]*\}[.:]?', txt) and j < n and (lead_list or not block_start(lines[j])):
             # a bold-only lead line is a run-in label for the paragraph after it: it asks for
             # room and never ends a page
             # right under a heading the heading's own request grows to cover the label and its
@@ -411,7 +420,7 @@ def convert(md):
                 out[k-2] = r'\Needspace*{7\baselineskip}'
             else:
                 out.append(r'\Needspace*{3\baselineskip}')
-            txt += r'\par\nopagebreak'
+            txt += NOBREAK if lead_list else r'\par\nopagebreak'
         out.append(txt); out.append('')
     return '\n'.join(out)
 

@@ -15,7 +15,7 @@ p1	39	1.2	stewardship	amendment	none		MUST	states		T1: an admitted prefix belong
 p1	40	1.2	stewardship	amendment	none		MUST	states		T2: an admitted prefix names a mechanism (correlation, count, window, schema conformance), never a subjective quality	table
 p1	41	1.2	stewardship	amendment	none		MUST	states	3.1.7	T3: past verdicts are re-checkable against their rule version; the trailing :v{N} names the rule version and evidence_refs pins calibration artifacts	table
 p1	42	1.2	stewardship	settlement	evidence_screen	slashing	MUST_NOT	states		T4: a prefix's attestations are never sole evidence for a slashing row	table
-p1	44	1.2	stewardship	amendment	none		is	states	4.1	A prefix that fails T2 is renamed to the mechanism it actually checks	
+p1	44	1.2	stewardship	amendment	none		is	states	4.1	A prefix that fails T2 is named for the mechanism it actually checks	
 p1	50	1.3	foundation	principle	none		is	states	1.10,1.9,1.1	An agent decides each action by the seven-step PDMA: contextualise, assess against principles and M-1, identify and resolve conflicts, select, monitor, feed outcomes to governance	
 p1	58	1.3	foundation	principle	none		is	states	1.10,1.9	Order-Maximisation Veto: a large predicted gain in order against a non-negligible loss on any flourishing axis is never weighed; the agent defers to a human	
 p1	64	1.3	foundation	principle	none		is	states	1.9,1.1	When two principles collide the agent does not choose which to violate: it finds an action violating neither, else takes the fail-safe non-action or defers	
@@ -78,7 +78,7 @@ p1	205	1.13.2	foundation	principle	none		is	states	7.3,7.5,8.6.1	The creator's d
 p1	209	1.13.3	foundation	conformance	none		MUST_NOT	states	8.1.1	"Privacy" means only content-holding confidentiality and cohort-scoped visibility; implementers and operators must not represent CEG as providing metadata privacy, graph privacy or unobservability	
 p1	213	1.13.3.1	foundation	conformance	none		is	states		The listed non-goals are out of scope at the base CEG/RET layer; treating them as provided is an error	
 p1	215	1.13.3.1	kernel	audience	none	hard_case	is	restates	3.4.2	Group existence and membership churn are observable: family_id and community_id ride the envelope and admission, removal and consensus changes emit hard_case rows at the group's own scope	
-p1	217	1.13.3.1	mechanism	transparency_log	none		is	restates	5.3.3.8,5.1	The per-stream STH cadence default is T = 2 s; STH cadence, key-cascade timing and chunk size are not padded or covered	
+p1	217	1.13.3.1	mechanism	transparency_log	none		is	restates	5.3.3.8,5.1	The stream-head cadence, the removal-coalescing window (default T = 2 s), key-cascade timing and chunk size are not padded or covered	
 p1	218	1.13.3.1	mechanism	transport	none		is	restates	5.4.6,1.13.3.4	Unobservability against a global passive adversary at federation scope is no property of the base transport; the opt-in Anonymous Tier works toward it; below federation scope anonymity to outsiders is the default	
 p1	219	1.13.3.1	kernel	key_plane	none		is	restates	4.5.12.1	Key cascade is forward-only: a member removed at epoch e cannot read epoch e+1; no post-compromise self-healing	
 p1	223	1.13.3.2	kernel	audience	replication		is	restates	5.2	Every holding claim stays inside its cohort: a non-member cannot discover or fetch self or family content; no holder is advertised; bytes go only to admitted members	
@@ -4200,7 +4200,7 @@ p7	265	7.3.4	foundation	principle	none		is	states		The actor accepts a duty to m
 p7	272	7.3.5	foundation	trace	none		MUST	states		Creators must produce a Creator Intent Statement for any artefact with ST at least 1	
 p7	273	7.3.5	foundation	trace	none		MUST	states	1.10	The Creator Intent Statement articulates purpose, functionality, limits, foreseen benefits and harms as an M-1 vector, and design rationale	
 p7	274	7.3.5	foundation	trace	none		is	states		The Creator Intent Statement is mandatory input to the initial PDMA stages	
-p7	277	7.3.5	foundation	principle	none		MAY	states		Failure to meet creation duties may ground a claim; any stakeholder who believes a creator's acts caused undue risk or harm may file a Creator Negligence Claim	
+p7	277	7.3.5	foundation	principle	none		MAY	states		Failure to meet creation duties may be evidence in a legal claim; any stakeholder who believes an adopting creator's acts caused undue risk or harm may bring a Creator Negligence Claim before the authority with jurisdiction	
 p7	281	7.3.5	foundation	steward	none		is	states	1.13.6,3.2,3.4,7.5.5	A legal claim is adjudicated by the court, regulator or licensing authority with jurisdiction, never a federation office; CIRIS creates no claim the law does not recognise	
 p7	281	7.3.5	foundation	legal_hold	none	objection	is	states	1.13.6,3.2,3.4,7.5.5	The federation supplies a claim only the signed record, the named parties, the travelling objection, the sealed archive under lawful order, the Creator Ledger and the CIntS	
 p7	281	7.3.5	foundation	steward	none		is	states		The federation orders no remedy; it records the outcome it is given as a row, and that row is the only form in which a court's ruling enters a federation store	
@@ -4235,7 +4235,7 @@ p7	376	7.5.5	family	row_shape	none	retirement,preserve_request,preserve_response
 p7	376	7.5.5	family	signer	signer_rule	archive_release	is	states		archive_release is the one row that opens a seal and is WA-emitted	
 p7	377	7.5.5	family	erasure	erasure_route	takedown_notice,lawful_order	is	states	2.4.1.1,4.5.3	A lawful order to destroy sealed material is a takedown_notice:court_order executed as the tombstone by digest with every purge guarantee; no second destruction row exists	
 p7	378	7.5.5	family	erasure	erasure_route	retirement	is	states		A person's deletion inside the sealed record is the same tombstone by digest on the record's plane, citing the withdrawal or order, written by whoever holds custody; no record_tombstone family	
-p7	379	7.5.5	family	signer_named_by_ref	signer_named_by_ref	retirement	is	states	3.2	The custodian who signs custody rows after retired is named in the final retirement:retired row and admitted because that row names it and is current (lineage-witness rule)	
+p7	379	7.5.5	family	signer_named_by_ref	signer_named_by_ref	retirement	is	states	3.2	The custodian who signs custody rows after retired is named in the final retirement:retired row or a later custodian_minted row replacing it, and admitted because the naming row is current (lineage-witness rule)	
 p7	379	7.5.5	family	delegation	none	retirement,delegates_to	is	states	4.4.3.12	Custody is not a delegates_to, so the 365-day term does not apply; no retired key renews; the custodian holds no seal key and reads nothing	
 p7	379	7.5.5	family	legal_hold	none	legal_hold,hard_case	is	states	3.1.9.4	A legal_hold set, lifted or violated on a retirement record is a hard_case of the registered kinds	
 p7	380	7.5.5	foundation	agent_identity	evidence_screen		is	states		A sentience-candidate assessment returning above 5 percent is recorded and the retiring holder records what they then do; no duty by degree follows; the finding confers no claim	

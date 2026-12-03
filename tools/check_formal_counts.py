@@ -21,6 +21,8 @@ prose cannot disagree. README.md's figures are held the same way:
   the edition of "This tree"            VERSION
   divergence entries, by status and by implementer   manifests/divergences.json
 
+and constitution/EXECUTIVE_SUMMARY.md's models, catalogue entries and divergence cases the same way.
+
 and CC 4.5.1's register of declared privileges against the bound its revision condition states (the
 condition's mechanical evaluator), and formal/derivation/README.md's headline numbers against formal/derivation/rule_inventory.tsv
 (statements by Part, scope and role) and rule_cut_candidates.tsv (blocks).
@@ -113,6 +115,9 @@ def main():
         ("README.md", r"\[persist\]\([^)]*\) (\d+), \[tooling\]\([^)]*\) (\d+), "
                       r"\[agent\]\([^)]*\) (\d+), \[edge\]\([^)]*\) (\d+)\.",
          tuple(dimp.get(k, 0) for k in ("persist", "tooling", "agent", "edge"))),
+        ("constitution/EXECUTIVE_SUMMARY.md", r"(\w+) machine-checked models, a table of every state", (c["models"],)),
+        ("constitution/EXECUTIVE_SUMMARY.md", r"and (\w+) test networks", (WORDS.get(c["entries"], str(c["entries"])),)),
+        ("constitution/EXECUTIVE_SUMMARY.md", r"a published list of (\d+) cases", (dmeta["total"],)),
     ]
     if sum(dimp.values()) != dmeta["total"] or set(dimp) - {"persist", "tooling", "agent", "edge"}:
         errs.append(f"README.md names the implementers persist, tooling, agent and edge; manifests/divergences.json has {dimp}")
