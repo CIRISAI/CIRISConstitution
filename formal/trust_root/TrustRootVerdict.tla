@@ -396,10 +396,12 @@ Inv_iii ==
             => Counted(b, held, {})
 
 (* (iv) "The edge-written transition is enabled only on a head whose counted
-   Receipts are fresh and at least receipt_quorum. A stale or under-quorum
-   head never yields Rooted on attach." Freshness is read against the edge's
-   own signed instant. Where no services are named, the edge names the
-   anchored head. *)
+   Receipts are fresh and at least receipt_quorum, or, where the charter it
+   is judged under names no services, on the head held out of band (T4a,
+   T5). A stale or under-quorum head never yields Rooted on attach (a guard
+   on the transition, with the served head as environment input)."
+   Freshness is read against the edge's own signed instant. Where no
+   services are named, the edge names the anchored head. *)
 Prop_iv ==
     [][ (edge # "present" /\ edge' = "present") =>
             LET b == edgeHead' e == edgeAt' IN
