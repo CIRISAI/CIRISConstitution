@@ -2,7 +2,7 @@
 
 *Status markers:* **works today** = evidence in the register at a pinned commit, the row established; **being built** = a named ticket and no register row yet; **a rule, no code yet** = normative only; **modelled** = a formal witness, no code test; **staged**, with its ticket = the register row exists and is staged: its artifact is named by the ticket and not yet resolvable; **in code; no register row yet** = shipped, with no register row to pin it to. The markers are stamped from *The Evidence Register*.
 
-*In the second person, derivative of the rules and the shipped implementation. The plain-language guarantees say what the network promises people; this says what keeping those promises asks of you when you run a node, hold a steward key, moderate a room, or hold a root. Each line names the binding section. Nothing here is a promise to you; it is the technical detail the promises lack.*
+*In the second person, derivative of the rules and the shipped implementation. The plain-language guarantees say what the network promises people; this says what keeping those promises asks of you when you run a node, hold a steward key, moderate a room, or hold a root. Each line names the binding section. Nothing here is a promise to you; it is the technical detail the promises lack. What is not promised travels with these: G14, and N1–N5 of the plain rules.*
 
 ## If you run a node
 
