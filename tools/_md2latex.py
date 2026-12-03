@@ -38,7 +38,7 @@ CELL_RUN = 12   # in a table cell a code token longer than this breaks after its
 BODY_WHOLE = 20 # in running text an identifier up to this long never breaks inside
 BODY_RUN = 45   # ... one up to this long stays whole unless the line cannot be set any other way
 BODY_CHUNK = 16 # ... and a longer separator-less run (a digest) is cut every BODY_CHUNK characters
-SEP = re.compile(r'(?<=[_:/.\-,])')  # a code token may break after one of these
+SEP = re.compile(r'(?<=[_:/.\-,+])')  # a code token may break after one of these
 # the interword space of a code span: a typewriter space has no stretch, so a span with spaces
 # could not otherwise break at them inside a justified line
 CODE_SPACE = r'\hspace{0.525em plus 0.3em minus 0.1em}'
