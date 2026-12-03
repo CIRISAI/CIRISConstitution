@@ -365,6 +365,7 @@ them, and the mixing is how leaks hid.
 | `conscience_feedback` | a typed veto passed to a retry |
 | `tool_output` | a tool's result |
 | `pipeline_position` | where the stage sits and what it cannot see |
+| `guidance` | standing unsigned text the operator fixes for a stage's replies: language guidance, crisis resources, prohibitions |
 {: title="Segment kinds"}
 
 Five kind names are the reference implementation's own words for
@@ -836,7 +837,8 @@ kind = "stage_instruction" / "schema_instruction" / "accord" /
        "identity_base" / "amendment" / "rule" / "wa_guidance" /
        "request" / "history" / "sender_identity" / "display_name" /
        "action_record" / "draft" / "dma_output" /
-       "conscience_feedback" / "tool_output" / "pipeline_position"
+       "conscience_feedback" / "tool_output" / "pipeline_position" /
+       "guidance"
 
 provenance = "user_chat" / "wa_chat" / "signed_guidance" /
              "amendment"
