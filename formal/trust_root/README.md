@@ -46,7 +46,7 @@ may fall out of the count), `TrustRootVerdict_deep.cfg` (a third version) and
 | `Inv_i` | (i) "A seat whose `identity_type` at seating includes `node` never moves a state by its own signature." Whatever bundles such a seat has signed, the bundle in force and the freeze are the same |
 | `Inv_ii`, `Prop_ii` | (ii) "V(rows, *t*) is constant on every interval of *t* that contains no `effective_at` and no `revoked_after` of any row — a lapsed timer (drill staleness, an expired `attach_window_secs`, a missed `receipt_cadence_secs`) never moves `Rooted` or `Stalled` to `NotRooted`." `Inv_ii`: `VAt(t) = VAt(t+1)` unless a bound sits at `t+1`, and V is the same whatever the clock reads. `Prop_ii`: a step that moves only the clock moves no verdict |
 | `Inv_iii` | (iii) "A key revocation reaches behind only through its `revoked_after` bound, per (viii)." A bundle whose statements were each made before their signer's bound keeps its count |
-| `Prop_iv` | (iv) "The edge-written transition is enabled only on a head whose counted Receipts are fresh and at least `receipt_quorum`. A stale or under-quorum head never yields `Rooted` on attach." Freshness is read against the edge's own instant; with no services named the edge names the anchored head |
+| `Prop_iv` | (iv) "The edge-written transition is enabled only on a head whose counted Receipts are fresh and at least `receipt_quorum`, or, where the charter it is judged under names no services, on the head held out of band (T4a, T5). A stale or under-quorum head never yields `Rooted` on attach." Freshness is read against the edge's own instant; with no services named the edge names the anchored head |
 | `Inv_v` | (v) "A `constitutional` halt moves no state here: *V* at *t* is the same with and without a latched halt, whatever roster rows land between." |
 | `Inv_vi`, `Prop_vi` | (vi) "Deleting the acceptance edge is sufficient for `NotRooted` from any state, and from `NotRooted` *for want of an edge* nothing but a new edge naming a head re-enters `Rooted`." The deletion is enabled in every state with an edge |
 | `Inv_vii` | (vii) "V(rows, *t*) is independent of the order in which the rows arrived — the fold commutes." The head the node reached row by row equals a fold over the rows it holds, outside the two corners of Readings 1 and 2 |
@@ -133,7 +133,7 @@ hold. The model takes the reading named first. The text is unchanged.
    end, and `effective_at` is an instant the first sentence excludes. The model reads `revoked_after`
    bounds only.
 6. **Whose charter names the services at attach.** T4a: "Receipts for it from `receipt_quorum`
-   distinct services its charter names." T6: "A later head is never verified against its own
+   distinct services of the set T6 verifies it against." T6: "A later head is never verified against its own
    charter, which a fork head chooses." The model reads the predecessor's charter everywhere.
 7. **A Receipt issued after the edge's own instant.** T6: fresh "when its newest counted Receipt was
    issued within `attach_window_secs` before the attaching edge's own signed instant". An edge

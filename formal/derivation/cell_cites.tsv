@@ -149,7 +149,7 @@ census:composite:{class}	placement	agree	CC 6.1.9	the composite `census:composit
 census:composite:{class}	placement	fills	CC 3.1.3	Federation scope.
 census:composite:{class}	placement	fills	CC 6.1.9	the composite `census:composite:{class}:v1`, both federation-scope rows
 census:composite:{class}	projection	agree	CC 6.1.9	A reader computes the median bucket and the trimmed statistics from it, and a relief reads the median.
-census:composite:{class}	signer_rule	agree	CC 3.1.3	**A node's census return, one share of two** ([CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9)): an **addressed** row whose signed `for_key_id` is one of the period's two serve seats, carrying `period`, `return_token`, `share_index` ∈ {0,
+census:composite:{class}	signer_rule	agree	CC 3.1.3	**A node's census return, one share of two** ([CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9)): an **addressed** row whose signed `for_key_id` names a serve seat (the honest sender addresses the period's drawn pair, [CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9)), carrying `period`, `return_token`, `share_index` ∈ {0,
 census:expected_active	body	agree	CC 8.11.9	Merkle root over the accepted tokens; a contributor checks its token's path against it; both partials of a period must carry the same root.
 census:expected_active	body	agree	CC 8.11.9	The census period index on the global cadence (CC 5.4.5).
 census:expected_active	fold	agree	CC 3.1.3	`active_count` (owners active in at least one of the last four periods)

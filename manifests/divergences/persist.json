@@ -5360,9 +5360,9 @@
   {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
-   "reason": "not keeping the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
+   "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
    "cc_ref": "CC 4.5.3",
-   "quote": "While a tombstone stands, a node does not keep the record's bytes and never serves them"
+   "quote": "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows"
   }
  ]
 }

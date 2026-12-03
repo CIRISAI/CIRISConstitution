@@ -1,7 +1,7 @@
 {
   "_meta": {
     "cc_version": "1.0-rc23",
-    "registry_sha256": "ed76400b394f657968c9bb12b8d846ee28bfc460ea606960ef1247845dabd9b7",
+    "registry_sha256": "3babcfc8d0ecd307df17f97db2b8aa968a40b77497fdcd34ff9a7aed8c89c8da",
     "generator": "tools/cc_namespace_match.py",
     "contract": "every consumer replays these against its own matcher; expected (family, refusal) per dimension, exactly as the reference answers them \u2014 a malformed form is attributed to the registered leaf it mutates where one exists, else to its wildcard parent. Patterns are applied whole-segment (full-match): a `$` anchor never admits a trailing newline"
   },
