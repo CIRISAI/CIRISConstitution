@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "390db8091e49aa8c4da0fc29b7d4d119df5589f1eb5b6d605a0f216d37a2b712",
+  "registry_sha256": "94971295eb5f331e532ead46be8af9182d06dc1d8f4e823c35e8255682bf9757",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -1236,8 +1236,8 @@
     "4": 2,
     "5": 9,
     "6": 2,
-    "7": 3,
-    "8": 12,
+    "7": 4,
+    "8": 11,
     "9": 2
    },
    "reading": "a family's cell in one of these columns is the default unless the family is listed in departs; manifests/family_departures.tsv carries the departures alone"
@@ -1250,7 +1250,7 @@
      "when": "The store holds no rows of the family: the census read no cell for it, or the family is held shut.",
      "why": "Its cells are unread, not different. When the family is built each cell sits on the default or takes a reason of its own.",
      "basis": "census",
-     "cells": 153
+     "cells": 152
     },
     {
      "id": "key",
@@ -48138,8 +48138,15 @@
     "source": "cc-table"
    },
    "placement": {
-    "value": "commons",
+    "value": [
+     "self_collective",
+     "targeted_family",
+     "targeted_room",
+     "commons"
+    ],
     "source": "cc-table",
+    "closed": "self_collective | targeted_family | targeted_room | commons",
+    "note": "self_collective | targeted_family | targeted_room | commons",
     "cc_ref": "CC 3.1.11",
     "code": {
      "value": null,
@@ -48193,6 +48200,30 @@
        "when": "always",
        "in_cddl": true,
        "cc_ref": "CC 3.1.11"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "spec",
@@ -48379,7 +48410,7 @@
     "source": "ruled",
     "from": "formal/derivation/names_head_text.tsv",
     "note": "a claim names no head; in refs it names only the rows of its own group that it follows",
-    "derived": "none",
+    "derived": "by_placement",
     "cc_ref": "CC 2.4.1.1"
    },
    "shape": {
@@ -48472,7 +48503,6 @@
     "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
    },
    "departs": [
-    "placement",
     "subject_rule",
     "freshness",
     "lifecycle",
@@ -48482,9 +48512,6 @@
     "governance"
    ],
    "because": {
-    "placement": [
-     "unbuilt"
-    ],
     "subject_rule": [
      "unbuilt"
     ],

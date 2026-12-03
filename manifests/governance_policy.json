@@ -2,7 +2,7 @@
  "_meta": {
   "source": "constitution/governance_policy.tsv",
   "cc_section": "4.5.13",
-  "policy_sha256": "85750784201150059aef28f3db8224deaf8f447f58c8adcce660759de12de99a",
+  "policy_sha256": "4a52c2383109bc8b35ab7e9c8d319f2843494aea597244e829e6492ceb72e6c7",
   "corridor": "formal/two_path/PolicyCorridor.lean",
   "machine": "formal/two_path/TwoPath.tla; one generated instance per two-path row in formal/two_path/generated/"
  },
@@ -1319,81 +1319,6 @@
    ],
    "status": "default",
    "note": "a locked room elects its moderator: ballot = the roster, its shown order deciding nothing, one ballot per person, a tie seats nobody and the count runs again, winner accepts or the next in runoff order; nothing signed opens an election; the winner's acceptance binds the ballot set it was seated on"
-  },
-  {
-   "family": "election_open",
-   "cc_ref": "4.5.13",
-   "kind": "cosigned",
-   "standing_set": "the room's members, as persons, at the newest heads",
-   "base": "standing",
-   "enact": "more than 1/2",
-   "cancel": null,
-   "floor": "2 voices, or the roster's size if smaller",
-   "enact_rule": {
-    "kind": "strict_majority"
-   },
-   "cancel_rule": {
-    "kind": "none"
-   },
-   "floor_rule": {
-    "kind": "voices_or_roster",
-    "count": 2
-   },
-   "counted": {
-    "count_set": {
-     "value": "member",
-     "cc_ref": "CC 4.5.13"
-    },
-    "voice": {
-     "value": "person",
-     "cc_ref": "CC 4.5.13"
-    },
-    "counted_at": {
-     "value": "named",
-     "cc_ref": "CC 2.4"
-    },
-    "voices": {
-     "value": "scrubs",
-     "cc_ref": "CC 4.5.13"
-    },
-    "target_silent": {
-     "value": "no"
-    },
-    "changes_set": {
-     "value": "no"
-    },
-    "target_voice": {
-     "value": "no"
-    }
-   },
-   "cancel_over": "—",
-   "at_window": "—",
-   "concluder": "none",
-   "opener": "member",
-   "opener_says": "approve",
-   "outcome_words": "—",
-   "answer_words": [
-    "cosign"
-   ],
-   "default_at_close": "—",
-   "landed_means": "—",
-   "refused_means": "—",
-   "comparison": {
-    "enact": "more_than",
-    "cancel": "at_least",
-    "floor": "at_least"
-   },
-   "stated_census": null,
-   "window_secs": 0,
-   "window_class": "none",
-   "irreversible": false,
-   "reverse_path": false,
-   "corridor": "community",
-   "model": [
-    "4.5.13"
-   ],
-   "status": "default",
-   "note": "the members open an election for an ended duty seat; no duty is needed to open"
   },
   {
    "family": "cosigned_act",

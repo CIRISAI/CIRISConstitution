@@ -136,6 +136,15 @@ jobs:
           grep -q 'Invariant Inv_AuthorNoVoice is violated' g2.log || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/l5" -deadlock -config ModerationLift_witness_two_of_three.cfg ModerationLift.tla | tee g3.log
           grep -q 'Invariant Inv_NoLiftByTwoOfFour is violated' g3.log || exit 1
+      - name: Two nodes holding the same rows seat the same moderator; a pass-over read from a node's own clock is shown to fail
+        working-directory: formal/moderator_election
+        run: |
+          set +e
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers auto -metadir "$RUNNER_TEMP/e1" -deadlock -config ElectionSeat.cfg ElectionSeat.tla || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/e2" -deadlock -config ElectionSeat_plant_clock.cfg ElectionSeat.tla | tee c.log
+          grep -q 'Invariant Inv_SameRowsSameSeat is violated' c.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/e3" -deadlock -config ElectionSeat_witness_second.cfg ElectionSeat.tla | tee w.log
+          grep -q 'Invariant Wit_NeverSecond is violated' w.log || exit 1
       - name: The kernel in a world whose schedule is the adversary's; every screen state is reached, and the same rows are shown to differ in standing
         working-directory: formal/kernel_world
         run: |

@@ -44,7 +44,8 @@ def num(g):
     """A stated figure as an integer: digits (with thousands commas) or a number word below twenty."""
     if g.replace(",", "").isdigit():
         return int(g.replace(",", ""))
-    return SMALL.index(g.lower()) if g.lower() in SMALL else g
+    tens = {w: n for n, w in WORDS.items()}
+    return SMALL.index(g.lower()) if g.lower() in SMALL else tens.get(g.lower(), g)
 
 
 def rows(p):

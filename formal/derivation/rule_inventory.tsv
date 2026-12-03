@@ -989,7 +989,7 @@ p3	206	3.1.3	family	row_shape	body	ballot	is	states	4.5.13	ballot:moderator carr
 p3	206	3.1.3	family	policy_row	projection	ballot	is	states	4.5.13	One moderator ballot per person, folded as a vote: agreeing ballots count one, disagreeing unwithdrawn ballots none until a withdrawal.	table
 p3	206	3.1.3	family	admission_order	subject_rule	ballot	is	states		A ballot naming an unknown election id or a non-member is kept and not counted; a late ballot is stored, never refused, and is void only against the seating that wins.	table
 p3	206	3.1.3	family	signer	signer_rule	ballot	is	states		ballot:moderator is signed by a member whose membership is live at evaluation; community scope.	table
-p3	207	3.1.3	family	admission_order	evidence_screen	ballot	is	states		moderator_acceptance waits for the bound ballot set and is not counted unless the count yields the signer, the set meets the floor and 24 h since the lock have passed.	table
+p3	207	3.1.3	family	admission_order	evidence_screen	ballot	is	states		moderator_acceptance waits for the bound ballot set and is not counted unless the count yields the signer, the set meets the floor and the node holds the landing that closes the ballot window.	table
 p3	207	3.1.3	family	supersede	tie_break	ballot	is	states		Among valid moderator acceptances the larger ballot set seats; two sets of equal size seat nobody until an acceptance over their union is held.	table
 p3	207	3.1.3	family	signer	signer_rule	ballot	is	states		ballot:moderator_acceptance is signed by the count's winner over the bound set.	table
 p3	211	3.1.3.1	stewardship	conformance	none	session	is	states		The substrate owns session rows, projection, merge rule and read, and enforces the emitter and merge rules; validators read them from this section only.	
@@ -3144,7 +3144,7 @@ p4	1777	4.5.13	family	moderation	body	ballot	is	states		The election id is the d
 p4	1777	4.5.13	family	moderation	governance	ballot	is	states		A member leaving while locked changes nothing about the election; a lock traps nobody; nothing is admitted or removed	
 p4	1777	4.5.13	family	moderation	formula	ballot	is	states		The electorate is the roster the election names; a ballot from a member no longer live counts for nothing; the ballot stays open until a seating lands	
 p4	1777	4.5.13	family	moderation	body	ballot	is	states		The winner's acceptance row carries the election id and the digest of the ballot set it was counted over	
-p4	1777	4.5.13	family	moderation	none	ballot	is	states		An acceptance waits for the ballot set it names and is not counted unless the count yields the signer, the set meets the floor, and the node's own 24 h have passed	
+p4	1777	4.5.13	family	moderation	none	ballot	is	states		An acceptance waits for the ballot set it names and is not counted unless the count yields the signer, the set meets the floor, and the node holds the landing that closes the ballot window	
 p4	1777	4.5.13	family	moderation	tie_break	ballot	is	states		Among valid acceptances held the one counted over the larger set stands; two over different sets of equal size seat nobody until one counted over their union is held; the seat follows rows held, never arrival	
 p4	1777	4.5.13	kernel	admission_order	none	ballot	is	applies	2.7.3	A node stores every ballot and acceptance it receives rather than refusing a late one; a ballot is void only against the winning seating; never unseat on arrival order	
 p4	1777	4.5.13	family	moderation	formula	ballot	is	states		The small-room floor is the smaller of two voices and the roster size; a room of one elects itself	
@@ -3207,7 +3207,7 @@ p4	1809	4.5.13	kernel	admission_order	none	*	is	applies	2.7.5	Queue, preview and
 p4	1809	4.5.13	kernel	cosign	cosign_rule	*	is	states		A transition under a policy of more than one voice is admitted as a row at once and moves the object only when the fold meets the policy's numbers	
 p4	1809	4.5.13	kernel	admission_order	none	*	is	applies	2.7.1	The instant is the one input from outside, for windows; the processor keeps no clock	
 p4	1809	4.5.13	mechanism	other:choice-item	none	*	is	states		The impact an item shows is the difference between the fold before and after, with the family's columns for undo, never a stored field	
-p4	1809	4.5.13	kernel	admission_order	projection	*	is	states		Counts and standings are the same on every node holding the same rows; window answers are this node's; the clock gates admission and never the count	
+p4	1809	4.5.13	kernel	admission_order	projection	*	is	states		Counts and standings are the same on every node holding the same rows; window answers are this node's own reading until it holds the closing landing; the clock gates admission and never the count	
 p4	1809	4.5.13	kernel	admission_order	none	*	is	states		The processor does not model signatures, transport, other nodes' holdings, projections, text, or any reader's weighting, which is composition and never admission	
 p4	1811	4.5.13	mechanism	other:choice-item	none	*	is	states		Every decision a person is asked to make is one choice_item object; its context says which kind	
 p4	1811	4.5.13	mechanism	other:choice-item	body	*	is	states	5.4.3	An item carries context, facts displayed never chosen with provenance wire, by_rule or not_sent, a policy row of the governance table, and options each with a non-empty benefit and downside	
