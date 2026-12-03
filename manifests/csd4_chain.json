@@ -2,11 +2,11 @@
  "_meta": {
   "source": "tools/build_csd4_chain.py",
   "pins": {
-   "state_table_sha256": "49806bf07e99955b159a5dbc4939e46ea976b30c93ea7e2580ec2a101a60de9f",
-   "invariants_sha256": "7a299a08d0c63e073c0d6aac903ed1bc579856fecaee7ff82f5d65df76c49eb7",
+   "state_table_sha256": "de3bceb432d393ec73ecc6960f12d752d16a0636e184cf55ac71fa1005504da6",
+   "invariants_sha256": "11bd6dbc9a84f5914bb0d22bf56d5ef200eddfdd776d24b2fbeaa726d5042b78",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "d37c6eaa8a4aa4f73ac5278cc7a03c6846f60daf7b5860f40e7b477035d106d1",
+   "claims_sha256": "7ff5a79e383617930cd65b4fb743fd511f8fbd08b31e033af95edeadc45c4d40",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -29,8 +29,8 @@
   "counts": {
    "atoms": 156,
    "states": 242,
-   "invariants": 295,
-   "claims": 608,
+   "invariants": 299,
+   "claims": 609,
    "entries": 20,
    "refusal_tokens": 162
   },
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "f671e40ae92caa5ba9d018d7ee9c91be5eb62f5410eadcd0203ad2a7110b5174"
+  "chain_sha256": "b870062e3c381efca0a52c87d10b34aba4e087afb0a40ac0989078afb64070c6"
  },
  "chain": [
   {
@@ -409,6 +409,42 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
+    },
+    {
      "inv_id": "AB.count",
      "model": "accord_roster",
      "source": "formal/accord_roster/AccordBundle.tla",
@@ -597,6 +633,25 @@
         "Inv_FirstBundleStands",
         "Inv_T7",
         "Inv_RecoverEnabled"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
        ]
       }
      ]
@@ -1548,6 +1603,42 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
+    },
+    {
      "inv_id": "AB.count",
      "model": "accord_roster",
      "source": "formal/accord_roster/AccordBundle.tla",
@@ -1736,6 +1827,25 @@
         "Inv_FirstBundleStands",
         "Inv_T7",
         "Inv_RecoverEnabled"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
        ]
       }
      ]
@@ -28613,6 +28723,42 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
+    },
+    {
      "inv_id": "AB.count",
      "model": "accord_roster",
      "source": "formal/accord_roster/AccordBundle.tla",
@@ -28777,6 +28923,25 @@
         "Inv_FirstBundleStands",
         "Inv_T7",
         "Inv_RecoverEnabled"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
        ]
       }
      ]
@@ -33046,6 +33211,42 @@
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
     }
    ],
    "claims": [
@@ -33068,6 +33269,25 @@
         "Inv_FirstBundleStands",
         "Inv_T7",
         "Inv_RecoverEnabled"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
        ]
       }
      ]
@@ -33346,6 +33566,42 @@
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
     }
    ],
    "claims": [
@@ -33368,6 +33624,25 @@
         "Inv_FirstBundleStands",
         "Inv_T7",
         "Inv_RecoverEnabled"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
        ]
       }
      ]
@@ -33597,7 +33872,7 @@
      "cc_ref": "2.4.1.1",
      "enters_by": "key:revocation:v1 without bound",
      "signer": "revoking key",
-     "model_ref": "trust_root.TrustRootVerdict.tla:krev=0",
+     "model_ref": "trust_root.TrustRootVerdict.tla:unb",
      "status": "modelled"
     }
    ],
@@ -33646,6 +33921,42 @@
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
     }
    ],
    "claims": [
@@ -33668,6 +33979,25 @@
         "Inv_FirstBundleStands",
         "Inv_T7",
         "Inv_RecoverEnabled"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
        ]
       }
      ]
