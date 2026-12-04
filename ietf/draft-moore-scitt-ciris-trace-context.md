@@ -1189,11 +1189,14 @@ first 16 hexadecimal digits of HMAC-SHA256 over the identifier string
 under a per-agent secret), with `subject_id_form` `hmac_sha256_16`.
 Where the secret is unavailable it gives no identifier, with
 `subject_id_form` `withheld` ({{manifest}}).  The secret is held by the agent and never disclosed in a trace.
-At the agent release that emits trace format 4.0.0, the secret that
-blinds `requester_id` in `ACTION_RESULT`
+On the CIRISAgent development branch that emits trace format 4.0.0
+(`feat/m4-next-design` at commit 37c368143, not a release), the secret
+that blinds `requester_id` in `ACTION_RESULT`
 ({{I-D.moore-scitt-ciris-trace}}) is this same per-agent secret, the
 one under which `authn.subject_id` is given in the form
-`hmac_sha256_16`.  User
+`hmac_sha256_16`.  That is a fact about the secret on that branch, not
+part of either member's definition, and the reference is to be
+re-pointed at the agent 3.0 release tag when it exists ({{open}}).  User
 identifiers are often low-entropy (a chat platform's numeric
 identifier, a short handle), so an unkeyed hash could be reversed by
 trying candidates and would link one person across every agent's
@@ -1281,11 +1284,13 @@ inside the trace's signed canonical bytes ({{llm-call}}).  The
 signature shows that the agent's key gave this account and that it is
 unchanged; it does not show that the account is true
 ({{I-D.moore-scitt-ciris-trace}}).  Check V1 of {{verify}} needs the
-policy document itself.  That the policy a manifest names is an
-approved one rests on the policy being published as a signed row, and
-this document has that only as a SHOULD ({{ceg-row}}).  Where the
-policy is not published, a verifier learns which digest was used, not
-that any party approved the document it names.
+policy document itself.  The manifest gives the digest of the policy
+used.  Whether that policy is an approved one is established by
+neither this document nor {{I-D.moore-scitt-ciris-trace}}, and no
+approval of a context policy is specified ({{open}}).  This document
+asks, as a SHOULD, that the policy be published as a signed row so
+that a verifier can obtain it ({{ceg-row}}); publication is not
+approval.
 
 **The steps.**  The trace records the steps taken with that context:
 its ordered pipeline components, and one LLM_CALL event per provider
@@ -1543,6 +1548,22 @@ open the vocabularies and to state the policy format.
 
 Note to the RFC Editor: please remove this section before publication.
 
+- **Approval of a context policy.**  A manifest names the policy its
+  context was assembled under by digest.  No document specifies an
+  approval of a context policy, by whom, or how a verifier would check
+  it; publication as a signed row ({{ceg-row}}) makes the policy
+  obtainable, not approved.
+
+- **Agent 3.0 at release.**  The statements about agent 3.0 are read
+  from the CIRISAgent development branch `feat/m4-next-design` at
+  commit 37c368143, which is not a release: the policy file and its
+  digest in Implementation Status (last changed at commit 8da16ef12),
+  the secret that blinds `requester_id` ({{carrying}}), and the trace
+  schema file at blob 1db1812f ({{establish}}).  They are to be
+  re-pointed at the CIRISAgent agent 3.0 release tag (tag string not
+  yet assigned) when it exists, and checked again against the files
+  at that tag.
+
 - **The context and the engine at `generic`.**  Today a `generic`
   trace names neither the policy its context was assembled under nor
   the engine that took its steps ({{establish}}).  Decided for agent
@@ -1675,7 +1696,9 @@ CIRISAgent, agent 3.0 (tag string not yet assigned):
   (Conventions and Definitions) does not depend on the stage's role.
   The design is stated, and checked against a model, in RATCHET
   (below).  Names in the branch may change before the release, and
-  nothing in this paragraph has been measured on a run.
+  nothing in this paragraph has been measured on a run.  The commits
+  named here are to be re-pointed at the CIRISAgent agent 3.0 release
+  tag (tag string not yet assigned) when it exists ({{open}}).
 
 RATCHET:
 : CIRIS L3C, commit 9871b73.  A context-map harness that drives the
@@ -1892,9 +1915,9 @@ Note to the RFC Editor: please remove this section before publication.
 
 * A new section, {{establish}}, states what a trace and its manifests
   establish (the context, the steps and the system) and what each
-  rests on, including that a policy's approval rests on its
-  publication as a signed row, which this document has only as a
-  SHOULD.  A new Open Issues section ({{open}}) records that a
+  rests on, including that neither document establishes that a
+  context policy is approved and that publication as a signed row is
+  not approval.  A new Open Issues section ({{open}}) records that a
   `generic` trace names neither the policy nor the engine today, and
   the levels decided for agent 3.0 that are not yet in the trace
   schema file.
