@@ -580,6 +580,7 @@ consent	consent-leaf	"author"	attesting_key_id	payload	identity-ref	always	3.3.1
 consent	consent-leaf	"dimension"	dimension	payload	tstr	always	3.3.1	A consent leaf of the catalogue other than replication, with its version; the row's type is scores.
 consent	consent-leaf	"scope"	scope	payload	tstr / [* tstr]	on consent:state:granted, and on no other leaf	3.3.1 2.6.1.2	What the grant covers: a bare token or a set of tokens. One that names no token matches nothing; a granted row without it is malformed.
 consent	consent-leaf	"for_key_id"	for_key_id	payload	identity-ref	where the leaf names one key it is for	3.3.1	The one key the row is for.
+consent	consent-leaf	"refs"	-	payload	refs	where the row names a head, a voice or an earlier row of its series	3.3.1 2.6.1.3	On an owner's row, the owner-binding under head. On a roster key's row, the self's roster head under the also role voice. The party's latest earlier consent row for that key under prev; concurrent revocations beside it under the also role cites.
 consent	consent-leaf	"valid_until"	valid_until	payload	ms-time	where the row states its own end	3.3.1 2.6.2	POSIX milliseconds; a grant lapses at this instant.
 consent	consent-leaf	"body"	-	payload	body	where the leaf carries one	3.3.1 2.6.1.10	The leaf's body.
 consent	consent-leaf	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed.

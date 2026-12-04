@@ -228,7 +228,7 @@ p2	50	2.1	family	supersede	body	consent	is	restates	3.3.1	consent_supersedes nam
 p2	51	2.1	family	erasure	window	consent	is	states	3.3.1	deletion_window on a grant is the deadline to delete the consented payload once consent ends; absent means the family's default	table
 p2	52	2.1	family	row_shape	body	membership	MUST	states	2.6.7,4.4.3.14	widened_at is required on a widening supersedes; it is the scrub_timestamp of the widening's signature	table
 p2	53	2.1	family	row_shape	body	accord	MUST	states	4.2	accord_root is required on accord:* rows, naming the accord the row belongs to	table
-p2	54	2.1	family	consent_fold	evidence_screen	capacity,observation	is	states		consent_basis on capacity and observation rows lists, per principal, the paths and attestation_id of the consent grant relied on; validated at the family's gate	table
+p2	54	2.1	family	consent_fold	evidence_screen	capacity,observation	is	states		consent_basis on capacity and observation rows lists, per principal, the paths and the grant, a row reference to the consent grant relied on; validated at the family's gate	table
 p2	55	2.1	family	licensure	evidence_screen	capacity	is	states		n_eff_pr, the window's effective sample size as participation ratio, is the one the capacity gate reads	table
 p2	56	2.1	family	row_shape	body	capacity	is	states		n_eff_h, the entropy-perplexity effective sample size, is carried on capacity rows for audit, not gated	table
 p2	57	2.1	family	row_shape	body	capacity	is	states		capacity rows carry sample_size and feature_dim of the scoring matrix	table; lines 57-58
@@ -1104,7 +1104,7 @@ p3	320	3.1.4	family	projection	projection	capacity	is	states		Edge owns relay_de
 p3	320	3.1.4	family	moderation	evidence_screen	capacity	is	states		A relay_delivery row carries standing against a relay only when it binds the relay's countersignature over the window measured or a commitment to the chunks covered; otherwise it weighs nothing.	table
 p3	320	3.1.4	family	reserved_prefix	signer_rule	capacity	is	restates	3.4.5	capacity:relay_delivery is under the capacity: stem's two gates: no self-emit and consent-before-scoring.	table
 p3	322	3.1.4	family	signer	signer_rule	capacity	is	restates	3.4.5	On any capacity: leaf attesting_key_id differs from attested_key_id regardless of which component owns the leaf.	
-p3	322	3.1.4	family	consent_fold	evidence_screen	capacity	is	restates	3.4.5	A capacity: row is admitted only over a subject holding a live grant whose scope names analyze.	
+p3	322	3.1.4	family	consent_fold	evidence_screen	capacity	is	restates	3.4.5	A capacity: row is admitted only over a subject holding a live grant whose scope covers analyze:capacity.	
 p3	322	3.1.4	family	other:composition	formula	capacity	MUST_NOT	states	3.1.8.1	capacity:relay_delivery is never one of the five factors and MUST NOT enter capacity:composite, whose min runs over exactly C, I_int, R, I_inc, S.	
 p3	322	3.1.4	family	consent_fold	evidence_screen	capacity,consent	is	states		For a relay-consumer pair the analyze grant must resolve Granted for the attesting consumer through the scoped-consent fold; a node re-checks it before serving the row and the emitter withholds by name.	
 p3	322	3.1.4	family	consent_fold	none	capacity	is	restates		A mesh whose relays have not minted their analyze grant emits nothing on relay_delivery.	
@@ -1236,7 +1236,7 @@ p3	446	3.1.8.1	family	other:composition	formula	capacity	is	states		capacity:com
 p3	448	3.1.8.1	family	other:composition	formula	capacity	MUST	states		A composer MUST compute capacity:composite as min(C, I_int, R, I_inc, S) over the five live factor scores and MUST NOT compute it as their product.	
 p3	448	3.1.8.1	family	other:composition	formula	capacity	MUST_NOT	states		A factor with no live score makes the composite undefined, not zero, and it MUST NOT be emitted; polarity and range stay signed [-1,1].	
 p3	450	3.1.8.1	family	signer	signer_rule	capacity	is	restates	3.4.5	capacity:* rejects self-emission; an agent's own capacity score is never fed back into its own context.	
-p3	450	3.1.8.1	family	consent_fold	evidence_screen	capacity	is	restates	3.4.5	Federation-tier admission of a capacity row requires a live grant whose scope names analyze, family-scoped, abuse-response families exempt.	
+p3	450	3.1.8.1	family	consent_fold	evidence_screen	capacity	is	restates	3.4.5	Federation-tier admission of a capacity row requires a live grant whose scope covers analyze:capacity, family-scoped, abuse-response families exempt.	
 p3	450	3.1.8.1	family	audience	replication	capacity	is	restates	3.4.5	The read boundary of capacity rows is the composition-context rule of 3.4.5.	
 p3	456	3.1.8.2	family	row_shape	body	detection	is	states		detection detector is closed to cross_agent_divergence, temporal_drift, conscience_override_rate; intra_agent_consistency and hash_chain_integrity are their own leaves; polarity signed.	table
 p3	462	3.1.8.3	family	row_shape	body	manifold_conformity,coherence_standing	is	states		manifold_conformity:{cohort} and coherence_standing:{cohort} are polarity signed.	
@@ -1628,7 +1628,7 @@ p3	980	3.3.1	family	signer	signer_rule	consent	is	states		consent:partnership_ac
 p3	981	3.3.1	family	row_shape	body	consent	is	states		The scope of a grant is the scope member of the consent:state:granted envelope: a string or array of tokens; a granted whose scope names no token matches nothing, and one without the member is malformed	table
 p3	981	3.3.1	family	reserved_prefix	none	consent	is	states		Scope kinds are open vocabulary with sub-scoping in the token (retain:90d, share:cohort:family)	table
 p3	981	3.3.1	family	row_shape	projection	consent	is	states	3.1.7	A consent:scope:{kind} dimension row is descriptive; no fold reads it and it confers nothing; registered only so the family has an owner	table
-p3	981	3.3.1	family	admission_order	evidence_screen	consent,capacity	is	applies	2.3.5,3.4.5	The door refuses a federation-tier capacity:* row that names no analyze grant of its subject addressed to the scoring community	table
+p3	981	3.3.1	family	admission_order	evidence_screen	consent,capacity	is	applies	2.3.5,3.4.5	The door refuses a federation-tier capacity:* row that names no grant of its subject covering analyze:capacity, addressed to the scoring community	table
 p3	982	3.3.1	family	signer	signer_rule	consent	is	states		consent:replication:{version} is signed by the granting fabric node's attesting_key_id	table
 p3	982	3.3.1	family	subject	subject_rule	consent	is	states	3.3.7	consent:replication names the specific federation peer in subject_key_ids[] and a named attestation-prefix set	table
 p3	982	3.3.1	family	withdraw	lifecycle	consent	is	states		consent:replication is standing (not bound to one Contribution) and is revoked via withdraws or recants	table
@@ -1643,7 +1643,7 @@ p3	983	3.3.1	family	subject	subject_rule	consent	is	states		An owner-authored co
 p3	983	3.3.1	family	withdraw	lifecycle	consent	is	applies	2.4.1.1,2.4.1.4	Each party named in consent:community_trust may withdraw; only the attester recants	table
 p3	983	3.3.1	family	withdraw	lifecycle	consent	is	states		A new owner's revocation door on consent:community_trust is its own grant or revocation, read as its own voice; it never inherits the old owner's seat	table
 p3	983	3.3.1	family	withdraw	lifecycle	consent	is	states	1.13.6	The agent key's withdrawal is folded like the owner's as a boundary R; a boundary excludes grants only, never traces already captured while a grant was live	table
-p3	983	3.3.1	family	consent_fold	lifecycle	consent	is	applies		consent:state:* rows on one subject use the same boundary fold: the latest admitted revocation's asserted_at puts every earlier grant out	table
+p3	983	3.3.1	family	consent_fold	lifecycle	consent	is	applies		consent:state:* rows on one subject use the same boundary fold party by party: a party's latest admitted revocation's asserted_at puts every earlier grant of that party out	table
 p3	983	3.3.1	family	consent_fold	lifecycle	consent	is	states		A decay protocol begun under a grant runs to complete after a fresh grant; the fresh grant covers capture from its own asserted_at and resurrects nothing the decay removed	table
 p3	983	3.3.1	family	withdraw	lifecycle	consent	MUST	states		The node's owner MUST always be able to revoke consent:community_trust	table
 p3	983	3.3.1	family	subject	subject_rule	consent	MUST	states	3.2	A node-emitted consent:community_trust grant MUST list in subject_key_ids[] the owner key at the head the grant names, the owner-binding the node signs under, never the receiver's current view	table
@@ -2020,7 +2020,7 @@ p3	1864	3.4.4	family	withdraw	lifecycle	identity_occurrence,hard_case	is	states	
 p3	1866	3.4.4	family	reserved_prefix	signer_rule	hard_case	MUST	states	3.4.3	A row on a substrate-self-report hard_case kind from any other signer concludes nothing	
 p3	1870	3.4.5	kernel	signer	signer_rule	capacity,trace,consent,ownership,config	is	applies	2.7.5	A verdict about a key must not be signed by that key; a record of a key's own reasoning, consent, ownership or configuration must not be signed by anyone else	
 p3	1874	3.4.5	family	signer	signer_rule	capacity	MUST_NOT	states	3.1.8.1	On a capacity:* row attesting_key_id MUST NOT equal attested_key_id	table
-p3	1874	3.4.5	family	consent_fold	evidence_screen	capacity,consent	MUST	states	3.3.1	At federation tier a capacity:* row names its subject's live analyze grant, addressed to the scoring community, in evidence_refs[]; one naming none is refused at the door; one whose grant is not live concludes nothing	table
+p3	1874	3.4.5	family	consent_fold	evidence_screen	capacity,consent	MUST	states	3.3.1	At federation tier a capacity:* row names in refs, under cites, its subject's live grant covering analyze:capacity, addressed by the grant's placement; one naming none is refused at the door; one whose grant is not live concludes nothing	table
 p3	1874	3.4.5	family	consent_fold	evidence_screen	detection,moderation,slashing	is	exception		Consent-before-scoring binds capacity:* only; detection:*, moderation:* and slashing:* need no consent from their subject	table
 p3	1875	3.4.5	family	signer	signer_rule	trace,trace_summary	MUST	states	3.1.5	On a trace:* or trace_summary:* row attesting_key_id MUST be a member of subject_key_ids; third-party emission is refused	table
 p3	1875	3.4.5	family	row_shape	body	trace	is	states	3.1.5	A trace row failing the pro-self rule, the exactly-one-of inline trace or manifest shape, or the trace_manifest:v1 field constraints is refused with federation_trace_dimension_invalid	table
@@ -2767,7 +2767,7 @@ p4	1045	4.4.3.24	family	key_plane	replication	key_grant	is	applies		A cohort_sco
 p4	1045	4.4.3.24	kernel	withdraw	subject_rule	withdraws	is	restates		A named subject can issue withdraws against a Contribution naming them regardless of its cohort scope	
 p4	1045	4.4.3.24	family	consent_fold	window	consent,hard_case	is	restates	3.3.1	If the producer committed consent:deletion_sla the deletion window starts at the subject's withdrawal; an overrun is hard_case:deletion_window_breach	
 p4	1047	4.4.3.24	kernel	placement	none	identity_occurrence,family	is	applies		cohort_scope is producer-side visibility; identity_occurrence and family gate at-rest DEK wrapping; subject_key_ids is subject-side revocation authority	
-p4	1053	4.4.3.25	family	consent_fold	projection	consent	is	applies	4.4.3.30	Effective consent is resolved by walking the subject's latest non-superseded consent:state row gated by valid_until, tracking deletion-SLA on revocation	
+p4	1053	4.4.3.25	family	consent_fold	projection	consent	is	applies	4.4.3.30	Effective consent is resolved by folding each party's consent:state rows apart, each party's latest non-superseded grant gated by valid_until, tracking deletion-SLA on revocation	
 p4	1060	4.4.3.26	family	consent_fold	projection	consent	is	states		Decay state is elapsed time since the revocation event matched against the decay_protocol's stage map; the substrate emits consent:decay stages	
 p4	1066	4.4.3.26	family	expiry	window	consent	is	states		Canonical 90-day decay: identity_severed at 0, patterns_anonymized at 30d, complete at 90d	
 p4	1072	4.4.3.26	family	consent_fold	body	consent	MAY	restates	3.3.1	consent:decay:{stage} is open vocabulary; other protocols may name other stage sequences; the substrate honors the producer's published decay_protocol	
@@ -2789,15 +2789,15 @@ p4	1132	4.4.3.29	kernel	content_ingestion	none	*	MAY	states		Producers may parti
 p4	1134	4.4.3.29	kernel	withdraw	subject_rule	withdraws	is	restates	2.4.1.1	A per-subject withdraws is admitted exactly as a single-subject one; the rule does not change for more subjects	
 p4	1134	4.4.3.29	kernel	withdraw	projection	withdraws	is	restates	4.4.3.30	Latest-wins and revoke-is-terminal apply per subject; any one subject's terminal withdraws evicts for all	
 p4	1134	4.4.3.29	kernel	conformance	projection	withdraws	is	states		There is no separate evict event: the withdrawal is the evict; substrates implement the OR over per-subject revocation state	
-p4	1142	4.4.3.30	family	consent_fold	projection	consent	is	states		Consent state rows for subject s are those signed by s or by s's delegates_to proxies on consent:state dimensions	
+p4	1142	4.4.3.30	family	consent_fold	projection	consent	is	states		Consent state rows for subject s are those of its parties, each row's party being the person its signer speaks for at that row	
 p4	1144	4.4.3.30	family	consent_fold	projection	consent	is	states		A subject named but never declaring resolves to unspecified	
-p4	1146	4.4.3.30	kernel	withdraw	projection	consent,withdraws	is	states		An admitted withdraws has precedence over every state row; a withdrawn grant resolves to unspecified and contributes no state	
-p4	1152	4.4.3.30	family	supersede	lifecycle	consent	is	states		A revoke is terminal for the grant it names by supersedes_id; a revoke naming no grant revokes every grant from s asserted at or before it	
+p4	1146	4.4.3.30	kernel	withdraw	projection	consent,withdraws	is	states		An admitted withdraws has precedence over every state row; a withdrawn row is out of the fold and its withdrawal still sets its party's boundary	
+p4	1152	4.4.3.30	family	supersede	lifecycle	consent	is	states		A revoke is terminal for the grant it names by supersedes_id; a party's revoke puts out every grant of that party asserted at or before it	
 p4	1153	4.4.3.30	family	supersede	lifecycle	consent	is	states		A later grant is a new grant with a new id resolved on its own; no replay or later-dated copy of a revoked grant reopens it	
 p4	1159	4.4.3.30	family	supersede	projection	consent	is	states		Among unrevoked, unsuperseded grants the latest by asserted_at wins	
 p4	1165	4.4.3.30	family	consent_fold	projection	consent	is	states		Result: revoked if no grant stands and a revoke exists; expired if only expired or superseded rows remain	
 p4	1168	4.4.3.30	family	expiry	lifecycle	consent	is	states		A grant is expired when a consent:state:expired row supersedes it or its valid_until passed without renewal; otherwise granted	
-p4	1173	4.4.3.30	family	consent_fold	projection	consent	MAY	states		A substrate may cache resolution per (T, s) until the earliest valid_until it read, invalidating on any new consent write from s or its proxy chain or admitted withdraws against a row it read or an expiry of a row it read	
+p4	1173	4.4.3.30	family	consent_fold	projection	consent	MAY	states		A substrate may cache resolution per (T, s) until the earliest valid_until it read, invalidating on any new consent write from a party of s or admitted withdraws against a row it read or an expiry of a row it read	
 p4	1179	4.4.3.31	family	expiry	window	consent	is	states		TEMPORARY is consent:state:granted with valid_until = asserted_at + 14d by default and auto-renew on interaction	table
 p4	1180	4.4.3.31	family	consent_fold	cosign_rule	consent	is	restates	4.4.3.28	PARTNERED is the bilateral pair under one bilateral_pair_id with no valid_until	table
 p4	1181	4.4.3.31	family	consent_fold	lifecycle	consent	is	restates	4.4.3.26	ANONYMOUS is revocation plus the decay protocol; the substrate emits stage milestones; the agent honors stage constraints	table

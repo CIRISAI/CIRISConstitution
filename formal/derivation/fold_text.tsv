@@ -18,8 +18,8 @@ group:roster	pick=chain(prev_head_digest)	CC 4.4.3.21	// one held version per gr
 membership:{stage}	@stage=acceptance|decline: key=proposal_id,attesting_key_id; pick=once	CC 3.1.3.2	A decline is terminal for its proposal. Two opposite replies by the same K to the same proposal are contested, and neither counts while they differ ([CC 2.7.7](part_2_the_grammar.md#2.7.7) rule 6). Asking again is a
 membership:{stage}	@stage=resignation: cut=forward; feeds=group:roster	CC 3.1.3.2	Leaving is the member's own `membership:resignation`, which reaches forward only.
 consent:state:{stance}	pick=rank(revoked>granted)	CC 3.3.1	`revoked` overrides prior `granted`
-consent:state:{stance}	@stance=revoked: cut=boundary(asserted_at)	CC 3.3.1	`consent:state:*` rows on one subject use the same boundary fold, the latest admitted revocation's `asserted_at` putting every earlier grant out; and a decay protocol that
-consent:state:{stance}	@stance=revoked: cut=boundary(asserted_at),terminal	CC 4.4.3.30	Every grant from s asserted at or before R is out, whichever row was named.
+consent:state:{stance}	@stance=revoked: cut=boundary(asserted_at)	CC 3.3.1	`consent:state:*` rows on one subject use the same boundary fold party by party ([CC 4.4.3.30](part_4_composition_governance.md#4.4.3.30)), a party's latest admitted revocation's `asserted_at` putting every earlier grant of that party out; and a decay protocol that
+consent:state:{stance}	@stance=revoked: cut=boundary(asserted_at),terminal	CC 4.4.3.30	Every grant of the party asserted at or before R is out, whichever row was named.
 consent:state:{stance}	@stance=revoked: cut=terminal	CC 4.4.3.30	// revoked grant, and no later-dated copy of it, reopens it.
 consent:community_trust	cut=boundary(asserted_at)	CC 3.3.1	**A node owner's grant that the node's sealed reasoning traces may be captured** for the community-trust plane (lens-core's per-seal consent gate; the *capture* gate of
 consent:community_trust	cut=boundary(asserted_at)	CC 3.3.1	A revocation is therefore a **hard stop** no configuration overrides.
@@ -100,8 +100,8 @@ group:roster	order=min(key_id)	CC 4.4.3.8	- **member ordering** — the returned
 group:roster	feeds=replication.audience	CC 4.4.3.10	subscriber_set(C) = resolve_community(C.community_id, now)
 group:roster	reads=head	CC 4.4.3.21	a family has one head, the roster version this node holds
 identity:occurrence	reads=own&at(now); key=identity_key_id; result=set; by=node	CC 4.4.3.23	For identity `I`, the current self-collective is computed as:
-consent:state:{stance}	pick=max(asserted_at); by=reader	CC 4.4.3.25	consent state evolves over time; consumer policy resolves the effective consent verdict by walking the subject's latest non-superseded `consent:state:*` emission, gated by `valid_until`, and tracks
-consent:state:{stance}	reads=own&signer:subject|proxy	CC 4.4.3.30	attesting_key_id ∈ delegates_to(s).proxies).where(dimension matches "consent:state:*")
+consent:state:{stance}	pick=max(asserted_at); by=reader	CC 4.4.3.25	consent state evolves over time; consumer policy resolves the effective consent verdict by folding each party's `consent:state:*` rows apart, gated by `valid_until`, and tracks
+consent:state:{stance}	reads=own&signer:subject|proxy	CC 4.4.3.30	.where(party(row) ∈ parties(s))   // party(row): the person its signer speaks for at that row
 consent:state:{stance}	absent=unspecified	CC 4.4.3.30	if rows is empty: return unspecified
 consent:state:{stance}	pick=max(asserted_at)	CC 4.4.3.30	// Third, latest-wins among the grants that remain
 consent:state:{stance}	result=state(granted|revoked|expired|unspecified)	CC 4.4.3.30	expired if g is null

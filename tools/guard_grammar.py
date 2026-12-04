@@ -107,8 +107,8 @@ def parse_slot(s, marks):
         kind, arg = "ref", "*"; marks.append("ref:*")
     elif re.fullmatch(r"(ref|val|leaf):[a-z_0-9A-Z]+", body):
         kind, arg = body.split(":", 1)
-    elif re.fullmatch(r"[a-z_]+", body):
-        kind, arg = "const", body          # a literal value on the right of a join (val:scope=analyze)
+    elif re.fullmatch(r"[a-z_]+(?::[a-z_]+)*", body):
+        kind, arg = "const", body          # a literal value on the right of a join (val:scope=analyze, val:scope=analyze:capacity)
     else:
         raise GuardError(f"slot {s!r}")
     return {"slot": kind, "arg": arg, "of": name}

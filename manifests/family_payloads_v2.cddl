@@ -651,6 +651,7 @@ consent-leaf = {
   "dimension": tstr,                        ; A consent leaf of the catalogue other than replication, with its version; the row's type is scores.
   ? "scope": tstr / [* tstr],               ; What the grant covers: a bare token or a set of tokens. One that names no token matches nothing; a granted row without it is malformed. (on consent:state:granted, and on no other leaf)
   ? "for_key_id": identity-ref,             ; The one key the row is for. (where the leaf names one key it is for)
+  ? "refs": refs,                           ; On an owner's row, the owner-binding under head. On a roster key's row, the self's roster head under the also role voice. The party's latest earlier consent row for that key under prev; concurrent revocations beside it under the also role cites. (where the row names a head, a voice or an earlier row of its series)
   ? "valid_until": ms-time,                 ; POSIX milliseconds; a grant lapses at this instant. (where the row states its own end)
   ? "body": body,                           ; The leaf's body. (where the leaf carries one)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.

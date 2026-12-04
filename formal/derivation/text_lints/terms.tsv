@@ -14,5 +14,5 @@ p3	3.2	1430	It is never by the members, and never by the remaining founders lowe
 p3	3.2	1430	The founders' count cannot admit the row that would restore it.	founder
 p3	3.2	1430	So a stalled roster admits **exactly one row kind without that count**: a widening whose only change is the addition of a **founder** seat.	founder
 p3	3.2	1483	A mechanized model of this machine, checked for (i)–(viii) over bounded founder sets and instant orderings, is the standing-verdict model, pinned by the register as `CLM-standing-verdict`.	founder
-p3	3.3.4	1695	**A group's id is derived from its founding (normative).	founder
-p3	3.3.4	1746	An active member (under `founder_only`, an active founder) emits a `membership:proposal` to the joiner's key.	founder
+p3	3.3.4	1699	**A group's id is derived from its founding (normative).	founder
+p3	3.3.4	1750	An active member (under `founder_only`, an active founder) emits a `membership:proposal` to the joiner's key.	founder
