@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "8cf97ee2db9144706bdab5bb589f0fb5a19b0c7fcd1d10bd256a3a850655b084",
+  "registry_sha256": "9ad5bb347b41b414ba7530038e7d1ade642f32bddf6d7121f724b84ebcf45ccd",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -61694,9 +61694,11 @@
    },
    "signer_rule": {
     "value": {
-     "who": "self",
+     "who": "roster_member(at)",
      "via": "none",
-     "conditions": []
+     "conditions": [
+      "not_subject"
+     ]
     },
     "source": "cc-table",
     "cc_ref": "CC 3.1.4",
@@ -61704,7 +61706,7 @@
      "value": null,
      "source": "gap"
     },
-    "qualifier": "the committer of the Commit it follows, under its own key on the device"
+    "qualifier": "the committer of the standing Commit it follows, under its own key on the device; its sub is the joiner"
    },
    "subject_rule": {
     "value": null,
@@ -61819,7 +61821,7 @@
     "registry": "positive-only"
    },
    "emitter_class": {
-    "value": "self",
+    "value": "roster",
     "source": "derived"
    },
    "derived": {
@@ -61862,7 +61864,7 @@
     "source": "ruled",
     "from": "formal/derivation/names_head_text.tsv",
     "note": "a Welcome names the Commit it follows under the also role cites, and no head",
-    "derived": "none",
+    "derived": "standing",
     "cc_ref": "CC 2.4.1.1"
    },
    "shape": {

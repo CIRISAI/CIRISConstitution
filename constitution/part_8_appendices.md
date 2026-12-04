@@ -3129,7 +3129,7 @@ Body: `author`, `dimension`, `suite`, `leaves`, `cohort_scope`, `community_id`, 
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
-| attest | self | selfAct | false | true (always) | none |
+| attest | member | selfAct | false | true (always) | none |
 
 Count: `none` (CC 5.1)
 
