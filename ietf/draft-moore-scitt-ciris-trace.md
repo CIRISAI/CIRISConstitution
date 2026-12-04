@@ -132,11 +132,11 @@ informative:
     target: https://github.com/CIRISAI/CIRISAgent/blob/84c9c80/ciris_adapters/ciris_accord_metrics/egress_schema.py
     annotation: "A development branch, not a release: the candidate for CIRISAgent release 2.25. To be re-pointed at the CIRISAgent 2.25 release tag when that tag exists; no such tag exists yet."
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 99c8394"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 23756aa"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/99c8394/release/calibration/crc-v1e/README.md
+    target: https://github.com/CIRISAI/RATCHET/blob/23756aa/release/calibration/crc-v1e/README.md
     annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 2.25 release tag exists. The file's own title names agent 3.0; its section 1 states that release 2.25 and agent 3.0 carry the same trace format."
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
@@ -1290,17 +1290,22 @@ Each shard's member is present when that shard answered:
   the JSON canonicalization {{RFC8785}} of the manifest with every
   `authn.subject_id` and `authn.subject_id_form` removed, so that it
   is the same at `detailed` and `full_traces`.
-  `call_manifest_digests` lists the digests of the thought's calls in
-  the order they were sent, retries included, and
+  `call_manifest_digests` has one entry per call of the thought in
+  the order they were sent, retries included, the digest or `null`
+  for a call that has no manifest, and
   `thought_manifests_digest` is the digest of the canonicalization of
-  that array.  The trace of the thought that ends a task also carries
+  that array.  The trace of an ending thought, one that leaves its task
+  completed, rejected or deferred, also carries
   `task_thought_ids` and `task_thought_manifests` (every thought of
   the task in order, and its `thought_manifests_digest`),
   `task_policy_digests` (the distinct `policy_sha256` values of the
   task's manifests) and `task_manifests_digest`, the digest of the
   canonicalization of the object with members `alg`, `task_id`,
   `policy_sha256`, `thought_ids` and `thought_manifests`.  A task
-  with no ending thought has no task members.  A consumer MUST NOT
+  with no ending thought has no task members, and an emitter that
+  does not hold every thought of the task MUST omit them rather than
+  list some.  A deferred task that runs again carries them again at
+  its next ending thought, over all its thoughts.  A consumer MUST NOT
   treat a task with more than one value in `task_policy_digests` as
   evidence under one policy.  At `generic` these are digests of an
   object the level does not carry.  Specified in {{CRC-V1E}}; not in
@@ -1608,7 +1613,7 @@ action-result = {
   ? execution_error: tstr,          ; F  at most 500 characters
   ? audit_signature: tstr,          ; D
   ? manifest_digest_alg: tstr,      ; G  4.0.0, "sha-256"
-  ? call_manifest_digests: [* tstr], ; G  4.0.0, send order
+  ? call_manifest_digests: [* tstr / null], ; G  4.0.0, send order
   ? thought_manifests_digest: tstr, ; G  4.0.0
   ? task_thought_ids: [* tstr],     ; G  4.0.0, ending thought only
   ? task_thought_manifests: [* tstr], ; G  4.0.0, ending thought only
