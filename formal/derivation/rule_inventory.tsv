@@ -4508,4 +4508,4 @@ p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		Software shipped a
 p2	x	2.6.1.13	kernel	other:suite-rotation	none	*	MUST	states		A tally MUST count one voice per signer per resolved object	
 p2	x	2.6.1.13	mechanism	other:suite-rotation	none	*	MUST	states		A writer MUST wrap only under a key-exchange suite in force for it, to the newest occurrence of the recipient it holds	
 p2	x	2.6.1.13	mechanism	other:suite-rotation	none	*	MUST	states		A recipient without a key of such a suite MUST get no wrap	
-p2	x	2.6.1.13	mechanism	other:suite-rotation	none	*	MUST	states		A link MUST settle only on a key-exchange suite in force for both ends	
+p2	x	2.6.1.13	mechanism	other:suite-rotation	none	*	MUST	states		A link's handshake suite is named by its own identifier in the first handshake message; a responder MUST refuse one it does not run; the key_exchange set governs wraps	
