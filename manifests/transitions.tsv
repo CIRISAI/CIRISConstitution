@@ -267,6 +267,10 @@ holon:claim	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	d
 holon:claim	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
 holon:claim	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
 holon:claim	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
+holon:stake	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
+holon:stake	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+holon:stake	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+holon:stake	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
 identity:canonical_binding:{canonical_hash}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 identity:canonical_binding:{canonical_hash}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 identity:occurrence	attest	none	admitted	self	two_path	true	withdraw	selfAct	true	derived	cc-table	derived

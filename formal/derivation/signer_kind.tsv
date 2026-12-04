@@ -486,6 +486,10 @@ holon:claim	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.
 holon:claim	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.11 (registry); the family's row: any key may sign under its own name	P3:816	
 holon:claim	recant	admitted	recanted	*	any-of(agent,node,person)	machine_claim	CC 3.1.11 (registry); the family's row: any key may sign under its own name	P3:816	
 holon:claim	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.11 (registry); the family's row: any key may sign under its own name	P3:816	
+holon:stake	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.11 (registry); the family's row: any key may sign under its own name	P3:816	
+holon:stake	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.11 (registry); the family's row: any key may sign under its own name	P3:816	
+holon:stake	recant	admitted	recanted	*	any-of(agent,node,person)	machine_claim	CC 3.1.11 (registry); the family's row: any key may sign under its own name	P3:816	
+holon:stake	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.11 (registry); the family's row: any key may sign under its own name	P3:816	
 mls:leaf_vouch	attest	none	admitted	*	any-of(agent,person,room)	actor_content	CC 3.1.4 (registry); CC 5.1 the member's device key signs the vouch, never a node key	P3:461, P5:80	
 mls:leaf_vouch	withdraw	admitted	withdrawn	*	any-of(agent,person,room)	actor_content	CC 3.1.4 (registry); CC 5.1 the member's device key signs the vouch, never a node key	P3:461, P5:80	
 mls:key_package	attest	none	admitted	*	any-of(agent,person,room)	actor_content	CC 3.1.4 (registry); CC 5.1 the member's device key signs the KeyPackage row, never a node key	P3:488, P5:93	

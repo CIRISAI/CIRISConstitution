@@ -143,6 +143,13 @@ holon:claim	replication	unbuilt	null
 holon:claim	projection	unbuilt	null
 holon:claim	erasure_route	unbuilt	null
 holon:claim	governance	unbuilt	null
+holon:stake	subject_rule	unbuilt	null
+holon:stake	freshness	unbuilt	null
+holon:stake	lifecycle	unbuilt	null
+holon:stake	replication	unbuilt	null
+holon:stake	projection	unbuilt	null
+holon:stake	erasure_route	unbuilt	null
+holon:stake	governance	unbuilt	null
 identity:canonical_binding:{canonical_hash}	subject_rule	outside_name	"subject: the canonical hash in the dimension (read: issuer's own rows)"
 identity:occurrence	placement	key	["self_collective", "targeted_family", "targeted_room", "addressed", "commons"]
 identity:occurrence	cosign_rule	quorum	"self-roster two_path over policy rows self_roster_add/evict (no vocabulary value)"

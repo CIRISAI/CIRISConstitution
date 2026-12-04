@@ -289,6 +289,7 @@ These are settled. Each row names the gap, its terminal status, and the section 
 | The cap on a census count's nodes per owner ([CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9)) | **OPEN.** A count of the mesh counts nodes, at most eight per owner. No sentence says how that cap is enforced or by whom, and no refusal token names it. |
 | A holding claim's weight and a target counted in holders ([CC 6.1.5](part_6_the_coherence_mathematics.md#6.1.5), [CC 6.1.5.1](part_6_the_coherence_mathematics.md#6.1.5.1)) | **OPEN.** Where no challenger runs, a holding claim whose possession is verified counts 2 and a signed one counts 1. A target and its floors are counted in holders per item. No sentence says whether a claim's weight counts toward them. |
 | The onion header stream and replay tag ([CC 5.4.6](part_5_transport_substrate.md#5.4.6)) | **OPEN.** Item 3 of the onion construction defines a `header stream` and a `replay tag`, and no step of the construction reads either. No sentence says how a hop uses the one, or whether a hop refuses a packet by the other. |
+| A holon claim over a set of readers, under a cut, and a stake before its run ([CC 3.1.11](part_3_the_namespace.md#3.1.11)) | **CLOSED** in [CC 3.1.11](part_3_the_namespace.md#3.1.11). A claim names its read, its readers, their order, the reader or set it is for, the joint and the cut, and folds per that key. An exact value stays in the blob, and the row carries its enclosure. A stake is a `holon:stake` row, and a claim that follows it names that row. |
 
 **What the rule tables leave unstated.** Each item below is a class of limit in the tables that apply the text, and no sentence of the text answers it. Each lies outside this text's surface until a sentence states it.
 
@@ -1693,7 +1694,7 @@ The build writes this section from the family model, the transitions table and t
 
 **Standing (normative).** Where a card states a value, the card is this document's statement of that value. A description of the family in [Part 3](part_3_the_namespace.md) gives the family's purpose and reasons. A card and a description MUST NOT differ on a value. The build takes a value the text states from words quoted from the text, and fails when those words change. A value the text does not state is read from the shipped store, and a difference between the store and the text is a listed departure (`manifests/divergences.tsv`). An `else` arm of a guard names one reason. Where a section also gives a RETRYABLE reason for that clause, that reason is the one reported while the row the clause waits for is not held.
 
-A family with no card states none of these beyond the default row. Cards: 131 of 193 families.
+A family with no card states none of these beyond the default row. Cards: 132 of 194 families.
 
 **`accord:*`** — Rules, thing
 
@@ -2762,9 +2763,25 @@ Body: `hardware_class` (text only)
 Count: `none` (CC 3.1.11)
 
 Fold:
-- `key=attesting_key_id,holon,view,consumer,kind; pick=tips; absent=none; by=reader` (CC 3.1.11)
+- `key=attesting_key_id,holon,read,of,reader,kind,cut; pick=tips; absent=none; by=reader` (CC 3.1.11)
 
-Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `holon`, `view`, `consumer`, `kind`, `declaration`, `evidence_refs`, `score`, `confidence`, `body`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `holon`, `read`, `readers`, `among`, `order`, `of`, `reader`, `joint`, `kind`, `cut`, `declaration`, `evidence_refs`, `score`, `confidence`, `body`, `refs`, `asserted_at`
+
+**`holon:stake`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+| recant | author | selfAct | false | false | attest |
+| supersede | author | selfAct | false | false | supersede |
+
+Count: `none` (CC 3.1.11)
+
+Fold:
+- `key=attesting_key_id,stake; pick=tips; absent=none; by=reader` (CC 3.1.11)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `stake`, `evidence_refs`, `score`, `confidence`, `refs`, `asserted_at`
 
 **`identity:canonical_binding:{canonical_hash}`** — Identity, thing
 

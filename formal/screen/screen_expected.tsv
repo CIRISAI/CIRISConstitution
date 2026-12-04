@@ -21,8 +21,8 @@ property	break	verdict
 7	stop_after_end	caught
 7	stop_confirmed	caught
 7	stop_unnamed	caught
-#	story steps	142
-#	grid views	108000
+#	story steps	143
+#	grid views	108480
 #	generated worlds	720
 #	writes in flight	384
 #	breaches	0

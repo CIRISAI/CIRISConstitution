@@ -107,6 +107,7 @@ OBJECTS = [
     ("capacity_relay", "A relay's measured delivery: the payload of a `capacity:relay_delivery` row"),
     ("owner_binding", "An owner-binding: the payload of an `ownership:{relation}:{target_kind}:{version}` row"),
     ("holon_claim", "A holon claim: the payload of a `holon:claim` row"),
+    ("holon_stake", "A holon stake: the payload of a `holon:stake` row"),
     ("leaf_vouch", "A leaf vouch: the payload of an `mls:leaf_vouch` row"),
     ("mls_key_package", "A KeyPackage: the payload of an `mls:key_package` row"),
     ("mls_commit", "A Commit: the payload of an `mls:commit` row"),
@@ -865,10 +866,14 @@ def family_payloads():
             "author": iref(1), "dimension": "view_consent:reported:v1", "cohort_scope": "community", "community_id": gref(5),
             "refs": {"also": {"cites": [_ref(44)]}}, "asserted_at": t}),
         "holon-claim": ("holon:claim", {
-            "author": iref(1), "dimension": "holon:claim:v1", "cohort_scope": "federation", "spec": "ciris/holon-decl/0", "holon": "sample.holon",
-            "view": "sample.view", "consumer": "sample.consumer", "kind": "bound", "declaration": dig,
-            "evidence_refs": [dig, [-16, bytes([8]) * 32]], "score": 1000000, "confidence": 900000,
+            "author": iref(1), "dimension": "holon:claim:v1", "cohort_scope": "federation", "spec": "ciris/hsl/0", "holon": "sample.holon",
+            "read": "sample.read", "readers": ["sample.reader"], "of": "reader", "reader": "sample.reader", "joint": "single",
+            "kind": "bound", "cut": [-16, bytes([6]) * 32], "declaration": dig,
+            "evidence_refs": [dig, [-16, bytes([6]) * 32], [-16, bytes([8]) * 32]], "score": 1000000, "confidence": 900000,
             "body": {"bound": Tag(4, [-2, 5]), "unit": "ratio", "basis": "price"}, "asserted_at": t}),
+        "holon-stake": ("holon:stake", {
+            "author": iref(1), "dimension": "holon:stake:v1", "cohort_scope": "federation", "spec": "ciris/hsl/0", "stake": "sample.stake",
+            "evidence_refs": [[-16, bytes([5]) * 32], [-16, bytes([4]) * 32]], "score": 1000000, "asserted_at": t}),
     }
 
 
@@ -904,6 +909,20 @@ def org_binding(**change):
 def holon_follows(**change):
     """A holon claim that follows an earlier row of its signer for the same claim (CC 3.1.11): it names that row in refs.prev."""
     return dict(dict(family_payloads()["holon-claim"][1], refs={"prev": _ref(25)}), **change)
+
+
+def holon_set(**change):
+    """A holon claim for the readers together (CC 3.1.11): three readers read in sequence, the order authored, of set,
+    no reader, the joint held, and an exact value carried as its enclosure."""
+    p = _without(family_payloads()["holon-claim"][1], "reader")
+    return dict(dict(p, readers=["sample.a", "sample.b", "sample.c"], among="sequence", order=["sample.c", "sample.a", "sample.b"],
+                     of="set", joint="held", body={"bound_lo": Tag(4, [-3, 125]), "bound_hi": Tag(4, [-3, 126]), "exact": "q_sqrt2",
+                                                   "unit": "ratio", "basis": "price"}), **change)
+
+
+def holon_staked(**change):
+    """A holon claim that follows a stake (CC 3.1.11): it names the stake's row under the also role cites."""
+    return dict(dict(family_payloads()["holon-claim"][1], refs={"also": {"cites": [_ref(36)]}}), **change)
 
 
 def window_landing(**change):
@@ -1145,8 +1164,18 @@ def family_payload_samples():
             ("a claim with no author", D("holon-claim", "author")),
             ("a claim with no spec", D("holon-claim", "spec")),
             ("a claim naming no holon", D("holon-claim", "holon")),
-            ("a claim naming no view", D("holon-claim", "view")),
-            ("a claim naming no consumer", D("holon-claim", "consumer")),
+            ("a claim naming no read", D("holon-claim", "read")),
+            ("a claim naming no readers", D("holon-claim", "readers")),
+            ("an empty readers", W("holon-claim", readers=[])),
+            ("a reader that is not text", W("holon-claim", readers=[7])),
+            ("a claim that states no of", D("holon-claim", "of")),
+            ("an of outside the two", W("holon-claim", of="pair")),
+            ("a claim that states no joint", D("holon-claim", "joint")),
+            ("a joint outside the four", W("holon-claim", joint="partial")),
+            ("an among outside the three", W("holon-claim", among="all")),
+            ("a claim naming no cut", D("holon-claim", "cut")),
+            ("a cut digest in hex", W("holon-claim", cut="06" * 32)),
+            ("a view in place of a read", cde(dict(_without(P["holon-claim"], "read"), view="sample.view"))),
             ("a claim with no kind", D("holon-claim", "kind")),
             ("a kind of 65 bytes", W("holon-claim", kind="k" * 65)),
             ("a holon id of 129 bytes", W("holon-claim", holon="h" * 129)),
@@ -1154,12 +1183,12 @@ def family_payload_samples():
             ("a declaration digest in hex", W("holon-claim", declaration="07" * 32)),
             ("a claim citing no evidence", D("holon-claim", "evidence_refs")),
             ("an empty evidence_refs", W("holon-claim", evidence_refs=[])),
+            ("an evidence_refs of the declaration alone", W("holon-claim", evidence_refs=[[-16, bytes([7]) * 32]])),
             ("a path as evidence", W("holon-claim", evidence_refs=["engine/holon.py"])),
             ("a claim with no score", D("holon-claim", "score")),
             ("a score as text", W("holon-claim", score="+1")),
             ("a bound as an integer", W("holon-claim", body={"bound": 5, "unit": "ratio", "basis": "price"})),
             ("a bound with no unit", W("holon-claim", body={"bound": Tag(4, [-2, 5]), "basis": "price"})),
-            ("a body with no bound", W("holon-claim", body={"unit": "ratio", "basis": "price"})),
             ("a basis outside the two", W("holon-claim", body={"bound": Tag(4, [-2, 5]), "unit": "ratio", "basis": "model"})),
             ("a realised value as an integer", W("holon-claim", body={"bound": Tag(4, [-2, 5]), "realised": 1, "unit": "ratio", "basis": "realised"}))]),
         ("holon-claim", "holon:claim payload of a claim that did not hold, on a realised basis",
@@ -1172,6 +1201,30 @@ def family_payload_samples():
             ("an exact claim with a score as a decimal", cde(dict(_without(P["holon-claim"], "body"), score=Tag(4, [-1, 5]))))]),
         ("holon-claim", "holon:claim payload placed in a community", W("holon-claim", cohort_scope="community", community_id=gref(5)), [
             ("a claim that states no cohort_scope", D("holon-claim", "cohort_scope"))]),
+        ("holon-claim", "holon:claim payload of a claim for three readers together, in sequence, with an exact value's enclosure", cde(holon_set()), [
+            ("an order that is not an array", cde(holon_set(order="sample.c"))),
+            ("an enclosure end as an integer", cde(holon_set(body={"bound_lo": 1, "bound_hi": Tag(4, [-3, 126]), "exact": "q_sqrt2", "unit": "ratio", "basis": "price"}))),
+            ("an exact field that is not text", cde(holon_set(body={"bound_lo": Tag(4, [-3, 125]), "bound_hi": Tag(4, [-3, 126]), "exact": 2, "unit": "ratio", "basis": "price"})))]),
+        ("holon-claim", "holon:claim payload of a claim over a blob of ciris/holon-decl/0", W("holon-claim", spec="ciris/holon-decl/0", read="sample.view/sample.consumer"), [
+            ("a spec of 129 bytes", W("holon-claim", spec="s" * 129))]),
+        ("holon-claim", "holon:claim payload of a claim that follows a stake", cde(holon_staked()), [
+            ("a stake's row named as a bare reference", cde(holon_staked(refs={"also": {"cites": _ref(36)}})))]),
+        ("holon-stake", "holon:stake payload", cde(P["holon-stake"]), [
+            ("a stake with no author", D("holon-stake", "author")),
+            ("a stake with no spec", D("holon-stake", "spec")),
+            ("a stake naming no stake", D("holon-stake", "stake")),
+            ("a stake id of 129 bytes", W("holon-stake", stake="s" * 129)),
+            ("a stake citing no evidence", D("holon-stake", "evidence_refs")),
+            ("a stake citing its statement alone", W("holon-stake", evidence_refs=[[-16, bytes([5]) * 32]])),
+            ("a stake statement's digest in hex", W("holon-stake", evidence_refs=["05" * 32, [-16, bytes([4]) * 32]])),
+            ("a path as evidence", W("holon-stake", evidence_refs=["stakes/drift1.md", [-16, bytes([4]) * 32]])),
+            ("a stake with no score", D("holon-stake", "score")),
+            ("a score as text", W("holon-stake", score="+1")),
+            ("a stake that states no cohort_scope", D("holon-stake", "cohort_scope"))]),
+        ("holon-stake", "holon:stake payload of a stake that did not hold, with two amendments, placed in a family",
+         W("holon-stake", score=-1000000, cohort_scope="family", family_id=gref(6),
+           evidence_refs=[[-16, bytes([5]) * 32], [-16, bytes([4]) * 32], [-16, bytes([3]) * 32], [-16, bytes([2]) * 32]]), [
+            ("a stake with a score as a decimal", W("holon-stake", score=Tag(4, [-1, 5])))]),
         ("leaf-vouch", "mls:leaf_vouch payload", cde(P["leaf-vouch"]), [
             ("a vouch with no author", D("leaf-vouch", "author")),
             ("a vouch with no suite", D("leaf-vouch", "suite")),
@@ -1285,7 +1338,7 @@ def _strip_none(p):
     return {k: v for k, v in p.items() if v is not None}
 
 
-HOLON_ID = re.compile(r"[a-z0-9_]+(\.[a-z0-9_]+)*")   # a holon's, a view's or a consumer's id (CC 3.1.11)
+HOLON_ID = re.compile(r"[a-z0-9_]+(\.[a-z0-9_]+)*")   # a holon's id (CC 3.1.11)
 
 
 def _segment(dim, i):
@@ -1462,18 +1515,33 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # the group member the placement asks, and no other (CC 2.1)
         if ("on_behalf_of" in p) != ("refs" in p) or (refs and set(refs) != {"head"}):
             return PAYLOAD_INVALID                        # an organisation's binding names that affiliation's head, and no row else
-    if root == "holon-claim":
-        if dim != "holon:claim:v1" or not set(refs) <= {"prev", "further_prev", "target"} or ("further_prev" in refs and "prev" not in refs):
-            return PAYLOAD_INVALID                        # the one leaf; only rows of its own group: those it follows and the one it acts on; no head (CC 3.1.11)
-        if p.get("declaration") not in p.get("evidence_refs", []):
-            return PAYLOAD_INVALID                        # the declaration's digest is among evidence_refs
+    if root in ("holon-claim", "holon-stake"):
+        if dim != ("holon:claim:v1" if root == "holon-claim" else "holon:stake:v1"):
+            return PAYLOAD_INVALID                        # the one leaf of each family (CC 3.1.11)
+        if not set(refs) <= {"prev", "further_prev", "target", "also"} or ("further_prev" in refs and "prev" not in refs):
+            return PAYLOAD_INVALID                        # only rows of its own group: those it follows and the one it acts on; no head
+        if "also" in refs and (root != "holon-claim" or set(refs["also"]) != {"cites"} or len(refs["also"]["cites"]) != 1):
+            return PAYLOAD_INVALID                        # a claim names the one stake's row it follows, under cites, and no other role
         if p.get("score") not in (1000000, -1000000):
             return PAYLOAD_INVALID                        # held, or run and not held; an undecided result is no row
-        if any(not HOLON_ID.fullmatch(p.get(k, "")) for k in ("holon", "view", "consumer")):
+    if root == "holon-claim":
+        if p.get("evidence_refs", [])[:2] != [p.get("declaration"), p.get("cut")]:
+            return PAYLOAD_INVALID                        # the declaration first, the cut second (CC 3.1.11)
+        if not HOLON_ID.fullmatch(p.get("holon", "")):
             return PAYLOAD_INVALID                        # lower-case words joined by full stops
+        rs = p.get("readers", [])
+        if rs != sorted(set(rs), key=cde):
+            return PAYLOAD_INVALID                        # a set (CC 2.6.1.2)
+        if ("among" in p) != (len(rs) > 1) or ("order" in p) != (p.get("among") == "sequence"):
+            return PAYLOAD_INVALID                        # among on a read of two readers or more; order exactly on a sequence
+        if ("reader" in p) != (p.get("of") == "reader"):
+            return PAYLOAD_INVALID                        # the one reader exactly when the claim is for one reader
         b = p.get("body", {})
         if ("realised" in b) != (b.get("basis") == "realised"):
             return PAYLOAD_INVALID                        # a realised value only on a realised basis, and always there
+        enclosure = [k in b for k in ("bound_lo", "bound_hi", "exact")]
+        if "body" in p and (any(enclosure) != all(enclosure) or all(enclosure) == ("bound" in b)):
+            return PAYLOAD_INVALID                        # a bound, or an exact value's enclosure of three members, never both
     if root == "leaf-vouch":
         if dim != "mls:leaf_vouch:v1" or refs:
             return PAYLOAD_INVALID                        # the one leaf; it names no row but a room key's voice head, set aside above
@@ -1744,6 +1812,16 @@ def family_payload_rule_checks():
         bad.append("a holon claim that names two heads of its group breaks its prose rule")
     if family_payload_rule("holon-claim", holon_follows(refs={"target": _ref(25)})) is not None:
         bad.append("a holon claim that supersedes the row it names breaks its prose rule")
+    if family_payload_rule("holon-claim", holon_set()) is not None:
+        bad.append("a holon claim for three readers together, with an enclosure, breaks its prose rule")
+    if family_payload_rule("holon-claim", _without(holon_set(among="together"), "order")) is not None:
+        bad.append("a holon claim for readers that read together breaks its prose rule")
+    if family_payload_rule("holon-claim", holon_staked()) is not None:
+        bad.append("a holon claim that names the stake it follows breaks its prose rule")
+    if family_payload_rule("holon-claim", holon_staked(refs={"prev": _ref(25), "also": {"cites": [_ref(36)]}})) is not None:
+        bad.append("a holon claim that follows its group's row and a stake breaks its prose rule")
+    if family_payload_rule("holon-stake", dict(P["holon-stake"][1], refs={"prev": _ref(36)})) is not None:
+        bad.append("a holon stake that names the row it follows breaks its prose rule")
     if family_payload_rule("leaf-vouch", dict(P["leaf-vouch"][1], leaves=[Tag(60, bytes(32))], refs={"also": {"voice": [_ref(30)]}})) is not None:
         bad.append("a room key's vouch of one entry breaks its prose rule")
     if family_payload_rule("leaf-vouch", dict(P["leaf-vouch"][1], valid_until=P["leaf-vouch"][1]["valid_from"] + 1)) is not None:
@@ -1878,19 +1956,42 @@ def family_payload_rule_checks():
         ("holon-claim", dict(P["holon-claim"][1], dimension="holon:claim:v2"), None),
         ("holon-claim", dict(P["holon-claim"][1], dimension="holon:declaration:v1"), None),
         ("holon-claim", dict(P["holon-claim"][1], declaration=[-16, bytes([9]) * 32]), None),
+        ("holon-claim", dict(P["holon-claim"][1], cut=[-16, bytes([9]) * 32]), None),
+        ("holon-claim", dict(P["holon-claim"][1], evidence_refs=[[-16, bytes([6]) * 32], [-16, bytes([7]) * 32], [-16, bytes([8]) * 32]]), None),
+        ("holon-claim", dict(P["holon-claim"][1], readers=["sample.b", "sample.a"]), None),
+        ("holon-claim", dict(P["holon-claim"][1], readers=["sample.a", "sample.a"]), None),
+        ("holon-claim", dict(P["holon-claim"][1], among="together"), None),
+        ("holon-claim", _without(holon_set(), "among"), None),
+        ("holon-claim", _without(holon_set(), "order"), None),
+        ("holon-claim", holon_set(among="any"), None),
+        ("holon-claim", dict(P["holon-claim"][1], order=["sample.reader"]), None),
+        ("holon-claim", _without(P["holon-claim"][1], "reader"), None),
+        ("holon-claim", holon_set(reader="sample.a"), None),
+        ("holon-claim", holon_set(body={"bound": Tag(4, [-2, 5]), "bound_lo": Tag(4, [-3, 125]), "bound_hi": Tag(4, [-3, 126]), "exact": "q_sqrt2", "unit": "ratio", "basis": "price"}), None),
+        ("holon-claim", holon_set(body={"bound_lo": Tag(4, [-3, 125]), "bound_hi": Tag(4, [-3, 126]), "unit": "ratio", "basis": "price"}), None),
+        ("holon-claim", holon_set(body={"bound_lo": Tag(4, [-3, 125]), "exact": "q_sqrt2", "unit": "ratio", "basis": "price"}), None),
+        ("holon-claim", holon_set(body={"unit": "ratio", "basis": "price"}), None),
+        ("holon-claim", holon_staked(refs={"also": {"cites": [_ref(36), _ref(37)]}}), None),
+        ("holon-claim", holon_staked(refs={"also": {"ack": [_ref(36)]}}), None),
+        ("holon-claim", holon_staked(refs={"also": {"cites": [_ref(36)], "ack": [_ref(37)]}}), None),
+        ("holon-stake", dict(P["holon-stake"][1], dimension="holon:claim:v1"), None),
+        ("holon-stake", dict(P["holon-stake"][1], dimension="holon:stake:v2"), None),
+        ("holon-stake", dict(P["holon-stake"][1], score=0), None),
+        ("holon-stake", dict(P["holon-stake"][1], score=500000), None),
+        ("holon-stake", dict(P["holon-stake"][1], refs={"head": _ref(9)}), None),
+        ("holon-stake", dict(P["holon-stake"][1], refs={"also": {"cites": [_ref(36)]}}), None),
+        ("holon-stake", dict(P["holon-stake"][1], refs={"further_prev": [_ref(26)]}), None),
+        ("holon-stake", dict(P["holon-stake"][1], cohort_scope="community"), None),
         ("holon-claim", dict(P["holon-claim"][1], score=0), None),
         ("holon-claim", dict(P["holon-claim"][1], score=500000), None),
         ("holon-claim", dict(P["holon-claim"][1], refs={"head": _ref(9)}), None),
         ("holon-claim", holon_follows(refs={"prev": _ref(25), "head": _ref(9)}), None),
-        ("holon-claim", dict(P["holon-claim"][1], refs={"also": {"cites": [_ref(9)]}}), None),
         ("holon-claim", dict(P["holon-claim"][1], refs={"target": _ref(25), "head": _ref(9)}), None),
         ("holon-claim", dict(P["holon-claim"][1], refs={"answers": _ref(25)}), None),
         ("holon-claim", dict(P["holon-claim"][1], refs={"further_prev": [_ref(26)]}), None),
         ("holon-claim", dict(P["holon-claim"][1], body=dict(P["holon-claim"][1]["body"], realised=Tag(4, [-1, 3]))), None),
         ("holon-claim", dict(P["holon-claim"][1], body=dict(P["holon-claim"][1]["body"], basis="realised")), None),
         ("holon-claim", dict(P["holon-claim"][1], holon="Sample.Holon"), None),
-        ("holon-claim", dict(P["holon-claim"][1], view="sample..view"), None),
-        ("holon-claim", dict(P["holon-claim"][1], consumer="engine/consumer"), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], dimension="mls:leaf_vouch:v2"), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], valid_until=P["leaf-vouch"][1]["valid_from"] + LEAF_VOUCH_MAX_MS + 1), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], valid_until=P["leaf-vouch"][1]["valid_from"]), None),
@@ -2026,7 +2127,7 @@ def family_cddl_checks(text, ftext):
 # ---------------------------------------------------------------- the family payload schema, emitted from the table
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
-                  "build_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "leaf_vouch", "window_step", "mesh_config",
+                  "build_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "leaf_vouch", "window_step", "mesh_config",
                   "consent_replication", "consent", "config", "capacity_factor", "capacity_composite", "capacity_relay", "mls_key_package", "mls_commit", "mls_welcome",
                   "reconsideration", "quarantine", "slashing", "content_class", "content_body", "location_proof", "view_consent")
 FAMILY_RULE_HEAD = {
@@ -2064,8 +2165,9 @@ FAMILY_RULE_HEAD = {
     "grant-withdrawal": "The withdraws row that ends a grant (CC 4.2.1, CC 2.4.1.1): counted over the holders of the bundle in force, with no author.",
     "act-ack": "act:ack (CC 3.1.3, CC 2.7.5): a receipt, type scores; one voice's, or a body's count with no author. It names 1 to 256 acts under refs.also ack, and no head. In a private room a seated duty holder's receipt of a joiner's acceptance, under its room key, is its acknowledgement of that joiner's binding, and the widening cites it (CC 4.5.5).",
     "owner-binding": "ownership:{relation}:{target_kind}:{version} (CC 3.2): the owner-binding, a delegates_to row authored by the owner; sub is the key owned, whose own statement over the same payload is the first-binding cosign. Its placement is cohort_scope with the group member that scope asks; a key held for an organisation names its affiliation in on_behalf_of.",
-    "holon-claim": "holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration is an unsigned blob cited by its digest, which is among evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; no head.",
-    "holon-claim-body": "The body of a holon:claim that states a bound (CC 3.1.11); a claim of exact agreement carries no body.",
+    "holon-claim": "holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration and the cut statement are unsigned blobs cited by their digests, the first and the second of evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; and the one stake's row it follows, under the also role cites; no head.",
+    "holon-claim-body": "The body of a holon:claim that states a bound (CC 3.1.11): a bound, or an exact value's enclosure of bound_lo, bound_hi and exact, never both; a claim of exact agreement carries no body.",
+    "holon-stake": "holon:stake (CC 3.1.11): authored by the signer under its own name; one stake, type scores; sub is the stake's id as text. The stake statement is an unsigned blob cited by its digest, the first of evidence_refs, and the frozen stake file the second. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; no head.",
     "leaf-vouch": "mls:leaf_vouch (CC 5.1, CC 3.1.4): authored by the member whose leaf it is and signed under that member's device key; type scores; author, iss and sub are the member. It vouches for the device's MLS leaf key in each room it names, as blinded elements; a presentation discloses one. It names no row, but for a room key the head of its voice roster.",
     "content-body-private": "The body of a content row in a private room (CC 3.1.3.2): the epoch and the minter sealed, the ciphertext minted blind.",
     "chat-body-text": "A message's body in a public room (CC 3.1.3.2), the form text: its words minted blind.",

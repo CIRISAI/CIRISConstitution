@@ -538,21 +538,30 @@ holon_claim	holon-claim	"dimension"	dimension	payload	tstr	always	3.1.11	holon:c
 holon_claim	holon-claim	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.11	Where the row is placed: any scope; a claim's blobs are held for that scope's audience.
 holon_claim	holon-claim	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
 holon_claim	holon-claim	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
-holon_claim	holon-claim	"spec"	-	payload	tstr .size (1..128)	always	3.1.11	The declaration format whose checks were run, as ciris/holon-decl/0.
-holon_claim	holon-claim	"holon"	-	payload	tstr .size (1..128)	always	3.1.11	The holon's id: lower-case words joined by full stops, at most 128 bytes.
-holon_claim	holon-claim	"view"	-	payload	tstr .size (1..128)	always	3.1.11	The view's id, in the form of the holon's id.
-holon_claim	holon-claim	"consumer"	-	payload	tstr .size (1..128)	always	3.1.11	The consumer's id, in the form of the holon's id.
-holon_claim	holon-claim	"kind"	-	payload	tstr .size (1..64)	always	3.1.11	A token of the declaration's vocabulary, read from the blob; this document closes no set of kinds.
-holon_claim	holon-claim	"declaration"	-	payload	hash-digest	always	3.1.11 2.6.1.6	The SHA-256 digest of the declaration blob's stored bytes; it is among evidence_refs.
-holon_claim	holon-claim	"evidence_refs"	evidence_refs	payload	[+ hash-digest]	always	3.1.11 2.6.1.6	The declaration and every file the claim cites, each by its digest: a sequence.
+holon_claim	holon-claim	"spec"	-	payload	tstr .size (1..128)	always	3.1.11	The format whose checks were run: ciris/hsl/0, or ciris/holon-decl/0 until the format is frozen.
+holon_claim	holon-claim	"holon"	-	payload	tstr .size (1..128)	always	3.1.11	The holon's id: lower-case words joined by full stops, at most 128 bytes. The fold reads it.
+holon_claim	holon-claim	"read"	-	payload	tstr .size (1..128)	always	3.1.11	The id of the read, as text. The fold reads it.
+holon_claim	holon-claim	"readers"	-	payload	[+ tstr .size (1..128)]	always	3.1.11 2.6.1.2	The id of every reader of the read: a set, sorted bytewise, with no repeat.
+holon_claim	holon-claim	"among"	-	payload	"sequence" / "together" / "any"	iff readers holds two readers or more	3.1.11	How the readers read: absent on a read of one reader.
+holon_claim	holon-claim	"order"	-	payload	[+ tstr .size (1..128)]	iff among is sequence	3.1.11 2.6.1.2	The readers in their authored order: a sequence.
+holon_claim	holon-claim	"of"	-	payload	"reader" / "set"	always	3.1.11	reader where the claim is for one reader; set where it is for the readers together. The fold reads it.
+holon_claim	holon-claim	"reader"	-	payload	tstr .size (1..128)	iff of is reader	3.1.11	The one reader the claim is for. The fold reads it.
+holon_claim	holon-claim	"joint"	-	payload	"single" / "held" / "nothing" / "not_measured"	always	3.1.11	What the readers together hold, read from the blob; single on a claim of one reader.
+holon_claim	holon-claim	"kind"	-	payload	tstr .size (1..64)	always	3.1.11	A token of the format's vocabulary, read from the blob; this document closes no set of kinds. The fold reads it.
+holon_claim	holon-claim	"cut"	-	payload	hash-digest	always	3.1.11 2.6.1.6	The SHA-256 digest of the cut statement's stored bytes, the second of evidence_refs. The fold reads it.
+holon_claim	holon-claim	"declaration"	-	payload	hash-digest	always	3.1.11 2.6.1.6	The SHA-256 digest of the declaration blob's stored bytes, the first of evidence_refs.
+holon_claim	holon-claim	"evidence_refs"	evidence_refs	payload	[2* hash-digest]	always	3.1.11 2.6.1.6	The declaration, the cut, then every file the claim cites in the blob's order, each by its digest: a sequence.
 holon_claim	holon-claim	"score"	score	payload	fixed6-score	always	3.1.11 2.6.1.5	+10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
 holon_claim	holon-claim	"confidence"	confidence	payload	fixed6-unit	where the signer states a confidence	2.6.1.5	fixed6 in [0, 10^6].
-holon_claim	holon-claim	"body"	-	payload	holon-claim-body	where the claim states a bound	3.1.11 2.6.1.10	The bound the claim states; a claim of exact agreement carries no bound.
-holon_claim	holon-claim	"refs"	-	payload	refs	where the row follows an earlier row of its signer for the same claim	3.1.11 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role.
+holon_claim	holon-claim	"body"	-	payload	holon-claim-body	where the claim states a bound	3.1.11 2.6.1.10	The bound the claim states, or its enclosure; a claim of exact agreement carries no bound.
+holon_claim	holon-claim	"refs"	-	payload	refs	where the row follows an earlier row of its signer for the same claim, or a stake	3.1.11 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the stake's row it follows, under the also role cites, a set of one. No head and no other role.
 holon_claim	holon-claim	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
-holon_claim	holon-claim-body	"bound"	-	payload:body	body-decimal	always	3.1.11 2.6.1.2	The bound, a decimal fraction (tag 4); it MAY be negative.
+holon_claim	holon-claim-body	"bound"	-	payload:body	body-decimal	where the body carries no enclosure	3.1.11 2.6.1.2	The bound, a decimal fraction (tag 4); it MAY be negative.
+holon_claim	holon-claim-body	"bound_lo"	-	payload:body	body-decimal	iff the value is exact	3.1.11 2.6.1.5	The low end of an exact value's enclosure, a decimal fraction (tag 4). The exact value stays in the blob.
+holon_claim	holon-claim-body	"bound_hi"	-	payload:body	body-decimal	iff the value is exact	3.1.11 2.6.1.5	The high end of an exact value's enclosure, a decimal fraction (tag 4).
+holon_claim	holon-claim-body	"exact"	-	payload:body	tstr .size (1..64)	iff the value is exact	3.1.11	The token naming the exact value's field, of the format's vocabulary, read from the blob.
 holon_claim	holon-claim-body	"realised"	-	payload:body	body-decimal	iff basis is realised	3.1.11 2.6.1.2	The value realised, a decimal fraction (tag 4).
-holon_claim	holon-claim-body	"unit"	-	payload:body	tstr .size (1..64)	always	3.1.11	The bound's unit: a token of the declaration's vocabulary, read from the blob.
+holon_claim	holon-claim-body	"unit"	-	payload:body	tstr .size (1..64)	always	3.1.11	The bound's unit: a token of the format's vocabulary, read from the blob.
 holon_claim	holon-claim-body	"basis"	-	payload:body	"price" / "realised"	always	3.1.11	What the bound is stated on.
 window_step	window-step	"author"	attesting_key_id	payload	identity-ref	always	3.3.6.4	The key that holds the opener, or that lands the window: a key seated in the counted set at the head the opener names.
 window_step	window-step	"dimension"	dimension	payload	tstr	always	3.1.3	window:held:v1, window:landed:v1 or window:refused:v1; the states are closed at these three. The row's type is scores.
@@ -699,3 +708,15 @@ chunk_manifest	chunk-v4	"epoch"	-	object	uint	always	5.1	The epoch whose key sea
 chunk_manifest	chunk-v4	"seq"	-	object	uint	always	5.3.3.8	The chunk's index in the stream, strictly greater than the one before it. The chunk's seal binds the stream's id and seq.
 chunk_manifest	chunk-v4	"sha"	-	object	tstr .regexp "[0-9a-f]{64}"	always	3.1.3.4	The chunk's SHA-256 as 64 lowercase hexadecimal digits: its address.
 chunk_manifest	chunk-v4	"size"	-	object	uint	always	3.1.3.4	The chunk's length as stored, in bytes.
+holon_stake	holon-stake	"author"	attesting_key_id	payload	identity-ref	always	3.1.11	The signer, under its own name. The CWT sub is the stake's id as text.
+holon_stake	holon-stake	"dimension"	dimension	payload	tstr	always	3.1.11	holon:stake:v1; the row's type is scores.
+holon_stake	holon-stake	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.11	Where the row is placed: any scope; a stake's blobs are held for that scope's audience.
+holon_stake	holon-stake	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+holon_stake	holon-stake	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+holon_stake	holon-stake	"spec"	-	payload	tstr .size (1..128)	always	3.1.11	The format whose checks were run: ciris/hsl/0, or ciris/holon-decl/0 until the format is frozen.
+holon_stake	holon-stake	"stake"	-	payload	tstr .size (1..128)	always	3.1.11	The stake's id, as text. The fold reads it.
+holon_stake	holon-stake	"evidence_refs"	evidence_refs	payload	[2* hash-digest]	always	3.1.11 2.6.1.6	The stake statement, the frozen stake file, then each amendment in the blob's order, each by its digest: a sequence.
+holon_stake	holon-stake	"score"	score	payload	fixed6-score	always	3.1.11 2.6.1.5	+10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+holon_stake	holon-stake	"confidence"	confidence	payload	fixed6-unit	where the signer states a confidence	2.6.1.5	fixed6 in [0, 10^6].
+holon_stake	holon-stake	"refs"	-	payload	refs	where the row follows an earlier row of its signer for the same stake	3.1.11 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role.
+holon_stake	holon-stake	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
