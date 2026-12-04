@@ -122,14 +122,14 @@ informative:
       - org: CIRIS L3C
     date: 2026-12
     target: https://github.com/CIRISAI/CIRISAgent/blob/1fd9cb5/ciris_adapters/ciris_accord_metrics/schemas/trace_format_v4_0_0.json
-    annotation: "A development branch, not a release. To be re-pointed at the CIRISAgent 2.25.0 release tag when that tag exists."
+    annotation: "A development branch, not a release. To be re-pointed at the agent 3.0 release tag (string to be confirmed) when that tag exists."
   EGRESS-SCHEMA-400:
     title: "Per-level trace egress schema (ciris_adapters/ciris_accord_metrics/egress_schema.py), CIRISAgent branch feat/m4-next-design, commit 1fd9cb5f5"
     author:
       - org: CIRIS L3C
     date: 2026-12
     target: https://github.com/CIRISAI/CIRISAgent/blob/1fd9cb5/ciris_adapters/ciris_accord_metrics/egress_schema.py
-    annotation: "A development branch, not a release. To be re-pointed at the CIRISAgent 2.25.0 release tag when that tag exists."
+    annotation: "A development branch, not a release. To be re-pointed at the agent 3.0 release tag (string to be confirmed) when that tag exists."
   CRC-V1E:
     title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 162f8b6"
     author:
@@ -249,7 +249,7 @@ This revision also describes trace format 4.0.0, which no release
 emits.  Its sources are the JSON Schema `trace_format_v4_0_0.json`
 {{TRACE-SCHEMA-JSON-400}}, the egress schema {{EGRESS-SCHEMA-400}} and
 the producing code on the CIRISAgent development branch
-`feat/m4-next-design` at commit 1fd9cb5f5, which numbers itself 2.25.0
+`feat/m4-next-design` at commit 1fd9cb5f5, which is not a release
 and is not tagged (the file's SHA-256 digest is
 fe81076ec71b3ef04a139b6ab5a0c1ccf22ac25c2cfabdccee406d7d8cc18138); the
 statement of what the new members mean in {{CRC-V1E}}; and 88 traces
@@ -267,7 +267,8 @@ per shard to `CONSCIENCE_RESULT` ({{conscience-result}}), and adds
 `requester_kind`, `requester_id` and `benefit_exchanged` to
 `ACTION_RESULT`.  Each statement about 4.0.0 says so; a statement that
 names no format is about the released formats.  The references to that
-branch are to be re-pointed at the 2.25.0 release tag when it exists.
+branch are to be re-pointed at the agent 3.0 release tag (string to
+be confirmed) when it exists.
 
 ## Scope
 
@@ -532,7 +533,11 @@ v2.24.4-stable; its emitter declares `trace_format_version` only where
 the local store has vendored the 4.0.0 file, and no store version is
 yet named as vendoring it; and all 88 traces examined for this
 revision ({{sources}}) are stamped `3.0.0` and carry no
-`trace_format_version`.  A reader of such a trace tells the format by
+`trace_format_version`.  The `3.0.0` stamp is written by the sealing
+library of the 0.5 server.  The capture path of the server's 0.6
+development line stamps `3.2.0`, and the storage engine at version
+62.0.4 vendors trace format 3.2.0 and admits no `4.0.0`.  No released
+component stamps `4.0.0`.  A reader of such a trace tells the format by
 its members, for example `idma_rule_decline` in `IDMA_RESULT`
 {{CRC-V1E}}.  This document does not state that any trace is stamped
 `4.0.0`.  The trace format is named by the row family's leaf
@@ -2246,8 +2251,8 @@ Note to the RFC Editor: please remove this section before publication.
 - **Trace format 4.0.0 at release.**  The 4.0.0 members are described
   from a development branch ({{sources}}).  The references
   {{TRACE-SCHEMA-JSON-400}} and {{EGRESS-SCHEMA-400}} are to be
-  re-pointed at the CIRISAgent 2.25.0 release tag when it exists, and
-  the members checked again against the file at that tag.
+  re-pointed at the agent 3.0 release tag (string to be confirmed)
+  when it exists, and the members checked again against the file at that tag.
 
 - **Divergences.**  The disagreements of {{divergences}}.
 
@@ -2285,10 +2290,11 @@ CIRISAgent:
 
 CIRISAgent, development branch `feat/m4-next-design` (trace format 4.0.0):
 : Not released.  The branch is at commit 1fd9cb5f5 as read for this
-  revision; it numbers itself 2.25.0 and carries no release tag.  The
-  references {{TRACE-SCHEMA-JSON-400}} and {{EGRESS-SCHEMA-400}} point
-  at that commit and are to be re-pointed at the 2.25.0 release tag
-  when it exists.  Two evaluators are called where v2.24.4-stable
+  revision and carries no release tag; the release that will carry
+  trace format 4.0.0 is agent 3.0.  The references
+  {{TRACE-SCHEMA-JSON-400}} and {{EGRESS-SCHEMA-400}} point at that
+  commit and are to be re-pointed at the agent 3.0 release tag (string
+  to be confirmed) when it exists.  Two evaluators are called where v2.24.4-stable
   calls four: the principled evaluator (PDMA), which proposes no
   action, and the intuition evaluator (IDMA), which reads what the
   signed rules in force give the sender and what the action record
@@ -2607,7 +2613,7 @@ Envelope in the 4.0.0 schema:
 : Schema 4.0.0: `trace_schema_version` the constant `4.0.0`, "stamped by lens-core at seal time"; `deployment_profile.trace_format_version` required, the constant `4.0.0`; no `signature`, `signature_key_id`, `pqc_key_id`, `pubkey_ml_dsa_65` or `signature_ml_dsa_65`.  Sealed traces: stamped `3.0.0`; no `trace_format_version`; all five signature members carried.  Verified: validated against the 4.0.0 file, each of the 88 traces fails on exactly these three points, and each of their 1024 components validates.
 
 Server named by the 4.0.0 schema:
-: Schema 4.0.0, in its description: the trace is stamped by the sealing library "from server 0.6 / persist v62.0".  Code: the branch pins server 0.5.255 (persist 61.4.4), as v2.24.4-stable does.  Verified.
+: Schema 4.0.0, in its description: the trace is stamped by the sealing library "from server 0.6 / persist v62.0".  Code: the branch pins server 0.5.255 (persist 61.4.4), as v2.24.4-stable does, whose sealing library stamps `3.0.0`; the server's 0.6 development line stamps `3.2.0` in its tests, and the storage engine's tag v62.0.4 vendors only `trace_format_v3_2_0.json`.  No released component stamps `4.0.0`.  Verified.
 
 Wire contract on the branch:
 : Contract: still describes `csdma`, `dsdma`, the nested `pdma` and the identity check's `k_eff` family in `DMA_RESULTS` and `IDMA_RESULT`, and names no trace format 4.0.0.  Code and schema: the 4.0.0 members ({{idma-result}}).  Verified.
@@ -3027,9 +3033,10 @@ Note to the RFC Editor: please remove this section before publication.
 
 * Trace format 4.0.0 is described from the CIRISAgent development
   branch `feat/m4-next-design` at commit 1fd9cb5f5, which is not a
-  release; new references {{TRACE-SCHEMA-JSON-400}},
-  {{EGRESS-SCHEMA-400}} and {{CRC-V1E}} are to be re-pointed at the
-  2.25.0 release tag when it exists.  The CDDL of `DMA_RESULTS` and
+  release; new references {{TRACE-SCHEMA-JSON-400}} and
+  {{EGRESS-SCHEMA-400}} are to be re-pointed at the agent 3.0 release
+  tag (string to be confirmed) when it exists, and {{CRC-V1E}} is
+  added.  The CDDL of `DMA_RESULTS` and
   `IDMA_RESULT` gives the 4.0.0 members (PDMA's flat `pdma_*`
   members; IDMA's `idma_*` tokens, booleans and counts, its text at
   `full_traces`), and the 3.3.0 forms are kept as `dma-results-3-3`

@@ -1188,7 +1188,12 @@ prompts can give each `authn.subject_id` as a keyed pseudonym (the
 first 16 hexadecimal digits of HMAC-SHA256 over the identifier string
 under a per-agent secret), with `subject_id_form` `hmac_sha256_16`.
 Where the secret is unavailable it gives no identifier, with
-`subject_id_form` `withheld` ({{manifest}}).  The secret is held by the agent and never disclosed in a trace.  User
+`subject_id_form` `withheld` ({{manifest}}).  The secret is held by the agent and never disclosed in a trace.
+At the agent release that emits trace format 4.0.0, the secret that
+blinds `requester_id` in `ACTION_RESULT`
+({{I-D.moore-scitt-ciris-trace}}) is this same per-agent secret, the
+one under which `authn.subject_id` is given in the form
+`hmac_sha256_16`.  User
 identifiers are often low-entropy (a chat platform's numeric
 identifier, a short handle), so an unkeyed hash could be reversed by
 trying candidates and would link one person across every agent's
