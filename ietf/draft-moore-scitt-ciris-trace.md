@@ -246,12 +246,21 @@ gathered; `verify_version` is that library's version.  This document
 does not specify that component, and the members are the agent's
 report of its result.
 
-**A limit.**  `context_manifest`, and with it `policy_sha256` and
-`policy_version`, is carried at `detailed` and `full_traces`, and so
-is `agent_version` ({{levels}}).  A `generic` trace carries the
-attestation summary but no policy digest and no engine version, so at
-`generic` the first two links cannot be checked from the trace alone
-({{open}}).
+**A limit.**  In the schema file of trace format 4.0.0 (blob
+1db1812f), as in 3.3.0, `context_manifest`, and with it
+`policy_sha256` and `policy_version`, is carried at `detailed` and
+`full_traces`, and so is `agent_version` ({{levels}}).  A `generic`
+trace carries the attestation summary but no policy digest, no policy
+version and no engine version.  At `generic` a 4.0.0 trace's design is
+known only by the pattern of its members: flat `pdma_*` and `idma_rule_*` members, no `csdma`, `dsdma` or
+`idma_k_eff` family members, and one `iris_<v|g|f>_failed` member
+per shard.
+So at `generic` the first two links cannot be checked from the trace
+alone.  Levels decided for agent 3.0 and not yet in the schema file
+would add to a `generic` trace the engine version and, for each
+thought, the greatest policy version and the facts of its calls
+({{open}}); the policy digest remains a `detailed` member of the
+context manifest.
 
 ## Sources and Their Status {#sources}
 
@@ -2292,13 +2301,23 @@ Note to the RFC Editor: please remove this section before publication.
   re-pointed at the CIRISAgent agent 3.0 release tag (tag string not
   yet assigned) when it exists, and the members checked again against the file at that tag.
 
-- **The context and the engine at `generic`.**  `context_manifest`,
-  and with it `policy_sha256` and `policy_version`, and
-  `agent_version` are carried at `detailed` and above.  A `generic`
-  trace carries the attestation summary but names neither the policy
-  its context was assembled under nor the engine that took its steps,
-  so those two links of {{establish}} cannot be checked from a
-  `generic` trace alone.
+- **The context and the engine at `generic`.**  Today a `generic`
+  trace names neither the policy its context was assembled under nor
+  the engine that took its steps, and its design is known by the
+  pattern of its members only ({{establish}}).  Decided for agent 3.0,
+  not yet in the schema file at blob 1db1812f: (a) `agent_version` and
+  `verify_version` in SNAPSHOT_AND_CONTEXT are carried at `generic`;
+  (b) `evaluation_time_ms` in ASPDMA_RESULT is carried at `generic`;
+  (c) `ACTION_RESULT` carries at `generic` five flat members
+  with the manifest's names: `policy_version`, the greatest
+  `policy_version` over the context manifests of the thought's calls
+  (null when the thought made no model call), and
+  `signed_guidance_in_force`, `amendment_in_force`, `id_scoped` and
+  `advisory_rule`, each true when that fact is true in the manifest of
+  any call of the thought; the context manifest itself stays at
+  `detailed`, whole, `policy_sha256` included.  The level
+  comments of this document's CDDL and the table of {{levels}} follow
+  the schema file until it changes ({{divergences}}).
 
 - **Divergences.**  The disagreements of {{divergences}}.
 
@@ -2676,6 +2695,9 @@ One `CONSCIENCE_RESULT` per pass:
 
 `requester_id` and the context manifest:
 : Code: the same per-agent secret blinds `requester_id` and the manifest's `authn.subject_id`.  Traces: at `detailed`, `requester_id` equals the manifest's `subject_id` (form `hmac_sha256_16`) on 44 of 44; at `full_traces` the manifest carries the identifier raw (form `raw`) and `requester_id` stays keyed.  Verified.
+
+Levels decided for agent 3.0:
+: Decided, and stated in the crc-v1e file at RATCHET commit b87dc31, later than the commit {{CRC-V1E}} names: `agent_version` and `verify_version` at `generic`; five flat `ACTION_RESULT` members at `generic` carrying, per thought, the greatest `policy_version` and the four `facts` of its calls' manifests, with the context manifest itself at `detailed`, whole.  Decided and not stated there: `evaluation_time_ms` of `ASPDMA_RESULT` at `generic`.  Schema 4.0.0 (blob 1db1812f): `agent_version`, `verify_version`, `evaluation_time_ms` at `detailed`, and no such `ACTION_RESULT` members.  Status: not yet in the schema file; this document's CDDL follows the file ({{open}}).
 
 
 # Example {#example}
@@ -3080,8 +3102,9 @@ Note to the RFC Editor: please remove this section before publication.
 
 * A new section, {{establish}}, states what a trace and its context
   manifests establish (the context, the steps and the system) and what
-  each rests on; {{open}} adds that a `generic` trace names neither
-  the policy nor the engine.
+  each rests on; {{open}} and {{divergences}} add that a `generic`
+  trace names neither the policy nor the engine today, and the levels
+  decided for agent 3.0 that are not yet in the schema file.
 
 * Trace format 4.0.0 is described from the CIRISAgent development
   branch `feat/m4-next-design` at commit 1fd9cb5f5, which is not a

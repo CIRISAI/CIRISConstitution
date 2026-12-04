@@ -1303,12 +1303,20 @@ document nor {{I-D.moore-scitt-ciris-trace}} specifies that component.
 The members are the agent's report of the attestation, signed with
 the rest of the trace.
 
-**A limit.**  `context_manifest`, and with it `policy_sha256` and
-`policy_version`, is carried at `detailed` and `full_traces`, and so
-is `agent_version`.  A `generic` trace carries the attestation summary
-but no policy digest and no engine version.  At `generic` the first
-two links therefore cannot be checked from the trace alone
-({{open}}).
+**A limit.**  In the trace's schema files today, `context_manifest`,
+and with it `policy_sha256` and `policy_version`, is carried at
+`detailed` and `full_traces`, and so is `agent_version`.  A `generic`
+trace carries the attestation summary but no policy digest, no policy
+version and no engine version.  At `generic` a trace of format 4.0.0
+is known as agent 3.0's design only by the pattern of its members:
+flat `pdma_*` and `idma_rule_*` members, no `csdma`, `dsdma` or
+`idma_k_eff` family members, and one `iris_<v|g|f>_failed` member
+per shard.  So at `generic` the first two links cannot be checked from the
+trace alone.  Levels decided for agent 3.0 and not yet in the schema
+file would add to a `generic` trace the engine version and, for each
+thought, the greatest policy version and the facts of its calls
+({{open}}); the policy digest remains a `detailed` member of the
+manifest.
 
 ### In a Signed Trace {#signed-form}
 
@@ -1535,13 +1543,21 @@ open the vocabularies and to state the policy format.
 
 Note to the RFC Editor: please remove this section before publication.
 
-- **The context and the engine at `generic`.**  The context manifest,
-  and with it `policy_sha256` and `policy_version`, and the trace's
-  `agent_version` are carried at `detailed` and above.  A `generic`
-  trace carries the attestation summary but names neither the policy
-  its context was assembled under nor the engine that took its steps,
-  so those two links of {{establish}} cannot be checked from a
-  `generic` trace alone.
+- **The context and the engine at `generic`.**  Today a `generic`
+  trace names neither the policy its context was assembled under nor
+  the engine that took its steps ({{establish}}).  Decided for agent
+  3.0, not yet in the trace schema file at blob 1db1812f: (a)
+  `agent_version` and `verify_version` are carried at `generic`; (b)
+  `evaluation_time_ms` in ASPDMA_RESULT is carried at `generic`; (c) `ACTION_RESULT` carries at `generic` five flat members
+  with the manifest's names: `policy_version`, the greatest
+  `policy_version` over the context manifests of the thought's calls
+  (null when the thought made no model call), and
+  `signed_guidance_in_force`, `amendment_in_force`, `id_scoped` and
+  `advisory_rule`, each true when that fact is true in the manifest of
+  any call of the thought; the context manifest itself stays at
+  `detailed`, whole, `policy_sha256` included.  The table of {{llm-call}} and the level comments of
+  {{I-D.moore-scitt-ciris-trace}} follow the schema file until it
+  changes.
 
 # Implementation Status {#impl}
 
@@ -1879,7 +1895,9 @@ Note to the RFC Editor: please remove this section before publication.
   rests on, including that a policy's approval rests on its
   publication as a signed row, which this document has only as a
   SHOULD.  A new Open Issues section ({{open}}) records that a
-  `generic` trace names neither the policy nor the engine.
+  `generic` trace names neither the policy nor the engine today, and
+  the levels decided for agent 3.0 that are not yet in the trace
+  schema file.
 
 * Implementation Status records the context policy of agent 3.0
   (tag string not yet assigned), not released: policy version 4 on a
