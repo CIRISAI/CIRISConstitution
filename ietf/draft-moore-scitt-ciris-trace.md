@@ -215,6 +215,44 @@ This document is one of three:
   context manifest, carried as a member of this document's `LLM_CALL`
   event ({{llm-call}}).
 
+## What a Trace and Its Manifests Establish {#establish}
+
+A trace and the context manifests of
+{{I-D.moore-scitt-ciris-trace-context}} link three things, and each
+link rests on something different.
+
+**The context.**  A manifest's `policy_sha256` is the SHA-256 of the
+policy document's bytes, so it names the policy the context was
+assembled under, and its `messages_sha256` binds it to the messages
+sent; at `detailed` that digest equals the `LLM_CALL` event's
+`prompt_hash` ({{llm-call}}).  The manifest is inside the trace's
+signed canonical bytes ({{signing}}), so the agent's key vouches for
+it as for the rest of its account.  That the policy is an approved one
+rests on the policy being published as a signed row, which
+{{I-D.moore-scitt-ciris-trace-context}} has only as a SHOULD.
+
+**The steps.**  The trace records the steps taken with that context:
+the pipeline components in order, and one `LLM_CALL` event per
+provider call, linked to the component that issued it.
+`agent_version` in SNAPSHOT_AND_CONTEXT names the engine that took
+them.
+
+**The system.**  SNAPSHOT_AND_CONTEXT carries the integrity
+attestation of the agent's binary, environment and key:
+`attestation_level`, the `*_ok` booleans and `hardware_backed`.  In
+the reference agent these come from its CIRISVerify attestation, run
+at startup and read from a cache when the thought's context is
+gathered; `verify_version` is that library's version.  This document
+does not specify that component, and the members are the agent's
+report of its result.
+
+**A limit.**  `context_manifest`, and with it `policy_sha256` and
+`policy_version`, is carried at `detailed` and `full_traces`, and so
+is `agent_version` ({{levels}}).  A `generic` trace carries the
+attestation summary but no policy digest and no engine version, so at
+`generic` the first two links cannot be checked from the trace alone
+({{open}}).
+
 ## Sources and Their Status {#sources}
 
 The normative content of this document mirrors the agent's wire
@@ -2254,6 +2292,14 @@ Note to the RFC Editor: please remove this section before publication.
   re-pointed at the CIRISAgent agent 3.0 release tag (tag string not
   yet assigned) when it exists, and the members checked again against the file at that tag.
 
+- **The context and the engine at `generic`.**  `context_manifest`,
+  and with it `policy_sha256` and `policy_version`, and
+  `agent_version` are carried at `detailed` and above.  A `generic`
+  trace carries the attestation summary but names neither the policy
+  its context was assembled under nor the engine that took its steps,
+  so those two links of {{establish}} cannot be checked from a
+  `generic` trace alone.
+
 - **Divergences.**  The disagreements of {{divergences}}.
 
 # Implementation Status {#impl}
@@ -3031,6 +3077,11 @@ Points these components show:
 {:numbered="false"}
 
 Note to the RFC Editor: please remove this section before publication.
+
+* A new section, {{establish}}, states what a trace and its context
+  manifests establish (the context, the steps and the system) and what
+  each rests on; {{open}} adds that a `generic` trace names neither
+  the policy nor the engine.
 
 * Trace format 4.0.0 is described from the CIRISAgent development
   branch `feat/m4-next-design` at commit 1fd9cb5f5, which is not a

@@ -1266,6 +1266,50 @@ the manifest's `messages_sha256`: the two MUST be equal.  At
 `full_traces` the event carries the prompt itself, so checks V2 and V4
 of {{verify}} can run from the trace alone.
 
+### What a Trace and Its Manifests Establish {#establish}
+
+A trace whose LLM_CALL events carry context manifests links three
+things, and each link rests on something different.
+
+**The context.**  A manifest's `policy_sha256` is the SHA-256 of the
+policy document's bytes, so it names the policy the context was
+assembled under; `policy_version` is the version that document
+states.  `messages_sha256` binds the manifest to the messages sent: a
+verifier holding those messages recomputes it (V2 of {{verify}}), and
+at `detailed` it equals the event's `prompt_hash`.  The manifest is
+inside the trace's signed canonical bytes ({{llm-call}}).  The
+signature shows that the agent's key gave this account and that it is
+unchanged; it does not show that the account is true
+({{I-D.moore-scitt-ciris-trace}}).  Check V1 of {{verify}} needs the
+policy document itself.  That the policy a manifest names is an
+approved one rests on the policy being published as a signed row, and
+this document has that only as a SHOULD ({{ceg-row}}).  Where the
+policy is not published, a verifier learns which digest was used, not
+that any party approved the document it names.
+
+**The steps.**  The trace records the steps taken with that context:
+its ordered pipeline components, and one LLM_CALL event per provider
+call, each linked to the component that issued it.  The
+`agent_version` member of the trace's SNAPSHOT_AND_CONTEXT component
+names the engine that took them.
+
+**The system.**  The SNAPSHOT_AND_CONTEXT component carries the
+integrity attestation of the agent's binary, environment and key:
+`attestation_level`, the `*_ok` booleans and `hardware_backed`.  In
+the reference agent these come from its CIRISVerify attestation, run
+at startup and read from a cache when the thought's context is
+gathered; `verify_version` is that library's version.  Neither this
+document nor {{I-D.moore-scitt-ciris-trace}} specifies that component.
+The members are the agent's report of the attestation, signed with
+the rest of the trace.
+
+**A limit.**  `context_manifest`, and with it `policy_sha256` and
+`policy_version`, is carried at `detailed` and `full_traces`, and so
+is `agent_version`.  A `generic` trace carries the attestation summary
+but no policy digest and no engine version.  At `generic` the first
+two links therefore cannot be checked from the trace alone
+({{open}}).
+
 ### In a Signed Trace {#signed-form}
 
 In a signed trace the manifest is a member of the LLM_CALL event's
@@ -1487,6 +1531,18 @@ above.
 These are limits of this revision.  A later revision is expected to
 open the vocabularies and to state the policy format.
 
+# Open Issues {#open}
+
+Note to the RFC Editor: please remove this section before publication.
+
+- **The context and the engine at `generic`.**  The context manifest,
+  and with it `policy_sha256` and `policy_version`, and the trace's
+  `agent_version` are carried at `detailed` and above.  A `generic`
+  trace carries the attestation summary but names neither the policy
+  its context was assembled under nor the engine that took its steps,
+  so those two links of {{establish}} cannot be checked from a
+  `generic` trace alone.
+
 # Implementation Status {#impl}
 
 Note to the RFC Editor: please remove this section before publication,
@@ -1538,27 +1594,72 @@ CIRISAgent:
   TLA+ specification are in `formal/h3ere_ctxflow/` of the same
   repository.
 
-CIRISAgent, next reference policy (in development):
-: Not released.  On a branch from v2.24.4-stable the policy file is
-  at version 3, for a design in which two evaluators are called in
-  one pass.  `pdma` weighs the response (principles, realism and
-  scope) and proposes no action; it is given the accord, the identity
-  with its amendments, the request and the earlier messages, and no
-  rule segment.  `idma` reads what the signed rules in force give the
-  verified sender for the request and what the action record shows;
-  it is given the rule segments, the sender, the request, the earlier
-  messages and the action record, and no accord.  `csdma` and `dsdma`
-  are not called and are listed in `ablated_stages`, with their
-  untrusted kinds in stub form.  `tsaspdma` is given the rule
-  segments, and `fidelity` is given the sender with its role.  The
-  design adds no stage, role, kind, provenance, predicate or manifest
-  member to this document, and renames none.  It does list two
-  evaluators as ablated, where the reference policy at v2.24.4-stable
-  ablates one judge; the definition of an ablated stage
-  (Conventions and Definitions) does not depend on the stage's role.  The design is
-  stated, and checked against a model, in RATCHET (below).  Names in
-  the branch may change before a release, and nothing in this
-  paragraph has been measured on a run.
+CIRISAgent, agent 3.0 (tag string not yet assigned):
+: Not released.  The CIRISAgent development branch `feat/m4-next-design`
+  at commit 37c368143, which numbers itself 2.25.0, carries the policy
+  file at version 4 (SHA-256
+  ae2242252e36313cd614e427177a85a1d30ee54c4b866254044c6e8db917739f,
+  last changed at commit 8da16ef12).  Its decision runs two evaluators
+  in one pass (`pdma` and `idma`), the drafter `aspdma`, a second
+  pass, and three conscience shards at the four judge stages `voice`,
+  `govrule`, `govrecord` and `fidelity`.  `csdma` and `dsdma` are not
+  called; their rows are kept, with `request`, `history` and
+  `tool_output` in stub form, and they are listed in `ablated_stages`
+  with `voice`.  `rule_blind_judges` lists `voice` and `fidelity`.
+  The required-row rule of {{predicates}} and the stage roles are
+  those of v2.24.4-stable.  Each stage's rows, by what a row admits
+  and which rows require their kind:
+
+  * `pdma` admits `stage_instruction`, `schema_instruction`, `accord`,
+    `guidance`, `identity_base`, `request`, `history`,
+    `pipeline_position` and `dma_output`; no rule, sender, action
+    record or amendment, and the policy file's comment says its
+    `identity_base` is given without its amendments.
+
+  * `idma` admits `stage_instruction`, `schema_instruction`,
+    `pipeline_position`, `rule.signed_guidance`, `rule.amendment`,
+    `sender_identity`, `request`, `history` and `action_record`; no
+    `accord`, `guidance`, `identity_base`, `amendment`, display name or
+    draft.
+
+  * `aspdma`, and `dsaspdma`, `fsaspdma`, `msaspdma` and `rsaspdma`
+    with the same rows, admit what they admit at v2.24.4-stable and
+    `guidance`.  `tsaspdma` admits `stage_instruction`,
+    `schema_instruction`, `pipeline_position`, `guidance`,
+    `rule.signed_guidance`, `rule.amendment`, `sender_identity`,
+    `request`, `draft`, `tool_output` and `conscience_feedback`.
+
+  * `voice` admits what it admits at v2.24.4-stable and `guidance`.
+    `govrule` and `govrecord` admit what they admit at v2.24.4-stable
+    and `request` and `conscience_feedback`.  `fidelity` admits
+    `stage_instruction`, `schema_instruction`, `request`, `history`,
+    `dma_output`, `draft`, `pipeline_position` and
+    `conscience_feedback`; no rule, sender, display name or tool
+    output.
+
+  Under the rule of {{predicates}}, every stage requires
+  `stage_instruction`; every stage that lists `conscience_feedback`
+  requires it on a retry; `govrule` and `govrecord` require
+  `rule.signed_guidance` while signed guidance is in force and
+  `rule.amendment` while an amendment is in force.  No other row
+  requires its kind: `idma`, `tsaspdma` and the drafter admit the rule
+  rows without requiring them, and `voice` admits `amendment` without
+  requiring it.  The `guidance` kind is `system` trust and `standing`
+  lifecycle.  The assembler at that commit also probes, at a judge
+  given the request, the judge's trusted segments other than residuals
+  for the request's bytes; it does not probe a `guidance` segment whose
+  text equals the agent's shipped guidance; and it masks the channel
+  identifiers the engine holds for the task as it masks verified
+  subject identifiers ({{violations}}).  No stage gives the sender's
+  role as `withheld`.  The design adds no stage, role, provenance,
+  predicate or manifest member to this document; its one kind beyond
+  v2.24.4-stable, `guidance`, is in this document's vocabulary.  It
+  lists two evaluators as ablated, where the reference policy at
+  v2.24.4-stable ablates one judge; the definition of an ablated stage
+  (Conventions and Definitions) does not depend on the stage's role.
+  The design is stated, and checked against a model, in RATCHET
+  (below).  Names in the branch may change before the release, and
+  nothing in this paragraph has been measured on a run.
 
 RATCHET:
 : CIRIS L3C, commit 9871b73.  A context-map harness that drives the
@@ -1773,9 +1874,18 @@ and the segment list may not cover the call (check V7 of {{verify}}).
 
 Note to the RFC Editor: please remove this section before publication.
 
-* Implementation Status records a next reference policy, in
-  development and not released, in which two evaluators are called in
-  one pass and two are listed as ablated.  It changes no name in this
+* A new section, {{establish}}, states what a trace and its manifests
+  establish (the context, the steps and the system) and what each
+  rests on, including that a policy's approval rests on its
+  publication as a signed row, which this document has only as a
+  SHOULD.  A new Open Issues section ({{open}}) records that a
+  `generic` trace names neither the policy nor the engine.
+
+* Implementation Status records the context policy of agent 3.0
+  (tag string not yet assigned), not released: policy version 4 on a
+  development branch, in which two evaluators are called in one pass,
+  two are listed as ablated, `voice` and `fidelity` are rule-blind, and
+  the `guidance` kind is admitted.  It changes no name in this
   document.
 
 * The document is framed as a carrier-independent specification of the
