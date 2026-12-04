@@ -1,0 +1,19 @@
+plant	invariant	break
+volume	Inv_DistinctNotVolume	capacity sums every acknowledged exchange instead of one weight per distinct receiver
+refresh_adds	Inv_Decay	a receiver's exchanges add their weights instead of the freshest one refreshing
+giver_mint	Inv_ReceiverOwnsAck	the giver signs an acknowledgement in its receiver's name
+no_withdraw	Inv_ReceiverOwnsAck	a withdrawn acknowledgement keeps counting
+keyless_ack	Inv_TwoSided	a keyless receiver's exchange counts as acknowledged on the giver's word for its stable id
+self_ack	Inv_NoSelf	the steward's own acknowledgement of its own agent counts
+once_per_row	Inv_Once	a result's latest trace leads it, so a replay refreshes the exchange
+no_m1	Inv_M1Gate	a trace whose M-1 evaluation did not pass counts
+no_finding	Inv_M1Gate	a finding against a trace removes nothing
+no_horizon	Inv_Decay	an exchange past the horizon keeps a residual weight
+clock	Prop_NoClock	age is measured from the reader's own clock when it is later than the instant asked
+current_owner	Prop_RebindMovesNothing	a trace is credited to whoever owns its agent now
+agent_holds	Inv_PersonGiver	a trace is credited to the agent key itself
+transfer	Inv_PersonGiver	a trace is copied over to another steward
+global_total	Inv_ReaderRelative	every acknowledger counts for every reader, trusted and disclosed or not
+cap_gates_speak	Inv_NotCurrency	speaking is enabled only for a person with capacity
+link_blind	Inv_Unlinkable	the blinded reference is per receiver, the same under every giver
+ack_in_clear	Inv_Privacy	an acknowledgement shows its signer to every observer

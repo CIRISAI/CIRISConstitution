@@ -1,0 +1,26 @@
+config	expected	result	distinct_states	seconds	verdict
+BenefitCapacity	ok	ok	718368	1869	PASS
+BenefitCapacity_lies	ok	ok	29208	30	PASS
+BenefitCapacity_lies_distinct	Inv_DistinctRequested	Inv_DistinctRequested	1393	2	PASS
+BenefitCapacity_lies_self	Inv_NoSelfRequested	Inv_NoSelfRequested	1338	3	PASS
+BenefitCapacity_plant_ack_in_clear	Inv_Privacy	Inv_Privacy	474	1	PASS
+BenefitCapacity_plant_agent_holds	Inv_PersonGiver	Inv_PersonGiver	1146	2	PASS
+BenefitCapacity_plant_cap_gates_speak	Inv_NotCurrency	Inv_NotCurrency		1	PASS
+BenefitCapacity_plant_clock	Prop_NoClock	Prop_NoClock	816	2	PASS
+BenefitCapacity_plant_current_owner	Prop_RebindMovesNothing	Prop_RebindMovesNothing	2934	3	PASS
+BenefitCapacity_plant_giver_mint	Inv_ReceiverOwnsAck	Inv_ReceiverOwnsAck	274	2	PASS
+BenefitCapacity_plant_global_total	Inv_ReaderRelative	Inv_ReaderRelative	1016	3	PASS
+BenefitCapacity_plant_keyless_ack	Inv_TwoSided	Inv_TwoSided	214	1	PASS
+BenefitCapacity_plant_link_blind	Inv_Unlinkable	Inv_Unlinkable	129	2	PASS
+BenefitCapacity_plant_no_finding	Inv_M1Gate	Inv_M1Gate	1211	3	PASS
+BenefitCapacity_plant_no_horizon	Inv_Decay	Inv_Decay	139	2	PASS
+BenefitCapacity_plant_no_m1	Inv_M1Gate	Inv_M1Gate	6	2	PASS
+BenefitCapacity_plant_no_withdraw	Inv_ReceiverOwnsAck	Inv_ReceiverOwnsAck	6684	4	PASS
+BenefitCapacity_plant_once_per_row	Inv_Once	Inv_Once	5454	5	PASS
+BenefitCapacity_plant_refresh_adds	Inv_Decay	Inv_Decay	28942	17	PASS
+BenefitCapacity_plant_self_ack	Inv_NoSelf	Inv_NoSelf	1019	3	PASS
+BenefitCapacity_plant_transfer	Inv_PersonGiver	Inv_PersonGiver	295	2	PASS
+BenefitCapacity_plant_volume	Inv_DistinctNotVolume	Inv_DistinctNotVolume	27570	5	PASS
+BenefitCapacity_W_HiddenAck	Wit_HiddenAck	Wit_HiddenAck	1069	2	PASS
+BenefitCapacity_W_NoRefresh	Wit_NoRefresh	Wit_NoRefresh	31194	5	PASS
+BenefitCapacity_W_OneTotal	Wit_OneTotal	Wit_OneTotal	1009	5	PASS
