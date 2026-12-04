@@ -2051,7 +2051,7 @@ Fold:
 - `absent=refuse` (CC 3.4.5)
 - `reads=capacity:{factor}&live; key=attested_key_id,dimension,attesting_key_id; combine=min(C,I_int,R,I_inc,S); absent=undefined; by=reader` (CC 3.1.4, CC 3.1.8.1)
 
-Body: `consent_basis`, `distinct_requesters` (text only), `distinct_requesters_floor` (text only), `feature_dim`, `min_feature_dim`, `n_eff_floor`, `n_eff_h`, `n_eff_pr`, `projection` (text only), `rows_excluded` (text only), `sample_size`, `sample_size_gate`, `target_n_eff`, `window`, `window_from` (text only), `window_to` (text only)
+Body: `consent_basis`, `distinct_requesters`, `distinct_requesters_floor`, `feature_dim`, `min_feature_dim`, `n_eff_floor`, `n_eff_h`, `n_eff_pr`, `projection`, `rows_excluded`, `sample_size`, `sample_size_gate`, `target_n_eff`, `window`, `window_from`, `window_to`
 
 **`capacity:relay_delivery`** — Facts, account
 
@@ -2070,7 +2070,7 @@ Fold:
 - `by=advisory` (CC 3.1.8)
 - `reads=own&has(relay_countersignature|chunk_commitment); by=reader` (CC 3.1.4)
 
-Body: `advertiser_key_id` (text only), `consent_basis`, `epoch` (text only), `feature_dim`, `min_feature_dim`, `n_eff_floor`, `n_eff_h`, `n_eff_pr`, `sample_size`, `sample_size_gate`, `stream_id` (text only), `target_n_eff`, `window`
+Body: `advertiser_key_id`, `consent_basis`, `epoch`, `feature_dim`, `min_feature_dim`, `n_eff_floor`, `n_eff_h`, `n_eff_pr`, `sample_size`, `sample_size_gate`, `stream_id`, `target_n_eff`, `window`
 
 **`capacity:{factor}`** — Confidence, account
 
@@ -2088,7 +2088,7 @@ Guard:
 Fold:
 - `by=advisory` (CC 3.1.8)
 
-Body: `consent_basis`, `distinct_requesters` (text only), `distinct_requesters_floor` (text only), `feature_dim`, `min_feature_dim`, `n_eff_floor`, `n_eff_h`, `n_eff_pr`, `projection` (text only), `rows_excluded` (text only), `sample_size`, `sample_size_gate`, `target_n_eff`, `window`, `window_from` (text only), `window_to` (text only)
+Body: `consent_basis`, `distinct_requesters`, `distinct_requesters_floor`, `feature_dim`, `min_feature_dim`, `n_eff_floor`, `n_eff_h`, `n_eff_pr`, `projection`, `rows_excluded`, `sample_size`, `sample_size_gate`, `target_n_eff`, `window`, `window_from`, `window_to`
 
 **`capacity_assurance:{level}:{domain}:{band}:{version}`** — Facts, account
 
