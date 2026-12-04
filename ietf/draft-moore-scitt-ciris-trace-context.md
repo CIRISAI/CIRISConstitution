@@ -1191,7 +1191,7 @@ under a per-agent secret), with `subject_id_form` `hmac_sha256_16`.
 Where the secret is unavailable it gives no identifier, with
 `subject_id_form` `withheld` ({{manifest}}).  The secret is held by the agent and never disclosed in a trace.
 On the CIRISAgent development branch that emits trace format 4.0.0
-(`feat/m4-next-design` at commit 37c368143, not a release), the secret
+(`feat/m4-next-design` at commit 650ad94b0, not a release), the secret
 that blinds `requester_id` in `ACTION_RESULT`
 ({{I-D.moore-scitt-ciris-trace}}) is this same per-agent secret, the
 one under which `authn.subject_id` is given in the form
@@ -1252,6 +1252,12 @@ The trace's disclosure levels apply:
 | `full_traces` | present; `subject_id` as verified, with `subject_id_form` `raw` |
 {: title="The context manifest at each trace level"}
 
+From trace format 4.0.0 the trace's `ACTION_RESULT` carries, at every
+level, the greatest `policy_version` over the manifests of the
+thought's calls and the four `facts`, each true when it is true in
+the manifest of any call ({{I-D.moore-scitt-ciris-trace}}).  The
+manifest is not carried at `generic`.
+
 **Size.**  Measured on 22,239 calls of one run of the reference agent
 at v2.24.4-stable, as JSON with empty values removed, a context
 manifest is about 7 to 15 KB per call for the evaluators, drafters and
@@ -1310,20 +1316,20 @@ document nor {{I-D.moore-scitt-ciris-trace}} specifies that component.
 The members are the agent's report of the attestation, signed with
 the rest of the trace.
 
-**A limit.**  In the trace's schema files today, `context_manifest`,
-and with it `policy_sha256` and `policy_version`, is carried at
-`detailed` and `full_traces`, and so is `agent_version`.  A `generic`
-trace carries the attestation summary but no policy digest, no policy
-version and no engine version.  At `generic` a trace of format 4.0.0
-is known as agent 3.0's design only by the pattern of its members:
-flat `pdma_*` and `idma_rule_*` members, no `csdma`, `dsdma` or
-`idma_k_eff` family members, and one `iris_<v|g|f>_failed` member
-per shard.  So at `generic` the first two links cannot be checked from the
-trace alone.  Levels decided for agent 3.0 and not yet in the schema
-file would add to a `generic` trace the engine version and, for each
-thought, the greatest policy version and the facts of its calls
-({{open}}); the policy digest remains a `detailed` member of the
-manifest.
+**A limit.**  In trace format 3.3.0 `context_manifest`, and with it
+`policy_sha256` and `policy_version`, is carried at `detailed` and
+`full_traces`, and so is `agent_version`: a `generic` 3.3.0 trace
+carries the attestation summary but names neither the policy nor the
+engine, so at `generic` the first two links cannot be checked from
+the trace alone.  In trace format 4.0.0 (the schema file at blob
+2dd92a75 on the development branch named in Implementation Status) a
+`generic` trace carries the engine version and, for each thought, the
+greatest `policy_version` and the four `facts` of its calls'
+manifests as members of `ACTION_RESULT`, and its design is known by
+the pattern of its members ({{I-D.moore-scitt-ciris-trace}}).  The
+manifest itself, with the policy digest, stays at `detailed`, so at
+`generic` a 4.0.0 trace names the policy's version but not the policy
+document itself.
 
 ### In a Signed Trace {#signed-form}
 
@@ -1565,29 +1571,13 @@ Note to the RFC Editor: please remove this section before publication.
 
 - **Agent 3.0 at release.**  The statements about agent 3.0 are read
   from the CIRISAgent development branch `feat/m4-next-design` at
-  commit 37c368143, which is not a release: the policy file and its
+  commit 650ad94b0, which is not a release: the policy file and its
   digest in Implementation Status (last changed at commit 8da16ef12),
   the secret that blinds `requester_id` ({{carrying}}), and the trace
-  schema file at blob 1db1812f ({{establish}}).  They are to be
+  schema file at blob 2dd92a75 ({{establish}}).  They are to be
   re-pointed at the CIRISAgent agent 3.0 release tag (tag string not
   yet assigned) when it exists, and checked again against the files
   at that tag.
-
-- **The context and the engine at `generic`.**  Today a `generic`
-  trace names neither the policy its context was assembled under nor
-  the engine that took its steps ({{establish}}).  Decided for agent
-  3.0, not yet in the trace schema file at blob 1db1812f: (a)
-  `agent_version` and `verify_version` are carried at `generic`; (b)
-  `evaluation_time_ms` in ASPDMA_RESULT is carried at `generic`; (c) `ACTION_RESULT` carries at `generic` five flat members
-  with the manifest's names: `policy_version`, the greatest
-  `policy_version` over the context manifests of the thought's calls
-  (null when the thought made no model call), and
-  `signed_guidance_in_force`, `amendment_in_force`, `id_scoped` and
-  `advisory_rule`, each true when that fact is true in the manifest of
-  any call of the thought; the context manifest itself stays at
-  `detailed`, whole, `policy_sha256` included.  The table of {{llm-call}} and the level comments of
-  {{I-D.moore-scitt-ciris-trace}} follow the schema file until it
-  changes.
 
 # Implementation Status {#impl}
 
@@ -1642,7 +1632,7 @@ CIRISAgent:
 
 CIRISAgent, agent 3.0 (tag string not yet assigned):
 : Not released.  The CIRISAgent development branch `feat/m4-next-design`
-  at commit 37c368143, which numbers itself 2.25.0, carries the policy
+  at commit 650ad94b0, which numbers itself 2.25.0, carries the policy
   file at version 4 (SHA-256
   ae2242252e36313cd614e427177a85a1d30ee54c4b866254044c6e8db917739f,
   last changed at commit 8da16ef12).  Its decision runs two evaluators
@@ -1929,10 +1919,9 @@ Note to the RFC Editor: please remove this section before publication.
   establish (the context, the steps and the system) and what each
   rests on: a context set is named by digest, anyone may publish
   one, a published or later-presented set is checked by its digest,
-  and nothing approves a set.  A new Open Issues section ({{open}}) records that a
-  `generic` trace names neither the policy nor the engine today, and
-  the levels decided for agent 3.0 that are not yet in the trace
-  schema file.
+  and nothing approves a set; and what a `generic` trace carries of
+  the policy and the engine in trace formats 3.3.0 and 4.0.0.  A new
+  Open Issues section ({{open}}) holds the issues of this revision.
 
 * Implementation Status records the context policy of agent 3.0
   (tag string not yet assigned), not released: policy version 4 on a
