@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "6dbf4d233b95dcb63942471d6265fb0feea4a1f61e1325e5729ada0ce3a01e2d",
+  "registry_sha256": "725f5ab617a5326f24edb7455681c268bd2bf1394599c0622a1ffd1b36f7e071",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -15841,11 +15841,20 @@
    "read_by": {
     "value": [
      "state",
-     "stands"
+     "stands",
+     "may"
     ],
     "source": "cc-table",
     "rule": "cells",
     "by": [
+     {
+      "grammar": "guard",
+      "cell": "formal/derivation/guard_text.tsv#capacity:composite (CC 3.4.5)",
+      "answers": [
+       "state",
+       "may"
+      ]
+     },
      {
       "grammar": "fold",
       "cell": "formal/derivation/fold_text.tsv#capacity:composite (CC 3.4.5)",
@@ -17045,11 +17054,21 @@
    "read_by": {
     "value": [
      "state",
-     "stands"
+     "stands",
+     "may"
     ],
     "source": "cc-table",
     "rule": "cells",
-    "by": []
+    "by": [
+     {
+      "grammar": "guard",
+      "cell": "formal/derivation/guard_text.tsv#capacity:{factor} (CC 3.4.5)",
+      "answers": [
+       "state",
+       "may"
+      ]
+     }
+    ]
    },
    "confers": {
     "value": "nothing",
