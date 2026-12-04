@@ -568,8 +568,8 @@
     "witnesses: a witnessed lineage's charter"
    ],
    "members_from_text": {
-    "in_cddl": 99,
-    "named_by_the_text_alone": 158
+    "in_cddl": 114,
+    "named_by_the_text_alone": 143
    }
   },
   "fold": {
@@ -15576,14 +15576,14 @@
        "member": "distinct_requesters",
        "type": "uint",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
       {
        "member": "distinct_requesters_floor",
        "type": "uint",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
       {
@@ -15625,14 +15625,14 @@
        "member": "projection",
        "type": "tstr",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
       {
        "member": "rows_excluded",
        "type": "uint",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
       {
@@ -15667,14 +15667,14 @@
        "member": "window_from",
        "type": "unstated",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
       {
        "member": "window_to",
        "type": "unstated",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       }
      ]
@@ -16214,7 +16214,7 @@
        "member": "advertiser_key_id",
        "type": "key-id",
        "presence": "unstated",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 3.1.4"
       },
       {
@@ -16228,7 +16228,7 @@
        "member": "epoch",
        "type": "uint",
        "presence": "unstated",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 3.1.4"
       },
       {
@@ -16284,7 +16284,7 @@
        "member": "stream_id",
        "type": "tstr",
        "presence": "unstated",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 3.1.4"
       },
       {
@@ -16789,14 +16789,14 @@
        "member": "distinct_requesters",
        "type": "uint",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
       {
        "member": "distinct_requesters_floor",
        "type": "uint",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
       {
@@ -16838,14 +16838,14 @@
        "member": "projection",
        "type": "tstr",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
       {
        "member": "rows_excluded",
        "type": "uint",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
       {
@@ -16880,14 +16880,14 @@
        "member": "window_from",
        "type": "unstated",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       },
       {
        "member": "window_to",
        "type": "unstated",
        "presence": "optional",
-       "in_cddl": false,
+       "in_cddl": true,
        "cc_ref": "CC 2.1"
       }
      ]
