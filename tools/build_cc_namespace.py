@@ -298,6 +298,9 @@ def _reserved_rules():
          "the count's winner over the bound ballot set; never a substrate self-report", "CC 4.5.13"),
         (lambda p, c: p == "transport:canonical_rebind",
          "the accord's holders, counted at a strict majority of the holders of the bundle in force; never a substrate self-report", "CC 3.3.6.2"),
+        # CC 5.1: a Welcome is the committer's row, its sub the joiner; never a substrate self-report.
+        (lambda p, c: p == "mls:welcome",
+         "the committer of the standing Commit it follows, under its own key on the device; sub is the one joiner; never a substrate self-report", "CC 5.1"),
         # component-scoped: persist / edge dimensions are substrate-self-reports.
         (lambda p, c: c in ("persist", "transport-delivery"),
          "substrate-self-report", "CC 3.4.3"),
