@@ -132,11 +132,11 @@ informative:
     target: https://github.com/CIRISAI/CIRISAgent/blob/84c9c80/ciris_adapters/ciris_accord_metrics/egress_schema.py
     annotation: "A development branch, not a release: the candidate for CIRISAgent release 2.25. To be re-pointed at the CIRISAgent 2.25 release tag when that tag exists; no such tag exists yet."
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 23756aa"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 56c3b39"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/23756aa/release/calibration/crc-v1e/README.md
+    target: https://github.com/CIRISAI/RATCHET/blob/56c3b39/release/calibration/crc-v1e/README.md
     annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 2.25 release tag exists. The file's own title names agent 3.0; its section 1 states that release 2.25 and agent 3.0 carry the same trace format."
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
@@ -1287,9 +1287,9 @@ Each shard's member is present when that shard answered:
   manifest {{I-D.moore-scitt-ciris-trace-context}} is taken, with the
   algorithm `manifest_digest_alg` names (an entry of the Named
   Information Hash Algorithm Registry {{RFC6920}}; `sha-256`), over
-  the JSON canonicalization {{RFC8785}} of the manifest with every
-  `authn.subject_id` and `authn.subject_id_form` removed, so that it
-  is the same at `detailed` and `full_traces`.
+  the JSON canonicalization {{RFC8785}} of the manifest with its
+  `subject_id_form` and every segment's `authn.subject_id` removed,
+  so that it is the same at `detailed` and `full_traces`.
   `call_manifest_digests` has one entry per call of the thought in
   the order they were sent, retries included, the digest or `null`
   for a call that has no manifest, and
