@@ -30,6 +30,32 @@ property TLC must report violated (a planted break or a witness).
 TLC 1.7.4. The full run takes several hours on a small machine; the cited rows are the ones the
 continuous build runs.
 
+## The transition plan
+
+[`transitions.tsv`](transitions.tsv) holds one row for each cryptographic operation the design uses:
+signatures, key exchanges, digests, keyed digests, AEADs, key derivations, commitments and trees, and the
+outside standards the mesh carries as evidence. Each row states the algorithm today, where the wire names
+it, which component owns it, the handle by which a later bundle or edition moves it, what a move strands
+and what re-anchors it, what a break gives and for how long, the model and property here that check the
+move (or `none`), the sections of the Parts that state it, the reason the text gives for an exception, and
+one action:
+
+- `move_now`: a classical-only signature, put under the composite before the mesh rolls. The row lists the
+  candidate ways to move it with their costs, and chooses none.
+- `planned`: the move is workable by the row's handle and is not built.
+- `external`: another party fixes the algorithm; the mesh reads it as evidence inside a composite-signed row.
+- `gap`: no handle short of a new edition exists, so a move needs a redesign first.
+
+`tools/check_pqc_transitions.py` reads the table and fails on an empty cell, a value outside a column's
+vocabulary, a `model` cell whose file is absent here or whose property that file does not define, a `text`
+cell or quote that cites a section the Parts do not head, and an exception quote that does not stand in the
+section it cites. It also holds the plan's own rules: only a classical-only signature is `move_now`, and
+it lists its candidates; a classical-only signature is `move_now` or `external`; a row whose handle is
+`none` or `new_edition` is a `gap` or `external`. A cell no source states reads `unknown`, and the
+checker counts those cells.
+
+    python3 tools/check_pqc_transitions.py
+
 ## Bounds
 
 Three to five serve seats, Q a strict majority, one or two lying seats, up to two withholding seats;
