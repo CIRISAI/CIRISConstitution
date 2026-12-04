@@ -2044,7 +2044,7 @@ In time:
 Count: `none`
 
 Guard:
-- attest: `one consent:state:granted@named[id=ref:cites,subject=attested,val:scope=analyze:capacity] else void` (CC 3.4.5)
+- attest: `one consent:state:granted@named[id=ref:cites,subject=attested,val:scope covers analyze:capacity] else void` (CC 3.4.5)
 
 Fold:
 - `by=advisory` (CC 3.1.8)
@@ -2064,7 +2064,7 @@ Body: `consent_basis`, `distinct_requesters` (text only), `distinct_requesters_f
 Count: `none`
 
 Guard:
-- attest: `one consent:state:granted@admitted[id=ref:cites,subject=attested,val:scope=analyze] else withhold` (CC 3.1.4)
+- attest: `one consent:state:granted@admitted[id=ref:cites,subject=attested,val:scope covers analyze:capacity] else withhold` (CC 3.1.4)
 
 Fold:
 - `by=advisory` (CC 3.1.8)
@@ -2083,7 +2083,7 @@ Body: `advertiser_key_id` (text only), `consent_basis`, `epoch` (text only), `fe
 Count: `none`
 
 Guard:
-- attest: `one consent:state:granted@named[id=ref:cites,subject=attested,val:scope=analyze:capacity] else void` (CC 3.4.5)
+- attest: `one consent:state:granted@named[id=ref:cites,subject=attested,val:scope covers analyze:capacity] else void` (CC 3.4.5)
 
 Fold:
 - `by=advisory` (CC 3.1.8)
@@ -3202,7 +3202,7 @@ Body: `author`, `dimension`, `cohort`, `cohort_key_id`, `cohort_scope`, `communi
 Count: `none`
 
 Guard:
-- attest: `all consent:state:granted@named[id=ref:consent_basis] else void` (CC 3.1.9.4)
+- attest: `all consent:state:granted@named[id=ref:cites] else void` (CC 3.1.9.4)
 
 Body: `trace_level`, `occurrence_key_ids`, `window_from`, `window_to`, `channel_classes`, `consent_basis`, `evidence_refs`, `window`
 
