@@ -1,29 +1,35 @@
 #!/usr/bin/env python3
 """The plan for every move to post-quantum cryptography: one row per cryptographic operation (CC 2.6.1.13).
 
-formal/suite_churn/transitions.tsv holds one row for each distinct cryptographic operation the design uses:
-what it is, the algorithm it runs today, where the wire names that algorithm, who owns it, the handle by
-which a later edition moves it, what a move strands and what re-anchors it, what a break gives and for how
-long, the model and property that check the move or `none`, the sections that state it, the reason the text
-gives for an exception, and the action: `move_now`, `planned`, `external` or `gap`. A `move_now` row lists
-the candidate ways to move it, with their costs, and chooses none.
+formal/suite_churn/transitions.tsv holds one row for each distinct cryptographic operation the design uses.
+Each row answers two questions in its own cells: how the operation would move (`handle`, with what a move
+strands in `stranded`), and why its present state is defensible until it does (`defence`: what a break gives,
+to whom, for how long, and what bounds it). It also states the algorithm today, where the wire names it, who
+owns it, whether the handle is the suites reading (`depends_on`), the model and property that check the move,
+the sections that state it, the reason the text gives for an exception, and the action: `move_scheduled`,
+`move_now`, `planned`, `contained`, `external`, `remove` or `gap`. A `move_now` row lists the candidate ways
+to move it, with their costs, and chooses none.
 
 The check fails on
 
   1. a header that is not the table's, a repeated or malformed id, or a row of the wrong width;
-  2. an empty required cell (`unknown` is a value: it is counted and printed, never silently passed);
-  3. a value outside the column's vocabulary (kind, pq_status, wire_name, owner, handle, horizon, action;
-     wire_name and owner may join several values with `+`);
+  2. an empty cell (`unknown` is a value: it is counted and printed, never silently passed);
+  3. a value outside a column's vocabulary (wire_name and owner may join several values with `+`);
   4. a `model` cell naming a file under formal/suite_churn that does not exist, or a property that file
-     does not define;
-  5. a `text` cell, or the section of an exception's quote, citing a section that is no heading of the Parts;
+     does not define (`pending:kernel` and `none` are values);
+  5. a `text` cell, or the section of an exception's quote, citing a section that is no heading of the Parts
+     (`pending:<section>` cites a section whose sentence is not yet merged; `pending` alone, one whose
+     section is not yet known);
   6. an exception quote that does not stand in the section it cites (fragments joined by ` … ` stand in
      order; emphasis and code marks are ignored);
   7. a rule of the plan broken by a row:
      - a `move_now` row is a classical-only signature and lists its candidates; any other row lists none;
-     - a classical-only signature is `move_now` or `external`: the steward's direction leaves no other;
-     - a row whose handle is `none` or `new_edition` is a `gap` or `external`, and a `gap` row has one of
-       those handles.
+     - a classical-only signature is move_scheduled, move_now, contained, external or remove;
+     - a `contained` row is a classical-only signature that lives a session;
+     - a row with no handle is a `gap` or `external`; a `gap` row has no handle, and its stranded cell
+       gives the one sentence of text that would close it;
+     - `depends_on` is `suites_reading` exactly where the handle is `suite_in_bundle`;
+     - no cell but a quote asks for something to be built (`must`, `unbuilt`).
 
   python3 tools/check_pqc_transitions.py
 """
@@ -35,8 +41,8 @@ TABLE = os.path.join(ROOT, "formal", "suite_churn", "transitions.tsv")
 MODELS = os.path.join(ROOT, "formal", "suite_churn")
 PARTS = sorted(glob.glob(os.path.join(ROOT, "constitution", "part_*.md")))
 
-HEADER = ["id", "operation", "kind", "algorithm", "pq_status", "wire_name", "owner", "handle", "stranded",
-          "break_gives", "horizon", "model", "text", "exception", "action", "candidates", "source"]
+HEADER = ["id", "operation", "kind", "algorithm", "pq_status", "wire_name", "owner", "handle", "depends_on", "stranded",
+          "break_gives", "horizon", "defence", "model", "text", "exception", "action", "candidates", "source"]
 VOCAB = {
     "kind": {"signature", "key_exchange", "digest", "keyed_digest", "aead", "kdf", "commitment", "tree", "external"},
     "pq_status": {"composite", "hybrid_kem", "classical_only", "symmetric", "hash_only", "external"},
@@ -45,12 +51,15 @@ VOCAB = {
     "handle": {"suite_in_bundle", "family_version", "label_or_version", "form_string", "ephemeral",
                "new_edition", "none"},
     "horizon": {"session", "stored_secret", "identity", "history", "none"},
-    "action": {"move_now", "planned", "external", "gap"},
+    "action": {"move_scheduled", "move_now", "planned", "contained", "external", "remove", "gap"},
+    "depends_on": {"suites_reading", "-"},
 }
 JOINED = {"wire_name", "owner"}            # several values joined by `+`
 NO_UNKNOWN = {"id", "operation", "kind", "model", "exception", "action", "candidates", "source"}
 NO_CANDIDATES = "-"
 NONE_ON_RECORD = "none on record"
+CLOSES = "one sentence would close it"   # a gap's stranded cell carries the sentence of text that would close it
+CLASSICAL_SIG_ACTIONS = ("move_scheduled", "move_now", "contained", "external", "remove")
 
 
 def norm(s):
@@ -75,7 +84,7 @@ def sections():
 
 
 def model_ok(cell, errs, rid):
-    if cell == "none":
+    if cell in ("none", "pending:kernel"):
         return
     for ref in cell.split():
         path, _, prop = ref.partition(":")
@@ -147,6 +156,9 @@ def main():
         model_ok(r["model"], errs, rid)
         if r["text"] not in ("none", "unknown"):
             for s in r["text"].split():
+                if s == "pending":
+                    continue
+                s = s[len("pending:"):] if s.startswith("pending:") else s
                 if s not in secs:
                     errs.append(f"{rid}: text cites {s}, which is no heading of the Parts")
         quote_ok(r["exception"], secs, errs, rid)
@@ -158,12 +170,19 @@ def main():
                 errs.append(f"{rid}: a move_now row lists its candidates")
         elif cand != NO_CANDIDATES:
             errs.append(f"{rid}: only a move_now row lists candidates ({act})")
-        if r["kind"] == "signature" and r["pq_status"] == "classical_only" and act not in ("move_now", "external"):
-            errs.append(f"{rid}: a classical-only signature is move_now or external, not {act}")
-        if r["handle"] in ("none", "new_edition") and act not in ("gap", "external"):
-            errs.append(f"{rid}: handle {r['handle']} leaves only gap or external, not {act}")
-        if act == "gap" and r["handle"] not in ("none", "new_edition"):
-            errs.append(f"{rid}: a gap row has no handle short of an edition, not {r['handle']}")
+        if r["kind"] == "signature" and r["pq_status"] == "classical_only" and act not in CLASSICAL_SIG_ACTIONS:
+            errs.append(f"{rid}: a classical-only signature is {' or '.join(CLASSICAL_SIG_ACTIONS)}, not {act}")
+        if act == "contained" and (r["kind"], r["pq_status"], r["horizon"]) != ("signature", "classical_only", "session"):
+            errs.append(f"{rid}: contained is for a classical-only signature that lives a session")
+        if r["handle"] == "none" and act not in ("gap", "external"):
+            errs.append(f"{rid}: with no handle a row is gap or external, not {act}")
+        if act == "gap" and (r["handle"] != "none" or CLOSES not in r["stranded"]):
+            errs.append(f"{rid}: a gap row has no handle and its stranded cell gives the sentence that would close it")
+        if (r["handle"] == "suite_in_bundle") != (r["depends_on"] == "suites_reading"):
+            errs.append(f"{rid}: depends_on is suites_reading exactly where the handle is suite_in_bundle")
+        for col in HEADER:
+            if col != "exception" and re.search(r"\b(must|MUST|unbuilt)\b", r[col]):
+                errs.append(f"{rid}: {col} asks for something to be built; say what the move would take")
         recs.append(r)
     if errs:
         print("pqc transitions: FAIL")
@@ -171,10 +190,10 @@ def main():
             print("  " + e)
         return 1
     acts = Counter(r["action"] for r in recs)
-    unmodelled = sum(1 for r in recs if r["model"] == "none" and r["action"] in ("move_now", "planned"))
+    later = [r["id"] for r in recs if r["model"] == "none" and r["action"] in ("move_scheduled", "move_now", "planned")]
     print(f"pqc transitions: {len(recs)} operations; "
-          + ", ".join(f"{a} {acts[a]}" for a in ("move_now", "planned", "external", "gap"))
-          + f"; {unmodelled} moves of ours with no model; "
+          + ", ".join(f"{a} {acts[a]}" for a in ("move_scheduled", "move_now", "planned", "contained", "external", "remove", "gap"))
+          + f"; {len(later)} moves a later model lane would check ({' '.join(later)}); "
           + (f"{sum(unknown.values())} cells unknown ({', '.join(f'{c} {k}' for c, k in sorted(unknown.items()))})"
              if unknown else "no cell unknown"))
     return 0

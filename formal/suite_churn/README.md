@@ -34,27 +34,57 @@ continuous build runs.
 
 [`transitions.tsv`](transitions.tsv) holds one row for each cryptographic operation the design uses:
 signatures, key exchanges, digests, keyed digests, AEADs, key derivations, commitments and trees, and the
-outside standards the mesh carries as evidence. Each row states the algorithm today, where the wire names
-it, which component owns it, the handle by which a later bundle or edition moves it, what a move strands
-and what re-anchors it, what a break gives and for how long, the model and property here that check the
-move (or `none`), the sections of the Parts that state it, the reason the text gives for an exception, and
-one action:
+outside standards the mesh carries as evidence. The plan's bar is that each move is workable and each present
+state defensible; nothing in it is built. So every row answers two questions in its own cells: how the
+operation would move (the handle, and what a move strands and what re-anchors it), and why its present state
+is defensible until it does (the defence: what a break gives, to whom, for how long, and what bounds it).
+Each row also states the algorithm today, where the wire names it, which component owns it, whether its
+handle is the suites reading, the model and property here that check the move, the sections of the Parts
+that state it, the reason the text gives for an exception, and one action:
 
-- `move_now`: a classical-only signature, put under the composite before the mesh rolls. The row lists the
-  candidate ways to move it with their costs, and chooses none.
-- `planned`: the move is workable by the row's handle and is not built.
+- `move_scheduled`: a move with a design, a model and a scripted sequence ending at a stated stop.
+- `move_now`: a classical-only signature to be put under the composite before the mesh rolls. The row lists
+  the candidate ways to move it with their costs, and chooses none.
+- `planned`: the move is workable by the row's handle.
+- `contained`: a classical-only signature accepted live only, which carries nothing into the record.
 - `external`: another party fixes the algorithm; the mesh reads it as evidence inside a composite-signed row.
-- `gap`: no handle short of a new edition exists, so a move needs a redesign first.
+- `remove`: the operation leaves the text.
+- `gap`: the sources give no route; the row's stranded cell gives the one sentence of text that would close it.
+
+The suites reading is the handle of every row whose `depends_on` is `suites_reading`: an accessor on the
+bundle, the suites in force as those of the newest bundle every head descends from (a tip alone adds or
+retires nothing), a door predicate over kind and algorithm, and a recovery comparison.
 
 `tools/check_pqc_transitions.py` reads the table and fails on an empty cell, a value outside a column's
 vocabulary, a `model` cell whose file is absent here or whose property that file does not define, a `text`
 cell or quote that cites a section the Parts do not head, and an exception quote that does not stand in the
-section it cites. It also holds the plan's own rules: only a classical-only signature is `move_now`, and
-it lists its candidates; a classical-only signature is `move_now` or `external`; a row whose handle is
-`none` or `new_edition` is a `gap` or `external`. A cell no source states reads `unknown`, and the
-checker counts those cells.
+section it cites. A text cell marks `pending` a sentence not yet merged, and a model cell `pending:kernel` a
+model the kernel holds. The checker also holds the plan's own rules: a classical-only signature is
+scheduled, moved now, contained, external or removed; only a `move_now` row lists candidates; a row with no
+handle is a `gap` or `external`, and a `gap` carries the sentence that would close it; and no cell but a
+quote asks for anything to be built. A cell no source states reads `unknown`, and the checker counts those
+cells.
 
     python3 tools/check_pqc_transitions.py
+
+### State of the plan
+
+The table holds 78 operations: 2 scheduled moves (the MLS move to a second suite whose leaf signature is the
+composite, reached by a successor group and ending at its stop; and the trace seal's move to the one
+composite), 1 move now (receipts from services the charter does not list, whose weight is the steward's
+open decision), 60 planned, 3 contained (the media chunk trailer, the backlog stamp, and MLS leaf
+signatures at the roll), 7 external, 1 removed (the outbound HTTP signature export) and 4 gaps. The gaps are
+the digests the text never defines (census, election, ledger, tombstone, detection and checkpoint digests),
+the witness-chain cover leaf, the device-join matching code, and the tomb and audit-trail seals. What a later
+model lane would check, beyond the models here: the signatures outside rows (receipts, the stream key
+binding, the substrate objects, the skill manifest, the trace seal, the hardware-token holder, the request
+proof); the key exchanges beyond the wrap and the link settle (binding confirmation, sealed envelope, Welcome,
+link frame seal, seed derivations, the MLS group schedule, the onion); the ids a digest move renames (key
+names, seat commitments, room, group and stream ids, link, pairing, recipient, call and fragment ids, the
+read-aloud fingerprint, the member tree); the trees (stream roots, the transparency log, Part 6); the store's
+re-keying; the digests moved by a form or format (disclosures, build manifest, FedCode, canonical subjects,
+trace digests, scope privacy); and the symmetric seals and derivations. The MLS move's model is the kernel's
+commit model.
 
 ## Bounds
 
