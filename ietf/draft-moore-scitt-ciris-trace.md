@@ -131,11 +131,11 @@ informative:
     target: https://github.com/CIRISAI/CIRISAgent/blob/1fd9cb5/ciris_adapters/ciris_accord_metrics/egress_schema.py
     annotation: "A development branch, not a release. To be re-pointed at the agent 3.0 release tag (string to be confirmed) when that tag exists."
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 162f8b6"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 4054abb"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/162f8b6/release/calibration/crc-v1e/README.md
+    target: https://github.com/CIRISAI/RATCHET/blob/4054abb/release/calibration/crc-v1e/README.md
     annotation: "Sections 1 and 5 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values."
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
