@@ -1191,7 +1191,7 @@ under a per-agent secret), with `subject_id_form` `hmac_sha256_16`.
 Where the secret is unavailable it gives no identifier, with
 `subject_id_form` `withheld` ({{manifest}}).  The secret is held by the agent and never disclosed in a trace.
 On the CIRISAgent development branch that emits trace format 4.0.0
-(`feat/m4-next-design` at commit 650ad94b0, not a release), the secret
+(`feat/m4-next-design` at commit d4147c059, not a release), the secret
 that blinds `requester_id` in `ACTION_RESULT`
 ({{I-D.moore-scitt-ciris-trace}}) is this same per-agent secret, the
 one under which `authn.subject_id` is given in the form
@@ -1322,7 +1322,7 @@ the rest of the trace.
 carries the attestation summary but names neither the policy nor the
 engine, so at `generic` the first two links cannot be checked from
 the trace alone.  In trace format 4.0.0 (the schema file at blob
-2dd92a75 on the development branch named in Implementation Status) a
+ed234a62 on the development branch named in Implementation Status) a
 `generic` trace carries the engine version and, for each thought, the
 greatest `policy_version` and the four `facts` of its calls'
 manifests as members of `ACTION_RESULT`, and its design is known by
@@ -1573,10 +1573,10 @@ Note to the RFC Editor: please remove this section before publication.
 
 - **Agent 3.0 at release.**  The statements about agent 3.0 are read
   from the CIRISAgent development branch `feat/m4-next-design` at
-  commit 650ad94b0, which is not a release: the policy file and its
+  commit d4147c059, which is not a release: the policy file and its
   digest in Implementation Status (last changed at commit 8da16ef12),
   the secret that blinds `requester_id` ({{carrying}}), and the trace
-  schema file at blob 2dd92a75 ({{establish}}).  They are to be
+  schema file at blob ed234a62 ({{establish}}).  They are to be
   re-pointed at the CIRISAgent agent 3.0 release tag (tag string not
   yet assigned) when it exists, and checked again against the files
   at that tag.
@@ -1634,7 +1634,7 @@ CIRISAgent:
 
 CIRISAgent, agent 3.0 (tag string not yet assigned):
 : Not released.  The CIRISAgent development branch `feat/m4-next-design`
-  at commit 650ad94b0, which numbers itself 2.25.0, carries the policy
+  at commit d4147c059, which numbers itself 2.25.0, carries the policy
   file at version 4 (SHA-256
   ae2242252e36313cd614e427177a85a1d30ee54c4b866254044c6e8db917739f,
   last changed at commit 8da16ef12).  Its decision runs two evaluators
