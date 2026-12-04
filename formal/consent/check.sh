@@ -138,9 +138,10 @@ for w in Wit_OldHeadAfterTransfer Wit_CaptureHoldingB2 Wit_FoldEndsOnArrival Wit
   witness Consent_head_ends.cfg $w
 done
 for w in Wit_ExpiredEmitted Wit_DecayComplete Wit_DecayOnExpiry Wit_ScoreAfterRevocation Wit_ScoreOnConcurrentGrants \
-         Wit_PersonAnswersWithOtherKey Wit_EvictedKeyRevocationBlocks Wit_UnresolvedKeyLifts Wit_WithdrawnRevocationStillBlocks; do
+         Wit_PersonAnswersWithOtherKey Wit_EvictedKeyRevocationBlocks Wit_WithdrawnRevocationStillBlocks; do
   witness Consent_ruled_st.cfg $w
 done
+witness Consent_st_three.cfg Wit_UnresolvedKeyLifts
 
 echo "fail=$fail"
 exit $fail

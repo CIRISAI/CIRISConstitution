@@ -341,8 +341,9 @@ SignSt == /\ "st" \in Planes
                           v \in {[sc |-> {}, vu |-> NoVU], [sc |-> {<<"analyze">>}, vu |-> NoVU],
                                  [sc |-> {<<"analyze">>}, vu |-> a + Life]} :
                           Offer(RowX("st", "grant", sg, a, v.sc, v.vu, 0, 0, "none", 0, "-", 0, pk))
-                    \/ \E sg \in {"a", "b"} : \E vh \in VoiceHeads(sg), fk \in GrantFks(sg) :
-                          Offer(RowX("st", "grant", sg, a, {<<"analyze">>}, NoVU, 0, 0, "none", vh, fk, 0, pk))
+               \/ \E sg \in {"a", "b"} : \E vh \in VoiceHeads(sg) \ (IF sg = "a" THEN {1} ELSE {}), fk \in GrantFks(sg) :
+                     \* P grants with b; a grants only where it speaks for no party (naming V2), to lift its own block
+                     Offer(RowX("st", "grant", sg, a, {<<"analyze">>}, NoVU, 0, 0, "none", vh, fk, 0, Len(rows)))
                \/ \E sg \in {"K", "a", "b", "stranger"} : \E vh \in VoiceHeads(sg) :
                      Offer(RowX("st", "revoke", sg, a, {}, NoVU, 0, 0, "none", vh, RevFk(sg), 0, 0))
                \/ \E i \in Ids :

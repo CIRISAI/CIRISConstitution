@@ -1,0 +1,14 @@
+config	must_give	result	distinct_states	note
+Consent_cases.cfg	closes	closes	5	every case of the kernel's consent table agrees with the model's fold
+Consent_head_form.cfg	closes	not run
+Consent_ruled_st.cfg	closes	not run		bound set to two rows; a three-row search with a wider row choice stopped unfinished at 12,127,268 distinct states, 3,603,428 on the queue
+Consent_replication.cfg	closes	not run
+Consent_head_counts.cfg	closes	not run
+Consent_head_ends.cfg	closes	not run
+Consent_counts_vs_3121.cfg	Inv_ReplacedBindingEndsGrant violated	not run
+Consent_ends_vs_331.cfg	Prop_TransferKeepsFold violated	not run
+Consent_waited_counted.cfg	Inv_CountedWithinW violated	not run
+Consent_waited_reach.cfg	Inv_LateRevocationWithinW_Waited violated	not run
+plant configurations (28, 30 runs)	each its named property violated	not run
+plants against Consent_cases.cfg (12)	Inv_KernelCases false	not run
+witnesses (38)	each reached	not run

@@ -137,20 +137,41 @@ reading, and neither is chosen here.
 Constants are the same in every configuration: instants `0..4`, `W = 1`, `TX = 2`, `valid_until` two
 instants after the grant, at most three admitted rows (none in `Consent_cases.cfg` and the `_form`
 configurations, which read no row), one node, one agent key `K`, one owner person with two roster
-keys and two roster heads, two owner-bindings. A grant's causal past is all held rows or none.
-`Consent_replication.cfg` runs two peers over two admitted rows. TLA+ tools 1.7.4.
+keys and two roster heads, two owner-bindings. A grant's causal past is all held rows or none; `P`'s
+grants by `b` name all held rows, and `a` grants only naming `V2`, to lift its own block.
+`Consent_replication.cfg` runs two peers over two admitted rows. `Consent_ruled_st.cfg` and the two
+liveness plants on `consent:state` run over two admitted rows; `Consent_st_three.cfg` is the
+three-row base of the one witness that needs a third row. TLA+ tools 1.7.4.
 
 `ConsentCases.tla` is written by `cases_from_kernel.py` from the kernel's consent fixture
 (`crates/ciris-kernel/tests/fixtures/consent_state.json`): 31 cases of one party's fold, 13 of the
 joint reading, 19 of the consent read and 10 of the scope rule. `Inv_KernelCases` folds each with the
 model's own `FoldOf` and `Read`, and three more scope cases of the model's own (`analyzed` among them).
 
-`bash formal/consent/check.sh` runs every line below and exits 0 when each gives the verdict stated.
+`bash formal/consent/check.sh` runs every configuration, plant and witness and exits 0 when each gives
+the verdict it must. `runs.tsv` records what has run. One configuration has run to the end:
+`Consent_cases.cfg` closes (every kernel case agrees; 5 distinct states, the check reads no row). No
+other configuration of this module has a recorded result. A search of `consent:state` over three
+admitted rows, with a wider row choice than the present one, did not finish: it had reached
+12,127,268 distinct states with 3,603,428 left on its queue. The present bound for
+`Consent_ruled_st.cfg` (two rows) is set from that. Until `check.sh` has run, the module states its
+properties and its plants and does not claim that any configuration but `Consent_cases.cfg` closes.
 
-RUNS_TABLE
+| Config | Mode, plane, `InForce` | Reading | Must give | Result |
+|---|---|---|---|---|
+| `Consent_cases.cfg` | `ruled`, no rows | the kernel's case table under the model's fold | closes | **closes**, 5 distinct states |
+| `Consent_head_form.cfg` | `ruled`, `ct`, no rows | the three checks of form over all 450 `ct` rows | closes | not run |
+| `Consent_ruled_st.cfg` | `ruled`, `st`, two rows | the per-party fold on `consent:state`; scope, expiry, decay; three temporal properties | closes | not run |
+| `Consent_replication.cfg` | `ruled`, `ct`, two peers, two rows | the replication grant and the send | closes | not run |
+| `Consent_head_counts.cfg` | `ruled`, `ct`, `counts` | the per-party capture reading, standing at the named head | closes | not run |
+| `Consent_head_ends.cfg` | `ruled`, `ct`, `ends` | the same, a grant at `B1` out once `B1`'s end is held | closes | not run |
+| `Consent_counts_vs_3121.cfg`, `Consent_ends_vs_331.cfg` | `ruled`, `ct` | each reading of the tension against the other's sentence | `Inv_ReplacedBindingEndsGrant`, `Prop_TransferKeepsFold` violated | not run |
+| `Consent_waited_counted.cfg`, `Consent_waited_reach.cfg` | `ruled`, `ct` | the ruled reading against a bound it does not give | `Inv_CountedWithinW`, `Inv_LateRevocationWithinW_Waited` violated | not run |
+| 28 plant configurations (30 runs) and 12 plant runs against the case table | see the property table | each planted break | its named property violated | not run |
+| 38 witness runs | see below | each scenario | reached | not run |
 
-**Witnesses.** The closing runs are not vacuous. Each scenario below is the negation of a `Wit_*`
-predicate in the module, and `check.sh` requires TLC to reach it.
+**Witnesses.** Each scenario below is the negation of a `Wit_*` predicate in the module, and
+`check.sh` requires TLC to reach it, so that a closing run is not vacuous.
 
 - Under `counts`: after `TX`, `o1` signs a grant at `B1` and a capture rests on it
   (`Wit_OldHeadAfterTransfer`); a grant at `B1` is admitted by a receiver holding `B2`; a capture is
@@ -212,7 +233,7 @@ predicate in the module, and `check.sh` requires TLC to reach it.
 | `Inv_ReplicationNeedsDirectedGrant` | The node never sends to a peer without a live replication grant naming it. | 3.3.7 | `blind_send` |
 | `Inv_ReplicationGrantHasStanding` | No live replication grant is a stranger's. | 3.3.7 | `stranger_repl` |
 
-Every property that holds has a planted break that `check.sh` runs and that violates it. `TypeOK`
+Every property is paired with a planted break that `check.sh` runs and that must violate it. `TypeOK`
 has none. `scope_equality` and `scope_bare_prefix` (`analyze` covering `analyzer` or `analyzed`) are
 caught by the case table only: the behaviour has one need. `Prop_TransferMovesNoVerdict` and
 `Inv_SameVerdictOnceHeld` compare the same two verdicts, and one plant breaks both.
@@ -241,5 +262,5 @@ caught by the case table only: the behaviour has one need. `Prop_TransferMovesNo
 - **Several subjects, several nodes, and more than three rows** are not modelled.
 - **Replication is a sender's discipline.** A replication grant is no row here and names no head.
 
-Run: `bash formal/consent/check.sh` (with `TLA_JAR` naming `tla2tools.jar`). RUN_COST `--quick` leaves
-out the two large closing runs.
+Run: `bash formal/consent/check.sh` (with `TLA_JAR` naming `tla2tools.jar`). `--quick` leaves out the
+two large closing runs.
