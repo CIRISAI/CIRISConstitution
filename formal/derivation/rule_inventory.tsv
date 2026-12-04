@@ -155,7 +155,7 @@ p1	438	1.15.6	foundation	amendment	none		MUST	restates	1.14.5	Any change to core
 p2	15	2.1	kernel	row_shape	body	*	is	states		attesting_key_id is the attester's registered federation key id; every row carries it	table
 p2	16	2.1	kernel	row_shape	body	*	is	states		attested_key_id is the subject's registered federation key id; every row carries it	table
 p2	17	2.1	kernel	row_shape	body	*	MUST	states	3.1	dimension is required; substrate treats it as text; consumers parse it against the 3.1 namespace map	table
-p2	18	2.1	kernel	row_shape	body	*	MUST	states	3.1	score is required, a scalar in [-1,+1]; sign is polarity, magnitude strength; the per-dimension table fixes each dimension's allowed polarity	table
+p2	18	2.1	kernel	row_shape	body	*	MUST	states	3.1	score is required save on an indeterminate result, which has none; a scalar in [-1,+1]; sign is polarity, magnitude strength; the per-dimension table fixes each dimension's allowed polarity	table
 p2	19	2.1	kernel	row_shape	body	*	MUST	states		confidence is required, in [0,1]: the attester's own confidence in the score	table
 p2	20	2.1	kernel	row_shape	body	*	is	states		context is optional free text; the substrate never parses it	table
 p2	21	2.1	family	row_shape	body	*	is	restates	3.1	evidence_refs is optional in general; some dimensions in 3.1 require it non-empty	table
@@ -2044,9 +2044,9 @@ p3	1885	3.4.5	family	audience	replication	capacity	is	states	3.1.8.1,2.3.2,5.3.2
 p3	1885	3.4.5	family	content_ingestion	body	capacity	is	restates	3.1.8.1	capacity:composite (min over the five factors) is a normative capacity:* emission filed as a row	
 p3	1885	3.4.5	kernel	row_shape	body	*	MUST	restates	2.1	score and confidence are REQUIRED envelope members	
 p3	1885	3.4.5	family	owner_binding	evidence_screen	capacity	MUST	restates	3.2	A steward-binding is mandatory for every scored agent	
-p3	1887	3.4.5	family	consent_fold	evidence_screen	capacity	MUST_NOT	states		A subject that declines analysis cannot be scored; its capacity:composite is undefined and MUST NOT be emitted; every gate requiring a capacity verdict fails closed for that subject	
-p3	1887	3.4.5	family	consent_fold	none	capacity,consent	MAY	states		A service MAY decline a function objectively indispensable to a capacity:* score to a party withholding consent:scope:analyze, and MUST identify per gated function the score it cannot be delivered without	
-p3	1887	3.4.5	family	consent_fold	none	capacity,consent	MUST_NOT	states		A service MUST NOT condition admission to unrelated functions on the consent:scope:analyze grant; bundling the grant across functions voids it	
+p3	1887	3.4.5	family	consent_fold	evidence_screen	capacity	MUST_NOT	states		A subject that declines analysis cannot be scored; its capacity:composite is undefined and MUST NOT be emitted	
+p3	1887	3.4.5	family	consent_fold	none	capacity,consent	is	states		No gate requires a capacity verdict, so no function is indispensable to a capacity:* score	
+p3	1887	3.4.5	family	consent_fold	none	capacity,consent	MUST_NOT	states		A service MUST NOT condition any function on the consent:scope:analyze grant; bundling the grant into a function voids it	
 p3	1889	3.4.5	kernel	trace	none	scores,capacity	MUST_NOT	states	4.5.1.1	A consumer MUST NOT feed an automated loop selecting a party's next action any scores row about that party, any aggregate or verdict over such rows, or their thresholds	
 p3	1889	3.4.5	kernel	trace	none	scores	is	states		The composition-context rule is uniform: it names no identity_type and binds an operator's tuning pipeline exactly as an agent's context assembly	
 p3	1891	3.4.5	kernel	trace	none	trace	MUST	states	3.1.5	A consumer MUST tag every context item with (dimension, subject_key_ids) provenance and MUST show over trace:complete:v1 that no item violates the composition-context rule; an absent tag is non-conformance	

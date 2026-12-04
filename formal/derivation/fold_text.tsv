@@ -93,7 +93,7 @@ group:roster	reads=head+membership:{stage}&seat:human	CC 3.2	A substrate MUST NO
 consent:community_trust	key=attested_key_id,attesting_key_id	CC 3.3.1	**Each party's consent is its own**, and each party's rows are folded apart from every other party's.
 consent:replication:{version}	key=attesting_key_id,attested_key_id; pick=pair(consent:replication:{version}); result=bool	CC 3.3.7	Each direction is an independent unilateral grant. G→P and P→G are two separate `consent:replication` Contributions. A bilateral peering is ratified iff both are present.
 event:lifecycle:{state}	pick=max(asserted_at); by=reader	CC 3.3.8	with `withdraws` against the event Contribution), `completed` (post-event finalization), `superseded` (composes with `supersedes` for reschedule). Lifecycle state is consumer-side composition over the structural primitives +
-capacity:composite	absent=refuse	CC 3.4.5	A subject that declines analysis cannot be scored. Its `capacity:composite` is undefined and MUST NOT be emitted; and every gate that requires a capacity verdict
+capacity:composite	absent=refuse	CC 3.4.5	A subject that declines analysis cannot be scored. Its `capacity:composite` is undefined and MUST NOT be emitted.
 membership:{stage}	feeds=group:roster	CC 4.4.3.7	roster = fold(head, membership rows effective at now)
 membership:{stage}	feeds=group:roster	CC 4.4.3.21	roster = fold(head, membership rows effective at now)
 group:roster	order=min(key_id)	CC 4.4.3.8	- **member ordering** — the returned set is canonically ordered by `key_id` (lowercase-hex byte order) for any downstream hashing/iteration.

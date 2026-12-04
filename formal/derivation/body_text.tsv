@@ -28,6 +28,8 @@ audio:*	duration	unstated	unstated	no	CC 3.3.13	Source struct carries codec, dur
 audio:*	transcript	unstated	optional	no	CC 3.3.13	Source struct carries codec, duration, sample rate, optional `transcript`, AI-generation disclosure, license info.
 ballot:moderator	ranks	unstated	unstated	no	CC 4.5.13	Each person ranks **up to three**.
 capacity:composite	consent_basis	[* consent-basis]	optional	yes	CC 8.11.9	The grants a witness relied on.
+capacity:composite	distinct_requesters	uint	optional	no	CC 2.1	`distinct_requesters`, `distinct_requesters_floor`
+capacity:composite	distinct_requesters_floor	uint	optional	no	CC 2.1	`distinct_requesters`, `distinct_requesters_floor`
 capacity:composite	feature_dim	uint	optional	yes	CC 2.1	`sample_size`, `feature_dim`
 capacity:composite	feature_dim	uint	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
 capacity:composite	min_feature_dim	uint	optional	yes	CC 2.1	`sample_size_gate`, `target_n_eff`, `min_feature_dim`, `n_eff_floor`
@@ -37,6 +39,8 @@ capacity:composite	n_eff_floor	number	optional	yes	CC 8.11.9	Participation-ratio
 capacity:composite	n_eff_h	number	optional	yes	CC 2.1	Carried for audit, not gated.
 capacity:composite	n_eff_h	number	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
 capacity:composite	n_eff_pr	number	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
+capacity:composite	projection	tstr	optional	no	CC 2.1	The name of the feature row and reductions the scoring matrix was built under.
+capacity:composite	rows_excluded	uint	optional	no	CC 2.1	The subject's traces whose completion instant is in the window, minus `sample_size`
 capacity:composite	sample_size	uint	optional	yes	CC 2.1	`sample_size`, `feature_dim`
 capacity:composite	sample_size	uint	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
 capacity:composite	sample_size_gate	uint	optional	yes	CC 2.1	`sample_size_gate`, `target_n_eff`, `min_feature_dim`, `n_eff_floor`
@@ -45,6 +49,8 @@ capacity:composite	target_n_eff	number	optional	yes	CC 2.1	`sample_size_gate`, `
 capacity:composite	target_n_eff	number	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
 capacity:composite	window	uint	optional	yes	CC 2.1	The scoring or observation window, in rows.
 capacity:composite	window	uint	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
+capacity:composite	window_from	unstated	optional	no	CC 2.1	Start and end of the observation or scoring window, each an instant of [CC 2.6.2](#2.6.2).
+capacity:composite	window_to	unstated	optional	no	CC 2.1	Start and end of the observation or scoring window, each an instant of [CC 2.6.2](#2.6.2).
 capacity:relay_delivery	advertiser_key_id	key-id	unstated	no	CC 3.1.4	keyed to the relay's own `SignedRelayCapacity` claim `(advertiser_key_id, stream_id, epoch)`: the envelope `score` is the fulfilment ratio, never a verdict. Subject = the relay (`attested_key_id`),
 capacity:relay_delivery	consent_basis	[* consent-basis]	optional	yes	CC 8.11.9	The grants a witness relied on.
 capacity:relay_delivery	epoch	uint	unstated	no	CC 3.1.4	keyed to the relay's own `SignedRelayCapacity` claim `(advertiser_key_id, stream_id, epoch)`: the envelope `score` is the fulfilment ratio, never a verdict. Subject = the relay (`attested_key_id`),
@@ -67,6 +73,8 @@ capacity:relay_delivery	target_n_eff	number	optional	yes	CC 8.11.9	Participation
 capacity:relay_delivery	window	uint	optional	yes	CC 2.1	The scoring or observation window, in rows.
 capacity:relay_delivery	window	uint	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
 capacity:{factor}	consent_basis	[* consent-basis]	optional	yes	CC 8.11.9	The grants a witness relied on.
+capacity:{factor}	distinct_requesters	uint	optional	no	CC 2.1	`distinct_requesters`, `distinct_requesters_floor`
+capacity:{factor}	distinct_requesters_floor	uint	optional	no	CC 2.1	`distinct_requesters`, `distinct_requesters_floor`
 capacity:{factor}	feature_dim	uint	optional	yes	CC 2.1	`sample_size`, `feature_dim`
 capacity:{factor}	feature_dim	uint	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
 capacity:{factor}	min_feature_dim	uint	optional	yes	CC 2.1	`sample_size_gate`, `target_n_eff`, `min_feature_dim`, `n_eff_floor`
@@ -76,6 +84,8 @@ capacity:{factor}	n_eff_floor	number	optional	yes	CC 8.11.9	Participation-ratio 
 capacity:{factor}	n_eff_h	number	optional	yes	CC 2.1	Carried for audit, not gated.
 capacity:{factor}	n_eff_h	number	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
 capacity:{factor}	n_eff_pr	number	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
+capacity:{factor}	projection	tstr	optional	no	CC 2.1	The name of the feature row and reductions the scoring matrix was built under.
+capacity:{factor}	rows_excluded	uint	optional	no	CC 2.1	The subject's traces whose completion instant is in the window, minus `sample_size`
 capacity:{factor}	sample_size	uint	optional	yes	CC 2.1	`sample_size`, `feature_dim`
 capacity:{factor}	sample_size	uint	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
 capacity:{factor}	sample_size_gate	uint	optional	yes	CC 2.1	`sample_size_gate`, `target_n_eff`, `min_feature_dim`, `n_eff_floor`
@@ -84,6 +94,8 @@ capacity:{factor}	target_n_eff	number	optional	yes	CC 2.1	`sample_size_gate`, `t
 capacity:{factor}	target_n_eff	number	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
 capacity:{factor}	window	uint	optional	yes	CC 2.1	The scoring or observation window, in rows.
 capacity:{factor}	window	uint	optional	yes	CC 8.11.9	Participation-ratio effective sample size; gated.
+capacity:{factor}	window_from	unstated	optional	no	CC 2.1	Start and end of the observation or scoring window, each an instant of [CC 2.6.2](#2.6.2).
+capacity:{factor}	window_to	unstated	optional	no	CC 2.1	Start and end of the observation or scoring window, each an instant of [CC 2.6.2](#2.6.2).
 census:partial:{class}	aggregation_algorithm_id	unstated	unstated	yes	CC 6.1.9	The partial is the field-wise sum of the shares the aggregator accepted, the count of shares it summed, and a commitment over the accepted tokens.
 census:partial:{class}	mass_total	unstated	unstated	yes	CC 6.1.9	The partial is the field-wise sum of the shares the aggregator accepted, the count of shares it summed, and a commitment over the accepted tokens.
 census:partial:{class}	member_commitment_hex	unstated	unstated	yes	CC 6.1.9	The partial is the field-wise sum of the shares the aggregator accepted, the count of shares it summed, and a commitment over the accepted tokens.
@@ -302,6 +314,9 @@ takedown_notice:{basis}	legal_basis	unstated	unstated	no	CC 3.3.2	**The field sh
 takedown_notice:{basis}	legal_basis	unstated	unstated	no	CC 4.5.3	whose `legal_basis` falls in the **immediate-removal** category
 takedown_notice:{basis}	perceptual_hash	unstated	optional	no	CC 3.3.2	**The field shape is locked here.**
 takedown_notice:{basis}	subject_kind	"takedown_notice"	unstated	no	CC 3.1.1	**A takedown notice as a row** (shape and bases at [CC 3.3.2](#3.3.2)): the `scores` row whose envelope is the `takedown_notice` payload, `subject_kind: takedown_notice`, so that
+trace:{form}:{version}	benefit_exchanged	bool	required	no	CC 3.1.5	**Every trace names whom it served, blinded (normative).**
+trace:{form}:{version}	requester_id	tstr	optional	no	CC 3.1.5	**Every trace names whom it served, blinded (normative).**
+trace:{form}:{version}	requester_kind	"other" / "owner" / "none"	required	no	CC 3.1.5	**Every trace names whom it served, blinded (normative).**
 trace:{form}:{version}	run_kind	"production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock"	required	no	CC 3.1.5	**Every trace names its run, and its shape is pinned (normative).** A signed `trace:*` envelope carries **`run_kind`** in the signed bytes, closed vocabulary `production
 trust:{job}:{version}	pre_rotation_commitment	hex64 presence=optional leaf=trust:charter	unstated	yes	CC 8.11.9	Pre-rotation commitment on a charter.
 trust:{job}:{version}	recovery_commitments	unstated	unstated	yes	CC 4.2.6	That member is a map from each holder's identity reference to its commitment, one entry per holder.

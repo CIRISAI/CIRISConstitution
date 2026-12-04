@@ -513,7 +513,7 @@ need:{domain}:{kind}	lifecycle	fills	CC 3.1.9.3	(`supersedes` to revise, `withdr
 need:{domain}:{kind}	placement	agree	CC 3.1.9.3	Federation-scope open-call surface
 news:*	signer_rule	agree	CC 3.1.9	None is reserved: all are open-vocabulary content claims under ordinary [CC 4.4](part_4_composition_governance.md#4.4) consumer policy.
 objection:{state}	projection	agree	CC 3.1.9.2	`assent` counts +1 and `raised` counts −1.
-observation:access_assumption	body	agree	CC 2.1	Start and end of the observation window, each an instant of [CC 2.6.2](#2.6.2).
+observation:access_assumption	body	agree	CC 2.1	Start and end of the observation or scoring window, each an instant of [CC 2.6.2](#2.6.2).
 observation:access_assumption	body	agree	CC 2.1	`observation:access_assumption:v1`, REQUIRED
 observation:access_assumption	body	agree	CC 2.1	`window_from`, `window_to`
 observation:access_assumption	body	agree	CC 8.11.9	The trace level the observed agent's install emitted at.
