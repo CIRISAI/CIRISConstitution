@@ -265,6 +265,7 @@ These are settled. Each row names the gap, its terminal status, and the section 
 | Rows a revoked key signs and dates before its `revoked_after` ([CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1), [CC 2.6.7](part_2_the_grammar.md#2.6.7)) | **OPEN.** A row of a revoked key is valid where its signed instant precedes the bound, and that instant is the signer's own word. A row judged on a chain is bounded by `W`. A trace or a score on the base is not, so the key's holder signs one after the revocation, dates it before the bound, and it reads as valid. A key revocation MAY name in `trusted_through` the last rows of the key it holds good, and no sentence says what a reader does with them. The kernel gives the `revoked_after` reading no meaning beyond one node's own ([CC 2.7.9](part_2_the_grammar.md#2.7.9)). |
 | The promotion window of a subject's revocation ([CC 5.3.2.2](part_5_transport_substrate.md#5.3.2.2)) | **OPEN.** A subject's revocation MAY transit the local tier unsigned for the window, 24 hours by default, and the window is the operator's to set with no ceiling. The overdue event is emitted by the substrate that holds the revocation. So a substrate that drops it leaves the subject no signed row and the record no breach. |
 | Pacing beyond the bounded model ([CC 5.3.3.2](part_5_transport_substrate.md#5.3.3.2)) | **OPEN.** A bounded model checks the pacing rules under a queued uplink. No model covers a path change during a call, the transport's egress scheduler, multi-hop path discovery, shaping and onion on the wire, or a call of more than six members. |
+| A bound on a group's leaves ([CC 5.1](part_5_transport_substrate.md#5.1), [CC 2.6.1.6](part_2_the_grammar.md#2.6.1.6)) | **OPEN.** The text states no bound on a group's leaves. Under 0xF04D the member tree travels as a blob the Commit names by digest, not in the Welcome ([CC 5.1](part_5_transport_substrate.md#5.1)). So no Welcome bounds the size of such a group, and the text states no other bound. |
 | Fork attempts off one point ([CC 5.3.1](part_5_transport_substrate.md#5.3.1), [CC 3.2](part_3_the_namespace.md#3.2) T6) | **OPEN.** A fork attempt is recorded once for each lineage and fork point, and further attempts off that point are counted and not stored. Keys that met the count of a past head can file one fork off a point and show another to a reader at its first view. The fork that moved that reader is then in no other node's record. Keeping the digest of each distinct head off a point, up to a bound, would keep both the storage limit and the evidence. |
 | A leave sent again within an epoch ([CC 5.3.3.5](part_5_transport_substrate.md#5.3.3.5)) | **OPEN.** A stream binding carries its epoch and no counter or instant, and `end` with `final_seq` is the only signed leave. A publisher that backgrounds and resumes within one epoch has signed two bindings of that epoch. No sentence says which of the two governs. A member relay that sends the earlier one again can then silence that publisher for the rest of the epoch, under the publisher's own signature. A resume that mints a new stream id would close this with no signed byte moved. |
 | A second seat row of one room key, and two admissions at once ([CC 3.1.3.2](part_3_the_namespace.md#3.1.3.2)) | **OPEN.** The seat row of a room key carries a commitment to its person, and the text does not say what a second seat row of that room key does. One person who asks for two voices at the same time is seated twice. Every signer checks, the first seat has reached none of them, and both admissions seat. The model of the binding's carriage reproduces both. |
@@ -2732,7 +2733,7 @@ In time:
 - landing of `hold`: each node for itself, nothing signed (CC 3.3.4)
 - @community while `W` is open: binds nobody until it lands (CC 3.3.4)
 
-Body: `group_kind`, `group`, `name`, `version`, `members`, `founded_at`, `nonce`, `consensus_protocol`, `consensus_protocol_entrenched`, `cohort_subkind`, `cohort_subkind_payload`, `membership`, `dissolved_at`, `policy`, `duty_holders`, `transparency_services`, `receipt_quorum`, `refs`, `asserted_at`
+Body: `group_kind`, `group`, `name`, `version`, `members`, `founded_at`, `nonce`, `consensus_protocol`, `consensus_protocol_entrenched`, `cohort_subkind`, `cohort_subkind_payload`, `membership`, `dissolved_at`, `policy`, `duty_holders`, `transparency_services`, `receipt_quorum`, `mls`, `refs`, `asserted_at`
 
 **`hardware_custody:{platform}`** — Circumstances, thing
 
@@ -3102,7 +3103,7 @@ In time:
 
 Count: `none` (CC 5.1)
 
-Body: `author`, `dimension`, `message`, `group`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `message`, `mls`, `call`, `evidence_refs`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`mls:key_package`** — Identity, thing
 
@@ -3112,7 +3113,7 @@ Body: `author`, `dimension`, `message`, `group`, `cohort_scope`, `community_id`,
 
 Count: `none` (CC 5.1)
 
-Body: `author`, `dimension`, `message`, `kem_xwing_pubkey`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `message`, `suite`, `kem_xwing_pubkey`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`mls:leaf_vouch`** — Identity, thing
 
@@ -3129,7 +3130,7 @@ Body: `author`, `dimension`, `suite`, `leaves`, `cohort_scope`, `community_id`, 
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
-| attest | self | selfAct | false | true (always) | none |
+| attest | member | selfAct | false | true (always) | none |
 
 Count: `none` (CC 5.1)
 

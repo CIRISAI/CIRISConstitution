@@ -27,6 +27,7 @@ group-roster = {
   ? "duty_holders": { + tstr => [+ identity-ref] }, ; A duty name (moderate, or one the record declares in policy.duties) to the set of members who hold it at founding. Each is a listed member who signed the record. On the first version of a community only: later seats move by conferral, withdrawal, resignation and election. (on a community's founding record that names who holds its duties)
   ? "transparency_services": [2* identity-ref], ; The transparency services the room names: a set of at least two identity references, each resolved through its own key record. One of the two members without the other is refused, transparency_members_partial. (where a community names the services its accountable streams register with)
   ? "receipt_quorum": uint .ge 2,           ; How many of the named services must register a head: exactly ⌊n/2⌋+1 of the n named. Any other value is refused, receipt_quorum_mismatch. (where transparency_services is present, and never without it)
+  "mls": mls-state,                         ; The room's MLS group: its generation and suite, on the first version and every later one. A membership row counted over a head carries none.
   ? "refs": refs,                           ; The predecessor version in refs.head. charter_digest names nothing in this form: no row carries a charter, and a root's charter is its bundle's charter member. (on every version after the first)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -37,6 +38,12 @@ roster-member = {
   "key": identity-ref,                      ; The member's identity, never an occurrence.
   "joined_at": ms-time,                     ; POSIX milliseconds.
   ? "role": tstr,                           ; founder or member; absent, never null. (where the record gives the member a role)
+}
+
+; The MLS group a room's roster version states, and a Commit states (CC 5.1): its generation and suite, a closed map.
+mls-state = {
+  "gen": uint,                              ; The MLS group's generation, 0 at a room's first version. A higher gen is the successor group.
+  "suite": 77 / 61517,                      ; The MLS ciphersuite of the group: 77 (0x004D) or 61517 (0xF04D), and no other value.
 }
 
 ; A geographic community's constraint (CC 3.2): its H3 cell, at any resolution of 0 to 15, equal to the one decoded from the cell.
@@ -269,7 +276,7 @@ delivery-ack = {
 leaf-vouch = {
   "author": identity-ref,                   ; The member whose leaf it is: a person, an agent, or in a private room a voice. The member's device key signs, and author, iss and sub are the member.
   "dimension": tstr,                        ; mls:leaf_vouch:v1; the row's type is scores.
-  "suite": 77,                              ; The MLS ciphersuite the vouched leaf signs under: the constant 0x004D, as an unsigned integer.
+  "suite": 77 / 61517,                      ; The MLS ciphersuite the vouched leaf signs under, as an unsigned integer: 77 (0x004D) or 61517 (0xF04D), and no other value.
   "leaves": [1*1 redacted-element] / [8*8 redacted-element] / [32*32 redacted-element], ; One blinded element for each room vouched for, padded with random digests to exactly 1, 8 or 32: a sequence. Each discloses as a leaf-vouch-entry.
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a row of one entry at its room's scope, and a joiner's as its acceptance and KeyPackage are placed. A row that vouches for several rooms is placed at self.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
@@ -286,6 +293,7 @@ mls-key-package = {
   "author": identity-ref,                   ; The member whose leaf it is, under its device key: author, iss and sub are the member.
   "dimension": tstr,                        ; mls:key_package:v1; the row's type is scores.
   "message": bstr,                          ; The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind. A last-resort KeyPackage carries RFC 9420's own last_resort extension inside it.
+  "suite": 77 / 61517,                      ; The MLS ciphersuite of the KeyPackage, as an unsigned integer: 77 (0x004D) or 61517 (0xF04D), and no other value. It equals the suite inside message.
   ? "kem_xwing_pubkey": bstr .size 1216,    ; The device's static X-Wing public key, from its own seed. The Welcome that spends this KeyPackage is sealed to it. (on a joiner's row outside a private room)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
@@ -295,16 +303,18 @@ mls-key-package = {
   * tstr => ceg-value,
 }
 
-; mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It names the roster head it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends under the also role cites.
+; mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends under the also role cites.
 mls-commit = {
   "author": identity-ref,                   ; The one member whose device commits; the row is never counted.
   "dimension": tstr,                        ; mls:commit:v1; the row's type is scores.
   "message": bstr,                          ; The serialized Commit: a sealed member, never blind.
-  ? "group": bstr .size 32,                 ; The MLS group id of the group the Commit is of: equal to the id inside the message and to its derivation (CC 2.6.1.11). Absent, the Commit is read as the chat group's. A mismatch is refused edition2_payload_invalid. (where the row names its group)
+  "mls": mls-state,                         ; The generation and suite of the MLS group the Commit is of. The Commit stands only where this equals the mls of the roster version its refs.head names. The group id is derived from the room and gen (CC 2.6.1.11).
+  ? "call": bstr .size 32,                  ; The call's id of CC 2.6.1.11, the 32 bytes its host mints. Absent, the Commit is of the room's chat group. The group id is derived from the room, call and gen. (iff the Commit is of a call group)
+  ? "evidence_refs": [hash-digest],         ; Exactly the tree blob's digest: the serialized ratchet tree after the Commit is applied. At most one entry, and only under suite 61517; a second entry, or any entry under suite 77, is refused at admission. (where a second-suite Commit names its tree)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the room's scope.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The roster head it realises, under head; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev; each KeyPackage it spends, under the also role cites.
+  "refs": refs,                             ; The roster version it realises, under head, the room's version for a call group too; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev, each of the same gen and call; each KeyPackage it spends, under the also role cites.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }

@@ -518,15 +518,19 @@ def leaf_and_group_samples():
             ("an entry with a leaf key of 31 bytes", cde([bytes(31), gref(5), 77])),
             ("an entry naming its room by a key id", cde([bytes(32), "A1", 77])),
             ("an entry under another suite", cde([bytes(32), gref(5), 1])),
+            ("an entry with a leaf key of 1983 bytes", cde([bytes(1983), gref(5), 61517])),
             ("an entry that names an epoch", cde(entry + [3]))]), "entry of a leaf vouch"),
-        ("mls-group-id-input", (cde(["CEG-mls-group/2", gref(5)]), [
-            ("a chat group id under the call label", cde(["CEG-mls-call-group/2", gref(5)])),
-            ("a chat group id over a room string", cde(["CEG-mls-group/2", "chat:room:v1:abc"]))]), "chat group id input"),
-        ("mls-call-group-id-input", (cde(["CEG-mls-call-group/2", gref(5), bytes(32)]), [
-            ("a call group id with no call", cde(["CEG-mls-call-group/2", gref(5)])),
-            ("a call id of 31 bytes", cde(["CEG-mls-call-group/2", gref(5), bytes(31)])),
-            ("a call id as its hex text", cde(["CEG-mls-call-group/2", gref(5), "00" * 32])),
-            ("a call group id under the chat label", cde(["CEG-mls-group/2", gref(5), bytes(32)]))]), "call group id input"),
+        ("mls-group-id-input", (cde(["CEG-mls-group/3", gref(5), 0]), [
+            ("a chat group id under the call label", cde(["CEG-mls-call-group/3", gref(5), 0])),
+            ("a chat group id with no generation", cde(["CEG-mls-group/3", gref(5)])),
+            ("a chat group id under the earlier label", cde(["CEG-mls-group/2", gref(5)])),
+            ("a chat group id over a room string", cde(["CEG-mls-group/3", "chat:room:v1:abc", 0]))]), "chat group id input"),
+        ("mls-call-group-id-input", (cde(["CEG-mls-call-group/3", gref(5), bytes(32), 1]), [
+            ("a call group id with no call", cde(["CEG-mls-call-group/3", gref(5), 1])),
+            ("a call group id with no generation", cde(["CEG-mls-call-group/3", gref(5), bytes(32)])),
+            ("a call id of 31 bytes", cde(["CEG-mls-call-group/3", gref(5), bytes(31), 1])),
+            ("a call id as its hex text", cde(["CEG-mls-call-group/3", gref(5), "00" * 32, 1])),
+            ("a call group id under the chat label", cde(["CEG-mls-group/3", gref(5), bytes(32), 1]))]), "call group id input"),
     ] + chunk_manifest_samples()
 
 
@@ -726,7 +730,7 @@ def family_payloads():
         "group-roster": ("group:roster", {
             "group_kind": "community", "group": gref(5), "name": "Austin", "version": 2, "members": members,
             "founded_at": t, "consensus_protocol": "majority", "consensus_protocol_entrenched": False,
-            "cohort_subkind": "geographic", "membership": "public",
+            "cohort_subkind": "geographic", "membership": "public", "mls": {"gen": 0, "suite": 77},
             "refs": {"head": _ref(1), "also": {"cites": [_ref(2)]}}, "asserted_at": t}),
         "membership-change": ("membership:.stage", {
             "dimension": "membership:widening:v1", "group_kind": "family", "group": gref(5), "member": iref(2),
@@ -845,11 +849,11 @@ def family_payloads():
             "author": iref(1), "dimension": "mls:leaf_vouch:v1", "suite": 77, "leaves": [Tag(60, bytes([i]) * 32) for i in range(8)],
             "cohort_scope": "self", "valid_from": t, "valid_until": t + LEAF_VOUCH_MAX_MS, "asserted_at": t}),
         "mls-key-package": ("mls:key_package", {
-            "author": iref(1), "dimension": "mls:key_package:v1", "message": bytes([0, 1, 0, 5]) + bytes(60),
+            "author": iref(1), "dimension": "mls:key_package:v1", "message": bytes([0, 1, 0, 5]) + bytes(60), "suite": 77,
             "cohort_scope": "community", "community_id": gref(5), "asserted_at": t}),
         "mls-commit": ("mls:commit", {
             "author": iref(1), "dimension": "mls:commit:v1", "message": bytes([0, 1, 0, 1]) + bytes(60),
-            "cohort_scope": "community", "community_id": gref(5),
+            "mls": {"gen": 0, "suite": 77}, "cohort_scope": "community", "community_id": gref(5),
             "refs": {"head": _ref(1), "prev": _ref(33), "also": {"cites": [_ref(34)]}}, "asserted_at": t}),
         "mls-welcome": ("mls:welcome", {
             "author": iref(1), "dimension": "mls:welcome:v1", "message": cde([bytes(1120), bytes(3373 + 64)]),
@@ -927,6 +931,9 @@ def family_payload_samples():
     return [
         ("group-roster", "group:roster payload", cde(P["group-roster"]), [
             ("a roster version with no members", D("group-roster", "members")),
+            ("a roster version that states no MLS group", D("group-roster", "mls")),
+            ("a roster version under a suite outside the two", W("group-roster", mls={"gen": 0, "suite": 1})),
+            ("a roster version whose generation is text", W("group-roster", mls={"gen": "0", "suite": 77})),
             ("a member named by a key id", W("group-roster", members=[{"key": "A1", "joined_at": 1763078400000}])),
             ("an entrenchment written as text", W("group-roster", consensus_protocol_entrenched="true")),
             ("a member's joined_at as text", W("group-roster", members=[{"key": iref(0), "joined_at": "2026-11-14T00:00:00Z"}]))]),
@@ -1169,6 +1176,7 @@ def family_payload_samples():
             ("a vouch with no author", D("leaf-vouch", "author")),
             ("a vouch with no suite", D("leaf-vouch", "suite")),
             ("a vouch under another suite", W("leaf-vouch", suite=1)),
+            ("a vouch under the second suite's signature scheme number", W("leaf-vouch", suite=0xFE4D)),
             ("a suite as text", W("leaf-vouch", suite="0x004D")),
             ("a vouch with no end", D("leaf-vouch", "valid_until")),
             ("a vouch with no start", D("leaf-vouch", "valid_from")),
@@ -1188,6 +1196,8 @@ def family_payload_samples():
          W("leaf-vouch", leaves=[Tag(60, bytes([i]) * 32) for i in range(32)]), []),
         ("mls-key-package", "mls:key_package payload", cde(P["mls-key-package"]), [
             ("a KeyPackage row with no author", D("mls-key-package", "author")),
+            ("a KeyPackage row with no suite", D("mls-key-package", "suite")),
+            ("a KeyPackage row under a suite outside the two", W("mls-key-package", suite=1)),
             ("a KeyPackage row carrying no message", D("mls-key-package", "message")),
             ("a KeyPackage as text", W("mls-key-package", message="AAEABQ==")),
             ("a KeyPackage row placed at no scope", D("mls-key-package", "cohort_scope"))]),
@@ -1201,10 +1211,16 @@ def family_payload_samples():
             ("a Commit naming no row", D("mls-commit", "refs")),
             ("a Commit placed at no scope", D("mls-commit", "cohort_scope")),
             ("a predecessor named as a sequence", W("mls-commit", refs=dict(P["mls-commit"]["refs"], prev=[_ref(33)])))]),
-        ("mls-commit", "mls:commit payload of a Commit that names its group",
-         W("mls-commit", group=bytes([3]) * 32), [
-            ("a group id of 31 bytes", W("mls-commit", group=bytes([3]) * 31)),
-            ("a group id as a group reference", W("mls-commit", group=gref(5)))]),
+        ("mls-commit", "mls:commit payload of a call group's Commit under the second suite",
+         W("mls-commit", call=bytes([3]) * 32, mls={"gen": 1, "suite": 61517}, evidence_refs=[[-16, bytes([8]) * 32]]), [
+            ("a Commit naming two tree blobs", W("mls-commit", call=bytes([3]) * 32, mls={"gen": 1, "suite": 61517}, evidence_refs=[[-16, bytes([8]) * 32], [-16, bytes([9]) * 32]])),
+            ("a tree blob named by a bare digest", W("mls-commit", call=bytes([3]) * 32, mls={"gen": 1, "suite": 61517}, evidence_refs=[bytes(32)])),
+            ("a Commit with no mls", D("mls-commit", "mls")),
+            ("an mls with no suite", W("mls-commit", mls={"gen": 1})),
+            ("an mls under a suite outside the two", W("mls-commit", mls={"gen": 1, "suite": 1})),
+            ("an mls with a member beside gen and suite", W("mls-commit", mls={"gen": 1, "suite": 77, "group": bytes(32)})),
+            ("a call id of 31 bytes", W("mls-commit", call=bytes([3]) * 31)),
+            ("a call id as its hex text", W("mls-commit", call="03" * 32))]),
         ("mls-commit", "mls:commit payload of a Commit that names two branches",
          W("mls-commit", refs=dict(P["mls-commit"]["refs"], further_prev=[_ref(36)])), [
             ("a further branch as one bare reference", W("mls-commit", refs=dict(P["mls-commit"]["refs"], further_prev=_ref(36))))]),
@@ -1475,6 +1491,8 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # the Commit it extends under prev, the other branch beside it
         if "also" in refs and set(refs["also"]) != {"cites"}:
             return PAYLOAD_INVALID                        # the KeyPackages it spends stand under cites, and under no other role
+        if "evidence_refs" in p and (p.get("mls") or {}).get("suite") != 61517:
+            return PAYLOAD_INVALID                        # a tree blob only under the second suite (CC 5.1)
     if root == "location-proof":
         cid = p.get("cell_id", "")
         if dim != "location_proof:v1" or "refs" in p or not (isinstance(cid, str) and len(cid) == 15 and all(ch in "0123456789abcdef" for ch in cid)):
@@ -1732,6 +1750,8 @@ def family_payload_rule_checks():
         bad.append("a vouch with a short term breaks its prose rule")
     if family_payload_rule("mls-commit", dict(P["mls-commit"][1], refs={"head": _ref(1), "also": {"cites": [_ref(34)]}})) is not None:
         bad.append("a group's first Commit breaks its prose rule")
+    if family_payload_rule("mls-commit", dict(P["mls-commit"][1], mls={"gen": 1, "suite": 61517}, evidence_refs=[[-16, bytes([8]) * 32]])) is not None:
+        bad.append("a second-suite Commit that names its tree blob breaks its prose rule")
     if family_payload_rule("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], further_prev=[_ref(36)]))) is not None:
         bad.append("a Commit that names two branches breaks its prose rule")
     if family_payload_rule("membership-reply", dict(P["membership-reply"][1], refs={"answers": _ref(20), "also": {"cites": [_ref(43)]}})) is not None:
@@ -1887,6 +1907,7 @@ def family_payload_rule_checks():
         ("mls-commit", dict(P["mls-commit"][1], refs={"head": _ref(1), "further_prev": [_ref(36)]}), None),
         ("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], answers=_ref(33))), None),
         ("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], also={"ack": [_ref(34)]})), None),
+        ("mls-commit", dict(P["mls-commit"][1], evidence_refs=[[-16, bytes([8]) * 32]]), None),
         ("location-proof", dict(P["location-proof"][1], cell_resolution=5), None),
         ("location-proof", dict(P["location-proof"][1], cell_id="872830828FFFFFF"), None),
         ("location-proof", dict(P["location-proof"][1], dimension="location_proof:v2"), None),
@@ -2054,7 +2075,8 @@ FAMILY_RULE_HEAD = {
     "view-consent": "view_consent:{class} (CC 4.5.13, CC 3.1.9.2): authored by the viewer, author and sub the viewer, and by nobody for another; type scores. It names the one item it answers under the also role cites, and is placed where the item is placed.",
     "geographic-constraint": "A geographic community's constraint (CC 3.2): its H3 cell, at any resolution of 0 to 15, equal to the one decoded from the cell.",
     "mls-key-package": "mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names, and a last-resort one carries RFC 9420's last_resort extension inside it. It names no row, but for a room key the head of its voice roster.",
-    "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It names the roster head it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends under the also role cites.",
+    "mls-state": "The MLS group a room's roster version states, and a Commit states (CC 5.1): its generation and suite, a closed map.",
+    "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends under the also role cites.",
     "mls-welcome": "mls:welcome (CC 5.1, CC 5.4.4): authored by the committer, whose row signature is the Welcome's sender authentication; type scores; sub is the one joiner. Placed at self with the joiner named. It names the one Commit it follows under the also role cites, and no head. Its message is the deterministic encoding of [enc, ct], enc exactly 1120 bytes.",
     "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.",
     "mesh-config-row": "mesh_config:{key} (CC 4.2.1, CC 3.1.9.2): the emergency form is one holder's relief, authored and bounded by valid_until; the durable form is counted over a strict majority of the holders of the bundle in force, with no author. Type scores, with no score; it names the bundle in force under refs.head.",
@@ -2067,7 +2089,7 @@ FAMILY_RULE_HEAD = {
     "deferral-response": "deferral:response:{outcome} (CC 3.1.9.3, CC 4.3): the members this form names; the response's further members are the store's.",
     "admission-unit": "admission:unit (CC 2.7.11, CC 3.1.3): authored by one person, or counted over refs.head with no author; one person's row naming an effect admits only on that person's own host; sub is the unit's digest as canonical:sha256:{hex}.",
 }
-FAMILY_CLOSED = {"replication-cohort", "roster-member", "encryption-pubkeys", "self-roster-refs", "eviction-refs", "eviction-proof", "build-descriptor"}            # every other family rule keeps a member it does not name (CC 2.1.1)
+FAMILY_CLOSED = {"replication-cohort", "roster-member", "mls-state", "encryption-pubkeys", "self-roster-refs", "eviction-refs", "eviction-proof", "build-descriptor"}            # every other family rule keeps a member it does not name (CC 2.1.1)
 FAMILY_EXTRA = {"admission-unit": [
     "; The capabilities of CC 2.7.11: a closed set; the last five are effects.",
     'capability = "compute" / "read" / "net_send" / "submit" / "sign" / "store_write" / "actuate"'],

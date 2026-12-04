@@ -328,7 +328,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "60f6714fcb67fc751f3004f4081c3284bb1c20716f27aedc2039997d7d9155f8",
+    "registry_sha256": "89fe4d63e8260a295b6b01a289b18edc7de4cc6bea23554dc1f5ec31b092258c",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -343,7 +343,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "f897f50375e70bc875a18976633fc685d088337261b3c968e4fae485a0c13282"
+    "source_sha256": "1825c26c8a05f690b36d3849d941befc46644e0882e080284c4152f2131b521a"
   },
   "families": [
     {
@@ -3610,8 +3610,8 @@
       "prefix": "mls:welcome",
       "reserved": true,
       "reserved_rule": {
-        "cc_ref": "CC 3.4.3",
-        "rule": "substrate-self-report"
+        "cc_ref": "CC 5.1",
+        "rule": "the committer of the standing Commit it follows, under its own key on the device; sub is the one joiner; never a substrate self-report"
       },
       "segments": [
         {

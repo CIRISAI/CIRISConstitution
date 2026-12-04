@@ -1,7 +1,7 @@
 {
  "_meta": {
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",
-  "transitions_sha256": "386b5a3e5193a3db8ec673adbbaa1dfc86f0cb74434a104f8bbc1443577067f6",
+  "transitions_sha256": "055f433f3849b51c32ecc3baa8df72cc89814f81937502b3508e3628e33a1f95",
   "policy_sha256": "4a52c2383109bc8b35ab7e9c8d319f2843494aea597244e829e6492ceb72e6c7",
   "steps": 142,
   "rows": 105,
@@ -1065,10 +1065,10 @@
   },
   {
    "n": 39,
-   "note": "Bob's phone sends Dave the Welcome that follows its Commit, placed at self with Dave named",
+   "note": "Bob's phone sends Dave the Welcome that follows its Commit, placed at self with Dave named: the committer's row, never the joiner's",
    "actor": "bob",
    "standing": [
-    "self"
+    "member"
    ],
    "view": {
     "object": "welcome:1",

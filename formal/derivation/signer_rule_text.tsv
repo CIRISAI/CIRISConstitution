@@ -73,5 +73,5 @@ holon:claim	any_registered x none x {} ; any key under its own name, whose claim
 mls:leaf_vouch	self x none x {} ; the member whose leaf it is, under its own key on the device	CC 3.1.4	
 mls:key_package	self x none x {} ; the member whose leaf it is, under its own key on the device	CC 3.1.4	
 mls:commit	self x none x {} ; the committing member, under its own key on the device; never counted	CC 3.1.4	
-mls:welcome	self x none x {} ; the committer of the Commit it follows, under its own key on the device	CC 3.1.4	
+mls:welcome	roster_member(at) x none x {not_subject} ; the committer of the standing Commit it follows, under its own key on the device; its sub is the joiner	CC 3.1.4	
 window:{state}	roster_member(at) x none x {} ; a key seated in the counted set at the head the opener names; for the self roster, a key of the roster	CC 3.3.6.4	

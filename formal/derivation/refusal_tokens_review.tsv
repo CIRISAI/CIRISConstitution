@@ -796,6 +796,7 @@ leaf_vouch_other_room	refusal		the text says the door refuses the leaf
 leaf_vouch_other_leaf	refusal		the text says the door refuses the leaf
 leaf_vouch_not_by_member	refusal		the text says the door refuses the leaf
 leaf_vouch_presentation_invalid	refusal		the text says refused
+leaf_vouch_suite_retired	refusal		the text says refused
 founding_duty_holders_unnamed	refusal		the text says refused
 founding_duty_unheld	refusal		the text says refused
 duty_holders_after_founding	refusal		the text says refused
