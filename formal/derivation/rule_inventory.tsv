@@ -3394,7 +3394,7 @@ p5	258	5.3.2.6	kernel	wire	none	*	MUST_NOT	states	2.1,8.11.4	Registry owns the e
 p5	264	5.3.2.7	kernel	signature	none	*	MAY	states	5.3.2.2	A local-tier row's signature MAY be absent (deferred); it is not federation-visible	table
 p5	264	5.3.2.7	kernel	audience	replication	*	is	applies	2.7.5	A local-tier row is readable only by the producing occurrence; every other caller, even an authorized family or community peer, sees nothing	table
 p5	265	5.3.2.7	kernel	signature	none	*	is	states	2.1,5.2	A federation-tier row carries the composite signature, is federation-visible per cohort_scope and the 5.2 rule, written by direct signed write or local-to-federation promotion	table
-p5	267	5.3.2.7	kernel	signature	none	*	MUST	states		The substrate MUST enforce tier = federation implies hybrid signature present; nothing crosses to federation-visible unsigned	
+p5	267	5.3.2.7	kernel	signature	none	*	MUST	states		The substrate MUST enforce tier = federation implies composite signature present; nothing crosses to federation-visible unsigned	
 p5	267	5.3.2.7	kernel	audience	replication	*	MUST_NOT	applies	2.7.5	A local row is labelled local and MUST NOT be served as federation-authoritative	
 p5	267	5.3.2.7	kernel	audience	replication	*	is	applies	2.7.5	The read-gate (local implies caller is the producing occurrence) is an additional filter orthogonal to cohort_scope, composing with the audience rule of 5.2	
 p5	271	5.3.2.8	kernel	signature	none	*	MUST	states	3.1.2.1	Every federation-tier admission gate MUST verify both halves, those of the CC 2.6.1.7 composite (or of the CC 8.11.12 bound hybrid for an earlier-form row), and MUST reject a Contribution carrying only the classical half	
