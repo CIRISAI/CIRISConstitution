@@ -162,7 +162,7 @@ key-record = {
 }
 
 ; CC 2.1 consent_basis entry.
-consent-basis = { principal: key-id, paths: [* ("subject" / "occurrence_of" / "delegates_to")], grant: uuid }
+consent-basis = { principal: key-id, paths: [* ("subject" / "occurrence_of" / "delegates_to")], attestation_id: uuid }
 
 row-type = "scores" / "delegates_to" / "supersedes" / "withdraws" / "recants"
 cohort-scope = "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"

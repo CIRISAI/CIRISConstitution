@@ -280,7 +280,7 @@ def build_cddl(rows, meta):
     out.append("}")
     out.append("")
     out.append("; {cc:envelope} consent_basis entry.")
-    out.append('consent-basis = { principal: key-id, paths: [* ("subject" / "occurrence_of" / "delegates_to")], grant: uuid }')
+    out.append('consent-basis = { principal: key-id, paths: [* ("subject" / "occurrence_of" / "delegates_to")], attestation_id: uuid }')
     out.append("")
     out.append("row-type = " + " / ".join(f'"{t}"' for t in ROW_TYPES))
     out.append("cohort-scope = " + " / ".join(f'"{t}"' for t in COHORT_SCOPES))
