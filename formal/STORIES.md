@@ -119,6 +119,9 @@ When an agent cannot decide it defers: the deferral is **pending** and the agent
 ### Retirement
 Retiring an agent runs one way through seven rows: **decided**, **frozen**, **secrets_destroyed**, **handed_over**, **notified**, **custodian_minted**, **retired**. It can be cancelled only before frozen; the seal is opened by one row; custody passes only to the named custodian; a walk-away keeps the record; a refusal stands. *Proved by `retirement`.*
 
+### A record of benefit
+An agent's trace says whom it served, blinded: **other**, **owner** or **none**, a reference under a secret the agent holds, and whether benefit was **exchanged**, which only a passing conscience pass releases. The people count of a window is the number of distinct references among the traces with benefit exchanged; it is credited to the owner bound at each trace's instant and stays there through a handover. It is **evidence only**: nothing gates on it, nothing transfers, and speaking and halting stay enabled whatever it says. *Proved by `benefit_capacity`: the count is of persons, never of exchanges or deliveries; no clock, handover or model change moves it; an observer cannot tell two served persons apart; and the giver's own account is shown to be uncheckable, which is why the record decides nothing.*
+
 ### A goal
 A community's goal tree is **staged** by the canonical as stamped, unsigned rows, **proposed** when a founder scrubs it, and **declared** when the founder quorum cosigns it under the community's protocol. Its declarer may **supersede**, **withdraw** or **recant** it. An approach, a method at a substrate rung, and a progress measure are each **declared** under it. *Proved by `mesh_life` (goal family): staged, proposed, declared, withdrawn; approach, method and measure in that order.*
 
