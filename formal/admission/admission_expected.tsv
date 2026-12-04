@@ -56,7 +56,7 @@ case	P8	a child within its parent	as expected
 case	P8	a capability no row admits	as expected
 case	P8	a submitted unit runs only by the receiver's own admission	as expected
 case	P8	the receiver's own admission runs it	as expected
-property	P9 dispatch executes only the reviewed fingerprint	holds	exec_unreviewed=caught fp_from_review=caught three_of_four=caught self_discharge=caught same_fp_passes=caught objection_binds_thought=caught drop_considered=caught approval_unbound=caught
+property	P9 dispatch executes only the reviewed fingerprint	holds	exec_unreviewed=caught fp_from_review=caught three_of_four=caught self_discharge=caught same_fp_passes=caught objection_binds_thought=caught drop_considered=caught approval_unbound=caught withdraw_any_faculty=caught withdraw_some_faculties=caught withdraw_unordered=caught withdraw_unnamed=caught
 case	P9	four passes over the fingerprint dispatch	as expected
 case	P9	no record, no dispatch	as expected
 case	P9	three of four is not a pass	as expected
@@ -65,6 +65,14 @@ case	P9	a record of another thought	as expected
 case	P9	an objection to this draft, undischarged, blocks it	as expected
 case	P9	discharged by the drafter's own word	as expected
 case	P9	discharged by a seated person's row	as expected
+case	P9	a second look by the objecting faculty, naming it, withdraws it	as expected
+case	P9	a later pass by both objecting faculties withdraws their objection	as expected
+case	P9	a pass by a different faculty withdraws nothing	as expected
+case	P9	a pass by only some of the objecting faculties withdraws nothing	as expected
+case	P9	a pass before the objection withdraws nothing	as expected
+case	P9	a later pass that does not name the objection withdraws nothing	as expected
+case	P9	an objection raised again after the pass stands	as expected
+case	P9	the drafter's argument alone withdraws nothing	as expected
 case	P9	an objection to another draft, carried as considered, does not block a new draft	as expected
 case	P9	an objection to another draft not carried into the review	as expected
 case	P9	an approved call runs only as approved	as expected
@@ -110,4 +118,4 @@ property	P14 a unit of the attested build runs under the build alone	holds	unble
 case	P14	a unit the blessed build names runs with no admission row	as expected
 case	P14	a unit the build does not name needs its own row	as expected
 case	P14	a build whose pipeline is not blessed admits nothing	as expected
-count	14 properties, 98 cases, 50 planted breaks, 12 arrival orders
+count	14 properties, 106 cases, 54 planted breaks, 12 arrival orders
