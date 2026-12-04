@@ -1973,7 +1973,10 @@ A trace is carried as a CEG row {{I-D.moore-scitt-ciris-ceg}} of the
 family `trace:{form}:{version}`; the canonical leaf is
 `trace:complete:v1`, which carries the trace after scrubbing.  The
 signed object, its composite signature, its names, references,
-receipts and admission are those of {{I-D.moore-scitt-ciris-ceg}}.
+receipts and admission are those of {{I-D.moore-scitt-ciris-ceg}}.  The sealed statement names the agent's owner-binding in
+`refs.head` ({{CC}}, Section 3.1.5): the trace counts for the owner that
+binding names, and a trace that names none counts for no one.  The store
+adds `refs.head` when it seals; no trace format version moves.
 The statement's signature is the trace's signature ({{signing}}).
 
 {{CC}} (Section 3.1.5) states these rules for the row:
@@ -2356,7 +2359,8 @@ Note to the RFC Editor: please remove this section before publication.
   row.  The storage engine's version 62 (server 0.6) removes the
   earlier-form verification and verifies traces as agent-signed
   statements at admission; CIRISAgent v2.24.4-stable and the 2.25
-  candidate pin storage engine v61.4.4.  The agent's published trace formats from 3.2.0
+  candidate pin storage engine v61.4.4.  The trace scrub signature is retired: the store refuses
+  earlier-form traces under every mode in its next release.  The agent's published trace formats from 3.2.0
   forbid the current-form members inside the payload, while the
   traces that release signs carry them.  When the emitter stops
   carrying them, and how a consumer verifies traces signed in each
