@@ -73,7 +73,7 @@ The vision is not evidence for the safety claim, and the safety claim does not p
 ## 6. Where it stands
 
 - **Running:** the CIRIS app on both mobile stores, with published packages; five open-source components that carry the rows and are tested against each other; the causal kernel as a released Rust crate (`no_std`, no dependencies) that agrees with its models on 7,148,733 cases.
-- **Checked:** 754 Lean theorems in the kernel; twenty machine-checked models in this repository; an evidence register that ties each rule to the code, test or proof behind it, or says that nothing does yet ([claims.tsv](constitution/claims.tsv)).
+- **Checked:** 754 Lean theorems in the kernel; twenty-one machine-checked models in this repository; an evidence register that ties each rule to the code, test or proof behind it, or says that nothing does yet ([claims.tsv](constitution/claims.tsv)).
 - **Open, and said so:**
   - whether independent roots stay independent as the network grows;
   - whether admission through accountable humans resists manufactured identities, since a key is not proved to be a living person;
