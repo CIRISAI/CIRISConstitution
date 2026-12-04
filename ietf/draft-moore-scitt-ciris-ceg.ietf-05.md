@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-ceg-latest
 number:
-date: 2026-12-01
+date: 2026-12-04
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -39,6 +39,7 @@ normative:
   RFC4648:
   RFC8032:
   RFC9943:
+  RFC10073:
   FIPS204:
     title: "Module-Lattice-Based Digital Signature Standard"
     author:
@@ -49,7 +50,6 @@ normative:
       DOI: 10.6028/NIST.FIPS.204
   CDE: I-D.draft-ietf-cbor-cde-13
   COMPOSITE-JOSE: I-D.draft-ietf-jose-pq-composite-sigs-06
-  COMPOSITE-LAMPS: I-D.draft-ietf-lamps-pq-composite-sigs-19
 
 informative:
   RFC6962:
@@ -62,12 +62,12 @@ informative:
   RFC9964:
   SD-CWT: I-D.draft-ietf-spice-sd-cwt-09
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre12"
+    title: "CIRIS Constitution, 1.0-rc23 at commit e6d3bb6f"
     author:
       org: CIRIS L3C
-    date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre12
-    annotation: "The tag v1.0-rc23-pre12, a pre-release of 1.0-rc23, is commit 8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6."
+    date: 2026-12
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/e6d3bb6f4df24c25893b299b670f7f5cde670d5d
+    annotation: "The branch rc23 of 1.0-rc23 at commit e6d3bb6f4df24c25893b299b670f7f5cde670d5d."
   I-D.moore-scitt-ciris-trace:
     title: "Signed Reasoning Traces of CIRIS Agents"
     author:
@@ -657,13 +657,17 @@ The roles of `also` are a closed registry of five (CC 2.6.1.3):
 
 - `ack` names a row acknowledged, as a receipt of acts does
   ({{standing-end}}).
-- `cites` names a row the row cites.
+- `cites` names a row the row cites.  A capacity row names there the
+  consent grants it relied on, a set of at least one, and its
+  `evidence_refs` names blobs only (CC 2.6.1.4, CC 3.4.5).
 - `under` names the one edge a deputy's edge hangs from.  It is a set
   of exactly one.
 - `stands_on` names the one acceptance that a row signed under a root
   grant stands on.  It is a set of exactly one ({{standing-end}}).
-- `voice` names the head of the key roster of the voice a room key
-  signs for.  It is a set of exactly one ({{idref}}).
+- `voice` names the head of the key roster its signer is seated in:
+  a room key's voice roster, or a self's roster on a consent row that
+  a roster key of that self signs.  It is a set of exactly one
+  ({{idref}}, CC 2.6.1.11, CC 3.3.1).
 
 A role is a key of the `also` map and is not a member of `refs`.  Any
 other role is Invalid, `unexpected:also`.
@@ -703,8 +707,11 @@ that count is accepted too.  Any other `iss` is Invalid,
 ## The Composite Signature {#composite}
 
 A statement's signature is the composite ML-DSA-65 with Ed25519 of
-{{COMPOSITE-JOSE}}, over {{COMPOSITE-LAMPS}}, at the revisions cited.
-It is computed over the Sig_structure of {{Section 4.4 of RFC9052}},
+{{RFC10073}}, id-MLDSA65-Ed25519-SHA512, byte for byte: a signature
+made here verifies under that RFC, and its known answer is that
+RFC's.  {{COMPOSITE-JOSE}} carries the same construction in COSE, and
+this document takes from it the key type and the layout of the key
+and the signature.  It is computed over the Sig_structure of {{Section 4.4 of RFC9052}},
 with an empty `external_aad`.  That Sig_structure is the message M.
 
 Both halves sign one message representative:
@@ -722,7 +729,8 @@ halves, so neither half verifies alone.
 
 The encoding is the ML-DSA-65 signature (3309 bytes) followed by the
 Ed25519 signature (64 bytes), 3373 bytes in all.  The algorithm
-identifier is -70100, a private-use value.  A key's thumbprint covers
+identifier is -70100, a private-use value; no COSE algorithm
+identifier is assigned to the construction.  A key's thumbprint covers
 the identifier, so `kid` and `iss` carry it, and a new identifier
 would rename every identity.  A lineage keeps a key's identifier for
 that key's life.  A key under another suite is another key, reached
@@ -955,9 +963,14 @@ member is malformed: the bundle is Invalid,
 
 A reader MUST NOT hold a row, wrap or reference under a suite or
 digest form that is not in force for it, or that its software does
-not implement.  It refuses it.  A reader whose bundle in force names
-a suite its software lacks MUST report that it is behind.  It MAY
-pull the rows it refused again after upgrading.
+not implement.  It refuses it at the door, `suite_refused`, and
+stores nothing of it.  The refusal is never a wait.  Its first detail
+is the kind, `signature`, `key_exchange` or `digest`.  Its second
+detail is the cause, `not_in_force` or `not_implemented`.  A suite
+neither in force nor implemented is `not_in_force`.  A reader whose
+bundle in force names a suite its software lacks MUST report that it
+is behind.  That report is the reader's own notice, and no row.  It
+MAY pull the rows it refused again after upgrading.
 
 ### Adding and Retiring a Suite
 
@@ -1280,8 +1293,11 @@ payload.  Each statement carries `iat`, equal to the payload's
 The first bundle counts when every holder it lists has a valid
 statement over it.  A later bundle names its predecessor as
 `refs.prev`.  It counts when a strict majority of the predecessor's
-holders have valid statements over it.  Each holder it adds signs it
-too.
+live holders have valid statements over it, and at least two do, or
+one where the predecessor lists one holder.  Each holder it adds
+signs it too.  For this count a holder's key is revoked only by that
+key's own row; a revocation of it by any other key takes nobody out
+of the live holders (CC 2.6.1.11).
 
 A roster change is such a later bundle, with no proposal, window or
 separate vote.  A holder's recovery is also a later bundle, with one
@@ -1614,6 +1630,7 @@ A Substrate refuses a row with a token.  {{CC}} names the tokens of
 | Termed delegation within 365 days ({{types}}) | `delegation_term_required` |
 | Withdrawal meets {{withdraw-rule}} | `federation_withdraws_not_admitted` |
 | No member its family blinds is sealed ({{erasable}}) | `blind_member_sealed` |
+| The row, wrap or reference is under a suite or digest form in force and implemented ({{suites}}) | `suite_refused`, with the kind and the cause |
 {: #tab-admit title="Admission checks and their tokens"}
 
 The first check needs no verification: a Substrate refuses at its
@@ -1621,7 +1638,11 @@ ceiling without completing the decode.  The checks of a termed
 delegation and of a withdrawal are made on a statement that verified.
 The check of blind members is made at the door: a row carries each
 member its family blinds absent or blind, and one that carries such a
-member clear is malformed (CC 2.6.1.10, CC 2.7.1).
+member clear is malformed (CC 2.6.1.10, CC 2.7.1).  The check of a
+suite is made at the door as well, and stores nothing of what it
+refuses.  Its first detail is the kind, `signature`, `key_exchange`
+or `digest`, and its second the cause, `not_in_force` or
+`not_implemented` ({{suites}}, CC 2.6.1.13).  It is never a wait.
 
 The checks of the type, of a null member and of a set are faults that
 verification also finds, so a statement that has one never verifies.  A verifier and a Substrate
@@ -1983,9 +2004,10 @@ row id ({{names}}).
 Algorithm.
 : The composite signature uses the private-use COSE algorithm
   identifier -70100.  A Transparency Service or Relying Party must
-  support that construction to verify a statement.  Its parent drafts
-  {{COMPOSITE-JOSE}} and {{COMPOSITE-LAMPS}} are not yet published as
-  RFCs.  The header labels -70001, -70002 and -70003 are also from
+  support that construction to verify a statement.  The construction
+  is that of {{RFC10073}}; its COSE form {{COMPOSITE-JOSE}} is not yet
+  published as an RFC, and no COSE algorithm identifier is assigned
+  to it.  The header labels -70001, -70002 and -70003 are also from
   the private-use range.
 
 Registered values.
@@ -2129,8 +2151,9 @@ row.
 
 Note to the RFC Editor: please remove this section before publication.
 
-- The composite algorithm has no assigned COSE identifier, and the
-  drafts that define it may still change ({{deltas}}).
+- The composite algorithm has no assigned COSE identifier.  Its
+  construction is fixed by {{RFC10073}}, and its COSE form
+  {{COMPOSITE-JOSE}} may still change ({{deltas}}).
 
 - Several encodings are open in {{CC}}, each waiting on its owner.
   They include the payload rule of `ceg-boot-manifest/2` and the
@@ -2194,6 +2217,16 @@ Note to the RFC Editor: please remove this section before publication.
 - Known-answer vectors of the revocation snapshot and the boot
   manifest are not yet published.
 
+- No implementation yet reads the suites in force ({{suites}}) or
+  refuses with `suite_refused` ({{implementation-status}}).
+
+- Under a room's first MLS ciphersuite, 0x004D, the leaf signatures
+  inside MLS messages are classical, by Ed25519.  A node applies an
+  MLS message only as the `message` of a row signed under the
+  composite of {{composite}}, so the row rule contains them (CC 5.1).
+  The second suite, 0xF04D, signs leaves with the composite; no
+  implementation of it is yet released.
+
 - No second implementation exists ({{implementation-status}}).
 
 # Implementation Status {#implementation-status}
@@ -2215,6 +2248,10 @@ CIRISPersist:
   release v59.1.0 implemented the earlier form ({{earlier}}).  This
   document makes no claim about its support for the form described
   here.  <https://github.com/CIRISAI/CIRISPersist>
+
+No tagged release of either reads the `suites` member of a genesis
+bundle's charter or refuses a row with `suite_refused` ({{suites}}).
+No tagged release implements the second MLS ciphersuite, 0xF04D.
 
 No second, independent implementation of the full signing and
 admission path exists yet.  A reader working from the text of
@@ -2359,8 +2396,8 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre12`, a pre-release of
-1.0-rc23, commit 8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6.  It vendors
+{{CC-VECTORS}}.  {{CC}} is 1.0-rc23 at commit
+e6d3bb6f4df24c25893b299b670f7f5cde670d5d.  It vendors
 the models and proofs of its causal kernel (CC 2.7), the proof of the
 key-of-issuer check of {{key-of-iss}} among them, from the repository
 CIRISKernel at the tag `kernel-v0.4.0`, commit e53eb23587ac.
@@ -2416,7 +2453,8 @@ The two files whose names begin `mldsa65` and `stream_key_binding`
 are under `src/ciris-crypto/tests/vectors/composite/`.  The others
 are under `src/ciris-verify-core/tests/vectors/`.  The composite
 signature's vectors are checked against the examples of
-{{COMPOSITE-JOSE}}.
+{{COMPOSITE-JOSE}}.  The construction's known answer is that of
+{{RFC10073}} for id-MLDSA65-Ed25519-SHA512.
 
 A key of the vectors is made from a seed n: its ML-DSA-65 seed is 32
 bytes of the value n, and its Ed25519 seed is 32 bytes of the value
@@ -2652,6 +2690,30 @@ Other signed objects and receipts:
 - An inline file of at most 16,384 bytes is carried in its row and
   has no separate blob ({{heads}}).
 
+Signature, names and suites, at 1.0-rc23:
+
+- The composite's construction is that of {{RFC10073}},
+  id-MLDSA65-Ed25519-SHA512, byte for byte, with that RFC's known
+  answer, and {{RFC10073}} is its normative reference.  The COSE
+  algorithm identifier stays the private-use -70100, and none is
+  assigned ({{composite}}, {{deltas}}).
+- The also-role `voice` names the head of the key roster its signer
+  is seated in: a room key's voice roster, or a self's roster on a
+  consent row.  A capacity row names the consent grants it relied on
+  under `cites`, and `evidence_refs` names blobs only ({{refs}}).
+- A row, wrap or reference under a suite or digest form not in force
+  or not implemented is refused at the door, `suite_refused`, with
+  the kind and the cause as details.  The refusal is never a wait and
+  stores nothing, and {{tab-admit}} lists it ({{suites}}, {{tokens}}).
+- A later genesis bundle counts on a strict majority of its
+  predecessor's live holders and at least two statements, or one
+  where the predecessor lists one holder; for that count a holder's
+  key is revoked only by its own row ({{genesis}}).
+- {{open}} and {{implementation-status}} state that no
+  implementation yet reads the suites in force or refuses with
+  `suite_refused`, and that the MLS leaf signature under the first
+  ciphersuite is classical and contained by the row rule.
+
 Relationship to SCITT:
 
 - A subsection relates this document to
@@ -2662,14 +2724,16 @@ Open issues and the submission:
 - The open issues are restated: those above are closed, and the
   proposals for a third trust relation, a companion reference and
   the statement-references scheme are listed ({{open}}).
-- {{CC}} is pinned at the tag `v1.0-rc23-pre12`, a pre-release of
-  1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`.  The
-  vector files stay at the verifier's tag v23.4.1, and {{CC}} lists
-  the row statements and key-of-issuer files this document pins
-  ({{vectors}}).
-- The CDDL of {{cddl}} is the schema at that tag, and carries
+- {{CC}} is pinned at 1.0-rc23, commit e6d3bb6f, whose kernel proofs
+  are those of `kernel-v0.4.0`.  The vector files stay at the
+  verifier's tag v23.4.1, and {{CC}} lists the row statements and
+  key-of-issuer files this document pins ({{vectors}}).
+- The CDDL of {{cddl}} is the schema at that commit, and carries
   `further_prev` on a genesis bundle, `sub` in an object's claims and
-  `suites` in a genesis bundle's charter.
+  `suites` in a genesis bundle's charter.  It also carries a room's
+  MLS group ids derived from the room, the call and the generation
+  `gen`, a leaf vouch entry under either MLS ciphersuite, the wider
+  `voice` role, and the manifest of a chunked file.
 - The XML is RFCXML v3 throughout.
 
 # Changes since draft-moore-scitt-ciris-ceg-03
