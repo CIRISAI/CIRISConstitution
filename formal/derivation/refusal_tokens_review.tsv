@@ -4,10 +4,13 @@
 # defining section is pinned (the tool's rank would pick a mention), or one token has two meanings.
 token	kind	section	why
 ACTION_RESULT	not_a_token		enum of another surface (shutdown severity, trace result, capability gate, guardrail)
+benefit_exchanged	not_a_token		payload or envelope member
 CANONICAL_BYTES_VIOLATION	http_code		wire error code of the HTTP surface
 CLOCK_SKEW_VIOLATION	http_code		wire error code of the HTTP surface
 CONFERRAL_END	not_a_token		registry or manifest member, or a file name
+distinct_requesters_floor	not_a_token		payload or envelope member
 ENVELOPE_TOO_LARGE	http_code		wire error code of the HTTP surface
+feature_dim	not_a_token		payload or envelope member
 IDEMPOTENT_CONFLICT	http_code		wire error code of the HTTP surface
 INCIDENT_CONSTITUTIONAL	not_a_token		enum of another surface (shutdown severity, trace result, capability gate, guardrail)
 INTERNAL_ERROR	http_code		wire error code of the HTTP surface
@@ -17,7 +20,13 @@ NEVER_ALLOWED	not_a_token		enum of another surface (shutdown severity, trace res
 NOT_FOUND	http_code		wire error code of the HTTP surface
 RATE_LIMITED	http_code		wire error code of the HTTP surface
 RECEIPT_QUORUM_NOT_MET	http_code		wire error code of the HTTP surface
+requester_id	not_a_token		payload or envelope member
+requester_kind	not_a_token		payload or envelope member
 RESERVED_PREFIX_VIOLATION	http_code		wire error code of the HTTP surface
+rows_excluded	not_a_token		payload or envelope member
+run_kind	not_a_token		payload or envelope member
+sample_size	not_a_token		payload or envelope member
+sample_size_gate	not_a_token		payload or envelope member
 SIGNATURE_VERIFICATION_FAILED	http_code		wire error code of the HTTP surface
 SUBSTRATE_LAGGING	http_code		wire error code of the HTTP surface
 TPM_2_0	not_a_token		enumeration value, not a fault
@@ -746,6 +755,7 @@ what_was_false	not_a_token		payload or envelope member
 widened_at	not_a_token		payload or envelope member
 window_end	not_a_token		payload or envelope member
 window_secs	not_a_token		constant or parameter name
+window_to	not_a_token		payload or envelope member
 wise_authority	not_a_token		enumeration value, not a fault
 withdrawal_reason	not_a_token		payload or envelope member
 witness_relation	not_a_token		payload or envelope member

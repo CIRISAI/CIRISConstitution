@@ -280,7 +280,6 @@ These are settled. Each row names the gap, its terminal status, and the section 
 | A public room's seat for a person with no age row, and a ward with several guardians ([CC 3.4.13](part_3_the_namespace.md#3.4.13)) | **OPEN.** No sentence says whether a person with no age row on record accepts a public room's seat alone. No row carries the co-sign of Q7 for a guardian who speaks there for a ward. |
 | What an agent's capacity score records, and what reads it ([CC 3.1.5](part_3_the_namespace.md#3.1.5), [CC 3.1.8.1](part_3_the_namespace.md#3.1.8.1), [CC 3.4.5](part_3_the_namespace.md#3.4.5)) | **CLOSED** in [CC 3.1.8.1](part_3_the_namespace.md#3.1.8.1). The score is a record of benefit exchanged, read from the agent's own traces of serving other people over a window of completion instants. It is evidence only: no gate, seat, count, weight or grant reads it, and a row carries a count of people, never a reference to one. |
 | The secret that blinds a requester ([CC 3.1.5](part_3_the_namespace.md#3.1.5), [CC 3.1.8.1](part_3_the_namespace.md#3.1.8.1)) | **OPEN.** The agent holds the secret, so a person served by two agents of one owner counts once under each. No sentence says whether the secret rotates. |
-| A small people count on a `capacity:*` row ([CC 3.1.8.1](part_3_the_namespace.md#3.1.8.1), [CC 2.1](part_2_the_grammar.md#2.1)) | **OPEN.** No sentence says whether `distinct_requesters` is withheld from a row below a minimum, so a row can carry a people count of one. |
 | The re-seating row of an agent's key ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The members' lift of a moderator's lone removal of an agent's key is a re-seating row that cites the removal and names the objections that are its voices. No family carries that row. |
 | Rejoining by an external commit ([CC 5.1](part_5_transport_substrate.md#5.1)) | **OPEN.** No family carries a GroupInfo, so no member rejoins by an external commit. A member off the deciding line rejoins only by applying that line or by another member's Add. |
 | Counted changes at one head by different voices ([CC 2.7.8](part_2_the_grammar.md#2.7.8)) | **OPEN.** Two counted changes to one body that name the same head, each met by a different set of voices, have no order the text states. |
@@ -2048,7 +2047,7 @@ Fold:
 - `absent=refuse` (CC 3.4.5)
 - `reads=capacity:{factor}&live; key=attested_key_id,dimension,attesting_key_id; combine=min(C,I_int,R,I_inc,S); absent=undefined; by=reader` (CC 3.1.4, CC 3.1.8.1)
 
-Body: `consent_basis`, `feature_dim`, `min_feature_dim`, `n_eff_floor`, `n_eff_h`, `n_eff_pr`, `sample_size`, `sample_size_gate`, `target_n_eff`, `window`
+Body: `consent_basis`, `distinct_requesters` (text only), `distinct_requesters_floor` (text only), `feature_dim`, `min_feature_dim`, `n_eff_floor`, `n_eff_h`, `n_eff_pr`, `projection` (text only), `rows_excluded` (text only), `sample_size`, `sample_size_gate`, `target_n_eff`, `window`, `window_from` (text only), `window_to` (text only)
 
 **`capacity:relay_delivery`** — Facts, account
 
@@ -2082,7 +2081,7 @@ Count: `none`
 Fold:
 - `by=advisory` (CC 3.1.8)
 
-Body: `consent_basis`, `feature_dim`, `min_feature_dim`, `n_eff_floor`, `n_eff_h`, `n_eff_pr`, `sample_size`, `sample_size_gate`, `target_n_eff`, `window`
+Body: `consent_basis`, `distinct_requesters` (text only), `distinct_requesters_floor` (text only), `feature_dim`, `min_feature_dim`, `n_eff_floor`, `n_eff_h`, `n_eff_pr`, `projection` (text only), `rows_excluded` (text only), `sample_size`, `sample_size_gate`, `target_n_eff`, `window`, `window_from` (text only), `window_to` (text only)
 
 **`capacity_assurance:{level}:{domain}:{band}:{version}`** — Facts, account
 
