@@ -101,7 +101,7 @@ group:roster	feeds=replication.audience	CC 4.4.3.10	subscriber_set(C) = resolve_
 group:roster	reads=head	CC 4.4.3.21	a family has one head, the roster version this node holds
 identity:occurrence	reads=own&at(now); key=identity_key_id; result=set; by=node	CC 4.4.3.23	For identity `I`, the current self-collective is computed as:
 consent:state:{stance}	pick=max(asserted_at); by=reader	CC 4.4.3.25	consent state evolves over time; consumer policy resolves the effective consent verdict by folding each party's `consent:state:*` rows apart, gated by `valid_until`, and tracks
-consent:state:{stance}	reads=own&signer:subject|proxy	CC 4.4.3.30	.where(party(row) ∈ parties(s))   // party(row): the person its signer speaks for at that row
+consent:state:{stance}	reads=own&signer:subject|proxy	CC 4.4.3.30	.where(group(row) ∈ parties(s) OR signer(row) is a roster key of a party of s)
 consent:state:{stance}	absent=unspecified	CC 4.4.3.30	if rows is empty: return unspecified
 consent:state:{stance}	pick=max(asserted_at)	CC 4.4.3.30	// Third, latest-wins among the grants that remain
 consent:state:{stance}	result=state(granted|revoked|expired|unspecified)	CC 4.4.3.30	expired if g is null

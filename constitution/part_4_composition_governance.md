@@ -1318,19 +1318,20 @@ Producers MAY mitigate by partitioning content into per-subject Contributions (e
 
 For a target Contribution `T` carrying `subject_key_ids` of length ≥ 1, the effective consent state per subject `s ∈ T.subject_key_ids` is computed party by party. The parties of `s` are `s` and those who may consent for it. For an agent or node key they are the key and its one owner ([CC 3.2](part_3_the_namespace.md#3.2)). For a person they are the person and the proxies of its `delegates_to` chain.
 
-**Who a party is (normative).** The party of a consent row is the person its signer speaks for at that row, so the roster keys of one self are one party ([CC 3.3.6.4](part_3_the_namespace.md#3.3.6.4)). The party is never the signer key, and it is never read at a later head. A revocation by a key evicted since therefore still blocks until that person grants again. A grant whose signer speaks for no person at its row counts for no one. A revocation whose signer speaks for no person at its row blocks until that same key grants again. An owner's row counts toward a key it owns only where it names that key in `for_key_id`.
+**Who a party is (normative).** The party of a consent row is the one its signer speaks for at that row, never read at a later head. A roster key of a self speaks for that person, so the roster keys of one self are one party ([CC 3.3.6.4](part_3_the_namespace.md#3.3.6.4)). A key that is in no self's roster is its own party: an agent key or a node key speaks for itself and never for its owner ([CC 4.5.13](#4.5.13)). A revocation by a roster key evicted since therefore still blocks until that person grants again. A roster key speaks for no party where two selves' rosters hold it, or where no roster head the row names seats it. Such a key's grant counts for no one, and its revocation blocks until that same key grants again. An owner's row counts toward a key it owns only where it names that key in `for_key_id`.
 
 ```
 resolve_consent(T, s, now):
+  // group(row): the party its signer speaks for at that row, or the signer key where it is a roster key that speaks for no party
   rows = federation_attestations.where(target == T).where(dimension matches "consent:state:*")
-           .where(party(row) ∈ parties(s))   // party(row): the person its signer speaks for at that row
+           .where(group(row) ∈ parties(s) OR signer(row) is a roster key of a party of s)
   if rows is empty: return unspecified      // subject named but never declared
-  verdict[p] = fold_party(rows.where(party(row) == p), now) for each party p of s
+  verdict[g] = fold_party(rows.where(group(row) == g), now) for each group g
   return:
-    revoked     if some verdict[p] is revoked              // a revocation or a withdrawal blocks
-    granted     if some verdict[p] is granted and p speaks for a person
-    expired     if some verdict[p] is expired
-    unspecified otherwise                                  // an expired or unspecified party neither grants nor blocks
+    revoked     if some verdict[g] is revoked              // a revocation or a withdrawal blocks
+    granted     if some verdict[g] is granted and g is a party of s
+    expired     if some verdict[g] is expired
+    unspecified otherwise                                  // an expired or unspecified group neither grants nor blocks
 
 fold_party(P, now):
   // First, an admitted `withdraws` has precedence over every state row: a

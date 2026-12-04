@@ -2789,7 +2789,7 @@ p4	1132	4.4.3.29	kernel	content_ingestion	none	*	MAY	states		Producers may parti
 p4	1134	4.4.3.29	kernel	withdraw	subject_rule	withdraws	is	restates	2.4.1.1	A per-subject withdraws is admitted exactly as a single-subject one; the rule does not change for more subjects	
 p4	1134	4.4.3.29	kernel	withdraw	projection	withdraws	is	restates	4.4.3.30	Latest-wins and revoke-is-terminal apply per subject; any one subject's terminal withdraws evicts for all	
 p4	1134	4.4.3.29	kernel	conformance	projection	withdraws	is	states		There is no separate evict event: the withdrawal is the evict; substrates implement the OR over per-subject revocation state	
-p4	1142	4.4.3.30	family	consent_fold	projection	consent	is	states		Consent state rows for subject s are those of its parties, each row's party being the person its signer speaks for at that row	
+p4	1142	4.4.3.30	family	consent_fold	projection	consent	is	states		Consent state rows for subject s are those of its parties, each row's party being the one its signer speaks for at that row, and those of a roster key of a party that speaks for no party	
 p4	1144	4.4.3.30	family	consent_fold	projection	consent	is	states		A subject named but never declaring resolves to unspecified	
 p4	1146	4.4.3.30	kernel	withdraw	projection	consent,withdraws	is	states		An admitted withdraws has precedence over every state row; a withdrawn row is out of the fold and its withdrawal still sets its party's boundary	
 p4	1152	4.4.3.30	family	supersede	lifecycle	consent	is	states		A revoke is terminal for the grant it names by supersedes_id; a party's revoke puts out every grant of that party asserted at or before it	
