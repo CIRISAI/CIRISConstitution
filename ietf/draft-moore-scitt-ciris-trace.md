@@ -1826,8 +1826,8 @@ level, the deployment profile, every component and its
 
 For the reference agent this form holds from agent 3.0, which pins
 server 0.6 and seals each trace with the statement's composite alone.
-That is the plan stated by the CIRIS project and by the agent and
-server sessions, not a measurement: agent 3.0 is not built, and no
+That is the CIRIS project's stated plan, not a measurement: agent 3.0
+is not built, and no
 released implementation yet emits a trace as such a statement.
 CIRISAgent v2.24.4-stable and the 2.25 candidate seal with the
 per-trace form of {{current-form}} ({{divergences}}).  The transition
@@ -2786,7 +2786,7 @@ One `CONSCIENCE_RESULT` per pass:
 : Code: one per pass, `is_recursive` true on a pass that judged a redraft ({{conscience-result}}).  Traces: one `CONSCIENCE_RESULT` per thought, `attempt_index` 0 and `is_recursive` false on all 88, and one `ASPDMA_RESULT` per thought; no thought in the run was reselected.  Not confirmed on a sealed trace.
 
 Trace signature on the branch:
-: Specified ({{statement-sig}}): one signature, the statement's composite under a signature suite in force; no signature of the trace's own under another algorithm.  Code: at commit d4147c059, as at 37c368143, the agent does not sign a trace itself; the trace is sealed and signed by the sealing library of the pinned server wheel (`ciris-server` 0.5.255, storage engine v61.4.4), as at v2.24.4-stable.  Traces: on all 88 traces of {{sources}} and all 88 traces of a second mock-model run of the branch (started 2026-12-04 after commit 37c368143 was made and before the next commit, so before 650ad94b0; its record does not name the agent commit), the envelope carries the current form ({{current-form}}): `signature` of 64 bytes and `signature_key_id`, and beside them `pqc_key_id`, `pubkey_ml_dsa_65` of 1952 bytes and `signature_ml_dsa_65` of 3309 bytes, the size of a lone ML-DSA-65 signature, not the 3373-byte composite; `trace_schema_version` is `3.0.0`.  Verified.  So the 2.25 candidate seals with the per-trace form, as v2.24.4-stable does.  Agent 3.0, on server 0.6, is to seal with the statement's composite alone; that is the plan as stated by the CIRIS project and by the agent and server sessions, not a measurement.
+: Specified ({{statement-sig}}): one signature, the statement's composite under a signature suite in force; no signature of the trace's own under another algorithm.  Code: at commit d4147c059, as at 37c368143, the agent does not sign a trace itself; the trace is sealed and signed by the sealing library of the pinned server wheel (`ciris-server` 0.5.255, storage engine v61.4.4), as at v2.24.4-stable.  Traces: on all 88 traces of {{sources}} and all 88 traces of a second mock-model run of the branch (started 2026-12-04 after commit 37c368143 was made and before the next commit, so before 650ad94b0; its record does not name the agent commit), the envelope carries the current form ({{current-form}}): `signature` of 64 bytes and `signature_key_id`, and beside them `pqc_key_id`, `pubkey_ml_dsa_65` of 1952 bytes and `signature_ml_dsa_65` of 3309 bytes, the size of a lone ML-DSA-65 signature, not the 3373-byte composite; `trace_schema_version` is `3.0.0`.  Verified.  So the 2.25 candidate seals with the per-trace form, as v2.24.4-stable does.  Agent 3.0, on server 0.6, is to seal with the statement's composite alone; that is the CIRIS project's stated plan, not a measurement.
 
 `requester_id` and the context manifest:
 : Code: the same per-agent secret blinds `requester_id` and the manifest's `authn.subject_id`.  Traces: at `detailed`, `requester_id` equals the manifest's `subject_id` (form `hmac_sha256_16`) on 44 of 44; at `full_traces` the manifest carries the identifier raw (form `raw`) and `requester_id` stays keyed.  Verified.
