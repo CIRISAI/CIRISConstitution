@@ -32,14 +32,14 @@
    "invariants": 317,
    "claims": 609,
    "entries": 20,
-   "refusal_tokens": 165
+   "refusal_tokens": 166
   },
   "not_here": {
    "trace_step_refusals": "the per-step refused map of each T0–T19 trace is CIRISServer's harness output (packaging/csd4/traces.json vendored in CIRISClient); CC indexes the tokens it names by section under refusal_tokens",
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "24c46ed951df1ceb1f236440d3417b17737924ca75e1c0725f0bd1e33f841c54"
+  "chain_sha256": "9337640e77394d212a8f373100f4bc7dd594aeb1a4d0cf9f64abaef96c97b2e1"
  },
  "chain": [
   {
@@ -57023,6 +57023,9 @@
    "5.1": "after_refusal"
   },
   "leaf_vouch_presentation_invalid": {
+   "5.1": "after_refusal"
+  },
+  "leaf_vouch_suite_retired": {
    "5.1": "after_refusal"
   },
   "legal_hold": {

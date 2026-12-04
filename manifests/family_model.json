@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "5acd0862365f49ca728a20f8110ba70847797a111034f4de9033621f2ef541ef",
+  "registry_sha256": "472cf54026a727dd329e72787fac16c05e12d65e2d152a0ae1d68a049fcbbb25",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -46178,6 +46178,14 @@
        "cc_ref": "CC 5.3.3.8"
       },
       {
+       "member": "mls",
+       "type": "mls-state",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 5.1"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "optional",
@@ -60666,10 +60674,26 @@
        "cc_ref": "CC 5.1"
       },
       {
-       "member": "group",
+       "member": "mls",
+       "type": "mls-state",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 5.1"
+      },
+      {
+       "member": "call",
        "type": "bstr .size 32",
        "presence": "optional",
-       "when": "where the row names its group",
+       "when": "iff the Commit is of a call group",
+       "in_cddl": true,
+       "cc_ref": "CC 5.1"
+      },
+      {
+       "member": "evidence_refs",
+       "type": "[hash-digest]",
+       "presence": "optional",
+       "when": "where a second-suite Commit names its tree",
        "in_cddl": true,
        "cc_ref": "CC 5.1"
       },
@@ -61016,6 +61040,14 @@
       {
        "member": "message",
        "type": "bstr",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 5.1"
+      },
+      {
+       "member": "suite",
+       "type": "77 / 61517",
        "presence": "required",
        "when": "always",
        "in_cddl": true,
@@ -61373,7 +61405,7 @@
       },
       {
        "member": "suite",
-       "type": "77",
+       "type": "77 / 61517",
        "presence": "required",
        "when": "always",
        "in_cddl": true,
