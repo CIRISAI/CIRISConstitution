@@ -315,8 +315,8 @@ reference implementation, the CIRIS agent:
 | Role | Stages in the reference implementation |
 |---|---|
 | drafter | `aspdma` (action selection) |
-| second_pass | `tsaspdma`, `dsaspdma`, `fsaspdma`, `msaspdma`, `rsaspdma` (one per verb: tool, defer, forget, memorize, recall) |
-| evaluator | `csdma` (common sense), `dsdma` (domain), `pdma` (principles), `idma` (intuition) |
+| second_pass | `tsaspdma`, `dsaspdma`, `fsaspdma`, `msaspdma`, `rsaspdma`, `tkaspdma` (one per verb: tool, defer, forget, memorize, recall, task_complete) |
+| evaluator | `pdma` (principles), `idma` (intuition) |
 | judge | `voice`, `govrule`, `govrecord`, `fidelity` |
 {: title="Stages and their roles"}
 
@@ -1657,9 +1657,8 @@ CIRISAgent 2.25 candidate (development branch, not released):
   in one pass (`pdma` and `idma`), the drafter `aspdma`, a second
   pass, and three conscience shards at the four judge stages `voice`,
   `govrule`, `govrecord` and `fidelity`.  `csdma` and `dsdma` are not
-  called; their rows are kept, with `request`, `history` and
-  `tool_output` in stub form, and they are listed in `ablated_stages`
-  with `voice`.  `rule_blind_judges` lists `voice` and `fidelity`.
+  carried: policy version 7 removes their rows (the clean release; they were ablated in versions 3 to 6). `ablated_stages`
+  lists `voice`, and `rule_blind_judges` lists `voice` and `fidelity`.
   The required-row rule of {{predicates}} and the stage roles are
   those of v2.24.4-stable.  Each stage's rows, by what a row admits
   and which rows require their kind:
