@@ -24,7 +24,7 @@ act_names_no_head	concludes_nothing	2.4.1.1	p2:344	A row that exercises a standi
 action_approval_mismatch	refusal	2.7.11	p2:2347	`action_approval_mismatch` | not dispatched | the approval names another fingerprint
 action_not_reviewed	refusal	2.7.11	p2:2343	`action_not_reviewed` | not dispatched | no record names this fingerprint in this thought
 action_objection_not_carried	refusal	2.7.11	p2:2346	`action_objection_not_carried` | not dispatched | an objection to another draft of the thought is not named as considered
-action_objection_undischarged	refusal	2.7.11	p2:2345	`action_objection_undischarged` | not dispatched | an objection to this fingerprint is not named with a trusted row
+action_objection_undischarged	refusal	2.7.11	p2:2345	`action_objection_undischarged` | not dispatched | an objection to this fingerprint is neither withdrawn by its faculties nor named with a trusted row
 action_review_incomplete	refusal	2.7.11	p2:2344	`action_review_incomplete` | not dispatched | a faculty's pass is missing
 admission_capability_not_admitted	refusal	2.7.11	p2:2336	`admission_capability_not_admitted` | the effect is refused | no live row names the capability
 admission_capability_not_held	refusal	2.7.11	p2:2337	`admission_capability_not_held` | the effect is refused | the unit's parent lacks the capability
