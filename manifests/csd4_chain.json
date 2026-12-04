@@ -3,7 +3,7 @@
   "source": "tools/build_csd4_chain.py",
   "pins": {
    "state_table_sha256": "de3bceb432d393ec73ecc6960f12d752d16a0636e184cf55ac71fa1005504da6",
-   "invariants_sha256": "23ebd901ad2fe1a5990e3caae660836c0d915a66ff1db7f5766fcc1f0f4771e1",
+   "invariants_sha256": "ce294682ebae92920484b1492b824119ea9011f042900344835a4f9fcd693020",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
    "claims_sha256": "30cf9558eb1339fcdab512f0f736c315fb0a17629cdef030a98b35e66ab72b94",
@@ -29,7 +29,7 @@
   "counts": {
    "atoms": 156,
    "states": 242,
-   "invariants": 317,
+   "invariants": 321,
    "claims": 609,
    "entries": 20,
    "refusal_tokens": 165
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "24c46ed951df1ceb1f236440d3417b17737924ca75e1c0725f0bd1e33f841c54"
+  "chain_sha256": "3b14b17943d1133c79cc98f66947a63b606c423c0c5c02d074481cff773a85fa"
  },
  "chain": [
   {
@@ -14555,7 +14555,7 @@
      "symbol": "Inv_ReplicationNeedsDirectedGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; blind_send twin fails"
+     "verdict": "not run; blind_send twin must fail"
     },
     {
      "inv_id": "CN.replstanding",
@@ -14564,7 +14564,7 @@
      "symbol": "Inv_ReplicationGrantHasStanding",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; stranger_repl twin fails"
+     "verdict": "not run; stranger_repl twin must fail"
     }
    ],
    "claims": [
@@ -14741,7 +14741,7 @@
      "symbol": "Inv_ReplicationNeedsDirectedGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; blind_send twin fails"
+     "verdict": "not run; blind_send twin must fail"
     },
     {
      "inv_id": "CN.replstanding",
@@ -14750,7 +14750,7 @@
      "symbol": "Inv_ReplicationGrantHasStanding",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; stranger_repl twin fails"
+     "verdict": "not run; stranger_repl twin must fail"
     }
    ],
    "claims": [
@@ -15794,7 +15794,7 @@
      "symbol": "Inv_ReplicationNeedsDirectedGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; blind_send twin fails"
+     "verdict": "not run; blind_send twin must fail"
     },
     {
      "inv_id": "RG.recv",
@@ -16059,7 +16059,7 @@
      "symbol": "Inv_ReplicationNeedsDirectedGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; blind_send twin fails"
+     "verdict": "not run; blind_send twin must fail"
     },
     {
      "inv_id": "RG.recv",
@@ -16389,7 +16389,7 @@
      "symbol": "Inv_ReplicationNeedsDirectedGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; blind_send twin fails"
+     "verdict": "not run; blind_send twin must fail"
     },
     {
      "inv_id": "RG.recv",
@@ -16664,7 +16664,7 @@
      "symbol": "Inv_ReplicationNeedsDirectedGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; blind_send twin fails"
+     "verdict": "not run; blind_send twin must fail"
     },
     {
      "inv_id": "RG.recv",
@@ -17768,7 +17768,7 @@
      "symbol": "Inv_ReplicationNeedsDirectedGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; blind_send twin fails"
+     "verdict": "not run; blind_send twin must fail"
     },
     {
      "inv_id": "RG.recv",
@@ -37601,7 +37601,7 @@
      "symbol": "Inv_RevocationIsBoundary",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "not run; no_boundary, one_boundary, party_head, withdrawn_dropped, unresolved_revoke_ignored and unnamed_regrant twins must fail"
     },
     {
      "inv_id": "CN.tie",
@@ -37610,7 +37610,7 @@
      "symbol": "Inv_RevokedOverridesGranted",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "not run; no_boundary twin must fail"
     },
     {
      "inv_id": "CN.stranger",
@@ -37619,7 +37619,16 @@
      "symbol": "Inv_StrangerNeverGrants",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; instant and stranger_ok twins fail"
+     "verdict": "not run; instant and stranger_ok twins must fail"
+    },
+    {
+     "inv_id": "CN.recant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_OwnerCanRecant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; literal_signer twin must fail"
     },
     {
      "inv_id": "CN.backdate",
@@ -37628,7 +37637,7 @@
      "symbol": "Inv_BackdateBounded",
      "kind": "safety",
      "claim_id": "CLM-admission-freshness-window",
-     "verdict": "closes; no_W twin fails"
+     "verdict": "not run; no_W twin must fail"
     },
     {
      "inv_id": "CN.lateW",
@@ -37637,7 +37646,7 @@
      "symbol": "Inv_LateRevocationWithinW",
      "kind": "safety",
      "claim_id": "CLM-admission-freshness-window",
-     "verdict": "closes; no_W twin fails; fails of a revocation that waited (Inv_LateRevocationWithinW_Waited)"
+     "verdict": "not run; no_W twin must fail; must fail of a revocation that waited (Inv_LateRevocationWithinW_Waited)"
     },
     {
      "inv_id": "CN.scope",
@@ -37646,7 +37655,7 @@
      "symbol": "Inv_EmptyScopeMatchesNothing",
      "kind": "safety",
      "claim_id": "CLM-consent-scope-is-envelope-member",
-     "verdict": "closes; any_scope twin fails"
+     "verdict": "not run; any_scope twin must fail"
     },
     {
      "inv_id": "CN.decayfwd",
@@ -37655,7 +37664,7 @@
      "symbol": "Inv_DecayForwardOnly",
      "kind": "safety",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; eager_decay twin fails"
+     "verdict": "not run; eager_decay twin must fail"
     },
     {
      "inv_id": "CN.decaystart",
@@ -37664,7 +37673,7 @@
      "symbol": "Prop_DecayStarts",
      "kind": "liveness",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_never twin fails"
+     "verdict": "not run; decay_never twin must fail"
     },
     {
      "inv_id": "CN.expiry",
@@ -37673,16 +37682,43 @@
      "symbol": "Inv_ExpiryEmittedBySubstrate",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; forged_expiry twin fails"
+     "verdict": "not run; forged_expiry twin must fail"
     },
     {
-     "inv_id": "CN.tieid",
+     "inv_id": "CN.replaced",
      "model": "consent",
      "source": "formal/consent/Consent.tla",
-     "symbol": "Inv_TieOnSmallestId",
+     "symbol": "Inv_ReplacedGrantSilent",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; tie_largest twin fails"
+     "verdict": "not run; replaced_counts twin must fail"
+    },
+    {
+     "inv_id": "CN.kernelcases",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_KernelCases",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; twelve plants of the fold must fail against it"
+    },
+    {
+     "inv_id": "CN.evidence",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_EvidenceIsAParty",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; unresolved_grant_counts and owner_any_key twins must fail"
+    },
+    {
+     "inv_id": "CN.personregrant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_PersonCanRegrant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; party_signer twin must fail"
     }
    ],
    "claims": [
@@ -37987,7 +38023,7 @@
      "symbol": "Inv_RevocationIsBoundary",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "not run; no_boundary, one_boundary, party_head, withdrawn_dropped, unresolved_revoke_ignored and unnamed_regrant twins must fail"
     },
     {
      "inv_id": "CN.tie",
@@ -37996,7 +38032,7 @@
      "symbol": "Inv_RevokedOverridesGranted",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "not run; no_boundary twin must fail"
     },
     {
      "inv_id": "CN.stranger",
@@ -38005,7 +38041,16 @@
      "symbol": "Inv_StrangerNeverGrants",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; instant and stranger_ok twins fail"
+     "verdict": "not run; instant and stranger_ok twins must fail"
+    },
+    {
+     "inv_id": "CN.recant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_OwnerCanRecant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; literal_signer twin must fail"
     },
     {
      "inv_id": "CN.backdate",
@@ -38014,7 +38059,7 @@
      "symbol": "Inv_BackdateBounded",
      "kind": "safety",
      "claim_id": "CLM-admission-freshness-window",
-     "verdict": "closes; no_W twin fails"
+     "verdict": "not run; no_W twin must fail"
     },
     {
      "inv_id": "CN.lateW",
@@ -38023,7 +38068,7 @@
      "symbol": "Inv_LateRevocationWithinW",
      "kind": "safety",
      "claim_id": "CLM-admission-freshness-window",
-     "verdict": "closes; no_W twin fails; fails of a revocation that waited (Inv_LateRevocationWithinW_Waited)"
+     "verdict": "not run; no_W twin must fail; must fail of a revocation that waited (Inv_LateRevocationWithinW_Waited)"
     },
     {
      "inv_id": "CN.scope",
@@ -38032,7 +38077,7 @@
      "symbol": "Inv_EmptyScopeMatchesNothing",
      "kind": "safety",
      "claim_id": "CLM-consent-scope-is-envelope-member",
-     "verdict": "closes; any_scope twin fails"
+     "verdict": "not run; any_scope twin must fail"
     },
     {
      "inv_id": "CN.decayfwd",
@@ -38041,7 +38086,7 @@
      "symbol": "Inv_DecayForwardOnly",
      "kind": "safety",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; eager_decay twin fails"
+     "verdict": "not run; eager_decay twin must fail"
     },
     {
      "inv_id": "CN.decaystart",
@@ -38050,7 +38095,7 @@
      "symbol": "Prop_DecayStarts",
      "kind": "liveness",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_never twin fails"
+     "verdict": "not run; decay_never twin must fail"
     },
     {
      "inv_id": "CN.expiry",
@@ -38059,16 +38104,43 @@
      "symbol": "Inv_ExpiryEmittedBySubstrate",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; forged_expiry twin fails"
+     "verdict": "not run; forged_expiry twin must fail"
     },
     {
-     "inv_id": "CN.tieid",
+     "inv_id": "CN.replaced",
      "model": "consent",
      "source": "formal/consent/Consent.tla",
-     "symbol": "Inv_TieOnSmallestId",
+     "symbol": "Inv_ReplacedGrantSilent",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; tie_largest twin fails"
+     "verdict": "not run; replaced_counts twin must fail"
+    },
+    {
+     "inv_id": "CN.kernelcases",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_KernelCases",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; twelve plants of the fold must fail against it"
+    },
+    {
+     "inv_id": "CN.evidence",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_EvidenceIsAParty",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; unresolved_grant_counts and owner_any_key twins must fail"
+    },
+    {
+     "inv_id": "CN.personregrant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_PersonCanRegrant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; party_signer twin must fail"
     }
    ],
    "claims": [
@@ -38373,7 +38445,7 @@
      "symbol": "Inv_RevocationIsBoundary",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "not run; no_boundary, one_boundary, party_head, withdrawn_dropped, unresolved_revoke_ignored and unnamed_regrant twins must fail"
     },
     {
      "inv_id": "CN.tie",
@@ -38382,7 +38454,7 @@
      "symbol": "Inv_RevokedOverridesGranted",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "not run; no_boundary twin must fail"
     },
     {
      "inv_id": "CN.stranger",
@@ -38391,7 +38463,16 @@
      "symbol": "Inv_StrangerNeverGrants",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; instant and stranger_ok twins fail"
+     "verdict": "not run; instant and stranger_ok twins must fail"
+    },
+    {
+     "inv_id": "CN.recant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_OwnerCanRecant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; literal_signer twin must fail"
     },
     {
      "inv_id": "CN.backdate",
@@ -38400,7 +38481,7 @@
      "symbol": "Inv_BackdateBounded",
      "kind": "safety",
      "claim_id": "CLM-admission-freshness-window",
-     "verdict": "closes; no_W twin fails"
+     "verdict": "not run; no_W twin must fail"
     },
     {
      "inv_id": "CN.lateW",
@@ -38409,7 +38490,7 @@
      "symbol": "Inv_LateRevocationWithinW",
      "kind": "safety",
      "claim_id": "CLM-admission-freshness-window",
-     "verdict": "closes; no_W twin fails; fails of a revocation that waited (Inv_LateRevocationWithinW_Waited)"
+     "verdict": "not run; no_W twin must fail; must fail of a revocation that waited (Inv_LateRevocationWithinW_Waited)"
     },
     {
      "inv_id": "CN.scope",
@@ -38418,7 +38499,7 @@
      "symbol": "Inv_EmptyScopeMatchesNothing",
      "kind": "safety",
      "claim_id": "CLM-consent-scope-is-envelope-member",
-     "verdict": "closes; any_scope twin fails"
+     "verdict": "not run; any_scope twin must fail"
     },
     {
      "inv_id": "CN.decayfwd",
@@ -38427,7 +38508,7 @@
      "symbol": "Inv_DecayForwardOnly",
      "kind": "safety",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; eager_decay twin fails"
+     "verdict": "not run; eager_decay twin must fail"
     },
     {
      "inv_id": "CN.decaystart",
@@ -38436,7 +38517,7 @@
      "symbol": "Prop_DecayStarts",
      "kind": "liveness",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_never twin fails"
+     "verdict": "not run; decay_never twin must fail"
     },
     {
      "inv_id": "CN.expiry",
@@ -38445,16 +38526,43 @@
      "symbol": "Inv_ExpiryEmittedBySubstrate",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; forged_expiry twin fails"
+     "verdict": "not run; forged_expiry twin must fail"
     },
     {
-     "inv_id": "CN.tieid",
+     "inv_id": "CN.replaced",
      "model": "consent",
      "source": "formal/consent/Consent.tla",
-     "symbol": "Inv_TieOnSmallestId",
+     "symbol": "Inv_ReplacedGrantSilent",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; tie_largest twin fails"
+     "verdict": "not run; replaced_counts twin must fail"
+    },
+    {
+     "inv_id": "CN.kernelcases",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_KernelCases",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; twelve plants of the fold must fail against it"
+    },
+    {
+     "inv_id": "CN.evidence",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_EvidenceIsAParty",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; unresolved_grant_counts and owner_any_key twins must fail"
+    },
+    {
+     "inv_id": "CN.personregrant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_PersonCanRegrant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; party_signer twin must fail"
     }
    ],
    "claims": [
@@ -38759,7 +38867,7 @@
      "symbol": "Inv_DecayForwardOnly",
      "kind": "safety",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; eager_decay twin fails"
+     "verdict": "not run; eager_decay twin must fail"
     },
     {
      "inv_id": "CN.decayrank",
@@ -38768,7 +38876,7 @@
      "symbol": "Prop_DecayForwardOnly",
      "kind": "safety-temporal",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_back twin fails"
+     "verdict": "not run; decay_back twin must fail"
     },
     {
      "inv_id": "CN.decaycomp",
@@ -38777,7 +38885,7 @@
      "symbol": "Prop_DecayCompletes",
      "kind": "liveness",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_stalls twin fails"
+     "verdict": "not run; decay_stalls twin must fail"
     },
     {
      "inv_id": "CN.decaystart",
@@ -38786,7 +38894,7 @@
      "symbol": "Prop_DecayStarts",
      "kind": "liveness",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_never twin fails"
+     "verdict": "not run; decay_never twin must fail"
     }
    ],
    "claims": [
@@ -39059,7 +39167,7 @@
      "symbol": "Inv_DecayForwardOnly",
      "kind": "safety",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; eager_decay twin fails"
+     "verdict": "not run; eager_decay twin must fail"
     },
     {
      "inv_id": "CN.decayrank",
@@ -39068,7 +39176,7 @@
      "symbol": "Prop_DecayForwardOnly",
      "kind": "safety-temporal",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_back twin fails"
+     "verdict": "not run; decay_back twin must fail"
     },
     {
      "inv_id": "CN.decaycomp",
@@ -39077,7 +39185,7 @@
      "symbol": "Prop_DecayCompletes",
      "kind": "liveness",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_stalls twin fails"
+     "verdict": "not run; decay_stalls twin must fail"
     },
     {
      "inv_id": "CN.decaystart",
@@ -39086,7 +39194,7 @@
      "symbol": "Prop_DecayStarts",
      "kind": "liveness",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_never twin fails"
+     "verdict": "not run; decay_never twin must fail"
     }
    ],
    "claims": [
@@ -39359,7 +39467,7 @@
      "symbol": "Inv_DecayForwardOnly",
      "kind": "safety",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; eager_decay twin fails"
+     "verdict": "not run; eager_decay twin must fail"
     },
     {
      "inv_id": "CN.decayrank",
@@ -39368,7 +39476,7 @@
      "symbol": "Prop_DecayForwardOnly",
      "kind": "safety-temporal",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_back twin fails"
+     "verdict": "not run; decay_back twin must fail"
     },
     {
      "inv_id": "CN.decaycomp",
@@ -39377,7 +39485,7 @@
      "symbol": "Prop_DecayCompletes",
      "kind": "liveness",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_stalls twin fails"
+     "verdict": "not run; decay_stalls twin must fail"
     },
     {
      "inv_id": "CN.decaystart",
@@ -39386,7 +39494,7 @@
      "symbol": "Prop_DecayStarts",
      "kind": "liveness",
      "claim_id": "CLM-consent-decay-emitter-is-protocol-runner",
-     "verdict": "closes; decay_never twin fails"
+     "verdict": "not run; decay_never twin must fail"
     }
    ],
    "claims": [
@@ -39668,7 +39776,7 @@
      "symbol": "Inv_RevocationIsBoundary",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "not run; no_boundary, one_boundary, party_head, withdrawn_dropped, unresolved_revoke_ignored and unnamed_regrant twins must fail"
     },
     {
      "inv_id": "CN.recant",
@@ -39677,7 +39785,7 @@
      "symbol": "Inv_OwnerCanRecant",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; literal_signer twin fails"
+     "verdict": "not run; literal_signer twin must fail"
     },
     {
      "inv_id": "CN.headbackdate",
@@ -39686,7 +39794,7 @@
      "symbol": "Inv_BackdatedGrantRefused",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; instant twin fails"
+     "verdict": "not run; instant twin must fail"
     },
     {
      "inv_id": "CN.headinstant",
@@ -39695,7 +39803,7 @@
      "symbol": "Inv_InstantBuysNoStanding",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; instant twin fails"
+     "verdict": "not run; instant twin must fail"
     },
     {
      "inv_id": "CN.headverdict",
@@ -39704,7 +39812,7 @@
      "symbol": "Inv_SameVerdictOnceHeld",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; current_view twin fails"
+     "verdict": "not run; current_view twin must fail"
     },
     {
      "inv_id": "CN.headtransfer",
@@ -39713,7 +39821,7 @@
      "symbol": "Prop_TransferMovesNoVerdict",
      "kind": "safety-temporal",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; current_view twin fails"
+     "verdict": "not run; current_view twin must fail"
     },
     {
      "inv_id": "CN.transferfold",
@@ -39722,7 +39830,7 @@
      "symbol": "Prop_TransferKeepsFold",
      "kind": "safety-temporal",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes under InForce = counts; fails under InForce = ends; the text has both readings and neither is chosen"
+     "verdict": "not run; must hold under InForce = counts; must fail under InForce = ends; the text has both readings and neither is chosen"
     },
     {
      "inv_id": "CN.replacedends",
@@ -39731,7 +39839,7 @@
      "symbol": "Inv_ReplacedBindingEndsGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes under InForce = ends; fails under InForce = counts; the text has both readings and neither is chosen"
+     "verdict": "not run; must hold under InForce = ends; must fail under InForce = counts; the text has both readings and neither is chosen"
     },
     {
      "inv_id": "CN.heldwait",
@@ -39740,7 +39848,25 @@
      "symbol": "Inv_HeldUntilBindingArrives",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_wait twin fails"
+     "verdict": "not run; no_wait twin must fail"
+    },
+    {
+     "inv_id": "CN.evidence",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_EvidenceIsAParty",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; unresolved_grant_counts and owner_any_key twins must fail"
+    },
+    {
+     "inv_id": "CN.oldowner",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_WithdrawnOwnerNeverStopsNewOwner",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; former_owner_blocks twin must fail"
     }
    ],
    "claims": [
@@ -40038,7 +40164,7 @@
      "symbol": "Inv_RevocationIsBoundary",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "not run; no_boundary, one_boundary, party_head, withdrawn_dropped, unresolved_revoke_ignored and unnamed_regrant twins must fail"
     },
     {
      "inv_id": "CN.recant",
@@ -40047,7 +40173,7 @@
      "symbol": "Inv_OwnerCanRecant",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; literal_signer twin fails"
+     "verdict": "not run; literal_signer twin must fail"
     },
     {
      "inv_id": "CN.headbackdate",
@@ -40056,7 +40182,7 @@
      "symbol": "Inv_BackdatedGrantRefused",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; instant twin fails"
+     "verdict": "not run; instant twin must fail"
     },
     {
      "inv_id": "CN.headinstant",
@@ -40065,7 +40191,7 @@
      "symbol": "Inv_InstantBuysNoStanding",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; instant twin fails"
+     "verdict": "not run; instant twin must fail"
     },
     {
      "inv_id": "CN.headverdict",
@@ -40074,7 +40200,7 @@
      "symbol": "Inv_SameVerdictOnceHeld",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; current_view twin fails"
+     "verdict": "not run; current_view twin must fail"
     },
     {
      "inv_id": "CN.headtransfer",
@@ -40083,7 +40209,7 @@
      "symbol": "Prop_TransferMovesNoVerdict",
      "kind": "safety-temporal",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; current_view twin fails"
+     "verdict": "not run; current_view twin must fail"
     },
     {
      "inv_id": "CN.transferfold",
@@ -40092,7 +40218,7 @@
      "symbol": "Prop_TransferKeepsFold",
      "kind": "safety-temporal",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes under InForce = counts; fails under InForce = ends; the text has both readings and neither is chosen"
+     "verdict": "not run; must hold under InForce = counts; must fail under InForce = ends; the text has both readings and neither is chosen"
     },
     {
      "inv_id": "CN.replacedends",
@@ -40101,7 +40227,7 @@
      "symbol": "Inv_ReplacedBindingEndsGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes under InForce = ends; fails under InForce = counts; the text has both readings and neither is chosen"
+     "verdict": "not run; must hold under InForce = ends; must fail under InForce = counts; the text has both readings and neither is chosen"
     },
     {
      "inv_id": "CN.heldwait",
@@ -40110,7 +40236,25 @@
      "symbol": "Inv_HeldUntilBindingArrives",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_wait twin fails"
+     "verdict": "not run; no_wait twin must fail"
+    },
+    {
+     "inv_id": "CN.evidence",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_EvidenceIsAParty",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; unresolved_grant_counts and owner_any_key twins must fail"
+    },
+    {
+     "inv_id": "CN.oldowner",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_WithdrawnOwnerNeverStopsNewOwner",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "not run; former_owner_blocks twin must fail"
     }
    ],
    "claims": [
@@ -40399,7 +40543,7 @@
      "symbol": "Inv_ReplicationNeedsDirectedGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; blind_send twin fails"
+     "verdict": "not run; blind_send twin must fail"
     },
     {
      "inv_id": "CN.replstanding",
@@ -40408,7 +40552,7 @@
      "symbol": "Inv_ReplicationGrantHasStanding",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; stranger_repl twin fails"
+     "verdict": "not run; stranger_repl twin must fail"
     }
    ],
    "claims": [
@@ -41734,7 +41878,7 @@
      "symbol": "Inv_ReplicationNeedsDirectedGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; blind_send twin fails"
+     "verdict": "not run; blind_send twin must fail"
     },
     {
      "inv_id": "RG.recv",
@@ -49770,7 +49914,7 @@
      "symbol": "Inv_ReplicationNeedsDirectedGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
-     "verdict": "closes; blind_send twin fails"
+     "verdict": "not run; blind_send twin must fail"
     },
     {
      "inv_id": "RG.recv",
