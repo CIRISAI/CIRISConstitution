@@ -102,6 +102,9 @@ OBJECTS = [
     ("consent_replication", "A replication grant: the payload of a `consent:replication:{version}` row"),
     ("consent", "A consent row of any other leaf: the payload of a `consent:*` row other than `consent:replication`"),
     ("config", "A node's configuration: the payload of a `config:{scope}` row"),
+    ("capacity_factor", "A capacity factor: the payload of a `capacity:{factor}` row, and an entry of its `consent_basis`"),
+    ("capacity_composite", "The capacity composite: the payload of a `capacity:composite` row"),
+    ("capacity_relay", "A relay's measured delivery: the payload of a `capacity:relay_delivery` row"),
     ("owner_binding", "An owner-binding: the payload of an `ownership:{relation}:{target_kind}:{version}` row"),
     ("holon_claim", "A holon claim: the payload of a `holon:claim` row"),
     ("leaf_vouch", "A leaf vouch: the payload of an `mls:leaf_vouch` row"),
@@ -695,6 +698,26 @@ def _ref(n):
     return [2, [-16, bytes([n]) * 32]]
 
 
+CAPACITY_FACTORS = ("core_identity", "integrity", "resilience", "incompleteness_awareness", "sustained_coherence")   # CC 3.1.8.1
+CAPACITY_WINDOW = ("projection", "window_from", "window_to", "rows_excluded", "distinct_requesters", "distinct_requesters_floor")
+CAPACITY_INDETERMINATE = ("consent_basis", "sample_size", "feature_dim", "n_eff_pr", "n_eff_h", "window", "rows_excluded",
+                          "distinct_requesters", "window_from", "window_to", "projection")   # the evidence row (CC 3.1.8.1)
+
+
+def _capacity_common(t):
+    """The members every capacity:* row carries: one subject, a result, and the grant it relies on, named twice."""
+    return {"author": iref(2), "subject_key_ids": [iref(4)], "score": 412000, "confidence": 800000,
+            "consent_basis": [{"principal": iref(4), "paths": sorted(["subject", "delegates_to"], key=cde), "grant": _ref(40)}],
+            "cohort_scope": "self", "refs": {"also": {"cites": [_ref(40)]}}, "asserted_at": t}
+
+
+def _capacity_window(t):
+    """A trace window's measures (CC 3.1.8.1), with two configured gates set."""
+    return {"sample_size": 120, "feature_dim": 9, "n_eff_pr": Tag(4, [-1, 485]), "n_eff_h": 51, "window": 131,
+            "rows_excluded": 11, "distinct_requesters": 7, "window_from": t - 604800000, "window_to": t,
+            "projection": "trace_features:v2", "sample_size_gate": 100, "n_eff_floor": 30}
+
+
 def family_payloads():
     """{root: (family id, valid payload)}: one valid payload of each family rule, placeholder ids and digests."""
     t, dig = 1763078400000, [-16, bytes([7]) * 32]
@@ -727,6 +750,11 @@ def family_payloads():
         "config-row": ("config:.scope", {
             "author": iref(3), "dimension": "config:load:v1", "body": {"state": "shedding"}, "cohort_scope": "self",
             "asserted_at": t}),
+        "capacity-factor": ("capacity:.factor", dict(_capacity_common(t), dimension="capacity:integrity:v1", **_capacity_window(t))),
+        "capacity-composite": ("capacity:composite", dict(_capacity_common(t), dimension="capacity:composite:v1", **_capacity_window(t))),
+        "capacity-relay-delivery": ("capacity:relay_delivery", dict(
+            _capacity_common(t), dimension="capacity:relay_delivery:v1", advertiser_key_id=iref(8), stream_id="stream-7",
+            epoch=3, sample_size=40, feature_dim=6, n_eff_pr=Tag(4, [-1, 215]), n_eff_h=22, window=40)),
         "occurrence-revocation": ("identity:occurrence_revocation", {
             "author": iref(0), "identity_key_id": iref(0), "occurrence_key_id": iref(3), "revoked_at": t, "effective_at": t,
             "refs": {"head": _ref(10), "also": {"cites": sorted([_ref(13), _ref(14)], key=cde)}}, "cohort_scope": "self",
@@ -930,6 +958,26 @@ def family_payload_samples():
             ("a configuration with no author", D("config-row", "author")),
             ("a configuration placed at no scope", D("config-row", "cohort_scope")),
             ("a configuration value as bare text", W("config-row", body="shedding"))]),
+        ("capacity-factor", "capacity:{factor} payload", cde(P["capacity-factor"]), [
+            ("a factor row naming no grant", D("capacity-factor", "refs")),
+            ("a factor row with no author", D("capacity-factor", "author")),
+            ("an effective sample size as a decimal with a non-negative exponent", W("capacity-factor", n_eff_pr=Tag(4, [0, 48]))),
+            ("an effective sample size as text", W("capacity-factor", n_eff_h="51")),
+            ("a window start as RFC 3339 text", W("capacity-factor", window_from="2026-11-07T00:00:00.000Z")),
+            ("a negative people count", W("capacity-factor", distinct_requesters=-1)),
+            ("a score above 10^6", W("capacity-factor", score=1000001)),
+            ("a grant named by a bare digest", W("capacity-factor", consent_basis=[dict(P["capacity-factor"]["consent_basis"][0], grant=bytes([40]) * 32)])),
+            ("a basis entry with no paths", W("capacity-factor", consent_basis=[{"principal": iref(4), "paths": [], "grant": _ref(40)}])),
+            ("a path outside the three", W("capacity-factor", consent_basis=[{"principal": iref(4), "paths": ["owner"], "grant": _ref(40)}]))]),
+        ("capacity-composite", "capacity:composite payload", cde(P["capacity-composite"]), [
+            ("an indeterminate composite", D("capacity-composite", "score", "confidence")),
+            ("a composite with no confidence", D("capacity-composite", "confidence")),
+            ("a composite naming no grant", D("capacity-composite", "refs"))]),
+        ("capacity-relay-delivery", "capacity:relay_delivery payload", cde(P["capacity-relay-delivery"]), [
+            ("a measurement keyed to no claim", D("capacity-relay-delivery", "advertiser_key_id")),
+            ("a measurement with no epoch", D("capacity-relay-delivery", "epoch")),
+            ("an indeterminate measurement", D("capacity-relay-delivery", "score", "confidence")),
+            ("an epoch as text", W("capacity-relay-delivery", epoch="3"))]),
         ("membership-resignation", "membership:resignation payload", cde(P["membership-resignation"]), [
             ("a resignation with no refs", D("membership-resignation", "refs")),
             ("a resignation naming no member", D("membership-resignation", "member")),
@@ -1269,6 +1317,30 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID
     if root == "config-row" and not dim.startswith("config:"):
         return PAYLOAD_INVALID
+    if root in ("capacity-factor", "capacity-composite", "capacity-relay-delivery"):
+        seg = dim.split(":")
+        leaf = {"capacity-composite": "composite", "capacity-relay-delivery": "relay_delivery"}.get(root)
+        if len(seg) != 3 or seg[0] != "capacity" or (seg[1] != leaf if leaf else seg[1] not in CAPACITY_FACTORS):
+            return PAYLOAD_INVALID                        # the family's own leaf, with its version (CC 3.1.8.1, CC 3.1.4)
+        if len(p.get("subject_key_ids", [])) != 1 or ("score" in p) != ("confidence" in p):
+            return PAYLOAD_INVALID                        # one subject; score and confidence both or neither
+        cites = p.get("refs", {}).get("also", {}).get("cites", [])
+        if not cites or cites != sorted({cde(c): c for c in cites}.values(), key=cde):
+            return PAYLOAD_INVALID                        # the grants under cites: a set of at least one (CC 3.4.5)
+        basis = p.get("consent_basis")
+        if basis is not None:
+            if any(e.get("paths") != sorted(set(e.get("paths", [])), key=cde) for e in basis):
+                return PAYLOAD_INVALID                    # paths a set (CC 2.6.1.2)
+            if {cde(e.get("grant")) for e in basis} != {cde(c) for c in cites}:
+                return PAYLOAD_INVALID                    # the grants consent_basis names are the rows refs cites
+        if "window_from" in p and "window_to" in p and p["window_from"] >= p["window_to"]:
+            return PAYLOAD_INVALID
+        if root == "capacity-factor" and "score" not in p and any(m not in p for m in CAPACITY_INDETERMINATE):
+            return PAYLOAD_INVALID                        # the evidence row carries the window's eleven (CC 3.1.8.1)
+        if root != "capacity-factor" and "score" not in p:
+            return PAYLOAD_INVALID                        # no indeterminate composite, and no indeterminate measurement
+        if root == "capacity-relay-delivery" and any(m in p for m in CAPACITY_WINDOW):
+            return PAYLOAD_INVALID                        # the trace-window members are refused on a relay's measurement
     if root == "membership-resignation":
         if dim != "membership:resignation:v1" or "head" not in p.get("refs", {}):
             return PAYLOAD_INVALID                        # the member's own end, naming the head it acts from (CC 2.4.1.1)
@@ -1644,6 +1716,10 @@ def family_payload_rule_checks():
         bad.append("the reply to a grant breaks its prose rule")
     if family_payload_rule("membership-reply", grant_reply(dimension="membership:decline:v1")) is not None:
         bad.append("the decline of a grant breaks its prose rule")
+    if family_payload_rule("capacity-factor", _without(P["capacity-factor"][1], "score", "confidence")) is not None:
+        bad.append("an indeterminate factor row carrying the window's eleven breaks its prose rule")
+    if family_payload_rule("capacity-factor", _without(P["capacity-factor"][1], "score", "confidence", "sample_size_gate", "n_eff_floor")) is not None:
+        bad.append("an indeterminate factor row with no configured gate breaks its prose rule")
     if family_payload_rule("holon-claim", holon_follows()) is not None:
         bad.append("a holon claim that names the row it follows breaks its prose rule")
     if family_payload_rule("holon-claim", holon_follows(refs={"prev": _ref(25), "further_prev": [_ref(26)]})) is not None:
@@ -1711,6 +1787,19 @@ def family_payload_rule_checks():
         ("consent-leaf", dict(P["consent-leaf"][1], dimension="consent:state:revoked:v1"), None),
         ("consent-leaf", dict(P["consent-leaf"][1], dimension="consent:replication:v1"), None),
         ("config-row", dict(P["config-row"][1], dimension="capacity:load:v1"), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], dimension="capacity:honesty:v1"), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], dimension="capacity:composite:v1"), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], subject_key_ids=[iref(4), iref(5)]), None),
+        ("capacity-factor", _without(P["capacity-factor"][1], "confidence"), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], refs={"also": {"cites": [_ref(41)]}}), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], refs={"also": {"cites": [_ref(40), _ref(40)]}}), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], consent_basis=[{"principal": iref(4), "paths": ["subject", "subject"], "grant": _ref(40)}]), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], window_from=P["capacity-factor"][1]["window_to"]), None),
+        ("capacity-factor", _without(P["capacity-factor"][1], "score", "confidence", "projection"), None),
+        ("capacity-composite", _without(P["capacity-composite"][1], "score", "confidence"), None),
+        ("capacity-relay-delivery", dict(P["capacity-relay-delivery"][1], projection="trace_features:v2"), None),
+        ("capacity-relay-delivery", dict(P["capacity-relay-delivery"][1], distinct_requesters=3), None),
+        ("capacity-relay-delivery", dict(P["capacity-relay-delivery"][1], dimension="capacity:integrity:v1"), None),
         ("membership-resignation", dict(P["membership-resignation"][1], refs={"also": {"cites": [_ref(24)]}}), None),
         ("membership-resignation", dict(P["membership-resignation"][1], author=iref(0)), None),
         ("custody-ack", _without(P["custody-ack"][1], "size"), None),
@@ -1917,7 +2006,7 @@ def family_cddl_checks(text, ftext):
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
                   "build_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "leaf_vouch", "window_step", "mesh_config",
-                  "consent_replication", "consent", "config", "mls_key_package", "mls_commit", "mls_welcome",
+                  "consent_replication", "consent", "config", "capacity_factor", "capacity_composite", "capacity_relay", "mls_key_package", "mls_commit", "mls_welcome",
                   "reconsideration", "quarantine", "slashing", "content_class", "content_body", "location_proof", "view_consent")
 FAMILY_RULE_HEAD = {
     "group-roster": "group:roster: a counted row, with no author; sub is the group's identity reference.",
@@ -1929,6 +2018,10 @@ FAMILY_RULE_HEAD = {
     "replication-cohort": "An entry of an owner's cohort allow list (CC 3.3.7): a closed map; target is absent on self.",
     "consent-leaf": "consent:{leaf} other than replication (CC 3.3.1): authored by the emitter the leaf's class names; type scores; sub is the subject. scope is on consent:state:granted and on no other leaf.",
     "config-row": "config:{scope} (CC 3.1.9, CC 3.4.5): authored by the node or its live owner; type scores; sub is the node. The configuration value is the body.",
+    "capacity-factor": "capacity:{factor} (CC 3.1.8.1, CC 3.4.5): authored by the scorer, never the subject; type scores; sub is the subject, the one entry of subject_key_ids. score and confidence both or neither; neither is an indeterminate result, which carries consent_basis and the ten measures of the window. refs cites each grant consent_basis names, and no other row; window_from is before window_to.",
+    "consent-basis": "An entry of consent_basis (CC 2.1): paths a set of at least one; grant a row refs names under the also role cites.",
+    "capacity-composite": "capacity:composite (CC 3.1.8.1, CC 3.4.5): the members of capacity:{factor}, scored only; an indeterminate composite is refused.",
+    "capacity-relay-delivery": "capacity:relay_delivery (CC 3.1.4, CC 3.4.5): authored by the consumer that measured; sub is the relay. Keyed to the relay's own claim by advertiser_key_id, stream_id and epoch; scored only. The trace-window members are refused on it.",
     "occurrence-revocation": "identity:occurrence_revocation: authored by the revoker, or counted over a user self's roster at the head refs names.",
     "self-roster-refs": "The refs of a self-roster row (CC 3.3.6.4): the head it stands on, required; a closed map.",
     "eviction-refs": "The refs of an eviction (CC 2.6.1.7, CC 3.3.6.4): the head, and the proof of its signers, both required; a closed map.",

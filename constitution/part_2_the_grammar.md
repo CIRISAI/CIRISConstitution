@@ -1186,6 +1186,102 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | — | `"refs"` | payload | `refs` | where the row supersedes an earlier one | [3.4.5.1](part_3_the_namespace.md#3.4.5.1) [2.6.1.3](#2.6.1.3) | The row it supersedes, under target. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
+**A capacity factor: the payload of a `capacity:{factor}` row, and an entry of its `consent_basis`**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The scorer, never the subject (CC 3.4.5). The CWT sub is the subject. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | capacity:{factor} with its version, {factor} one of the five factors; the row's type is scores. |
+| `subject_key_ids` | `"subject_key_ids"` | payload | `[identity-ref]` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.1](#2.1) | The subject scored: exactly one. |
+| `score` | `"score"` | payload | `fixed6-score` | where the row states a result | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.1.5](#2.6.1.5) | fixed6 in [-10^6, 10^6]. A row with neither score nor confidence is an indeterminate result. |
+| `confidence` | `"confidence"` | payload | `fixed6-unit` | iff score is present | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.1.5](#2.6.1.5) | fixed6 in [0, 10^6]. |
+| `sample_size` | `"sample_size"` | payload | `uint` | on an indeterminate result | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | Rows in the scoring matrix. |
+| `feature_dim` | `"feature_dim"` | payload | `uint` | on an indeterminate result | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | Features per row. |
+| `n_eff_pr` | `"n_eff_pr"` | payload | `int / body-decimal` | on an indeterminate result | [2.1](#2.1) [2.6.1.5](#2.6.1.5) | The window's effective sample size as a participation ratio: an integer or a decimal fraction (tag 4), never a float. The gate reads this one. |
+| `n_eff_h` | `"n_eff_h"` | payload | `int / body-decimal` | on an indeterminate result | [2.1](#2.1) [2.6.1.5](#2.6.1.5) | The same window's effective sample size as an entropy perplexity, an integer or a decimal fraction (tag 4). Carried for audit, not gated. |
+| `window` | `"window"` | payload | `uint` | on an indeterminate result | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The number of rows the window held. |
+| `rows_excluded` | `"rows_excluded"` | payload | `uint` | on an indeterminate result | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The subject's traces whose completion instant is in the window, minus sample_size. |
+| `distinct_requesters` | `"distinct_requesters"` | payload | `uint` | on an indeterminate result | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The people count of the window: a count, never a reference to a person. |
+| `window_from` | `"window_from"` | payload | `ms-time` | on an indeterminate result | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.2](#2.6.2) | POSIX milliseconds: the window's start. A trace completed at this instant is outside the window. |
+| `window_to` | `"window_to"` | payload | `ms-time` | on an indeterminate result | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.2](#2.6.2) | POSIX milliseconds: the window's end, later than window_from. |
+| `projection` | `"projection"` | payload | `tstr` | on an indeterminate result | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The name of the feature row and reductions the scoring matrix was built under. |
+| `sample_size_gate` | `"sample_size_gate"` | payload | `uint` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured minimum sample size. |
+| `target_n_eff` | `"target_n_eff"` | payload | `int / body-decimal` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured target effective sample size. |
+| `min_feature_dim` | `"min_feature_dim"` | payload | `uint` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured minimum feature dimension. |
+| `n_eff_floor` | `"n_eff_floor"` | payload | `int / body-decimal` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured effective-sample-size floor, read on n_eff_pr. |
+| `distinct_requesters_floor` | `"distinct_requesters_floor"` | payload | `uint` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured people floor. |
+| `consent_basis` | `"consent_basis"` | payload | `[* consent-basis]` | on an indeterminate result | [2.1](#2.1) [3.4.5](part_3_the_namespace.md#3.4.5) | The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"refs"` | payload | `refs` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.6.1.3](#2.6.1.3) | The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5). |
+| `expires_at` | `"expires_at"` | payload | `ms-time` | where the row states its end | [2.6.2](#2.6.2) | POSIX milliseconds. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+| — | `"principal"` | payload | `tstr` | always | [2.1](#2.1) | The party whose grant reached the subject. |
+| — | `"paths"` | payload | `[+ ("subject" / "occurrence_of" / "delegates_to")]` | always | [2.1](#2.1) [2.6.1.2](#2.6.1.2) | The paths by which that grant reached the subject: a set. subject is the subject's own grant, delegates_to its owner's, occurrence_of an identity's grant covering its occurrence. |
+| — | `"grant"` | payload | `row-ref` | always | [2.1](#2.1) [3.4.5](part_3_the_namespace.md#3.4.5) | The principal's consent:state:granted row, which refs names under the also role cites. |
+
+**The capacity composite: the payload of a `capacity:composite` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The composer, never the subject (CC 3.4.5). The CWT sub is the subject. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | capacity:composite with its version; the row's type is scores. |
+| `subject_key_ids` | `"subject_key_ids"` | payload | `[identity-ref]` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.1](#2.1) | The subject scored: exactly one. |
+| `score` | `"score"` | payload | `fixed6-score` | always | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.1.5](#2.6.1.5) | fixed6 in [-10^6, 10^6]: the minimum over the five live factor scores. An indeterminate composite is refused. |
+| `confidence` | `"confidence"` | payload | `fixed6-unit` | always | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.1.5](#2.6.1.5) | fixed6 in [0, 10^6]. |
+| `sample_size` | `"sample_size"` | payload | `uint` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | Rows in the scoring matrix. |
+| `feature_dim` | `"feature_dim"` | payload | `uint` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | Features per row. |
+| `n_eff_pr` | `"n_eff_pr"` | payload | `int / body-decimal` | where the row states it | [2.1](#2.1) [2.6.1.5](#2.6.1.5) | The window's effective sample size as a participation ratio: an integer or a decimal fraction (tag 4), never a float. The gate reads this one. |
+| `n_eff_h` | `"n_eff_h"` | payload | `int / body-decimal` | where the row states it | [2.1](#2.1) [2.6.1.5](#2.6.1.5) | The same window's effective sample size as an entropy perplexity, an integer or a decimal fraction (tag 4). Carried for audit, not gated. |
+| `window` | `"window"` | payload | `uint` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The number of rows the window held. |
+| `rows_excluded` | `"rows_excluded"` | payload | `uint` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The subject's traces whose completion instant is in the window, minus sample_size. |
+| `distinct_requesters` | `"distinct_requesters"` | payload | `uint` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The people count of the window: a count, never a reference to a person. |
+| `window_from` | `"window_from"` | payload | `ms-time` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.2](#2.6.2) | POSIX milliseconds: the window's start. A trace completed at this instant is outside the window. |
+| `window_to` | `"window_to"` | payload | `ms-time` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.2](#2.6.2) | POSIX milliseconds: the window's end, later than window_from. |
+| `projection` | `"projection"` | payload | `tstr` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The name of the feature row and reductions the scoring matrix was built under. |
+| `sample_size_gate` | `"sample_size_gate"` | payload | `uint` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured minimum sample size. |
+| `target_n_eff` | `"target_n_eff"` | payload | `int / body-decimal` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured target effective sample size. |
+| `min_feature_dim` | `"min_feature_dim"` | payload | `uint` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured minimum feature dimension. |
+| `n_eff_floor` | `"n_eff_floor"` | payload | `int / body-decimal` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured effective-sample-size floor, read on n_eff_pr. |
+| `distinct_requesters_floor` | `"distinct_requesters_floor"` | payload | `uint` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured people floor. |
+| `consent_basis` | `"consent_basis"` | payload | `[* consent-basis]` | where the row states it | [2.1](#2.1) [3.4.5](part_3_the_namespace.md#3.4.5) | The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"refs"` | payload | `refs` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.6.1.3](#2.6.1.3) | The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5). |
+| `expires_at` | `"expires_at"` | payload | `ms-time` | where the row states its end | [2.6.2](#2.6.2) | POSIX milliseconds. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A relay's measured delivery: the payload of a `capacity:relay_delivery` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.4](part_3_the_namespace.md#3.1.4) [3.4.5](part_3_the_namespace.md#3.4.5) | The consumer that measured, never the relay (CC 3.4.5). The CWT sub is the relay. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | capacity:relay_delivery with its version; the row's type is scores. projection, window_from, window_to, rows_excluded, distinct_requesters and distinct_requesters_floor are refused on it. |
+| `subject_key_ids` | `"subject_key_ids"` | payload | `[identity-ref]` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.1](#2.1) | The relay: exactly one. |
+| `score` | `"score"` | payload | `fixed6-score` | always | [3.1.4](part_3_the_namespace.md#3.1.4) [2.6.1.5](#2.6.1.5) | fixed6 in [-10^6, 10^6]: the fulfilment ratio, never a verdict. The row has no indeterminate form. |
+| `confidence` | `"confidence"` | payload | `fixed6-unit` | always | [3.1.4](part_3_the_namespace.md#3.1.4) [2.6.1.5](#2.6.1.5) | fixed6 in [0, 10^6]. |
+| `advertiser_key_id` | `"advertiser_key_id"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | With stream_id and epoch, the key of the relay's own SignedRelayCapacity claim the row measures against. |
+| `stream_id` | `"stream_id"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | The stream of that claim. |
+| `epoch` | `"epoch"` | payload | `uint` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | The epoch of that claim. |
+| `sample_size` | `"sample_size"` | payload | `uint` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | Rows in the scoring matrix. |
+| `feature_dim` | `"feature_dim"` | payload | `uint` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | Features per row. |
+| `n_eff_pr` | `"n_eff_pr"` | payload | `int / body-decimal` | where the row states it | [2.1](#2.1) [2.6.1.5](#2.6.1.5) | The window's effective sample size as a participation ratio: an integer or a decimal fraction (tag 4), never a float. The gate reads this one. |
+| `n_eff_h` | `"n_eff_h"` | payload | `int / body-decimal` | where the row states it | [2.1](#2.1) [2.6.1.5](#2.6.1.5) | The same window's effective sample size as an entropy perplexity, an integer or a decimal fraction (tag 4). Carried for audit, not gated. |
+| `window` | `"window"` | payload | `uint` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The number of rows the window held. |
+| `sample_size_gate` | `"sample_size_gate"` | payload | `uint` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured minimum sample size. |
+| `target_n_eff` | `"target_n_eff"` | payload | `int / body-decimal` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured target effective sample size. |
+| `min_feature_dim` | `"min_feature_dim"` | payload | `uint` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured minimum feature dimension. |
+| `n_eff_floor` | `"n_eff_floor"` | payload | `int / body-decimal` | where the row states it | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured effective-sample-size floor, read on n_eff_pr. |
+| `consent_basis` | `"consent_basis"` | payload | `[* consent-basis]` | where the row states it | [2.1](#2.1) [3.4.5](part_3_the_namespace.md#3.4.5) | The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"refs"` | payload | `refs` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.6.1.3](#2.6.1.3) | The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5). |
+| `expires_at` | `"expires_at"` | payload | `ms-time` | where the row states its end | [2.6.2](#2.6.2) | POSIX milliseconds. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
 **An owner-binding: the payload of an `ownership:{relation}:{target_kind}:{version}` row**
 
 | Logical name | CBOR member | Placement | Type | Required when | CC | Note |
