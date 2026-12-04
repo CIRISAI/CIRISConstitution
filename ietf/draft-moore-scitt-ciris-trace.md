@@ -37,6 +37,7 @@ normative:
   RFC8259:
   RFC8610:
   RFC8785:
+  RFC10073:
   I-D.moore-scitt-ciris-ceg:
     title: "Signed Attestation Rows of the CIRIS Epistemic Grammar and Their Relationship to SCITT"
     author:
@@ -1908,8 +1909,10 @@ A node, host or person key MUST NOT sign a trace.
 
 A trace has one signature ({{CC}}, Section 3.1.5): its statement's
 composite signature ({{CC}}, Section 2.6.1.7) under a signature suite
-in force ({{CC}}, Section 2.6.1.13).  A trace MUST NOT carry a
-signature of its own under another algorithm.  A published context
+in force ({{CC}}, Section 2.6.1.13).  The composite is the
+construction of {{RFC10073}} (id-MLDSA65-Ed25519-SHA512), which the
+Constitution states its verifier follows byte for byte.  A trace
+MUST NOT carry a signature of its own under another algorithm.  A published context
 set is signed the same way.  A trace is therefore under the same
 suite as every other row, and changes suite as every row does.
 
