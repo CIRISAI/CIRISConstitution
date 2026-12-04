@@ -1180,8 +1180,9 @@ describes.
 A verifier also needs the policy document the manifest names by
 `policy_sha256`, since checks V1, V3, V4 and V5 of {{verify}} use it.
 The CEG binding asks that the policy be published as a signed row
-({{ceg-row}}).  Where the carrier does not publish it, the verifier
-obtains it by other means.
+({{ceg-row}}).  Where the set is not published, a party holding it
+may present the original later, and the verifier checks it against
+`policy_sha256` in the same way ({{establish}}).
 
 A carrier that discloses manifests to parties who do not hold the
 prompts can give each `authn.subject_id` as a keyed pseudonym (the
@@ -1284,13 +1285,14 @@ inside the trace's signed canonical bytes ({{llm-call}}).  The
 signature shows that the agent's key gave this account and that it is
 unchanged; it does not show that the account is true
 ({{I-D.moore-scitt-ciris-trace}}).  Check V1 of {{verify}} needs the
-policy document itself.  The manifest gives the digest of the policy
-used.  Whether that policy is an approved one is established by
-neither this document nor {{I-D.moore-scitt-ciris-trace}}, and no
-approval of a context policy is specified ({{open}}).  This document
-asks, as a SHOULD, that the policy be published as a signed row so
-that a verifier can obtain it ({{ceg-row}}); publication is not
-approval.
+policy document itself.  The manifest names the context set, the policy document, by its
+digest.  Anyone may publish a context set.  A verifier checks a
+published set by recomputing its digest and comparing it with
+`policy_sha256`; a party whose set was not published may later
+present the originals, which are checked the same way.  Publication
+is not approval, and nothing approves a context set.  This document asks, as a SHOULD,
+that a set be published as a signed row so that a verifier can
+obtain it ({{ceg-row}}).
 
 **The steps.**  The trace records the steps taken with that context:
 its ordered pipeline components, and one LLM_CALL event per provider
@@ -1548,11 +1550,18 @@ open the vocabularies and to state the policy format.
 
 Note to the RFC Editor: please remove this section before publication.
 
-- **Approval of a context policy.**  A manifest names the policy its
-  context was assembled under by digest.  No document specifies an
-  approval of a context policy, by whom, or how a verifier would check
-  it; publication as a signed row ({{ceg-row}}) makes the policy
-  obtainable, not approved.
+- **Digest algorithms and suite rotation.**  The manifest's digests
+  are SHA-256 by member name (`messages_sha256`, `policy_sha256`, a
+  segment's `sha256`, `withheld_sha256`, and an `authz`'s
+  `approved_sha256` and `text_sha256`) and by the `digest` type, which
+  is 32 bytes or 64 hexadecimal digits.  `messages_digest_form` names
+  how the messages are serialized before hashing, not the hash.  A
+  keyed subject identifier names HMAC-SHA256 in a value of the closed
+  set `subject_id_form` (`hmac_sha256_16`).  No member states a digest
+  algorithm, so these digests cannot be rotated with the digest suite
+  in force ({{CC}}, Section 2.6.1.13) without new member names, and a
+  keyed subject identifier under another algorithm needs a new value
+  of `subject_id_form`.
 
 - **Agent 3.0 at release.**  The statements about agent 3.0 are read
   from the CIRISAgent development branch `feat/m4-next-design` at
@@ -1913,11 +1922,14 @@ and the segment list may not cover the call (check V7 of {{verify}}).
 
 Note to the RFC Editor: please remove this section before publication.
 
+* {{open}} records that the manifest's digests name SHA-256 and
+  HMAC-SHA256 and cannot rotate with a suite.
+
 * A new section, {{establish}}, states what a trace and its manifests
   establish (the context, the steps and the system) and what each
-  rests on, including that neither document establishes that a
-  context policy is approved and that publication as a signed row is
-  not approval.  A new Open Issues section ({{open}}) records that a
+  rests on: a context set is named by digest, anyone may publish
+  one, a published or later-presented set is checked by its digest,
+  and nothing approves a set.  A new Open Issues section ({{open}}) records that a
   `generic` trace names neither the policy nor the engine today, and
   the levels decided for agent 3.0 that are not yet in the trace
   schema file.

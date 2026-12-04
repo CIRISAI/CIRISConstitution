@@ -227,13 +227,14 @@ assembled under, and its `messages_sha256` binds it to the messages
 sent; at `detailed` that digest equals the `LLM_CALL` event's
 `prompt_hash` ({{llm-call}}).  The manifest is inside the trace's
 signed canonical bytes ({{signing}}), so the agent's key vouches for
-it as for the rest of its account.  The manifest gives the digest of
-the policy used.  Whether that policy is an approved one is
-established by neither this document nor
-{{I-D.moore-scitt-ciris-trace-context}}, and no approval of a context
-policy is specified ({{open}}).  That document asks, as a SHOULD, that
-the policy be published as a signed row so that a verifier can obtain
-it; publication is not approval.
+it as for the rest of its account.  The manifest names the context set, the policy document, by its
+digest.  Anyone may publish a context set.  A verifier checks a
+published set by recomputing its digest and comparing it with
+`policy_sha256`; a party whose set was not published may later
+present the originals, which are checked the same way.  Publication
+is not approval, and nothing approves a context set.
+{{I-D.moore-scitt-ciris-trace-context}} asks, as a SHOULD, that a set
+be published as a signed row so that a verifier can obtain it.
 
 **The steps.**  The trace records the steps taken with that context:
 the pipeline components in order, and one `LLM_CALL` event per
@@ -1762,13 +1763,21 @@ and an admitter verifies the statement at the door.  The agent
 withdraws a trace, and so does the agent's owner ({{carriage}}).
 A node, host or person key MUST NOT sign a trace.
 
+A trace has one signature: its statement's composite signature
+({{CC}}, Section 2.6.1.7) under a signature suite in force ({{CC}},
+Section 2.6.1.13).  A trace MUST NOT carry a signature of its own
+under another algorithm.  A trace is therefore under the same suite as
+every other row the agent signs, and moves with them when the suites
+in force change.
+
 Because the statement signature covers the whole payload, it covers
 everything the current form covers ({{current-form}}): the trace
 level, the deployment profile, every component and its
 `attempt_index`, and every parent link of a model call.
 
-No released implementation yet emits a trace as such a statement.
-The transition is in {{open}}.
+No released implementation yet emits a trace as such a statement, and
+neither does the development branch that emits trace format 4.0.0
+({{divergences}}).  The transition is in {{open}}.
 
 ## The Current Form: Per-Trace Ed25519 {#current-form}
 
@@ -1778,9 +1787,10 @@ traces signed this way can be verified.  It is being replaced by the
 statement signature above: the storage engine's version 62 (the
 server's 0.6 release) removes the earlier-form trace verification and
 verifies traces as agent-signed statements.  CIRISAgent v2.24.4-stable
-does not use it: that release pins server 0.5.255 with storage engine
+does not use that version: it pins server 0.5.255 with storage engine
 v61.4.4, as v2.24.3-stable does, and its traces are signed in this
-form.  The agent's published trace formats from 3.2.0 already describe
+form.  This section describes what that release ships; it is not a
+description of agent 3.0.  The agent's published trace formats from 3.2.0 already describe
 the trace without this form's members ({{envelope}}).  An implementer
 SHOULD NOT build a new emitter or verifier on this form alone.
 
@@ -2319,12 +2329,20 @@ Note to the RFC Editor: please remove this section before publication.
   re-pointed at the CIRISAgent agent 3.0 release tag (tag string not
   yet assigned) when it exists, and the members checked again against the file at that tag.
 
-- **Approval of a context policy.**  A manifest names the policy its
-  context was assembled under by digest.  No document specifies an
-  approval of a context policy, by whom, or how a verifier would check
-  it; publication as a signed row
-  ({{I-D.moore-scitt-ciris-trace-context}}) makes the policy
-  obtainable, not approved.
+- **Digest algorithms and suite rotation.**  The trace's digests are
+  SHA-256 by member name (`executed_action_sha256`,
+  `selected_action_sha256`, `judged_action_sha256`,
+  `final_action_sha256`, `handed_sha256`, `identity_profile_sha256`)
+  or by definition (`prompt_hash`, `agent_id_hash`,
+  `audit_entry_hash`), and `requester_id` is HMAC-SHA256 by
+  definition.  The oversize manifest's `content_hash` alone states its
+  algorithm, as a `sha256:` prefix ({{oversize}}).  The context manifest's
+  digests are SHA-256 by member name and its keyed subject identifier
+  HMAC-SHA256 by a value of `subject_id_form`
+  ({{I-D.moore-scitt-ciris-trace-context}}).  No member states a
+  digest algorithm, so these digests cannot be rotated with the digest
+  suite in force ({{CC}}, Section 2.6.1.13) without new member names
+  or new definitions.
 
 - **The context and the engine at `generic`.**  Today a `generic`
   trace names neither the policy its context was assembled under nor
@@ -2717,6 +2735,9 @@ Members never null:
 
 One `CONSCIENCE_RESULT` per pass:
 : Code: one per pass, `is_recursive` true on a pass that judged a redraft ({{conscience-result}}).  Traces: one `CONSCIENCE_RESULT` per thought, `attempt_index` 0 and `is_recursive` false on all 88, and one `ASPDMA_RESULT` per thought; no thought in the run was reselected.  Not confirmed on a sealed trace.
+
+Trace signature on the branch:
+: Specified ({{statement-sig}}): one signature, the statement's composite under a signature suite in force; no signature of the trace's own under another algorithm.  Code: at commit 37c368143 the agent does not sign a trace itself; the trace is sealed and signed by the sealing library of the pinned server wheel (`ciris-server` 0.5.255, storage engine v61.4.4), as at v2.24.4-stable.  Traces: on all 88 traces of {{sources}} and all 88 traces of a second mock-model run of the branch (started 2026-12-04 after commit 37c368143 was made and before the next commit; its record does not name the agent commit), the envelope carries the current form ({{current-form}}): `signature` of 64 bytes and `signature_key_id`, and beside them `pqc_key_id`, `pubkey_ml_dsa_65` of 1952 bytes and `signature_ml_dsa_65` of 3309 bytes, the size of a lone ML-DSA-65 signature, not the 3373-byte composite; `trace_schema_version` is `3.0.0`.  Verified.  What the agent 3.0 release will emit is not known.
 
 `benefit_exchanged` conditions:
 : {{CRC-V1E}} (section 5): production run kind; SPEAK or TOOL; `execution_success` true; the action a passing conscience pass released, not the engine's fallback after a stopped last attempt and not a call the engine refused; `requester_kind` `other`, with `benefit_exchanged` false where the owner record cannot be read.  Code: the same, and also no recorded execution error, a pass not overridden and with the conscience available, and all three shards (voice, governance, fidelity) among the passes that ran and passed the action.  A call the engine refuses (under a standing halt, or on an unowned node) is reported with `success` false and an error, so it fails the execution conditions.  Not confirmed on a sealed trace: the 88 traces are of a `mock` run, on which the member is false by the run kind.
@@ -3127,6 +3148,13 @@ Points these components show:
 {:numbered="false"}
 
 Note to the RFC Editor: please remove this section before publication.
+
+* {{statement-sig}} states that a trace has one signature, its
+  statement's composite under a signature suite in force, and no
+  signature of its own under another algorithm; {{divergences}}
+  records that the branch that emits 4.0.0 still ships the current
+  form.  {{open}} records that the trace's and the manifest's digests
+  name SHA-256 and HMAC-SHA256 and cannot rotate with a suite.
 
 * A new section, {{establish}}, states what a trace and its context
   manifests establish (the context, the steps and the system) and what
