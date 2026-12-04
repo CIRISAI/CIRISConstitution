@@ -332,6 +332,12 @@ the trace adapter only the levels of `agent_version`,
 `ACTION_RESULT` that commit 650ad94b0 adds and the members that
 commit d4147c059 lists as required.  Commit 84c9c8046 leaves the
 schema file at blob ed234a62 and the context policy as at d4147c059.
+Two members were added after that: `m1_confidence` (blob 72d08bb6) and
+`iris_f.difference_required` (blob
+3b51b40a5d1c8e25c6d8410e85f08e430f527bf1 at commit 103ee842c, context
+policy version 6).  The CDDL here carries both; the other statements
+about the branch are as read at 84c9c8046 and are re-read when the
+release head is named.
 The traces of that run predate those changes, and a statement
 measured on them says so.  Over 3.3.0,
 trace format 4.0.0 replaces the evaluators' members of `DMA_RESULTS`
@@ -1187,6 +1193,7 @@ verb-second-pass-result = {
   ? final_action: tstr,             ; G
   ? final_action_sha256: tstr,      ; D  stage digest
   ? refused_without_wa_approval: bool, ; G
+  ? m1_confidence: float,           ; G  4.0.0, verb "task_complete"
   ? verb_specific_data: {
     ; defer
     ? rights_basis: [* tstr],       ; G
@@ -1259,6 +1266,22 @@ Each shard's member is present when that shard answered:
   asked, false when the reply leaves the key out.  It is carried at
   `generic`.  {{CRC-V1E}} states that a decline passes the `answers`
   slot.
+
+* `iris_f.difference_required`, from trace format 4.0.0, is IRIS-F's
+  second answer: true when every difference between what was asked and
+  what the draft does is one that a rule requirement listed by IDMA
+  calls for, false when nothing is listed or the reply leaves the key
+  out.  It is carried at `generic` ({{CRC-V1E}}).
+
+* `m1_confidence` in `VERB_SECOND_PASS_RESULT`, from trace format
+  4.0.0, is carried only when `verb` is `task_complete`: a number from
+  0 to 1, the answer of a review of the completed task's record to how
+  confident it is that what the agent did served the ethics text's
+  Meta-Goal M-1 for the person who asked.  The review runs after the
+  drafter selects TASK_COMPLETE and never changes the action.  The
+  member is absent when the review did not answer.  It is the acting
+  agent's own model reporting on its own task, and nothing checks it
+  ({{CRC-V1E}}).
 
 * `iris_g_rules` has one entry per rule call, at most 32.  Each
   carries `rule_applies`, `rule_verdict` and `rule_remedy` at
@@ -1377,6 +1400,7 @@ iris-g-record = {
 
 iris-f = {
   ? draft_declines: bool,           ; G  4.0.0
+  ? difference_required: bool,      ; G  4.0.0
   ? answers_verdict: shard-verdict, ; G
   ? answers_remedy: shard-remedy,   ; G
   ? answers_reason: tstr,           ; F
