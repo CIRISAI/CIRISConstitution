@@ -2043,6 +2043,9 @@ In time:
 
 Count: `none`
 
+Guard:
+- attest: `one consent:state:granted@named[id=ref:cites,subject=attested,val:scope=analyze:capacity] else void` (CC 3.4.5)
+
 Fold:
 - `by=advisory` (CC 3.1.8)
 - `absent=refuse` (CC 3.4.5)
@@ -2061,7 +2064,7 @@ Body: `consent_basis`, `distinct_requesters` (text only), `distinct_requesters_f
 Count: `none`
 
 Guard:
-- attest: `one consent:state:granted@admitted[signer=attested,subject=signer,val:scope=analyze] else withhold` (CC 3.1.4)
+- attest: `one consent:state:granted@admitted[id=ref:cites,subject=attested,val:scope=analyze] else withhold` (CC 3.1.4)
 
 Fold:
 - `by=advisory` (CC 3.1.8)
@@ -2078,6 +2081,9 @@ Body: `advertiser_key_id` (text only), `consent_basis`, `epoch` (text only), `fe
 | recant | author | selfAct | false | false | attest |
 
 Count: `none`
+
+Guard:
+- attest: `one consent:state:granted@named[id=ref:cites,subject=attested,val:scope=analyze:capacity] else void` (CC 3.4.5)
 
 Fold:
 - `by=advisory` (CC 3.1.8)
