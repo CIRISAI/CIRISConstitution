@@ -1559,15 +1559,17 @@ Note to the RFC Editor: please remove this section before publication.
 - **Digest algorithms and suite rotation.**  The manifest's digests
   are SHA-256 by member name (`messages_sha256`, `policy_sha256`, a
   segment's `sha256`, `withheld_sha256`, and an `authz`'s
-  `approved_sha256` and `text_sha256`) and by the `digest` type, which
-  is 32 bytes or 64 hexadecimal digits.  `messages_digest_form` names
-  how the messages are serialized before hashing, not the hash.  A
-  keyed subject identifier names HMAC-SHA256 in a value of the closed
-  set `subject_id_form` (`hmac_sha256_16`).  No member states a digest
-  algorithm, so these digests cannot be rotated with the digest suite
-  in force ({{CC}}, Section 2.6.1.13) without new member names, and a
-  keyed subject identifier under another algorithm needs a new value
-  of `subject_id_form`.
+  `approved_sha256` and `text_sha256`), by the `digest` type, which is
+  32 bytes or 64 hexadecimal digits, and, for a stub's digest, by
+  definition and length.  `messages_digest_form` names how the
+  messages are serialized before hashing, not the hash.  None of them
+  takes its algorithm from the digest suite in force ({{CC}}, Section
+  2.6.1.13).  Each can be moved to another algorithm by a new format
+  of its carrier (in the CIRIS trace, a new trace format version), and
+  values already stored keep the meaning they were written under; the
+  manifest has no version member of its own.  A keyed subject
+  identifier names its algorithm in `subject_id_form`
+  (`hmac_sha256_16`), so it moves by a new value of that set.
 
 - **Agent 3.0 at release.**  The statements about agent 3.0 are read
   from the CIRISAgent development branch `feat/m4-next-design` at
@@ -1912,8 +1914,9 @@ and the segment list may not cover the call (check V7 of {{verify}}).
 
 Note to the RFC Editor: please remove this section before publication.
 
-* {{open}} records that the manifest's digests name SHA-256 and
-  HMAC-SHA256 and cannot rotate with a suite.
+* {{open}} records that the manifest's digests name SHA-256 or
+  HMAC-SHA256 rather than taking a suite, and how each moves: by a
+  new format of its carrier, or by a new `subject_id_form` value.
 
 * A new section, {{establish}}, states what a trace and its manifests
   establish (the context, the steps and the system) and what each

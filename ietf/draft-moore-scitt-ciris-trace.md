@@ -131,11 +131,11 @@ informative:
     target: https://github.com/CIRISAI/CIRISAgent/blob/650ad94/ciris_adapters/ciris_accord_metrics/egress_schema.py
     annotation: "A development branch, not a release. To be re-pointed at the CIRISAgent agent 3.0 release tag (tag string not yet assigned) when that tag exists."
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 557e948"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 019cf79"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/557e948/release/calibration/crc-v1e/README.md
+    target: https://github.com/CIRISAI/RATCHET/blob/019cf79/release/calibration/crc-v1e/README.md
     annotation: "Sections 1 and 5 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent agent 3.0 release tag (tag string not yet assigned) exists."
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
@@ -1415,9 +1415,15 @@ requester_kind:
   deferral as well.  It is never null.
 
 requester_id:
-: For `other` and `owner`, the first 16 hexadecimal characters,
-  lowercase, of HMAC-SHA256 {{RFC2104}} over the requester's verified
-  subject identifier under the requester-blinding secret.  Null for
+: For `other` and `owner`, a keyed digest of the requester's verified
+  subject identifier under the requester-blinding secret.  That
+  property is the definition; it fixes no algorithm or length.  The
+  reference agent on the development branch ({{sources}}) builds it as
+  the first 16 hexadecimal characters, lowercase, of HMAC-SHA256
+  {{RFC2104}}, and the 4.0.0 schema file constrains it to that form.
+  A count of distinct requesters needs only that equal requesters
+  under one agent give equal values and unequal ones do not, and is
+  taken over values of one form.  Null for
   `none`, and null when the secret is unavailable.  The agent's egress
   filter keeps the null (the member is nullable in the schema file),
   and the sealing component removes it before signing ({{strip}}), so
@@ -2369,17 +2375,21 @@ Note to the RFC Editor: please remove this section before publication.
 - **Digest algorithms and suite rotation.**  The trace's digests are
   SHA-256 by member name (`executed_action_sha256`,
   `selected_action_sha256`, `judged_action_sha256`,
-  `final_action_sha256`, `handed_sha256`, `identity_profile_sha256`)
-  or by definition (`prompt_hash`, `agent_id_hash`,
-  `audit_entry_hash`), and `requester_id` is HMAC-SHA256 by
-  definition.  The oversize manifest's `content_hash` alone states its
-  algorithm, as a `sha256:` prefix ({{oversize}}).  The context manifest's
-  digests are SHA-256 by member name and its keyed subject identifier
-  HMAC-SHA256 by a value of `subject_id_form`
-  ({{I-D.moore-scitt-ciris-trace-context}}).  No member states a
-  digest algorithm, so these digests cannot be rotated with the digest
-  suite in force ({{CC}}, Section 2.6.1.13) without new member names
-  or new definitions.
+  `final_action_sha256`, `handed_sha256`, `identity_profile_sha256`,
+  an alteration's `sha256`) or by definition (`prompt_hash`,
+  `agent_id_hash`, `audit_entry_hash`), and the reference agent builds
+  `requester_id` as 16 hexadecimal digits of HMAC-SHA256.  None of
+  them takes its algorithm from the digest suite in force ({{CC}},
+  Section 2.6.1.13).  Each can be moved to another algorithm by a new
+  trace format version, and values already stored keep the meaning of
+  the version they were written under.  The oversize manifest's
+  `content_hash` already names its algorithm, as a `sha256:` prefix
+  ({{oversize}}).  The context manifest's digests move the same way,
+  and its keyed subject identifier by a new value of `subject_id_form`
+  ({{I-D.moore-scitt-ciris-trace-context}}).  The per-trace signature
+  members of the current form are not in this class: they are to be
+  replaced by the statement signature ({{statement-sig}},
+  {{divergences}}).
 
 - **Divergences.**  The disagreements of {{divergences}}.
 
@@ -2566,8 +2576,8 @@ endpoint `base_url`.  The current schema carries the domain label at
 `detailed` and the endpoint at `full_traces`.
 
 From trace format 4.0.0 `generic` also carries `requester_id`: the
-requester's verified subject identifier as a keyed digest truncated to
-16 hexadecimal characters, under a secret the agent does not disclose
+requester's verified subject identifier as a keyed digest (as built,
+truncated to 16 hexadecimal characters), under a secret the agent does not disclose
 (the same digest the context manifest carries at `detailed`,
 described under `detailed` below).  Within one agent it is stable, so
 a `generic` trace links one requester's traces to one another; it
@@ -3171,7 +3181,10 @@ Note to the RFC Editor: please remove this section before publication.
   signature of its own under another algorithm; {{divergences}}
   records that the branch that emits 4.0.0 still ships the current
   form.  {{open}} records that the trace's and the manifest's digests
-  name SHA-256 and HMAC-SHA256 and cannot rotate with a suite.
+  name SHA-256 or
+  HMAC-SHA256 rather than taking a suite, and how each moves: by a
+  format version, a new `subject_id_form` value, or, for the oversize
+  manifest's `content_hash`, its own `sha256:` prefix.
 
 * A new section, {{establish}}, states what a trace and its context
   manifests establish (the context, the steps and the system) and what
