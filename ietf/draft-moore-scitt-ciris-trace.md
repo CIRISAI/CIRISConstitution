@@ -131,11 +131,11 @@ informative:
     target: https://github.com/CIRISAI/CIRISAgent/blob/1fd9cb5/ciris_adapters/ciris_accord_metrics/egress_schema.py
     annotation: "A development branch, not a release. To be re-pointed at the CIRISAgent agent 3.0 release tag (tag string not yet assigned) when that tag exists."
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 4054abb"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 98f8052"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/4054abb/release/calibration/crc-v1e/README.md
+    target: https://github.com/CIRISAI/RATCHET/blob/98f8052/release/calibration/crc-v1e/README.md
     annotation: "Sections 1 and 5 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values."
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
@@ -2697,7 +2697,7 @@ One `CONSCIENCE_RESULT` per pass:
 : Code: the same per-agent secret blinds `requester_id` and the manifest's `authn.subject_id`.  Traces: at `detailed`, `requester_id` equals the manifest's `subject_id` (form `hmac_sha256_16`) on 44 of 44; at `full_traces` the manifest carries the identifier raw (form `raw`) and `requester_id` stays keyed.  Verified.
 
 Levels decided for agent 3.0:
-: Decided, and stated in the crc-v1e file at RATCHET commit b87dc31, later than the commit {{CRC-V1E}} names: `agent_version` and `verify_version` at `generic`; five flat `ACTION_RESULT` members at `generic` carrying, per thought, the greatest `policy_version` and the four `facts` of its calls' manifests, with the context manifest itself at `detailed`, whole.  Decided and not stated there: `evaluation_time_ms` of `ASPDMA_RESULT` at `generic`.  Schema 4.0.0 (blob 1db1812f): `agent_version`, `verify_version`, `evaluation_time_ms` at `detailed`, and no such `ACTION_RESULT` members.  Status: not yet in the schema file; this document's CDDL follows the file ({{open}}).
+: Decided, and stated in the crc-v1e file at RATCHET commit 98f8052 ({{CRC-V1E}}): `agent_version` and `verify_version` at `generic`; `evaluation_time_ms` of `ASPDMA_RESULT` at `generic`; five flat `ACTION_RESULT` members at `generic` carrying, per thought, the greatest `policy_version` and the four `facts` of its calls' manifests, with the context manifest itself at `detailed`, whole.  Schema 4.0.0 (blob 1db1812f): `agent_version`, `verify_version`, `evaluation_time_ms` at `detailed`, and no such `ACTION_RESULT` members.  Status: not yet in the schema file; this document's CDDL follows the file ({{open}}).
 
 
 # Example {#example}
