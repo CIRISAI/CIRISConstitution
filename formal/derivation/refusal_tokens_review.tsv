@@ -754,6 +754,7 @@ weapons_harmful	not_a_token		enumeration value, not a fault
 what_was_false	not_a_token		payload or envelope member
 widened_at	not_a_token		payload or envelope member
 window_end	not_a_token		payload or envelope member
+window_from	not_a_token		payload or envelope member
 window_secs	not_a_token		constant or parameter name
 window_to	not_a_token		payload or envelope member
 wise_authority	not_a_token		enumeration value, not a fault
