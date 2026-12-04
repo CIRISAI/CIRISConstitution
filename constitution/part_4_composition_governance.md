@@ -1335,31 +1335,34 @@ resolve_consent(T, s, now):
 
 fold_party(P, now):
   // First, an admitted `withdraws` has precedence over every state row: a
-  // withdrawn row is out of the fold, and its withdrawal still sets the boundary R below
+  // withdrawn grant is out of the fold. A withdrawn revocation stays in the boundary
+  // at its own instant, and its withdrawal sets the boundary too
   withdrawn(row) = ∃ w ∈ admitted withdraws: w.target == row.id
   W = {w ∈ admitted withdraws: w.target ∈ P}
-  P = P.where(NOT withdrawn(row))
-  if P is empty AND W is empty: return unspecified
+  if P is empty: return unspecified
 
-  // Second, the boundary fold of CC 3.3.1, over this party's rows alone: R is the latest asserted_at
-  // among the party's admitted revokes and the withdrawals of its rows.
-  // Every grant of the party asserted at or before R is out, whichever row was named. A later
+  // Second, the boundary fold of CC 3.3.1, over this party's rows alone: B is the party's
+  // admitted revokes, withdrawn or not, and the withdrawals of its rows; R is the latest
+  // asserted_at in B, so for a withdrawn revoke R is the later of it and its withdrawal.
+  // A grant is after R only where it is asserted after R and every row of B is in its
+  // causal past. Every other grant of the party is out, whichever row was named. A later
   // grant is a new grant with a new id and is resolved on its own: no replay of a
   // revoked grant, and no later-dated copy of it, reopens it.
-  R = max(asserted_at) over P.where(dimension == "consent:state:revoked") ∪ W
-  revoked(g) = R IS NOT NULL AND g.asserted_at ≤ R
-  // Third, latest-wins among the grants that remain
-  grants = P.where(dimension == "consent:state:granted").where(NOT revoked(g))
+  B = P.where(dimension == "consent:state:revoked") ∪ W
+  R = max(asserted_at) over B
+  revoked(g) = R IS NOT NULL AND NOT (g.asserted_at > R AND every b ∈ B is in the causal past of g)
+  // Third, latest-wins among the grants that remain, only between two grants one of which
+  // is in the other's causal past; concurrent grants both count and their scopes unite
+  grants = P.where(dimension == "consent:state:granted").where(NOT withdrawn(g)).where(NOT revoked(g))
             .where(NOT superseded by a later grant in its supersedes chain)
-            .order_by(asserted_at DESC)
+            .where(NOT in the causal past of another grant of grants)
 
-  g = first(grants)
+  live = grants.where(NOT (∃ row "consent:state:expired" with consent_supersedes == g.id OR
+      g.valid_until passed without renewal))
   return:
-    revoked if g is null AND R IS NOT NULL
-    expired if g is null                      // only expired or superseded rows remain
-    expired if ∃ row "consent:state:expired" with consent_supersedes == g.id OR
-      g.valid_until passed without renewal
-    granted otherwise
+    revoked if grants is empty AND R IS NOT NULL
+    expired if live is empty                  // only expired or superseded rows remain
+    granted otherwise, over the union of the scopes of live
 ```
 
 The result is granted where at least one party's fold is granted and no party's fold is revoked. A party whose consent is withdrawn blocks as one revoked does. An expired or unspecified party neither grants nor blocks.
