@@ -1871,7 +1871,7 @@ form.  The 2.25 candidate pins the same server and seals its traces in
 this form, with a separate ML-DSA-65 signature beside it
 ({{divergences}}).  The agent's published trace formats from 3.2.0 already describe
 the trace without this form's members ({{envelope}}).  An implementer
-SHOULD NOT build a new emitter or verifier on this form alone.
+SHOULD NOT build a new emitter or verifier on this form.
 
 ### What Is Signed
 

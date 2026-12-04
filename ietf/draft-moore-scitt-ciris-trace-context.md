@@ -1424,8 +1424,10 @@ following rules of that form matter:
   numbers (its scores, costs and durations) are carried in a CBOR
   payload is an open issue of {{I-D.moore-scitt-ciris-trace}}.
 
-* The policy document a manifest names by `policy_sha256` SHOULD itself
-  be published as a signed row, so that a verifier can obtain it.
+* The policy document a manifest names by `policy_sha256` MAY itself
+  be published as a signed row, so that a verifier can obtain it; a
+  party that does not publish it presents the original bytes when a
+  check is wanted.
 
 The signed object, its signature, its names and references, and its
 admission are those of {{I-D.moore-scitt-ciris-ceg}}; this document
