@@ -92,7 +92,7 @@ informative:
       org: CIRIS L3C
     date: 2026-11
     target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre12
-    annotation: "The tag v1.0-rc23-pre12, a pre-release of 1.0-rc23, is commit 8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6. The paragraphs of Section 3.1.5 headed 'A trace names its context set by digest', 'A trace has one signature' and 'Every trace names whom it served, blinded', and Section 3.1.8.1, are cited from branch rc23 at commit 4780205, which is not tagged and is later than that tag. To be re-pointed at the first tag that contains them."
+    annotation: "The tag v1.0-rc23-pre12, a pre-release of 1.0-rc23, is commit 8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6. The paragraphs of Section 3.1.5 headed 'A trace names its context set by digest', 'A trace names its owner', 'A trace has one signature' and 'Every trace names whom it served, blinded', and Section 3.1.8.1, are cited from branch rc23 at commit e6d3bb6f, which is not tagged and is later than that tag. To be re-pointed at the first tag that contains them."
   CIRISAGENT:
     title: "CIRISAgent"
     author:
