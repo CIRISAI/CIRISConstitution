@@ -171,7 +171,7 @@ OPS = {"sel", "least", "greatest", "group", "count", "sum", "one", "min", "max",
        "past", "named", "held", "now", "arrival", "and", "or", "not", "eq", "ne", "lt", "le", "gt", "ge", "add", "sub",
        "mul", "div", "cdiv", "imax", "imin", "member", "has", "isfam", "some", "none", "every", "size", "ids", "each",
        "setof", "tuple", "typeof", "check", "ok", "refuse", "wait", "void", "contested", "exclude", "withhold", "advise",
-       "union", "neg", "mapv", "cosigners", "elems", "single", "the", "verdicts", "diff", "heldnames", "fld", "meets", "add_str", "lt_tuple", "isnone"}
+       "union", "neg", "mapv", "cosigners", "elems", "single", "the", "verdicts", "diff", "heldnames", "fld", "meets", "add_str", "lt_tuple", "isnone", "covers"}
 VERDICTS = ("refuse", "wait", "void", "contested", "exclude", "withhold", "advise")
 
 # ------------------------------------------------------------------ static analysis: layer and exposures
@@ -565,6 +565,9 @@ class Ev:
         if name == "cell":
             return K.rule(self.tables.get(v[0], {}), v[1], v[2] if len(v) > 2 else None)
         if name == "isnone": return v[0] is None
+        if name == "covers":   # CC 3.3.1: a granted token equal to the need or a segment prefix of it
+            toks = [v[0]] if isinstance(v[0], str) else list(v[0] or ()) if isinstance(v[0], (set, frozenset, list, tuple)) else []
+            return isinstance(v[1], str) and any(isinstance(t, str) and (t == v[1] or v[1].startswith(t + ":")) for t in toks)
         if name == "add_str": return None if v[0] is None or v[1] is None else str(v[0]) + str(v[1])
         if name == "lt_tuple":
             a, b = v

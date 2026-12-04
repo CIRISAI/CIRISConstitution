@@ -196,6 +196,9 @@ class Ref:
             except TypeError: return False
         if op == "in": return isinstance(R, (set, frozenset, list)) and L in R
         if op == "commits": return isinstance(L, (set, frozenset, list)) and R in L
+        if op == "covers":   # CC 3.3.1: a granted token equal to the need or a segment prefix of it
+            toks = [L] if isinstance(L, str) else list(L) if isinstance(L, (set, frozenset, list, tuple)) else []
+            return isinstance(R, str) and any(isinstance(t, str) and (t == R or R.startswith(t + ":")) for t in toks)
         raise ValueError(op)
 
     def instate(self, r, state):

@@ -3446,7 +3446,7 @@
      "guard": {
       "value": [
        {
-        "guard": "one consent:state:granted@named[id=ref:cites,subject=attested,val:scope=analyze:capacity] else void",
+        "guard": "one consent:state:granted@named[id=ref:cites,subject=attested,val:scope covers analyze:capacity] else void",
         "cc_ref": [
          "CC 3.4.5"
         ],
@@ -3585,7 +3585,7 @@
      "guard": {
       "value": [
        {
-        "guard": "one consent:state:granted@admitted[id=ref:cites,subject=attested,val:scope=analyze] else withhold",
+        "guard": "one consent:state:granted@admitted[id=ref:cites,subject=attested,val:scope covers analyze:capacity] else withhold",
         "cc_ref": [
          "CC 3.1.4"
         ],
@@ -3724,7 +3724,7 @@
      "guard": {
       "value": [
        {
-        "guard": "one consent:state:granted@named[id=ref:cites,subject=attested,val:scope=analyze:capacity] else void",
+        "guard": "one consent:state:granted@named[id=ref:cites,subject=attested,val:scope covers analyze:capacity] else void",
         "cc_ref": [
          "CC 3.4.5"
         ],
