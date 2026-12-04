@@ -673,3 +673,104 @@ config-row = {
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
+
+; capacity:{factor} (CC 3.1.8.1, CC 3.4.5): authored by the scorer, never the subject; type scores; sub is the subject, the one entry of subject_key_ids. score and confidence both or neither; neither is an indeterminate result, which carries consent_basis and the ten measures of the window. refs cites each grant consent_basis names, and no other row; window_from is before window_to.
+capacity-factor = {
+  "author": identity-ref,                   ; The scorer, never the subject (CC 3.4.5). The CWT sub is the subject.
+  "dimension": tstr,                        ; capacity:{factor} with its version, {factor} one of the five factors; the row's type is scores.
+  "subject_key_ids": [identity-ref],        ; The subject scored: exactly one.
+  ? "score": fixed6-score,                  ; fixed6 in [-10^6, 10^6]. A row with neither score nor confidence is an indeterminate result. (where the row states a result)
+  ? "confidence": fixed6-unit,              ; fixed6 in [0, 10^6]. (iff score is present)
+  ? "sample_size": uint,                    ; Rows in the scoring matrix. (on an indeterminate result)
+  ? "feature_dim": uint,                    ; Features per row. (on an indeterminate result)
+  ? "n_eff_pr": int / body-decimal,         ; The window's effective sample size as a participation ratio: an integer or a decimal fraction (tag 4), never a float. The gate reads this one. (on an indeterminate result)
+  ? "n_eff_h": int / body-decimal,          ; The same window's effective sample size as an entropy perplexity, an integer or a decimal fraction (tag 4). Carried for audit, not gated. (on an indeterminate result)
+  ? "window": uint,                         ; The number of rows the window held. (on an indeterminate result)
+  ? "rows_excluded": uint,                  ; The subject's traces whose completion instant is in the window, minus sample_size. (on an indeterminate result)
+  ? "distinct_requesters": uint,            ; The people count of the window: a count, never a reference to a person. (on an indeterminate result)
+  ? "window_from": ms-time,                 ; POSIX milliseconds: the window's start. A trace completed at this instant is outside the window. (on an indeterminate result)
+  ? "window_to": ms-time,                   ; POSIX milliseconds: the window's end, later than window_from. (on an indeterminate result)
+  ? "projection": tstr,                     ; The name of the feature row and reductions the scoring matrix was built under. (on an indeterminate result)
+  ? "sample_size_gate": uint,               ; The configured minimum sample size. (where set under the row's projection)
+  ? "target_n_eff": int / body-decimal,     ; The configured target effective sample size. (where set under the row's projection)
+  ? "min_feature_dim": uint,                ; The configured minimum feature dimension. (where set under the row's projection)
+  ? "n_eff_floor": int / body-decimal,      ; The configured effective-sample-size floor, read on n_eff_pr. (where set under the row's projection)
+  ? "distinct_requesters_floor": uint,      ; The configured people floor. (where set under the row's projection)
+  ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. (on an indeterminate result)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
+  ? "expires_at": ms-time,                  ; POSIX milliseconds. (where the row states its end)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; An entry of consent_basis (CC 2.1): paths a set of at least one; grant a row refs names under the also role cites.
+consent-basis = {
+  "principal": tstr,                        ; The party whose grant reached the subject.
+  "paths": [+ ("subject" / "occurrence_of" / "delegates_to")], ; The paths by which that grant reached the subject: a set. subject is the subject's own grant, delegates_to its owner's, occurrence_of an identity's grant covering its occurrence.
+  "grant": row-ref,                         ; The principal's consent:state:granted row, which refs names under the also role cites.
+  * tstr => ceg-value,
+}
+
+; capacity:composite (CC 3.1.8.1, CC 3.4.5): the members of capacity:{factor}, scored only; an indeterminate composite is refused.
+capacity-composite = {
+  "author": identity-ref,                   ; The composer, never the subject (CC 3.4.5). The CWT sub is the subject.
+  "dimension": tstr,                        ; capacity:composite with its version; the row's type is scores.
+  "subject_key_ids": [identity-ref],        ; The subject scored: exactly one.
+  "score": fixed6-score,                    ; fixed6 in [-10^6, 10^6]: the minimum over the five live factor scores. An indeterminate composite is refused.
+  "confidence": fixed6-unit,                ; fixed6 in [0, 10^6].
+  ? "sample_size": uint,                    ; Rows in the scoring matrix. (where the row states it)
+  ? "feature_dim": uint,                    ; Features per row. (where the row states it)
+  ? "n_eff_pr": int / body-decimal,         ; The window's effective sample size as a participation ratio: an integer or a decimal fraction (tag 4), never a float. The gate reads this one. (where the row states it)
+  ? "n_eff_h": int / body-decimal,          ; The same window's effective sample size as an entropy perplexity, an integer or a decimal fraction (tag 4). Carried for audit, not gated. (where the row states it)
+  ? "window": uint,                         ; The number of rows the window held. (where the row states it)
+  ? "rows_excluded": uint,                  ; The subject's traces whose completion instant is in the window, minus sample_size. (where the row states it)
+  ? "distinct_requesters": uint,            ; The people count of the window: a count, never a reference to a person. (where the row states it)
+  ? "window_from": ms-time,                 ; POSIX milliseconds: the window's start. A trace completed at this instant is outside the window. (where the row states it)
+  ? "window_to": ms-time,                   ; POSIX milliseconds: the window's end, later than window_from. (where the row states it)
+  ? "projection": tstr,                     ; The name of the feature row and reductions the scoring matrix was built under. (where the row states it)
+  ? "sample_size_gate": uint,               ; The configured minimum sample size. (where set under the row's projection)
+  ? "target_n_eff": int / body-decimal,     ; The configured target effective sample size. (where set under the row's projection)
+  ? "min_feature_dim": uint,                ; The configured minimum feature dimension. (where set under the row's projection)
+  ? "n_eff_floor": int / body-decimal,      ; The configured effective-sample-size floor, read on n_eff_pr. (where set under the row's projection)
+  ? "distinct_requesters_floor": uint,      ; The configured people floor. (where set under the row's projection)
+  ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. (where the row states it)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
+  ? "expires_at": ms-time,                  ; POSIX milliseconds. (where the row states its end)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; capacity:relay_delivery (CC 3.1.4, CC 3.4.5): authored by the consumer that measured; sub is the relay. Keyed to the relay's own claim by advertiser_key_id, stream_id and epoch; scored only. The trace-window members are refused on it.
+capacity-relay-delivery = {
+  "author": identity-ref,                   ; The consumer that measured, never the relay (CC 3.4.5). The CWT sub is the relay.
+  "dimension": tstr,                        ; capacity:relay_delivery with its version; the row's type is scores. projection, window_from, window_to, rows_excluded, distinct_requesters and distinct_requesters_floor are refused on it.
+  "subject_key_ids": [identity-ref],        ; The relay: exactly one.
+  "score": fixed6-score,                    ; fixed6 in [-10^6, 10^6]: the fulfilment ratio, never a verdict. The row has no indeterminate form.
+  "confidence": fixed6-unit,                ; fixed6 in [0, 10^6].
+  "advertiser_key_id": tstr,                ; With stream_id and epoch, the key of the relay's own SignedRelayCapacity claim the row measures against.
+  "stream_id": tstr,                        ; The stream of that claim.
+  "epoch": uint,                            ; The epoch of that claim.
+  ? "sample_size": uint,                    ; Rows in the scoring matrix. (where the row states it)
+  ? "feature_dim": uint,                    ; Features per row. (where the row states it)
+  ? "n_eff_pr": int / body-decimal,         ; The window's effective sample size as a participation ratio: an integer or a decimal fraction (tag 4), never a float. The gate reads this one. (where the row states it)
+  ? "n_eff_h": int / body-decimal,          ; The same window's effective sample size as an entropy perplexity, an integer or a decimal fraction (tag 4). Carried for audit, not gated. (where the row states it)
+  ? "window": uint,                         ; The number of rows the window held. (where the row states it)
+  ? "sample_size_gate": uint,               ; The configured minimum sample size. (where the row states it)
+  ? "target_n_eff": int / body-decimal,     ; The configured target effective sample size. (where the row states it)
+  ? "min_feature_dim": uint,                ; The configured minimum feature dimension. (where the row states it)
+  ? "n_eff_floor": int / body-decimal,      ; The configured effective-sample-size floor, read on n_eff_pr. (where the row states it)
+  ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. (where the row states it)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
+  ? "expires_at": ms-time,                  ; POSIX milliseconds. (where the row states its end)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
