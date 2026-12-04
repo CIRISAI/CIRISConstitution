@@ -1,7 +1,7 @@
 {
  "_meta": {
   "source": "manifests/family_model.json",
-  "source_sha256": "4152e806aee1dc33523bb29e6c2a516250262106a2d85a04e524a75cd960d439",
+  "source_sha256": "889fc768ac0f5ffc44d80ddd3af2d181463e53b3476665f093f82316a1b0bd64",
   "cc_section": "4.5.13",
   "model": "formal/event_lifecycle",
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",
@@ -44,17 +44,17 @@
   },
   "guard": "a guard cell lists what must be held, live or signed for the row to be admitted, as clauses in the grammar of tools/guard_grammar.py, each with the sections that state it and whether it says the whole statement; a failed clause refuses the row only where it reads the row alone, and elsewhere the row is kept and the clause's word says how it is read (void, contested, exclude, withhold); an empty list with source generic is a transition for which no guard is typed, which is not a claim that the text states none",
   "guards": {
-   "statements": 59,
-   "guarded_transitions": 27,
+   "statements": 61,
+   "guarded_transitions": 29,
    "marks": {
-    "refuse": 29,
+    "refuse": 31,
     "ref:*": 9,
     "landed": 1,
     "signs": 2,
     "commits": 1
    },
    "well_founded": {
-    "requiring": 11,
+    "requiring": 13,
     "longest_chain": 1,
     "reading": "no row's admission requires a row whose own admission requires it back"
    }
@@ -3444,8 +3444,16 @@
       "when": "always"
      },
      "guard": {
-      "value": [],
-      "source": "generic"
+      "value": [
+       {
+        "guard": "one consent:state:granted@named[id=ref:cites,subject=attested,val:scope covers analyze:capacity] else void",
+        "cc_ref": [
+         "CC 3.4.5"
+        ],
+        "reach": "whole"
+       }
+      ],
+      "source": "cc-table"
      },
      "change": {
       "value": [],
@@ -3577,7 +3585,7 @@
      "guard": {
       "value": [
        {
-        "guard": "one consent:state:granted@admitted[signer=attested,subject=signer,val:scope=analyze] else withhold",
+        "guard": "one consent:state:granted@admitted[id=ref:cites,subject=attested,val:scope covers analyze:capacity] else withhold",
         "cc_ref": [
          "CC 3.1.4"
         ],
@@ -3714,8 +3722,16 @@
       "when": "always"
      },
      "guard": {
-      "value": [],
-      "source": "generic"
+      "value": [
+       {
+        "guard": "one consent:state:granted@named[id=ref:cites,subject=attested,val:scope covers analyze:capacity] else void",
+        "cc_ref": [
+         "CC 3.4.5"
+        ],
+        "reach": "whole"
+       }
+      ],
+      "source": "cc-table"
      },
      "change": {
       "value": [],
@@ -16527,7 +16543,7 @@
      "guard": {
       "value": [
        {
-        "guard": "all consent:state:granted@named[id=ref:consent_basis] else void",
+        "guard": "all consent:state:granted@named[id=ref:cites] else void",
         "cc_ref": [
          "CC 3.1.9.4"
         ],

@@ -31,9 +31,9 @@ beneficence:{aspect}	nothing shown	0	0	-	-	B001	17	-
 blog:*	nothing shown	0	0	-	-	B002	10	-
 bond_posted:{currency}	read by a rule	1	0	react	-	B007	2	revocation:{entity_type}:{reason}.change
 build:registered:{target}	nothing shown	0	0	-	-	B039	1	-
-capacity:composite	acts of its own	0	0	fold	reference	B040	1	-
+capacity:composite	acts of its own	0	0	fold guard	consent:state:{stance} reference	B040	1	-
 capacity:relay_delivery	acts of its own	0	0	fold guard	consent:state:{stance} reference	B041	1	-
-capacity:{factor}	read by a rule	1	1	fold	reference	B042	1	capacity:composite.fold
+capacity:{factor}	read by a rule	1	1	fold guard	consent:state:{stance} reference	B042	1	capacity:composite.fold
 capacity_assurance:reversible_excluded:{domain}:{version}	read by a rule	1	0	-	-	B008	2	capacity_assurance:{level}:{domain}:{band}:{version}.reaction
 capacity_assurance:reversible_pending:{domain}:{version}	nothing shown	0	0	-	-	B008	2	-
 capacity_assurance:{level}:{domain}:{band}:{version}	acts of its own	0	0	fold guard expiry react	-	B043	1	-
@@ -62,7 +62,7 @@ consent:partnership_accept	read by a rule	2	0	fold expiry	reference	B058	1	conse
 consent:partnership_grant	read by a rule	3	0	fold expiry	reference	B059	1	consent:decay:{stage}.reaction consent:partnership_accept.fold topical_relation:{kind}.fold
 consent:replication:{version}	read by a site only	0	1	fold change react	reference	B060	1	-
 consent:scope:{kind}	nothing shown	0	0	-	reference	B061	1	-
-consent:state:{stance}	read by a rule	4	1	fold change expiry react	reference	B062	1	capacity:relay_delivery.guard consent:decay:{stage}.reaction consent:deletion_sla:{days}.reaction observation:access_assumption.guard
+consent:state:{stance}	read by a rule	6	1	fold change expiry react	reference	B062	1	capacity:composite.guard capacity:relay_delivery.guard capacity:{factor}.guard consent:decay:{stage}.reaction consent:deletion_sla:{days}.reaction observation:access_assumption.guard
 consent:stream:{kind}	acts of its own	0	0	expiry	reference	B063	1	-
 consent:{kind}	acts of its own	0	0	react	reference	B064	1	-
 content_class:{class}	read by a site only	0	3	count clock react land while	-	B065	1	-

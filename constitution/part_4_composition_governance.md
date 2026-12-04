@@ -1227,7 +1227,7 @@ The orthogonality holds: **`cohort_scope` is producer-side visibility scoping**;
 
 Composition pattern for dual-authority Contributions where the subject is named via [CC 2.3](part_2_the_grammar.md#2.3) `subject_key_ids`, with consent state composed from the [CC 3.3.1](part_3_the_namespace.md#3.3.1) `consent:*` namespace family.
 
-Reads as ([CC 4.4.3.30](#4.4.3.30)): "this Contribution names a subject whose consent state evolves over time; consumer policy resolves the effective consent verdict by walking the subject's latest non-superseded `consent:state:*` emission, gated by `valid_until`, and tracks producer deletion-SLA obligations on revocation."
+Reads as ([CC 4.4.3.30](#4.4.3.30)): "this Contribution names a subject whose consent state evolves over time; consumer policy resolves the effective consent verdict by folding each party's `consent:state:*` rows apart, gated by `valid_until`, and tracks producer deletion-SLA obligations on revocation."
 
 #### 4.4.3.26 `composition-decay` — Decay-protocol stage composition (the agent-side ANONYMOUS stream)
 
@@ -1316,31 +1316,42 @@ Producers MAY mitigate by partitioning content into per-subject Contributions (e
 
 #### 4.4.3.30 `consent-effective` — Effective consent resolution (read path)
 
-For a target Contribution `T` carrying `subject_key_ids` of length ≥ 1, the effective consent state per subject `s ∈ T.subject_key_ids` is computed as:
+For a target Contribution `T` carrying `subject_key_ids` of length ≥ 1, the effective consent state per subject `s ∈ T.subject_key_ids` is computed party by party. The parties of `s` are `s` and those who may consent for it. For an agent or node key they are the key and its one owner ([CC 3.2](part_3_the_namespace.md#3.2)). For a person they are the person and the proxies of its `delegates_to` chain.
+
+**Who a party is (normative).** The party of a consent row is the one its signer speaks for at that row, never read at a later head. A roster key of a self speaks for that person, so the roster keys of one self are one party ([CC 3.3.6.4](part_3_the_namespace.md#3.3.6.4)). A key that is in no self's roster is its own party: an agent key or a node key speaks for itself and never for its owner ([CC 4.5.13](#4.5.13)). A revocation by a roster key evicted since therefore still blocks until that person grants again. A roster key speaks for no party where two selves' rosters hold it, or where no roster head the row names seats it. Such a key's grant counts for no one, and its revocation blocks until that same key grants again. An owner's row counts toward a key it owns only where it names that key in `for_key_id`.
 
 ```
 resolve_consent(T, s, now):
-  rows = federation_attestations.where(target == T).where(attesting_key_id == s OR
-    attesting_key_id ∈ delegates_to(s).proxies).where(dimension matches "consent:state:*")
+  // group(row): the party its signer speaks for at that row, or the signer key where it is a roster key that speaks for no party
+  rows = federation_attestations.where(target == T).where(dimension matches "consent:state:*")
+           .where(group(row) ∈ parties(s) OR signer(row) is a roster key of a party of s)
   if rows is empty: return unspecified      // subject named but never declared
+  verdict[g] = fold_party(rows.where(group(row) == g), now) for each group g
+  return:
+    revoked     if some verdict[g] is revoked              // a revocation or a withdrawal blocks
+    granted     if some verdict[g] is granted and g is a party of s
+    expired     if some verdict[g] is expired
+    unspecified otherwise                                  // an expired or unspecified group neither grants nor blocks
 
+fold_party(P, now):
   // First, an admitted `withdraws` has precedence over every state row: a
-  // withdrawn grant resolves to unspecified, and its withdrawal still sets the boundary R below
+  // withdrawn row is out of the fold, and its withdrawal still sets the boundary R below
   withdrawn(row) = ∃ w ∈ admitted withdraws: w.target == row.id
-  rows = rows.where(NOT withdrawn(row))
-  if rows is empty: return unspecified      // every declaration withdrawn
+  W = {w ∈ admitted withdraws: w.target ∈ P}
+  P = P.where(NOT withdrawn(row))
+  if P is empty AND W is empty: return unspecified
 
-  // Second, the boundary fold of CC 3.3.1: R is the latest asserted_at among the admitted revokes
-  // and withdrawals. Every grant from s asserted at or before R is out, whichever row was named. A later
+  // Second, the boundary fold of CC 3.3.1, over this party's rows alone: R is the latest asserted_at
+  // among the party's admitted revokes and the withdrawals of its rows.
+  // Every grant of the party asserted at or before R is out, whichever row was named. A later
   // grant is a new grant with a new id and is resolved on its own: no replay of a
   // revoked grant, and no later-dated copy of it, reopens it.
-  revokes = rows.where(dimension == "consent:state:revoked")
-  R = max(asserted_at) over revokes ∪ {w ∈ admitted withdraws: w.target is a consent:state:* row from s or its proxies on T}
+  R = max(asserted_at) over P.where(dimension == "consent:state:revoked") ∪ W
   revoked(g) = R IS NOT NULL AND g.asserted_at ≤ R
   // Third, latest-wins among the grants that remain
-  grants = rows.where(dimension == "consent:state:granted").where(NOT revoked(g))
-               .where(NOT superseded by a later grant in its supersedes chain)
-               .order_by(asserted_at DESC)
+  grants = P.where(dimension == "consent:state:granted").where(NOT revoked(g))
+            .where(NOT superseded by a later grant in its supersedes chain)
+            .order_by(asserted_at DESC)
 
   g = first(grants)
   return:
@@ -1351,7 +1362,9 @@ resolve_consent(T, s, now):
     granted otherwise
 ```
 
-Substrate MAY cache the resolution per `(T, s)`. A cached result holds until the earliest `valid_until` among the grants it read. Any new `consent:*` write from `s` or `s`'s proxy chain, or any admitted `withdraws` against a row it read or an expiry of a row it read, invalidates it.
+The result is granted where at least one party's fold is granted and no party's fold is revoked. A party whose consent is withdrawn blocks as one revoked does. An expired or unspecified party neither grants nor blocks.
+
+Substrate MAY cache the resolution per `(T, s)`. A cached result holds until the earliest `valid_until` among the grants it read. Any new `consent:*` write from a party of `s`, or any admitted `withdraws` against a row it read or an expiry of a row it read, invalidates it.
 
 #### 4.4.3.31 `policy-what` — What Policy K composes
 

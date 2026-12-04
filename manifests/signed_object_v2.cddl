@@ -184,8 +184,9 @@ refs-members = {
 ; The also roles, closed: "ack" names a row acknowledged (a revocation snapshot's scope head, the acts a receipt
 ; acknowledges); "cites" names the row a row cites, as a build attestation names its manifest contribution;
 ; "under" names the one row a deputy's edge hangs from, a set of exactly one; "stands_on" names the one acceptance a
-; row signed under a root grant stands on, a set of exactly one; "voice" names the head of the key roster of the voice
-; a room key signs for, a set of exactly one (CC 2.6.1.11). Any other role is a later registration.
+; row signed under a root grant stands on, a set of exactly one; "voice" names the head of the key roster its signer
+; is seated in, a set of exactly one: a room key's voice roster, or a self's roster on a consent row (CC 2.6.1.11,
+; CC 3.3.1). Any other role is a later registration.
 also-role = "ack" / "cites" / "under" / "stands_on" / "voice"
 nonempty-map = { + any => any }
 

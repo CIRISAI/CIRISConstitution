@@ -5733,7 +5733,7 @@
      ]
     ],
     "cc_ref": "CC 3.4.5",
-    "quote": "a `capacity:*` row MUST name that grant in `evidence_refs[]`",
+    "quote": "A `capacity:*` row MUST name that grant in `refs`, under the also role `cites`.",
     "param": {
      "family": "capacity:{factor}",
      "gate": [
@@ -5751,7 +5751,7 @@
     "source": "constitution/claims.tsv CLM-capacity-consent-gate (check_capacity_consent_admission)",
     "census_cell": null,
     "file": "constitution/claims.tsv",
-    "file_sha256": "3f023699189c7fdff96af720292910814a57afdc5868287825c971ed28fcccb1",
+    "file_sha256": "99f2f6a660d9c0b6c33ba249346ea4d3f2e4ff23211d62d31d299d33cb1675ba",
     "file_rows": [
      "CLM-capacity-consent-gate"
     ],

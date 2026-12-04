@@ -58,6 +58,7 @@ def t_join(j):
     if op == "<=": return f"le({L}, {R})"
     if op == "in": return f"member({L}, {R})"
     if op == "commits": return f"member({R}, {L})"
+    if op == "covers": return f"covers({L}, {R})"
     raise ValueError(op)
 
 
