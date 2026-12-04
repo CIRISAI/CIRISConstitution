@@ -90,7 +90,7 @@ informative:
       org: CIRIS L3C
     date: 2026-11
     target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre12
-    annotation: "The tag v1.0-rc23-pre12, a pre-release of 1.0-rc23, is commit 8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6."
+    annotation: "The tag v1.0-rc23-pre12, a pre-release of 1.0-rc23, is commit 8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6. The paragraphs of Section 3.1.5 headed 'A trace names its context set by digest', 'A trace has one signature' and 'Every trace names whom it served, blinded', and Section 3.1.8.1, are cited from branch rc23 at commit 4780205, which is not tagged and is later than that tag. To be re-pointed at the first tag that contains them."
   CIRISAGENT:
     title: "CIRISAgent"
     author:
@@ -117,25 +117,25 @@ informative:
       - org: CIRIS L3C
     target: https://github.com/CIRISAI/CIRISAgent/blob/v2.24.4-stable/FSD/CONSCIENCE_THREE_SHARDS.md
   TRACE-SCHEMA-JSON-400:
-    title: "CIRIS Reasoning Trace v4.0.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v4_0_0.json), CIRISAgent branch feat/m4-next-design, commit d4147c059"
+    title: "CIRIS Reasoning Trace v4.0.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v4_0_0.json), CIRISAgent branch feat/m4-next-design, commit 84c9c8046"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/CIRISAgent/blob/d4147c0/ciris_adapters/ciris_accord_metrics/schemas/trace_format_v4_0_0.json
+    target: https://github.com/CIRISAI/CIRISAgent/blob/84c9c80/ciris_adapters/ciris_accord_metrics/schemas/trace_format_v4_0_0.json
     annotation: "A development branch, not a release: the candidate for CIRISAgent release 2.25. To be re-pointed at the CIRISAgent 2.25 release tag when that tag exists; no such tag exists yet."
   EGRESS-SCHEMA-400:
-    title: "Per-level trace egress schema (ciris_adapters/ciris_accord_metrics/egress_schema.py), CIRISAgent branch feat/m4-next-design, commit d4147c059"
+    title: "Per-level trace egress schema (ciris_adapters/ciris_accord_metrics/egress_schema.py), CIRISAgent branch feat/m4-next-design, commit 84c9c8046"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/CIRISAgent/blob/d4147c0/ciris_adapters/ciris_accord_metrics/egress_schema.py
+    target: https://github.com/CIRISAI/CIRISAgent/blob/84c9c80/ciris_adapters/ciris_accord_metrics/egress_schema.py
     annotation: "A development branch, not a release: the candidate for CIRISAgent release 2.25. To be re-pointed at the CIRISAgent 2.25 release tag when that tag exists; no such tag exists yet."
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 9ff6dc6"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 49c7dba"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/9ff6dc6/release/calibration/crc-v1e/README.md
+    target: https://github.com/CIRISAI/RATCHET/blob/49c7dba/release/calibration/crc-v1e/README.md
     annotation: "Sections 1 and 5 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 2.25 release tag exists. The file's own title names agent 3.0; its section 1 states that release 2.25 and agent 3.0 carry the same trace format."
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
@@ -227,14 +227,23 @@ assembled under, and its `messages_sha256` binds it to the messages
 sent; at `detailed` that digest equals the `LLM_CALL` event's
 `prompt_hash` ({{llm-call}}).  The manifest is inside the trace's
 signed canonical bytes ({{signing}}), so the agent's key vouches for
-it as for the rest of its account.  The manifest names the context set, the policy document, by its
-digest.  Anyone may publish a context set.  A verifier checks a
-published set by recomputing its digest and comparing it with
-`policy_sha256`; a party whose set was not published may later
-present the originals, which are checked the same way.  Publication
-is not approval, and nothing approves a context set.
-{{I-D.moore-scitt-ciris-trace-context}} asks, as a SHOULD, that a set
-be published as a signed row so that a verifier can obtain it.
+it as for the rest of its account.  {{CC}} (Section 3.1.5) defines a context set as the instructions
+and rules an agent's calls are assembled from, and has the trace name
+the set a call was assembled under by its digest.  The digest the
+reference agent's manifest carries is `policy_sha256`, the digest of
+the policy document that says which segments each stage is given.
+The instructions and rules a call was given are digested segment by
+segment (a segment's `sha256`) and as the assembled call
+(`messages_sha256`); no member is a digest over the whole set.  Anyone may publish a context
+set, as a file row of {{CC}} (Section 3.1.9.1) of kind `config`,
+signed like every row.  Publishing one is no approval, and no row
+approves one.  A reader checks a published set by recomputing its
+digest; a party that keeps its set unpublished may later present the
+original bytes, which are checked the same way ({{CC}}, Section
+3.1.5).
+{{I-D.moore-scitt-ciris-trace-context}} asks, as a SHOULD, that the
+policy document be published as a signed row so that a verifier can
+obtain it.
 
 **The steps.**  The trace records the steps taken with that context:
 the pipeline components in order, and one `LLM_CALL` event per
@@ -302,7 +311,7 @@ This revision also describes trace format 4.0.0, which no release
 emits.  Its sources are the JSON Schema `trace_format_v4_0_0.json`
 {{TRACE-SCHEMA-JSON-400}}, the egress schema {{EGRESS-SCHEMA-400}} and
 the producing code on the CIRISAgent development branch
-`feat/m4-next-design` at commit d4147c059, which numbers itself
+`feat/m4-next-design` at commit 84c9c8046, which numbers itself
 2.25.0, is not a release and is not tagged (the file is blob
 ed234a62f53f5c6e7d02c535541953494d46b6e2; its SHA-256 digest is
 aed0d592f615c0359c3a1248c023d73baa849304d139e9cac40a672182fb5018); the
@@ -312,14 +321,19 @@ sealed on 2026-12-04 by a mock-model run of that branch, 44 at
 traces are used for member names, placement and level only, not for
 values.  The run's record does not name the agent commit.  It started
 after commit 24a8049f2 was made and before the next commit, when the
-schema file was blob 1db1812f.  Between 24a8049f2 and d4147c059 the
-branch changes, in the engine, only the prompt assembler and the
-shipped guidance text, and in the trace adapter only the levels of
-`agent_version`, `verify_version` and `evaluation_time_ms` and the
-five members of `ACTION_RESULT` that commit 650ad94b0 adds and the
-members that commit d4147c059 lists as required.  The
-traces of that run predate that change, and a statement measured on
-them says so.  Over 3.3.0,
+schema file was blob 1db1812f.  Between 24a8049f2 and 84c9c8046 the
+branch changes, in the engine, the prompt assembler, the shipped
+guidance text, the stages' prompt texts and their loaders (now
+localized), one instruction to the drafter in the thought processor,
+and, from commit f89ab50c4, the recording of the drafter's model-call
+time, which reaches `ASPDMA_RESULT` as `evaluation_time_ms`; and in
+the trace adapter only the levels of `agent_version`,
+`verify_version` and `evaluation_time_ms`, the five members of
+`ACTION_RESULT` that commit 650ad94b0 adds and the members that
+commit d4147c059 lists as required.  Commit 84c9c8046 leaves the
+schema file at blob ed234a62 and the context policy as at d4147c059.
+The traces of that run predate those changes, and a statement
+measured on them says so.  Over 3.3.0,
 trace format 4.0.0 replaces the evaluators' members of `DMA_RESULTS`
 and `IDMA_RESULT` ({{idma-result}}), removes IRIS-F's `overreach` slot
 and adds `draft_declines`, `rule_direction` and one `_failed` boolean
@@ -1119,6 +1133,12 @@ aspdma-result = {
 }
 ~~~
 
+On the 2.25 candidate `evaluation_time_ms` is written from commit
+f89ab50c4.  On a mock-model run of the branch started on 2026-12-04
+after commit 84c9c8046 was made (its record does not name the agent
+commit), 38 of 44 `ASPDMA_RESULT` components carry it at `detailed`
+and 38 of 44 at `full_traces`.
+
 The spelling of `selected_action` is not stable across sources
 ({{divergences}}); from v2.23.0 the implementation emits the action's
 value.  A consumer SHOULD compare it case-insensitively
@@ -1407,7 +1427,9 @@ digests and names, never values.
 From trace format 4.0.0 it also carries, at `generic`, the context
 policy's version and facts over the thought's model calls, who asked for
 the task and whether the agent's own predicate for an exchange of
-benefit held {{CRC-V1E}}:
+benefit held {{CRC-V1E}}.  The three requester members are those
+{{CC}} (Section 3.1.5) requires on a trace's terminal action result,
+in the signed bytes ("Every trace names whom it served, blinded"):
 
 requester_kind:
 : `other` when the task was requested by an authenticated subject who
@@ -1421,8 +1443,9 @@ requester_kind:
 
 requester_id:
 : For `other` and `owner`, a keyed digest of the requester's verified
-  subject identifier under the requester-blinding secret.  That
-  property is the definition; it fixes no algorithm or length.  The
+  subject identifier, keyed by a secret the agent holds and discloses
+  to no one ({{CC}}, Section 3.1.5).  That property is the
+  definition; it fixes no algorithm or length.  The
   reference agent on the development branch ({{sources}}) builds it as
   the first 16 hexadecimal characters, lowercase, of HMAC-SHA256
   {{RFC2104}}, and the 4.0.0 schema file constrains it to that form.
@@ -1812,12 +1835,12 @@ and an admitter verifies the statement at the door.  The agent
 withdraws a trace, and so does the agent's owner ({{carriage}}).
 A node, host or person key MUST NOT sign a trace.
 
-A trace has one signature: its statement's composite signature
-({{CC}}, Section 2.6.1.7) under a signature suite in force ({{CC}},
-Section 2.6.1.13).  A trace MUST NOT carry a signature of its own
-under another algorithm.  A trace is therefore under the same suite as
-every other row the agent signs, and moves with them when the suites
-in force change.
+A trace has one signature ({{CC}}, Section 3.1.5): its statement's
+composite signature ({{CC}}, Section 2.6.1.7) under a signature suite
+in force ({{CC}}, Section 2.6.1.13).  A trace MUST NOT carry a
+signature of its own under another algorithm.  A published context
+set is signed the same way.  A trace is therefore under the same
+suite as every other row, and changes suite as every row does.
 
 Because the statement signature covers the whole payload, it covers
 everything the current form covers ({{current-form}}): the trace
@@ -2441,7 +2464,7 @@ CIRISAgent:
   are described in {{FSD-SHARDS}}.
 
 CIRISAgent 2.25 candidate, development branch `feat/m4-next-design` (trace format 4.0.0):
-: Not released.  The branch is at commit d4147c059 as read for this
+: Not released.  The branch is at commit 84c9c8046 as read for this
   revision; it numbers itself 2.25.0 and carries no release tag.  It
   is the candidate for release 2.25, which emits trace format 4.0.0,
   pins server 0.5.255 and seals with the per-trace form
@@ -2760,7 +2783,7 @@ Free text at `detailed`:
 
 The entries below are between the sources of trace format 4.0.0 on
 the CIRISAgent development branch `feat/m4-next-design` at commit
-d4147c059: its published schema {{TRACE-SCHEMA-JSON-400}}, its egress
+84c9c8046: its published schema {{TRACE-SCHEMA-JSON-400}}, its egress
 schema {{EGRESS-SCHEMA-400}}, its code, its wire contract, the
 statement of meaning {{CRC-V1E}}, and 88 traces sealed by a mock-model
 run of the branch ({{sources}}).  "Verified" marks what was seen in
@@ -2786,7 +2809,7 @@ One `CONSCIENCE_RESULT` per pass:
 : Code: one per pass, `is_recursive` true on a pass that judged a redraft ({{conscience-result}}).  Traces: one `CONSCIENCE_RESULT` per thought, `attempt_index` 0 and `is_recursive` false on all 88, and one `ASPDMA_RESULT` per thought; no thought in the run was reselected.  Not confirmed on a sealed trace.
 
 Trace signature on the branch:
-: Specified ({{statement-sig}}): one signature, the statement's composite under a signature suite in force; no signature of the trace's own under another algorithm.  Code: at commit d4147c059, as at 37c368143, the agent does not sign a trace itself; the trace is sealed and signed by the sealing library of the pinned server wheel (`ciris-server` 0.5.255, storage engine v61.4.4), as at v2.24.4-stable.  Traces: on all 88 traces of {{sources}} and all 88 traces of a second mock-model run of the branch (started 2026-12-04 after commit 37c368143 was made and before the next commit, so before 650ad94b0; its record does not name the agent commit), the envelope carries the current form ({{current-form}}): `signature` of 64 bytes and `signature_key_id`, and beside them `pqc_key_id`, `pubkey_ml_dsa_65` of 1952 bytes and `signature_ml_dsa_65` of 3309 bytes, the size of a lone ML-DSA-65 signature, not the 3373-byte composite; `trace_schema_version` is `3.0.0`.  Verified.  So the 2.25 candidate seals with the per-trace form, as v2.24.4-stable does.  Agent 3.0, on server 0.6, is to seal with the statement's composite alone; that is the CIRIS project's stated plan, not a measurement.
+: Specified ({{statement-sig}}): one signature, the statement's composite under a signature suite in force; no signature of the trace's own under another algorithm.  Code: at commit 84c9c8046, as at 37c368143, the agent does not sign a trace itself; the trace is sealed and signed by the sealing library of the pinned server wheel (`ciris-server` 0.5.255, storage engine v61.4.4), as at v2.24.4-stable.  Traces: on all 88 traces of {{sources}} and all 88 traces of a second mock-model run of the branch (started 2026-12-04 after commit 37c368143 was made and before the next commit, so before 650ad94b0; its record does not name the agent commit), the envelope carries the current form ({{current-form}}): `signature` of 64 bytes and `signature_key_id`, and beside them `pqc_key_id`, `pubkey_ml_dsa_65` of 1952 bytes and `signature_ml_dsa_65` of 3309 bytes, the size of a lone ML-DSA-65 signature, not the 3373-byte composite; `trace_schema_version` is `3.0.0`.  Verified.  So the 2.25 candidate seals with the per-trace form, as v2.24.4-stable does.  Agent 3.0, on server 0.6, is to seal with the statement's composite alone; that is the CIRIS project's stated plan, not a measurement.
 
 `requester_id` and the context manifest:
 : Code: the same per-agent secret blinds `requester_id` and the manifest's `authn.subject_id`.  Traces: at `detailed`, `requester_id` equals the manifest's `subject_id` (form `hmac_sha256_16`) on 44 of 44; at `full_traces` the manifest carries the identifier raw (form `raw`) and `requester_id` stays keyed.  Verified.
@@ -3192,6 +3215,13 @@ Points these components show:
 
 Note to the RFC Editor: please remove this section before publication.
 
+* {{establish}}, {{statement-sig}} and the requester members of
+  {{action-result}} cite the Constitution's Section 3.1.5, from an
+  untagged commit later than the cited tag (see the {{CC}}
+  reference).  The 4.0.0 sources are re-pointed to commit 84c9c8046
+  (schema file unchanged), and {{aspdma-result}} records that
+  `evaluation_time_ms` is written from commit f89ab50c4.
+
 * {{statement-sig}} states that a trace has one signature, its
   statement's composite under a signature suite in force, and no
   signature of its own under another algorithm; {{divergences}}
@@ -3210,7 +3240,7 @@ Note to the RFC Editor: please remove this section before publication.
   stays at `detailed`.
 
 * Trace format 4.0.0 is described from the CIRISAgent development
-  branch `feat/m4-next-design` at commit d4147c059, which is not a
+  branch `feat/m4-next-design` at commit 84c9c8046, which is not a
   release; new references {{TRACE-SCHEMA-JSON-400}} and
   {{EGRESS-SCHEMA-400}} are to be re-pointed at the CIRISAgent 2.25
   release tag when it exists, and

@@ -85,7 +85,7 @@ informative:
       org: CIRIS L3C
     date: 2026-11
     target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre12
-    annotation: "The tag v1.0-rc23-pre12, a pre-release of 1.0-rc23, is commit 8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6."
+    annotation: "The tag v1.0-rc23-pre12, a pre-release of 1.0-rc23, is commit 8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6. The paragraphs of Section 3.1.5 headed 'A trace names its context set by digest', 'A trace has one signature' and 'Every trace names whom it served, blinded', and Section 3.1.8.1, are cited from branch rc23 at commit 4780205, which is not tagged and is later than that tag. To be re-pointed at the first tag that contains them."
   CIRISAGENT:
     title: "CIRISAgent"
     author:
@@ -1180,9 +1180,12 @@ describes.
 A verifier also needs the policy document the manifest names by
 `policy_sha256`, since checks V1, V3, V4 and V5 of {{verify}} use it.
 The CEG binding asks that the policy be published as a signed row
-({{ceg-row}}).  Where the set is not published, a party holding it
-may present the original later, and the verifier checks it against
-`policy_sha256` in the same way ({{establish}}).
+({{ceg-row}}); {{CC}} (Section 3.1.5) lets anyone publish a context
+set as a file row of {{CC}} (Section 3.1.9.1) of kind `config`, signed
+like every row, and gives the publication no approval.  Where the set
+is not published, a party holding it may present the original bytes
+later, and the verifier checks them against `policy_sha256` in the
+same way ({{establish}}).
 
 A carrier that discloses manifests to parties who do not hold the
 prompts can give each `authn.subject_id` as a keyed pseudonym (the
@@ -1190,10 +1193,11 @@ first 16 hexadecimal digits of HMAC-SHA256 over the identifier string
 under a per-agent secret), with `subject_id_form` `hmac_sha256_16`.
 Where the secret is unavailable it gives no identifier, with
 `subject_id_form` `withheld` ({{manifest}}).  The secret is held by the agent and never disclosed in a trace.
-On the CIRISAgent development branch that emits trace format 4.0.0
-(`feat/m4-next-design` at commit d4147c059, not a release), the secret
-that blinds `requester_id` in `ACTION_RESULT`
-({{I-D.moore-scitt-ciris-trace}}) is this same per-agent secret, the
+The secret that blinds `requester_id` in `ACTION_RESULT` is one the
+agent holds and discloses to no one ({{CC}}, Section 3.1.5).  On the
+CIRISAgent development branch that emits trace format 4.0.0
+(`feat/m4-next-design` at commit 84c9c8046, not a release), that
+secret ({{I-D.moore-scitt-ciris-trace}}) is this same per-agent secret, the
 one under which `authn.subject_id` is given in the form
 `hmac_sha256_16`.  That is a fact about the secret on that branch, not
 part of either member's definition, and the reference is to be
@@ -1292,14 +1296,22 @@ inside the trace's signed canonical bytes ({{llm-call}}).  The
 signature shows that the agent's key gave this account and that it is
 unchanged; it does not show that the account is true
 ({{I-D.moore-scitt-ciris-trace}}).  Check V1 of {{verify}} needs the
-policy document itself.  The manifest names the context set, the policy document, by its
-digest.  Anyone may publish a context set.  A verifier checks a
-published set by recomputing its digest and comparing it with
-`policy_sha256`; a party whose set was not published may later
-present the originals, which are checked the same way.  Publication
-is not approval, and nothing approves a context set.  This document asks, as a SHOULD,
-that a set be published as a signed row so that a verifier can
-obtain it ({{ceg-row}}).
+policy document itself.  {{CC}} (Section 3.1.5) defines a context set as the instructions
+and rules an agent's calls are assembled from, and has the trace name
+the set a call was assembled under by its digest.  The digest the
+reference agent's manifest carries is `policy_sha256`, the digest of
+the policy document that says which segments each stage is given.
+The instructions and rules a call was given are digested segment by
+segment (a segment's `sha256`) and as the assembled call
+(`messages_sha256`); no member is a digest over the whole set.  Anyone may publish a context
+set, as a file row of {{CC}} (Section 3.1.9.1) of kind `config`,
+signed like every row.  Publishing one is no approval, and no row
+approves one.  A reader checks a published set by recomputing its
+digest; a party that keeps its set unpublished may later present the
+original bytes, which are checked the same way ({{CC}}, Section
+3.1.5).  This document asks, as a SHOULD,
+that the policy document be published as a signed row so that a
+verifier can obtain it ({{ceg-row}}).
 
 **The steps.**  The trace records the steps taken with that context:
 its ordered pipeline components, and one LLM_CALL event per provider
@@ -1574,7 +1586,7 @@ Note to the RFC Editor: please remove this section before publication.
 
 - **The 2.25 candidate at release.**  The statements about the 2.25
   candidate are read from the CIRISAgent development branch
-  `feat/m4-next-design` at commit d4147c059, which is not a release: the policy file and its
+  `feat/m4-next-design` at commit 84c9c8046, which is not a release: the policy file and its
   digest in Implementation Status (last changed at commit 8da16ef12),
   the secret that blinds `requester_id` ({{carrying}}), and the trace
   schema file at blob ed234a62 ({{establish}}).  They are to be
@@ -1635,7 +1647,7 @@ CIRISAgent:
 
 CIRISAgent 2.25 candidate (development branch, not released):
 : Not released.  The CIRISAgent development branch `feat/m4-next-design`
-  at commit d4147c059, which numbers itself 2.25.0 and is the candidate
+  at commit 84c9c8046, which numbers itself 2.25.0 and is the candidate
   for release 2.25, carries the policy
   file at version 4 (SHA-256
   ae2242252e36313cd614e427177a85a1d30ee54c4b866254044c6e8db917739f,
@@ -1918,6 +1930,13 @@ and the segment list may not cover the call (check V7 of {{verify}}).
 {:numbered="false"}
 
 Note to the RFC Editor: please remove this section before publication.
+
+* The context-set text of {{establish}} and {{carrying}} and the
+  secret that blinds `requester_id` cite the Constitution's Section
+  3.1.5, from an untagged commit later than the cited tag (see the
+  {{CC}} reference).  {{establish}} states that the digest the
+  reference agent's manifest carries is the policy document's, not
+  one over the whole context set.
 
 * {{open}} records that the manifest's digests name SHA-256 or
   HMAC-SHA256 rather than taking a suite, and how each moves: by a
