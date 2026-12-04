@@ -16543,7 +16543,7 @@
      "guard": {
       "value": [
        {
-        "guard": "all consent:state:granted@named[id=ref:consent_basis] else void",
+        "guard": "all consent:state:granted@named[id=ref:cites] else void",
         "cc_ref": [
          "CC 3.1.9.4"
         ],
