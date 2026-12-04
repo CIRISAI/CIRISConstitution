@@ -104,7 +104,7 @@ An organiser's event is **open**, then **completed** or **cancelled**, or **supe
 ## Step 7 — a person consents, and revokes
 
 ### A consent
-A subject's consent over a scope is **granted** by the subject, **revoked** by the subject at any time, or **expired** by the clock. A revocation is a boundary, not an erasure: what was captured before it stands, nothing is captured after it, and capture resumes only on a fresh grant. Backdating is bounded by the window. An agent's memory of a person decays in steps: **identity_severed**, **patterns_anonymized**, **complete**. The node owner's grant over trace capture is **granted** or **bounded** by a revocation. *Proved by `consent`.*
+A subject's consent over a scope is **granted** by the subject, **revoked** by the subject at any time, or **expired** by the clock. A revocation is a boundary, not an erasure: what was captured before it stands, nothing is captured after it, and capture resumes only on a fresh grant. Each party's consent is its own: a revocation is answered only by the same party's later grant naming it, and a person's keys are one party, read at the row. Backdating is bounded by the window. An agent's memory of a person decays in steps: **identity_severed**, **patterns_anonymized**, **complete**. The node owner's grant over trace capture is **granted** or **bounded** by a revocation. *Proved by `consent`.*
 
 ---
 

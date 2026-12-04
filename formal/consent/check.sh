@@ -7,7 +7,7 @@
 #   bash formal/consent/check.sh            every run
 #   bash formal/consent/check.sh --quick    everything but the two large closing runs (head_counts, head_ends)
 #
-# TLA_JAR names tla2tools.jar (1.7.4). The whole file peaked at 3.5 GB: on a shared box run it as
+# TLA_JAR names tla2tools.jar (1.7.4). On a shared box run it as
 #   grace-sched run --owner CIRISConstitution -- bash formal/consent/check.sh
 cd "$(dirname "$0")" || exit 2
 JAR="${TLA_JAR:-../../tla2tools.jar}"
@@ -49,6 +49,16 @@ breaks_one() {   # base cfg, the one invariant it must also violate
     echo "FAIL  plant     $1 with $2 alone: expected a violation"; grep -m3 -E 'Error|No error' "$T/$n.log"; fail=1
   fi
 }
+breaks_cases() {   # mode: the kernel's case table under a planted break must fail
+  n="cases-$1"
+  sed "s/Mode = \"ruled\"/Mode = \"$1\"/" Consent_cases.cfg > "$T/$n.cfg"
+  tlc "$T/$n.cfg" "$n"
+  if grep -q 'The invariant of Inv_KernelCases is equal to FALSE' "$T/$n.log"; then
+    echo "ok    plant     $1 against the kernel's cases: Inv_KernelCases is false"
+  else
+    echo "FAIL  plant     $1 against the kernel's cases: expected Inv_KernelCases false"; grep -m3 -E 'Error|No error' "$T/$n.log"; fail=1
+  fi
+}
 witness() {  # base cfg, Wit_ name
   n="wit-${1%.cfg}-$2"
   grep -v -E '^(INVARIANTS|PROPERTIES)' "$1" > "$T/$n.cfg"; echo "INVARIANTS $2" >> "$T/$n.cfg"
@@ -60,6 +70,7 @@ witness() {  # base cfg, Wit_ name
   fi
 }
 
+closes Consent_cases.cfg
 closes Consent_head_form.cfg
 closes Consent_ruled_st.cfg
 closes Consent_replication.cfg
@@ -76,7 +87,7 @@ breaks Consent_ends_vs_331.cfg 'Action property Prop_TransferKeepsFold is violat
 breaks Consent_waited_counted.cfg 'Invariant Inv_CountedWithinW is violated'
 breaks Consent_waited_reach.cfg 'Invariant Inv_LateRevocationWithinW_Waited is violated'
 
-# planted breaks (the two _form plants read no variable, so TLC reports them before the search: 'is equal to FALSE')
+# planted breaks (the _form plants read no variable, so TLC reports them before the search: 'is equal to FALSE')
 breaks Consent_instant.cfg 'Invariant Inv_BackdatedGrantRefused is violated'
 breaks Consent_instant_stranger.cfg 'Invariant Inv_StrangerNeverGrants is violated'
 breaks Consent_instant_form.cfg 'The invariant of Inv_InstantBuysNoStanding is equal to FALSE'
@@ -85,7 +96,6 @@ breaks Consent_current_view_form.cfg 'The invariant of Inv_SameVerdictOnceHeld i
 breaks Consent_no_boundary.cfg 'Invariant Inv_RevocationIsBoundary is violated'
 breaks Consent_literal_signer.cfg 'Invariant Inv_OwnerCanRecant is violated'
 breaks Consent_no_W.cfg 'Invariant Inv_BackdateBounded is violated'
-
 breaks Consent_any_scope.cfg 'Invariant Inv_EmptyScopeMatchesNothing is violated'
 breaks Consent_forged_expiry.cfg 'Invariant Inv_ExpiryEmittedBySubstrate is violated'
 breaks Consent_eager_decay.cfg 'Invariant Inv_DecayForwardOnly is violated'
@@ -95,23 +105,40 @@ breaks Consent_decay_never.cfg 'Temporal properties were violated'
 breaks Consent_blind_send.cfg 'Invariant Inv_ReplicationNeedsDirectedGrant is violated'
 breaks Consent_no_wait.cfg 'Invariant Inv_HeldUntilBindingArrives is violated'
 breaks Consent_stranger_repl.cfg 'Invariant Inv_ReplicationGrantHasStanding is violated'
-breaks Consent_tie_largest.cfg 'Invariant Inv_TieOnSmallestId is violated'
+breaks Consent_replaced_counts.cfg 'Invariant Inv_ReplacedGrantSilent is violated'
 breaks Consent_stranger_ok.cfg 'Invariant Inv_StrangerNeverGrants is violated'
+breaks Consent_one_boundary.cfg 'Invariant Inv_RevocationIsBoundary is violated'
+breaks Consent_party_signer.cfg 'Invariant Inv_PersonCanRegrant is violated'
+breaks Consent_party_head.cfg 'Invariant Inv_RevocationIsBoundary is violated'
+breaks Consent_withdrawn_dropped.cfg 'Invariant Inv_RevocationIsBoundary is violated'
+breaks Consent_unresolved_grant_counts.cfg 'Invariant Inv_EvidenceIsAParty is violated'
+breaks Consent_unresolved_revoke_ignored.cfg 'Invariant Inv_RevocationIsBoundary is violated'
+breaks Consent_owner_any_key.cfg 'Invariant Inv_EvidenceIsAParty is violated'
+breaks Consent_former_owner_blocks.cfg 'Invariant Inv_WithdrawnOwnerNeverStopsNewOwner is violated'
+breaks Consent_unnamed_regrant.cfg 'Invariant Inv_RevocationIsBoundary is violated'
 breaks_one Consent_no_boundary.cfg Inv_RevokedOverridesGranted
 breaks_one Consent_no_W.cfg Inv_LateRevocationWithinW
+
+# the fold's plants against the kernel's case table
+for m in one_boundary party_signer party_head withdrawn_dropped unresolved_grant_counts unresolved_revoke_ignored \
+         scope_equality scope_bare_prefix no_boundary replaced_counts any_scope unnamed_regrant; do
+  breaks_cases $m
+done
 
 # witnesses
 for w in Wit_OldHeadAfterTransfer Wit_OldHeadWhileHoldingB2 Wit_CaptureHoldingB2 Wit_NewOwnerGrants Wit_NodeRegrants Wit_NodeGrantsAtB1 \
          Wit_O1RevokesHoldingB2 Wit_BackdatedWithinW Wit_LateRevocation Wit_FreshGrantAfterRevocation Wit_AgentRevokes Wit_O2Revokes \
-         Wit_WaitedRowCounted Wit_WaitedGrantCounted Wit_WaitedRevocationReachesPastW Wit_WithdrawnOwnerGrantsHoldingB2 Wit_WithdrawnOwnerStopsNewOwner; do
+         Wit_WaitedRowCounted Wit_WaitedGrantCounted Wit_WaitedRevocationReachesPastW Wit_WithdrawnOwnerGrantsHoldingB2 \
+         Wit_NewOwnerPastOldRevocation Wit_WithdrawnOwnerStopsOldGrant Wit_ListedKeyStopsNewOwner Wit_AgentLiftsOwnBlock; do
   witness Consent_head_counts.cfg $w
 done
 witness Consent_replication.cfg Wit_PeerHolds
 for w in Wit_OldHeadAfterTransfer Wit_CaptureHoldingB2 Wit_FoldEndsOnArrival Wit_NodeRegrants Wit_O1RevokesHoldingB2 \
-         Wit_WaitedGrantCounted Wit_WithdrawnOwnerStopsNewOwner; do
+         Wit_WaitedGrantCounted Wit_NewOwnerPastOldRevocation Wit_ListedKeyStopsNewOwner; do
   witness Consent_head_ends.cfg $w
 done
-for w in Wit_ExpiredEmitted Wit_DecayComplete Wit_DecayOnExpiry Wit_ScoreAfterRevocation Wit_ScoreOnTiedGrants; do
+for w in Wit_ExpiredEmitted Wit_DecayComplete Wit_DecayOnExpiry Wit_ScoreAfterRevocation Wit_ScoreOnConcurrentGrants \
+         Wit_PersonAnswersWithOtherKey Wit_EvictedKeyRevocationBlocks Wit_UnresolvedKeyLifts Wit_WithdrawnRevocationStillBlocks; do
   witness Consent_ruled_st.cfg $w
 done
 
