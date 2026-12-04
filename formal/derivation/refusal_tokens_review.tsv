@@ -16,6 +16,8 @@ INCIDENT_CONSTITUTIONAL	not_a_token		enum of another surface (shutdown severity,
 INTERNAL_ERROR	http_code		wire error code of the HTTP surface
 MALFORMED_REQUEST	http_code		wire error code of the HTTP surface
 MEASUREMENT_METHODOLOGY	not_a_token		registry or manifest member, or a file name
+min_feature_dim	not_a_token		payload or envelope member
+n_eff_floor	not_a_token		payload or envelope member
 NEVER_ALLOWED	not_a_token		enum of another surface (shutdown severity, trace result, capability gate, guardrail)
 NOT_FOUND	http_code		wire error code of the HTTP surface
 RATE_LIMITED	http_code		wire error code of the HTTP surface
@@ -29,6 +31,7 @@ sample_size	not_a_token		payload or envelope member
 sample_size_gate	not_a_token		payload or envelope member
 SIGNATURE_VERIFICATION_FAILED	http_code		wire error code of the HTTP surface
 SUBSTRATE_LAGGING	http_code		wire error code of the HTTP surface
+target_n_eff	not_a_token		payload or envelope member
 TPM_2_0	not_a_token		enumeration value, not a fault
 acceptance_by_grantee	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing
 acceptance_not_by_owner	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing

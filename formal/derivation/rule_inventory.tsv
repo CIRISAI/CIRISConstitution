@@ -156,7 +156,7 @@ p2	15	2.1	kernel	row_shape	body	*	is	states		attesting_key_id is the attester's 
 p2	16	2.1	kernel	row_shape	body	*	is	states		attested_key_id is the subject's registered federation key id; every row carries it	table
 p2	17	2.1	kernel	row_shape	body	*	MUST	states	3.1	dimension is required; substrate treats it as text; consumers parse it against the 3.1 namespace map	table
 p2	18	2.1	kernel	row_shape	body	*	MUST	states	3.1	score is required save on an indeterminate result, which has none; a scalar in [-1,+1]; sign is polarity, magnitude strength; the per-dimension table fixes each dimension's allowed polarity	table
-p2	19	2.1	kernel	row_shape	body	*	MUST	states		confidence is required, in [0,1]: the attester's own confidence in the score	table
+p2	19	2.1	kernel	row_shape	body	*	MUST	states		confidence is required save on an indeterminate result, which has none; in [0,1]: the attester's own confidence in the score	table
 p2	20	2.1	kernel	row_shape	body	*	is	states		context is optional free text; the substrate never parses it	table
 p2	21	2.1	family	row_shape	body	*	is	restates	3.1	evidence_refs is optional in general; some dimensions in 3.1 require it non-empty	table
 p2	22	2.1	kernel	expiry	freshness	*	is	states	2.6.2	valid_until, if set, makes consumer policy treat the attestation as stale after that instant, independent of the row's expires_at	table
@@ -2042,7 +2042,7 @@ p3	1879	3.4.5	family	admission_order	none	trust	is	states		A trust:* row failing
 p3	1881	3.4.5	kernel	reserved_prefix	none	capacity,trace,consent,ownership,config,trust	is	restates	3.4.7,3.4.7.1	Every self-emission-polarity rule is evaluated by the 3.4.7 enforcement discipline (substrate admission, consumer re-check, producer obligation)	
 p3	1885	3.4.5	family	audience	replication	capacity	is	states	3.1.8.1,2.3.2,5.3.2.9,2.6,3.2,1.13.2	There is no substrate read rule letting an agent read rows filed about it but not composed outputs; capacity rows are served to any party the scope gate admits	
 p3	1885	3.4.5	family	content_ingestion	body	capacity	is	restates	3.1.8.1	capacity:composite (min over the five factors) is a normative capacity:* emission filed as a row	
-p3	1885	3.4.5	kernel	row_shape	body	*	MUST	restates	2.1	score and confidence are REQUIRED envelope members	
+p3	1885	3.4.5	kernel	row_shape	body	*	MUST	restates	2.1	score and confidence are REQUIRED envelope members on every result that is not indeterminate	
 p3	1885	3.4.5	family	owner_binding	evidence_screen	capacity	MUST	restates	3.2	A steward-binding is mandatory for every scored agent	
 p3	1887	3.4.5	family	consent_fold	evidence_screen	capacity	MUST_NOT	states		A subject that declines analysis cannot be scored; its capacity:composite is undefined and MUST NOT be emitted	
 p3	1887	3.4.5	family	consent_fold	none	capacity,consent	is	states		No gate requires a capacity verdict, so no function is indispensable to a capacity:* score	
