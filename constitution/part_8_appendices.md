@@ -2891,9 +2891,9 @@ Change:
 - supersede: `replace: field=revoked_after:lower` (CC 2.4, CC 2.4.1.1)
 
 Fold:
-- `key=revoked_key_sha256_ed25519_raw; pick=union; bound=lower_only(revoked_after)` (CC 2.4, CC 3.1.3)
-- `key=revoked_key_sha256_ed25519_raw; pick=union` (CC 2.4.1.1)
-- `key=revoked_key_sha256_ed25519_raw; pick=union; bound=lower_only(revoked_after); combine=min(revoked_after)` (CC 2.4.1.1, CC 5.3.2.3)
+- `key=attested_key_id; pick=union; bound=lower_only(revoked_after)` (CC 2.4, CC 3.1.3)
+- `key=attested_key_id; pick=union` (CC 2.4.1.1)
+- `key=attested_key_id; pick=union; bound=lower_only(revoked_after); combine=min(revoked_after)` (CC 2.4.1.1, CC 5.3.2.3)
 - `cut=boundary(revoked_after)` (CC 3.2)
 
 **`key_grant:{axis}`** — Rules, thing
