@@ -32,6 +32,7 @@ normative:
   RFC3339:
   RFC4648:
   RFC6234:
+  RFC6920:
   RFC8032:
   RFC8259:
   RFC8610:
@@ -131,12 +132,12 @@ informative:
     target: https://github.com/CIRISAI/CIRISAgent/blob/84c9c80/ciris_adapters/ciris_accord_metrics/egress_schema.py
     annotation: "A development branch, not a release: the candidate for CIRISAgent release 2.25. To be re-pointed at the CIRISAgent 2.25 release tag when that tag exists; no such tag exists yet."
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 49c7dba"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 99c8394"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/49c7dba/release/calibration/crc-v1e/README.md
-    annotation: "Sections 1 and 5 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 2.25 release tag exists. The file's own title names agent 3.0; its section 1 states that release 2.25 and agent 3.0 carry the same trace format."
+    target: https://github.com/CIRISAI/RATCHET/blob/99c8394/release/calibration/crc-v1e/README.md
+    annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 2.25 release tag exists. The file's own title names agent 3.0; its section 1 states that release 2.25 and agent 3.0 carry the same trace format."
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
     author:
@@ -1273,6 +1274,38 @@ Each shard's member is present when that shard answered:
   calls for, false when nothing is listed or the reply leaves the key
   out.  It is carried at `generic` ({{CRC-V1E}}).
 
+* `verdict_read_stages` and `verdict_read_calls`, from trace format
+  4.0.0, record the read the decision on a draft made: the judging
+  stages whose verdicts it read, in the order it read them, and the
+  `call_id` of each verdict.  A stage that was not called for the
+  draft is not listed.  They say that the verdicts were read together
+  and over which calls; they do not say whether the verdicts depend on
+  one another.  Specified in {{CRC-V1E}}; not in the schema file at
+  blob 3b51b40a and not implemented at the time of writing.
+* The manifest digest members of `ACTION_RESULT`, from trace format
+  4.0.0, are carried at every level.  The digest of one call's context
+  manifest {{I-D.moore-scitt-ciris-trace-context}} is taken, with the
+  algorithm `manifest_digest_alg` names (an entry of the Named
+  Information Hash Algorithm Registry {{RFC6920}}; `sha-256`), over
+  the JSON canonicalization {{RFC8785}} of the manifest with every
+  `authn.subject_id` and `authn.subject_id_form` removed, so that it
+  is the same at `detailed` and `full_traces`.
+  `call_manifest_digests` lists the digests of the thought's calls in
+  the order they were sent, retries included, and
+  `thought_manifests_digest` is the digest of the canonicalization of
+  that array.  The trace of the thought that ends a task also carries
+  `task_thought_ids` and `task_thought_manifests` (every thought of
+  the task in order, and its `thought_manifests_digest`),
+  `task_policy_digests` (the distinct `policy_sha256` values of the
+  task's manifests) and `task_manifests_digest`, the digest of the
+  canonicalization of the object with members `alg`, `task_id`,
+  `policy_sha256`, `thought_ids` and `thought_manifests`.  A task
+  with no ending thought has no task members.  A consumer MUST NOT
+  treat a task with more than one value in `task_policy_digests` as
+  evidence under one policy.  At `generic` these are digests of an
+  object the level does not carry.  Specified in {{CRC-V1E}}; not in
+  the schema file at blob 3b51b40a and not implemented at the time of
+  writing.
 * `m1_confidence` in `VERB_SECOND_PASS_RESULT`, from trace format
   4.0.0, is carried only when `verb` is `task_complete`: a number from
   0 to 1, the answer of a review of the completed task's record to how
@@ -1364,6 +1397,8 @@ conscience-result = {
   ? iris_v_failed: bool,            ; G  4.0.0
   ? iris_g_failed: bool,            ; G  4.0.0
   ? iris_f_failed: bool,            ; G  4.0.0
+  ? verdict_read_stages: [* tstr],  ; G  4.0.0, order read
+  ? verdict_read_calls: [* tstr],   ; G  4.0.0, call_id, same order
   ? final_action: tstr,             ; D
   ? judged_action_sha256: tstr,     ; D  stage digest
   ? final_action_sha256: tstr,      ; D  stage digest
@@ -1572,6 +1607,13 @@ action-result = {
   ? api_bases_used: [* tstr],       ; F
   ? execution_error: tstr,          ; F  at most 500 characters
   ? audit_signature: tstr,          ; D
+  ? manifest_digest_alg: tstr,      ; G  4.0.0, "sha-256"
+  ? call_manifest_digests: [* tstr], ; G  4.0.0, send order
+  ? thought_manifests_digest: tstr, ; G  4.0.0
+  ? task_thought_ids: [* tstr],     ; G  4.0.0, ending thought only
+  ? task_thought_manifests: [* tstr], ; G  4.0.0, ending thought only
+  ? task_policy_digests: [* tstr],  ; G  4.0.0, ending thought only
+  ? task_manifests_digest: tstr,    ; G  4.0.0, ending thought only
   ? action_parameters: any,         ; F
   ? positive_moment: tstr,          ; F  at most 500 characters
   * tstr => any,                    ; open, see the text

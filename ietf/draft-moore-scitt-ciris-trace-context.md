@@ -61,6 +61,13 @@ informative:
   I-D.kuehlewind-audit-architecture:
   I-D.birkholz-verifiable-agent-conversations:
   I-D.cosme-audit-agent-traceability:
+  CRC-V1E:
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 99c8394"
+    author:
+      - org: CIRIS L3C
+    date: 2026-12
+    target: https://github.com/CIRISAI/RATCHET/blob/99c8394/release/calibration/crc-v1e/README.md
+    annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 2.25 release tag exists. The file's own title names agent 3.0; its section 1 states that release 2.25 and agent 3.0 carry the same trace format."
   AUDIT-CHARTER:
     title: "Agent Use of Delegation and Interaction Traceability (AUDIT) Working Group Charter (draft)"
     author:
@@ -826,6 +833,7 @@ segment-record = {
   "sha256": digest,
   "truncated": bool,
   ? "derived_from": [* tstr],                  ; may be absent
+  ? "output_of": [+ tstr],                     ; call_id; see the text
   "form": "full" / "stub",
   ? "stub": stub,
   ? "withheld_sha256": digest,
@@ -917,9 +925,25 @@ provider-capture = "not_finalized" / "captured" /
 ## Field Semantics
 
 `call_id`
-: Unique per call.  When the producer has none, it is the first 32
-  hexadecimal digits of SHA-256 over the stage, task, thought, retry
-  index and messages digest joined by `|`.
+: Unique per call.  At the development branch named in Implementation
+  Status, when the producer has none it is the first 32 hexadecimal
+  digits of SHA-256 over the stage, task, thought, retry index and
+  messages digest joined by `|`.  That construction repeats when a
+  stage is called again in one thought with the same messages, so it
+  is not unique per call; {{CRC-V1E}} requires an id unique among the
+  calls of a task from trace format 4.0.0, which was not implemented
+  at the time of writing.
+
+`output_of`
+: From trace format 4.0.0.  The `call_id` of each call whose model
+  output the segment holds, in the order the outputs appear.  It MUST
+  be present and not empty on a segment of kind `dma_output`, `draft`
+  or `conscience_feedback`, and MUST be absent on any other kind.
+  Each entry MUST be the `call_id` of a call of the same task that
+  returned before this call was sent.  It names the writer of the
+  segment; it is not `derived_from`, which lists segments of the same
+  call and feeds the taint rule.  Specified in {{CRC-V1E}}; not
+  implemented at the time of writing.
 
 `retry_index`
 : 0 on the first pass, n on the n-th retry after a veto.
