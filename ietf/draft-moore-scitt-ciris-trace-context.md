@@ -62,11 +62,11 @@ informative:
   I-D.birkholz-verifiable-agent-conversations:
   I-D.cosme-audit-agent-traceability:
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 56c3b39"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 35e6e4d"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/56c3b39/release/calibration/crc-v1e/README.md
+    target: https://github.com/CIRISAI/RATCHET/blob/35e6e4d/release/calibration/crc-v1e/README.md
     annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 3.0 release tag exists. The file's own title names agent 3.0."
   AUDIT-CHARTER:
     title: "Agent Use of Delegation and Interaction Traceability (AUDIT) Working Group Charter (draft)"
@@ -833,7 +833,7 @@ segment-record = {
   "sha256": digest,
   "truncated": bool,
   ? "derived_from": [* tstr],                  ; may be absent
-  ? "output_of": [+ tstr],                     ; call_id, see text
+  ? "output_of": [+ tstr],                     ; see text
   "form": "full" / "stub",
   ? "stub": stub,
   ? "withheld_sha256": digest,
@@ -931,8 +931,8 @@ provider-capture = "not_finalized" / "captured" /
   messages digest joined by `|`.  That construction repeats when a
   stage is called again in one thought with the same messages, so it
   is not unique per call; {{CRC-V1E}} adds the ordinal of the call
-  among the calls the thought has sent, from trace format 4.0.0, which
-  was not implemented at the time of writing.
+  among the calls the thought has sent, from trace format 4.0.0; it
+  is built at commit f20bbe087 of that branch.
 
 `output_of`
 : From trace format 4.0.0.  The `call_id` of each call whose model
@@ -940,10 +940,16 @@ provider-capture = "not_finalized" / "captured" /
   be present and not empty on a segment of kind `dma_output`, `draft`
   or `conscience_feedback`, and MUST be absent on any other kind.
   Each entry MUST be the `call_id` of a call of the same task that
-  returned before this call was sent.  It names the writer of the
-  segment; it is not `derived_from`, which lists segments of the same
-  call and feeds the taint rule.  Specified in {{CRC-V1E}}; not
-  implemented at the time of writing.
+  returned before this call was sent, or one of two words.  `engine`:
+  the text is the producer's own and no model call wrote it.
+  `unknown`: a call wrote it and the producer does not hold which,
+  as after a restart.  A `call_id` is 32 hexadecimal digits, so
+  neither word can be taken for one.  The member names the writer of
+  the segment; it is not `derived_from`, which lists segments of the
+  same call and feeds the taint rule.  Specified in {{CRC-V1E}}
+  (section 8) and built at commit f20bbe087 of the development
+  branch, a head from before the composite signature; examined on
+  mock-model runs only, in which neither word occurred.
 
 `retry_index`
 : 0 on the first pass, n on the n-th retry after a veto.
@@ -1997,6 +2003,10 @@ Note to the RFC Editor: please remove this section before publication.
 
 * {{CC}} is pinned at the tag `v1.0-rc23-pre13`, a pre-release of
   1.0-rc23.
+
+* `output_of` is stated as built at commit f20bbe087: an entry is a
+  `call_id` or one of the words `engine` and `unknown`.  `call_id`
+  carries the call's ordinal from that commit.
 
 * The trace row's withdrawal follows Section 2.4.1.1 of {{CC}}: the
   key that signed a trace withdraws it, and a person named in a
