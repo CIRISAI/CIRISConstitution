@@ -21,6 +21,13 @@ The CIRIS Constitution is one document with one version line. Each release below
 - The removal of an undefended report is withheld for the `CommunityStandards` window before the bytes are deleted, and a lift by the members within that window restores the item (4.5.13, 4.5.3). The ledger (8.3.4) closes the row on its withhold window.
 - A `holon:claim` row MAY be placed at any `cohort_scope`; its blobs are held for that scope's audience, and a community's moderation reaches a claim placed in it (3.1.11). Its payload states `cohort_scope`, with `community_id` or `family_id` where the scope needs one (2.6.1.4).
 - A holon claim carries the Holon Situation Language, `ciris/hsl/0`, not frozen; a row MAY cite a `ciris/holon-decl/0` blob until the freeze (3.1.11). Its payload names `read`, `readers` (a set), `among`, `order` (a sequence, 2.6.1.2), `of`, `reader`, `joint` and `cut`, in place of `view` and `consumer`, and folds per (signer, holon, read, `of`, reader, kind, cut). The cut's digest stands second in `evidence_refs`, after the declaration's. An exact value stays in the blob and the body carries its enclosure, `bound_lo`, `bound_hi` and `exact`, with no `bound`. A stake is its own family, `holon:stake`, registered provisionally; a claim that follows a stake names its row under `cites` and waits for it. The ledger (8.3.4) closes the row on the holon claim's readers, cut and stake. Families: 194.
+- An eviction names the evicted key's rows held good, at most 64 (2.6.1.4, 4.4.3.30).
+- A `trace:complete` row's payload rule states `trace` or `manifest`, `run_kind`, and the owner-binding under `refs.head` (3.1.5).
+- A last-resort KeyPackage states `last_resort`, and use does not spend it (5.1).
+- A consent-leaf row is renewed by the party's next row and never superseded (4.4.3.30).
+- A device ends its vouch for one room by a `withdraws` row, and a Commit with that withdrawal in its past does not carry the leaf (5.1).
+- A joiner reads the Commit its Welcome cites against the Welcome's tree (5.1).
+- An agent its owner has stopped stays stopped until that owner clears the stop (7.5.5).
 - A later bundle of a root is counted over its predecessor's live holders, and needs two voices, or one where the predecessor lists one holder. The floor holds per predecessor in a join, and a recovery stands outside it.
 - For a count over live holders, only a key's own row revokes it. A revocation signed by another key takes nobody out and sets no bound.
 - Every count at a strict majority of a root's holders meets the floor, and the acts given to one holder do not.
