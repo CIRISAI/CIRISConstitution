@@ -343,7 +343,7 @@ goal:{scale}	placement	agree	CC 3.1.9.7	`cohort_scope` is the declarer's choice
 goal:{scale}	placement	fills	CC 3.1.9.7	`cohort_scope` is the declarer's choice
 goal:{scale}	projection	agree	CC 3.1.9.7	a substrate's `goals` table is a rebuildable projection of declaration rows, never replicated itself
 goal:{scale}	projection	fills	CC 3.1.9.7	a substrate's `goals` table is a rebuildable projection of declaration rows, never replicated itself
-group:roster	fold	agree	CC 3.2	Founder *f* counts at instant *t* iff all four of these hold.
+group:roster	fold	agree	CC 3.2	Founder *f* counts at instant *t* iff all five of these hold.
 group:roster	fold	agree	CC 3.2	It is **live** while its active founder set holds at least **M + 1** signers and **stalled** when it holds M or fewer.
 group:roster	fold	agree	CC 4.4.3.7	// one held version per group id: a new version waits until the head its signed
 group:roster	fold	agree	CC 4.4.3.8	A new version waits until the head its signed `prev_head_digest` names is held
@@ -616,7 +616,7 @@ trust:{job}:{version}	lifecycle	fills	CC 3.1.1	Retracted by `withdraws`/`recants
 trust:{job}:{version}	lifecycle	fills	CC 4.3	The conferrer ends a seat by `withdraws` against its row
 trust:{job}:{version}	signer_rule	agree	CC 3.4.5	No row is a charter: a row bearing `trust:charter:v1` gives no root and no standing.
 trust:{job}:{version}	signer_rule	agree	CC 3.4.5	`trust:confers:v1` (root → subject) is a row counted over the holders of the bundle in force at a strict majority, naming that bundle in `refs.head`
-truth_grounding:{subject}	signer_rule	agree	CC 3.4.8	Cross-attestation by non-LensCore peers (on the same dimension, attesting to the same subject) is admitted as a score on the detector's verdict. Such cross-attestation is useful when the federation wants
+truth_grounding:{subject}	signer_rule	agree	CC 3.4.8	Cross-attestation by non-LensCore peers (on the detector's axis, attesting to the same subject) is admitted as a score on the detector's verdict. Such cross-attestation is useful when the federation wants
 truth_grounding:{subject}	signer_rule	agree	CC 3.4.8	Under the same contract, a **cross-attestation** MUST ride the `truth_grounding:detection:*` prefix, which carries **no** `infra:detect` requirement (it is a score *on* the detector's verdict, not a shadowing re-emission of it).
 video:*	signer_rule	agree	CC 3.1.9	None is reserved: all are open-vocabulary content claims under ordinary [CC 4.4](part_4_composition_governance.md#4.4) consumer policy.
 vote:{contribution_id}	fold	agree	CC 3.1.9.3	Weight = Credits × expertise multiplier.

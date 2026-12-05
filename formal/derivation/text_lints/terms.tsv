@@ -9,10 +9,10 @@ p3	3.2	1132	The Reticulum addressing dual: `community_key_id` is a CEG-directory
 p3	3.2	1140	The worked-example member list above is the *founder/member* set of the room.	founder
 p3	3.2	1426	*The active founder set.	founder
 p3	3.2	1428	- *f* was seated as founder by the base row or an admitted widening whose `effective_at ≤ t`.	founder
-p3	3.2	1439	A stalled room is **valid but non-admitting**, and *non-admitting* means exactly this: no roster widening or removal by the founders' count until the margin is restored.	founder
-p3	3.2	1441	It is never by the members, and never by the remaining founders lowering M (entrenchment, [CC 4.5.1.2](part_4_composition_governance.md#4.5.1.2)).	founder
-p3	3.2	1441	The founders' count cannot admit the row that would restore it.	founder
-p3	3.2	1441	So a stalled roster admits **exactly one row kind without that count**: a widening whose only change is the addition of a **founder** seat.	founder
-p3	3.2	1494	A mechanized model of this machine, checked for (i)–(viii) over bounded founder sets and instant orderings, is the standing-verdict model, pinned by the register as `CLM-standing-verdict`.	founder
-p3	3.3.4	1710	**A group's id is derived from its founding (normative).	founder
-p3	3.3.4	1761	An active member (under `founder_only`, an active founder) emits a `membership:proposal` to the joiner's key.	founder
+p3	3.2	1440	A stalled room is **valid but non-admitting**, and *non-admitting* means exactly this: no roster widening or removal by the founders' count until the margin is restored.	founder
+p3	3.2	1442	It is never by the members, and never by the remaining founders lowering M (entrenchment, [CC 4.5.1.2](part_4_composition_governance.md#4.5.1.2)).	founder
+p3	3.2	1442	The founders' count cannot admit the row that would restore it.	founder
+p3	3.2	1442	So a stalled roster admits **exactly one row kind without that count**: a widening whose only change is the addition of a **founder** seat.	founder
+p3	3.2	1495	A mechanized model of this machine, checked for (i)–(viii) over bounded founder sets and instant orderings, is the standing-verdict model, pinned by the register as `CLM-standing-verdict`.	founder
+p3	3.3.4	1711	**A group's id is derived from its founding (normative).	founder
+p3	3.3.4	1762	An active member (under `founder_only`, an active founder) emits a `membership:proposal` to the joiner's key.	founder
