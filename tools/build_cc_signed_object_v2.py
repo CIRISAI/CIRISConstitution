@@ -2158,18 +2158,23 @@ def family_cddl_checks(text, ftext):
         if r.returncode:
             return lines, [f"{os.path.relpath(FAMILY_CDDL, ROOT)} does not parse with the schema: {(r.stderr or r.stdout).strip()[:300]}"]
         lines.append(f"{os.path.relpath(FAMILY_CDDL, ROOT)} parses with the schema")
-        for root, what, ok, broken in family_payload_samples():
+        fam = list(family_payload_samples())
+        jobs = []
+        for root, what, ok, broken in fam:
             rp = os.path.join(d, root + ".cddl")
-            open(rp, "w", encoding="utf-8").write(f"sample-root = {root}\n" + both)
-            open(f, "wb").write(ok)
-            r = subprocess.run([tool, rp, "validate", f], capture_output=True, text=True)
-            if r.returncode:
-                bad.append(f"{what} sample does not validate: {(r.stderr or r.stdout).strip()[:300]}")
+            if not os.path.exists(rp):
+                open(rp, "w", encoding="utf-8").write(f"sample-root = {root}\n" + both)
+            jobs.append((rp, ok))
+            jobs += [(rp, blob) for _, blob in broken]
+        res = iter(validate_all(tool, jobs))
+        for root, what, ok, broken in fam:
+            rc, msg = next(res)
+            if rc:
+                bad.append(f"{what} sample does not validate: {msg}")
             else:
                 ok_n += 1
             for why, blob in broken:
-                open(f, "wb").write(blob)
-                if subprocess.run([tool, rp, "validate", f], capture_output=True).returncode == 0:
+                if next(res)[0] == 0:
                     bad.append(f"deliberate break not caught: {why} validated")
                 else:
                     ref_n += 1
@@ -3078,6 +3083,28 @@ def reader_checks():
             f"Valid; {caught} broken bundles give their own answer"), bad
 
 
+CDDL_JOBS = max(1, int(os.environ.get("CC_CDDL_JOBS", "6")))      # validator processes at once, over both checks
+
+
+def validate_all(tool, jobs):
+    """Run `cddl <schema> validate <sample>` for each (schema path, sample bytes), CDDL_JOBS at a time.
+    Returns one (returncode, message) for each job, in the order given. Each sample has its own file."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(job):
+        schema, blob = job
+        fd, f = tempfile.mkstemp(suffix=".cbor", dir=os.path.dirname(schema))
+        with os.fdopen(fd, "wb") as h:
+            h.write(blob)
+        try:
+            r = subprocess.run([tool, schema, "validate", f], capture_output=True, text=True)
+        finally:
+            os.unlink(f)
+        return r.returncode, (r.stderr or r.stdout).strip()[:300]
+    with ThreadPoolExecutor(CDDL_JOBS) as ex:
+        return list(ex.map(one, jobs))
+
+
 def cddl_checks(text, later=True):
     """(lines, problems): parse the CDDL and validate the samples, with the `cddl` gem when present."""
     tool = find_tool("cddl")
@@ -3093,19 +3120,18 @@ def cddl_checks(text, later=True):
             return lines, [f"manifests/signed_object_v2.cddl does not parse: {(r.stderr or r.stdout).strip()[:300]}"]
         lines.append("manifests/signed_object_v2.cddl parses")
         n = 0
-        for name, blob in sample_statement():
-            f = os.path.join(d, name + ".cbor")
-            open(f, "wb").write(blob)
-            r = subprocess.run([tool, src, "validate", f], capture_output=True, text=True)
-            if r.returncode:
-                bad.append(f"schema sample {name} does not validate: {(r.stderr or r.stdout).strip()[:300]}")
+        good_s, broken_s = list(sample_statement()), list(broken_samples())
+        res = iter(validate_all(tool, [(src, blob) for _, blob in good_s] + [(src, blob) for _, blob in broken_s]))
+        for name, blob in good_s:
+            rc, msg = next(res)
+            if rc:
+                bad.append(f"schema sample {name} does not validate: {msg}")
             n += 1
         f = os.path.join(d, "broken.cbor")
         # deliberate breaks: each sample below differs from a valid one in one way the text refuses
         refused = 0
-        for why, blob in broken_samples():
-            open(f, "wb").write(blob)
-            if subprocess.run([tool, src, "validate", f], capture_output=True).returncode == 0:
+        for why, blob in broken_s:
+            if next(res)[0] == 0:
                 bad.append(f"deliberate break not caught: {why} validated")
             else:
                 refused += 1
@@ -3116,14 +3142,13 @@ def cddl_checks(text, later=True):
         groot = os.path.join(d, "genesis.cddl")
         open(groot, "w", encoding="utf-8").write("genesis-root = ceg-genesis-bundle\n" + text)
         good, broken = genesis_samples()
-        open(f, "wb").write(good)
-        r = subprocess.run([tool, groot, "validate", f], capture_output=True, text=True)
-        if r.returncode:
-            bad.append(f"genesis bundle sample does not validate: {(r.stderr or r.stdout).strip()[:300]}")
+        res = iter(validate_all(tool, [(groot, good)] + [(groot, blob) for _, blob in broken]))
+        rc, msg = next(res)
+        if rc:
+            bad.append(f"genesis bundle sample does not validate: {msg}")
         grefused = 0
         for why, blob in broken:
-            open(f, "wb").write(blob)
-            if subprocess.run([tool, groot, "validate", f], capture_output=True).returncode == 0:
+            if next(res)[0] == 0:
                 bad.append(f"deliberate break not caught: {why} validated")
             else:
                 grefused += 1
@@ -3137,15 +3162,15 @@ def cddl_checks(text, later=True):
                                          ("accord-lifecycle", acc["accord-lifecycle"], "accord lifecycle payload"),
                                          ("transport-destination-binding", binding_samples(), "transport destination binding")):
             rp = os.path.join(d, root + ".cddl")
-            open(rp, "w", encoding="utf-8").write(f"sample-root = {root}\n" + text)
-            open(f, "wb").write(ok)
-            r = subprocess.run([tool, rp, "validate", f], capture_output=True, text=True)
-            if r.returncode:
-                bad.append(f"{what} sample does not validate: {(r.stderr or r.stdout).strip()[:300]}")
+            if not os.path.exists(rp):
+                open(rp, "w", encoding="utf-8").write(f"sample-root = {root}\n" + text)
+            res = iter(validate_all(tool, [(rp, ok)] + [(rp, blob) for _, blob in broken]))
+            rc, msg = next(res)
+            if rc:
+                bad.append(f"{what} sample does not validate: {msg}")
             n_ref = 0
             for why, blob in broken:
-                open(f, "wb").write(blob)
-                if subprocess.run([tool, rp, "validate", f], capture_output=True).returncode == 0:
+                if next(res)[0] == 0:
                     bad.append(f"deliberate break not caught: {why} validated")
                 else:
                     n_ref += 1
@@ -3268,7 +3293,7 @@ def main(argv):
     if family_cddl_text([r for r in rows if r is not first]) == ftext:
         bad.append("deliberate break not caught: a family row dropped leaves the emitted family schema unchanged")
     from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(2) as ex:        # the schema's samples and the families', side by side: two cddl processes at most
+    with ThreadPoolExecutor(2) as ex:        # the schema's samples and the families', side by side; each runs CDDL_JOBS validators
         cfut, ffut = ex.submit(cddl_checks, text), ex.submit(family_cddl_checks, text, ftext)
         (lines, cbad), (flines, fbad2) = cfut.result(), ffut.result()
     bad += cbad
