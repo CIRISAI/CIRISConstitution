@@ -355,7 +355,7 @@ group:roster	lifecycle	fills	CC 4.4.3.5	After a removal each minter **rotates it
 group:roster	lifecycle	fills	CC 4.4.3.10	The epoch rotates because of a removal and never because of an admission
 group:roster	projection	agree	CC 3.2	A consumer's roster fold MUST drop such a seat rather than count it
 group:roster	projection	agree	CC 4.4.3.7	roster = fold(head, membership rows effective at now)
-group:roster	projection	agree	CC 4.4.3.8	the returned set is canonically ordered by `key_id` (lowercase-hex byte order) for any downstream hashing/iteration
+group:roster	projection	agree	CC 4.4.3.8	the returned set is a set of identity references, ordered as [CC 2.6.1.2](part_2_the_grammar.md#2.6.1.2) orders a set: by the bytewise order of each reference's deterministic encoding, for any downstream hashing/iteration
 group:roster	projection	agree	CC 4.4.3.10	subscriber_set(C) = resolve_community(C.community_id, now)
 group:roster	projection	agree	CC 4.4.3.21	a family has one head, the roster version this node holds
 group:roster	projection	agree	CC 4.4.3.21	roster = fold(head, membership rows effective at now)

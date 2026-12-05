@@ -69,44 +69,38 @@ When a narrative reaches for a concept the wire does not name as a primitive, th
 
 The clearest way to see the wire grammar carry a real life-cycle is to watch one Contribution grow up. A NodeCore consumer keeps private notes in `local_data` Contributions at `cohort_scope: self`, then decides to publish one as an encyclopedia entry. The promotion is not a new claim from nowhere — it is a `supersedes` chained off the original, widening scope and morphing sub-kind while preserving the content hash:
 
-The example is written in the earlier JSON form of [CC 8.11](#8.11) for readability; in the forward form the rows are deterministic CBOR under COSE ([CC 2.6.1](part_2_the_grammar.md#2.6.1)), and a score or confidence is a fixed-scale integer ([CC 2.6.1.5](part_2_the_grammar.md#2.6.1.5)).
+The example is the logical view of [CC 2.4.2](part_2_the_grammar.md#2.4.2), not canonical bytes: the rows are deterministic CBOR under COSE ([CC 2.6.1](part_2_the_grammar.md#2.6.1)), a score or confidence is a fixed-scale integer ([CC 2.6.1.5](part_2_the_grammar.md#2.6.1.5)), and an instant is POSIX milliseconds ([CC 2.6.2](part_2_the_grammar.md#2.6.2)).
 
 ```
 // Original (local_data, self scope):
-{
-  "attestation_type": "scores",
-  "attesting_key_id": "user-alice-2026",
-  "attested_key_id":  "user-alice-2026",
-  "attestation_envelope": {
-    "dimension": "encyclopedia:draft:notes",
-    "score": 1.0,
-    "confidence": 0.7,
-    "evidence_refs": ["sha256:abc123..."],
-    "cohort_scope": "self",
-    "asserted_at": "2026-05-28T10:00:00.000Z"
-  }
+attestation_type: "scores"                    // label -70001
+iss, sub: <alice's identity reference>        // kid: her key's thumbprint
+payload: {
+  "dimension": "encyclopedia:draft:notes",
+  "score": 1000000,
+  "confidence": 700000,
+  "evidence_refs": [[-16, h'abc123…']],       // a content hash, bytes
+  "cohort_scope": "self",
+  "asserted_at": 1779962400000
 }
 
 // Promoted (encyclopedia_article, federation scope) via supersedes:
-{
-  "attestation_type": "supersedes",
-  "attesting_key_id": "user-alice-2026",
-  "attested_key_id":  "user-alice-2026",
-  "attestation_envelope": {
-    "references_attestation_id": "<prior-id>",
-    "supersession_reason": "promote_to_published",
-    "differs_in": ["cohort_scope", "sub_kind"],
-    "new_dimension": "encyclopedia:article:notes",     // sub_kind morphed
-    "new_score": 1.0,
-    "new_confidence": 0.9,
-    "new_evidence_refs": ["sha256:abc123..."],         // same content_sha256
-    "new_cohort_scope": "federation",                      // widened scope
-    "asserted_at": "2026-05-28T15:00:00.000Z"
-  }
+attestation_type: "supersedes"
+iss, sub: <alice's identity reference>
+payload: {
+  "refs": { "target": [2, [-16, h'…']] },     // the original's row id
+  "dimension": "encyclopedia:article:notes",  // sub_kind morphed
+  "score": 1000000,
+  "confidence": 900000,
+  "evidence_refs": [[-16, h'abc123…']],       // same content hash
+  "cohort_scope": "federation",               // widened scope
+  "differs_in": ["cohort_scope", "sub_kind"],
+  "body": { "note": "promote to published" },
+  "asserted_at": 1779980400000
 }
 ```
 
-Pattern recap per [CC 4.4.3.14](part_4_composition_governance.md#4.4.3.14): widens `cohort_scope`, optionally morphs `sub_kind`, preserves `content_sha256` (no body re-upload), chains via `supersedes`. The promotion lineage is walkable via `references_attestation_id`.
+Pattern recap per [CC 4.4.3.14](part_4_composition_governance.md#4.4.3.14): widens `cohort_scope`, optionally morphs `sub_kind`, preserves `content_sha256` (no body re-upload), chains via `supersedes`. The promotion lineage is walkable through each row's `refs.target`.
 
 ## 8.2 `translation` — Translation discipline (writing claims in CEG)
 
@@ -380,13 +374,13 @@ C2PA is **provenance**; CEG is **judgment**. C2PA answers *"what process produce
 When a `federation_blobs` row (or a `multimedia` Contribution over its SHA-256) carries a C2PA manifest, the manifest is referenced — **never re-encoded into the CEG interior** — through the existing external-reference pattern:
 
 ```
-evidence_refs: [
-  { kind:        "c2pa_manifest",                 // open-vocab evidence kind
-    locator:     "<blob_sha256 of the .c2pa manifest store | embedded-offset ref>",
-    manifest_sha256: "<sha256 of the active manifest, lowercase hex per CC 2.6>",
-    claim_generator: "<the C2PA claim_generator string, verbatim>",
-    validation:  "valid" | "invalid" | "unverified" } // the verifier's C2PA-side result, advisory
-]
+// Logical view of the citing row's payload (CC 2.4.2), not canonical bytes.
+// evidence_refs holds content hashes and nothing else (CC 2.6.1.4).
+evidence_refs: [ [-16, h'<SHA-256 of the .c2pa manifest store, or of the blob embedding it>'] ]
+// The verifier's C2PA-side reading, as payload members under their own names (CC 2.1):
+manifest_sha256: [-16, h'<SHA-256 of the active manifest>']      // bytes, never hex
+claim_generator: "<the C2PA claim_generator string, verbatim>"
+validation:      "valid" | "invalid" | "unverified"              // advisory
 ```
 
 - The C2PA signature is verified **by a C2PA verifier** (trust-list / cert-chain per C2PA), NOT by a CEG signature path — the two trust models stay separate. The `validation` field carries that result as **advisory** evidence; it is never fed to a CEG hybrid-verify path (the [CC 2.4](part_2_the_grammar.md#2.4) key-separation discipline generalizes: foreign-trust-root material is payload, never CEG verification material).
@@ -416,7 +410,7 @@ These are committed dispositions whose detailed profiles are written as each lan
 | **Tiled/static logs + IETF KEYTRANS** | already-interior + watch | Keep the [CC 3.1](part_3_the_namespace.md#3.1) RFC 6962 abstraction; adopt tiled-log (Sunlight-lineage) serialization for log ops. KEYTRANS is what `resolve_encryption_keys` already *is* — express it there when KEYTRANS stabilizes. |
 | **SCITT (RFC 9943) agent-execution profiles** | export + mapping | The IETF SCITT working group and a set of individual drafts profile signed, registered records of AI agent actions (permits, action capsules, refusal events, delegation audit, succession receipts). CEG maps onto the SCITT roles below without a new wire field; a row of this form is already a `COSE_Sign1` (the row above). |
 
-**SCITT role mapping (informative — adds no wire field, changes no admission rule).** [RFC 9943](https://www.rfc-editor.org/rfc/rfc9943) names the roles of a transparency system; each has a CEG counterpart. **Issuer** — the producer key that signs the envelope (the CEG-Conforming Producer, [CC 2.2](part_2_the_grammar.md#2.2); identity shorthand at [CC 2.6.8](part_2_the_grammar.md#2.6.8)). **Signed Statement** — the envelope itself ([CC 2.1](part_2_the_grammar.md#2.1)): one of the five row types ([CC 2.4](part_2_the_grammar.md#2.4)), a `COSE_Sign1` statement ([CC 2.6.1.1](part_2_the_grammar.md#2.6.1.1)) carrying the composite signature ([CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7)). **Transparency Service** — RFC 6962 logs whose tree math is the verifier's transparency module. They are a per-tenant audit log whose tree head the holder signs itself, trust grants on that same tree, and one log per live stream. A stream log's head is signed by the producer, with the holder as the anti-equivocation gate (a different root at the same tree size is refused). The witness-cosigned head with the consistency-proof requirement ([CC 5.3.1](part_5_transport_substrate.md#5.3.1), [CC 5.3.1.1](part_5_transport_substrate.md#5.3.1.1)) is the Registry's endpoint and binds where a lineage runs witnessed ([CC 3.2](part_3_the_namespace.md#3.2) T6). The delta from a SCITT service: where a lineage does not run witnessed, the anchor is a single signer (the engine's head key, or the producer's) and no witness cosignature is stored. So the two-party collusion case a single-custodian design names as its limit is one signer here as well. It becomes a collusion with the witness quorum only where witnessing is on. **Receipt** — RFC 9943's receipt is a per-statement inclusion proof issued at registration and signed by the service. CEG's receipts are COSE receipts ([RFC 9942](https://www.rfc-editor.org/rfc/rfc9942)) over the log's root: each witness issues its own over the same root ([CC 2.6.1.11](part_2_the_grammar.md#2.6.1.11)), and a holder may carry one beside a statement in its unprotected header ([CC 2.6.1.1](part_2_the_grammar.md#2.6.1.1)). CEG serves inclusion and consistency proofs on request, against the current or a named tree size, as verify-core structures (`transparency_log:inclusion` and `:consistency` are registered attestation types at [CC 3.1.2](part_3_the_namespace.md#3.1.2), but no proof is stored as a row). For a trust grant the holder returns a self-contained bundle (head, proof, leaf bytes) that a third party verifies offline. The purposes differ: here the log exists for non-equivocation of the record and recomputation by any holder of the bytes; a SCITT receipt exists as a portable proof of registration carried without the log. Transport delivery receipts are a different thing ([CC 5.3.3.11](part_5_transport_substrate.md#5.3.3.11)). **Registration Policy** — the admission rules: envelope well-formedness ([CC 2.1](part_2_the_grammar.md#2.1)), the `withdraws` rule ([CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1)), reserved prefixes ([CC 3.4](part_3_the_namespace.md#3.4)), the PQC-mandatory gate ([CC 5.3.2.8](part_5_transport_substrate.md#5.3.2.8)) and the per-family rules of [CC 3.1](part_3_the_namespace.md#3.1). A refused row is refused with a named reason ([CC 5.3.6.1](part_5_transport_substrate.md#5.3.6.1)), never truncated. **Relying Party** — the CEG-Conforming Consumer ([CC 2.2](part_2_the_grammar.md#2.2)). **Lifecycle.** The agent-execution drafts record pre-execution authorisation, execution and refusal in separate profiles. In CEG the pre-execution record is the DMA and conscience families ([CC 3.1.5](part_3_the_namespace.md#3.1.5)), and the execution record is `trace:complete:v1` ([CC 3.1.5](part_3_the_namespace.md#3.1.5)). A completed act, a refusal and a deferral to a human are the same trace ending in different terminal `ACTION_RESULT`s ([CC 1.13.6](part_1_foundation.md#1.13.6)). Authority and its transfer are `delegates_to` rows ([CC 2.4.1.2](part_2_the_grammar.md#2.4.1.2)) and the trust-root lineage ([CC 5.3.4](part_5_transport_substrate.md#5.3.4)). **Algorithms.** Where a SCITT profile mandates ES256 and defers post-quantum signing, every CEG statement carries the composite ML-DSA-65 and Ed25519 signature ([CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7)).
+**SCITT role mapping (informative — adds no wire field, changes no admission rule).** [RFC 9943](https://www.rfc-editor.org/rfc/rfc9943) names the roles of a transparency system; each has a CEG counterpart. **Issuer** — the producer key that signs the envelope (the CEG-Conforming Producer, [CC 2.2](part_2_the_grammar.md#2.2); identity shorthand at [CC 2.6.8](part_2_the_grammar.md#2.6.8)). **Signed Statement** — the envelope itself ([CC 2.1](part_2_the_grammar.md#2.1)): one of the five row types ([CC 2.4](part_2_the_grammar.md#2.4)), a `COSE_Sign1` statement ([CC 2.6.1.1](part_2_the_grammar.md#2.6.1.1)) carrying the composite signature ([CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7)). **Transparency Service** — a service that keeps its own append-only log under one identity, registers Signed Statements in it and issues a Receipt for each ([CC 5.3.1](part_5_transport_substrate.md#5.3.1)). No service signs over another party's root, and no directory of witnesses exists. A lineage's charter can name services, and only Receipts from its independent named services count toward its `receipt_quorum` ([CC 3.2](part_3_the_namespace.md#3.2) T6). The audit log a node keeps of its own rows is no Transparency Service: it issues no Receipt and takes none. **Receipt** — a COSE receipt ([RFC 9942](https://www.rfc-editor.org/rfc/rfc9942)) carrying an inclusion proof of one registered statement, signed by the service that registered it ([CC 5.3.1.1](part_5_transport_substrate.md#5.3.1.1)). It rides in the statement's unprotected header, and no signature of the statement covers it ([CC 2.6.1.11](part_2_the_grammar.md#2.6.1.11)). No proof is stored as a row: the families `transparency_log:inclusion` and `:consistency` are retired ([CC 3.4.10](part_3_the_namespace.md#3.4.10)). Transport delivery receipts are a different thing ([CC 5.3.3.11](part_5_transport_substrate.md#5.3.3.11)). **Registration Policy** — the admission rules: envelope well-formedness ([CC 2.1](part_2_the_grammar.md#2.1)), the `withdraws` rule ([CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1)), reserved prefixes ([CC 3.4](part_3_the_namespace.md#3.4)), the PQC-mandatory gate ([CC 5.3.2.8](part_5_transport_substrate.md#5.3.2.8)) and the per-family rules of [CC 3.1](part_3_the_namespace.md#3.1). A refused row is refused with a named reason ([CC 5.3.6.1](part_5_transport_substrate.md#5.3.6.1)), never truncated. **Relying Party** — the CEG-Conforming Consumer ([CC 2.2](part_2_the_grammar.md#2.2)). **Lifecycle.** The agent-execution drafts record pre-execution authorisation, execution and refusal in separate profiles. In CEG the pre-execution record is the DMA and conscience families ([CC 3.1.5](part_3_the_namespace.md#3.1.5)), and the execution record is `trace:complete:v1` ([CC 3.1.5](part_3_the_namespace.md#3.1.5)). A completed act, a refusal and a deferral to a human are the same trace ending in different terminal `ACTION_RESULT`s ([CC 1.13.6](part_1_foundation.md#1.13.6)). Authority and its transfer are `delegates_to` rows ([CC 2.4.1.2](part_2_the_grammar.md#2.4.1.2)) and the trust-root lineage ([CC 5.3.4](part_5_transport_substrate.md#5.3.4)). **Algorithms.** Where a SCITT profile mandates ES256 and defers post-quantum signing, every CEG statement carries the composite ML-DSA-65 and Ed25519 signature ([CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7)).
 
 ## 8.5 `update` — Update cadence
 
@@ -3535,7 +3529,7 @@ Second signers: `delegate` by `sub` (CC 2.6.1.9); `delegate_owner` by `owner_of_
 Fold:
 - `by=none` (CC 3.1.3)
 
-Body: `attested_key_id`, `delegation_purpose`, `delegation_valid_from`, `delegation_valid_until`, `scope`, `signed_at` (text only)
+Body: `attested_key_id`, `delegation_purpose`, `delegation_valid_from`, `delegation_valid_until`, `scope`
 
 **`session:{kind}`** — Circumstances, thing
 

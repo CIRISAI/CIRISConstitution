@@ -40,7 +40,7 @@ token	lineage_head_lags_roster	keep		a head that does not cover a roster change
 token	cosignatures	keep		the voices of a counted row	
 token	cosigned	keep		counted under a group's protocol	
 token	cosigned_act	keep		the policy of a counted act	
-token	cosigned_at	keep		the instant of a count	
+token	cosigned_at	retire		the instant of a count	A voice is a further statement over the same payload and states no instant beyond the payload's own (CC 2.6.2); the earlier form keeps the member at CC 8.11.9.
 token	witness	keep		the identity type and the age-assurance level	Kept by ruling.
 token	witness_relation	keep		how an attester stands to what it attests	
 token	witness_diversity	keep		the family's stem	

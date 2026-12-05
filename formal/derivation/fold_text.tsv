@@ -96,7 +96,7 @@ event:lifecycle:{state}	pick=max(asserted_at); by=reader	CC 3.3.8	with `withdraw
 capacity:composite	absent=refuse	CC 3.4.5	A subject that declines analysis cannot be scored. Its `capacity:composite` is undefined and MUST NOT be emitted.
 membership:{stage}	feeds=group:roster	CC 4.4.3.7	roster = fold(head, membership rows effective at now)
 membership:{stage}	feeds=group:roster	CC 4.4.3.21	roster = fold(head, membership rows effective at now)
-group:roster	order=min(key_id)	CC 4.4.3.8	- **member ordering** — the returned set is canonically ordered by `key_id` (lowercase-hex byte order) for any downstream hashing/iteration.
+group:roster	order=min(key_id)	CC 4.4.3.8	- **member ordering** — the returned set is a set of identity references, ordered as [CC 2.6.1.2](part_2_the_grammar.md#2.6.1.2) orders a set: by the bytewise order of each reference's deterministic encoding, for any downstream hashing/iteration.
 group:roster	feeds=replication.audience	CC 4.4.3.10	subscriber_set(C) = resolve_community(C.community_id, now)
 group:roster	reads=head	CC 4.4.3.21	a family has one head, the roster version this node holds
 identity:occurrence	reads=own&at(now); key=identity_key_id; result=set; by=node	CC 4.4.3.23	For identity `I`, the current self-collective is computed as:

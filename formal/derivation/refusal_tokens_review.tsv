@@ -223,7 +223,6 @@ content_id	not_a_token		payload or envelope member
 content_moderation	not_a_token		enumeration value, not a fault
 content_sha256	not_a_token		payload or envelope member
 correlated_action	not_a_token		detection family leaf
-cosigned_at	not_a_token		payload or envelope member
 counter_be	not_a_token		constant or parameter name
 court_order	not_a_token		enumeration value, not a fault
 crisis_escalation	not_a_token		enumeration value, not a fault
@@ -571,7 +570,6 @@ purge_selection_digest_mismatch	concludes_nothing		the text says concludes nothi
 purge_tombstoned	refusal		bytes not kept and never served, by this reason; best reading
 purge_unauthorised	hold		waits for the row it names
 quorum_weight	not_a_token		payload or envelope member
-recantation_reason	not_a_token		payload or envelope member
 receipt_cadence_secs	not_a_token		charter or bundle member
 receipt_quorum	not_a_token		charter or bundle member
 receipt_quorum_mismatch	detail		detail of genesis_bundle_malformed
@@ -648,7 +646,6 @@ sender_receipt_pending	hold	3.1.3.3	a blob from a sender in the file row's audie
 serve_nodes	not_a_token		charter or bundle member
 serve_seat_owner_unannounced	refusal		the text says refused
 serve_transit_pair_rotation_before_rebind	concludes_nothing		not counted
-serve_transport_destinations	not_a_token		charter or bundle member
 service_key	not_a_token		key, suite or member name
 session_claim_out_of_window	refusal		the text says refused
 set_order	not_a_token		prefix of a verifier reason that names a member (set_order:<member>); the substrate's token is federation_set_semantics_unsorted
@@ -694,7 +691,6 @@ subject_outside_audience	concludes_nothing		the text says concludes nothing
 subject_target	not_a_token		payload or envelope member
 substrate_rung	not_a_token		payload or envelope member
 suite_refused	refusal	2.6.1.13	a row, wrap or reference under a suite not in force or not implemented, refused at the door
-supersession_reason	not_a_token		payload or envelope member
 surveillance_mass	not_a_token		enumeration value, not a fault
 symbol_envelope	not_a_token		payload or envelope member
 symbol_index	not_a_token		payload or envelope member
@@ -758,14 +754,12 @@ wait_row	hold	3.1.3.3	a blob's offer or receipt waits on a row the file row need
 watchlist_enabled	not_a_token		bare spelling of a hard_case kind that has its own row
 watchlist_match	not_a_token		bare spelling of a hard_case kind that has its own row
 weapons_harmful	not_a_token		enumeration value, not a fault
-what_was_false	not_a_token		payload or envelope member
 widened_at	not_a_token		payload or envelope member
 window_end	not_a_token		payload or envelope member
 window_from	not_a_token		payload or envelope member
 window_secs	not_a_token		constant or parameter name
 window_to	not_a_token		payload or envelope member
 wise_authority	not_a_token		enumeration value, not a fault
-withdrawal_reason	not_a_token		payload or envelope member
 witness_relation	not_a_token		payload or envelope member
 worker_impact_assessment	not_a_token		payload or envelope member
 wrap_algorithm	not_a_token		payload or envelope member

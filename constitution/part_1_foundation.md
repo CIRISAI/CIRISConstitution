@@ -282,7 +282,7 @@ Here is the picture to carry into the rest of the spec. The federation is a netw
 
 Every Attestation answers four questions in machine-readable form:
 
-1. **WHO emits** — issuer key_id, signature, witness_relation, optional accord/steward sign-off
+1. **WHO emits** — the signer's identity (`iss`) and key (`kid`), its composite signature, `witness_relation`, optional accord/steward sign-off
 2. **WHAT KIND of claim** — a prefix from the canonical namespace ([CC 3.1](part_3_the_namespace.md#3.1))
 3. **HOW STRONG** — polarity (+/−), score magnitude, cohort scope ([CC 2.1](part_2_the_grammar.md#2.1), [CC 3.1](part_3_the_namespace.md#3.1))
 4. **WHAT IT'S BASED ON** — evidence_refs (the calibration package version among them), validity window

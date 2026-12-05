@@ -1,0 +1,9 @@
+# Lines outside CC 8.11 that may name a member of the earlier signed object, read by tools/check_stale_refs.py (class earlier-wire).
+# file	token	a fragment of the line	why the line may name it
+constitution/part_2_the_grammar.md	scrub_key_id	| `scrub_key_id` | the `kid` of the further statement |	The logical-name table of CC 2.6.1.4 maps the earlier name to the current member.
+constitution/part_2_the_grammar.md	pubkey_ed25519_base64	| `pubkey_ed25519_base64`, `pubkey_ml_dsa_65_base64` | the composite key's	The logical-name table of CC 2.6.1.4 maps the earlier names to the composite key.
+constitution/part_2_the_grammar.md	scrub_timestamp	| `widened_at` | a widening `supersedes`, REQUIRED |	Reported: the current schema has no widened_at member and no signing instant; the reading is owed.
+constitution/part_3_the_namespace.md	proposal_hash	A reply that carries `proposal_hash`, a member of the earlier form, is malformed and refused.	The sentence refuses the earlier member.
+constitution/part_3_the_namespace.md	route_blob_base64	| `rendezvous:route` |	Reported: the schema has no rendezvous:route payload; the member's current name is owed.
+constitution/part_5_transport_substrate.md	rfc3339_canonical	X-CEG-Server-Time: <rfc3339_canonical>	An HTTP header in the text form of CC 2.6.3, not a member of the signed object.
+constitution/part_2_the_grammar.md	pubkey_ml_dsa_65_base64	| `pubkey_ed25519_base64`, `pubkey_ml_dsa_65_base64` | the composite key's	The logical-name table of CC 2.6.1.4 maps the earlier names to the composite key.

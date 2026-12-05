@@ -364,9 +364,9 @@ p2	275	2.4.1	kernel	delegation	window		MUST_NOT	states		a perpetual or over-ceil
 p2	275	2.4.1	kernel	delegation	body		is	states		delegation_valid_from absent means the edge's own asserted_at	table
 p2	275	2.4.1	kernel	expiry	lifecycle		is	states		delegation_valid_until absent on an edge that needs no term is open-ended, never malformed	table
 p2	275	2.4.1	mechanism	wire	body		MUST_NOT	states	2.1	the delegated scope rides the 2.1 scope member, a bare token or a set; never delegated_scope[]	table
-p2	276	2.4.1	kernel	supersede	lifecycle	*	is	states		supersedes replaces a prior row by the same attester or cosigning protocol, another signer's row only after its own step-down, and a widening replaces nothing; carries references_attestation_id, supersession_reason, differs_in[]	table
-p2	277	2.4.1	kernel	withdraw	lifecycle	*	is	states		withdraws retracts the signer's prior attestation without claiming it was false; carries references_attestation_id and withdrawal_reason	table
-p2	278	2.4.1	kernel	withdraw	lifecycle	*	is	states		recants admits the signer's prior attestation was false at issuance; carries references_attestation_id, recantation_reason, what_was_false	table
+p2	276	2.4.1	kernel	supersede	lifecycle	*	is	states		supersedes replaces a prior row by the same attester or cosigning protocol, another signer's row only after its own step-down, and a widening replaces nothing; carries refs.target, a reason code, body.note and differs_in[]	table
+p2	277	2.4.1	kernel	withdraw	lifecycle	*	is	states		withdraws retracts the signer's prior attestation without claiming it was false; carries refs.target, a reason code and body.note	table
+p2	278	2.4.1	kernel	withdraw	lifecycle	*	is	states		recants admits the signer's prior attestation was false at issuance; carries refs.target, a reason code, and what was false in body.note	table
 p2	282	2.4.1	kernel	supersede	lifecycle	*	is	applies		a doctrinal-development claim is supersedes with differs_in, not recants	
 p2	283	2.4.1	kernel	withdraw	lifecycle	*	is	applies		an acknowledged-error claim is recants, distinct from withdraws	
 p2	284	2.4.1	kernel	withdraw	lifecycle	*	is	applies		a prudent retraction without a falsity claim is withdraws	
@@ -932,7 +932,7 @@ p3	166	3.1.3	family	row_shape	body	group	is	states	3.2	group:roster is a cosigne
 p3	166	3.1.3	family	cosign	cosign_rule	group	is	states		group:roster is cosigned under the group's consensus_protocol (founder quorum; the accord's roster-change threshold for the accord family).	table
 p3	166	3.1.3	family	cosign	cosign_rule	group	is	exception	4.2.6	A holder's recovery version of group:roster is the one single-signer version.	table
 p3	166	3.1.3	family	withdraw	lifecycle	group	is	states		group:roster is withdrawn only by a cosigned withdraws.	table
-p3	167	3.1.3	family	row_shape	body	key	is	states		key:record has attesting_key_id equal to attested_key_id equal to the key and carries both pubkeys, identity_type and roles.	table
+p3	167	3.1.3	family	row_shape	body	key	is	states		key:record has attesting_key_id equal to attested_key_id equal to the key and carries the one composite key, identity_type and roles.	table
 p3	167	3.1.3	kernel	admission_order	none	key	is	exception		key:record is admitted by proof of possession against the keys it carries, the one exception to resolving the attester through a held row.	table
 p3	167	3.1.3	family	supersede	lifecycle	key	is	states		A key rebind or renewal is a supersedes of key:record by the key itself; rotation is the next key's record cosigned by the old key.	table
 p3	167	3.1.3	family	cosign	cosign_rule	key	is	states	2.4	An anchor scrub or an accord co-scrub (infra:attest, conferred roles) on a key record is a cosignature under 2.4; a root conferral is the genesis bundle's count.	table
@@ -2546,7 +2546,7 @@ p4	520	4.4.3.7	family	roster_fold	projection	community,family	is	restates	4.4.3.
 p4	524	4.4.3.8	kernel	conformance	none	community	MUST	states		Every implementation resolves community membership identically; member resolution is a chain of signed bindings replacing DNS and IP	
 p4	527	4.4.3.8	family	freshness	freshness	community	is	states		The resolving consumer's own clock reads only a row's own stated end; membership is the members at the head the resolution names, removal and leaving binding by causal past; no global clock	
 p4	528	4.4.3.8	family	supersede	tie_break	community	is	states	3.2	The head is the one held version; a new version waits until the head its prev_head_digest names is held, and a later instant does not prefer it; with receipt_quorum the head is the witnessed head	
-p4	529	4.4.3.8	family	roster_fold	projection	community	is	states		The resolved member set is canonically ordered by key_id in lowercase-hex byte order	
+p4	529	4.4.3.8	family	roster_fold	projection	community	is	states		The resolved member set is a set of identity references, ordered bytewise by each reference's deterministic encoding	
 p4	530	4.4.3.8	family	cosign	governance	community	is	exception	3.2	For cohort_subkind infrastructure, admission evaluates consensus_protocol over the founder members only, not all members	
 p4	534	4.4.3.8	mechanism	transport	projection	community,identity_occurrence	is	states	3.3.6,3.3.6.2	A member resolves to a transport address only through the current identity_occurrence with transport_destination present, valid at now and hybrid-signature verified; with none the member is skipped fail-secure	
 p4	534	4.4.3.8	mechanism	transport	body	identity_occurrence	MUST	states	3.3.6.3	destination_hash must equal the pinned two-stage rns_destination_hash over the Reticulum x25519 and ed25519 keys, app_name and aspects, not a flat-concat SHA-256	
@@ -2626,7 +2626,7 @@ p4	746	4.4.3.13	kernel	trust_fold	projection	*	is	states		community_feed reads f
 p4	747	4.4.3.13	kernel	trust_fold	projection	*	is	states	4.4.1	global_feed reads species, biosphere and federation scopes with full federation expertise weighting, fact-checker weight, and Frickerian discipline applied	table
 p4	749	4.4.3.13	family	placement	placement	external_content	SHOULD	states	3.3	A local_data Contribution starts at cohort_scope self and should appear only in local_feed; promotion widens cohort_scope via supersedes	
 p4	753	4.4.3.14	kernel	supersede	lifecycle	*	MAY	states		A Contribution's cohort_scope may be widened by a supersedes against the prior row: references_attestation_id names it, differs_in names cohort_scope and optionally sub_kind, content_sha256 is reused, the new scope is wider	
-p4	761	4.4.3.14	kernel	supersede	none	*	is	states		Promotion reuses the supersedes primitive, never a promote primitive; the lineage is walkable via references_attestation_id	
+p4	761	4.4.3.14	kernel	supersede	none	*	is	states		Promotion reuses the supersedes primitive, never a promote primitive; the lineage is walkable through each row's refs.target	
 p4	767	4.4.3.15	family	key_plane	projection	identity_occurrence,family,key_grant	MUST	states	3.3.6,3.3.4,5.2	For any self or family Contribution the substrate computes the current member set from the latest identity_occurrence and family rows and resolves which keys must receive a key_grant	
 p4	771	4.4.3.16	kernel	key_plane	lifecycle	key_grant	is	states		At every sealed write the substrate wraps the content DEK to every current recipient occurrence and emits one key_grant row per wrap	
 p4	771	4.4.3.16	family	key_plane	lifecycle	key_grant,identity_occurrence,family	is	states		A self or family newcomer is caught up by a re-key walk: every per-write DEK of every at-rest blob the cohort holds grants on is wrapped to the newcomer's occurrences	
@@ -2737,7 +2737,7 @@ p4	945	4.4.3.20	family	expiry	lifecycle	consent	is	restates	4.4.3.28,8.11.2	A PA
 p8	x	8.11.23	kernel	wire	body	consent	MUST_NOT	restates	2.1,8.11.2	All other envelope fields ride the omit rule; the signer must not re-default	
 p4	945	4.4.3.20	family	row_shape	body	consent	is	states		Additional REQUIRED members are a :v2 bump, never a silent :v1 addition	
 p4	945	4.4.3.20	mechanism	wire	body	consent	is	restates	2.6.1.1,2.6.1.2	attesting_key_id and subject_key_id are identity references, never re-cased; hash and pubkey byte fields are byte strings	
-p4	947	4.4.3.20	family	row_shape	body	delegates_to	is	states	2.4.1	The login delegates_to carries attested_key_id the agent occurrence, canonical scopes, purpose act_as_user, valid_from, valid_until and signed_at	
+p4	947	4.4.3.20	family	row_shape	body	delegates_to	is	states	2.4.1	The login delegates_to carries attested_key_id the agent occurrence, canonical scopes, purpose act_as_user, valid_from, valid_until and asserted_at	
 p4	959	4.4.3.20	family	row_shape	body	identity_occurrence	is	states	3.3.6,3.3.6.2	The transport binding is a scores row of subject_kind identity_occurrence carrying identity_key_id, occurrence_key_id, device_class and transport_destination	
 p4	959	4.4.3.20	family	signer	signer_rule	identity_occurrence	is	states		The transport binding is signed by identity_key_id or a current occurrence	
 p4	966	4.4.3.20	family	row_shape	body	identity_occurrence	is	states	3.3.7	device_class is the closed set phone, laptop, server, embedded, service, agent; personal is phone or laptop	

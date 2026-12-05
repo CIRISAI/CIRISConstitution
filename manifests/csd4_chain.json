@@ -6,7 +6,7 @@
    "invariants_sha256": "23ebd901ad2fe1a5990e3caae660836c0d915a66ff1db7f5766fcc1f0f4771e1",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "b34eb048316b744309de95cbaae0cb14ac5d0ed3c4d2580d68a46bd6957ed911",
+   "claims_sha256": "2234fab7e03c88991fa9a42f91e7e81a6590016cb1850e389279a005fee8bd81",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",

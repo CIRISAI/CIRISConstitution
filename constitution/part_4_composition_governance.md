@@ -618,7 +618,7 @@ In a CEG/RET stack member resolution replaces DNS+IP: it is a chain of *signed* 
 **(a) Determinism of `resolve_community`.** Where the CC 4.4.3.7 computation has choices, they are fixed:
 - **`now` semantics** — the resolving Consumer's own clock, which reads only a row's own stated end; membership is the members at the head the resolution names (a removal or a leaving binds by causal past, [CC 2.7.8](part_2_the_grammar.md#2.7.8)). No global clock assumed.
 - **"the head"** — the one version of the group record this node holds for the group. A new version waits until the head its signed `prev_head_digest` names is held; a version with a later signed instant that does not name the held head is **not preferred**. A room has one head, the roster version a node holds. Only a bundle's lineage has a receipted head ([CC 5.3.1](part_5_transport_substrate.md#5.3.1)). A room keeps no attach window, cadence or quorum for its roster, and the `receipt_quorum` in its record is for its accountable streams alone ([CC 5.3.3.8](part_5_transport_substrate.md#5.3.3.8)). The roster is the head **folded** with the membership rows in its past — revocations, widenings, resignations; no instant selects anything.
-- **member ordering** — the returned set is canonically ordered by `key_id` (lowercase-hex byte order) for any downstream hashing/iteration.
+- **member ordering** — the returned set is a set of identity references, ordered as [CC 2.6.1.2](part_2_the_grammar.md#2.6.1.2) orders a set: by the bytewise order of each reference's deterministic encoding, for any downstream hashing/iteration.
 - **founder-subset eval** — for `cohort_subkind: infrastructure` ([CC 3.2](part_3_the_namespace.md#3.2)) admission is `evaluate_consensus_protocol` over `{m: m.role == founder}`, NOT all members.
 
 **(b) Member → reachable address (the DNS-free resolution).** Resolving a member identity to a Reticulum destination:
@@ -907,13 +907,13 @@ Per the node's three-tier interface model. Three feed-shape composition idioms t
 
 A Contribution's `cohort_scope` MAY be widened (promoted) by emitting a `supersedes` against the prior attestation. The widening is a placement in the wider audience and never a competing successor: the narrower row stays live in its own audience ([CC 3.5.1](part_3_the_namespace.md#3.5.1), [CC 3.2](part_3_the_namespace.md#3.2)). The widening row carries:
 
-- `references_attestation_id` = the prior attestation's id
+- `refs.target` = the prior attestation's row id ([CC 2.6.1.3](part_2_the_grammar.md#2.6.1.3))
 - `differs_in: ["cohort_scope", "sub_kind?"]` — naming what changed
-- new attestation envelope reuses the prior `content_sha256` (no body re-upload)
+- the new payload reuses the prior `content_sha256` (no body re-upload)
 - new `cohort_scope` is wider (e.g., `self` → `community` or `community` → `federation`)
 - optionally morph `sub_kind` (e.g., `local_data` → `encyclopedia_article` for "promote my private note to a published encyclopedia entry")
 
-This pattern is wire-format-clean: it re-uses the structural primitive `supersedes` rather than introducing a `promote` primitive. The chain is walkable via `references_attestation_id` so the promotion lineage is preserved.
+This pattern is wire-format-clean: it re-uses the structural primitive `supersedes` rather than introducing a `promote` primitive. The chain is walkable through each row's `refs.target`, so the promotion lineage is preserved.
 
 #### 4.4.3.15 `family-policy` — Policy L — Self/family membership composition
 
@@ -1128,7 +1128,7 @@ Each of the three Self-at-login Contributions is a row signed as every row is ([
   delegation_purpose: "act_as_user",
   delegation_valid_from:<instant, CC 2.6.2>,
   delegation_valid_until:<instant, CC 2.6.2>,
-  signed_at: <instant, CC 2.6.2> }
+  asserted_at: <instant, CC 2.6.2> }
 ```
 
 **(c) `transport_destination` binding** — an `identity_occurrence` ([CC 3.3.6](part_3_the_namespace.md#3.3.6) / [CC 3.3.6.2](part_3_the_namespace.md#3.3.6.2)) carrying the binding; signed by `identity_key_id` (or a current occurrence):
@@ -1146,8 +1146,8 @@ Each of the three Self-at-login Contributions is a row signed as every row is ([
     destination_hash: <[u8;16]>, // MUST derive per CC 3.3.6.3
     app_name: <string>,
     aspects: [<string>,...] }, // ordered
-  asserted_at: <instant, CC 2.6.2>,
-  signed_at: <instant, CC 2.6.2> }
+  refs: { head: <the self-roster head> }, // CC 2.6.1.4 identity-occurrence
+  asserted_at: <instant, CC 2.6.2> }
 ```
 
 This section owns these member sets. The verifier verifies the composite signature ([CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7)) over each, and the promotion signature ([CC 5.3.2.6](part_5_transport_substrate.md#5.3.2.6)) is over the identical bytes.
@@ -1621,7 +1621,7 @@ For documentation-only open vocabularies (`testimonial_witness:{kind}`, `hard_ca
 - `asymmetry_kind ∈ {logical_defect, axiomatic_intent, n/a}` — a `logical_defect` MUST carry a tracking ref.
 - `typing ∈ {envelope_core_typed, attestation_base_typed, untyped_extra}`.
 
-**Standing classifications.** `n/a` — read strictly as *no processor fuses these into a decision* — holds for `achieved_tier`, `committed_tier`, `asserted_at`, `validity_window`, `community_key_id`, `confidence`, `context`, `enabled`, `evidence_refs`, `scope`, `tenant_id`, `withdrawal_reason`. That reading is falsifiable and two members carry a live falsifier — **`scope`** (`consent:scope:{retain|share|analyze|train|publish}` is a permitted-use gate, [CC 4.5.2.2](#4.5.2.2)) and **`enabled`** (a capability toggle is a decision by construction). On either member, a processor found gating across axes makes `n/a` wrong and `logical_defect` with a tracking ref correct. `axiomatic_intent` holds for **`withdraws`** (one act that is both a `recipient_revoke` and a `temporal_lifecycle` transition, its authority arc guarded on the separate subject/attester axis) and for **`consent`** (definitionally a `transmission_principle` gating `recipient_receive` over a `temporal_lifecycle`). But **direction** MUST NOT ride the `consent` field: send-versus-receive is a distinct discriminator, and fusing it here reproduces the overload it was split out to avoid.
+**Standing classifications.** `n/a` — read strictly as *no processor fuses these into a decision* — holds for `achieved_tier`, `committed_tier`, `asserted_at`, `validity_window`, `community_key_id`, `confidence`, `context`, `enabled`, `evidence_refs`, `scope`, `tenant_id`, `reason`. That reading is falsifiable and two members carry a live falsifier — **`scope`** (`consent:scope:{retain|share|analyze|train|publish}` is a permitted-use gate, [CC 4.5.2.2](#4.5.2.2)) and **`enabled`** (a capability toggle is a decision by construction). On either member, a processor found gating across axes makes `n/a` wrong and `logical_defect` with a tracking ref correct. `axiomatic_intent` holds for **`withdraws`** (one act that is both a `recipient_revoke` and a `temporal_lifecycle` transition, its authority arc guarded on the separate subject/attester axis) and for **`consent`** (definitionally a `transmission_principle` gating `recipient_receive` over a `temporal_lifecycle`). But **direction** MUST NOT ride the `consent` field: send-versus-receive is a distinct discriminator, and fusing it here reproduces the overload it was split out to avoid.
 
 **`references_attestation_id` classifies per operation, not per field** — it is one slot carrying three relations across three operations, which is polysemy, not an action that spans axes by definition. Splitting the wire field would cost envelope surface the [CC 1.7](part_1_foundation.md#1.7) 1+4 freeze does not permit, so the split falls on the classification:
 
@@ -2247,7 +2247,7 @@ Votes travel on `objection:{state}` ([CC 3.1.9.2](part_3_the_namespace.md#3.1.9.
 
 **Who a row counts.** Each row also states who it counts, as typed cells. They are the roles whose seated keys make the set, whether a voice is a person or a key, and the instant the set is taken at. They also name the rows the voices travel on and whether the target must be silent. A cell this document does not state reads `unstated` in the table, and the build counts those cells so their number only falls. A row that removes from the set it counts fixes that set before the act, so the counted never choose who counts.
 
-**The clock of a window (normative).** Every window of this table closes by two rows of one voice of its count, as the lone path of the self roster does ([CC 3.3.6.4](part_3_the_namespace.md#3.3.6.4)): a `window:held` row, and a landing that names it ([CC 3.1.3](part_3_the_namespace.md#3.1.3)). The window has run when the landing's `asserted_at`, less that of the held row it names, is at least the window's length. Both instants are one signer's own, and no node's clock is read. Any member lands the moderation fallback, and any member but the act's author lands the lift of a duty holder's act. An answer concurrent with a landing is counted again with it, and an answer that has the landing in its past counts for nothing ([CC 2.7.5](part_2_the_grammar.md#2.7.5)). So whoever lands a window cannot choose which answers exist. The halt's fuse ([CC 4.2.1.1](#4.2.1.1)) is the halted node's own, read on that node's clock from its receipt, and it has no landing. A counted roster row of a community, a widening or a removal under the room's protocol, meets no window of this table, and no node's clock cancels it. It lands when the voices it carries meet its count, and its proposer's withdrawal clears it. `cosigned_at` stays beside the bytes and decides nothing. Two nodes that hold the same rows reach the same close. What a node shows before a landing reaches it is that node's own reading, and it decides nothing that counts ([CC 2.7.9](part_2_the_grammar.md#2.7.9)).
+**The clock of a window (normative).** Every window of this table closes by two rows of one voice of its count, as the lone path of the self roster does ([CC 3.3.6.4](part_3_the_namespace.md#3.3.6.4)): a `window:held` row, and a landing that names it ([CC 3.1.3](part_3_the_namespace.md#3.1.3)). The window has run when the landing's `asserted_at`, less that of the held row it names, is at least the window's length. Both instants are one signer's own, and no node's clock is read. Any member lands the moderation fallback, and any member but the act's author lands the lift of a duty holder's act. An answer concurrent with a landing is counted again with it, and an answer that has the landing in its past counts for nothing ([CC 2.7.5](part_2_the_grammar.md#2.7.5)). So whoever lands a window cannot choose which answers exist. The halt's fuse ([CC 4.2.1.1](#4.2.1.1)) is the halted node's own, read on that node's clock from its receipt, and it has no landing. A counted roster row of a community, a widening or a removal under the room's protocol, meets no window of this table, and no node's clock cancels it. It lands when the voices it carries meet its count, and its proposer's withdrawal clears it. A voice's statement states no instant beyond the payload's own ([CC 2.6.2](part_2_the_grammar.md#2.6.2)), so no time of cosigning decides anything. Two nodes that hold the same rows reach the same close. What a node shows before a landing reaches it is that node's own reading, and it decides nothing that counts ([CC 2.7.9](part_2_the_grammar.md#2.7.9)).
 
 **A row that a clock or a fold causes has one emitter (normative).** When a window closes, a deadline passes or a fold changes, a record of it is emitted by one node: the door at which the row that caused it first entered. That node keys the record's id on that row. Every other node re-derives the verdict from the rows it holds and emits nothing. The record marks the event and is never its cause, so a node that holds the same rows reaches the same verdict whether or not the record arrives. A landing is not such a record: its concluder signs it, and other nodes read the outcome from it ([CC 2.7.5](part_2_the_grammar.md#2.7.5), the window). [CC 3.2](part_3_the_namespace.md#3.2) states this for a stalled root, and it holds for every such row.
 
