@@ -108,6 +108,7 @@ OBJECTS = [
     ("owner_binding", "An owner-binding: the payload of an `ownership:{relation}:{target_kind}:{version}` row"),
     ("holon_claim", "A holon claim: the payload of a `holon:claim` row"),
     ("holon_stake", "A holon stake: the payload of a `holon:stake` row"),
+    ("trace", "A trace: the members this form names of a `trace:complete` row"),
     ("leaf_vouch", "A leaf vouch: the payload of an `mls:leaf_vouch` row"),
     ("mls_key_package", "A KeyPackage: the payload of an `mls:key_package` row"),
     ("mls_commit", "A Commit: the payload of an `mls:commit` row"),
@@ -871,6 +872,8 @@ def family_payloads():
             "kind": "bound", "cut": [-16, bytes([6]) * 32], "declaration": dig,
             "evidence_refs": [dig, [-16, bytes([6]) * 32], [-16, bytes([8]) * 32]], "score": 1000000, "confidence": 900000,
             "body": {"bound": Tag(4, [-2, 5]), "unit": "ratio", "basis": "price"}, "asserted_at": t}),
+        "trace-complete": ("trace:.form:.version", {
+            "trace": {"trace_level": "generic", "components": []}, "run_kind": "production", "refs": {"head": _ref(24)}}),
         "holon-stake": ("holon:stake", {
             "author": iref(1), "dimension": "holon:stake:v1", "cohort_scope": "federation", "spec": "ciris/hsl/0", "stake": "sample.stake",
             "evidence_refs": [[-16, bytes([5]) * 32], [-16, bytes([4]) * 32]], "score": 1000000, "asserted_at": t}),
@@ -1013,6 +1016,10 @@ def family_payload_samples():
             ("a reason in free text", W("membership-resignation", reason="moving"))]),
         ("occurrence-revocation", "identity:occurrence_revocation payload addressed to one contact", W("occurrence-revocation", for_key_id=iref(6)), [
             ("a contact named by a bare key", W("occurrence-revocation", for_key_id=bytes(32)))]),
+        ("occurrence-revocation", "identity:occurrence_revocation payload of an eviction naming the evicted key's rows held good",
+         W("occurrence-revocation", refs=dict(P["occurrence-revocation"]["refs"], trusted_through=sorted([_ref(15), _ref(16)], key=cde))), [
+            ("rows held good as one bare reference", W("occurrence-revocation", refs=dict(P["occurrence-revocation"]["refs"], trusted_through=_ref(15)))),
+            ("an eviction naming a role outside its refs", W("occurrence-revocation", refs=dict(P["occurrence-revocation"]["refs"], target=_ref(15))))]),
         ("occurrence-revocation", "identity:occurrence_revocation payload", cde(P["occurrence-revocation"]), [
             ("a revocation with no occurrence_key_id", D("occurrence-revocation", "occurrence_key_id")),
             ("a revocation that states no cohort_scope", D("occurrence-revocation", "cohort_scope")),
@@ -1209,6 +1216,26 @@ def family_payload_samples():
             ("a spec of 129 bytes", W("holon-claim", spec="s" * 129))]),
         ("holon-claim", "holon:claim payload of a claim that follows a stake", cde(holon_staked()), [
             ("a stake's row named as a bare reference", cde(holon_staked(refs={"also": {"cites": _ref(36)}})))]),
+        ("trace-complete", "trace:complete payload, the trace inline", cde(P["trace-complete"]), [
+            ("a trace that states no run_kind", D("trace-complete", "run_kind")),
+            ("a run_kind outside the six", W("trace-complete", run_kind="test")),
+            ("a trace that is not a map", W("trace-complete", trace="a trace as text")),
+            ("an owner-binding as a bare digest", W("trace-complete", refs={"head": [-16, bytes([24]) * 32]}))]),
+        ("trace-complete", "trace:complete payload of the oversize form, of an agent with no owner",
+         cde(dict(_without(P["trace-complete"], "trace", "refs"), run_kind="qa",
+                  manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "byte_len": 70000, "component_count": 12})), [
+            ("a manifest of another schema", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                                      manifest={"schema": "trace_manifest:v2", "content_hash": "sha256:" + "ab" * 32, "byte_len": 70000, "component_count": 12}))),
+            ("a content_hash with no prefix", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                                       manifest={"schema": "trace_manifest:v1", "content_hash": "ab" * 32, "byte_len": 70000, "component_count": 12}))),
+            ("a content_hash in upper case", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                                      manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "AB" * 32, "byte_len": 70000, "component_count": 12}))),
+            ("a byte_len of zero", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                            manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "byte_len": 0, "component_count": 12}))),
+            ("a negative component_count", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                                    manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "byte_len": 70000, "component_count": -1}))),
+            ("a manifest with no byte_len", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                                     manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "component_count": 12})))]),
         ("holon-stake", "holon:stake payload", cde(P["holon-stake"]), [
             ("a stake with no author", D("holon-stake", "author")),
             ("a stake with no spec", D("holon-stake", "spec")),
@@ -1247,6 +1274,9 @@ def family_payload_samples():
             ("a vouch placed at a scope outside the seven", W("leaf-vouch", cohort_scope="room"))]),
         ("leaf-vouch", "mls:leaf_vouch payload of thirty-two entries",
          W("leaf-vouch", leaves=[Tag(60, bytes([i]) * 32) for i in range(32)]), []),
+        ("mls-key-package", "mls:key_package payload of a last-resort KeyPackage", W("mls-key-package", last_resort=True), [
+            ("a last_resort written as false", W("mls-key-package", last_resort=False)),
+            ("a last_resort as text", W("mls-key-package", last_resort="true"))]),
         ("mls-key-package", "mls:key_package payload", cde(P["mls-key-package"]), [
             ("a KeyPackage row with no author", D("mls-key-package", "author")),
             ("a KeyPackage row with no suite", D("mls-key-package", "suite")),
@@ -1522,6 +1552,11 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # the group member the placement asks, and no other (CC 2.1)
         if ("on_behalf_of" in p) != ("refs" in p) or (refs and set(refs) != {"head"}):
             return PAYLOAD_INVALID                        # an organisation's binding names that affiliation's head, and no row else
+    if root == "trace-complete":
+        if ("trace" in p) == ("manifest" in p):
+            return PAYLOAD_INVALID                        # exactly one of an inline trace and a manifest (CC 3.1.5)
+        if "refs" in p and "head" not in p["refs"]:
+            return PAYLOAD_INVALID                        # a trace names its agent's owner-binding under head, or no refs (CC 3.1.5)
     if root in ("holon-claim", "holon-stake"):
         if dim != ("holon:claim:v1" if root == "holon-claim" else "holon:stake:v1"):
             return PAYLOAD_INVALID                        # the one leaf of each family (CC 3.1.11)
@@ -1565,7 +1600,7 @@ def family_payload_rule(root, p, family=None):
         if not set(refs) <= {"head", "prev", "further_prev", "also"} or ("further_prev" in refs and "prev" not in refs):
             return PAYLOAD_INVALID                        # the Commit it extends under prev, the other branch beside it
         if "also" in refs and set(refs["also"]) != {"cites"}:
-            return PAYLOAD_INVALID                        # the KeyPackages it spends stand under cites, and under no other role
+            return PAYLOAD_INVALID                        # the KeyPackages it spends and the vouch withdrawals it follows stand under cites, and under no other role
         if "evidence_refs" in p and (p.get("mls") or {}).get("suite") != 61517:
             return PAYLOAD_INVALID                        # a tree blob only under the second suite (CC 5.1)
     if root == "location-proof":
@@ -1985,6 +2020,9 @@ def family_payload_rule_checks():
         ("holon-claim", holon_staked(refs={"also": {"cites": [_ref(36), _ref(37)]}}), None),
         ("holon-claim", holon_staked(refs={"also": {"ack": [_ref(36)]}}), None),
         ("holon-claim", holon_staked(refs={"also": {"cites": [_ref(36)], "ack": [_ref(37)]}}), None),
+        ("trace-complete", dict(P["trace-complete"][1], manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "byte_len": 70000, "component_count": 12}), None),
+        ("trace-complete", _without(P["trace-complete"][1], "trace"), None),
+        ("trace-complete", dict(P["trace-complete"][1], refs={"also": {"cites": [_ref(24)]}}), None),
         ("holon-stake", dict(P["holon-stake"][1], dimension="holon:claim:v1"), None),
         ("holon-stake", dict(P["holon-stake"][1], dimension="holon:stake:v2"), None),
         ("holon-stake", dict(P["holon-stake"][1], score=0), None),
@@ -2087,7 +2125,8 @@ def family_payload_rule_checks():
     keeps, change = P["membership-keeps"][1], P["membership-change"][1]
     removal = dict(_without(change, "joined_at"), dimension="membership:removal:v1", removed_at=change["effective_at"])
     with_tips = lambda p, n: dict(p, refs=dict(p["refs"], trusted_through=tips(n)))
-    for what, root, p in (("keeps row", "membership-keeps", keeps), ("removal", "membership-change", removal)):
+    for what, root, p in (("keeps row", "membership-keeps", keeps), ("removal", "membership-change", removal),
+                          ("eviction", "occurrence-revocation", P["occurrence-revocation"][1])):
         if family_payload_rule(root, with_tips(p, TIPS_MAX)) is not None:
             bad.append(f"a {what} with {TIPS_MAX} tips breaks its prose rule")
         if family_payload_rule(root, with_tips(p, TIPS_MAX + 1)) != TIPS_TOO_MANY:
@@ -2099,7 +2138,7 @@ def family_payload_rule_checks():
     if family_payload_rule("act-ack", acks(ACK_MAX + 1)) != ACK_TOO_MANY:
         bad.append(f"deliberate break not caught: a receipt of {ACK_MAX + 1} acts was not refused {ACK_TOO_MANY}")
     return (f"family payload rules: {len(P)} samples pass; {caught} breaks refused {PAYLOAD_INVALID}; "
-            f"{TIPS_MAX + 1} tips on a keeps row and on a removal refused {TIPS_TOO_MANY}, {TIPS_MAX} pass; "
+            f"{TIPS_MAX + 1} tips on a keeps row, a removal and an eviction refused {TIPS_TOO_MANY}, {TIPS_MAX} pass; "
             f"a receipt of {ACK_MAX + 1} acts refused {ACK_TOO_MANY}, {ACK_MAX} pass; "
             f"a statement labelled with the retired family cosign:.state is refused {FAMILY_UNREGISTERED}"), bad
 
@@ -2141,7 +2180,7 @@ def family_cddl_checks(text, ftext):
 # ---------------------------------------------------------------- the family payload schema, emitted from the table
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
-                  "build_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "leaf_vouch", "window_step", "mesh_config",
+                  "build_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "trace", "leaf_vouch", "window_step", "mesh_config",
                   "consent_replication", "consent", "config", "capacity_factor", "capacity_composite", "capacity_relay", "mls_key_package", "mls_commit", "mls_welcome",
                   "reconsideration", "quarantine", "slashing", "content_class", "content_body", "location_proof", "view_consent")
 FAMILY_RULE_HEAD = {
@@ -2160,7 +2199,9 @@ FAMILY_RULE_HEAD = {
     "capacity-relay-delivery": "capacity:relay_delivery (CC 3.1.4, CC 3.4.5): authored by the consumer that measured; sub is the relay. Keyed to the relay's own claim by advertiser_key_id, stream_id and epoch; scored only. The trace-window members are refused on it.",
     "occurrence-revocation": "identity:occurrence_revocation: authored by the revoker, or counted over a user self's roster at the head refs names.",
     "self-roster-refs": "The refs of a self-roster row (CC 3.3.6.4): the head it stands on, required; a closed map.",
-    "eviction-refs": "The refs of an eviction (CC 2.6.1.7, CC 3.3.6.4): the head, and the proof of its signers, both required; a closed map.",
+    "eviction-refs": "The refs of an eviction (CC 2.6.1.7, CC 3.3.6.4): the head, and the proof of its signers, both required; the evicted key's rows held good, at most 64 (CC 4.4.3.30); a closed map.",
+    "trace-complete": "trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head, and no refs where the agent has no owner. The members whose types the text does not state are not named here.",
+    "trace-manifest": "trace_manifest:v1 (CC 3.1.5): the oversize form of a trace, a payload schema and not a family.",
     "eviction-proof": "The proof an eviction carries (CC 2.6.1.7): the rows that resolve its voices; a closed map.",
     "entity-revocation": "revocation:{entity_type}:{reason}: authored by the revoker; sub is the revoked entity.",
     "takedown-notice": "takedown_notice:{basis}: authored, or counted where an affiliation has one deciding seat (CC 4.4.3.12), with sub the claimant; or on a steward purge counted over the holders of the bundle in force, with no author and no claimant, sub the lineage's name and the bundle in refs.head. Every other notice names the content row in refs.target, and is placed where that content is placed.",
@@ -2192,7 +2233,7 @@ FAMILY_RULE_HEAD = {
     "geographic-constraint": "A geographic community's constraint (CC 3.2): its H3 cell, at any resolution of 0 to 15, equal to the one decoded from the cell.",
     "mls-key-package": "mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names, and a last-resort one carries RFC 9420's last_resort extension inside it. It names no row, but for a room key the head of its voice roster.",
     "mls-state": "The MLS group a room's roster version states, and a Commit states (CC 5.1): its generation and suite, a closed map.",
-    "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends under the also role cites.",
+    "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends and each vouch withdrawal it follows under the also role cites.",
     "mls-welcome": "mls:welcome (CC 5.1, CC 5.4.4): authored by the committer, whose row signature is the Welcome's sender authentication; type scores; sub is the one joiner. Placed at self with the joiner named. It names the one Commit it follows under the also role cites, and no head. Its message is the deterministic encoding of [enc, ct], enc exactly 1120 bytes.",
     "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.",
     "mesh-config-row": "mesh_config:{key} (CC 4.2.1, CC 3.1.9.2): the emergency form is one holder's relief, authored and bounded by valid_until; the durable form is counted over a strict majority of the holders of the bundle in force, with no author. Type scores, with no score; it names the bundle in force under refs.head.",

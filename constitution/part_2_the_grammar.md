@@ -917,6 +917,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 | — | `"head"` | payload:refs | `row-ref` | always | [3.3.6.4](part_3_the_namespace.md#3.3.6.4) [2.7.8](#2.7.8) | The last landed self-roster row the signers stood on. |
 | — | `"further_heads"` | payload:refs | `row-ref-set` | where the row merges tips | [3.3.6.4](part_3_the_namespace.md#3.3.6.4) [2.7.8](#2.7.8) [2.6.1.2](#2.6.1.2) | The other tips the row merges, as a roster version names them: a set. |
+| — | `"trusted_through"` | payload:refs | `row-ref-set` | where the eviction names rows held good | [4.4.3.30](part_4_composition_governance.md#4.4.3.30) [2.6.1.11](#2.6.1.11) [3.1.3.2](part_3_the_namespace.md#3.1.3.2) [2.6.1.2](#2.6.1.2) | The last rows of the evicted key held good: a set of at most 64. |
 | — | `"also"` | payload:refs | `eviction-proof` | always | [2.6.1.7](#2.6.1.7) [3.3.6.4](part_3_the_namespace.md#3.3.6.4) | The proof of the signers, which travels with the row. |
 | — | `"cites"` | payload:refs | `row-ref-set` | always | [2.6.1.7](#2.6.1.7) [2.6.1.2](#2.6.1.2) | Each voice's key record and, where that key is bound by an occurrence, the occurrence: a set. |
 
@@ -1355,6 +1356,19 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | — | `"refs"` | payload | `refs` | where the row follows an earlier row of its signer for the same stake | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.3](#2.6.1.3) | The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
+**A trace: the members this form names of a `trace:complete` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| — | `"trace"` | payload | `{ * tstr => any }` | iff the row carries no manifest | [3.1.5](part_3_the_namespace.md#3.1.5) [2.6.1.6](#2.6.1.6) | The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest. |
+| — | `"manifest"` | payload | `trace-manifest` | iff the row carries no trace | [3.1.5](part_3_the_namespace.md#3.1.5) | The oversize form, a trace_manifest:v1 object, where the trace exceeds the envelope cap. Exactly one of trace and manifest. |
+| — | `"run_kind"` | payload | `"production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock"` | always | [3.1.5](part_3_the_namespace.md#3.1.5) | The run the trace is of, closed. A mock trace is refused at federation-tier admission, trace_run_kind_mock. |
+| — | `"refs"` | payload | `refs` | where the agent has an owner | [3.1.5](part_3_the_namespace.md#3.1.5) [2.4.1.1](#2.4.1.1) [2.6.1.3](#2.6.1.3) | The agent's owner-binding it signs under, under head; a trace of an agent with no owner names none. |
+| — | `"schema"` | payload | `"trace_manifest:v1"` | always | [3.1.5](part_3_the_namespace.md#3.1.5) | The pinned literal. |
+| — | `"content_hash"` | payload | `tstr .regexp "sha256:[0-9a-f]{64}"` | always | [3.1.5](part_3_the_namespace.md#3.1.5) [2.6.3](#2.6.3) | The SHA-256 of the referenced trace, sha256:-prefixed, in hex. |
+| — | `"byte_len"` | payload | `uint .ge 1` | always | [3.1.5](part_3_the_namespace.md#3.1.5) | The canonical byte length of the referenced trace, a positive integer. |
+| — | `"component_count"` | payload | `uint` | always | [3.1.5](part_3_the_namespace.md#3.1.5) | The components in the referenced trace, an integer of at least 0. |
+
 **A leaf vouch: the payload of an `mls:leaf_vouch` row**
 
 | Logical name | CBOR member | Placement | Type | Required when | CC | Note |
@@ -1379,6 +1393,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | mls:key_package:v1; the row's type is scores. |
 | — | `"message"` | payload | `bstr` | always | [5.1](part_5_transport_substrate.md#5.1) [2.6.1.10](#2.6.1.10) | The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind. A last-resort KeyPackage carries RFC 9420's own last_resort extension inside it. |
 | — | `"suite"` | payload | `77 / 61517` | always | [5.1](part_5_transport_substrate.md#5.1) | The MLS ciphersuite of the KeyPackage, as an unsigned integer: 77 (0x004D) or 61517 (0xF04D), and no other value. It equals the suite inside message. |
+| — | `"last_resort"` | payload | `true` | iff the KeyPackage inside message carries the last_resort extension | [5.1](part_5_transport_substrate.md#5.1) | The KeyPackage is a last-resort one: not spent by use, and served while no other KeyPackage of that device is unspent. A member's door checks it agrees with the extension inside message. |
 | — | `"kem_xwing_pubkey"` | payload | `bstr .size 1216` | on a joiner's row outside a private room | [5.1](part_5_transport_substrate.md#5.1) [5.4.4](part_5_transport_substrate.md#5.4.4) | The device's static X-Wing public key, from its own seed. The Welcome that spends this KeyPackage is sealed to it. |
 | `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [5.1](part_5_transport_substrate.md#5.1) | Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
@@ -1399,7 +1414,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [5.1](part_5_transport_substrate.md#5.1) | Where the row is placed: the room's scope. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
-| — | `"refs"` | payload | `refs` | always | [5.1](part_5_transport_substrate.md#5.1) [2.6.1.3](#2.6.1.3) [2.7.7](#2.7.7) | The roster version it realises, under head, the room's version for a call group too; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev, each of the same gen and call; each KeyPackage it spends, under the also role cites; and the newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs. |
+| — | `"refs"` | payload | `refs` | always | [5.1](part_5_transport_substrate.md#5.1) [2.6.1.3](#2.6.1.3) [2.7.7](#2.7.7) | The roster version it realises, under head, the room's version for a call group too; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev, each of the same gen and call; each KeyPackage it spends and each vouch withdrawal it follows, under the also role cites; and the newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **A Welcome: the payload of an `mls:welcome` row**

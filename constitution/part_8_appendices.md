@@ -2303,7 +2303,6 @@ Fold:
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
 | attest | self | selfAct | true (by_scope) | true (if_widens) | withdraw |
-| supersede | author | selfAct | true (by_scope_change) | true (if_widens) | supersede |
 
 Count: `none`
 
@@ -2322,7 +2321,6 @@ In time:
 |---|---|---|---|---|---|
 | attest | self | selfAct | true (by_scope) | true (if_widens) | withdraw |
 | withdraw | author, subject | selfAct | false | false | attest |
-| supersede | author | selfAct | true (by_scope_change) | true (if_widens) | supersede |
 
 Count: `none`
 
@@ -2395,7 +2393,6 @@ In time:
 |---|---|---|---|---|---|
 | attest | owner, self | selfAct | true (by_scope) | true (if_widens) | withdraw |
 | withdraw | author, subject | selfAct | false | false | attest |
-| supersede | author | selfAct | true (by_scope_change) | true (if_widens) | supersede |
 
 Count: `none`
 
@@ -2423,7 +2420,6 @@ In time:
 |---|---|---|---|---|---|
 | attest | self | selfAct | true (by_scope) | true (if_widens) | withdraw |
 | withdraw | author, subject | selfAct | false | false | attest |
-| supersede | author | selfAct | true (by_scope_change) | true (if_widens) | supersede |
 
 Count: `none`
 
@@ -2436,7 +2432,6 @@ In time:
 |---|---|---|---|---|---|
 | attest | owner, self (community_trust: owner; decay: self; deletion_complete: self; deletion_sla: self; partnership_accept: self; partnership_grant: self; replication: owner, self; scope: self; state: owner, self; stream: self) | selfAct | true (by_scope) | true (if_widens) | withdraw |
 | withdraw | author, subject | selfAct | false | false | attest |
-| supersede | author | selfAct | true (by_scope_change) | true (if_widens) | supersede |
 
 Count: `none`
 
@@ -3129,7 +3124,7 @@ Body: `author`, `dimension`, `message`, `mls`, `call`, `evidence_refs`, `cohort_
 
 Count: `none` (CC 5.1)
 
-Body: `author`, `dimension`, `message`, `suite`, `kem_xwing_pubkey`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `message`, `suite`, `last_resort`, `kem_xwing_pubkey`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`mls:leaf_vouch`** — Identity, thing
 

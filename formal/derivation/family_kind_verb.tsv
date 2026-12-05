@@ -42,16 +42,16 @@ conscience:entropy	accord-agent	Structure	THING	attest,withdraw,recant	H	conscie
 conscience:epistemic_humility	accord-agent	Structure	THING	attest,withdraw,recant	H	conscience verdict (the faculty, not a confidence score)	no	—
 conscience:optimization_veto	accord-agent	Structure	THING	attest,withdraw,recant	H	the veto is the machine refusing passage	no	—
 consent:community_trust	accord-agent	Rules	THING	attest,withdraw	H	standing grant: trace capture allowed	no	pre:Identity
-consent:decay:{stage}	accord-agent	Process	THING	attest,replace	H	a stage of the decay protocol	no	pre:Identity
+consent:decay:{stage}	accord-agent	Process	THING	attest	H	a stage of the decay protocol	no	pre:Identity
 consent:deletion_complete	accord-agent	Facts	ACCOUNT	attest	M	attests the past was evicted; affects provability (kind Facts about the record; maintains the Record relation)	yes	pre:Identity
-consent:deletion_sla:{days}	accord-agent	Rules	THING	attest,replace,withdraw	M	producer's commitment: a binding obligation	no	pre:Identity
+consent:deletion_sla:{days}	accord-agent	Rules	THING	attest,withdraw	M	producer's commitment: a binding obligation	no	pre:Identity
 consent:partnership_accept	accord-agent	Rules	THING	attest,withdraw	H	producer side of a grant	no	pre:Identity
 consent:partnership_grant	accord-agent	Rules	THING	attest,withdraw	H	subject side of a grant	no	pre:Identity
 consent:replication:{version}	accord-agent	Rules	THING	attest,replace,withdraw	H	directed replication grant	no	pre:Identity
 consent:scope:{kind}	accord-agent	Facts	ACCOUNT	attest	M	descriptive scope, which no fold reads and which confers nothing; the real scope arrives via state:granted	no	pre:Identity
-consent:state:{stance}	accord-agent	Rules	THING	attest,replace,withdraw	H	subject's stance on a Contribution: allowed or not	no	pre:Identity
-consent:stream:{kind}	accord-agent	Rules	THING	attest,replace,withdraw	M	pre-packaged bundle of grants	no	pre:Identity
-consent:{kind}	accord-agent	Rules	THING	attest,replace,withdraw	H	umbrella: subject consent authority	no	pre:Identity
+consent:state:{stance}	accord-agent	Rules	THING	attest,withdraw	H	subject's stance on a Contribution: allowed or not	no	pre:Identity
+consent:stream:{kind}	accord-agent	Rules	THING	attest,withdraw	M	pre-packaged bundle of grants	no	pre:Identity
+consent:{kind}	accord-agent	Rules	THING	attest,withdraw	H	umbrella: subject consent authority	no	pre:Identity
 content_class:{class}	node	Identity	THING	attest,withdraw	M	classifies content: what it is called	no	—
 view_consent:{class}	node	Facts	ACCOUNT	attest,withdraw	M	a viewer's own record that it chose to view an item behind the interstitial; binds nobody but the viewer	no	—
 content_rating:{scheme}:{rating}	node	Rules	THING	attest,replace,withdraw	M	scheme rating gates audiences; borderline Model (scheme)	no	—

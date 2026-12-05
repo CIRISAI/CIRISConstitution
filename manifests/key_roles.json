@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "46de350c7edfbc6375beac3588218965d716ba3700441e475757073a49c8be09",
-   "formal/derivation/signer_kind.tsv": "9fc23d0c104ad1d10bfcd6ff73a8a78ad1ed5ae871c019ce712e75451cd8f48a"
+   "manifests/transitions.json": "242c46736ec97d8ee0e1b039cfd6b8cd921579d6c400e302cb7bd6c588bdc433",
+   "formal/derivation/signer_kind.tsv": "02e0f9b8273d999ac85d4d2c33549dfa9fc10ffe7096300d7b0449b43b03d023"
   },
   "kinds": [
    "person",
@@ -63,8 +63,8 @@
    ]
   },
   "counts": {
-   "uses": 515,
-   "transitions": 474,
+   "uses": 512,
+   "transitions": 473,
    "open_uses": 0,
    "open_questions": 0
   },
@@ -2820,25 +2820,6 @@
    "at": "P3:388, P3:383"
   },
   {
-   "use": "consent:decay:{stage}#supersede:admitted>superseded",
-   "family": "consent:decay:{stage}",
-   "verb": "supersede",
-   "leaf": null,
-   "roles": [
-    "author"
-   ],
-   "kinds": [
-    "agent",
-    "node",
-    "person"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "consent_producer",
-   "cc_ref": "CC 3.1.5 (registry); CC 3.3.1 producer-side leaves",
-   "at": "P3:388, P3:383"
-  },
-  {
    "use": "consent:deletion_complete#attest:none>admitted",
    "family": "consent:deletion_complete",
    "verb": "attest",
@@ -2864,25 +2845,6 @@
    "leaf": null,
    "roles": [
     "self"
-   ],
-   "kinds": [
-    "agent",
-    "node",
-    "person"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "consent_producer",
-   "cc_ref": "CC 3.1.5 (registry); CC 3.3.1 producer-side leaves",
-   "at": "P3:386, P3:383"
-  },
-  {
-   "use": "consent:deletion_sla:{days}#supersede:admitted>superseded",
-   "family": "consent:deletion_sla:{days}",
-   "verb": "supersede",
-   "leaf": null,
-   "roles": [
-    "author"
    ],
    "kinds": [
     "agent",
@@ -3084,23 +3046,6 @@
    "at": "P3:1313, P3:2481"
   },
   {
-   "use": "consent:state:{stance}[expired]#supersede",
-   "family": "consent:state:{stance}",
-   "verb": "supersede",
-   "leaf": "expired",
-   "roles": [
-    "author"
-   ],
-   "kinds": [
-    "node"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "consent_expired",
-   "cc_ref": "CC 3.3.1; CC 3.4.3",
-   "at": "P3:1313, P3:2481"
-  },
-  {
    "use": "consent:state:{stance}[expired]#withdraw",
    "family": "consent:state:{stance}",
    "verb": "withdraw",
@@ -3126,24 +3071,6 @@
    "roles": [
     "owner",
     "self"
-   ],
-   "kinds": [
-    "agent",
-    "person"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "consent_subject",
-   "cc_ref": "CC 3.3.1 consent:state granted|revoked",
-   "at": "P3:1312"
-  },
-  {
-   "use": "consent:state:{stance}[granted]#supersede",
-   "family": "consent:state:{stance}",
-   "verb": "supersede",
-   "leaf": "granted",
-   "roles": [
-    "author"
    ],
    "kinds": [
     "agent",
@@ -3194,24 +3121,6 @@
    "at": "P3:1312"
   },
   {
-   "use": "consent:state:{stance}[revoked]#supersede",
-   "family": "consent:state:{stance}",
-   "verb": "supersede",
-   "leaf": "revoked",
-   "roles": [
-    "author"
-   ],
-   "kinds": [
-    "agent",
-    "person"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "consent_subject",
-   "cc_ref": "CC 3.3.1 consent:state granted|revoked",
-   "at": "P3:1312"
-  },
-  {
    "use": "consent:state:{stance}[revoked]#withdraw",
    "family": "consent:state:{stance}",
    "verb": "withdraw",
@@ -3237,24 +3146,6 @@
    "leaf": null,
    "roles": [
     "self"
-   ],
-   "kinds": [
-    "agent",
-    "person"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "consent_subject",
-   "cc_ref": "CC 3.1.5 (registry); CC 3.3.1 consent:state granted|revoked",
-   "at": "P3:385, P3:1312"
-  },
-  {
-   "use": "consent:stream:{kind}#supersede:admitted>superseded",
-   "family": "consent:stream:{kind}",
-   "verb": "supersede",
-   "leaf": null,
-   "roles": [
-    "author"
    ],
    "kinds": [
     "agent",
@@ -3293,25 +3184,6 @@
    "roles": [
     "owner",
     "self"
-   ],
-   "kinds": [
-    "agent",
-    "node",
-    "person"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "consent_producer",
-   "cc_ref": "CC 3.1.5 (registry); CC 3.3.1 producer-side leaves",
-   "at": "P3:383, P3:383"
-  },
-  {
-   "use": "consent:{kind}#supersede:admitted>superseded",
-   "family": "consent:{kind}",
-   "verb": "supersede",
-   "leaf": null,
-   "roles": [
-    "author"
    ],
    "kinds": [
     "agent",
@@ -5217,6 +5089,82 @@
   {
    "use": "holon:claim#withdraw:admitted>withdrawn",
    "family": "holon:claim",
+   "verb": "withdraw",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.11 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "holon:stake#attest:none>admitted",
+   "family": "holon:stake",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "registered"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.11 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "holon:stake#recant:admitted>recanted",
+   "family": "holon:stake",
+   "verb": "recant",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.11 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "holon:stake#supersede:admitted>superseded",
+   "family": "holon:stake",
+   "verb": "supersede",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.11 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "holon:stake#withdraw:admitted>withdrawn",
+   "family": "holon:stake",
    "verb": "withdraw",
    "leaf": null,
    "roles": [
@@ -9562,10 +9510,8 @@
    "consent:community_trust#attest:none>admitted",
    "consent:community_trust#withdraw:admitted>withdrawn",
    "consent:decay:{stage}#attest:none>admitted",
-   "consent:decay:{stage}#supersede:admitted>superseded",
    "consent:deletion_complete#attest:none>admitted",
    "consent:deletion_sla:{days}#attest:none>admitted",
-   "consent:deletion_sla:{days}#supersede:admitted>superseded",
    "consent:deletion_sla:{days}#withdraw:admitted>withdrawn",
    "consent:partnership_accept#attest:none>admitted",
    "consent:partnership_accept#withdraw:admitted>withdrawn",
@@ -9576,16 +9522,12 @@
    "consent:replication:{version}#withdraw:admitted>withdrawn",
    "consent:scope:{kind}#attest:none>admitted",
    "consent:state:{stance}[granted]#attest",
-   "consent:state:{stance}[granted]#supersede",
    "consent:state:{stance}[granted]#withdraw",
    "consent:state:{stance}[revoked]#attest",
-   "consent:state:{stance}[revoked]#supersede",
    "consent:state:{stance}[revoked]#withdraw",
    "consent:stream:{kind}#attest:none>admitted",
-   "consent:stream:{kind}#supersede:admitted>superseded",
    "consent:stream:{kind}#withdraw:admitted>withdrawn",
    "consent:{kind}#attest:none>admitted",
-   "consent:{kind}#supersede:admitted>superseded",
    "consent:{kind}#withdraw:admitted>withdrawn",
    "content_class:{class}#attest:none>admitted",
    "content_class:{class}#withdraw:admitted>withdrawn",
@@ -9663,6 +9605,10 @@
    "holon:claim#recant:admitted>recanted",
    "holon:claim#supersede:admitted>superseded",
    "holon:claim#withdraw:admitted>withdrawn",
+   "holon:stake#attest:none>admitted",
+   "holon:stake#recant:admitted>recanted",
+   "holon:stake#supersede:admitted>superseded",
+   "holon:stake#withdraw:admitted>withdrawn",
    "identity:canonical_binding:{canonical_hash}#attest:none>admitted",
    "identity:canonical_binding:{canonical_hash}#withdraw:admitted>withdrawn",
    "identity:occurrence[agent]#attest",
@@ -9971,10 +9917,8 @@
    "conscience:optimization_veto#recant:admitted>recanted",
    "conscience:optimization_veto#withdraw:admitted>withdrawn",
    "consent:decay:{stage}#attest:none>admitted",
-   "consent:decay:{stage}#supersede:admitted>superseded",
    "consent:deletion_complete#attest:none>admitted",
    "consent:deletion_sla:{days}#attest:none>admitted",
-   "consent:deletion_sla:{days}#supersede:admitted>superseded",
    "consent:deletion_sla:{days}#withdraw:admitted>withdrawn",
    "consent:partnership_accept#attest:none>admitted",
    "consent:partnership_accept#withdraw:admitted>withdrawn",
@@ -9982,16 +9926,12 @@
    "consent:partnership_grant#withdraw:admitted>withdrawn",
    "consent:scope:{kind}#attest:none>admitted",
    "consent:state:{stance}[granted]#attest",
-   "consent:state:{stance}[granted]#supersede",
    "consent:state:{stance}[granted]#withdraw",
    "consent:state:{stance}[revoked]#attest",
-   "consent:state:{stance}[revoked]#supersede",
    "consent:state:{stance}[revoked]#withdraw",
    "consent:stream:{kind}#attest:none>admitted",
-   "consent:stream:{kind}#supersede:admitted>superseded",
    "consent:stream:{kind}#withdraw:admitted>withdrawn",
    "consent:{kind}#attest:none>admitted",
-   "consent:{kind}#supersede:admitted>superseded",
    "consent:{kind}#withdraw:admitted>withdrawn",
    "content_class:{class}#attest:none>admitted",
    "content_class:{class}#withdraw:admitted>withdrawn",
@@ -10063,6 +10003,10 @@
    "holon:claim#recant:admitted>recanted",
    "holon:claim#supersede:admitted>superseded",
    "holon:claim#withdraw:admitted>withdrawn",
+   "holon:stake#attest:none>admitted",
+   "holon:stake#recant:admitted>recanted",
+   "holon:stake#supersede:admitted>superseded",
+   "holon:stake#withdraw:admitted>withdrawn",
    "identity:canonical_binding:{canonical_hash}#attest:none>admitted",
    "identity:canonical_binding:{canonical_hash}#withdraw:admitted>withdrawn",
    "identity:occurrence_revocation#attest:none>admitted",
@@ -10289,10 +10233,8 @@
    "config:{scope}#supersede:admitted>superseded",
    "config:{scope}#withdraw:admitted>withdrawn",
    "consent:decay:{stage}#attest:none>admitted",
-   "consent:decay:{stage}#supersede:admitted>superseded",
    "consent:deletion_complete#attest:none>admitted",
    "consent:deletion_sla:{days}#attest:none>admitted",
-   "consent:deletion_sla:{days}#supersede:admitted>superseded",
    "consent:deletion_sla:{days}#withdraw:admitted>withdrawn",
    "consent:partnership_accept#attest:none>admitted",
    "consent:partnership_accept#withdraw:admitted>withdrawn",
@@ -10300,10 +10242,8 @@
    "consent:replication:{version}#supersede:admitted>superseded",
    "consent:replication:{version}#withdraw:admitted>withdrawn",
    "consent:state:{stance}[expired]#attest",
-   "consent:state:{stance}[expired]#supersede",
    "consent:state:{stance}[expired]#withdraw",
    "consent:{kind}#attest:none>admitted",
-   "consent:{kind}#supersede:admitted>superseded",
    "consent:{kind}#withdraw:admitted>withdrawn",
    "contribution:{subject_kind}#attest:none>admitted",
    "corpus_health:n_eff_measurable#attest:none>admitted",
@@ -10329,6 +10269,10 @@
    "holon:claim#recant:admitted>recanted",
    "holon:claim#supersede:admitted>superseded",
    "holon:claim#withdraw:admitted>withdrawn",
+   "holon:stake#attest:none>admitted",
+   "holon:stake#recant:admitted>recanted",
+   "holon:stake#supersede:admitted>superseded",
+   "holon:stake#withdraw:admitted>withdrawn",
    "identity:occurrence[node]#attest",
    "identity:occurrence[node]#supersede",
    "identity:occurrence[node]#withdraw",

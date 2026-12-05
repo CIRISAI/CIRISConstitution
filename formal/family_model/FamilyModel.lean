@@ -272,13 +272,13 @@ def f42 : FamilyRow :=
   ⟨"consent:community_trust", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit42 : fits f42 = true := by decide
 def f43 : FamilyRow :=
-  ⟨"consent:decay:{stage}", ⟨.process, [.attest, .replace], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"consent:decay:{stage}", ⟨.process, [.attest], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit43 : fits f43 = true := by decide
 def f44 : FamilyRow :=
   ⟨"consent:deletion_complete", ⟨.facts, [.attest], some ⟨.pre, some .identity⟩⟩, ⟨true, .legalHold, .byteEqual⟩⟩
 theorem fit44 : fits f44 = true := by decide
 def f45 : FamilyRow :=
-  ⟨"consent:deletion_sla:{days}", ⟨.rules, [.attest, .replace, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"consent:deletion_sla:{days}", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit45 : fits f45 = true := by decide
 def f46 : FamilyRow :=
   ⟨"consent:partnership_accept", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
@@ -293,13 +293,13 @@ def f49 : FamilyRow :=
   ⟨"consent:scope:{kind}", ⟨.facts, [.attest], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit49 : fits f49 = true := by decide
 def f50 : FamilyRow :=
-  ⟨"consent:state:{stance}", ⟨.rules, [.attest, .replace, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"consent:state:{stance}", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit50 : fits f50 = true := by decide
 def f51 : FamilyRow :=
-  ⟨"consent:stream:{kind}", ⟨.rules, [.attest, .replace, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"consent:stream:{kind}", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit51 : fits f51 = true := by decide
 def f52 : FamilyRow :=
-  ⟨"consent:{kind}", ⟨.rules, [.attest, .replace, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"consent:{kind}", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit52 : fits f52 = true := by decide
 def f53 : FamilyRow :=
   ⟨"content_class:{class}", ⟨.identity, [.attest, .withdraw], none⟩, ⟨false, .dsar, .none⟩⟩

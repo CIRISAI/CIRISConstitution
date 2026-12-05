@@ -1356,14 +1356,13 @@ fold_party(P, now):
   // Third, latest-wins among the grants that remain, only between two grants one of which
   // is in the other's causal past; concurrent grants both count and their scopes unite
   grants = P.where(dimension == "consent:state:granted").where(NOT withdrawn(g)).where(NOT revoked(g))
-            .where(NOT superseded by a later grant in its supersedes chain)
             .where(NOT in the causal past of another grant of grants)
 
   live = grants.where(NOT (∃ row "consent:state:expired" with consent_supersedes == g.id OR
       g.valid_until passed without renewal))
   return:
     revoked if grants is empty AND R IS NOT NULL
-    expired if live is empty                  // only expired or superseded rows remain
+    expired if live is empty                  // only expired rows remain
     granted otherwise, over the union of the scopes of live
 ```
 

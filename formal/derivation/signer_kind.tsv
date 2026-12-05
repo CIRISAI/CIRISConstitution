@@ -139,11 +139,9 @@ conscience:optimization_veto	recant	admitted	recanted	*	any-of(agent,person)	act
 consent:community_trust	attest	none	admitted	*	person	consent_trust	CC 3.1.5 (registry); CC 3.3.1 consent:community_trust	P3:393, P3:1322	
 consent:community_trust	withdraw	admitted	withdrawn	*	person	consent_trust	CC 3.1.5 (registry); CC 3.3.1 consent:community_trust	P3:393, P3:1322	
 consent:decay:{stage}	attest	none	admitted	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:388, P3:383	
-consent:decay:{stage}	supersede	admitted	superseded	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:388, P3:383	
 consent:deletion_complete	attest	none	admitted	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:387, P3:383	
 consent:deletion_sla:{days}	attest	none	admitted	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:386, P3:383	
 consent:deletion_sla:{days}	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:386, P3:383	
-consent:deletion_sla:{days}	supersede	admitted	superseded	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:386, P3:383	
 consent:partnership_accept	attest	none	admitted	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:390, P3:383	
 consent:partnership_accept	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:390, P3:383	
 consent:partnership_grant	attest	none	admitted	*	any-of(agent,person)	consent_subject	CC 3.1.5 (registry); CC 3.3.1 consent:state granted|revoked	P3:389, P3:1312	
@@ -154,13 +152,10 @@ consent:replication:{version}	supersede	admitted	superseded	*	any-of(node,person
 consent:scope:{kind}	attest	none	admitted	*	any-of(agent,person)	consent_subject	CC 3.1.5 (registry); CC 3.3.1 consent:state granted|revoked	P3:391, P3:1312	
 consent:state:{stance}	attest	none	admitted	*	by-leaf	consent_subject	CC 3.1.5 (registry); CC 3.3.1 consent:state granted|revoked	P3:384, P3:1312	
 consent:state:{stance}	withdraw	admitted	withdrawn	*	by-leaf	consent_subject	CC 3.1.5 (registry); CC 3.3.1 consent:state granted|revoked	P3:384, P3:1312	
-consent:state:{stance}	supersede	admitted	superseded	*	by-leaf	consent_subject	CC 3.1.5 (registry); CC 3.3.1 consent:state granted|revoked	P3:384, P3:1312	
 consent:stream:{kind}	attest	none	admitted	*	any-of(agent,person)	consent_subject	CC 3.1.5 (registry); CC 3.3.1 consent:state granted|revoked	P3:385, P3:1312	
 consent:stream:{kind}	withdraw	admitted	withdrawn	*	any-of(agent,person)	consent_subject	CC 3.1.5 (registry); CC 3.3.1 consent:state granted|revoked	P3:385, P3:1312	
-consent:stream:{kind}	supersede	admitted	superseded	*	any-of(agent,person)	consent_subject	CC 3.1.5 (registry); CC 3.3.1 consent:state granted|revoked	P3:385, P3:1312	
 consent:{kind}	attest	none	admitted	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:383, P3:383	
 consent:{kind}	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:383, P3:383	
-consent:{kind}	supersede	admitted	superseded	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:383, P3:383	
 content_class:{class}	attest	none	admitted	*	any-of(agent,person)	actor_content	CC 3.1.9.2 (registry); CC 3.4.7.3 Clause C, Clause E	P3:650, P3:2585, P3:2613	
 content_class:{class}	withdraw	admitted	withdrawn	*	any-of(agent,person)	actor_content	CC 3.1.9.2 (registry); CC 3.4.7.3 Clause C, Clause E	P3:650, P3:2585, P3:2613	
 view_consent:{class}	attest	none	admitted	*	any-of(agent,person)	actor_content	CC 3.1.9.2 (registry); CC 4.5.13 the viewer signs its own row, never a node key	P3:776, P4:2131	
