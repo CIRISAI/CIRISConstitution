@@ -961,7 +961,7 @@ p3	178	3.1.3	family	signer	signer_rule	key_grant	is	states		key_grant is sealer-
 p3	184	3.1.3	family	delegation	projection	self	is	states	4.4.3.19	self:delegates_to labels claim no job; a reader treats a row carrying one as unlabeled and infers nothing from it.	table
 p3	184	3.1.3	family	reserved_prefix	none	self	is	states		The self:delegates_to labels are registered only so stored rows resolve; no new leaf is ever added beneath them.	table
 p3	184	3.1.3	family	signer	signer_rule	self	is	states		self:delegates_to appears on an owner's own delegates_to row, which confers nothing, or on an affiliation's counted appointment of an officer, which confers the seat.	table
-p3	187	3.1.3	family	delegation	none	trust	is	states	3.1.1	A delegation that claims a job rides trust:{job}; a scope-carrying grant is trust:confers:v1.	
+p3	187	3.1.3	family	delegation	none	trust	is	states	3.1.1	A grant by a root rides trust:{job}; a root's grant of a scope is trust:confers:v1.	
 p3	187	3.1.3	family	reserved_prefix	none	self	is	states	3.1.1	The self: stem is closed to the two retired labels; any other self: dimension is refused namespace_family_unregistered, never admitted as open vocabulary.	
 p3	193	3.1.3	family	standing	none	lineage_witness	is	states	3.1.3.2	The family lineage_witness:{stage} is retired and a row under its stem is refused namespace_family_unregistered; naming a Transparency Service in a charter asks no consent and confers nothing.	table
 p3	199	3.1.3	family	row_shape	body	census	is	states	6.1.9	census:share is an addressed row whose for_key_id names a serve seat, carrying period, return_token, share_index 0 or 1, expires_at the period's end, opaque body.	table

@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "0a17f6fa9d890d61c176fb22942c0aa84bf9622ef6776208c9bb66bd3d77acdc",
+  "registry_sha256": "400b2d43432701e83367f4e91f0edd98ca6988a75e9933c42ec6f631a8547e4f",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -84817,7 +84817,7 @@
      "leaf=charter": "CC 3.1.1"
     },
     "words": {
-     "leaf=confers": "A delegation that claims a job rides `trust:{job}` ([CC 3.1.1](part_3_the_namespace.md#3.1.1)): a scope-carrying grant is `trust:confers:v1`.",
+     "leaf=confers": "A grant by a root rides `trust:{job}`, and a root's grant of a scope is `trust:confers:v1`.",
      "leaf=accepts": "`trust:accepts:v1` (owner→root acceptance, a person's row that every node and agent they own reads",
      "leaf=charter": "A root's charter is the `charter` member of its bundle, and no row is a charter."
     },
