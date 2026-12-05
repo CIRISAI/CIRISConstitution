@@ -28,6 +28,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 - A device ends its vouch for one room by a `withdraws` row, and a Commit with that withdrawal in its past does not carry the leaf (5.1).
 - A joiner reads the Commit its Welcome cites against the Welcome's tree (5.1).
 - An agent its owner has stopped stays stopped until that owner clears the stop (7.5.5).
+- A second signature suite, `id-MLDSA65-Ed25519-SLHDSA128s-SHA512` (COSE `-70101`), adds SLH-DSA-SHA2-128s of FIPS 205 as a third half: 11229-byte signature, 2016-byte key. It is in force only where a charter's `suites` names it (2.6.1.7, 2.6.1.13).
 - A Welcome makes the Commit it cites a start for its reader only where the reader is a joiner, asked to enter, or has acknowledged that Commit; a start takes the place of no Commit it names (5.1).
 - A device that takes a start places a KeyPackage row naming the Commit it joined at, under `refs.also.cites` (5.1, 2.6.1.4).
 - A seated device whose leaf is out asks to be added again by withdrawing its earlier vouch, and the committer names that withdrawal (5.1).
