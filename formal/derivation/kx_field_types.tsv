@@ -4,8 +4,8 @@
 # construction and needs no row. Types: signed_instant | digest | key | set | value.
 # is_signer: yes for a member that holds the row's own signer; self for a member every row grouped by which is one self's
 # (its occurrences). An ordering within one value of such a member ranks one voice's own rows.
-cut	digest	the digest of a cut statement; read by equality only
 member	type	note	is_signer
+cut	digest	the digest of a cut statement; read by equality only
 C	value
 I_inc	value
 I_int	value
