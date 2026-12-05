@@ -3447,25 +3447,25 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 18.2.  Informative References
 
    [CC]       CIRIS L3C, "CIRIS Constitution, pre-release tag
-              v1.0-rc23-pre12", November 2026,
+              v1.0-rc23-pre13", December 2026,
               <https://github.com/CIRISAI/CIRISConstitution/tree/
-              v1.0-rc23-pre12>.  The tag v1.0-rc23-pre12, a pre-release
+              v1.0-rc23-pre13>.  The tag v1.0-rc23-pre13, a pre-release
               of 1.0-rc23, is commit
-              8bf8e0d98156bb157e80cc65fa1bc1e3ecbc95a6.  The paragraphs
-              of Section 3.1.5 headed 'A trace names its context set by
-              digest', 'A trace names its owner', 'A trace has one
-              signature' and 'Every trace names whom it served,
-              blinded', and Section 3.1.8.1, are cited from branch rc23
-              at commit e6d3bb6f, which is not tagged and is later than
-              that tag. To be re-pointed at the first tag that contains
-              them.
+              835509a21d1fed916596778384b462461477e51a.  It contains the
+              paragraphs of Section 3.1.5 headed 'A trace names its
+              context set by digest', 'A trace names its owner', 'A
+              trace has one signature' and 'Every trace names whom it
+              served, blinded', and Section 3.1.8.1, which this document
+              cites.
 
    [CIRISAGENT]
               CIRIS L3C, "CIRISAgent", n.d.,
               <https://github.com/CIRISAI/CIRISAgent>.
 
-
-
+   [CRC-V1E]  CIRIS L3C, "crc-v1e: the scoring projection for agent 3.0,
+              trace schema version 4 (release/calibration/crc-v1e/
+              README.md), RATCHET commit 56c3b39", December 2026,
+              <https://github.com/CIRISAI/RATCHET/blob/56c3b39/release/
 
 
 
@@ -3474,10 +3474,6 @@ Moore                      Expires 7 June 2027                 [Page 62]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
-   [CRC-V1E]  CIRIS L3C, "crc-v1e: the scoring projection for agent 3.0,
-              trace schema version 4 (release/calibration/crc-v1e/
-              README.md), RATCHET commit 56c3b39", December 2026,
-              <https://github.com/CIRISAI/RATCHET/blob/56c3b39/release/
               calibration/crc-v1e/README.md>.  Sections 1, 5, 7 and 8
               state what the members of trace format 4.0.0 mean.  The
               file is marked specification only; it ships no calibration
@@ -3522,6 +3518,10 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    [I-D.birkholz-vcon-ai-agent-extension]
               Birkholz, H., Petrie, D., McCarthy-Howe, T., Rosenberg,
               J., and O. Steele, "An AI Agent Extension for Virtualized
+              Conversations (vCon)", Work in Progress, Internet-Draft,
+              draft-birkholz-vcon-ai-agent-extension-00, 2 November
+              2026, <https://datatracker.ietf.org/doc/html/draft-
+              birkholz-vcon-ai-agent-extension-00>.
 
 
 
@@ -3529,11 +3529,6 @@ Moore                      Expires 7 June 2027                 [Page 63]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
-
-              Conversations (vCon)", Work in Progress, Internet-Draft,
-              draft-birkholz-vcon-ai-agent-extension-00, 2 November
-              2026, <https://datatracker.ietf.org/doc/html/draft-
-              birkholz-vcon-ai-agent-extension-00>.
 
    [I-D.birkholz-verifiable-agent-conversations]
               Birkholz, H., Heldt, T., and O. Steele, "Verifiable Agent
@@ -3572,20 +3567,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               <https://datatracker.ietf.org/doc/html/draft-kuehlewind-
               audit-architecture-01>.
 
-
-
-
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 64]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
    [I-D.laurie-scitt-tmif-profile]
               Laurie, B., Mathur, A., Santoro, T., Anthonysamy, P., and
               S. de. Haas, "A SCITT Profile for Falsifiable System
@@ -3597,6 +3578,14 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    [I-D.mih-scitt-agent-action-capsule]
               Mih, S., "An Agent Action Capsule Profile for SCITT", Work
               in Progress, Internet-Draft, draft-mih-scitt-agent-action-
+
+
+
+Moore                      Expires 7 June 2027                 [Page 64]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
               capsule-06, 25 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-mih-scitt-
               agent-action-capsule-06>.
@@ -3634,14 +3623,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               DOI 10.17487/RFC6973, July 2013,
               <https://www.rfc-editor.org/rfc/rfc6973>.
 
-
-
-
-Moore                      Expires 7 June 2027                 [Page 65]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
    [RFC7942]  Sheffer, Y. and A. Farrel, "Improving Awareness of Running
               Code: The Implementation Status Section", BCP 205,
               RFC 7942, DOI 10.17487/RFC7942, July 2016,
@@ -3651,6 +3632,15 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               "Handling Long Lines in Content of Internet-Drafts and
               RFCs", RFC 8792, DOI 10.17487/RFC8792, June 2020,
               <https://www.rfc-editor.org/rfc/rfc8792>.
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 65]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    [RFC8949]  Bormann, C. and P. Hoffman, "Concise Binary Object
               Representation (CBOR)", STD 94, RFC 8949,
@@ -3690,6 +3680,16 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               design, commit 84c9c8046", December 2026,
               <https://github.com/CIRISAI/CIRISAgent/blob/84c9c80/ciris_
               adapters/ciris_accord_metrics/schemas/
+              trace_format_v4_0_0.json>.  A development branch, not a
+              release: the development branch of CIRISAgent 3.0; it
+              numbers itself 2.25.0 and no 2.25 is to be released. To be
+              re-pointed at the CIRISAgent 3.0 release tag when that tag
+              exists; no such tag exists yet.
+
+
+
+
+
 
 
 
@@ -3697,12 +3697,6 @@ Moore                      Expires 7 June 2027                 [Page 66]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
-
-              trace_format_v4_0_0.json>.  A development branch, not a
-              release: the development branch of CIRISAgent 3.0; it
-              numbers itself 2.25.0 and no 2.25 is to be released. To be
-              re-pointed at the CIRISAgent 3.0 release tag when that tag
-              exists; no such tag exists yet.
 
 Appendix A.  Divergences Between the Sources
 
@@ -3747,18 +3741,18 @@ Appendix A.  Divergences Between the Sources
       until the store accepts the event type.  Status: contract
       corrected and JSON Schema regenerated from the code in v2.23.0.
 
+   Components per trace:  Specified: at most 6 components and five
+      component types in the JSON Schema.  Shipped: 16 components in the
+      example; seven component types in the core pipeline, twelve with
+      the credit and deferral types.  Status: contract corrected and
+      JSON Schema regenerated from the code in v2.23.0.
+
 
 
 Moore                      Expires 7 June 2027                 [Page 67]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
-
-   Components per trace:  Specified: at most 6 components and five
-      component types in the JSON Schema.  Shipped: 16 components in the
-      example; seven component types in the core pipeline, twelve with
-      the credit and deferral types.  Status: contract corrected and
-      JSON Schema regenerated from the code in v2.23.0.
 
    Component type unknown:  Specified: listed in the contract.  Shipped:
       no event maps to it.  Status: contract corrected to the code in
@@ -3803,6 +3797,12 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       served_model.  Status: contract corrected to the code in v2.23.0
       (Section 0).
 
+   Parent link:  Specified: required from 2.7.9, no transition window.
+
+
+
+
+
 
 
 Moore                      Expires 7 June 2027                 [Page 68]
@@ -3810,7 +3810,6 @@ Moore                      Expires 7 June 2027                 [Page 68]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
-   Parent link:  Specified: required from 2.7.9, no transition window.
       Shipped: omitted when the issuing step is unknown.  Status:
       contract corrected to the code in v2.23.0 (Section 0).  At
       v2.24.4-stable only parent_event_type is omitted;
@@ -3855,6 +3854,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    of the release to look at.
 
    Conscience members:  Contract: Section 5 lists the four earlier
+
 
 
 
@@ -4468,11 +4468,11 @@ Changes since draft-moore-scitt-ciris-trace-00
    publication.
 
    *  Section 1.1, Section 8.1 and the requester members of Section 5.9
-      cite the Constitution's Section 3.1.5, from an untagged commit
-      later than the cited tag (see the [CC] reference).  The 4.0.0
-      sources are re-pointed to commit 84c9c8046 (schema file
-      unchanged), and Section 5.5 records that evaluation_time_ms is
-      written from commit f89ab50c4.
+      cite the Constitution's Section 3.1.5 at the cited tag (see the
+      [CC] reference).  The 4.0.0 sources are re-pointed to commit
+      84c9c8046 (schema file unchanged), and Section 5.5 records that
+      evaluation_time_ms is written from commit f89ab50c4.
+
 
 
 
@@ -4520,7 +4520,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-
       context-01.
 
-   *  [CC] is pinned at the tag v1.0-rc23-pre12, a pre-release of
+   *  [CC] is pinned at the tag v1.0-rc23-pre13, a pre-release of
       1.0-rc23.
 
    *  Withdrawal and erasure follow Section 2.4.1.1 of [CC].  A new row
