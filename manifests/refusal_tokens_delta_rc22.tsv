@@ -223,137 +223,138 @@ position_moved	leaf_vouch_not_by_member	refusal	231	239	5.1
 position_moved	leaf_vouch_other_leaf	refusal	232	240	5.1
 position_moved	leaf_vouch_other_room	refusal	233	241	5.1
 position_moved	leaf_vouch_presentation_invalid	refusal	234	242	5.1
-position_moved	lease_ended	detail	235	243	2.7.11
-position_moved	legal_hold_lifted	hard_case	236	244	3.1.9.4
-position_moved	legal_hold_violation_attempt	hard_case	237	245	3.1.9.4
-position_moved	licence_class_not_trusted	report	238	246	4.4.3.34
-position_moved	licence_issuer_not_trusted	report	239	247	4.4.3.34
-added	licensure_authority_locked	concludes_nothing		248	2.4.1.3
-position_moved	licensure_delegator_not_authority	concludes_nothing	240	249	2.4.1.3
-position_moved	lifts_on_own_end	refusal	241	250	2.4.1.1
-position_moved	lineage_head_lags_roster	report	242	251	3.2
-position_moved	membership_acceptance_mismatch	concludes_nothing	243	252	3.1.3.2
-position_moved	membership_acceptance_unresolved	hold	244	253	3.1.3.2
-position_moved	membership_binding_ack_unresolved	hold	245	254	4.5.5
-position_moved	membership_declined	concludes_nothing	246	255	3.1.3.2
-position_moved	membership_founding_member_unsigned	concludes_nothing	247	256	4.5.4
-position_moved	membership_not_a_community	refusal	248	257	3.1.3.2
-position_moved	membership_private_refused	refusal	249	258	3.1.3.2
-position_moved	membership_proposal_expired	concludes_nothing	250	259	3.1.3.2
-position_moved	membership_proposal_unresolved	hold	251	260	3.1.3.2
-position_moved	membership_reply_conflict	concludes_nothing	253	261	3.1.3.2
-added	membership_room_key_ended	concludes_nothing		262	3.1.3.2
-position_moved	membership_supersede_cannot_add	concludes_nothing	254	263	3.1.3.2
-position_moved	minor_appointment_void	concludes_nothing	255	264	3.2
-position_moved	missing_encryption_pubkeys	detail	256	265	3.4.4
-position_moved	missing_version_segment	refusal	257	266	3.1.7
-added	mls_welcome_unopened	concludes_nothing		267	5.4.4
-position_moved	namespace_dimension_case_malformed	refusal	258	268	3.1.7
-position_moved	namespace_family_unregistered	refusal	259	269	3.1.7
-position_moved	namespace_private_use_not_federatable	refusal	260	270	3.1.7
-position_moved	namespace_vocab_value_unregistered	refusal	261	271	3.1.7
-added	no_file_row	refusal		272	3.1.3.3
-position_moved	no_row	detail	262	273	2.7.11
-added	not_implemented	detail		274	2.6.1.13
-added	not_in_force	detail		275	2.6.1.13
-position_moved	novel_context	hard_case	263	276	3.1.9.4
-position_moved	occurrence_mixes_person_and_machine	concludes_nothing	264	277	3.3.6
-position_moved	onion_hop_ml_kem_768_reuse	refusal	265	278	3.3.6.2
-position_moved	onion_hop_x25519_reuse	refusal	266	279	3.3.6.2
-position_moved	onion_tier_unavailable_floor	report	267	280	5.4.6
-position_moved	onion_tier_unavailable_liveness	report	268	281	5.4.6
-added	own_receipt_pending	hold		282	3.1.3.3
-position_moved	owner_binding_not_an_affiliation	refusal	269	283	3.2
-position_moved	owner_binding_other_key	concludes_nothing	270	284	3.1.2.1
-position_moved	person_count_binding_missing	hold	271	285	3.1.3.2
-position_moved	pipeline_grant_out_of_role	refusal	272	286	4.2.1
-position_moved	profile_contested	refusal	273	287	2.7.11
-position_moved	profile_digest_mismatch	refusal	274	288	2.7.11
-position_moved	profile_unanchored	report	275	289	2.7.11
-position_moved	purge_not_settled	refusal	276	290	4.5.3
-position_moved	purge_retraction_inadmissible	refusal	277	291	4.5.3
-position_moved	purge_selection_count_mismatch	refusal	278	292	3.3.2
-position_moved	purge_selection_digest_mismatch	concludes_nothing	279	293	2.4.1.1
-position_moved	purge_tombstoned	refusal	280	294	4.5.3
-position_moved	purge_unauthorised	hold	281	295	2.4.1.1
-added	receipt_no_instant	refusal		296	2.6.1.11
-position_moved	receipt_quorum_mismatch	detail	282	297	2.6.1.11
-added	recovery_behind_head	concludes_nothing		298	2.6.1.11
-position_moved	recovery_changes_other_seat	detail	283	299	2.6.1.11
-position_moved	recovery_commitment_is_holder_key	detail	284	300	2.6.1.11
-position_moved	recovery_commitment_mismatch	refusal	285	301	2.6.1.11
-position_moved	recovery_commitment_shared	detail	286	302	2.6.1.11
-position_moved	recovery_commitment_spent	refusal	287	303	2.6.1.11
-position_moved	recovery_commitments_not_holders	detail	288	304	2.6.1.11
-position_moved	recovery_key_is_signing_key	detail	289	305	2.6.1.11
-position_moved	recovery_reuses_signing_key	detail	290	306	2.6.1.11
-position_moved	reserved_family_unseated	refusal	291	307	3.4.7
-position_moved	resignation_not_a_member_at_head	refusal	292	308	3.3.4
-position_moved	resignation_not_by_member	refusal	293	309	3.3.4
-position_moved	resolution_time	hard_case	294	310	3.1.9.4
-position_moved	room_binding_ml_kem_768_reuse	refusal	295	311	3.3.6.1
-position_moved	room_binding_x25519_reuse	refusal	296	312	3.3.6.1
-position_moved	room_key_binding_outside_room	refusal	297	313	3.1.3.2
-position_moved	room_key_occurrence_outside_room	refusal	298	314	3.1.3.2
-position_moved	room_key_other_room	refusal	299	315	3.1.3.2
-added	room_row_owner_binding_malformed	refusal		316	3.1.3.2
-position_moved	room_row_signer_not_room_key	refusal	300	317	3.1.3.2
-added	room_row_voice_head_malformed	refusal		318	3.1.3.2
-position_moved	rotation_after_revocation	detail	301	319	2.6.1.7
-position_moved	row_author_not_iss	detail	302	320	2.6.1.11
-position_moved	row_invalid	detail	303	321	2.6.1.11
-position_moved	row_signer	detail	304	322	2.6.1.11
-position_moved	scope_missing_infra	detail	305	323	2.6.1.11
-position_moved	score_outside_declared_polarity	refusal	306	324	3.1.5.4
-position_moved	seal_open_failed	refusal	307	325	5.3.3.10
-position_moved	seal_phase_before_promotion	refusal	308	326	5.3.3.10
-position_moved	seal_stale_phase	refusal	309	327	5.3.3.10
-position_moved	seal_unknown_phase	refusal	310	328	5.3.3.10
-position_moved	seal_v1_refused	refusal	311	329	5.3.3.10
-position_moved	seat_dial_hints_missing	detail	312	330	2.6.1.11
-position_moved	seat_not_node	detail	313	331	2.6.1.11
-position_moved	seat_not_withdrawable_by_conferrer	concludes_nothing	314	332	4.5.4
-position_moved	seat_opted_out	report	316	334	3.3.6.2
-position_moved	seat_record_ended	detail	317	335	2.6.1.11
-position_moved	seat_without_hop_key	report	318	336	5.4.6
-added	sender_no_receipt	refusal		337	3.1.3.3
-added	sender_receipt_pending	hold		338	3.1.3.3
-position_moved	serve_seat_owner_unannounced	refusal	319	339	5.4.6
-position_moved	serve_transit_pair_rotation_before_rebind	concludes_nothing	320	340	5.3.4
-position_moved	session_claim_out_of_window	refusal	321	341	3.1.3.1
-position_moved	statement_invalid	refusal	322	342	2.6.1.11
-position_moved	statement_kid_not_iss	refusal	323	343	2.6.1.11
-position_moved	statement_no_role	refusal	324	344	2.6.1.11
-position_moved	statement_not_genesis_bundle	refusal	325	345	2.6.1.11
-position_moved	stream_accountable_pool_below_quorum	refusal	326	346	5.3.3.8
-position_moved	stream_head_after_seal	refusal	327	347	5.3.3.8
-position_moved	stream_head_epoch_regressed	refusal	328	348	5.3.3.8
-position_moved	stream_head_equivocation	refusal	329	349	5.3.3.8
-position_moved	stream_head_inconsistent	refusal	330	350	5.3.3.8
-position_moved	stream_head_interval_below_floor	refusal	331	351	5.3.3.8
-position_moved	stream_head_prev_not_last	refusal	332	352	5.3.3.8
-position_moved	stream_head_repeated	refusal	333	353	5.3.3.8
-position_moved	stream_head_room_mismatch	refusal	334	354	5.3.3.8
-position_moved	subject_outside_audience	concludes_nothing	335	355	2.1
-added	suite_refused	refusal		356	2.6.1.13
-position_moved	takedown_unauthorised	refusal	336	357	3.4.7
-position_moved	trace_field_shape_violation	refusal	337	358	3.1.5
-position_moved	trace_run_kind_mock	refusal	338	359	3.1.5
-position_moved	transparency_members_partial	detail	339	360	2.6.1.11
-position_moved	transport_rebind_without_holder_quorum	concludes_nothing	340	361	3.1.3
-position_moved	trust_accepts_classes_malformed	refusal	341	362	4.4.3.34
-position_moved	trust_accepts_depth_out_of_range	refusal	342	363	4.4.3.34
-position_moved	trust_root_head_stale	concludes_nothing	343	364	3.2
-position_moved	trust_root_head_unnamed	refusal	344	365	3.2
-position_moved	trust_root_head_unreceipted	concludes_nothing	345	366	3.2
-position_moved	trusted_through_too_many	refusal	346	367	3.1.3.2
-position_moved	unresolved_consent	hard_case	347	368	3.1.9.4
-added	unsolicited_blob	refusal		369	3.1.3.3
-position_moved	untrusted_service	detail	348	370	2.7.11
-position_moved	valid_until_not_after_asserted_at	refusal	349	371	2.6.1.7
-position_moved	version_prev_mismatch	detail	350	372	2.6.1.11
-position_moved	vote_variance	hard_case	351	373	3.1.9.4
-added	wait_row	hold		374	3.1.3.3
-position_moved	widening_binding_not_held	hold	352	375	3.1.3.2
-position_moved	write_author_has_no_wrap_target	refusal	353	376	5.2
+added	leaf_vouch_suite_retired	refusal		243	5.1
+position_moved	lease_ended	detail	235	244	2.7.11
+position_moved	legal_hold_lifted	hard_case	236	245	3.1.9.4
+position_moved	legal_hold_violation_attempt	hard_case	237	246	3.1.9.4
+position_moved	licence_class_not_trusted	report	238	247	4.4.3.34
+position_moved	licence_issuer_not_trusted	report	239	248	4.4.3.34
+added	licensure_authority_locked	concludes_nothing		249	2.4.1.3
+position_moved	licensure_delegator_not_authority	concludes_nothing	240	250	2.4.1.3
+position_moved	lifts_on_own_end	refusal	241	251	2.4.1.1
+position_moved	lineage_head_lags_roster	report	242	252	3.2
+position_moved	membership_acceptance_mismatch	concludes_nothing	243	253	3.1.3.2
+position_moved	membership_acceptance_unresolved	hold	244	254	3.1.3.2
+position_moved	membership_binding_ack_unresolved	hold	245	255	4.5.5
+position_moved	membership_declined	concludes_nothing	246	256	3.1.3.2
+position_moved	membership_founding_member_unsigned	concludes_nothing	247	257	4.5.4
+position_moved	membership_not_a_community	refusal	248	258	3.1.3.2
+position_moved	membership_private_refused	refusal	249	259	3.1.3.2
+position_moved	membership_proposal_expired	concludes_nothing	250	260	3.1.3.2
+position_moved	membership_proposal_unresolved	hold	251	261	3.1.3.2
+position_moved	membership_reply_conflict	concludes_nothing	253	262	3.1.3.2
+added	membership_room_key_ended	concludes_nothing		263	3.1.3.2
+position_moved	membership_supersede_cannot_add	concludes_nothing	254	264	3.1.3.2
+position_moved	minor_appointment_void	concludes_nothing	255	265	3.2
+position_moved	missing_encryption_pubkeys	detail	256	266	3.4.4
+position_moved	missing_version_segment	refusal	257	267	3.1.7
+added	mls_welcome_unopened	concludes_nothing		268	5.4.4
+position_moved	namespace_dimension_case_malformed	refusal	258	269	3.1.7
+position_moved	namespace_family_unregistered	refusal	259	270	3.1.7
+position_moved	namespace_private_use_not_federatable	refusal	260	271	3.1.7
+position_moved	namespace_vocab_value_unregistered	refusal	261	272	3.1.7
+added	no_file_row	refusal		273	3.1.3.3
+position_moved	no_row	detail	262	274	2.7.11
+added	not_implemented	detail		275	2.6.1.13
+added	not_in_force	detail		276	2.6.1.13
+position_moved	novel_context	hard_case	263	277	3.1.9.4
+position_moved	occurrence_mixes_person_and_machine	concludes_nothing	264	278	3.3.6
+position_moved	onion_hop_ml_kem_768_reuse	refusal	265	279	3.3.6.2
+position_moved	onion_hop_x25519_reuse	refusal	266	280	3.3.6.2
+position_moved	onion_tier_unavailable_floor	report	267	281	5.4.6
+position_moved	onion_tier_unavailable_liveness	report	268	282	5.4.6
+added	own_receipt_pending	hold		283	3.1.3.3
+position_moved	owner_binding_not_an_affiliation	refusal	269	284	3.2
+position_moved	owner_binding_other_key	concludes_nothing	270	285	3.1.2.1
+position_moved	person_count_binding_missing	hold	271	286	3.1.3.2
+position_moved	pipeline_grant_out_of_role	refusal	272	287	4.2.1
+position_moved	profile_contested	refusal	273	288	2.7.11
+position_moved	profile_digest_mismatch	refusal	274	289	2.7.11
+position_moved	profile_unanchored	report	275	290	2.7.11
+position_moved	purge_not_settled	refusal	276	291	4.5.3
+position_moved	purge_retraction_inadmissible	refusal	277	292	4.5.3
+position_moved	purge_selection_count_mismatch	refusal	278	293	3.3.2
+position_moved	purge_selection_digest_mismatch	concludes_nothing	279	294	2.4.1.1
+position_moved	purge_tombstoned	refusal	280	295	4.5.3
+position_moved	purge_unauthorised	hold	281	296	2.4.1.1
+added	receipt_no_instant	refusal		297	2.6.1.11
+position_moved	receipt_quorum_mismatch	detail	282	298	2.6.1.11
+added	recovery_behind_head	concludes_nothing		299	2.6.1.11
+position_moved	recovery_changes_other_seat	detail	283	300	2.6.1.11
+position_moved	recovery_commitment_is_holder_key	detail	284	301	2.6.1.11
+position_moved	recovery_commitment_mismatch	refusal	285	302	2.6.1.11
+position_moved	recovery_commitment_shared	detail	286	303	2.6.1.11
+position_moved	recovery_commitment_spent	refusal	287	304	2.6.1.11
+position_moved	recovery_commitments_not_holders	detail	288	305	2.6.1.11
+position_moved	recovery_key_is_signing_key	detail	289	306	2.6.1.11
+position_moved	recovery_reuses_signing_key	detail	290	307	2.6.1.11
+position_moved	reserved_family_unseated	refusal	291	308	3.4.7
+position_moved	resignation_not_a_member_at_head	refusal	292	309	3.3.4
+position_moved	resignation_not_by_member	refusal	293	310	3.3.4
+position_moved	resolution_time	hard_case	294	311	3.1.9.4
+position_moved	room_binding_ml_kem_768_reuse	refusal	295	312	3.3.6.1
+position_moved	room_binding_x25519_reuse	refusal	296	313	3.3.6.1
+position_moved	room_key_binding_outside_room	refusal	297	314	3.1.3.2
+position_moved	room_key_occurrence_outside_room	refusal	298	315	3.1.3.2
+position_moved	room_key_other_room	refusal	299	316	3.1.3.2
+added	room_row_owner_binding_malformed	refusal		317	3.1.3.2
+position_moved	room_row_signer_not_room_key	refusal	300	318	3.1.3.2
+added	room_row_voice_head_malformed	refusal		319	3.1.3.2
+position_moved	rotation_after_revocation	detail	301	320	2.6.1.7
+position_moved	row_author_not_iss	detail	302	321	2.6.1.11
+position_moved	row_invalid	detail	303	322	2.6.1.11
+position_moved	row_signer	detail	304	323	2.6.1.11
+position_moved	scope_missing_infra	detail	305	324	2.6.1.11
+position_moved	score_outside_declared_polarity	refusal	306	325	3.1.5.4
+position_moved	seal_open_failed	refusal	307	326	5.3.3.10
+position_moved	seal_phase_before_promotion	refusal	308	327	5.3.3.10
+position_moved	seal_stale_phase	refusal	309	328	5.3.3.10
+position_moved	seal_unknown_phase	refusal	310	329	5.3.3.10
+position_moved	seal_v1_refused	refusal	311	330	5.3.3.10
+position_moved	seat_dial_hints_missing	detail	312	331	2.6.1.11
+position_moved	seat_not_node	detail	313	332	2.6.1.11
+position_moved	seat_not_withdrawable_by_conferrer	concludes_nothing	314	333	4.5.4
+position_moved	seat_opted_out	report	316	335	3.3.6.2
+position_moved	seat_record_ended	detail	317	336	2.6.1.11
+position_moved	seat_without_hop_key	report	318	337	5.4.6
+added	sender_no_receipt	refusal		338	3.1.3.3
+added	sender_receipt_pending	hold		339	3.1.3.3
+position_moved	serve_seat_owner_unannounced	refusal	319	340	5.4.6
+position_moved	serve_transit_pair_rotation_before_rebind	concludes_nothing	320	341	5.3.4
+position_moved	session_claim_out_of_window	refusal	321	342	3.1.3.1
+position_moved	statement_invalid	refusal	322	343	2.6.1.11
+position_moved	statement_kid_not_iss	refusal	323	344	2.6.1.11
+position_moved	statement_no_role	refusal	324	345	2.6.1.11
+position_moved	statement_not_genesis_bundle	refusal	325	346	2.6.1.11
+position_moved	stream_accountable_pool_below_quorum	refusal	326	347	5.3.3.8
+position_moved	stream_head_after_seal	refusal	327	348	5.3.3.8
+position_moved	stream_head_epoch_regressed	refusal	328	349	5.3.3.8
+position_moved	stream_head_equivocation	refusal	329	350	5.3.3.8
+position_moved	stream_head_inconsistent	refusal	330	351	5.3.3.8
+position_moved	stream_head_interval_below_floor	refusal	331	352	5.3.3.8
+position_moved	stream_head_prev_not_last	refusal	332	353	5.3.3.8
+position_moved	stream_head_repeated	refusal	333	354	5.3.3.8
+position_moved	stream_head_room_mismatch	refusal	334	355	5.3.3.8
+position_moved	subject_outside_audience	concludes_nothing	335	356	2.1
+added	suite_refused	refusal		357	2.6.1.13
+position_moved	takedown_unauthorised	refusal	336	358	3.4.7
+position_moved	trace_field_shape_violation	refusal	337	359	3.1.5
+position_moved	trace_run_kind_mock	refusal	338	360	3.1.5
+position_moved	transparency_members_partial	detail	339	361	2.6.1.11
+position_moved	transport_rebind_without_holder_quorum	concludes_nothing	340	362	3.1.3
+position_moved	trust_accepts_classes_malformed	refusal	341	363	4.4.3.34
+position_moved	trust_accepts_depth_out_of_range	refusal	342	364	4.4.3.34
+position_moved	trust_root_head_stale	concludes_nothing	343	365	3.2
+position_moved	trust_root_head_unnamed	refusal	344	366	3.2
+position_moved	trust_root_head_unreceipted	concludes_nothing	345	367	3.2
+position_moved	trusted_through_too_many	refusal	346	368	3.1.3.2
+position_moved	unresolved_consent	hard_case	347	369	3.1.9.4
+added	unsolicited_blob	refusal		370	3.1.3.3
+position_moved	untrusted_service	detail	348	371	2.7.11
+position_moved	valid_until_not_after_asserted_at	refusal	349	372	2.6.1.7
+position_moved	version_prev_mismatch	detail	350	373	2.6.1.11
+position_moved	vote_variance	hard_case	351	374	3.1.9.4
+added	wait_row	hold		375	3.1.3.3
+position_moved	widening_binding_not_held	hold	352	376	3.1.3.2
+position_moved	write_author_has_no_wrap_target	refusal	353	377	5.2
 retired	membership_public_to_private	concludes_nothing	252		3.1.3.2
