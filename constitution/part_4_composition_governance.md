@@ -618,7 +618,7 @@ In a CEG/RET stack member resolution replaces DNS+IP: it is a chain of *signed* 
 **(a) Determinism of `resolve_community`.** Where the CC 4.4.3.7 computation has choices, they are fixed:
 - **`now` semantics** — the resolving Consumer's own clock, which reads only a row's own stated end; membership is the members at the head the resolution names (a removal or a leaving binds by causal past, [CC 2.7.8](part_2_the_grammar.md#2.7.8)). No global clock assumed.
 - **"the head"** — the one version of the group record this node holds for the group. A new version waits until the head its signed `prev_head_digest` names is held; a version with a later signed instant that does not name the held head is **not preferred**. A room has one head, the roster version a node holds. Only a bundle's lineage has a receipted head ([CC 5.3.1](part_5_transport_substrate.md#5.3.1)). A room keeps no attach window, cadence or quorum for its roster, and the `receipt_quorum` in its record is for its accountable streams alone ([CC 5.3.3.8](part_5_transport_substrate.md#5.3.3.8)). The roster is the head **folded** with the membership rows in its past — revocations, widenings, resignations; no instant selects anything.
-- **member ordering** — the returned set is canonically ordered by `key_id` (lowercase-hex byte order) for any downstream hashing/iteration.
+- **member ordering** — the returned set is a set of identity references, ordered as [CC 2.6.1.2](part_2_the_grammar.md#2.6.1.2) orders a set: by the bytewise order of each reference's deterministic encoding, for any downstream hashing/iteration.
 - **founder-subset eval** — for `cohort_subkind: infrastructure` ([CC 3.2](part_3_the_namespace.md#3.2)) admission is `evaluate_consensus_protocol` over `{m: m.role == founder}`, NOT all members.
 
 **(b) Member → reachable address (the DNS-free resolution).** Resolving a member identity to a Reticulum destination:
@@ -907,13 +907,13 @@ Per the node's three-tier interface model. Three feed-shape composition idioms t
 
 A Contribution's `cohort_scope` MAY be widened (promoted) by emitting a `supersedes` against the prior attestation. The widening is a placement in the wider audience and never a competing successor: the narrower row stays live in its own audience ([CC 3.5.1](part_3_the_namespace.md#3.5.1), [CC 3.2](part_3_the_namespace.md#3.2)). The widening row carries:
 
-- `references_attestation_id` = the prior attestation's id
+- `refs.target` = the prior attestation's row id ([CC 2.6.1.3](part_2_the_grammar.md#2.6.1.3))
 - `differs_in: ["cohort_scope", "sub_kind?"]` — naming what changed
-- new attestation envelope reuses the prior `content_sha256` (no body re-upload)
+- the new payload reuses the prior `content_sha256` (no body re-upload)
 - new `cohort_scope` is wider (e.g., `self` → `community` or `community` → `federation`)
 - optionally morph `sub_kind` (e.g., `local_data` → `encyclopedia_article` for "promote my private note to a published encyclopedia entry")
 
-This pattern is wire-format-clean: it re-uses the structural primitive `supersedes` rather than introducing a `promote` primitive. The chain is walkable via `references_attestation_id` so the promotion lineage is preserved.
+This pattern is wire-format-clean: it re-uses the structural primitive `supersedes` rather than introducing a `promote` primitive. The chain is walkable through each row's `refs.target`, so the promotion lineage is preserved.
 
 #### 4.4.3.15 `family-policy` — Policy L — Self/family membership composition
 
