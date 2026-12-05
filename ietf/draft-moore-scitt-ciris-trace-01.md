@@ -124,21 +124,21 @@ informative:
       - org: CIRIS L3C
     date: 2026-12
     target: https://github.com/CIRISAI/CIRISAgent/blob/84c9c80/ciris_adapters/ciris_accord_metrics/schemas/trace_format_v4_0_0.json
-    annotation: "A development branch, not a release: the candidate for CIRISAgent release 2.25. To be re-pointed at the CIRISAgent 2.25 release tag when that tag exists; no such tag exists yet."
+    annotation: "A development branch, not a release: the development branch of CIRISAgent 3.0; it numbers itself 2.25.0 and no 2.25 is to be released. To be re-pointed at the CIRISAgent 3.0 release tag when that tag exists; no such tag exists yet."
   EGRESS-SCHEMA-400:
     title: "Per-level trace egress schema (ciris_adapters/ciris_accord_metrics/egress_schema.py), CIRISAgent branch feat/m4-next-design, commit 84c9c8046"
     author:
       - org: CIRIS L3C
     date: 2026-12
     target: https://github.com/CIRISAI/CIRISAgent/blob/84c9c80/ciris_adapters/ciris_accord_metrics/egress_schema.py
-    annotation: "A development branch, not a release: the candidate for CIRISAgent release 2.25. To be re-pointed at the CIRISAgent 2.25 release tag when that tag exists; no such tag exists yet."
+    annotation: "A development branch, not a release: the development branch of CIRISAgent 3.0; it numbers itself 2.25.0 and no 2.25 is to be released. To be re-pointed at the CIRISAgent 3.0 release tag when that tag exists; no such tag exists yet."
   CRC-V1E:
     title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 56c3b39"
     author:
       - org: CIRIS L3C
     date: 2026-12
     target: https://github.com/CIRISAI/RATCHET/blob/56c3b39/release/calibration/crc-v1e/README.md
-    annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 2.25 release tag exists. The file's own title names agent 3.0; its section 1 states that release 2.25 and agent 3.0 carry the same trace format."
+    annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 3.0 release tag exists. The file's own title names agent 3.0."
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
     author:
@@ -349,12 +349,13 @@ per shard to `CONSCIENCE_RESULT` ({{conscience-result}}), and adds
 `requester_kind`, `requester_id` and `benefit_exchanged` to
 `ACTION_RESULT`.  Each statement about 4.0.0 says so; a statement that
 names no format is about the released formats.  The references to that
-branch are to be re-pointed at the CIRISAgent 2.25 release tag when
-it exists.  The branch is the candidate for release 2.25, which pins
-server 0.5.255 and seals with the per-trace form ({{current-form}});
-agent 3.0 is the same trace format on server 0.6, sealed by the
-statement's composite alone ({{statement-sig}}), and is not built on
-this branch {{CRC-V1E}}.
+branch are to be re-pointed at the CIRISAgent 3.0 release tag when
+it exists.  The branch is the development branch of agent 3.0.  No
+2.25 is to be released.  At the cited commit it pins server 0.5.255
+and seals with the per-trace form ({{current-form}}); agent 3.0 as
+released pins server 0.6 and is sealed by the statement's composite
+alone ({{statement-sig}}), which is not built at the cited commit
+{{CRC-V1E}}.
 
 ## Scope
 
@@ -1141,7 +1142,7 @@ aspdma-result = {
 }
 ~~~
 
-On the 2.25 candidate `evaluation_time_ms` is written from commit
+On the development branch `evaluation_time_ms` is written from commit
 f89ab50c4.  On a mock-model run of the branch started on 2026-12-04
 after commit 84c9c8046 was made (its record does not name the agent
 commit), 38 of 44 `ASPDMA_RESULT` components carry it at `detailed`
@@ -1926,13 +1927,13 @@ server 0.6 and seals each trace with the statement's composite alone.
 That is the CIRIS project's stated plan, not a measurement: agent 3.0
 is not built, and no
 released implementation yet emits a trace as such a statement.
-CIRISAgent v2.24.4-stable and the 2.25 candidate seal with the
+CIRISAgent v2.24.4-stable and the development branch seal with the
 per-trace form of {{current-form}} ({{divergences}}).  The transition
 is in {{open}}.
 
 ## The Current Form: Per-Trace Ed25519 {#current-form}
 
-What CIRISAgent v2.24.4-stable ships, and what the 2.25 candidate
+What CIRISAgent v2.24.4-stable ships, and what the development branch
 emits, is a separate Ed25519 signature carried inside the trace, over
 canonical bytes of the trace.  It is described so that
 traces signed this way can be verified.  It is being replaced by the
@@ -1941,7 +1942,7 @@ server's 0.6 release) removes the earlier-form trace verification and
 verifies traces as agent-signed statements.  CIRISAgent v2.24.4-stable
 does not use that version: it pins server 0.5.255 with storage engine
 v61.4.4, as v2.24.3-stable does, and its traces are signed in this
-form.  The 2.25 candidate pins the same server and seals its traces in
+form.  The development branch at the cited commit pins the same server and seals its traces in
 this form, with a separate ML-DSA-65 signature beside it
 ({{divergences}}).  The agent's published trace formats from 3.2.0 already describe
 the trace without this form's members ({{envelope}}).  An implementer
@@ -2432,8 +2433,8 @@ Note to the RFC Editor: please remove this section before publication.
   per-trace Ed25519 form ({{current-form}}) in an earlier-form JSON
   row.  The storage engine's version 62 (server 0.6) removes the
   earlier-form verification and verifies traces as agent-signed
-  statements at admission; CIRISAgent v2.24.4-stable and the 2.25
-  candidate pin storage engine v61.4.4.  The trace scrub signature is retired: the store refuses
+  statements at admission; CIRISAgent v2.24.4-stable and the development
+  branch pin storage engine v61.4.4.  The trace scrub signature is retired: the store refuses
   earlier-form traces under every mode in its next release.  The agent's published trace formats from 3.2.0
   forbid the current-form members inside the payload, while the
   traces that release signs carry them.  When the emitter stops
@@ -2483,7 +2484,7 @@ Note to the RFC Editor: please remove this section before publication.
 - **Trace format 4.0.0 at release.**  The 4.0.0 members are described
   from a development branch ({{sources}}).  The references
   {{TRACE-SCHEMA-JSON-400}} and {{EGRESS-SCHEMA-400}} are to be
-  re-pointed at the CIRISAgent 2.25 release tag when it exists, and
+  re-pointed at the CIRISAgent 3.0 release tag when it exists, and
   the members checked again against the file at that tag.  Agent 3.0
   carries the same trace format on server 0.6; its files are to be
   read again when it is built.
@@ -2541,16 +2542,17 @@ CIRISAgent:
   per-level schema is {{TRACE-SCHEMA-JSON}}, and its conscience shards
   are described in {{FSD-SHARDS}}.
 
-CIRISAgent 2.25 candidate, development branch `feat/m4-next-design` (trace format 4.0.0):
+CIRISAgent 3.0, development branch `feat/m4-next-design` (trace format 4.0.0):
 : Not released.  The branch is at commit 84c9c8046 as read for this
   revision; it numbers itself 2.25.0 and carries no release tag.  It
-  is the candidate for release 2.25, which emits trace format 4.0.0,
-  pins server 0.5.255 and seals with the per-trace form
-  ({{current-form}}).  Agent 3.0 is the same trace format on server
-  0.6, sealed by the statement's composite alone ({{statement-sig}});
-  it is not built on this branch {{CRC-V1E}}.  The references
+  is the development branch of agent 3.0, and no 2.25 is to be
+  released.  At that commit it emits trace format 4.0.0, pins server
+  0.5.255 and seals with the per-trace form ({{current-form}}).
+  Agent 3.0 as released pins server 0.6 and is sealed by the
+  statement's composite alone ({{statement-sig}}); that is not built
+  at that commit {{CRC-V1E}}.  The references
   {{TRACE-SCHEMA-JSON-400}} and {{EGRESS-SCHEMA-400}} point at that
-  commit and are to be re-pointed at the CIRISAgent 2.25 release tag
+  commit and are to be re-pointed at the CIRISAgent 3.0 release tag
   when it exists.  Two evaluators
   are called where v2.24.4-stable
   calls four: the principled evaluator (PDMA), which proposes no
@@ -2887,7 +2889,7 @@ One `CONSCIENCE_RESULT` per pass:
 : Code: one per pass, `is_recursive` true on a pass that judged a redraft ({{conscience-result}}).  Traces: one `CONSCIENCE_RESULT` per thought, `attempt_index` 0 and `is_recursive` false on all 88, and one `ASPDMA_RESULT` per thought; no thought in the run was reselected.  Not confirmed on a sealed trace.
 
 Trace signature on the branch:
-: Specified ({{statement-sig}}): one signature, the statement's composite under a signature suite in force; no signature of the trace's own under another algorithm.  Code: at commit 84c9c8046, as at 37c368143, the agent does not sign a trace itself; the trace is sealed and signed by the sealing library of the pinned server wheel (`ciris-server` 0.5.255, storage engine v61.4.4), as at v2.24.4-stable.  Traces: on all 88 traces of {{sources}} and all 88 traces of a second mock-model run of the branch (started 2026-12-04 after commit 37c368143 was made and before the next commit, so before 650ad94b0; its record does not name the agent commit), the envelope carries the current form ({{current-form}}): `signature` of 64 bytes and `signature_key_id`, and beside them `pqc_key_id`, `pubkey_ml_dsa_65` of 1952 bytes and `signature_ml_dsa_65` of 3309 bytes, the size of a lone ML-DSA-65 signature, not the 3373-byte composite; `trace_schema_version` is `3.0.0`.  Verified.  So the 2.25 candidate seals with the per-trace form, as v2.24.4-stable does.  Agent 3.0, on server 0.6, is to seal with the statement's composite alone; that is the CIRIS project's stated plan, not a measurement.
+: Specified ({{statement-sig}}): one signature, the statement's composite under a signature suite in force; no signature of the trace's own under another algorithm.  Code: at commit 84c9c8046, as at 37c368143, the agent does not sign a trace itself; the trace is sealed and signed by the sealing library of the pinned server wheel (`ciris-server` 0.5.255, storage engine v61.4.4), as at v2.24.4-stable.  Traces: on all 88 traces of {{sources}} and all 88 traces of a second mock-model run of the branch (started 2026-12-04 after commit 37c368143 was made and before the next commit, so before 650ad94b0; its record does not name the agent commit), the envelope carries the current form ({{current-form}}): `signature` of 64 bytes and `signature_key_id`, and beside them `pqc_key_id`, `pubkey_ml_dsa_65` of 1952 bytes and `signature_ml_dsa_65` of 3309 bytes, the size of a lone ML-DSA-65 signature, not the 3373-byte composite; `trace_schema_version` is `3.0.0`.  Verified.  So the development branch seals with the per-trace form, as v2.24.4-stable does.  Agent 3.0, on server 0.6, is to seal with the statement's composite alone; that is the CIRIS project's stated plan, not a measurement.
 
 `requester_id` and the context manifest:
 : Code: the same per-agent secret blinds `requester_id` and the manifest's `authn.subject_id`.  Traces: at `detailed`, `requester_id` equals the manifest's `subject_id` (form `hmac_sha256_16`) on 44 of 44; at `full_traces` the manifest carries the identifier raw (form `raw`) and `requester_id` stays keyed.  Verified.
@@ -3320,7 +3322,7 @@ Note to the RFC Editor: please remove this section before publication.
 * Trace format 4.0.0 is described from the CIRISAgent development
   branch `feat/m4-next-design` at commit 84c9c8046, which is not a
   release; new references {{TRACE-SCHEMA-JSON-400}} and
-  {{EGRESS-SCHEMA-400}} are to be re-pointed at the CIRISAgent 2.25
+  {{EGRESS-SCHEMA-400}} are to be re-pointed at the CIRISAgent 3.0
   release tag when it exists, and
   {{CRC-V1E}} is
   added.  The CDDL of `DMA_RESULTS` and
