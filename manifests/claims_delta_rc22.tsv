@@ -1,2 +1,4 @@
 change	claim_id	decimal_id	status
+added	CLM-agent-signed-manifests-check	3.1.2	staged
+added	CLM-trace-signed-set-digests	3.1.5	staged
 added	CLM-later-bundle-floor	2.6.1.11	staged

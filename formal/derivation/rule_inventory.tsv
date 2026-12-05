@@ -919,7 +919,7 @@ p3	141	3.1.2.1	mechanism	signature	none		is	states		signer_identity is inside th
 p3	143	3.1.2.1	mechanism	conformance	none		is	states	5.3.2.11	An agent rebuilds each statement from the manifest bytes it holds, size before digest, never from a copy carried beside the signature.	
 p3	143	3.1.2.1	mechanism	conformance	none		is	states		An agent verifies the composite signature against the signer's key record before it makes any decision.	
 p3	143	3.1.2.1	mechanism	conformance	none		is	states		A missing manifest, a missing signature, a signer outside the pinned set, a key record held only in part, or a failed verification stops the agent; it does not run on unvouched text	
-p3	x	3.1.2.1	mechanism	conformance	none		is	states		An agent verifies all three manifests before it acts.	
+p3	x	3.1.2.1	mechanism	conformance	none		is	states		An agent MUST verify all three manifests before it acts and MUST NOT run on one that fails.	
 p3	x	3.1.2.1	mechanism	conformance	none		is	states		A change to a covered file changes the manifest; the agent MUST NOT run it until a holder signs a statement of the changed manifest.	
 p3	x	3.1.2.1	mechanism	conformance	none		is	states		A context-policy ledger entry is canonical only where the reasoning manifest covers the file it names.	
 p3	147	3.1.3	family	signer	signer_rule	system,audit_chain,corpus_health,identity_continuity,federation_directory	is	restates	3.4.3	Substrate self-report dimensions are emittable only by the running Persist instance.	
