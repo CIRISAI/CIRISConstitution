@@ -62,12 +62,12 @@ informative:
   RFC9964:
   SD-CWT: I-D.draft-ietf-spice-sd-cwt-09
   CC:
-    title: "CIRIS Constitution, 1.0-rc23 at commit e6d3bb6f"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre13"
     author:
       org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/e6d3bb6f4df24c25893b299b670f7f5cde670d5d
-    annotation: "The branch rc23 of 1.0-rc23 at commit e6d3bb6f4df24c25893b299b670f7f5cde670d5d."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre13
+    annotation: "The tag v1.0-rc23-pre13, a pre-release of 1.0-rc23, is commit 835509a21d1fed916596778384b462461477e51a."
   I-D.moore-scitt-ciris-trace:
     title: "Signed Reasoning Traces of CIRIS Agents"
     author:
@@ -665,9 +665,10 @@ The roles of `also` are a closed registry of five (CC 2.6.1.3):
 - `stands_on` names the one acceptance that a row signed under a root
   grant stands on.  It is a set of exactly one ({{standing-end}}).
 - `voice` names the head of the key roster its signer is seated in:
-  a room key's voice roster, or a self's roster on a consent row that
-  a roster key of that self signs.  It is a set of exactly one
-  ({{idref}}, CC 2.6.1.11, CC 3.3.1).
+  a room key's voice roster, or a self's roster on a consent row, or
+  on an MLS Commit, KeyPackage, Welcome or leaf vouch row, that a
+  roster key of that self signs.  It is a set of exactly one
+  ({{idref}}, CC 2.6.1.11, CC 3.3.1, CC 5.1).
 
 A role is a key of the `also` map and is not a member of `refs`.  Any
 other role is Invalid, `unexpected:also`.
@@ -2396,8 +2397,8 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} is 1.0-rc23 at commit
-e6d3bb6f4df24c25893b299b670f7f5cde670d5d.  It vendors
+{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre13`, a pre-release of
+1.0-rc23, commit 835509a21d1fed916596778384b462461477e51a.  It vendors
 the models and proofs of its causal kernel (CC 2.7), the proof of the
 key-of-issuer check of {{key-of-iss}} among them, from the repository
 CIRISKernel at the tag `kernel-v0.4.0`, commit e53eb23587ac.
@@ -2452,8 +2453,7 @@ stream_key_binding_v2_composite_v3.json
 The two files whose names begin `mldsa65` and `stream_key_binding`
 are under `src/ciris-crypto/tests/vectors/composite/`.  The others
 are under `src/ciris-verify-core/tests/vectors/`.  The composite
-signature's vectors are checked against the examples of
-{{COMPOSITE-JOSE}}.  The construction's known answer is that of
+signature's vectors are checked against the known answer of
 {{RFC10073}} for id-MLDSA65-Ed25519-SHA512.
 
 A key of the vectors is made from a seed n: its ML-DSA-65 seed is 32
@@ -2699,7 +2699,7 @@ Signature, names and suites, at 1.0-rc23:
   assigned ({{composite}}, {{deltas}}).
 - The also-role `voice` names the head of the key roster its signer
   is seated in: a room key's voice roster, or a self's roster on a
-  consent row.  A capacity row names the consent grants it relied on
+  consent row or an MLS row.  A capacity row names the consent grants it relied on
   under `cites`, and `evidence_refs` names blobs only ({{refs}}).
 - A row, wrap or reference under a suite or digest form not in force
   or not implemented is refused at the door, `suite_refused`, with
@@ -2724,11 +2724,11 @@ Open issues and the submission:
 - The open issues are restated: those above are closed, and the
   proposals for a third trust relation, a companion reference and
   the statement-references scheme are listed ({{open}}).
-- {{CC}} is pinned at 1.0-rc23, commit e6d3bb6f, whose kernel proofs
-  are those of `kernel-v0.4.0`.  The vector files stay at the
+- {{CC}} is pinned at the tag `v1.0-rc23-pre13`, a pre-release of
+  1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`.  The vector files stay at the
   verifier's tag v23.4.1, and {{CC}} lists the row statements and
   key-of-issuer files this document pins ({{vectors}}).
-- The CDDL of {{cddl}} is the schema at that commit, and carries
+- The CDDL of {{cddl}} is the schema at that tag, and carries
   `further_prev` on a genesis bundle, `sub` in an object's claims and
   `suites` in a genesis bundle's charter.  It also carries a room's
   MLS group ids derived from the room, the call and the generation

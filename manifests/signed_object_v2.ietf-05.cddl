@@ -185,8 +185,8 @@ refs-members = {
 ; acknowledges); "cites" names the row a row cites, as a build attestation names its manifest contribution;
 ; "under" names the one row a deputy's edge hangs from, a set of exactly one; "stands_on" names the one acceptance a
 ; row signed under a root grant stands on, a set of exactly one; "voice" names the head of the key roster its signer
-; is seated in, a set of exactly one: a room key's voice roster, or a self's roster on a consent row (CC 2.6.1.11,
-; CC 3.3.1). Any other role is a later registration.
+; is seated in, a set of exactly one: a room key's voice roster, or a self's roster on a consent row or an MLS row
+; (CC 2.6.1.11, CC 3.3.1, CC 5.1). Any other role is a later registration.
 also-role = "ack" / "cites" / "under" / "stands_on" / "voice"
 nonempty-map = { + any => any }
 
