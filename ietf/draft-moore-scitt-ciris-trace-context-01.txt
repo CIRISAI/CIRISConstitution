@@ -1671,7 +1671,7 @@ Internet-Draft              Context Manifests              December 2026
    one under which authn.subject_id is given in the form hmac_sha256_16.
    That is a fact about the secret on that branch, not part of either
    member's definition, and the reference is to be re-pointed at the
-   CIRISAgent 2.25 release tag when it exists (Section 13).  User
+   CIRISAgent 3.0 release tag when it exists (Section 13).  User
    identifiers are often low-entropy (a chat platform's numeric
    identifier, a short handle), so an unkeyed hash could be reversed by
 
@@ -2191,16 +2191,16 @@ Internet-Draft              Context Manifests              December 2026
       identifier names its algorithm in subject_id_form
       (hmac_sha256_16), so it moves by a new value of that set.
 
-   *  *The 2.25 candidate at release.* The statements about the 2.25
-      candidate are read from the CIRISAgent development branch feat/m4-
-      next-design at commit 84c9c8046, which is not a release: the
-      policy file and its digest in Implementation Status (last changed
-      at commit 8da16ef12), the secret that blinds requester_id
-      (Section 10), and the trace schema file at blob ed234a62
-      (Section 10.2.2).  They are to be re-pointed at the CIRISAgent
-      2.25 release tag when it exists, and checked again against the
-      files at that tag.  Agent 3.0, the same trace format on server
-      0.6, is not built on this branch.
+   *  *The development branch at the cited commit at release.* The
+      statements about the development branch are read from the
+      CIRISAgent development branch feat/m4-next-design at commit
+      84c9c8046, which is not a release: the policy file and its digest
+      in Implementation Status (last changed at commit 8da16ef12), the
+      secret that blinds requester_id (Section 10), and the trace schema
+      file at blob ed234a62 (Section 10.2.2).  They are to be re-pointed
+      at the CIRISAgent 3.0 release tag when it exists, and checked
+      again against the files at that tag.  Agent 3.0, the same trace
+      format on server 0.6, is not built on this branch.
 
 14.  Implementation Status
 
@@ -2260,11 +2260,11 @@ Internet-Draft              Context Manifests              December 2026
       the TLA+ specification are in formal/h3ere_ctxflow/ of the same
       repository.
 
-   CIRISAgent 2.25 candidate (development branch, not released):  Not
-      released.  The CIRISAgent development branch feat/m4-next-design
-      at commit 84c9c8046, which numbers itself 2.25.0 and is the
-      candidate for release 2.25, carries the policy file at version 4
-      (SHA-256
+   CIRISAgent 3.0 (development branch, not released):  Not released.
+      The CIRISAgent development branch feat/m4-next-design at commit
+      84c9c8046, which numbers itself 2.25.0 and is the development
+      branch of agent 3.0 (no 2.25 is to be released), carries the
+      policy file at version 4 (SHA-256
       ae2242252e36313cd614e427177a85a1d30ee54c4b866254044c6e8db917739f,
       last changed at commit 8da16ef12).  Its decision runs two
       evaluators in one pass (pdma and idma), the drafter aspdma, a
@@ -2336,10 +2336,10 @@ Internet-Draft              Context Manifests              December 2026
       against a model, in RATCHET (below).  Names in the branch may
       change before the release, and nothing in this paragraph has been
       measured on a run.  The commits named here are to be re-pointed at
-      the CIRISAgent 2.25 release tag when it exists (Section 13).
-      Agent 3.0 carries the same trace format on server 0.6 and is not
-      built on this branch; whether its context policy is this one is
-      not stated by any source read for this revision.
+      the CIRISAgent 3.0 release tag when it exists (Section 13).  Agent
+      3.0 carries the same trace format on server 0.6 and is not built
+      on this branch; whether its context policy is this one is not
+      stated by any source read for this revision.
 
    RATCHET:  CIRIS L3C, commit 9871b73.  A context-map harness that
       drives the agent through the six scenarios with a deterministic
@@ -2543,10 +2543,8 @@ Internet-Draft              Context Manifests              December 2026
               file is marked specification only; it ships no calibration
               values.  An untagged commit on RATCHET's master branch,
               not a release. To be re-pointed, with the CIRISAgent
-              references above, when the CIRISAgent 2.25 release tag
-              exists.  The file's own title names agent 3.0; its section
-              1 states that release 2.25 and agent 3.0 carry the same
-              trace format.
+              references above, when the CIRISAgent 3.0 release tag
+              exists.  The file's own title names agent 3.0.
 
    [FORMAL]   CIRIS L3C, "H3ERE context-flow model (TLA+), vendored at
               CIRISAgent 59b7e5d", n.d.,
@@ -2568,8 +2566,10 @@ Internet-Draft              Context Manifests              December 2026
               August 2026, <https://datatracker.ietf.org/doc/html/draft-
               birkholz-verifiable-agent-conversations-01>.
 
-
-
+   [I-D.cosme-audit-agent-traceability]
+              Cosme, C. F., "Delegation and Interaction Traceability for
+              AI Agents: An Attestation and Registry Evidence Model",
+              Work in Progress, Internet-Draft, draft-cosme-audit-agent-
 
 
 
@@ -2578,10 +2578,6 @@ Moore                      Expires 6 June 2027                 [Page 46]
 Internet-Draft              Context Manifests              December 2026
 
 
-   [I-D.cosme-audit-agent-traceability]
-              Cosme, C. F., "Delegation and Interaction Traceability for
-              AI Agents: An Attestation and Registry Evidence Model",
-              Work in Progress, Internet-Draft, draft-cosme-audit-agent-
               traceability-00, 18 November 2026,
               <https://datatracker.ietf.org/doc/html/draft-cosme-audit-
               agent-traceability-00>.
@@ -2626,6 +2622,10 @@ Internet-Draft              Context Manifests              December 2026
    [I-D.sharif-agent-audit-trail]
               Sharif, R., "Agent Audit Trail: A Standard Logging Format
               for Autonomous AI Systems", Work in Progress, Internet-
+              Draft, draft-sharif-agent-audit-trail-11, 21 November
+              2026, <https://datatracker.ietf.org/doc/html/draft-sharif-
+              agent-audit-trail-11>.
+
 
 
 
@@ -2633,10 +2633,6 @@ Moore                      Expires 6 June 2027                 [Page 47]
 
 Internet-Draft              Context Manifests              December 2026
 
-
-              Draft, draft-sharif-agent-audit-trail-11, 21 November
-              2026, <https://datatracker.ietf.org/doc/html/draft-sharif-
-              agent-audit-trail-11>.
 
    [I-D.thaha-scitt-agent-execution-evidence]
               Thaha, S. and S. Shamsudeen, "Agent Execution Evidence: A
@@ -2677,6 +2673,10 @@ Appendix A.  Measured Motivation
    2.22.1, with one model (qwen/qwen3.6-35b-a3b), one or two episodes
    per case, before the mechanism of this document existed.  They are
    reported to explain the design, not as general claims about agents.
+
+
+
+
 
 
 
@@ -2872,10 +2872,11 @@ Internet-Draft              Context Manifests              December 2026
       this revision.
 
    *  Implementation Status records the context policy of the CIRISAgent
-      2.25 candidate, not released: policy version 4 on a development
-      branch, in which two evaluators are called in one pass, two are
-      listed as ablated, voice and fidelity are rule-blind, and the
-      guidance kind is admitted.  It changes no name in this document.
+      3.0 development branch, not released: policy version 4 on a
+      development branch, in which two evaluators are called in one
+      pass, two are listed as ablated, voice and fidelity are rule-
+      blind, and the guidance kind is admitted.  It changes no name in
+      this document.
 
    *  The document is framed as a carrier-independent specification of
       the context manifest, with the CIRIS agent trace as one binding
@@ -2902,7 +2903,6 @@ Internet-Draft              Context Manifests              December 2026
    *  The agent's one live owner, by a binding in force in the trace's
       own past, also withdraws a trace (rule 5 of Section 2.4.1.1 of
       [CC]).
-
 
 
 

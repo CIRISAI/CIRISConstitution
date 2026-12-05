@@ -67,7 +67,7 @@ informative:
       - org: CIRIS L3C
     date: 2026-12
     target: https://github.com/CIRISAI/RATCHET/blob/56c3b39/release/calibration/crc-v1e/README.md
-    annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 2.25 release tag exists. The file's own title names agent 3.0; its section 1 states that release 2.25 and agent 3.0 carry the same trace format."
+    annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 3.0 release tag exists. The file's own title names agent 3.0."
   AUDIT-CHARTER:
     title: "Agent Use of Delegation and Interaction Traceability (AUDIT) Working Group Charter (draft)"
     author:
@@ -1225,7 +1225,7 @@ secret ({{I-D.moore-scitt-ciris-trace}}) is this same per-agent secret, the
 one under which `authn.subject_id` is given in the form
 `hmac_sha256_16`.  That is a fact about the secret on that branch, not
 part of either member's definition, and the reference is to be
-re-pointed at the CIRISAgent 2.25 release tag when it exists
+re-pointed at the CIRISAgent 3.0 release tag when it exists
 ({{open}}).  User
 identifiers are often low-entropy (a chat platform's numeric
 identifier, a short handle), so an unkeyed hash could be reversed by
@@ -1610,13 +1610,13 @@ Note to the RFC Editor: please remove this section before publication.
   identifier names its algorithm in `subject_id_form`
   (`hmac_sha256_16`), so it moves by a new value of that set.
 
-- **The 2.25 candidate at release.**  The statements about the 2.25
-  candidate are read from the CIRISAgent development branch
+- **The development branch at the cited commit at release.**  The statements about the development
+  branch are read from the CIRISAgent development branch
   `feat/m4-next-design` at commit 84c9c8046, which is not a release: the policy file and its
   digest in Implementation Status (last changed at commit 8da16ef12),
   the secret that blinds `requester_id` ({{carrying}}), and the trace
   schema file at blob ed234a62 ({{establish}}).  They are to be
-  re-pointed at the CIRISAgent 2.25 release tag when it exists, and
+  re-pointed at the CIRISAgent 3.0 release tag when it exists, and
   checked again against the files at that tag.  Agent 3.0, the same
   trace format on server 0.6, is not built on this branch.
 
@@ -1671,10 +1671,10 @@ CIRISAgent:
   TLA+ specification are in `formal/h3ere_ctxflow/` of the same
   repository.
 
-CIRISAgent 2.25 candidate (development branch, not released):
+CIRISAgent 3.0 (development branch, not released):
 : Not released.  The CIRISAgent development branch `feat/m4-next-design`
-  at commit 84c9c8046, which numbers itself 2.25.0 and is the candidate
-  for release 2.25, carries the policy
+  at commit 84c9c8046, which numbers itself 2.25.0 and is the development
+  branch of agent 3.0 (no 2.25 is to be released), carries the policy
   file at version 4 (SHA-256
   ae2242252e36313cd614e427177a85a1d30ee54c4b866254044c6e8db917739f,
   last changed at commit 8da16ef12).  Its decision runs two evaluators
@@ -1737,7 +1737,7 @@ CIRISAgent 2.25 candidate (development branch, not released):
   The design is stated, and checked against a model, in RATCHET
   (below).  Names in the branch may change before the release, and
   nothing in this paragraph has been measured on a run.  The commits
-  named here are to be re-pointed at the CIRISAgent 2.25 release tag
+  named here are to be re-pointed at the CIRISAgent 3.0 release tag
   when it exists ({{open}}).  Agent 3.0 carries the same trace format
   on server 0.6 and is not built on this branch; whether its context
   policy is this one is not stated by any source read for this
@@ -1976,7 +1976,7 @@ Note to the RFC Editor: please remove this section before publication.
   Open Issues section ({{open}}) holds the issues of this revision.
 
 * Implementation Status records the context policy of the CIRISAgent
-  2.25 candidate, not released: policy version 4 on a
+  3.0 development branch, not released: policy version 4 on a
   development branch, in which two evaluators are called in one pass,
   two are listed as ablated, `voice` and `fidelity` are rule-blind, and
   the `guidance` kind is admitted.  It changes no name in this
