@@ -1598,7 +1598,8 @@ accord_manifest_sha256, template_manifest_sha256, reasoning_manifest_sha256:
   each context manifest of the thought
   ({{I-D.moore-scitt-ciris-trace-context}}).  The digest of a manifest
   is not evidence that the manifest was signed or verified: a verifier
-  checks the signature against it.
+  checks the signature against it.  In the 4.0.0 schema file the three
+  are required members of `ACTION_RESULT`.
 
 signed_guidance_in_force, amendment_in_force, id_scoped, advisory_rule:
 : The four facts of the context manifests of the thought's model
@@ -1636,9 +1637,9 @@ action-result = {
   ? requester_id: tstr / null,      ; G  4.0.0; 16 lowercase hex
   ? benefit_exchanged: bool,        ; G  4.0.0, required
   ? policy_version: int / null,     ; G  4.0.0
-  ? accord_manifest_sha256: tstr,   ; G  4.0.0; 64 lowercase hex
-  ? template_manifest_sha256: tstr, ; G  4.0.0; 64 lowercase hex
-  ? reasoning_manifest_sha256: tstr, ; G  4.0.0; 64 lowercase hex
+  ? accord_manifest_sha256: tstr,   ; G  4.0.0, required; 64 hex
+  ? template_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
+  ? reasoning_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
   ? signed_guidance_in_force: bool, ; G  4.0.0, required
   ? amendment_in_force: bool,       ; G  4.0.0, required
   ? id_scoped: bool,                ; G  4.0.0, required

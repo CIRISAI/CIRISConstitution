@@ -1908,7 +1908,8 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
       of the thought ([I-D.moore-scitt-ciris-trace-context]).  The
       digest of a manifest is not evidence that the manifest was signed
-      or verified: a verifier checks the signature against it.
+      or verified: a verifier checks the signature against it.  In the
+      4.0.0 schema file the three are required members of ACTION_RESULT.
 
    signed_guidance_in_force, amendment_in_force, id_scoped,
    advisory_rule:  The four facts of the context manifests of the
@@ -1945,15 +1946,14 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? requester_id: tstr / null,      ; G  4.0.0; 16 lowercase hex
      ? benefit_exchanged: bool,        ; G  4.0.0, required
      ? policy_version: int / null,     ; G  4.0.0
-     ? accord_manifest_sha256: tstr,   ; G  4.0.0; 64 lowercase hex
-     ? template_manifest_sha256: tstr, ; G  4.0.0; 64 lowercase hex
-     ? reasoning_manifest_sha256: tstr, ; G  4.0.0; 64 lowercase hex
+     ? accord_manifest_sha256: tstr,   ; G  4.0.0, required; 64 hex
+     ? template_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
+     ? reasoning_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
      ? signed_guidance_in_force: bool, ; G  4.0.0, required
      ? amendment_in_force: bool,       ; G  4.0.0, required
      ? id_scoped: bool,                ; G  4.0.0, required
      ? advisory_rule: bool,            ; G  4.0.0, required
      ? follow_up_thought_id: tstr,     ; D
-     ? executed_action_sha256: tstr,   ; D  stage digest
 
 
 
@@ -1962,6 +1962,7 @@ Moore                      Expires 7 June 2027                 [Page 35]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
+     ? executed_action_sha256: tstr,   ; D  stage digest
      ? effect_refs: [* effect-ref],    ; D
      ? parameter_sources: { * tstr => "drafter" / "second_pass"
                                       / "engine" }, ; D
@@ -2007,7 +2008,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    parent_attempt_index 0 and no parent_event_type (Appendix A).  Such a
    call has no parent link: a parent_attempt_index without a
    parent_event_type names no event.
-
 
 
 
