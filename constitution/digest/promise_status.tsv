@@ -73,19 +73,19 @@ operator	If you run a node|Your exit:	works today
 operator	If you hold a steward key for an agent|You accepted the root on the agent's behalf.	works today	measured end to end on the pinned pair; the agent act gate and the serve-gate breaker shipped
 operator	If you hold a steward key for an agent|The bond is a signed row with listed powers.	works today for the bond and its listed powers	the 365-day review term is staged: CIRISServer#752, CIRISEdge#896; the organisation on the bond is in code; no register row yet
 operator	If you hold a steward key for an agent|Tier before operation.	a rule, no code yet	
-operator	If you hold a steward key for an agent|You are the agent's Wise Authority today.	deferral works today	the duty not to sign reasoning you cannot evaluate does not bind anyone yet
+operator	If you hold a steward key for an agent|You are the agent's Wise Authority today.	in code; no register row yet	deferral, G24; the duty not to sign reasoning you cannot evaluate does not bind anyone yet
 operator	If you hold a steward key for an agent|Shutdown, in two acts.	works today	
 operator	If you hold a steward key for an agent|Identity and upgrades.	works today on the agent	the manager still has paths that restart or force without asking and re-stage a refused update without recording who refused: CIRISManager#27
 operator	If you hold a steward key for an agent|Retirement Standard.	being built: CIRISAgent#1250	
 operator	If you hold a steward key for an agent|The data people choose.	works today	
 operator	If you hold a steward key for an agent|Licensed professions.	works today	
 operator	If you hold a steward key for an agent|Your exit:	works today	
-operator	If you moderate a community|A room always has a named moderator.	works today for the named moderator	the lock and the election are staged: CIRISPersist#1195
+operator	If you moderate a community|A room never runs without a named moderator.	works today for the named moderator	the lock and the election are staged: CIRISPersist#1195
 operator	If you moderate a community|Looking in order to act is not a view.	works today	moderation ledger rows
 operator	If you moderate a community|You report harm to a child the moment you learn of it	the channel works today	the duty is a rule
 operator	If you moderate a community|You cannot ban a room, and nobody can ban yours.	works today, by construction	
 operator	If you moderate a community|A takedown on the fast path still passes the duty-holder gate	works today	
-operator	If you hold a root|Your key is post-quantum and hardware-attested	works today	
+operator	If you hold a root|Your key is a post-quantum composite	works today	
 operator	If you hold a root|One of you can pause every agent	works today	measured end to end on the pinned pair; the agent act gate and the serve-gate breaker shipped
 operator	If you hold a root|Your powers are a closed list	works today	
 operator	What binds you everywhere|Every consequential act you sign	works today, test-backed	G4

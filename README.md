@@ -14,9 +14,9 @@ Three things: being spoken for without your consent, being watched inside your p
 
 Every act is a signed *row* under the key of whoever did it, and they can take it back. There are five kinds of row and no sixth: a claim, a delegation, a replacement, a withdrawal, a recantation. Consent, identity, keys, rosters, moderation, holding claims and the halt itself are rows of those five kinds.
 
-A node holds rows and nothing else. Who you are to a room, what state a post is in, who holds a duty: every such answer is folded from the rows the node holds, never stored beside them, so there is no second copy of anything to drift. The list of what a person may do next, the preview of what an act would change, and the door that admits the act when it arrives are one function run three ways, proved equal; the whole life of a mesh is a finite machine over an unbounded signed log, so every question about it is decidable and has been model-checked.
+A node holds rows and nothing else. Who you are to a room, what state a post is in, who holds a duty: every such answer is folded from the rows the node holds, never stored beside them, so there is no second copy of anything to drift. The list of what a person may do next, the preview of what an act would change, and the door that admits the act when it arrives are one function run three ways, proved equal; the whole life of a mesh is a finite machine over an unbounded signed log, so every question about it is decidable, and the properties its story model states are model-checked.
 
-A few named people hold a *trust root*. Any one of them can pause every AI agent that follows it with one signed row. A lone pause lapses after a day unless a majority confirms it, a majority lifts it, and anyone may leave a root or found one. The halt is what makes the relationship between maker and made symmetric: consent to something you cannot stop was never consent.
+A few named people hold a *trust root*. Any one of them can pause every AI agent that follows it with one signed row. A lone pause lapses at the fuse its root's charter sets, a day where the charter sets none, unless a majority confirms it, a majority lifts it, and anyone may leave a root or found one. The halt is what makes the relationship between maker and made symmetric: consent to something you cannot stop was never consent.
 
 ## The eleven promises
 
