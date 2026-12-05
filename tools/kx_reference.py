@@ -1020,7 +1020,7 @@ def event_ref(e, s, held, clocks, now, folds=None, family=None):
         f = (folds or {}).get((family, of))
         return None if f is None else RefFold(f["parts"], family, held, s, now, {}, f["when"]).run()[3] == of
     if k == "renewed":      # a later row of the family names this one in refs.prev (CC 3.3.1)
-        return any(fam_match(x["fam"], family) and x["id"] != s["id"] and (x.get("ref") or {}).get("prev") == s["id"] for x in held)
+        return any(fam_match(x["fam"], family or "*") and x["id"] != s["id"] and (x.get("ref") or {}).get("prev") == s["id"] for x in held)
     rows = [s] if of == "self" else [x for x in held if x["id"] == (s.get("ref") or {}).get("target")] if of == "target" else [x for x in held if fam_match(x["fam"], of) and x["id"] != s["id"]]
     if e.get("by") == "producer": rows = [x for x in rows if x.get("signer") == s.get("signer")]
     if e.get("by") == "subject": rows = [x for x in rows if x.get("signer") == s.get("subject")]

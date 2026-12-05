@@ -619,7 +619,7 @@ def re_kx(clauses, only=None, folds=None, family=None):
             if f is None: unresolved.append(f"fold({of})"); return None
             return f"eq({Tx(f['parts'], family, f['when']).build(verdict_only=True)}, {q(of)})"
         if k == "renewed":      # a later row of the family names this one in refs.prev (CC 3.3.1)
-            return f"some(sel(held, \\x: and(isfam(x, {q(family)}), ne(x.id, self.id), eq(x.ref.prev, self.id))))"
+            return f"some(sel(held, \\x: and(isfam(x, {q(family or '*')}), ne(x.id, self.id), eq(x.ref.prev, self.id))))"
         rows = "single(self)" if of == "self" else None
         src = ("sel(held, \\x: eq(x.id, self.id))" if of == "self" else "named(self, 'target')" if of == "target" else f"sel(held, \\x: and(isfam(x, {q(of)}), ne(x.id, self.id)))")
         if e.get("by") == "producer": src = f"sel({src}, \\x: eq(x.signer, self.signer))"

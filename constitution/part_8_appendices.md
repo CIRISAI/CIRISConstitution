@@ -2296,7 +2296,7 @@ Fold:
 - `cut=boundary(asserted_at)` (CC 3.3.1)
 - `reads=own&signer:owner|self` (CC 3.3.1)
 - `key=attested_key_id,attesting_key_id` (CC 3.3.1)
-- `reads=own&signer:owner|self; key=attested_key_id,attesting_key_id; pick=max(asserted_at),min(attestation_id); cut=boundary(asserted_at); absent=none; result=bool; by=node` (CC 3.3.1)
+- `reads=own&signer:owner|self; key=attested_key_id,attesting_key_id; pick=tips; cut=boundary(asserted_at); absent=none; result=bool; by=node` (CC 3.3.1)
 
 **`consent:decay:{stage}`** — Process, thing
 
@@ -2325,7 +2325,7 @@ In time:
 Count: `none`
 
 In time:
-- on withdrawn(self) or superseded(self) or purged(self): do cancel_watch (CC 3.3.1)
+- on withdrawn(target, by the producer) or superseded(target, by the producer) or purged(target): do cancel_watch (CC 3.3.1)
 - clock `sla` = `self.days` (CC 4.5.2.2, CC 3.3.1, CC 4.4.3.27, CC 4.4.3.24)
 - on close(sla) unless withdrawn(target, by the producer) or superseded(target, by the producer) or purged(target): emit `hard_case:deletion_window_breach` by infra:attest (CC 4.5.2.2, CC 3.3.1, CC 4.4.3.27, CC 4.4.3.24)
 - landing of `sla`: by infra:attest as `hard_case:deletion_window_breach` (CC 3.3.1)
@@ -2401,18 +2401,16 @@ Change:
 
 Fold:
 - `pick=rank(revoked>granted)` (CC 3.3.1)
-- `@stance=revoked: cut=boundary(asserted_at)` (CC 3.3.1)
-- `@stance=revoked: cut=boundary(asserted_at),terminal` (CC 4.4.3.30)
-- `@stance=revoked: cut=terminal` (CC 4.4.3.30)
-- `pick=max(asserted_at); by=reader` (CC 4.4.3.25)
+- `@stance=revoked: cut=boundary(asserted_at)` (CC 3.3.1, CC 4.4.3.30)
+- `by=reader` (CC 4.4.3.25)
 - `reads=own&signer:subject|proxy` (CC 4.4.3.30)
 - `absent=unspecified` (CC 4.4.3.30)
-- `pick=max(asserted_at)` (CC 4.4.3.30)
+- `pick=tips` (CC 4.4.3.30)
 - `result=state(granted|revoked|expired|unspecified)` (CC 4.4.3.30)
 
 In time:
 - [granted] expiry optional `valid_until` (CC 3.3.1, CC 4.4.3.30)
-- [granted] on close(expiry) unless superseded(self): read lapsed, emit `consent:state:expired` by infra:attest (CC 3.3.1, CC 4.4.3.30)
+- [granted] on close(expiry) unless renewed(self): read lapsed, emit `consent:state:expired` by infra:attest (CC 3.3.1, CC 4.4.3.30)
 
 **`consent:stream:{kind}`** — Rules, thing
 
@@ -3045,11 +3043,11 @@ Count: `leaf=proposal|acceptance|decline => none ; leaf=resignation => none ; le
 Authorship: `leaf=widening|removal|keeps => counted ; authored` (CC 3.1.3.2)
 
 Guard:
-- attest: `each(subject) when(leaf=widening) (one membership:acceptance@named[signer=key,object=object] as A & no membership:widening@named[ref:*=A.id] else void+community_consensus_protocol_violation)` (CC 3.1.3.2)
 - attest: `each(subject) when(leaf=widening,not member(key,object),not type(key,node)) (one membership:acceptance@admitted[signer=key,object=object] as A & no membership:widening@admitted[ref:*=A.id] else contested+community_consensus_protocol_violation)` (CC 3.1.3.2)
 - attest: `each(subject) when(leaf=widening,not member(key,object),not type(key,node)) (one membership:acceptance@admitted[signer=key,object=object] as A & one membership:proposal@admitted[id=A.ref:*,val:expires_at>=A.val:asserted_at,val:expires_at>=val:asserted_at] as P else exclude(membership_proposal_expired)+community_consensus_protocol_violation & no membership:decline@admitted[signer=key,ref:*=P.id] else exclude(membership_declined)+community_consensus_protocol_violation)` (CC 4.4.3.6)
 - attest: `each(subject) when(leaf=widening,not member(key,object),not type(key,node)) (one membership:acceptance@admitted[signer=key,object=object] as A & one membership:proposal@admitted[id=A.ref:*] as P else exclude(membership_proposal_expired)+community_consensus_protocol_violation & no membership:decline@admitted[signer=key,ref:*=P.id] else exclude(membership_declined)+community_consensus_protocol_violation)` (CC 3.1.3.2)
 - attest: `each(subject) when(leaf=widening,not member(key,object),not type(key,node)) one membership:acceptance@admitted[signer=key,object=object,val:role=val:role] as A else exclude(membership_acceptance_mismatch)+community_consensus_protocol_violation` (CC 3.1.3.2, CC 4.4.3.6, CC 4.4.3.9, CC 4.4.3.17)
+- attest: `each(subject) when(leaf=widening,not type(key,node)) (one membership:acceptance@named[signer=key,object=object] as A & no membership:widening@named[ref:*=A.id] else void+community_consensus_protocol_violation)` (CC 3.1.3.2)
 - attest: `when(leaf=acceptance|decline) no membership:acceptance|membership:decline@admitted[signer=signer,ref:*=ref:*] else contested(membership_reply_conflict)+community_consensus_protocol_violation` (CC 3.1.3.2)
 
 Change:

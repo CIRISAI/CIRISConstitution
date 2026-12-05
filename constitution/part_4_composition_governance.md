@@ -2227,7 +2227,7 @@ The rows are these, generated into this section from the table:
 | `moderator_recall` | `member-target`, one voice a person, the set the proposal names | 2/3 | — | 2 voices | 259 200 s | dropped | `member` | — |
 | `duty_confer` | `moderate+review+slash+takedown`, one voice a person, the set the proposal names | more than 1/2 | — | 2 voices, or the roster's size if smaller | 259 200 s | dropped | `moderate+review+slash+takedown` | — |
 | `duty_withdraw` | `moderate+review+slash+takedown-target`, one voice a person, the set the proposal names | more than 1/2 | — | 2 voices | 259 200 s | dropped | `moderate+review+slash+takedown-target` | — |
-| `accord_halt` | `holder`, one voice a person, the set the proposal names | 1/N fires | more than 1/2 confirms | — | 86 400 s | lapsed | `holder` | each node, unsigned |
+| `accord_halt` | `holder`, one voice a person, the set the proposal names | 1/N fires | more than 1/2 confirms | — | the charter's `halt_fuse_secs`, 86 400 s where it states none | lapsed | `holder` | each node, unsigned |
 | `custodian_replace` | `operator+wa`, voice not stated, instant not stated | 2/2 | — | — | none | — | `operator+wa` | — |
 | `affiliation_member_action` | `deciding+outside`, voice not stated, instant not stated | 2/2 | — | — | none | — | `deciding` | — |
 | `moderator_election` | `member`, one voice a person, the set the proposal names | instant runoff over ranked choice of three | — | 2 voices, or the roster's size if smaller | 86 400 s | stay_open | — | `winner` |

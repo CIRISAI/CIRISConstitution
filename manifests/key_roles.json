@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "242c46736ec97d8ee0e1b039cfd6b8cd921579d6c400e302cb7bd6c588bdc433",
-   "formal/derivation/signer_kind.tsv": "02e0f9b8273d999ac85d4d2c33549dfa9fc10ffe7096300d7b0449b43b03d023"
+   "manifests/transitions.json": "552b8f35da1f9a928e9fb36d9bec6b2787aa14e979fe80fceb6eade38b04aa91",
+   "formal/derivation/signer_kind.tsv": "25df3579248454ff3ecc9a22c92cc8c1e74dc14ee408f80d303d1dd752bbacd4"
   },
   "kinds": [
    "person",
@@ -2774,6 +2774,7 @@
     "owner"
    ],
    "kinds": [
+    "node",
     "person"
    ],
    "open": false,
@@ -10232,6 +10233,7 @@
    "config:{scope}#attest:none>admitted",
    "config:{scope}#supersede:admitted>superseded",
    "config:{scope}#withdraw:admitted>withdrawn",
+   "consent:community_trust#attest:none>admitted",
    "consent:decay:{stage}#attest:none>admitted",
    "consent:deletion_complete#attest:none>admitted",
    "consent:deletion_sla:{days}#attest:none>admitted",
