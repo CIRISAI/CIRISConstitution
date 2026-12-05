@@ -17,6 +17,16 @@ still carries one of the patterns the 1.0 sweep removes:
                   "NodeCore P8", "Piece 10", "§Q", "R1/Q1", "V058", "D08")
   comparisons     named projects and products the house rule keeps out of the Parts
   dated-facts     calendar dates and CVE numbers attached to rules
+  overclaims      a summary that states a rule more strongly than its home, by dropping the qualifier
+                  the home carries: a lone halt's lapse as a fixed span with no word of the charter's
+                  fuse, a mock trace refused with no word of the federation tier, a key "hardware-attested"
+                  with no word of which half, an exit "untouched" or a node "unfindable" from then on,
+                  agreement in any order with no word of the node's own clock, a row as one statement,
+                  healing "on the next commit", a trace that preserves reasoning "in full", a stream
+                  guarantee with no word of the published head, an appeal to judgment with no source,
+                  a promise "alike" for human and AI with no word of written once, every record
+                  encrypted end to end. This class also reads the digest pieces
+                  (constitution/digest/*.md) and README.md, which restate the rules.
 
 Lines inside fenced code blocks are skipped for comparisons and dated facts (vectors and examples
 carry dates) and reported for the rest. A line ending in `<!-- stale-ok -->` is exempt; use it only
@@ -76,6 +86,7 @@ CLASSES = {
         (r"\bplain rules? \d+[a-z]?\b|\(G\d{1,2}\)|\(Scope; plain", None),
         (r"^#{2,6} .*\bD[1-9]\b|\(normative — D\d|\bD\d(?: / D\d)+\b", r"3\.3\.1|D-rules"),
         (r"ethically optimal|prioritisation heuristic|must be balanced|locally optimised|principle conflicts or trade-offs", None),
+        (r"stated, not filled|\bis theater\b|\bstrands no one\b|most abuse-prone instrument", None),
     ],
     "raw-paths": [
         (r"\bformal/[a-z_]+(?:/[A-Za-z_]+\.(?:tla|lean|py|md))?|\btools/[a-z_]+\.py|\bconstitution/[a-z_]+\.tsv|\blean:[a-z-]+:", r"Where the rest lives|What it promises|^\| (?:\d+|all of them) |evidence_refs|governance_policy\.tsv|claims\.tsv|evidence_pins\.tsv"),
@@ -86,13 +97,28 @@ CLASSES = {
         (r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\b", r"8\.6\.1|Fact Sheet"),
     ],
 }
+CLASSES["overclaims"] = [
+    (r"(?i)\blone (?:pause|halt|fire)\b[^.;|]*?\b(?:24 ?h(?:ours)?|a day)\b", r"charter|halt_fuse_secs|by default|where (?:the|it) (?:sets|states) none"),
+    (r"(?i)\bmock`?(?: trace)?(?: is)? refused", r"federation-tier"),
+    (r"(?i)\bhardware-attested\b", r"classical|location|attestation_evidence"),
+    (r"(?i)\b(?:untouched|unfindable) from then on\b", None),
+    (r"(?i)\bagree in any (?:arrival )?order\b|\bsame rows conclude the same\b", r"clock|first-held instant"),
+    (r"(?i)\ba \*?row\*? is one signed statement\b", r"several"),
+    (r"(?i)\bheals on the next commit\b|\bpreserves in full\b|\bstated, not filled\b|\bdeferral works today\b", None),
+    (r"(?i)\bcannot show (?:a different chunk|two viewers two histories)", r"published head"),
+    (r"(?i)\bweight of (?:scholarly|expert)\b", r"8\.6\.1"),
+    (r"(?i)\bfor human and AI(?: participants)? alike\b", r"written once|one text"),
+    (r"(?i)\bevery link and (?:every )?record is encrypted\b", None),
+]
+SUMMARY_FILES = sorted(glob.glob(os.path.join(ROOT, "constitution", "digest", "*.md"))) + [os.path.join(ROOT, "README.md")]
 CODE_SKIP = {"comparisons", "dated-facts"}
 
 
 def scan():
     hits = []
-    for f in FILES:
+    for f in FILES + SUMMARY_FILES:
         rel = os.path.relpath(f, ROOT)
+        classes = CLASSES if f in FILES else {"overclaims": CLASSES["overclaims"]}
         fenced = False
         for n, line in enumerate(open(f, encoding="utf-8"), 1):
             if line.lstrip().startswith("```"):
@@ -100,7 +126,7 @@ def scan():
                 continue
             if line.rstrip().endswith("<!-- stale-ok -->"):
                 continue
-            for cls, pats in CLASSES.items():
+            for cls, pats in classes.items():
                 if fenced and cls in CODE_SKIP:
                     continue
                 for pat, allow in pats:

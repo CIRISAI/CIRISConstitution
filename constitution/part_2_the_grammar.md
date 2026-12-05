@@ -2367,7 +2367,7 @@ A person's keys, a voice's room keys, a room, the accord and an infrastructure c
 
 ### 2.7.9 `kernel-limits` — What the kernel does not give
 
-- **No finality without the rows that show it.** Two nodes with the same rows, each first held at the same instant, conclude the same, and what is final by form or by receipts is final for every reader that holds them. A reader's own acknowledged head closes older heads for that reader only. Any other slot can be reopened by a key with standing on it.
+- **No finality without the rows that show it.** Two nodes with the same rows conclude the same where no answer turns on a first-held instant ([CC 2.7.1](#2.7.1)), and what is final by form or by receipts is final for every reader that holds them. A reader's own acknowledged head closes older heads for that reader only. Any other slot can be reopened by a key with standing on it.
 - **No conclusion from silence without a clock.** A window closes unopposed by a signed pair of rows, and the clock read is their signer's own ([CC 4.5.13](part_4_composition_governance.md#4.5.13)). The lapse of an unconfirmed halt is read on the halted node's own count of elapsed time. Nodes may differ until a landing reaches them.
 - **No decision that is not a function of rows.** Link and load decisions, retries, rendering and the prose rules given to a model stay outside the kernel.
 - **No invariant of the form "at least one".** Two honest keys acting concurrently can leave none. For a community the way back is the lock and the members' count ([CC 4.5.4](part_4_composition_governance.md#4.5.4)).

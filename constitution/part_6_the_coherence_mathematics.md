@@ -207,7 +207,7 @@ The **v3 vector family** **is the conformance gate for `AggregationMetaV1`**:
 - the `descend` ordered output,
 - and, staged in the register, the three calibration points as the executable similarity vector and the 900-near-duplicate fold as the R9 negative.
 
-Beyond wire conformance, **no operational benchmarking layer for the CC 6.1 mechanisms is specified anywhere in this document**. Annex J ([CC 8.8.8](part_8_appendices.md#8.8.8)) is the harness for the HE-300 benchmark (a 300-scenario subset of the Hendrycks ETHICS data set) and instruments none of the CC 6.1 mechanisms. That gap is stated, not filled.
+Beyond wire conformance, **no operational benchmarking layer for the CC 6.1 mechanisms is specified anywhere in this document**. Annex J ([CC 8.8.8](part_8_appendices.md#8.8.8)) is the harness for the HE-300 benchmark (a 300-scenario subset of the Hendrycks ETHICS data set) and instruments none of the CC 6.1 mechanisms.
 
 ### 6.1.5 `storage` — Durable storage: per-item replication and swarm rarity
 
