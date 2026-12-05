@@ -984,6 +984,20 @@
      "trust:{job}:{version}"
     ]
    }
+  },
+  {
+   "id": "age_band_self",
+   "title": "A declared age band stays with its person",
+   "when": "The row is a person's own declaration of their age band.",
+   "why": "Another node needs no minor's band to protect a minor, since a person with no assured adult row is read as the most-protective band. A band placed wider would only mark a child, so the row stays on its person's own nodes and a gate is answered yes or no.",
+   "basis": "text",
+   "cc_ref": "CC 3.4.11",
+   "quote": "An `age_self_declared` row is placed at `cohort_scope: self`, and no wider.",
+   "moves": {
+    "placement": [
+     "age_self_declared:band:{band}:{version}"
+    ]
+   }
   }
  ],
  "open": []

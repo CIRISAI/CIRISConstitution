@@ -787,3 +787,15 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 |---|---|
 | subject_rule | `trust:{job}:{version}` |
 
+## A declared age band stays with its person
+
+**When.** The row is a person's own declaration of their age band.
+
+**Why.** Another node needs no minor's band to protect a minor, since a person with no assured adult row is read as the most-protective band. A band placed wider would only mark a child, so the row stays on its person's own nodes and a gate is answered yes or no.
+
+**Text.** CC 3.4.11: "An `age_self_declared` row is placed at `cohort_scope: self`, and no wider."
+
+| column | families |
+|---|---|
+| placement | `age_self_declared:band:{band}:{version}` |
+

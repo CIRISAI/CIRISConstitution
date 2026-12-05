@@ -34,7 +34,7 @@ Each is kept by a named section and, where a machine can check it, by a model or
 10. What an agent and its node consume is measured, weighed before an act, and never hidden.
 11. Everything on the wire is encrypted and signed.
 
-This document creates no legal claim and rules on no legal matter. The bet behind it: there are two roads to safe powerful AI, train values you trust, or assume the model may be wrong and make its consequential acts refusable, attributable and stoppable by construction. This is the second road, and it is built so that an unaccountable AI cannot take part.
+This document creates no legal claim and rules on no legal matter. The bet behind it: assume the model may be wrong, and make its consequential acts refusable, attributable and stoppable by construction, so that an unaccountable AI cannot take part.
 
 ## Read it
 

@@ -10,7 +10,7 @@ act:ack	self_collective|targeted_family|targeted_room|commons		attest	yes		CC 2.
 activity_tier:{period}	self_collective|targeted_family|targeted_room|commons		attest|replace	no		CC 3.4.5.1
 admission:unit	self_collective|targeted_family|targeted_room|commons		attest|withdraw	yes		CC 2.7.11
 age_assurance:{level}:{band}:{version}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no	reads=own+age_self_declared:band:{band}:{version}&live; key=attested_key_id; pick=rank(government>provider>self); absent=protective; by=reader	CC 3.4.5.1
-age_self_declared:band:{band}:{version}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no	feeds=age_assurance:{level}:{band}:{version}	CC 3.4.5.1
+age_self_declared:band:{band}:{version}	self_collective		attest|replace|withdraw|recant	no	feeds=age_assurance:{level}:{band}:{version}	CC 3.4.11
 agent_files:{kind}:{platform_or_target}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no	reads=own&signer:member; test=score>=threshold ?default_trust:untrusted; by=reader	CC 3.4.5.1
 approach:{goal_id}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no		CC 3.4.5.1
 archive_release:{basis}	self_collective|targeted_family|targeted_room|commons		attest	no		CC 3.4.5.1

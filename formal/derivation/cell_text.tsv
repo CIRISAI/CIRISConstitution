@@ -95,3 +95,4 @@ location_proof:{version}	lifecycle	withdraws_by: {attester} | retraction_class: 
 location_proof:{version}	erasure_route	dsar (the subject's request) | purge	CC 3.3.3	a subject who wants to withdraw their location_proof AND compel deletion from substrate may emit a `consent_record`
 view_consent:{class}	cosign_rule	none	CC 4.5.13	Clicking it **publishes the viewer's own signed row naming the item**, a claim that binds nobody but the viewer
 view_consent:{class}	placement	self_collective | targeted_family | targeted_room | commons; follows: the item's scope	CC 3.1.9.2	placed where the item is placed
+age_self_declared:band:{band}:{version}	placement	self_collective	CC 3.4.11	An `age_self_declared` row is placed at `cohort_scope: self`, and no wider.

@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "970338fadc5a513f41e955b343710c79063c49aa45a62d4f2e4ff76ab74cbfd8",
+  "registry_sha256": "3efad0f0ea925b27060fa776a2acbcd107b72877f36b07d99be9df33fa144e22",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -529,7 +529,7 @@
      "quote": "A row carries its audience to the rows it names, when it is concluded, sits in the same room as the row it names, and its signer is already in that row's audience."
     }
    ],
-   "families_on_the_default": 143,
+   "families_on_the_default": 142,
    "reading": "a placement cell with rule default is the scope each row carries, chosen by its emitter; the audience of a row is the scopes entry for its cohort_scope; copy states whose audience a row joins because another row names it"
   },
   "body": {
@@ -1103,8 +1103,8 @@
       "acceptance": 2,
       "by_selector": 3,
       "end": 2,
-      "exercise": 156,
-      "none": 17,
+      "exercise": 155,
+      "none": 18,
       "offer": 4,
       "open": 10
      },
@@ -1227,10 +1227,10 @@
     "erasure_route": "purge (steward purge on a cosigned notice); legal_hold: none in code",
     "governance": "none"
    },
-   "families_on_it": 95,
+   "families_on_it": 94,
    "families_by_departures": {
-    "0": 95,
-    "1": 43,
+    "0": 94,
+    "1": 44,
     "2": 9,
     "3": 16,
     "4": 2,
@@ -1842,6 +1842,16 @@
      "basis": "text",
      "cc_ref": "CC 3.1.1",
      "quote": "carried as `dimension` values on `delegates_to` rows",
+     "cells": 1
+    },
+    {
+     "id": "age_band_self",
+     "title": "A declared age band stays with its person",
+     "when": "The row is a person's own declaration of their age band.",
+     "why": "Another node needs no minor's band to protect a minor, since a person with no assured adult row is read as the most-protective band. A band placed wider would only mark a child, so the row stays on its person's own nodes and a gate is answered yes or no.",
+     "basis": "text",
+     "cc_ref": "CC 3.4.11",
+     "quote": "An `age_self_declared` row is placed at `cohort_scope: self`, and no wider.",
      "cells": 1
     }
    ],
@@ -6848,15 +6858,9 @@
     "source": "cc-table"
    },
    "placement": {
-    "value": [
-     "self_collective",
-     "targeted_family",
-     "targeted_room",
-     "commons"
-    ],
+    "value": "self_collective",
     "source": "cc-table",
-    "cc_ref": "CC 3.4.5.1",
-    "rule": "default",
+    "cc_ref": "CC 3.4.11",
     "code": {
      "value": [
       "self_collective",
@@ -6864,8 +6868,7 @@
       "targeted_room",
       "commons"
      ],
-     "source": "gap",
-     "note": "any of {self_collective, targeted_family, targeted_room, commons}, signer-chosen (GAP: no per-family constraint)"
+     "source": "gap"
     }
    },
    "signer_rule": {
@@ -7128,10 +7131,10 @@
     "rule": "class"
    },
    "names_head": {
-    "value": "by_placement",
+    "value": "none",
     "source": "derived",
     "from": "placement, signer_rule",
-    "note": "placed at a room or a family and elsewhere",
+    "note": "a row of its signer's own, exercising no conferred standing",
     "cc_ref": "CC 2.4.1.1"
    },
    "shape": {
@@ -7165,10 +7168,10 @@
     "cc_ref": "CC 4.5.5"
    },
    "standing_act": {
-    "value": "exercise",
+    "value": "none",
     "source": "derived",
     "from": "names_head",
-    "note": "its rows name a head (by_placement)",
+    "note": "a row of its signer's own, exercising no conferred standing",
     "cc_ref": "CC 2.4.1.1"
    },
    "room_content": {
@@ -7253,8 +7256,14 @@
     "carries_kind_census": "—",
     "sources": "src/federation/namespace/namespace_registry.json:610; check@src/federation/admission.rs:1515; check_reserved_prefix_admission@src/federation/admission.rs:18328"
    },
-   "departs": [],
-   "because": {}
+   "departs": [
+    "placement"
+   ],
+   "because": {
+    "placement": [
+     "age_band_self"
+    ]
+   }
   },
   {
    "family": "agent_files:{kind}:{platform_or_target}",

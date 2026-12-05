@@ -26,6 +26,7 @@ admission:unit	projection	unbuilt	null
 admission:unit	erasure_route	unbuilt	null
 admission:unit	governance	unbuilt	null
 age_assurance:{level}:{band}:{version}	subject_rule	verdict_not_yours	{"attested_party": ["Targeted only (AV-84, cohort_standing_core)", "not_subject (attester != attested)"], "cardinality": "any", "for_key_id": "none", "in_audience": "no", "kind": "any", "must_be_registered": "attested yes, subjects no"}
+age_self_declared:band:{band}:{version}	placement	age_band_self	"self_collective"
 archive_release:{basis}	subject_rule	unbuilt	"none (held shut)"
 archive_release:{basis}	lifecycle	unbuilt	"none (held shut)"
 archive_release:{basis}	replication	unbuilt	"none (held shut)"

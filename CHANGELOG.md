@@ -32,6 +32,8 @@ The CIRIS Constitution is one document with one version line. Each release below
 - A device that takes a start places a KeyPackage row naming the Commit it joined at, under `refs.also.cites` (5.1, 2.6.1.4).
 - A seated device whose leaf is out asks to be added again by withdrawing its earlier vouch, and the committer names that withdrawal (5.1).
 - A committer removes every leaf whose vouch has ended at its Commit's instant or whose withdrawal is in the Commit's causal past; no row names a leaf vouch but its withdrawal, and a signing key has one leaf in a group (5.1).
+- A person's declared age band is placed at `self` and read by that person alone; a gate on age is answered yes or no (3.4.11).
+- An emergency shutdown gives its public notice at the shutdown (7.5.4).
 - A `trace:complete` row is signed by an agent's key, or it is refused `trace_signer_not_agent`; a trace row's shape faults carry `trace_field_shape_violation` (3.1.5).
 - A later bundle of a root is counted over its predecessor's live holders, and needs two voices, or one where the predecessor lists one holder. The floor holds per predecessor in a join, and a recovery stands outside it.
 - For a count over live holders, only a key's own row revokes it. A revocation signed by another key takes nobody out and sets no bound.
