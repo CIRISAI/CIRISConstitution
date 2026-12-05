@@ -279,6 +279,22 @@ pattern of its members: flat `pdma_*` and `idma_rule_*` members, no
 `generic` a 4.0.0 trace names the policy's version but not the policy
 document itself.
 
+**The manifests.**  In trace format 4.0.0 `ACTION_RESULT` also
+carries, at every level, the digests of the three manifests the agent
+ran under ({{action-result}}).  `accord_manifest_sha256` names the
+ethics, accord and guide texts.  `template_manifest_sha256` names the
+identity templates.  `reasoning_manifest_sha256` names the reasoning
+text: the policy document and its ledger, the stage prompts, the
+strings files and the response schemas the model is shown.  The
+accord holder signs each manifest.  A `generic` 4.0.0 trace therefore
+names the reasoning set that includes the policy document, not only
+the policy's version.  In the reference agent at version 3.0 the
+accord manifest is verified at startup, and the reasoning manifest's
+digest is emitted without that check.  A verifier therefore checks the
+holder's signature against the digest; it does not assume that one
+exists.  The reference agent also keeps a ledger in which each
+`policy_version` names exactly one policy document.
+
 ## Sources and Their Status {#sources}
 
 The normative content of this document mirrors the agent's wire
@@ -1574,6 +1590,34 @@ policy_version:
   sealed trace when no call of the thought had a manifest.  It is not
   a required member.
 
+accord_manifest_sha256, template_manifest_sha256, reasoning_manifest_sha256:
+: The digests, each as 64 lowercase hexadecimal digits, of the accord
+  manifest, the template manifest and the reasoning manifest the agent
+  loaded.  Each is the digest that the accord holder's signature over
+  that manifest covers.  `reasoning_manifest_sha256` is also carried in
+  each context manifest of the thought
+  ({{I-D.moore-scitt-ciris-trace-context}}).  The digest of a manifest
+  is not evidence that the manifest was signed or verified: a verifier
+  checks the signature against it.  In the 4.0.0 schema file the three
+  are required members of `ACTION_RESULT`.
+
+profile_in_force_sha256:
+: The digest of the agent's identity profile in force when the
+  thought's context was gathered.  It is the base template's link and
+  the identity amendments counted in force, digested as the
+  Constitution's profile digest ({{CC}}).  It changes when an amendment
+  is approved or the base template changes.  The boot record
+  `identity_profile_sha256` of THOUGHT_START is the profile verified
+  when the process started, and does not.  It is present when the
+  profile verified, or was contested with an expected digest.
+
+profile_in_force_status:
+: The status of that same profile: `verified`, `contested`,
+  `unanchored` (no base link), `mismatch` (the held text does not
+  match its signed rows, and no amendment counts) or `not_loaded` (the
+  thought's context held no identity profile).  It is required, so an
+  absent `profile_in_force_sha256` is always explained.
+
 signed_guidance_in_force, amendment_in_force, id_scoped, advisory_rule:
 : The four facts of the context manifests of the thought's model
   calls, each true when the fact of that name is true in the manifest
@@ -1610,6 +1654,12 @@ action-result = {
   ? requester_id: tstr / null,      ; G  4.0.0; 16 lowercase hex
   ? benefit_exchanged: bool,        ; G  4.0.0, required
   ? policy_version: int / null,     ; G  4.0.0
+  ? accord_manifest_sha256: tstr,   ; G  4.0.0, required; 64 hex
+  ? template_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
+  ? reasoning_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
+  ? profile_in_force_sha256: tstr,  ; G  4.0.0; 64 hex
+  ? profile_in_force_status: "verified" / "contested" / "unanchored" /
+      "mismatch" / "not_loaded",   ; G  4.0.0, required
   ? signed_guidance_in_force: bool, ; G  4.0.0, required
   ? amendment_in_force: bool,       ; G  4.0.0, required
   ? id_scoped: bool,                ; G  4.0.0, required

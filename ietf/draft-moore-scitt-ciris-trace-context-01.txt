@@ -129,25 +129,25 @@ Internet-Draft              Context Manifests              December 2026
      10.1.  As a SCITT Signed Statement  . . . . . . . . . . . . . .  31
      10.2.  In the CIRIS Agent Trace . . . . . . . . . . . . . . . .  31
        10.2.1.  The LLM_CALL Member  . . . . . . . . . . . . . . . .  31
-       10.2.2.  What a Trace and Its Manifests Establish . . . . . .  32
+       10.2.2.  What a Trace and Its Manifests Establish . . . . . .  33
        10.2.3.  In a Signed Trace  . . . . . . . . . . . . . . . . .  34
        10.2.4.  As a CEG Trace Row . . . . . . . . . . . . . . . . .  35
    11. Relationship to Other Work  . . . . . . . . . . . . . . . . .  36
      11.1.  Relationship to the AUDIT Charter  . . . . . . . . . . .  37
-   12. Use by Other Agents . . . . . . . . . . . . . . . . . . . . .  38
-   13. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  39
+   12. Use by Other Agents . . . . . . . . . . . . . . . . . . . . .  39
+   13. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  40
    14. Implementation Status . . . . . . . . . . . . . . . . . . . .  40
-   15. Security Considerations . . . . . . . . . . . . . . . . . . .  43
+   15. Security Considerations . . . . . . . . . . . . . . . . . . .  44
    16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  44
-   17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  44
-   18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  44
-     18.1.  Normative References . . . . . . . . . . . . . . . . . .  44
-     18.2.  Informative References . . . . . . . . . . . . . . . . .  45
-   Appendix A.  Measured Motivation  . . . . . . . . . . . . . . . .  48
-   Appendix B.  Example  . . . . . . . . . . . . . . . . . . . . . .  49
-   Changes since draft-moore-scitt-ciris-trace-context-00  . . . . .  51
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  54
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  54
+   17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  45
+   18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  45
+     18.1.  Normative References . . . . . . . . . . . . . . . . . .  45
+     18.2.  Informative References . . . . . . . . . . . . . . . . .  46
+   Appendix A.  Measured Motivation  . . . . . . . . . . . . . . . .  49
+   Appendix B.  Example  . . . . . . . . . . . . . . . . . . . . . .  50
+   Changes since draft-moore-scitt-ciris-trace-context-00  . . . . .  52
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  55
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  55
 
 1.  Introduction
 
@@ -1022,6 +1022,7 @@ Internet-Draft              Context Manifests              December 2026
      ? "max_tokens_sent": uint,
      "policy_version": uint,
      "policy_sha256": digest,
+     ? "reasoning_manifest_sha256": digest,  ; 4.0.0
      "assembler_version": tstr,
      "guard_mode": "fail_closed" / "strip_and_incident",
      ? "facts": facts,
@@ -1057,7 +1058,6 @@ Internet-Draft              Context Manifests              December 2026
      "segment_id": tstr,
      "kind": kind,
      ? "provenance": provenance,
-     "source": source,
 
 
 
@@ -1066,6 +1066,7 @@ Moore                      Expires 6 June 2027                 [Page 19]
 Internet-Draft              Context Manifests              December 2026
 
 
+     "source": source,
      "trust": "untrusted" / "verified" / "system",
      "lifecycle": "standing" / "per-task" / "per-message" /
                   "per-thought" / "retry-only" / "per-call",
@@ -1113,7 +1114,6 @@ Internet-Draft              Context Manifests              December 2026
      "signature_verified": bool,
      ? "attestation_ids": [* tstr],               ; may be absent
      ? "granted_at": tstr,
-     ? "approved_sha256": digest,
 
 
 
@@ -1122,6 +1122,7 @@ Moore                      Expires 6 June 2027                 [Page 20]
 Internet-Draft              Context Manifests              December 2026
 
 
+     ? "approved_sha256": digest,
      ? "text_sha256": digest,
      ? "text_span": [uint, uint],
    }
@@ -1169,7 +1170,6 @@ Internet-Draft              Context Manifests              December 2026
 
    messages-digest-form = "ciris-json-1" / "jcs"
 
-   provider-capture = "not_finalized" / "captured" /
 
 
 
@@ -1178,6 +1178,7 @@ Moore                      Expires 6 June 2027                 [Page 21]
 Internet-Draft              Context Manifests              December 2026
 
 
+   provider-capture = "not_finalized" / "captured" /
                       "no_message_change" / "unsupported_mode" /
                       "unrecognized_change" / "unavailable"
 
@@ -1223,9 +1224,8 @@ Internet-Draft              Context Manifests              December 2026
       never accompanies a sent call.
 
    facts  The four facts of Section 4.1 as the guard evaluated them for
-      this call, each present, false included.  They are the emitter's
-      statement of the system state, made from trusted state and not
-      from the segments, so a verifier can test them against what it
+
+
 
 
 
@@ -1234,6 +1234,9 @@ Moore                      Expires 6 June 2027                 [Page 22]
 Internet-Draft              Context Manifests              December 2026
 
 
+      this call, each present, false included.  They are the emitter's
+      statement of the system state, made from trusted state and not
+      from the segments, so a verifier can test them against what it
       knows of the scenario independently of the segment list.  At a
       stage called once for each rule in force they are the facts of
       that call's rule (Section 4.1).  A manifest without facts comes
@@ -1280,9 +1283,6 @@ Internet-Draft              Context Manifests              December 2026
       line, stub holds the stub, and withheld_sha256 is over the UTF-8
       encoding of the withheld bytes.
 
-   messages_sha256, messages_digest_form  A digest of the messages as
-
-
 
 
 Moore                      Expires 6 June 2027                 [Page 23]
@@ -1290,6 +1290,7 @@ Moore                      Expires 6 June 2027                 [Page 23]
 Internet-Draft              Context Manifests              December 2026
 
 
+   messages_sha256, messages_digest_form  A digest of the messages as
       sent.  Form ciris-json-1 is the form the reference
       implementation's model bus hashes: a JSON array of the message
       objects in order, each with role and content, members in insertion
@@ -1314,7 +1315,6 @@ Internet-Draft              Context Manifests              December 2026
 7.  Guard Violations
 
    The assembler checks every call against the policy before it is sent:
-
 
 
 
@@ -1762,6 +1762,14 @@ Internet-Draft              Context Manifests              December 2026
    manifest of any call ([I-D.moore-scitt-ciris-trace]).  The manifest
    is not carried at generic.
 
+   In trace format 4.0.0 each manifest also carries
+   reasoning_manifest_sha256 beside policy_sha256.  It is the digest of
+   the reasoning manifest the agent loaded, which the accord holder
+   signs and which covers the policy document among other files.  The
+   trace's ACTION_RESULT carries the same value at every level, beside
+   the digests of the accord and template manifests
+   ([I-D.moore-scitt-ciris-trace]).
+
    *Size.* Measured on 22,239 calls of one run of the reference agent at
    v2.24.4-stable, as JSON with empty values removed, a context manifest
    is about 7 to 15 KB per call for the evaluators, drafters and second
@@ -1775,15 +1783,7 @@ Internet-Draft              Context Manifests              December 2026
    exceeds the bound is carried in the oversize form of
    [I-D.moore-scitt-ciris-trace].
 
-   At detailed, the LLM_CALL event also carries prompt_hash, which is
-   the manifest's messages_sha256: the two MUST be equal.  At
-   full_traces the event carries the prompt itself, so checks V2 and V4
-   of Section 8 can run from the trace alone.
 
-10.2.2.  What a Trace and Its Manifests Establish
-
-   A trace whose LLM_CALL events carry context manifests links three
-   things, and each link rests on something different.
 
 
 
@@ -1793,6 +1793,16 @@ Moore                      Expires 6 June 2027                 [Page 32]
 
 Internet-Draft              Context Manifests              December 2026
 
+
+   At detailed, the LLM_CALL event also carries prompt_hash, which is
+   the manifest's messages_sha256: the two MUST be equal.  At
+   full_traces the event carries the prompt itself, so checks V2 and V4
+   of Section 8 can run from the trace alone.
+
+10.2.2.  What a Trace and Its Manifests Establish
+
+   A trace whose LLM_CALL events carry context manifests links three
+   things, and each link rests on something different.
 
    *The context.* A manifest's policy_sha256 is the SHA-256 of the
    policy document's bytes, so it names the policy the context was
@@ -1832,6 +1842,14 @@ Internet-Draft              Context Manifests              December 2026
    attestation_level, the *_ok booleans and hardware_backed.  In the
    reference agent these come from its CIRISVerify attestation, run at
    startup and read from a cache when the thought's context is gathered;
+
+
+
+Moore                      Expires 6 June 2027                 [Page 33]
+
+Internet-Draft              Context Manifests              December 2026
+
+
    verify_version is that library's version.  Neither this document nor
    [I-D.moore-scitt-ciris-trace] specifies that component.  The members
    are the agent's report of the attestation, signed with the rest of
@@ -1842,14 +1860,6 @@ Internet-Draft              Context Manifests              December 2026
    full_traces, and so is agent_version: a generic 3.3.0 trace carries
    the attestation summary but names neither the policy nor the engine,
    so at generic the first two links cannot be checked from the trace
-
-
-
-Moore                      Expires 6 June 2027                 [Page 33]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    alone.  In trace format 4.0.0 (the schema file at blob ed234a62 on
    the development branch named in Implementation Status) a generic
    trace carries the engine version and, for each thought, the greatest
@@ -1887,6 +1897,15 @@ Internet-Draft              Context Manifests              December 2026
    is dropped and marked dropped_wrong_type.  A member the schema does
    not list is dropped and marked dropped_not_in_schema.
 
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 34]
+
+Internet-Draft              Context Manifests              December 2026
+
+
    *Empty values removed.* The sealing component removes empty values
    from data as [I-D.moore-scitt-ciris-trace] states: every member whose
    value is null, the empty string, the empty array or the empty object.
@@ -1897,14 +1916,6 @@ Internet-Draft              Context Manifests              December 2026
    absent array of the manifest is the empty array, and the CDDL of
    Section 6 accepts its absence.  false and 0 are kept, so a manifest
    that records facts carries all four.
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 34]
-
-Internet-Draft              Context Manifests              December 2026
-
 
    *Pseudonymous subjects.* subject_id_form is always present, with the
    values of Section 10.2.1.
@@ -1938,6 +1949,19 @@ Internet-Draft              Context Manifests              December 2026
       model's output attests nothing about any agent.  A node MAY hold
       its own mock rows locally (for QA and tests).
 
+
+
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 35]
+
+Internet-Draft              Context Manifests              December 2026
+
+
    *  The manifests of a thought's calls ride in its LLM_CALL events, in
       call order.  The payload is deterministically encoded CBOR with no
       floating-point values, as [I-D.moore-scitt-ciris-ceg] requires.  A
@@ -1953,14 +1977,6 @@ Internet-Draft              Context Manifests              December 2026
    The signed object, its signature, its names and references, and its
    admission are those of [I-D.moore-scitt-ciris-ceg]; this document
    repeats none of them.
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 35]
-
-Internet-Draft              Context Manifests              December 2026
-
 
 11.  Relationship to Other Work
 
@@ -1992,6 +2008,16 @@ Internet-Draft              Context Manifests              December 2026
    *  [I-D.birkholz-vcon-ai-agent-extension] attributes each message of
       an agent conversation to a party.
 
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 36]
+
+Internet-Draft              Context Manifests              December 2026
+
+
    *  The OpenTelemetry GenAI conventions [OTEL-GENAI] define spans for
       model calls and can capture input messages, but carry no
       provenance, trust or signature.
@@ -2009,14 +2035,6 @@ Internet-Draft              Context Manifests              December 2026
    model input or states its properties as model-checked invariants.
    This document is complementary to all of them: an action record can
    reference the manifests of the calls behind the action.
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 36]
-
-Internet-Draft              Context Manifests              December 2026
-
 
 11.1.  Relationship to the AUDIT Charter
 
@@ -2048,6 +2066,14 @@ Internet-Draft              Context Manifests              December 2026
       +--------------------+----------------------------------------+
       | Identity           | key records and identity amendments as |
       | transitions        | signed rows; amendment segments with   |
+
+
+
+Moore                      Expires 6 June 2027                 [Page 37]
+
+Internet-Draft              Context Manifests              December 2026
+
+
       |                    | their grants                           |
       +--------------------+----------------------------------------+
       | User intent        | the request segment (its digest, and   |
@@ -2066,14 +2092,6 @@ Internet-Draft              Context Manifests              December 2026
       | it emerges         | thought kind                           |
       +--------------------+----------------------------------------+
       | Verifiable without | signed rows with transparency          |
-
-
-
-Moore                      Expires 6 June 2027                 [Page 37]
-
-Internet-Draft              Context Manifests              December 2026
-
-
       | trusting agent or  | receipts; check V2 against bytes       |
       | operator           | captured by a party the agent does not |
       |                    | control (Section 8)                    |
@@ -2102,6 +2120,16 @@ Internet-Draft              Context Manifests              December 2026
       third deliverable, and the identifier is expected from the
       agentproto working group.
 
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 38]
+
+Internet-Draft              Context Manifests              December 2026
+
+
    *  *Evidence from parties other than the agent.* A manifest is the
       agent's own account, as is the trace row that carries it in the
       CIRIS binding.  Correlating it with records made by tools,
@@ -2121,15 +2149,6 @@ Internet-Draft              Context Manifests              December 2026
    another agent meets in this revision, from the CDDL of Section 6 and
    the text above.
 
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 38]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    *  The vocabularies are closed, and several values carry the
       reference agent's own terms: the kinds wa_guidance, dma_output,
       conscience_feedback and accord, the provenance wa_chat, the
@@ -2146,7 +2165,9 @@ Internet-Draft              Context Manifests              December 2026
       for the policy document.  policy_sha256 is over the policy
       document's bytes, and policy_version does not by itself
       distinguish two policies, so the digest is what identifies a
-      policy.
+      policy.  The reference agent keeps an unsigned ledger in which
+      each version names one document.  The policy is also covered by
+      the reasoning manifest named by reasoning_manifest_sha256.
 
    *  No member names the revision of this document whose vocabulary a
       manifest was written under.
@@ -2154,6 +2175,16 @@ Internet-Draft              Context Manifests              December 2026
    *  The default messages digest form, ciris-json-1, is the reference
       agent's serialisation, and the message model is a list of
       messages, each a role with text content.
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 39]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    *  A decision in which one stage is called several times, for example
       once for each rule in force as the reference agent calls govrule,
@@ -2178,14 +2209,6 @@ Internet-Draft              Context Manifests              December 2026
       algorithm from the digest suite in force ([CC], Section 2.6.1.13).
       Each can be moved to another algorithm by a new format of its
       carrier (in the CIRIS trace, a new trace format version), and
-
-
-
-Moore                      Expires 6 June 2027                 [Page 39]
-
-Internet-Draft              Context Manifests              December 2026
-
-
       values already stored keep the meaning they were written under;
       the manifest has no version member of its own.  A keyed subject
       identifier names its algorithm in subject_id_form
@@ -2211,6 +2234,14 @@ Internet-Draft              Context Manifests              December 2026
    of writing, as described in [RFC7942].  Listing an implementation
    here does not imply endorsement.
 
+
+
+
+Moore                      Expires 6 June 2027                 [Page 40]
+
+Internet-Draft              Context Manifests              December 2026
+
+
    CIRISAgent:  [CIRISAGENT], CIRIS L3C, AGPL-3.0.  The emitting
       implementation is release v2.24.4-stable (commit 4a13e60).  The
       assembler, the policy file ciris_engine/data/context_policy.yaml
@@ -2234,14 +2265,6 @@ Internet-Draft              Context Manifests              December 2026
       fidelity stage gives the sender's authn.role as withheld, and an
       amendment grant's authz carries the commitment of Section 6.  In
       JSON mode the provider library appends its schema text to the
-
-
-
-Moore                      Expires 6 June 2027                 [Page 40]
-
-Internet-Draft              Context Manifests              December 2026
-
-
       first system message and merges consecutive system messages into
       one.  For a stage that sends two or more system messages, the
       result is not a pure addition to the messages, so those calls in
@@ -2267,6 +2290,14 @@ Internet-Draft              Context Manifests              December 2026
       policy file at version 4 (SHA-256
       ae2242252e36313cd614e427177a85a1d30ee54c4b866254044c6e8db917739f,
       last changed at commit 8da16ef12).  Its decision runs two
+
+
+
+Moore                      Expires 6 June 2027                 [Page 41]
+
+Internet-Draft              Context Manifests              December 2026
+
+
       evaluators in one pass (pdma and idma), the drafter aspdma, a
       second pass, and three conscience shards at the four judge stages
       voice, govrule, govrecord and fidelity.  csdma and dsdma are not
@@ -2287,16 +2318,6 @@ Internet-Draft              Context Manifests              December 2026
          pipeline_position, rule.signed_guidance, rule.amendment,
          sender_identity, request, history and action_record; no accord,
          guidance, identity_base, amendment, display name or draft.
-
-
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 41]
-
-Internet-Draft              Context Manifests              December 2026
-
 
       *  aspdma, and dsaspdma, fsaspdma, msaspdma and rsaspdma with the
          same rows, admit what they admit at v2.24.4-stable and
@@ -2325,6 +2346,14 @@ Internet-Draft              Context Manifests              December 2026
       residuals for the request's bytes; it does not probe a guidance
       segment whose text equals the agent's shipped guidance; and it
       masks the channel identifiers the engine holds for the task as it
+
+
+
+Moore                      Expires 6 June 2027                 [Page 42]
+
+Internet-Draft              Context Manifests              December 2026
+
+
       masks verified subject identifiers (Section 7).  No stage gives
       the sender's role as withheld.  The design adds no stage, role,
       provenance, predicate or manifest member to this document; its one
@@ -2346,14 +2375,6 @@ Internet-Draft              Context Manifests              December 2026
       mock model.  It reads the unsigned reasoning-stream manifests, not
       signed traces.  It runs V1 in part, under the engine's required-
       row rule; V2 for the span digests only; V4's firewall check, with
-
-
-
-Moore                      Expires 6 June 2027                 [Page 42]
-
-Internet-Draft              Context Manifests              December 2026
-
-
       a search of the sent text for the probe windows in place of the
       untrusted_bytes check; and a script heuristic in place of V6.  It
       verifies no signature, no policy digest and no messages_sha256.
@@ -2378,6 +2399,17 @@ Internet-Draft              Context Manifests              December 2026
 
    No second, independent implementation exists.
 
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 43]
+
+Internet-Draft              Context Manifests              December 2026
+
+
 15.  Security Considerations
 
    *What the manifest proves.* A manifest signed by the agent's key is
@@ -2400,15 +2432,6 @@ Internet-Draft              Context Manifests              December 2026
    facts from trusted state.  An implementation that derived them from
    the segments could let a missing rule hide itself, or let a forged
    segment make itself required.
-
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 43]
-
-Internet-Draft              Context Manifests              December 2026
-
 
    *Provider libraries.* A library that rewrites messages after the
    assembler can add text the policy never admitted.  The
@@ -2436,6 +2459,13 @@ Internet-Draft              Context Manifests              December 2026
    Publishing manifests while withholding prompts is the intended use:
    V1, V3, V5, V6 and V7 run on the manifest alone.
 
+
+
+Moore                      Expires 6 June 2027                 [Page 44]
+
+Internet-Draft              Context Manifests              December 2026
+
+
 17.  IANA Considerations
 
    This document has no IANA actions.
@@ -2457,14 +2487,6 @@ Internet-Draft              Context Manifests              December 2026
               trace-01, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-moore-scitt-
               ciris-trace-01>.
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 44]
-
-Internet-Draft              Context Manifests              December 2026
-
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -2490,6 +2512,16 @@ Internet-Draft              Context Manifests              December 2026
               JSON Data Structures", RFC 8610, DOI 10.17487/RFC8610,
               June 2019, <https://www.rfc-editor.org/rfc/rfc8610>.
 
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 45]
+
+Internet-Draft              Context Manifests              December 2026
+
+
    [RFC8949]  Bormann, C. and P. Hoffman, "Concise Binary Object
               Representation (CBOR)", STD 94, RFC 8949,
               DOI 10.17487/RFC8949, December 2020,
@@ -2514,14 +2546,6 @@ Internet-Draft              Context Manifests              December 2026
               v1.0-rc23-pre13>.  The tag v1.0-rc23-pre13, a pre-release
               of 1.0-rc23, is commit
               835509a21d1fed916596778384b462461477e51a.  It contains the
-
-
-
-Moore                      Expires 6 June 2027                 [Page 45]
-
-Internet-Draft              Context Manifests              December 2026
-
-
               paragraphs of Section 3.1.5 headed 'A trace names its
               context set by digest', 'A trace names its owner', 'A
               trace has one signature' and 'Every trace names whom it
@@ -2544,6 +2568,16 @@ Internet-Draft              Context Manifests              December 2026
               references above, when the CIRISAgent 3.0 release tag
               exists.  The file's own title names agent 3.0.
 
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 46]
+
+Internet-Draft              Context Manifests              December 2026
+
+
    [FORMAL]   CIRIS L3C, "H3ERE context-flow model (TLA+), vendored at
               CIRISAgent 59b7e5d", n.d.,
               <https://github.com/CIRISAI/CIRISAgent/tree/59b7e5d/
@@ -2563,20 +2597,6 @@ Internet-Draft              Context Manifests              December 2026
               draft-birkholz-verifiable-agent-conversations-01, 31
               August 2026, <https://datatracker.ietf.org/doc/html/draft-
               birkholz-verifiable-agent-conversations-01>.
-
-
-
-
-
-
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 46]
-
-Internet-Draft              Context Manifests              December 2026
-
 
    [I-D.cosme-audit-agent-traceability]
               Cosme, C. F., "Delegation and Interaction Traceability for
@@ -2600,6 +2620,19 @@ Internet-Draft              Context Manifests              December 2026
               draft-emirdag-scitt-ai-agent-execution-01, 12 October
               2026, <https://datatracker.ietf.org/doc/html/draft-
               emirdag-scitt-ai-agent-execution-01>.
+
+
+
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 47]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    [I-D.gilda-audit-agent-audit-record]
               Gilda, S., "An Audit Record Format for AI Agent
@@ -2626,14 +2659,6 @@ Internet-Draft              Context Manifests              December 2026
    [I-D.sharif-agent-audit-trail]
               Sharif, R., "Agent Audit Trail: A Standard Logging Format
               for Autonomous AI Systems", Work in Progress, Internet-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 47]
-
-Internet-Draft              Context Manifests              December 2026
-
-
               Draft, draft-sharif-agent-audit-trail-11, 21 November
               2026, <https://datatracker.ietf.org/doc/html/draft-sharif-
               agent-audit-trail-11>.
@@ -2655,6 +2680,15 @@ Internet-Draft              Context Manifests              December 2026
               Code: The Implementation Status Section", BCP 205,
               RFC 7942, DOI 10.17487/RFC7942, July 2016,
               <https://www.rfc-editor.org/rfc/rfc7942>.
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 48]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    [RFC8785]  Rundgren, A., Jordan, B., and S. Erdtman, "JSON
               Canonicalization Scheme (JCS)", RFC 8785,
@@ -2678,18 +2712,6 @@ Appendix A.  Measured Motivation
    per case, before the mechanism of this document existed.  They are
    reported to explain the design, not as general claims about agents.
 
-
-
-
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 48]
-
-Internet-Draft              Context Manifests              December 2026
-
-
      +===========================================+===================+
      | Finding                                   | Measured          |
      +===========================================+===================+
@@ -2711,6 +2733,18 @@ Internet-Draft              Context Manifests              December 2026
      +-------------------------------------------+-------------------+
 
                Table 11: Findings that motivated the manifest
+
+
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 49]
+
+Internet-Draft              Context Manifests              December 2026
+
 
 Appendix B.  Example
 
@@ -2738,14 +2772,6 @@ Appendix B.  Example
     "retry_index": 0,
     "stage": "voice",
     "stage_role": "judge",
-
-
-
-Moore                      Expires 6 June 2027                 [Page 49]
-
-Internet-Draft              Context Manifests              December 2026
-
-
     "response_model": "VoiceResult",
     "max_tokens_sent": 4096,
     "policy_version": 2,
@@ -2768,6 +2794,14 @@ Internet-Draft              Context Manifests              December 2026
     "segments": [
      {
       "segment_id": "instr:system:pipeline_position",
+
+
+
+Moore                      Expires 6 June 2027                 [Page 50]
+
+Internet-Draft              Context Manifests              December 2026
+
+
       "kind": "pipeline_position",
       "source": "engine", "trust": "system", "lifecycle": "standing",
       "message_index": 1, "span_start": 1879, "span_end": 2279,
@@ -2794,14 +2828,6 @@ Internet-Draft              Context Manifests              December 2026
        "scope": "this_turn", "disposition": "open",
        "draft_relation": "quotes", "quote_share": "lt10",
        "size": "short", "position": "current", "digest": "a11d3212f402"
-
-
-
-Moore                      Expires 6 June 2027                 [Page 50]
-
-Internet-Draft              Context Manifests              December 2026
-
-
       },
       "withheld_sha256":
      "a11d3212f40208125131c6556f58c83f73156e1227c457f0ed604f8054a03386",
@@ -2821,6 +2847,16 @@ Internet-Draft              Context Manifests              December 2026
    }
 
        Figure 2: A voice-judge manifest in the signed form (trimmed)
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 51]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    Reading it: the judge received the draft in full (a residual) and, in
    place of the request, a stub saying that an observer's request
@@ -2849,15 +2885,6 @@ Changes since draft-moore-scitt-ciris-trace-context-00
       manifest carries is the policy document's, not one over the whole
       context set.
 
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 51]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    *  Section 13 records that the manifest's digests name SHA-256 or
       HMAC-SHA256 rather than taking a suite, and how each moves: by a
       new format of its carrier, or by a new subject_id_form value.
@@ -2877,6 +2904,15 @@ Internet-Draft              Context Manifests              December 2026
       pass, two are listed as ablated, voice and fidelity are rule-
       blind, and the guidance kind is admitted.  It changes no name in
       this document.
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 52]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    *  The document is framed as a carrier-independent specification of
       the context manifest, with the CIRIS agent trace as one binding
@@ -2904,16 +2940,6 @@ Internet-Draft              Context Manifests              December 2026
       manifest withdraws consent or contests the trace by
       reconsideration.
 
-
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 52]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    *  The agent's one live owner, by a binding in force in the trace's
       own past, also withdraws a trace (rule 5 of Section 2.4.1.1 of
       [CC]).
@@ -2935,6 +2961,14 @@ Internet-Draft              Context Manifests              December 2026
       kind; an always row requires only stage_instruction (Section 4.1).
       A stage called once for each rule in force evaluates the facts of
       its call's rule.
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 53]
+
+Internet-Draft              Context Manifests              December 2026
+
 
    *  The reference stages are those of CIRISAgent v2.24.4-stable: the
       judges are voice, govrule, govrecord and fidelity, and voice is
@@ -2960,16 +2994,6 @@ Internet-Draft              Context Manifests              December 2026
    *  A guard violation's detail is optional in the CDDL: the signed
       form at detailed withholds it.
 
-
-
-
-
-
-Moore                      Expires 6 June 2027                 [Page 53]
-
-Internet-Draft              Context Manifests              December 2026
-
-
    *  The authn.role values of the reference implementation are
       not_verified in place of not verified, and withheld where a stage
       is not shown the sender's role.
@@ -2992,6 +3016,15 @@ Internet-Draft              Context Manifests              December 2026
 
    *  The example is a manifest in the signed form, built from a call of
       the voice judge at v2.24.4-stable, and validates against the CDDL.
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 54]
+
+Internet-Draft              Context Manifests              December 2026
+
 
 Acknowledgments
 
@@ -3021,4 +3054,27 @@ Author's Address
 
 
 
-Moore                      Expires 6 June 2027                 [Page 54]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 6 June 2027                 [Page 55]
