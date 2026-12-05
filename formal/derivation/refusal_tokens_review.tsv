@@ -713,6 +713,7 @@ trace_format_v	not_a_token		registry or manifest member, or a file name
 trace_id	not_a_token		payload or envelope member
 trace_manifest	not_a_token		payload or envelope member
 trace_run_kind_mock	refusal		the text says refused
+trace_signer_not_agent	refusal		the text says refused
 transit_xwing_hkdf_sha256	not_a_token		key, suite or member name
 transit_xwing_pubkey	not_a_token		payload or envelope member
 transmission_principle	not_a_token		enumeration value, not a fault
