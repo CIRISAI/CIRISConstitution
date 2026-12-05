@@ -13,6 +13,8 @@ run python3 tools/cc_namespace_match.py --write-vectors
 run python3 tools/build_cc_signed_object.py
 run python3 tools/build_cc_signed_object_v2.py
 run python3 tools/build_governance_policy.py
+run python3 tools/check_policy_acts.py
+run python3 tools/check_mesh_config_keys.py
 run python3 tools/build_csd4_chain.py
 run python3 tools/topology_to_cfg.py --all
 run python3 tools/build_promise_status.py
@@ -31,6 +33,7 @@ run python3 tools/span_of.py --self-test
 run python3 tools/check_lifecycle_coverage.py
 run python3 tools/check_family_kinds.py --check
 run python3 tools/build_family_model.py --check
+run python3 tools/build_adopter_files.py --check
 run python3 tools/cc_family_select.py --self-test
 run python3 tools/cc_family_select.py --check
 run python3 tools/guard_grammar.py
@@ -63,13 +66,14 @@ run python3 -I formal/causal_kernel/check_roomkey.py
 run python3 -I formal/leaf_vouch/check_leaf_vouch.py
 run python3 -I formal/binding_carriage/check_binding_carriage.py
 run python3 -I formal/join_audience/check_join_audience.py
-run python3 -I formal/causal_kernel/check_rosters.py
+run python3 -I formal/causal_kernel/kernel_path.py check_rosters
 run python3 -I formal/causal_kernel/check_door.py
 run python3 -I formal/causal_kernel/check_time.py
 run python3 -I formal/causal_kernel/check_shapes.py
 run python3 -I formal/causal_kernel/check_key_end.py
 run python3 -I formal/causal_kernel/check_purge.py
 run python3 -I formal/ceremony/check_ceremony.py
+run python3 -I formal/admission/check_admission.py
 run bash formal/causal_order/build.sh
 run bash formal/audience_view/build.sh
 run python3 -B tools/kx_check.py --check

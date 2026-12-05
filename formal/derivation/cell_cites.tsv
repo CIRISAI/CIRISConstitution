@@ -149,7 +149,7 @@ census:composite:{class}	placement	agree	CC 6.1.9	the composite `census:composit
 census:composite:{class}	placement	fills	CC 3.1.3	Federation scope.
 census:composite:{class}	placement	fills	CC 6.1.9	the composite `census:composite:{class}:v1`, both federation-scope rows
 census:composite:{class}	projection	agree	CC 6.1.9	A reader computes the median bucket and the trimmed statistics from it, and a relief reads the median.
-census:composite:{class}	signer_rule	agree	CC 3.1.3	**A node's census return, one share of two** ([CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9)): an **addressed** row whose signed `for_key_id` is one of the period's two serve seats, carrying `period`, `return_token`, `share_index` ∈ {0,
+census:composite:{class}	signer_rule	agree	CC 3.1.3	**A node's census return, one share of two** ([CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9)): an **addressed** row whose signed `for_key_id` names a serve seat. The honest sender addresses the period's drawn pair ([CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9)). The row carries `period`, `return_token`, `share_index` ∈ {0,
 census:expected_active	body	agree	CC 8.11.9	Merkle root over the accepted tokens; a contributor checks its token's path against it; both partials of a period must carry the same root.
 census:expected_active	body	agree	CC 8.11.9	The census period index on the global cadence (CC 5.4.5).
 census:expected_active	fold	agree	CC 3.1.3	`active_count` (owners active in at least one of the last four periods)
@@ -240,10 +240,10 @@ consent:scope:{kind}	projection	fills	CC 3.3.1	no fold reads it and it confers n
 consent:scope:{kind}	signer_rule	agree	CC 4.4.3.19	`grant` | a `key_grant` ([CC 3.3.2](part_3_the_namespace.md#3.3.2)) or a `consent:scope:*` grant over assets the delegator **owns or stewards, or holds a `grant`-scoped delegation over**.
 consent:state:{stance}	body	agree	CC 3.1.5	`{stance}` ∈ `granted` \| `revoked` \| `expired` — closed; `expired` is the one substrate-emitted value.
 consent:state:{stance}	lifecycle	fills	CC 4.5.2.2	Subject's wire-format declaration of consent; revocable via [CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1) rule 2
-consent:state:{stance}	projection	agree	CC 4.4.3.25	the subject's latest non-superseded `consent:state:*` emission, gated by `valid_until`
+consent:state:{stance}	projection	agree	CC 4.4.3.25	each party's `consent:state:*` rows apart, gated by `valid_until`
 consent:state:{stance}	projection	agree	CC 4.4.3.30	// Third, latest-wins among the grants that remain
-consent:state:{stance}	projection	agree	CC 4.4.3.30	attesting_key_id ∈ delegates_to(s).proxies).where(dimension matches "consent:state:*")
-consent:state:{stance}	projection	agree	CC 4.4.3.30	expired if g is null                      // only expired or superseded rows remain
+consent:state:{stance}	projection	agree	CC 4.4.3.30	.where(group(row) ∈ parties(s) OR signer(row) is a roster key of a party of s)
+consent:state:{stance}	projection	agree	CC 4.4.3.30	expired if live is empty                  // only expired rows remain
 consent:state:{stance}	projection	agree	CC 4.4.3.30	if rows is empty: return unspecified      // subject named but never declared
 consent:state:{stance}	signer_rule	agree	CC 3.3.1	`consent:state:{granted\|revoked}` | Subject's stance on the target Contribution. Closed-set stance values; `revoked` overrides prior `granted`. **Common case**: bare `scores` from a subject_key_id of the target. | enumerated | subject_key_id
 consent:state:{stance}	signer_rule	agree	CC 3.3.5	4. **Composition with the [CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1) `withdraws` gate**: a `stance: revoked` `consent_record` whose `subject_key_id` ∈ the target's `subject_key_ids[]` is admitted under CC 2.4.1.1 subject-revocation authority (rules 2–4). The substrate SHOULD
@@ -343,7 +343,7 @@ goal:{scale}	placement	agree	CC 3.1.9.7	`cohort_scope` is the declarer's choice
 goal:{scale}	placement	fills	CC 3.1.9.7	`cohort_scope` is the declarer's choice
 goal:{scale}	projection	agree	CC 3.1.9.7	a substrate's `goals` table is a rebuildable projection of declaration rows, never replicated itself
 goal:{scale}	projection	fills	CC 3.1.9.7	a substrate's `goals` table is a rebuildable projection of declaration rows, never replicated itself
-group:roster	fold	agree	CC 3.2	Founder *f* counts at instant *t* iff all four of these hold.
+group:roster	fold	agree	CC 3.2	Founder *f* counts at instant *t* iff all five of these hold.
 group:roster	fold	agree	CC 3.2	It is **live** while its active founder set holds at least **M + 1** signers and **stalled** when it holds M or fewer.
 group:roster	fold	agree	CC 4.4.3.7	// one held version per group id: a new version waits until the head its signed
 group:roster	fold	agree	CC 4.4.3.8	A new version waits until the head its signed `prev_head_digest` names is held
@@ -355,7 +355,7 @@ group:roster	lifecycle	fills	CC 4.4.3.5	After a removal each minter **rotates it
 group:roster	lifecycle	fills	CC 4.4.3.10	The epoch rotates because of a removal and never because of an admission
 group:roster	projection	agree	CC 3.2	A consumer's roster fold MUST drop such a seat rather than count it
 group:roster	projection	agree	CC 4.4.3.7	roster = fold(head, membership rows effective at now)
-group:roster	projection	agree	CC 4.4.3.8	the returned set is canonically ordered by `key_id` (lowercase-hex byte order) for any downstream hashing/iteration
+group:roster	projection	agree	CC 4.4.3.8	the returned set is a set of identity references, ordered as [CC 2.6.1.2](part_2_the_grammar.md#2.6.1.2) orders a set: by the bytewise order of each reference's deterministic encoding, for any downstream hashing/iteration
 group:roster	projection	agree	CC 4.4.3.10	subscriber_set(C) = resolve_community(C.community_id, now)
 group:roster	projection	agree	CC 4.4.3.21	a family has one head, the roster version this node holds
 group:roster	projection	agree	CC 4.4.3.21	roster = fold(head, membership rows effective at now)
@@ -391,7 +391,7 @@ identity:occurrence	signer_rule	agree	CC 3.3.6.1	admitted only when `attesting_k
 identity:occurrence	signer_rule	agree	CC 3.3.6.2	**The binding = a federation-key-signed `identity_occurrence` carrying `transport_destination`.** The occurrence is admitted only when `attesting_key_id == identity_key_id` (or a current occurrence of it), and it carries the composite signature ([CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7)).
 identity:occurrence	signer_rule	agree	CC 4.4.3.20	signed by `identity_key_id` (or a current occurrence):
 identity:occurrence	signer_rule	agree	CC 4.4.3.23	Any current occurrence, `I` itself included, may sign a new occurrence's `identity_occurrence` row, which lands under the two-path policy of [CC 3.3.6.4](part_3_the_namespace.md#3.3.6.4).
-identity:occurrence_revocation	lifecycle	fills	CC 3.1.3	Wire `identity:occurrence_revocation:v1`. **Never withdrawn.**
+identity:occurrence_revocation	lifecycle	fills	CC 3.1.3	**Never withdrawn.** | -1 only
 identity:occurrence_revocation	projection	agree	CC 3.1.3	is kept as a local projection that still revokes but has no attestation row
 identity:occurrence_revocation	projection	fills	CC 3.1.3	is kept as a local projection that still revokes but has no attestation row
 identity_amendment	body	agree	CC 2.1	`identity_amendment:v1`, REQUIRED
@@ -477,14 +477,11 @@ membership:{stage}	body	agree	CC 8.11.9	REQUIRED on membership:proposal
 membership:{stage}	body	agree	CC 3.1.3.2	The membership ceremony, one attestation-plane row per step: `{stage}` ∈ `proposal` \| `acceptance` \| `decline` \| `widening` \| `removal` \| `resignation` \| `keeps` — closed.
 membership:{stage}	fold	agree	CC 3.2	evaluated over the **founder** subset (`role == founder`), independent of how many non-founder members exist
 membership:{stage}	fold	agree	CC 5.3.2.3	No revocation is refused for another, and none is withdrawn. A revocation has one state, so no comparator picks among the revocations of one subject: every admitted one stands.
-membership:{stage}	governance	fills	CC 4.4.3.17	// this protocol runs under the CC 4.5.13 floor, never one vote
-membership:{stage}	governance	fills	CC 4.4.3.17	A removal under `admission: open` runs under the floor of [CC 4.5.13](#4.5.13), no single vote excluding.
 membership:{stage}	lifecycle	fills	CC 3.3.4	A time-boxed guest is a widening with `valid_until`, and the seat lapses at that instant.
 membership:{stage}	projection	agree	CC 4.4.3.17	trigger the CC 4.4.3.16 key_grant cascade
 membership:{stage}	replication	fills	CC 3.1.3.2	A proposal is readable by, and applied on, any node whose self-collective contains that entry, without that node holding the group's roster
 membership:{stage}	signer_rule	agree	CC 3.1.3.2	a proposal is an inviter's (under `founder_only`, an active founder; otherwise any active member at the proposal's `asserted_at`)
 membership:{stage}	signer_rule	agree	CC 3.1.3.2	an acceptance or decline is the invitee's only — the signer resolves (`signer_acts_for`, [CC 3.4.7.3](part_3_the_namespace.md#3.4.7.3)) to the proposal's `subject_key_ids[0]`
-membership:{stage}	subject_rule	fills	CC 3.1.3.2	a duty holder's **standing** proposal to any requester, whose `subject_key_ids` is resolved at acceptance
 mesh_config:{key}	body	agree	CC 3.1.9.2	consumer processor is refused at admission; emergency form TTL ≤ 72 h.
 mesh_config:{key}	body	agree	CC 4.2.1	A `mesh_config` action MAY relieve or restrict and MUST NOT expand what flows.
 mesh_config:{key}	body	agree	CC 4.2.1	A config key naming no consumer processor MUST be refused at admission.
@@ -516,7 +513,7 @@ need:{domain}:{kind}	lifecycle	fills	CC 3.1.9.3	(`supersedes` to revise, `withdr
 need:{domain}:{kind}	placement	agree	CC 3.1.9.3	Federation-scope open-call surface
 news:*	signer_rule	agree	CC 3.1.9	None is reserved: all are open-vocabulary content claims under ordinary [CC 4.4](part_4_composition_governance.md#4.4) consumer policy.
 objection:{state}	projection	agree	CC 3.1.9.2	`assent` counts +1 and `raised` counts −1.
-observation:access_assumption	body	agree	CC 2.1	Start and end of the observation window, each an instant of [CC 2.6.2](#2.6.2).
+observation:access_assumption	body	agree	CC 2.1	Start and end of the observation or scoring window, each an instant of [CC 2.6.2](#2.6.2).
 observation:access_assumption	body	agree	CC 2.1	`observation:access_assumption:v1`, REQUIRED
 observation:access_assumption	body	agree	CC 2.1	`window_from`, `window_to`
 observation:access_assumption	body	agree	CC 8.11.9	The trace level the observed agent's install emitted at.
@@ -524,7 +521,7 @@ observation:reachability	projection	agree	CC 3.1.9.4	a reader composes several v
 observation:reachability	signer_rule	agree	CC 3.1.9.4	**A first-person probe result: "from here, at this instant, a request to this target answered, or did not."** The monitoring node (ciris-status) signs one `scores` row per observed target per
 ownership:{relation}:{target_kind}:{version}	signer_rule	agree	CC 3.4.5	**Owner-only** — `attesting_key_id` MUST be the live owner of `attested_key_id` under the [CC 3.2](part_3_the_namespace.md#3.2) purpose-filtered `owner_of`, which resolves to at most one key.
 peer_reachability:{network}	signer_rule	agree	CC 3.1.4	Substrate-self-reports per [CC 3.4.3](part_3_the_namespace.md#3.4.3).
-preserve_request	signer_rule	agree	CC 3.1.5	**The agent's own retirement row** ([CC 7.5.5](part_7_lifecycle_stewardship.md#7.5.5), the Retirement Standard). `{state}` is the closed lifecycle of the `retirement_record` workflow (`decided` \| `frozen` \| `secrets_destroyed` \| `handed_over` \| `notified` \| `custodian_minted`
+preserve_request	signer_rule	agree	CC 3.1.5	**The agent's own retirement row** ([CC 7.5.5](part_7_lifecycle_stewardship.md#7.5.5), the Retirement Standard). `{state}` is the closed lifecycle of the `retirement_record` workflow (`decided` \| `frozen` \| `secrets_destroyed` \| `handed_over` \| `notified` \| `retired`, the Agent's artifact), or `custodian_minted`
 preserve_response	signer_rule	agree	CC 3.1.5	the operator (the key the request named)
 progress_measure:{method_id}	projection	agree	CC 3.1.5.5	what counts as progress is the Goal side's `progress_measure:{method_id}` whose `evidence_refs` cite the evidence, never the worker's reference alone
 provenance:build_manifest:{target}	lifecycle	fills	CC 3.1.2.1	A rebuild is a `supersedes` on the Contribution it replaces
@@ -554,7 +551,7 @@ rendezvous:route	replication	fills	CC 3.1.4	**Reach:** everyone, as on the boots
 rendezvous:route	signer_rule	agree	CC 3.1.4	A federation-scope row whose attester and subject are one **rendezvous key**: a fresh hybrid key pair for each rotation period
 rendezvous:route	signer_rule	agree	CC 5.4.6	A receiver that accepts targeted anonymous delivery publishes the route to itself as a `rendezvous:route:v1` row
 retirement:{state}	lifecycle	fills	CC 3.1.5	**A planned retirement is cancelled by the decider `withdraws`-ing the `decided` row** ([CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1): taking back a declaration because circumstances changed). The withdrawal is not counted where a `frozen` row
-retirement:{state}	signer_rule	agree	CC 3.1.5	**The agent's own retirement row** ([CC 7.5.5](part_7_lifecycle_stewardship.md#7.5.5), the Retirement Standard). `{state}` is the closed lifecycle of the `retirement_record` workflow (`decided` \| `frozen` \| `secrets_destroyed` \| `handed_over` \| `notified` \| `custodian_minted`
+retirement:{state}	signer_rule	agree	CC 3.1.5	**The agent's own retirement row** ([CC 7.5.5](part_7_lifecycle_stewardship.md#7.5.5), the Retirement Standard). `{state}` is the closed lifecycle of the `retirement_record` workflow (`decided` \| `frozen` \| `secrets_destroyed` \| `handed_over` \| `notified` \| `retired`, the Agent's artifact), or `custodian_minted`
 revocation:{entity_type}:{reason}	erasure_route	fills	CC 2.4.1.1	rows are never purgeable, by the root or by anyone
 revocation:{entity_type}:{reason}	fold	agree	CC 5.3.2.3	No revocation is refused for another, and none is withdrawn. A revocation has one state, so no comparator picks among the revocations of one subject: every admitted one stands.
 revocation:{entity_type}:{reason}	lifecycle	fills	CC 2.4.1.1	a `licensure:*` or `revocation:*` row, where the licensee's path is `reconsideration:{grounds}`
@@ -619,7 +616,7 @@ trust:{job}:{version}	lifecycle	fills	CC 3.1.1	Retracted by `withdraws`/`recants
 trust:{job}:{version}	lifecycle	fills	CC 4.3	The conferrer ends a seat by `withdraws` against its row
 trust:{job}:{version}	signer_rule	agree	CC 3.4.5	No row is a charter: a row bearing `trust:charter:v1` gives no root and no standing.
 trust:{job}:{version}	signer_rule	agree	CC 3.4.5	`trust:confers:v1` (root → subject) is a row counted over the holders of the bundle in force at a strict majority, naming that bundle in `refs.head`
-truth_grounding:{subject}	signer_rule	agree	CC 3.4.8	Cross-attestation by non-LensCore peers (on the same dimension, attesting to the same subject) is admitted as a score on the detector's verdict. Such cross-attestation is useful when the federation wants
+truth_grounding:{subject}	signer_rule	agree	CC 3.4.8	Cross-attestation by non-LensCore peers (on the detector's axis, attesting to the same subject) is admitted as a score on the detector's verdict. Such cross-attestation is useful when the federation wants
 truth_grounding:{subject}	signer_rule	agree	CC 3.4.8	Under the same contract, a **cross-attestation** MUST ride the `truth_grounding:detection:*` prefix, which carries **no** `infra:detect` requirement (it is a score *on* the detector's verdict, not a shadowing re-emission of it).
 video:*	signer_rule	agree	CC 3.1.9	None is reserved: all are open-vocabulary content claims under ordinary [CC 4.4](part_4_composition_governance.md#4.4) consumer policy.
 vote:{contribution_id}	fold	agree	CC 3.1.9.3	Weight = Credits × expertise multiplier.
@@ -708,3 +705,5 @@ custody:{kind}	subject_rule	agree	CC 3.1.3.3	`attesting_key_id` is the device th
 identity_amendment	subject_rule	agree	CC 3.1.5	Attester = the agent's occurrence key, subject = the agent's identity key.
 key_grant:{axis}	subject_rule	agree	CC 3.1.3	`attested_key_id` is the recipient occurrence; the envelope carries the key's identity on that axis
 session:{kind}	subject_rule	agree	CC 3.1.3.1	Emitter: **self-report** (`attesting_key_id` = `attested_key_id` = the claiming occurrence).
+group:roster	replication	fills	CC 5.2	The keys a roster row seats or removes are always within its audience.
+membership:{stage}	replication	fills	CC 5.2	The keys a roster row seats or removes are always within its audience.

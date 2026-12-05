@@ -1,0 +1,54 @@
+grace-sched: 014035-ed9cba queued: holon:holon frame-module join-1 frame_join run, peak 2 GB (declared), cap 3.5 GB, critical
+grace-sched: 014035-ed9cba waits: memory: needs 3.5 GB for its cap and 2.0 GB plus the 6 GB floor for its expected peak, 3.5 GB projected free once running jobs reach their peaks
+grace-sched: 014035-ed9cba running (cap 3.5 GB, KSM merge on): env RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 CARGO_GUARD_LOCK=/tmp/cargo_guard.holon.lock CARGO_GUARD_MAX_GB=3 CARGO_GUARD_FLOOR_GB=8 CARGO_INCREMENTAL=0 CARGO_BUILD_JOBS=2 nice -n 19 cargo_guard.sh carg
+cargo_guard: lock held, 14 GB available, cap 3 GB, jobs 2, threads 2: cargo run --release -p holon-baryo --example frame_join
+   Compiling holon-baryo v0.1.0 (/tmp/claude-1000/-home-emoore-CIRISHolon/4066a70d-c28a-428f-932b-46e9476d96db/scratchpad/wt-join/engine/crates/holon-baryo)
+    Finished `release` profile [optimized + debuginfo] target(s) in 0.49s
+     Running `target/release/examples/frame_join`
+N_meas = 1.026028e61  (frame module, H0 = 67.4, Omega_Lambda = 0.685); m_light(N_meas) = 2.24036 meV
+K from the frame's spectrum (SUSY m*): m1 -> 2.8642, m2 -> 11.4312, m3 -> 64.163 (not run, above 46); SM m* with m1 -> 2.0955
+    walk's full range (an UPPER bound on n*, maximum over kappa): kappa* = 5.5452e-1, |A_phys|max = 5.48976e-3 (sign +), n_max = 8.0277e4, N_pred(n_max) = 4.1550e60, ratio 4.0496e-1
+    root 0 (primary: largest): n* = 1.68561e4  kappa = 3.58211e-2  T* = M = 1.8767e16 GeV  A_phys(direct) = +1.15273e-3  n_direct = 1.68563e4  residual 7.48e-6
+       N_pred = 1.97881e61  r = N_pred/N_meas = 1.92861  m_light(N_pred) = 1.6132 meV  lambda^2(m~ = 2.24 meV) = 1.389  n* >= 30: true
+       band [0.5, 2]: MET
+       with the joining coefficient as printed (4.883e65, SM g*): r = 2.82338
+    walk's full range (an UPPER bound on n*, maximum over kappa): kappa* = 5.5452e-1, |A_phys|max = 5.48976e-3 (sign +), n_max = 8.0277e4, N_pred(n_max) = 4.1550e60, ratio 4.0496e-1
+    root 0 (primary: largest): n* = 7.30602e3  kappa = 1.46035e-2  T* = M = 2.8506e16 GeV  A_phys(direct) = +4.99637e-4  n_direct = 7.30616e3  residual 1.94e-5
+       N_pred = 4.56542e61  r = N_pred/N_meas = 4.44960  m_light(N_pred) = 1.0621 meV  lambda^2(m~ = 2.24 meV) = 2.110  n* >= 30: true
+       band [0.5, 2]: MISS-HIGH
+       with the joining coefficient as printed (4.883e65, SM g*): r = 6.51398
+    walk's full range (an UPPER bound on n*, maximum over kappa): kappa* = 5.5452e-1, |A_phys|max = 5.48976e-3 (sign +), n_max = 8.0277e4, N_pred(n_max) = 4.1550e60, ratio 4.0496e-1
+    root 0 (primary: largest): n* = 4.05537e4  kappa = 1.04014e-1  T* = M = 1.2099e16 GeV  A_phys(direct) = +2.77328e-3  n_direct = 4.05535e4  residual 5.25e-6
+       N_pred = 8.22489e60  r = N_pred/N_meas = 0.80162  m_light(N_pred) = 2.5023 meV  lambda^2(m~ = 2.24 meV) = 0.896  n* >= 30: true
+       band [0.5, 2]: MET
+       with the joining coefficient as printed (4.883e65, SM g*): r = 1.17354
+    walk's full range (an UPPER bound on n*, maximum over kappa): kappa* = 3.3195e-1, |A_phys|max = 3.28910e-3 (sign +), n_max = 4.8096e4, N_pred(n_max) = 6.9350e60, ratio 6.7591e-1
+    root 0 (primary: largest): n* = 1.12900e4  kappa = 2.93162e-2  T* = M = 2.2932e16 GeV  A_phys(direct) = +7.72067e-4  n_direct = 1.12899e4  residual 7.78e-6
+       N_pred = 2.95439e61  r = N_pred/N_meas = 2.87944  m_light(N_pred) = 1.3203 meV  lambda^2(m~ = 2.24 meV) = 1.697  n* >= 30: true
+       band [0.5, 2]: MISS-HIGH
+       with the joining coefficient as printed (4.883e65, SM g*): r = 4.21536
+    walk's full range (an UPPER bound on n*, maximum over kappa): kappa* = 5.5452e-1, |A_phys|max = 5.48976e-3 (sign +), n_max = 8.0277e4, N_pred(n_max) = 4.1550e60, ratio 4.0496e-1
+    root 0 (primary: largest): n* = 4.36144e4  kappa = 1.15241e-1  T* = M = 1.1667e16 GeV  A_phys(direct) = +2.98255e-3  n_direct = 4.36136e4  residual 1.79e-5
+       N_pred = 7.64771e60  r = N_pred/N_meas = 0.74537  m_light(N_pred) = 2.5950 meV  lambda^2(m~ = 2.24 meV) = 0.864  n* >= 30: true
+       band [0.5, 2]: MET
+       with the joining coefficient as printed (4.883e65, SM g*): r = 1.09118
+    walk's full range (an UPPER bound on n*, maximum over kappa): kappa* = 5.5452e-1, |A_phys|max = 5.48976e-3 (sign +), n_max = 8.0277e4, N_pred(n_max) = 4.1550e60, ratio 4.0496e-1
+    root 0 (primary: largest): n* = 5.69518e4  kappa = 6.58437e-2  T* = M = 1.0210e16 GeV  A_phys(direct) = +1.94734e-3  n_direct = 5.69516e4  residual 3.95e-6
+       N_pred = 5.85671e60  r = N_pred/N_meas = 0.57081  m_light(N_pred) = 2.9653 meV  lambda^2(m~ = 2.24 meV) = 0.756  n* >= 30: true
+       band [0.5, 2]: MET
+       with the joining coefficient as printed (4.883e65, SM g*): r = 0.83564
+    walk's full range (an UPPER bound on n*, maximum over kappa): kappa* = 5.5452e-1, |A_phys|max = 5.18261e-3 (sign +), n_max = 8.1562e4, N_pred(n_max) = 5.9864e60, ratio 5.8346e-1
+    NO-ROOT: no fixed point n = (d/eta)|A(kappa(n))| in [1, 1e9]
+P-v   v = 246: r = 0.48273 (= primary / 3.9952); outside [0.5, 2]: true
+P-2x  fixed kappa 0.05: A_banked/A_phys = 2.000000000000 (n doubles, N_pred halves)
+P-same ER,ER: A_phys = 0e0
+P-same RE,RE: A_phys = 0e0
+P-same Sym,Sym: A_phys = 0e0
+      engine joining refuses n* = 0: true
+(a) m_light(N_meas) = 2.24036 meV in [2.235, 2.245]: true
+(b) masses NO [2.24, 8.939664423232005, 50.17985253067211] meV; S_NO = 61.360 meV < 64.2 : true; S_IO = 102.765 meV > 64.2 : true
+P-J2  m_light = 20 meV: S_NO = 95.764 meV, below the bound: false (must be false)
+P-ident N = 4 N_meas: m_light = 1.12018 meV (must be 1.120 +- 0.005)
+J2 verdict: MET
+primary: n* = 1.68561e4, r = 1.92861
+grace-sched: 014035-ed9cba done: rc 0, 36 s, need 0.02 GB (memory.peak 0.02, estimate 2)

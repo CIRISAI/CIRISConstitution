@@ -18,6 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "formal", "causal_kernel"))
 _dwb, sys.dont_write_bytecode = sys.dont_write_bytecode, True
+import kernel_path  # noqa: E402,F401   the kernel's models, in place (formal/vendor/kernel)
 import seat as SEAT          # noqa: E402
 import window as WN          # noqa: E402
 import causal_kernel as CK   # noqa: E402
@@ -243,12 +244,6 @@ def cases():
         "The act is lifted when a strict majority of the members seated at the head the act names, the act's author apart, has objected within the 48-hour window.",
         [["attester"]], [["attester"], ["subject"]], "withdraws_by: {attester, subject}",
         [fam("ob", "M", "objection:{state}", (), subject="X"), wd("x", "X", "ob")], "ob"))
-    E.append(lifecycle_entry("persist", "trace:{form}:{version}", ["C228"], "CC 3.1.5",
-        "An agent's trace is erased only by its signer's `withdraws`",
-        [["attester"]], [["attester"], ["subject"], ["owner_of_subject"]],
-        "withdraws_by: {attester, subject} (+ producer's owner",
-        [SEAT.offer("ob", "Ag", "O", "owner", "Ag", "self", cosigners=("O",)),
-         fam("tr", "Ag", "trace:{form}:{version}", (), subject="Ag"), wd("x", "O", "tr", ("ob",), subject="Ag")], "tr"))
     E.append(signer_entry("persist", "trust:{job}:{version}", ["C499"], "CC 3.2",
         "The acceptance edge is a person's row: any live key of the person's roster signs it as that person",
         [["seat:member@person"]], [["self"]], "accepts: self (node -> root)",
@@ -315,7 +310,7 @@ def cases():
                            SEAT.unseat("u", "A", "B", "member", "g", "group", names=("g",), head=("g",), policy="occurrence_evict")],
                   "ask": {"answer": "stands", "key": "B", "scope": "member", "obj": "g"}})
     # ---- audience ----------------------------------------------------------------------------------------------------
-    for f, srcs, cc, q in [("census:share:{class}", ["C383"], "CC 6.1.9", "held by the author's node and the recipient's node and by no other"),
+    for f, srcs, cc, q in [("census:share:{class}", ["C383"], "CC 6.1.9", "placed at the signer's own `self` and at that recipient, and nowhere else"),
                            ("census:member:share", ["C465"], "CC 3.1.3", "**Yes — addressed:** a member of the room; reach is the named tally member only")]:
         E.append({"implementer": "persist", "family": f, "where": "replication.audience", "kind": "audience", "sources": srcs,
                   "cc_ref": cc, "quote": q, "text_value": "addressed", "census": (f, REPL[0]),
@@ -344,7 +339,7 @@ def cases():
     E[-1]["note"] = ("stays: the guard row is written and held back, since its void clause needs a reason token the text states and "
                      "none is stated, and a clause with none may not be added (a named limit in CC 8.3.4)")
     E.append(signer_entry("persist", "capacity:{factor}", ["CLM-capacity-consent-gate"], "CC 3.4.5",
-        "a `capacity:*` row MUST name that grant in `evidence_refs[]`",
+        "A `capacity:*` row MUST name that grant in `refs`, under the also role `cites`.",
         [["grant_named"]], [["subject_grant_held"]], "admission reads the subject's grants; the scoring row names none",
         [fam("gr", "S", "consent:state:{stance}", (), scope="analyze"),
          fam("cp", "L", "capacity:{factor}", (), subject="S", needs_scope="analyze")], "cp",
@@ -618,7 +613,7 @@ def cases():
         if f == "self:delegates_to":   # the text reads no cycle: the closing row concludes, the shipped door refuses it
             E[-1]["text_param"]["gate"] = E[-1]["text_value"] = [["any"]]
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
-        "While a tombstone stands, a node does not keep the record's bytes and never serves them", "a tombstoned record is refused at every admission door and never served",
-        "not keeping the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
+        "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
+        "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
         shipped_source="constitution/claims.tsv CLM-purge-whole-or-not (impl refuse_if_tombstoned_attestation; the summary before 6e90792)"))
     return E

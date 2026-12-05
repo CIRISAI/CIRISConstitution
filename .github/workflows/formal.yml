@@ -6,12 +6,11 @@ name: formal
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
+      - 'rc[0-9]*'
     paths:
       - 'formal/**'
-      - 'tools/**'
-      - 'constitution/part_3_the_namespace.md'
-      - 'constitution/part_1_foundation.md'
-      - 'constitution/part_4_composition_governance.md'
       - '.github/workflows/formal.yml'
   pull_request:
     paths:
@@ -28,7 +27,7 @@ jobs:
   tlc:
     name: TLC — CC 3.2 T8 standing verdict
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -137,6 +136,15 @@ jobs:
           grep -q 'Invariant Inv_AuthorNoVoice is violated' g2.log || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/l5" -deadlock -config ModerationLift_witness_two_of_three.cfg ModerationLift.tla | tee g3.log
           grep -q 'Invariant Inv_NoLiftByTwoOfFour is violated' g3.log || exit 1
+      - name: Two nodes holding the same rows seat the same moderator; a pass-over read from a node's own clock is shown to fail
+        working-directory: formal/moderator_election
+        run: |
+          set +e
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers auto -metadir "$RUNNER_TEMP/e1" -deadlock -config ElectionSeat.cfg ElectionSeat.tla || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/e2" -deadlock -config ElectionSeat_plant_clock.cfg ElectionSeat.tla | tee c.log
+          grep -q 'Invariant Inv_SameRowsSameSeat is violated' c.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/e3" -deadlock -config ElectionSeat_witness_second.cfg ElectionSeat.tla | tee w.log
+          grep -q 'Invariant Wit_NeverSecond is violated' w.log || exit 1
       - name: The kernel in a world whose schedule is the adversary's; every screen state is reached, and the same rows are shown to differ in standing
         working-directory: formal/kernel_world
         run: |
@@ -227,7 +235,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
-      - name: The controller-only reading closes; the proxy, literal and node-local readings each fail their invariant
+      - name: The controller-only reading closes; the proxy, literal and node-local readings and the ex-owner plant each fail their invariant
         working-directory: formal/withdraws_admission
         run: |
           set +e
@@ -238,6 +246,8 @@ jobs:
           grep -q 'Invariant Inv_AntiGoodhart is violated' l.log || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/w4" -deadlock -config WithdrawsAdmission_local.cfg WithdrawsAdmission.tla | tee n.log
           grep -q 'Invariant Inv_OneDoor is violated' n.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/w5" -deadlock -config WithdrawsAdmission_ex_owner.cfg WithdrawsAdmission.tla | tee x.log
+          grep -q 'Invariant Inv_OwnerInForce is violated' x.log || exit 1
 
   self_roster:
     name: TLC — key states under one self (formal/self_roster)
@@ -304,7 +314,7 @@ jobs:
   reciprocity:
     name: Lean — from reciprocal service to CIRIS (formal/reciprocity)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Install Lean 4.14.0 (core only; no Mathlib)
@@ -347,13 +357,15 @@ jobs:
           python3 -I ../leaf_vouch/check_leaf_vouch.py
           python3 -I ../binding_carriage/check_binding_carriage.py
           python3 -I ../join_audience/check_join_audience.py
-          python3 -I ../causal_kernel/check_rosters.py
+          python3 -I ../causal_kernel/kernel_path.py check_rosters
           python3 -I ../causal_kernel/check_door.py
           python3 -I ../causal_kernel/check_time.py
           python3 -I ../causal_kernel/check_shapes.py
           python3 -I ../causal_kernel/check_key_end.py
+          python3 -I ../causal_kernel/check_body_voice.py
           python3 -I ../causal_kernel/check_purge.py
           python3 -I ../screen/check_screen.py
+          python3 -I ../admission/check_admission.py
           python3 -B ../../tools/kx_check.py --check
           python3 -I ../roster_fork/fork_check.py --check
           python3 -I ../transport_tiers/frame_ab.py --check
@@ -374,6 +386,76 @@ jobs:
       - name: Every configuration gives its expected verdict; every witness is reached
         working-directory: formal/retirement
         run: TLA2TOOLS=../../tla2tools.jar ./run.sh
+
+  suite_churn:
+    name: TLC — rotating to another algorithm suite (formal/suite_churn)
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+      - name: Every configuration the rule cites gives its expected verdict; every planted break and witness fails
+        run: CITED=1 bash formal/suite_churn/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/suite-churn"
+
+  receipt_gate:
+    name: TLC — no blob moves without a receipt, a small file in its row, the blind door (formal/receipt_gate)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+      - name: Every configuration closes; every planted break fails its named property; every witness is reached
+        run: bash formal/receipt_gate/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/receipt-gate"
+
+  mls_commit:
+    name: TLC — two Commits on one epoch stand as branches, a later Commit decides (formal/mls_commit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+      - name: The configuration closes; every planted break fails its named property; every witness is reached
+        run: bash formal/mls_commit/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/mls-commit"
+
+  root_placement:
+    name: TLC — rows a genesis bundle names that state no placement, and the path to a healthy root (formal/root_placement)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+      - name: Every configuration closes; every planted break fails its named property; every witness is reached
+        run: bash formal/root_placement/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/root-placement"
+
+  benefit_capacity:
+    name: TLC — the people count of an agent's capacity score, evidence only (formal/benefit_capacity)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+      - name: The rule closes; every planted break and each lying-agent configuration fails its named property; every witness is reached
+        run: TLC_WORKERS=auto bash formal/benefit_capacity/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/benefit-capacity"
 
   consent:
     name: TLC — the consent plane (formal/consent)

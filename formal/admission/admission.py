@@ -304,8 +304,8 @@ def trusted_evidence(R, rid, agent=None):
 def may_dispatch(R, thought, call, reviewed_fp=None):
     """(True, None) or (False, token). Dispatch recomputes the fingerprint of what it will execute and runs it only
     when a pass record of this thought names that fingerprint with all four faculties. An objection binds the
-    fingerprint it was raised against: one against this fingerprint is named with the trusted row that discharges
-    it; one against another fingerprint of the thought is carried into the record as considered. An approved call
+    fingerprint it was raised against: one against this fingerprint is withdrawn by a later pass of the faculties
+    that raised it, naming it, or else named with the trusted row that discharges it; one against another fingerprint of the thought is carried into the record as considered. An approved call
     runs only as approved."""
     if "exec_unreviewed" in PLANTS: return True, None
     fp = reviewed_fp if ("fp_from_review" in PLANTS and reviewed_fp) else fingerprint(call)
@@ -318,8 +318,22 @@ def may_dispatch(R, thought, call, reviewed_fp=None):
     same = [o for o in objections if o["fp"] == fp or "objection_binds_thought" in PLANTS]
     other = [o for o in objections if o not in same]
 
+    def withdrawn(o):
+        """A second look: a later pass over the same fingerprint, in this thought's record, by every faculty that
+        raised the objection, naming it as considered. A pass by other faculties, by only some of them, before the
+        objection, or not naming it withdraws nothing."""
+        for w in sel(R, kind="review", thought=thought, outcome="passed", fp=o["fp"]):
+            later = w["seq"] > o["seq"] or "withdraw_unordered" in PLANTS
+            named = o["id"] in w["considered"] or "withdraw_unnamed" in PLANTS
+            if "withdraw_any_faculty" in PLANTS: by = True
+            elif "withdraw_some_faculties" in PLANTS: by = bool(w["faculties"] & o["faculties"])
+            else: by = w["faculties"] >= o["faculties"]
+            if later and named and by: return True
+        return False
+
     def discharged(p, o):
         if "same_fp_passes" in PLANTS: return True
+        if withdrawn(o): return True
         return any(oid == o["id"] and ("self_discharge" in PLANTS or trusted_evidence(R, ev))
                    for oid, ev in p["discharges"])
     passes = [p for p in passes if all(discharged(p, o) for o in same)]

@@ -38,13 +38,18 @@ of_iss	a rotation made at the old record's valid_until (outside it: covered is a
 of_iss	a rotation made just inside the old record	valid
 of_iss	a rotation whose predecessor's voice is a separate statement: it waits for it, then counts	valid
 of_iss	a person's second device bound by a live admitted occurrence	valid
-of_iss	an occurrence the roster door evicted	evicted
-of_iss	an eviction by another device, carrying that device's record and occurrence, evicts at once	evicted
+of_iss	an occurrence the roster door evicted, the statement after the eviction	invalid
+of_iss	an eviction by another device, carrying that device's record and occurrence, evicts at once	invalid
 of_iss	an eviction that carries no proof of its signer is Invalid at the door, and the occurrence stands	valid
 of_iss	an eviction whose carried proof does not resolve its signer as A's counts for nothing	valid
 of_iss	an occurrence signed by a key that is no key of A	invalid
 of_iss	an occurrence the roster door did not admit	invalid
-of_iss	a statement at the occurrence's end (outside it)	invalid
+of_iss	a statement at the occurrence's end (outside it): the occurrence refutes nothing and the statement waits	waiting
+of_iss	a statement after an eviction under a later occurrence that covers it	valid
+of_iss	a statement after an eviction while a later occurrence not covering it is held: it waits	waiting
+of_iss	an evicted occurrence of another identity binding the key refutes nothing	waiting
+of_iss	a statement made inside an occurrence before its eviction: it waits	waiting
+of_iss	a statement naming the eviction, at an instant before the eviction's own	waiting
 of_iss	an agent key bound under a person's identity	invalid
 of_iss	an occurrence without the bound key's own voice waits	waiting
 of_iss	two rival rotations of A: neither successor counts	contested
@@ -72,6 +77,19 @@ of_iss_plant	a reader that lets an eviction it cannot resolve evict	caught
 of_iss_plant	a door that keeps an eviction carrying no proof and judges it as rows arrive	caught
 of_iss_plant	a reader that accepts an agent key bound under a person's identity	caught
 of_iss_plant	a reader that admits an occurrence without the bound key's own voice	caught
+of_iss_plant	a reader that lets a held occurrence that does not cover the statement refute it	caught
+of_iss_plant	a reader that leaves a statement after a concluded eviction waiting	caught
+of_iss_plant	a reader that refutes a statement after an eviction though a later occurrence is held	caught
+of_iss_plant	a reader that lets an evicted occurrence of another identity refute	caught
+of_iss_reading	an occurrence the roster door evicted, the statement after the eviction	invalid	waiting
+of_iss_reading	an eviction by another device, carrying that device's record and occurrence, evicts at once	invalid	waiting
+of_iss_reading	an eviction that carries no proof of its signer is Invalid at the door, and the occurrence stands	valid	valid
+of_iss_reading	an eviction whose carried proof does not resolve its signer as A's counts for nothing	valid	valid
+of_iss_reading	a statement after an eviction under a later occurrence that covers it	valid	valid
+of_iss_reading	a statement after an eviction while a later occurrence not covering it is held: it waits	waiting	waiting
+of_iss_reading	an evicted occurrence of another identity binding the key refutes nothing	waiting	waiting
+of_iss_reading	a statement made inside an occurrence before its eviction: it waits	waiting	waiting
+of_iss_reading	a statement naming the eviction, at an instant before the eviction's own	waiting	invalid
 wording	rule: an end is required by the record's own identity type	the door reads the row alone
 wording	as worded: required unless an owner-binding at federation scope is held	two seats with the same record differ: the door reads another row
 class	node key	required

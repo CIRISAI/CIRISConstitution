@@ -271,6 +271,9 @@ def _reserved_rules():
         # CC 2.7 / CC 3.3.6.4: the held row and the landing of a window that binds others.
         (lambda p, c: p == "window:{state}",
          "a key seated in the counted set at the head the opener names; for the self roster, a key of the roster; a landing by any other key concludes nothing", "CC 3.3.6.4"),
+        # CC 4.5.13: a viewer's own consent to view an item behind the interstitial.
+        (lambda p, c: p.startswith("view_consent:"),
+         "self: attester == subject == the viewer; nobody signs one for another; placed where the item is placed", "CC 4.5.13"),
         (lambda p, c: p.startswith("membership:"),
          "per-leaf: proposal = an inviter (founder_only: an active founder; else any active member); acceptance/decline = the invitee only (signer_acts_for to subject_key_ids[0]); widening/removal = cosigned under the group's consensus_protocol; resignation = the leaving member; keeps = counted under the group's consensus_protocol", "CC 3.1.3.2"),
         # CC 3.4.6: a SUBSCRIBER's signed acknowledgement, membership-gated — the row says
@@ -289,10 +292,15 @@ def _reserved_rules():
          "a person's key, alone or as a voice of the group whose head the row names; never a substrate self-report", "CC 2.7.11"),
         (lambda p, c: p == "ballot:moderator",
          "a member of the roster the election names, one ballot a person; never a substrate self-report", "CC 4.5.13"),
+        (lambda p, c: p == "ballot:moderation_action",
+         "a member of the roster the proposal names, one ballot a person; never a substrate self-report", "CC 4.5.13"),
         (lambda p, c: p == "ballot:moderator_acceptance",
          "the count's winner over the bound ballot set; never a substrate self-report", "CC 4.5.13"),
         (lambda p, c: p == "transport:canonical_rebind",
          "the accord's holders, counted at a strict majority of the holders of the bundle in force; never a substrate self-report", "CC 3.3.6.2"),
+        # CC 5.1: a Welcome is the committer's row, its sub the joiner; never a substrate self-report.
+        (lambda p, c: p == "mls:welcome",
+         "the committer of the standing Commit it follows, under its own key on the device; sub is the one joiner; never a substrate self-report", "CC 5.1"),
         # component-scoped: persist / edge dimensions are substrate-self-reports.
         (lambda p, c: c in ("persist", "transport-delivery"),
          "substrate-self-report", "CC 3.4.3"),

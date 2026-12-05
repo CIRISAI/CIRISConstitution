@@ -1,9 +1,9 @@
 # Transition cells the Constitution text states where the family model gives the generator nothing to derive them from.
 # Applied by tools/build_transitions.py: the cell takes this value with source cc-table and the reference as cc_ref.
 # A cell the census closes (source code-v61) is never overridden; a row here for one is refused.
-# cell: roles (role tokens, comma separated; empty closes the stage to everyone) | policy (kind, or kind:policy_row) | widens (true | false | by_scope, where the signer's scope decides) | undo (false, or via:policy with via withdraw, recant, or attest for a withdrawal said again).
-# stage: empty for the whole transition; a stage name where the text gives the stage its own answer (roles and policy only).
-# A policy row with a stage leaves the transition's own policy as it is and adds the stage's beside it.
+# cell: roles (role tokens, comma separated; empty closes the stage to everyone) | policy (kind, or kind:policy_row) | widens (true | false | by_scope, where the scope the row is placed at, read against the surface it is entered on, decides) | undo (false, or via:policy with via withdraw, recant, or attest for a withdrawal said again).
+# stage: empty for the whole transition; a stage name where the text gives the stage its own answer (roles, policy and widens only).
+# A policy or widens row with a stage leaves the transition's own cell as it is and adds the stage's beside it; the confirm cell follows the widens stage.
 # undo: the way back the text states for a row whose family lists no withdraw; it fills only a gap cell, and its quote must stand in the section it cites.
 # quote: words of the cited section, verbatim; required on an undo row, checked wherever given.
 family	verb	cell	stage	value	cc_ref	quote
@@ -11,6 +11,9 @@ ballot:moderator	attest	policy		ranked:moderator_election	CC 4.5.13
 ballot:moderator	attest	widens		true	CC 3.1.3
 ballot:moderator	withdraw	policy		selfAct	CC 4.5.13
 ballot:moderator	withdraw	roles		author	CC 4.5.13
+ballot:moderation_action	attest	widens		true	CC 3.1.3
+ballot:moderation_action	withdraw	policy		selfAct	CC 3.1.3
+ballot:moderation_action	withdraw	roles		author	CC 3.1.3
 ballot:moderator_acceptance	attest	roles		winner	CC 3.1.3
 ballot:moderator_acceptance	attest	widens		true	CC 3.1.3
 ballot:tally:{poll_id}	attest	roles		tally	CC 3.1.3
@@ -35,6 +38,8 @@ membership:{stage}	attest	roles	widening	member	CC 3.1.3.2	a widening or removal
 membership:{stage}	attest	roles	removal	member	CC 3.1.3.2	a widening or removal is cosigned under the group's `consensus_protocol`
 membership:{stage}	attest	roles	keeps	member	CC 3.1.3.2	A `keeps` row is counted under the group's `consensus_protocol`
 membership:{stage}	attest	roles	resignation	self	CC 3.1.3.2	a resignation is signed by the leaving member
+membership:{stage}	attest	widens	decline	false	CC 4.5.13	Declining is a complete answer and never a failed vote.
+membership:{stage}	attest	widens	resignation	false	CC 4.5.13	withdrawing, leaving and taking back are one step each.
 preserve_request	attest	widens		true	CC 3.1.5
 preserve_request	withdraw	policy		selfAct	CC 2.4.1.1
 preserve_request	withdraw	roles		author	CC 2.4.1.1
@@ -72,9 +77,10 @@ transport:canonical_rebind	attest	undo		withdraw:cosigned	CC 2.4.1.1	a quorum's 
 transport:canonical_rebind	supersede	roles		holder	CC 3.1.3	**Yes — the accord holders, a strict majority of the bundle in force**; never a single holder, never the node itself
 transport:canonical_rebind	supersede	policy		cosigned:accord_majority	CC 3.1.3	**Yes — the accord holders, a strict majority of the bundle in force**; never a single holder, never the node itself
 weighted_aggregate:{contribution_id}	attest	undo		withdraw:selfAct	CC 2.4.1.1	the key that signed `T` (`T.attesting_key_id`) | none
-location_proof:{version}	withdraw	policy		selfAct	CC 3.1.3
-location_proof:{version}	withdraw	roles		author	CC 3.1.3
 location_proof:{version}	attest	widens		by_scope	CC 3.3.3	Producers MAY scope to `community` with a specific `community_id`
+view_consent:{class}	withdraw	policy		selfAct	CC 3.1.9.2
+view_consent:{class}	withdraw	roles		author	CC 3.1.9.2
+view_consent:{class}	attest	widens		by_scope	CC 3.1.9.2	placed where the item is placed
 admission:unit	attest	roles		author,member	CC 2.7.11
 admission:unit	attest	widens		by_scope	CC 3.1.3
 admission:unit	withdraw	roles		author,member	CC 2.4.1.1
@@ -83,9 +89,15 @@ stream:head	attest	widens		false	CC 3.1.3
 contribution:{subject_kind}	attest	widens		false	CC 3.1.9.3
 act:ack	attest	widens		false	CC 3.1.3
 act:ack	attest	policy		selfAct	CC 3.1.3
-holon:claim	attest	widens		true	CC 3.1.11	Its `cohort_scope` is `federation`.
+holon:claim	attest	widens		by_scope	CC 3.1.11	A row of either family MAY be placed at any `cohort_scope`
 holon:claim	withdraw	roles		author	CC 3.1.11	A claim its signer has ceased to maintain is ended by a `withdraws`
 holon:claim	withdraw	policy		selfAct	CC 3.1.11	A claim its signer has ceased to maintain is ended by a `withdraws`
+holon:stake	attest	widens		by_scope	CC 3.1.11	A row of either family MAY be placed at any `cohort_scope`
+holon:stake	withdraw	roles		author	CC 3.1.11	Rows of `holon:stake` are read as claims are, for each signer apart
+holon:stake	withdraw	policy		selfAct	CC 3.1.11	Rows of `holon:stake` are read as claims are, for each signer apart
+regard:{subject_kind}	attest	widens		by_scope	CC 3.1.9.3	Its `cohort_scope` is the signer's choice for each row.
+regard:{subject_kind}	withdraw	roles		author	CC 3.1.9.3	the latest of the signer's own live rows, and a `withdraws` retracts it
+regard:{subject_kind}	withdraw	policy		selfAct	CC 3.1.9.3	the latest of the signer's own live rows, and a `withdraws` retracts it
 detection:correlated_action:{axis}	attest	roles		infra:detect	CC 3.4.7	a detector | `infra:detect`
 detection:distributive:access:{resource_type}	attest	roles		infra:detect	CC 3.4.7	a detector | `infra:detect`
 detection:hash_chain_integrity	attest	roles		infra:detect	CC 3.4.7	a detector | `infra:detect`
@@ -102,3 +114,6 @@ mls:leaf_vouch	withdraw	policy		selfAct	CC 5.1	the signer's withdrawal ends a vo
 window:{state}	attest	widens		false	CC 3.3.6.4
 window:{state}	attest	policy		selfAct	CC 3.3.6.4
 mls:leaf_vouch	attest	widens		by_scope	CC 5.1	It is placed at that room's scope and reaches that room's audience.
+mls:key_package	attest	widens		by_scope	CC 5.1	A seated member's KeyPackage row is placed at the room's scope.
+mls:commit	attest	widens		by_scope	CC 5.1	It is placed at the room's scope.
+mls:welcome	attest	widens		false	CC 5.1	It is placed at `self` with the joiner named, and is held by the committer's own nodes and the joiner alone.

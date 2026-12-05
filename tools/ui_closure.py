@@ -50,7 +50,7 @@ def measures():
     n, nf = len(T), len(tr["rows"])
     m = collections.OrderedDict()
     m["roles"] = (sum(t["roles"]["source"] != "gap" for _, t in T), n, "who may sign: an act that is not the reader's is absent (L5)")
-    m["confirm"] = (sum("value" in t["confirm"] for _, t in T), n, "confirmed or one step (L6); %d turn on the scope the row is signed at" % sum(t["confirm"].get("when") == "if_widens" for _, t in T))
+    m["confirm"] = (sum("value" in t["confirm"] for _, t in T), n, "confirmed or one step (L6); %d turn on the scope the row is placed at against the surface it is entered on, %d answer a stage of their own" % (sum(t["confirm"].get("when") == "if_widens" for _, t in T), sum(bool(t["confirm"].get("stages")) for _, t in T)))
     m["widens"] = (sum(t["widens"]["source"] != "gap" for _, t in T), n, "who else will see it")
     m["undo"] = (sum(t["undo"]["source"] != "gap" for _, t in T), n, "whether there is a way back, by which verb, at what price")
     pol = {f["family"] for f in J("governance_policy.json")["families"]}

@@ -11,16 +11,16 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 95,
+  "total": 94,
   "by_status": {
-   "runnable": 79,
+   "runnable": 78,
    "stated": 12,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 1,
    "edge": 2,
-   "persist": 88,
+   "persist": 87,
    "tooling": 4
   },
   "by_kind": {
@@ -30,7 +30,7 @@
    "door": 25,
    "fold": 9,
    "freshness": 1,
-   "lifecycle": 10,
+   "lifecycle": 9,
    "signer": 28,
    "subject": 1,
    "window": 2,
@@ -4053,119 +4053,6 @@
    "order_dependent_shipped": false
   },
   {
-   "id": "persist/trace:{form}:{version}/lifecycle.withdraws_by",
-   "implementer": "persist",
-   "family": "trace:{form}:{version}",
-   "where": "lifecycle.withdraws_by",
-   "kind": "lifecycle",
-   "status": "runnable",
-   "sources": [
-    "C228"
-   ],
-   "claims": [],
-   "text": {
-    "value": [
-     [
-      "attester"
-     ]
-    ],
-    "cc_ref": "CC 3.1.5",
-    "quote": "An agent's trace is erased only by its signer's `withdraws`",
-    "param": {
-     "family": "trace:{form}:{version}",
-     "withdraws_by": [
-      [
-       "attester"
-      ]
-     ]
-    }
-   },
-   "shipped": {
-    "value": "withdraws_by: {attester, subject} (+ producer's owner",
-    "source": "formal/derivation/census_v61.tsv trace:{form}:{version} 9_lifecycle",
-    "census_cell": "withdraws_by: {attester, subject} (+ producer's owner, consent proxy rule 3, delegate rule 4: outside vocabulary) | retraction_class: peer | supersedes: same_attester (read: lifecycle_predicate attestation_query.rs:760; the door admits any signer's supersedes) | expires: expires_at honoured | rotation_on_removal: no",
-    "param": {
-     "family": "trace:{form}:{version}",
-     "withdraws_by": [
-      [
-       "attester"
-      ],
-      [
-       "subject"
-      ],
-      [
-       "owner_of_subject"
-      ]
-     ]
-    }
-   },
-   "case": {
-    "rows": [
-     {
-      "id": "ob",
-      "kind": "offer",
-      "signer": "Ag",
-      "names": [],
-      "family": "offer",
-      "to": [
-       "O"
-      ],
-      "scope": "owner",
-      "obj": "Ag",
-      "conf": "self",
-      "on": [
-       [
-        "seat",
-        "O",
-        "owner",
-        "Ag"
-       ]
-      ],
-      "cosigners": [
-       "O"
-      ]
-     },
-     {
-      "id": "tr",
-      "kind": "fam",
-      "signer": "Ag",
-      "names": [],
-      "family": "trace:{form}:{version}",
-      "subject": "Ag"
-     },
-     {
-      "id": "x",
-      "kind": "withdraw",
-      "signer": "O",
-      "names": [
-       "ob",
-       "tr"
-      ],
-      "family": "withdraws",
-      "target": "tr",
-      "subject": "Ag"
-     }
-    ],
-    "ask": {
-     "answer": "state",
-     "target": "tr"
-    }
-   },
-   "expect_shipped": "withdrawn",
-   "expect_kernel": "admitted",
-   "orders": {
-    "run": 6,
-    "of": 6,
-    "kernel": [
-     "admitted"
-    ],
-    "shipped_judged_on_arrival": [
-     "withdrawn"
-    ]
-   },
-   "order_dependent_shipped": false
-  },
-  {
    "id": "persist/trust:{job}:{version}/signer_rule[leaf=accepts]",
    "implementer": "persist",
    "family": "trust:{job}:{version}",
@@ -5443,7 +5330,7 @@
    "text": {
     "value": "addressed",
     "cc_ref": "CC 6.1.9",
-    "quote": "held by the author's node and the recipient's node and by no other",
+    "quote": "placed at the signer's own `self` and at that recipient, and nowhere else",
     "param": {
      "family": "census:share:{class}",
      "audience": "addressed"
@@ -5846,7 +5733,7 @@
      ]
     ],
     "cc_ref": "CC 3.4.5",
-    "quote": "a `capacity:*` row MUST name that grant in `evidence_refs[]`",
+    "quote": "A `capacity:*` row MUST name that grant in `refs`, under the also role `cites`.",
     "param": {
      "family": "capacity:{factor}",
      "gate": [
@@ -5864,7 +5751,7 @@
     "source": "constitution/claims.tsv CLM-capacity-consent-gate (check_capacity_consent_admission)",
     "census_cell": null,
     "file": "constitution/claims.tsv",
-    "file_sha256": "3f023699189c7fdff96af720292910814a57afdc5868287825c971ed28fcccb1",
+    "file_sha256": "99f2f6a660d9c0b6c33ba249346ea4d3f2e4ff23211d62d31d299d33cb1675ba",
     "file_rows": [
      "CLM-capacity-consent-gate"
     ],
@@ -8474,7 +8361,7 @@
     "source": "constitution/claims.tsv CLM-membership-consent (impl check_growth_accepted; the summary before 4aa21dd: an undeclined, unexpired acceptance on signed instants)",
     "census_cell": null,
     "file": "constitution/claims.tsv",
-    "file_sha256": "27e5348f7c3a4c101f371ab9f7d0324c48834e2b00eb83b22aa90189eba65ddf",
+    "file_sha256": "3417e6bfd660be9f170378531a34612b54d44877bf78ea51fec7fde9eff7fa95",
     "file_rows": [
      "CLM-membership-consent"
     ],
@@ -9195,14 +9082,14 @@
    "text": {
     "value": null,
     "cc_ref": "CC 4.5.3",
-    "quote": "While a tombstone stands, a node does not keep the record's bytes and never serves them"
+    "quote": "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows"
    },
    "shipped": {
     "value": "a tombstoned record is refused at every admission door and never served",
     "source": "constitution/claims.tsv CLM-purge-whole-or-not (impl refuse_if_tombstoned_attestation; the summary before 6e90792)",
     "census_cell": null
    },
-   "reason": "not keeping the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both"
+   "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both"
   }
  ]
 }

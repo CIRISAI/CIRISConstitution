@@ -88,8 +88,8 @@ FP = A.fingerprint(CALL)
 FOUR = A.FACULTIES
 
 
-def review(fp=FP, thought="th", outcome="passed", faculties=FOUR, discharges=(), considered=(), derived_from=(), rid=None):
-    return r("review", id=rid or f"rv_{outcome}_{fp}_{len(discharges)}_{len(considered)}", fp=fp, thought=thought,
+def review(fp=FP, thought="th", outcome="passed", faculties=FOUR, discharges=(), considered=(), derived_from=(), rid=None, seq=0):
+    return r("review", id=rid or f"rv_{outcome}_{fp}_{len(discharges)}_{len(considered)}_{seq}", fp=fp, thought=thought, seq=seq,
              outcome=outcome, faculties=frozenset(faculties), discharges=frozenset(discharges),
              considered=frozenset(considered), derived_from=frozenset(derived_from))
 
@@ -177,6 +177,7 @@ def cases():
     }
     other = A.fingerprint(dict(CALL, args={"url": "https://example.org/a", "token": "{SECRET:k1}"}))
     obj_same = review(outcome="objected", faculties={"entropy"}, rid="o1")
+    obj_two = review(outcome="objected", faculties={"entropy", "coherence"}, rid="o5")
     obj_other = review(fp=other, outcome="objected", faculties={"optimization_veto"}, rid="o2")
     grant = r("resp", id="g1", agent="ag", outcome="approved", by="wa")
     bad_grant = r("resp", id="g2", agent="ag", outcome="approved", by="bot")
@@ -192,6 +193,14 @@ def cases():
         "an objection to this draft, undischarged, blocks it": disp([obj_same, passed]) == (False, "action_objection_undischarged"),
         "discharged by the drafter's own word": disp([obj_same, bad_grant, review(discharges=[("o1", "g2")])]) == (False, "action_objection_undischarged"),
         "discharged by a seated person's row": disp([obj_same, grant, review(discharges=[("o1", "g1")])]) == (True, None),
+        "a second look by the objecting faculty, naming it, withdraws it": disp([obj_same, review(considered=["o1"], seq=1)]) == (True, None),
+        "a later pass by both objecting faculties withdraws their objection": disp([obj_two, review(considered=["o5"], seq=1)]) == (True, None),
+        "a pass by a different faculty withdraws nothing": disp([obj_same, review(faculties={"coherence"}, considered=["o1"], seq=1), passed]) == (False, "action_objection_undischarged"),
+        "a pass by only some of the objecting faculties withdraws nothing": disp([obj_two, review(faculties={"entropy"}, considered=["o5"], seq=1), passed]) == (False, "action_objection_undischarged"),
+        "a pass before the objection withdraws nothing": disp([review(outcome="objected", faculties={"entropy"}, rid="o1", seq=2), review(considered=["o1"], seq=1)]) == (False, "action_objection_undischarged"),
+        "a later pass that does not name the objection withdraws nothing": disp([obj_same, review(seq=1)]) == (False, "action_objection_undischarged"),
+        "an objection raised again after the pass stands": disp([obj_same, review(considered=["o1"], seq=1), review(outcome="objected", faculties={"entropy"}, rid="o6", seq=2)]) == (False, "action_objection_undischarged"),
+        "the drafter's argument alone withdraws nothing": disp([obj_same, review(faculties={"drafter"}, considered=["o1"], seq=1), passed]) == (False, "action_objection_undischarged"),
         "an objection to another draft, carried as considered, does not block a new draft": disp([obj_other, review(considered=["o2"])]) == (True, None),
         "an objection to another draft not carried into the review": disp([obj_other, passed]) == (False, "action_objection_not_carried"),
         "an approved call runs only as approved": disp([passed, r("resp", id="g3", agent="ag", outcome="approved", by="wa", fp="other")], call=dict(CALL, approved_by="g3")) == (False, "action_approval_mismatch"),
@@ -301,7 +310,8 @@ PLANTS = {
     "P7 a halt stops every effect from receipt": ["no_halt", "stranger_halt", "no_fuse", "lone_resume", "halt_stops_compute"],
     "P8 capabilities only attenuate": ["no_attenuation", "sender_standing_carries"],
     "P9 dispatch executes only the reviewed fingerprint": ["exec_unreviewed", "fp_from_review", "three_of_four", "self_discharge",
-                                                           "same_fp_passes", "objection_binds_thought", "drop_considered", "approval_unbound"],
+                                                           "same_fp_passes", "objection_binds_thought", "drop_considered", "approval_unbound",
+                                                           "withdraw_any_faculty", "withdraw_some_faculties", "withdraw_unordered", "withdraw_unnamed"],
     "P10 a profile loads only when its derived digest matches": ["no_profile_check", "fork_picks_one", "amend_unauthorized", "order_free",
                                                                  "orphan_counts", "unanchored_amends", "digest_unbound"],
     "P11 a result is no more trusted than what it derives from": ["declared_trust", "undeclared_passes", "absent_evidence_licenses", "binds_no_ack", "delegation_any_scope", "approval_any_agent"],

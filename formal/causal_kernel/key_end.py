@@ -95,11 +95,11 @@ def occ(id, signer, iss, okey, vf, vu, names=(), admitted=True, sigs=None):
                   sigs=frozenset(sigs if sigs is not None else {signer, okey}))
 
 
-def evict(id, signer, of, names=()):
-    """The roster door's eviction of the occurrence `of`, signed by `signer`; `names` is the proof it carries in
-    refs.also cites: the signer's key record and, where the key is bound by an occurrence, that occurrence. They travel
-    with the row (CC 2.6.1.7 way (d))."""
-    return CK.row(id, "evict", signer, (of,) + tuple(names), of=of, cites=tuple(names))
+def evict(id, signer, of, names=(), at=0):
+    """The roster door's eviction of the occurrence `of`, signed by `signer` at its own instant `at`; `names` is the
+    proof it carries in refs.also cites: the signer's key record and, where the key is bound by an occurrence, that
+    occurrence. They travel with the row (CC 2.6.1.7 way (d))."""
+    return CK.row(id, "evict", signer, (of,) + tuple(names), of=of, cites=tuple(names), at=at)
 
 
 def voice(id, signer, at, names):
@@ -231,15 +231,55 @@ def handed_on(S, l):
     return {r["key"] for r in CK.frontier(S, rots)} == {l["key"]}
 
 
-def evicted(S, o):
-    """An occurrence is evicted only by an eviction that has concluded and whose signer resolves to the occurrence's
-    identity: its genesis key, or a key whose concluded record is of that identity. An eviction the reader cannot
-    yet resolve waits and counts for nothing (CC 2.6.1.7 way (d))."""
+def evictions(S, o):
+    """The evictions of o that count: concluded, and signed by a key that resolves to the occurrence's identity, its
+    genesis key or a key whose concluded record is of that identity. An eviction the reader cannot yet resolve waits
+    and counts for nothing (CC 2.6.1.7 way (d))."""
     if "iss_occ_unconcluded_eviction" in MUT:                 # PLANT: an eviction counts whoever signed it
-        return any(e["of"] == o["id"] for e in S.Cs if e["kind"] == "evict")
+        return [e for e in S.Cs if e["kind"] == "evict" and e["of"] == o["id"]]
     keys = ({o["iss"]} | {r["key"] for r in S.Cs if r["kind"] == "rec" and r["iss"] == o["iss"]}
             | {r["okey"] for r in S.Cs if r["kind"] == "occ" and r["iss"] == o["iss"] and r["id"] != o["id"]})
-    return any(e["of"] == o["id"] and e["signer"] in keys for e in S.Cs if e["kind"] == "evict")
+    return [e for e in S.Cs if e["kind"] == "evict" and e["of"] == o["id"] and e["signer"] in keys]
+
+
+def evicted(S, o):
+    return bool(evictions(S, o))
+
+
+# Step 8's occurrence arms (CC 2.6.1.7, CC 2.6.1.8): a held occurrence that does not cover the statement refutes
+# nothing and the statement waits on an occurrence; the statement is Invalid, kid_not_of_iss, where an occurrence of
+# iss is evicted by a concluded eviction, the statement is after that eviction, and no later occurrence of iss is
+# held; an occurrence of another identity refutes nothing. "After" and "later" are read two ways (READING[0]):
+#   instant  the statement's own instant is later than the eviction's, and a later occurrence is one whose own
+#            instant is later than the eviction's (two signers' instants compared);
+#   causal   the statement has the eviction in its past, and a later occurrence is one that has it in its past.
+# Both readings take "an occurrence of iss" as one binding the statement's key.
+READING = ["instant"]
+
+
+def _after(S, x, e):
+    if READING[0] == "causal":
+        return e["id"] in S.anc.get(x["id"], ())
+    return x.get("at", x.get("vf", 0)) > e["at"]
+
+
+def occurrence_answer(S, rid):
+    """For a statement no way makes valid: 'invalid' or 'waiting' by the occurrence arms, or None where no held
+    occurrence of iss binds its key (an occurrence of another identity refutes nothing)."""
+    r = S.by[rid]
+    mine = [o for o in S.Cs if o["kind"] == "occ" and o["okey"] == r["signer"]
+            and (o["iss"] == r["iss"] or "occ_other_identity_refutes" in MUT)]   # PLANT: another identity's counts
+    if not mine:
+        return None
+    for o in mine:
+        for e in evictions(S, o):
+            if not _after(S, r, e):
+                continue
+            later = [q for q in mine if q["id"] != o["id"] and not evicted(S, q) and _after(S, q, e)]
+            if later and "occ_later_ignored" not in MUT:                 # PLANT: a later occurrence is not read
+                continue
+            return "waiting" if "occ_evicted_waits" in MUT else "invalid"   # PLANT: an evicted key only waits
+    return "invalid" if "occ_uncovered_refutes" in MUT else "waiting"    # PLANT: an uncovering occurrence refutes
 
 
 def bundle_in_force_seats(S, b, iss, k):

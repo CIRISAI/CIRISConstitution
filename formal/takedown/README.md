@@ -26,6 +26,8 @@ destruction at the window's close.
 
 **Legal hold.** A live hold defers destruction and never serving: the bytes are withheld from everyone at once and destroyed when the hold lifts (CC 4.5.3). The model first ran this both ways, since the text did not say (conflict C312); the steward ruled on 2026-11-12. The reading in which a hold defers nothing is still run and must fail P6, so the two stay told apart.
 
+**An undefended report.** CC 4.5.13 withholds the removal of an undefended report for the `CommunityStandards` window before the bytes are deleted, and a lift by the members within that window restores the item. Its tombstone names the proposal where a notice's id would stand. In this model that removal is a windowed notice on the basis `CommunityStandards`, and P1, P2 and P4 read it as they read that notice. `CommunityStandards` is the windowed basis the check runs.
+
 **What it does not model.** Who may sign each row (the signer gate, `tools/check_signer_gate.py`); what a
 restored item looks like to a viewer (the consent gate of CC 4.5.13); more than one node (each node runs its own
 windows from its own first-held instants, CC 4.5.13, so two nodes may differ until their windows close); the

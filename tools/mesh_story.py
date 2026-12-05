@@ -52,7 +52,7 @@ def enabled(family, state, roles, atoms=None):
 
 def item(t, obj):
     return {"kind": "choice", "verb": t["verb"], "writes": {"family": obj["family"], "verb": t["verb"], "to": t["to"]},
-            "policy": stage_of(t["policy"], obj["atoms"]), "confirm": bool(t["confirm"]["value"])}
+            "policy": stage_of(t["policy"], obj["atoms"]), "confirm": bool(stage_of(t["confirm"], obj["atoms"]))}
 
 class Story:
     def __init__(self):
@@ -136,7 +136,13 @@ def more(s):
     one("build:1", "provenance:build_manifest:{target}", "pipeline", ["registered"], "A build pipeline signs the manifest of what it built; the reader judges its standing")
     one("build:2", "provenance:build_manifest:{target}:locale:{lang_code}", "pipeline", ["registered"], "The pipeline signs the manifest of one language's build")
     one("vouch:dave", "mls:leaf_vouch", "dave", ["self"], "Dave's phone vouches for the MLS leaf key it holds for the room: the member's own row, under his own key on that device")
+    one("view:dave", "view_consent:{class}", "dave", ["self"], "Dave chooses to view a reported item behind the interstitial: his own row naming it")
+    one("kp:dave", "mls:key_package", "dave", ["self"], "Dave's phone publishes a KeyPackage for its vouched leaf at the room's scope: the member's own row")
+    one("commit:1", "mls:commit", "bob", ["self"], "Bob's phone commits the roster head the room's count reached, spending Dave's KeyPackage: one member's row, never counted")
+    one("welcome:1", "mls:welcome", "bob", ["member"], "Bob's phone sends Dave the Welcome that follows its Commit, placed at self with Dave named: the committer's row, never the joiner's")
+    one("stake:1", "holon:stake", "dave", ["registered"], "Dave signs that a stake statement's checks held over the digests he cites, before any claim that follows it")
     one("holon:1", "holon:claim", "dave", ["registered"], "Dave signs a claim that a holon declaration's checks held over the digests he cites; the reader's trust set weighs it")
+    one("regard:1", "regard:{subject_kind}", "carol", ["registered"], "Carol vouches for the room by her regard for its listing, placed in public; it is her own word and no count")
     # 10. a deferral, and the seat that answers it
     one("defer:1", "deferral:request", "agent:bob", ["self"], "Bob's agent defers a question it should not decide alone")
     one("seat:grace", "trust:{job}:{version}", "bob", ["self", "steward"], "Bob, the agent's steward, seats Grace over the agent's deferrals: his own delegation, bearing the answering as its scope", verb="authorize")
@@ -197,6 +203,8 @@ def more(s):
     one("vote:dave", "ballot:moderator", "dave", ["member"], "Dave ranks his choices for moderator")
     one("vote:carol", "ballot:moderator", "carol", ["member"], "Carol casts her ballot")
     one("vote:carol", "ballot:moderator", "carol", ["author"], "Carol withdraws her ballot: her own act, counted as withdrawn", verb="withdraw")
+    one("act:carol", "ballot:moderation_action", "erin", [], "A stranger tries to vote on a moderation action: refused, a ballot is a live member's")
+    one("act:carol", "ballot:moderation_action", "carol", ["member"], "Carol votes against a moderation action no moderator took")
     one("seat:moderator", "ballot:moderator_acceptance", "dave", ["member"], "Dave tries to accept the seat: refused, the count did not yield him")
     one("seat:moderator", "ballot:moderator_acceptance", "frank", ["member", "winner"], "Frank, whom the count yields, accepts and binds the ballots he was seated on")
     one("listing:1", "community:listing", "dave", ["member"], "Dave tries to list the room: refused, a listing is signed by a holder of the room's moderate duty")

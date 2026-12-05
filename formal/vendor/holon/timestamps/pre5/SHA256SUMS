@@ -1,0 +1,22 @@
+# v1.0-rc23-pre5 commit 62128b301c6cab733e86547714f12ce6d30de1f0 tag-object 879127a2670a3b8a58fd60fd9bd59982d1ada9ad
+5ab7fc2d2c463585599af389f918db9a72588d28b61c40ead8c2c491b48d2073  ./conformance/baryo/overshoot1/CONST_TAU_PRED.md
+ed0bafa43eca4fbb003a5b34c1e30f8452a4407fe275856a53c926e7d6173ca8  ./conformance/baryo/overshoot1/CONST_TAU_STAKE.md
+1da651d828217426858b2410c16fbc9e89f01e6102fabd108131a0db60f03788  ./conformance/baryo/overshoot1/CONST_TAU_WALK.md
+b708994ac9dc5a8d9bfdc61900be84f68d7e713bccf1fdf21ad5d748e3959404  ./conformance/baryo/overshoot1/FRAME_COEFF.md
+528be94bb74a6b9db049e9f7cdafae850ec933bd074988a49fc9c81de304fed6  ./conformance/baryo/overshoot1/TWO_SECTOR_WALK.md
+a99bcf4b2298a1854bc99a99640b64a72b3f1283c1dfb2157d32d8a4bc2dfb30  ./conformance/omega/DERIVE_N_NOTE.md
+1bb8bed38acfc23b1f1fc94a80139dd66610ef8b18091691e68c6815f2e2286b  ./conformance/omega/FRAME_SUMMARY.txt
+c7e3f26b07bcd42a4077c90e1447e0195dba80290fce5c82537c8c4767b1d274  ./engine/crates/holon-baryo/examples/const_tau.rs
+f9b578f093fc4e8de0c57e5e00d3a093d056227786891a68d2542c51240f0668  ./engine/crates/holon-baryo/examples/frame_coeff.rs
+1cebd121e7ac396944a13c21bdcc10a1567456597f907fd9aac7805790fe2652  ./engine/crates/holon-baryo/src/lib.rs
+37bfd1349e7791244c7ed969f703d94a48867169bb6baf47622fed0ef76c83c7  ./engine/crates/holon-baryo/src/two_sector.rs
+9ae7f46aa85b9912b1c5b8d1dc28c8e5cb44aecc1f8b5b90d637f728a42b0013  ./engine/crates/holon-baryo/src/walk.rs
+ff29152b47eeb59eb0ae82bc07281230881708e4b3d65d94a5e53771b31f1d78  ./engine/crates/holon-baryo/tests/const_tau.rs
+c9904a6bbd115641d01b2538a6994ceb2859fd56d0f509e33f4f0e2aeafb64f0  ./engine/crates/holon-baryo/tests/frame_coeff.rs
+43318cde19bc4fd335e0bebc18fde5fdb119e599a1a8ff6caf7e99792c2ca110  ./engine/crates/holon-closure/src/frame.rs
+09c66ccef61bf7500b30075c678a069d3fde1d3b71da4461c09d8b3779b2c882  ./standard/HOLON-DECL.md
+470b1afc998572be8ef68f140a4aaeef9335dada86c4848007f64e4fcaed5a3c  ./standard/registry/cosmos.frame.json
+970b42f558a289319549ea5765c0dc813e575979dc8ec54936cdb4e5a24bc079  ./standard/registry/cosmos.frame_walk.json
+aec683279c8426b773eb6e1174192e1ad85baa94cf823f83cb155af4a742b78d  ./standard/rows/claims.json
+5de8fce77c3074455f559b335dca8e4d305498e5af3a5787a6de751473ed0fe5  ./standard/tools/holonc.py
+26fc56e3f9f09f2a3ad585ca5335ed2833cb5631ddbaf3fb42d133cd94d813c0  ./standard/vocabulary.json

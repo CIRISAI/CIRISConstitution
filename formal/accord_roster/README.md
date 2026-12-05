@@ -25,11 +25,21 @@ Results (all proved, no `sorry`):
 
 Check: `lean AccordRoster.lean` (Lean 4.14, core only).
 
+The names against CC 4.2.6. The Lean `N` is the text's `N_standing`, the predecessor's holders
+whose key stands: here every holder listed, since the model has no key revocation, and a lost
+holder (`d`) is one whose key stands unrevoked. The `standing` rule's `yes` is the text's live
+set `L`, the yes-votes. The Lean `L` (`h + c`, those who show up whether they vote yes or no) is
+the base of the rejected `live` and `present` rules, and is not the text's `L`. The floor of CC
+2.6.1.11, min(2, seats), is not stated: with every listed key standing, a strict majority of `N`
+already carries it. A holder taken out of `N_standing` by its own revocation with no bound is not
+modelled; `formal/trust_root` checks that count.
+
 ## The roster as a lineage of bundles (`AccordBundle.tla`, CC 2.6.1.11, CC 4.2.6)
 
 The counting above fixes the rule; `AccordBundle.tla` checks its form. A roster change is a later genesis bundle,
-counted at a strict majority of the predecessor's holders, with each holder it adds and each holder whose recovery
-commitment it changes. A recovery is a later bundle signed by the recovering holder's recovery key alone, the key the
+counted at a strict majority of the predecessor's live holders, with each holder it adds and each holder whose recovery
+commitment it changes. The model has no key revocation, so every listed holder is live, and the floor of two voices is
+carried by the majority. A recovery is a later bundle signed by the recovering holder's recovery key alone, the key the
 commitment in force commits to. It changes that holder's signing key and next commitment and nothing else. The world:
 three holders, one who may be added, one who may recover twice and one who may re-commit; an adversary that may steal
 the recovering holder's signing key, and any recovery key once a recovery has spent it. Any party may present any

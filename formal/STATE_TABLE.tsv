@@ -52,7 +52,7 @@ self	roster	self.roster_size	two	3.3.6.4	lone path by signed rows; theft is a st
 self	roster	self.roster_size	three_or_more	3.3.6.4	two paths	—	self_roster.SelfRoster_combined3_*.cfg	self.roster_size.three_more	modelled
 self	key record	key.revocation	none	2.4.1.1	—	—	trust_root.TrustRootVerdict.tla:krev=Never	key.revocation.none	modelled
 self	key record	key.revocation	revoked_after	2.4.1.1	key:revocation:v1 with revoked_after	revoking key	trust_root.TrustRootVerdict.tla:krev	key.revocation.revoked_after	modelled-partial
-self	key record	key.revocation	revoked_all	2.4.1.1	key:revocation:v1 without bound	revoking key	trust_root.TrustRootVerdict.tla:krev=0	key.revocation.revoked_all	modelled
+self	key record	key.revocation	revoked_all	2.4.1.1	key:revocation:v1 without bound	revoking key	trust_root.TrustRootVerdict.tla:unb	key.revocation.revoked_all	modelled
 self	key record	key.pqc	pending	5.3.2.8	Ed25519 registered, ML-DSA-65 in flight	—	mesh_life.MeshLife.tla:PqcCompletes	—	modelled
 self	key record	key.pqc	complete	5.3.2.8	both halves bound	key holder	mesh_life.MeshLife.tla:Inv_AnnouncedIsPqcComplete	—	modelled
 self	device join	device.join	requested	3.3.6.4 (FSD/ADD_DEVICE)	join request on the first-contact plane	new device	CIRISServer formal/add_device	device.join_requested	modelled-elsewhere

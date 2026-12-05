@@ -1,0 +1,23 @@
+[package]
+name = "holon-baryo"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "An independent integrator for the vendored T5 record (two-flavour density-matrix leptogenesis): the referee's second instrument for a reproduction, not a theory of the matter-antimatter asymmetry"
+
+# BUILT AND RUN since the 2026-11-23 draft (run 1 and run 2 of BARYO-REPRO-0, 2026-11-29).
+#
+# ZERO dependencies, std only, no unsafe: the same isolation profile as `holon-scene`,
+# `holon-closure` and `q-seam`, so this crate cannot perturb the core's feature resolution or
+# the isolation gates in `ci-gates.sh`. Its non-ignored suite is a gate in `ci-gates.sh`; the staked tests are not.
+# Nothing depends on it. The stake it serves is `conformance/baryo/BARYO_REPRO0_PREREG_DRAFT.md`;
+# the record it is measured against is `conformance/baryo/t5/`.
+#
+# The staked tests are #[ignore]d because an unoptimised build makes them slow; they are run
+# with `cargo test --release -p holon-baryo -- --ignored --nocapture`.
+[dependencies]
+
+# FRAME-JOIN-1: the example `frame_join` joins the walk's n* to the final horizon with `holon_closure::frame`; a dev-dependency only (std-only crate), so the library and its isolation profile are unchanged.
+[dev-dependencies]
+holon-closure = { path = "../holon-closure" }

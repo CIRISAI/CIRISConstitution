@@ -43,8 +43,12 @@ FORWARD_PAYLOAD = OrderedDict([("group-roster", "group:roster"), ("membership-ch
                                ("canonical-rebind", "transport:canonical_rebind"), ("trust-accepts", "trust:{job}:{version}"),
                                ("act-ack", "act:ack"), ("objection-vote", "objection:{state}"),
                                ("owner-binding", "ownership:{relation}:{target_kind}:{version}"),
-                               ("holon-claim", "holon:claim"),
-                               ("leaf-vouch", "mls:leaf_vouch"),
+                               ("holon-claim", "holon:claim"), ("holon-stake", "holon:stake"),
+                               ("leaf-vouch", "mls:leaf_vouch"), ("mls-key-package", "mls:key_package"),
+                               ("mls-commit", "mls:commit"), ("mls-welcome", "mls:welcome"),
+                               ("location-proof", "location_proof:{version}"), ("view-consent", "view_consent:{class}"),
+                               ("reconsideration-row", "reconsideration:{grounds}"), ("quarantine-marker", "quarantine:{state}"),
+                               ("slashing-verdict", "slashing:{outcome}"), ("content-class-label", "content_class:{class}"),
                                ("window-step", "window:{state}")])
 FORWARD_PARTIAL = {"deferral:response:{outcome}", "deferral:request", "transport:canonical_rebind", "trust:{job}:{version}"}   # the rule names some members; the cell's others stay
 FORWARD_LEAVES = {"membership:{stage}": ("widening", "removal", "acceptance", "decline"),   # the leaves the rules state; the others keep their cell
@@ -90,7 +94,7 @@ COLUMNS = OrderedDict([
     ("standing_act", "offer | end | acceptance | exercise | none | a map by selector | null where open: what a row of the family is with respect to a standing; receipter is admitted only on an offer and lifts only on a counted end (CC 2.4.1.1)"),
     ("room_content", "true | false | a map by selector: a row of the family placed at a room or a family scope is the room's content, read by the tips rule after its author's seat ends; a leaf a map does not name is false (CC 3.1.3.2)"),
     ("names_stands_on", "true | false | a map by selector: a row of the family signed under a root grant names in refs.also.stands_on the one acceptance of that grant it stands on, beside the bundle in refs.head; true for the reserved families whose duty a root confers (CC 2.4.1.1, CC 3.4.7)"),
-    ("blind", "members minted as disclosures (CC 2.6.1.10): every free-text and other-authored member of a dsar|purge family, body.note always; [] for none|legal_hold; no fold, verdict or admission reads a listed member"),
+    ("blind", "members minted as disclosures (CC 2.6.1.10): every free-text and other-authored member of a dsar|purge family, body.note always; [] for none|legal_hold; [body.note] where the erasure route is unread, until it is ruled; no fold, verdict or admission reads a listed member"),
     ("governance", "policy_row | none"),
     ("fold", "how the family's rows, read as a set, give a value: statements in the grammar of tools/fold_grammar.py, a part not stated taken from the default (formal/derivation/fold_text.tsv)"),
     ("count", "arms `selector => doors` joined by ` ; `, the first that holds deciding; a door is none | shut | POLICY_ROW[@source][!confers|!result] (formal/derivation/count_text.tsv)"),
@@ -559,7 +563,7 @@ def standing_cells(row, text):
     for col in STANDING_VALUES:
         if col == "subject_may_withdraw":
             arms = [a for a in au.get("arms") or [] if a["value"] == "counted"]
-            if au.get("value") == "counted": v, why = False, "every row of the family is counted: rules 1 to 4 never reach a counted row"
+            if au.get("value") == "counted": v, why = False, "every row of the family is counted: rules 1 to 5 never reach a counted row"
             elif arms:
                 v = OrderedDict([(a["when"], False) for a in arms] + [("*", True)])
                 why = "false on the arms the authorship column gives as counted; true for a row one party authors"
@@ -1046,18 +1050,28 @@ def main():
                                       "cc_ref": OrderedDict((stg, st["cc_ref"]) for stg, _, st in parsed), "code": code}
                 q = OrderedDict((stg, txt["qualifier"]) for stg, txt, _ in parsed if txt.get("qualifier"))
                 if q: row["signer_rule"]["qualifier"] = q
-        for ct in cell_text.pop(fam, []):
+        blind_text = [c for c in cell_text.get(fam, []) if c["column"] == "blind"]
+        for ct in [c for c in cell_text.pop(fam, []) if c["column"] != "blind"]:
             col = ct["column"]
             if col not in CENSUS_MAP or col == "signer_rule":
                 print(f"cell_text.tsv: {fam} names the column {col}, which is not one this table fills"); return 1
             cur = row[col]
-            if cur.get("source") not in ("gap", "generic") and (fam, col) not in TEXT_OVER_CODE:
+            # A value may end in `; follows: <row>`: the row's scope is that other row's, and the cell keeps the scopes it can be.
+            val, _, follows = ct["value"].partition("; follows: ")
+            # A closed census cell that the text's value agrees with (the same closed set) takes the text as its source;
+            # a prose census reading is not in the column's vocabulary and yields to the text as a gap does.
+            def closed_set(c):
+                v = c.get("closed") or c.get("value")
+                return set(x.strip() for x in (v.split(" | ") if isinstance(v, str) else (v or [])))
+            agrees = col == "placement" and closed_set(cur) == closed_set(cell(col, val))
+            if cur.get("source") not in ("gap", "generic", "prose") and (fam, col) not in TEXT_OVER_CODE and not agrees:
                 print(f"cell_text.tsv: {fam} {col} is closed by the census ({cur.get('source')}); a difference from the text is a departure with a reason, not a row here"); return 1
             span = section_span(ct["cc_ref"])
             if span is None or ct["quote"] not in span:
                 print(f"cell_text.tsv: {fam} {col}: the quoted words do not stand in {ct['cc_ref']}"); return 1
-            new = cell(col, ct["value"])
+            new = cell(col, val)
             new["source"] = "cc-table"; new["cc_ref"] = ct["cc_ref"]
+            if follows: new["follows"] = follows.strip()
             new["code"] = {"value": cur.get("value"), "source": cur.get("source")}
             row[col] = new
         # A family whose rows the census finds at any scope the signer chooses, and for which the text states no
@@ -1126,7 +1140,21 @@ def main():
         elif erh in ("none", "legal_hold"):
             row["blind"] = {"value": [], "source": "derived", "note": "from erasure_route: sealed"}
         else:
-            row["blind"] = {"value": None, "source": "gap", "note": "erasure_route unread"}
+            row["blind"] = {"value": ["body.note"], "source": "derived", "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"}
+        # A member the text states is minted blind (formal/derivation/cell_text.tsv, column blind, value one member path)
+        # joins the derived set; the quote must stand in the cited section, and the cell then names the text as its source.
+        # Where the erasure route is unread, the text's rows are the whole cell in place of the fail-closed [body.note],
+        # and the value `none` states that the family mints no member blind.
+        if blind_text and row["blind"]["note"].startswith("erasure_route unread"):
+            row["blind"] = {"value": [], "source": "cc-table", "note": "erasure_route unread: the members minted blind are those the text names"}
+        for ct in blind_text:
+            span = section_span(ct["cc_ref"])
+            if span is None or ct["quote"] not in span:
+                print(f"cell_text.tsv: {fam} blind: the quoted words do not stand in {ct['cc_ref']}"); return 1
+            row["blind"]["value"] = sorted(set(row["blind"]["value"]) | ({ct["value"].strip()} - {"none"}))
+            row["blind"]["source"] = "cc-table"
+            row["blind"].setdefault("cc_ref", [])
+            if ct["cc_ref"] not in row["blind"]["cc_ref"]: row["blind"]["cc_ref"].append(ct["cc_ref"])
         if z:
             vc = [v.strip() for v in z.get("verbs_admitted", "").split(",") if v.strip()]
             row["verbs_code"] = {"value": vc, "delta_vs_cc": z.get("verbs_delta", ""), "source": "code-v61"}
@@ -1303,7 +1331,8 @@ def main():
             print(f"family_default_row.json: the default for {col} is held by {cnt.get(canon(dv), 0)} families and another value by {n}"); return 1
     departures = []
     for r in rows:
-        r["departs"] = [col for col, dv in default.items() if canon(r[col].get("value")) != canon(dv)]
+        # A cell whose scope follows another row's is not the emitter's choice, so it leaves the default whatever scopes it lists.
+        r["departs"] = [col for col, dv in default.items() if canon(r[col].get("value")) != canon(dv) or r[col].get("follows")]
     # Every departure carries its reason: when a family leaves the default and why, or the open question.
     spec, claims, opens, errs = departure_reasons(rows, default)
     if errs:

@@ -7,13 +7,17 @@ of those is either closed inside the file or is another manifest's vocabulary. T
   1. the circles of `context` are not the scopes of manifests/view.cddl and the circles of
      manifests/choice_item.cddl;
   2. `write_verbs` is not the set of verbs manifests/transitions.json carries;
-  3. the `confirm` cell of manifests/transitions.json is not one value for each family and verb,
-     so that a card's copy could not be checked by lookup (L6);
+  3. the `confirm` cell of manifests/transitions.json is not one value for each family, verb and
+     stage, or its `when` is not one L6 reads, so that a card's copy could not be checked by lookup (L6);
   4. a tag prefix has two owners, among primitives and the shell (L1);
   5. a state names a read outcome the file does not list, or a primitive a law it does not state;
   6. `@states` is a slot of a primitive that is bound to no read;
   7. a law cites a CC section, a manifest, a member of one, or a theorem of
-     formal/event_lifecycle that is not there.
+     formal/event_lifecycle that is not there;
+  8. `write_outcomes` is not `pending`, `failed` and `done`, its `pending` and `failed` are not
+     outcomes a read has too, or no primitive carries the law of a write in flight's Stop;
+  9. `model.breaks` names a break formal/screen does not plant and catch (formal/screen/screen_expected.tsv),
+     or leaves out a break of a write in flight (property 7 there).
 
   python3 tools/check_ui_primitives.py
 """
@@ -45,7 +49,12 @@ def main():
     for r in rows:
         for t in r["transitions"]:
             verbs.add(t["verb"])
-            cell.setdefault((r["family"], t["verb"]), set()).add(t["confirm"]["value"])
+            c = t["confirm"]
+            cell.setdefault((r["family"], t["verb"], ""), set()).add((c["value"], c.get("when")))
+            for stg, v in (c.get("stages") or {}).items():
+                cell.setdefault((r["family"], t["verb"], stg), set()).add((v, None))
+            if c.get("when") not in (None, "always", "if_widens"):
+                errs.append(f"confirm of {r['family']} {t['verb']} has a `when` L6 does not read: {c['when']}")
     if sorted(verbs) != sorted(ui["write_verbs"]):
         errs.append(f"write_verbs {sorted(ui['write_verbs'])} is not the transitions' verbs {sorted(verbs)}")
     item_verbs = enum_after(item, "verb")
@@ -53,7 +62,7 @@ def main():
         errs.append(f"choice_item.cddl write.verb {sorted(item_verbs)} is not the transitions' verbs {sorted(verbs)}")
     for pair, vals in sorted(cell.items()):
         if len(vals) != 1:
-            errs.append(f"confirm is not one value for {pair[0]} {pair[1]}")
+            errs.append(f"confirm is not one value for {pair[0]} {pair[1]}" + (f" at {pair[2]}" if pair[2] else ""))
 
     owner = {p: "the shell" for p in ui["shell_prefixes"]}
     for name, prim in ui["primitives"].items():
@@ -75,6 +84,21 @@ def main():
     for name, st in ui["states"].items():
         if st["outcome"] not in ui["read_outcomes"]:
             errs.append(f"state {name}: outcome {st['outcome']!r} is not a read outcome")
+    wo = ui.get("write_outcomes", {})
+    if sorted(wo) != ["done", "failed", "pending"]:
+        errs.append(f"write_outcomes {sorted(wo)} is not done, failed and pending")
+    for o in ("pending", "failed"):
+        if o not in ui["read_outcomes"]:
+            errs.append(f"write outcome {o!r} is not an outcome a read has too")
+    stop = [law for law, text in ui["laws"].items() if text.startswith("Stop is an exit.")]
+    if len(stop) != 1 or not any(stop[0] in prim.get("laws", ()) for prim in ui["primitives"].values()):
+        errs.append("no primitive carries the one law of a write in flight's Stop")
+    planted = [l.split("\t") for l in (ROOT / "formal/screen/screen_expected.tsv").read_text().splitlines()[1:] if not l.startswith("#")]
+    listed = set(ui["model"].get("breaks", {}))
+    for b in sorted(listed - {b for _, b, v in planted if v == "caught"}):
+        errs.append(f"model.breaks: {b} is not a break formal/screen plants and catches")
+    for b in sorted({b for p, b, _ in planted if p == "7"} - listed):
+        errs.append(f"model.breaks: the write-in-flight break {b} of formal/screen is not listed")
 
     headings = set()
     for part in (ROOT / "constitution").glob("part_*.md"):
@@ -105,8 +129,9 @@ def main():
                 errs.append(f"builds_on.{key}: {path} is not there")
 
     print(f"ui primitives: CSD/5 draft {ui['_meta']['draft']}: {len(ui['primitives'])} primitives, "
-          f"{len(owner)} prefixes each with one owner, {len(ui['states'])} states, {len(ui['laws'])} laws, "
-          f"{cited} citations resolve, confirm is one value on each of {len(cell)} family-verb pairs")
+          f"{len(owner)} prefixes each with one owner, {len(ui['states'])} states, {len(ui.get('write_outcomes', {}))} write outcomes, {len(ui['laws'])} laws, {len(listed)} breaks planted, "
+          f"{cited} citations resolve, confirm is one value on each of {sum(not k[2] for k in cell)} family-verb pairs "
+          f"and {sum(bool(k[2]) for k in cell)} stage arms")
     if errs:
         print("ui primitives: FAIL"); [print("  " + e) for e in errs]
         return 1

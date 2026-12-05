@@ -14,15 +14,15 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 
 | column | families |
 |---|---|
-| placement | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `lawful_order:release`, `location_proof:{version}`, `mls:leaf_vouch`, `preserve_request`, `preserve_response`, `retirement:{state}`, `stream:head`, `window:{state}` |
-| subject_rule | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `lawful_order:release`, `location_proof:{version}`, `mls:leaf_vouch`, `preserve_request`, `preserve_response`, `retirement:{state}`, `stream:head`, `window:{state}` |
-| cosign_rule | `act:ack`, `admission:unit`, `ballot:moderator_acceptance`, `location_proof:{version}` |
-| freshness | `act:ack`, `admission:unit`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `location_proof:{version}`, `mls:leaf_vouch`, `stream:head`, `window:{state}` |
-| lifecycle | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `lawful_order:release`, `location_proof:{version}`, `mls:leaf_vouch`, `preserve_request`, `preserve_response`, `retirement:{state}`, `stream:head`, `window:{state}` |
-| replication | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `lawful_order:release`, `location_proof:{version}`, `mls:leaf_vouch`, `preserve_request`, `preserve_response`, `retirement:{state}`, `stream:head`, `window:{state}` |
-| projection | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `lawful_order:release`, `location_proof:{version}`, `mls:leaf_vouch`, `preserve_request`, `preserve_response`, `retirement:{state}`, `stream:head`, `window:{state}` |
-| erasure_route | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `lawful_order:release`, `location_proof:{version}`, `mls:leaf_vouch`, `preserve_request`, `preserve_response`, `retirement:{state}`, `stream:head`, `window:{state}` |
-| governance | `act:ack`, `admission:unit`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `location_proof:{version}`, `mls:leaf_vouch`, `stream:head`, `window:{state}` |
+| placement | `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `location_proof:{version}`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `stream:head`, `view_consent:{class}`, `window:{state}` |
+| subject_rule | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `holon:stake`, `lawful_order:release`, `location_proof:{version}`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `preserve_request`, `preserve_response`, `regard:{subject_kind}`, `retirement:{state}`, `stream:head`, `view_consent:{class}`, `window:{state}` |
+| cosign_rule | `act:ack`, `admission:unit`, `ballot:moderation_action`, `ballot:moderator_acceptance` |
+| freshness | `act:ack`, `admission:unit`, `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `holon:stake`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `regard:{subject_kind}`, `stream:head`, `view_consent:{class}`, `window:{state}` |
+| lifecycle | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `holon:stake`, `lawful_order:release`, `location_proof:{version}`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `preserve_request`, `preserve_response`, `regard:{subject_kind}`, `retirement:{state}`, `stream:head`, `view_consent:{class}`, `window:{state}` |
+| replication | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `holon:stake`, `lawful_order:release`, `location_proof:{version}`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `preserve_request`, `preserve_response`, `regard:{subject_kind}`, `retirement:{state}`, `stream:head`, `view_consent:{class}`, `window:{state}` |
+| projection | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `holon:stake`, `lawful_order:release`, `location_proof:{version}`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `preserve_request`, `preserve_response`, `regard:{subject_kind}`, `retirement:{state}`, `stream:head`, `view_consent:{class}`, `window:{state}` |
+| erasure_route | `act:ack`, `admission:unit`, `archive_release:{basis}`, `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `holon:stake`, `lawful_order:release`, `location_proof:{version}`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `preserve_request`, `preserve_response`, `regard:{subject_kind}`, `retirement:{state}`, `stream:head`, `view_consent:{class}`, `window:{state}` |
+| governance | `act:ack`, `admission:unit`, `ballot:moderation_action`, `ballot:moderator`, `ballot:moderator_acceptance`, `contribution:{subject_kind}`, `holon:claim`, `holon:stake`, `location_proof:{version}`, `mls:commit`, `mls:key_package`, `mls:leaf_vouch`, `mls:welcome`, `regard:{subject_kind}`, `stream:head`, `view_consent:{class}`, `window:{state}` |
 
 ## The family is a key
 
@@ -181,7 +181,7 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 
 **Why.** One share alone tells its holder nothing. A share that travelled further could be joined with its twin and the member's answer read, so only the sender's node and the recipient's node hold it.
 
-**Text.** CC 6.1.9: "a row whose signed `for_key_id` names one recipient is held by the author's node and the recipient's node and by no other"
+**Text.** CC 6.1.9: "a row whose signed `for_key_id` names one recipient is placed at the signer's own `self` and at that recipient, and nowhere else"
 
 **Build.** The text states this and the pinned build does not enforce it; the cell records the text.
 
@@ -189,6 +189,18 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 |---|---|
 | placement | `census:share:{class}`, `census:member:share` |
 | subject_rule | `census:share:{class}`, `census:member:share` |
+
+## An owner-binding may be addressed to one contact
+
+**When.** The binding states self and names one contact in its recipient field.
+
+**Why.** An owner may show one contact which nodes it answers for without placing the binding in any cohort. The row is then held by the signer's own self and that contact alone.
+
+**Text.** CC 3.1.1: "An owner-binding addressed to one contact is placed as an addressed row"
+
+| column | families |
+|---|---|
+| placement | `ownership:{relation}:{target_kind}:{version}` |
 
 ## A federation count is published to everyone
 
@@ -532,13 +544,13 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 |---|---|
 | erasure_route | `detection:correlated_action:{axis}`, `detection:distributive:access:{resource_type}`, `detection:hash_chain_integrity`, `detection:intra_agent_consistency`, `detection:{detector}` |
 
-## A trace is erased by its own signer
+## A trace is erased by its signer or its owner
 
 **When.** The row is an agent's own reasoning trace.
 
-**Why.** A trace explains the act it is anchored to. Only its signer, or the custodian after retirement, erases it; the owner's node may stop holding the bytes, which is no erasure, and a deletion never reaches a row another party signed.
+**Why.** A trace explains the act it is anchored to. Its signer, its one owner in force, or the custodian after retirement erases it; stopping one's own node holding the bytes withdraws nothing, and a deletion never reaches a row another party signed.
 
-**Text.** CC 3.1.5: "An agent's trace is erased only by its signer's `withdraws`"
+**Text.** CC 3.1.5: "An agent's trace is erased by its signer's `withdraws`"
 
 **Build.** The text states this and the pinned build does not enforce it; the cell records the build. The pinned build hard-deletes an agent's traces on the host's request with no check, and with the key included it deletes rows other parties signed about that key.
 
@@ -697,18 +709,6 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 |---|---|
 | projection | `trace:{form}:{version}` |
 
-## A binding that names an affiliation stands only with the affiliation's consent
-
-**When.** An owner-binding names an organisation's affiliation as the body its agent acts for.
-
-**Why.** The affiliation answers alongside the steward, so the binding binds it and is cosigned under the affiliation's protocol. The cell records that cosignature as a condition on where the row sits.
-
-**Text.** CC 3.2: "It is cosigned under that affiliation's protocol"
-
-| column | families |
-|---|---|
-| placement | `ownership:{relation}:{target_kind}:{version}` |
-
 ## A consent row names the node it is for
 
 **When.** The row is a consent state that carries the recipient field.
@@ -727,7 +727,7 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 
 **Why.** The grant is the granting node's own consent, and the peer it names is its subject. The text gives the grant no recipient field.
 
-**Text.** CC 3.3.7: "the recipient peer is named in `subject_key_ids[] = [P]`"
+**Text.** CC 3.3.7: "The recipient peer P is the row's `sub` and the one entry of `subject_key_ids`."
 
 **Build.** The text states this and the pinned build does not enforce it; the cell records the build. The pinned build also reads a recipient field naming the node the grant is for. That reading is the build's and no rule of the text.
 
@@ -786,4 +786,16 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 | column | families |
 |---|---|
 | subject_rule | `trust:{job}:{version}` |
+
+## A declared age band stays with its person
+
+**When.** The row is a person's own declaration of their age band.
+
+**Why.** Another node needs no minor's band to protect a minor, since a person with no assured adult row is read as the most-protective band. A band placed wider would only mark a child, so the row stays on its person's own nodes and a gate is answered yes or no.
+
+**Text.** CC 3.4.11: "An `age_self_declared` row is placed at `cohort_scope: self`, and no wider."
+
+| column | families |
+|---|---|
+| placement | `age_self_declared:band:{band}:{version}` |
 

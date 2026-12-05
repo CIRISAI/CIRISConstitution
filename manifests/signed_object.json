@@ -2,7 +2,7 @@
   "_meta": {
     "cc_section": "8.11.9",
     "source": "constitution/signed_object.tsv",
-    "source_sha256": "afeaefe9e04afabc04db99250bb642353834d19116f2bc031feb0dfdf227106f",
+    "source_sha256": "62e7844f80f57e53769d98e818c00594e87d628483294f1f9b6599e558b29039",
     "typed_from": {
       "repo": "CIRISPersist",
       "commit": "f74d1b2a",
@@ -1405,7 +1405,7 @@
         "default": "absent",
         "cc_ref": "2.4.1.1",
         "impl": "src/federation/admission.rs#resolve_withdraws_admission_rule_at",
-        "note": "Audit metadata: which rule (0 to 4) admitted a withdraws; persist-internal."
+        "note": "Audit metadata: which rule (0 to 5) admitted a withdraws; persist-internal."
       },
       {
         "member": "tier",

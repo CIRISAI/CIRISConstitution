@@ -17,6 +17,16 @@ still carries one of the patterns the 1.0 sweep removes:
                   "NodeCore P8", "Piece 10", "§Q", "R1/Q1", "V058", "D08")
   comparisons     named projects and products the house rule keeps out of the Parts
   dated-facts     calendar dates and CVE numbers attached to rules
+  overclaims      a summary that states a rule more strongly than its home, by dropping the qualifier
+                  the home carries: a lone halt's lapse as a fixed span with no word of the charter's
+                  fuse, a mock trace refused with no word of the federation tier, a key "hardware-attested"
+                  with no word of which half, an exit "untouched" or a node "unfindable" from then on,
+                  agreement in any order with no word of the node's own clock, a row as one statement,
+                  healing "on the next commit", a trace that preserves reasoning "in full", a stream
+                  guarantee with no word of the published head, an appeal to judgment with no source,
+                  a promise "alike" for human and AI with no word of written once, every record
+                  encrypted end to end. This class also reads the digest pieces
+                  (constitution/digest/*.md) and README.md, which restate the rules.
 
 Lines inside fenced code blocks are skipped for comparisons and dated facts (vectors and examples
 carry dates) and reported for the rest. A line ending in `<!-- stale-ok -->` is exempt; use it only
@@ -76,6 +86,7 @@ CLASSES = {
         (r"\bplain rules? \d+[a-z]?\b|\(G\d{1,2}\)|\(Scope; plain", None),
         (r"^#{2,6} .*\bD[1-9]\b|\(normative — D\d|\bD\d(?: / D\d)+\b", r"3\.3\.1|D-rules"),
         (r"ethically optimal|prioritisation heuristic|must be balanced|locally optimised|principle conflicts or trade-offs", None),
+        (r"stated, not filled|\bis theater\b|\bstrands no one\b|most abuse-prone instrument", None),
     ],
     "raw-paths": [
         (r"\bformal/[a-z_]+(?:/[A-Za-z_]+\.(?:tla|lean|py|md))?|\btools/[a-z_]+\.py|\bconstitution/[a-z_]+\.tsv|\blean:[a-z-]+:", r"Where the rest lives|What it promises|^\| (?:\d+|all of them) |evidence_refs|governance_policy\.tsv|claims\.tsv|evidence_pins\.tsv"),
@@ -85,27 +96,90 @@ CLASSES = {
         (r"\b20\d\d-\d\d-\d\d\b|\bCVE-\d{4}-\d+", r"produced_at|asserted_at|valid_until|effective_at|revoked_after|applicable from|\d{4}-\d{2}-\d{2}T"),
         (r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\b", r"8\.6\.1|Fact Sheet"),
     ],
+    # The earlier signed object (JSON, JCS, two-part signature) shown as current. CC 8.11 may show it,
+    # and so may the generated blocks; elsewhere a justified line is listed in EARLIER_WIRE_ALLOW.
+    "earlier-wire": [
+        (r"\b[a-z0-9_]+_base64\b|\bonion_hop_pubkeys\b", None),
+        (r"\b(?:withdrawal_reason|supersession_reason|recantation_reason|what_was_false|scrub_timestamp|scrub_key_id|pqc_completed_at|cosigned_at|proposal_hash|serve_transport_destinations)\b", None),
+        (r"rfc3339_canonical|Option<rfc3339|Option<uuid>|Option<base64>|\bhex64\b|\bkey_id\b.{0,12}\(lowercase-hex", None),
+        (r"inside the authorization digest|are registered attestation types|\bissuer key_id\b", None),
+    ],
 }
+CLASSES["overclaims"] = [
+    (r"(?i)\blone (?:pause|halt|fire)\b[^.;|]*?\b(?:24 ?h(?:ours)?|a day)\b", r"charter|halt_fuse_secs|by default|where (?:the|it) (?:sets|states) none"),
+    (r"(?i)\bmock`?(?: trace)?(?: is)? refused", r"federation-tier"),
+    (r"(?i)\bhardware-attested\b", r"classical|location|attestation_evidence"),
+    (r"(?i)\b(?:untouched|unfindable) from then on\b", None),
+    (r"(?i)\bagree in any (?:arrival )?order\b|\bsame rows conclude the same\b", r"clock|first-held instant"),
+    (r"(?i)\ba \*?row\*? is one signed statement\b", r"several"),
+    (r"(?i)\bheals on the next commit\b|\bpreserves in full\b|\bstated, not filled\b|\bdeferral works today\b", None),
+    (r"(?i)\bcannot show (?:a different chunk|two viewers two histories)", r"published head"),
+    (r"(?i)\bweight of (?:scholarly|expert)\b", r"8\.6\.1"),
+    (r"(?i)\bfor human and AI(?: participants)? alike\b", r"written once|one text"),
+    (r"(?i)\bevery link and (?:every )?record is encrypted\b", None),
+]
+SUMMARY_FILES = sorted(glob.glob(os.path.join(ROOT, "constitution", "digest", "*.md"))) + [os.path.join(ROOT, "README.md")]
 CODE_SKIP = {"comparisons", "dated-facts"}
+
+# The earlier-wire class also reads the register and the README; a register row that states the
+# earlier form says so ("Earlier form:", "the earlier form, CC 8.11").
+WIRE_ONLY_FILES = [os.path.join(ROOT, "constitution", "claims.tsv"), os.path.join(ROOT, "README.md")]
+WIRE_EARLIER_ROW = r"Earlier form:|the earlier form, CC 8\.11|of the earlier form|in the earlier form"
+EARLIER_WIRE_ALLOW = os.path.join(ROOT, "tools", "earlier_wire_allow.tsv")
+
+
+def _earlier_wire_allow():
+    """(file, token, line fragment) triples a reviewer justified, with the reason in the fourth column."""
+    out = []
+    if os.path.exists(EARLIER_WIRE_ALLOW):
+        for row in open(EARLIER_WIRE_ALLOW, encoding="utf-8"):
+            if row.startswith("#") or not row.strip():
+                continue
+            f, tok, frag, _reason = row.rstrip("\n").split("\t")
+            out.append((f, tok, frag))
+    return out
 
 
 def scan():
     hits = []
-    for f in FILES:
+    allow_wire = _earlier_wire_allow()
+    seen = []
+    for f in FILES + SUMMARY_FILES + WIRE_ONLY_FILES:
+        if f in seen:
+            continue
+        seen.append(f)
         rel = os.path.relpath(f, ROOT)
+        if f in FILES:
+            classes = CLASSES
+        else:
+            classes = {}
+            if f in SUMMARY_FILES:
+                classes["overclaims"] = CLASSES["overclaims"]
+            if f in WIRE_ONLY_FILES:
+                classes["earlier-wire"] = CLASSES["earlier-wire"]
+        wire_only = f in WIRE_ONLY_FILES and f not in FILES
         fenced = False
+        earlier = False  # inside CC 8.11, the annex of the earlier form, or a generated block
         for n, line in enumerate(open(f, encoding="utf-8"), 1):
+            if re.match(r"## 8\.1[01] ", line) or "BEGIN GENERATED" in line:
+                earlier = True
+            elif re.match(r"## 8\.12 ", line) or "END GENERATED" in line:
+                earlier = False
             if line.lstrip().startswith("```"):
                 fenced = not fenced
                 continue
             if line.rstrip().endswith("<!-- stale-ok -->"):
                 continue
-            for cls, pats in CLASSES.items():
+            for cls, pats in classes.items():
                 if fenced and cls in CODE_SKIP:
+                    continue
+                if cls == "earlier-wire" and (earlier or (wire_only and re.search(WIRE_EARLIER_ROW, line))):
                     continue
                 for pat, allow in pats:
                     for m in re.finditer(pat, line):
                         if allow and re.search(allow, line):
+                            continue
+                        if cls == "earlier-wire" and any(rel == af and m.group(0) == at and fr in line for af, at, fr in allow_wire):
                             continue
                         hits.append((rel, n, cls, m.group(0), line.strip()))
                         break

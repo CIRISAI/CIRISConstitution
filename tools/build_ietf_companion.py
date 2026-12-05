@@ -14,8 +14,9 @@ Steps: stamp the revision into ietf/<name>-NN.md, check that every ``~~~ cddl`` 
 (`cddl ... generate`), then kramdown-rfc -> .xml and xml2rfc --v3 -> .txt and .html. Any xml2rfc warning fails
 the build.
 
-Run:  python3 tools/build_ietf_companion.py <name> [--rev 00]
-      python3 tools/build_ietf_companion.py <name> --check [--rev 00]   (CI; writes nothing)
+Run:  python3 tools/build_ietf_companion.py <name> [--rev NN]
+      python3 tools/build_ietf_companion.py <name> --check [--rev NN]   (CI; writes nothing)
+--rev defaults to the revision ietf/SUITE.tsv releases for <name>.
 --check builds from the committed stamped copy ietf/<name>-NN.md (the source as revision NN froze it; the working
 source may already carry text toward NN+1) in a temporary directory and compares the .xml and .txt byte for byte with
 the committed ones. A difference exits 1.
@@ -42,13 +43,40 @@ def run(cmd, **kw):
     return subprocess.run(cmd, check=True, text=True, capture_output=True, **kw)
 
 
+def kramdown(doc: str, cwd: str, env: dict, rev: str) -> None:
+    """kramdown-rfc over <doc>.md in `cwd`, writing <doc>.xml. kramdown-rfc writes some of the v2 vocabulary and no
+    version="3"; from revision 01 the output is converted with xml2rfc --v2v3, so the XML is RFCXML v3 throughout and
+    the text rendering is the same. Revision 00 was published unconverted and keeps its bytes."""
+    xml = os.path.join(cwd, f"{doc}.xml")
+    raw = os.path.join(cwd, f"{doc}.kramdown.xml") if int(rev) >= 1 else xml
+    with open(raw, "w", encoding="utf-8") as out:
+        subprocess.run(["kramdown-rfc", f"{doc}.md"], cwd=cwd, env=env, check=True, stdout=out, stderr=subprocess.PIPE)
+    if raw != xml:
+        result = run(["xml2rfc", "--v2v3", os.path.basename(raw), "-o", os.path.basename(xml)], cwd=cwd, env=env)
+        os.remove(raw)
+        warnings = [l for l in (result.stdout + result.stderr).splitlines()
+                    if ("Warning" in l or "Error" in l) and "The document date" not in l]
+        if warnings:
+            sys.exit("\n".join(warnings))
+
+
+def suite_rev(name: str) -> str:
+    """The revision ietf/SUITE.tsv releases for `name`."""
+    with open(os.path.join(IETF, "SUITE.tsv"), encoding="utf-8") as f:
+        for line in f:
+            cols = line.rstrip("\n").split("\t")
+            if not line.startswith("#") and cols[0] == name:
+                return cols[1]
+    sys.exit(f"{name} is not in ietf/SUITE.tsv")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("name", help="draft name without revision, e.g. draft-moore-scitt-ciris-trace-context")
-    ap.add_argument("--rev", default="00")
+    ap.add_argument("--rev", default=None, help="default: the revision ietf/SUITE.tsv releases")
     ap.add_argument("--check", action="store_true", help="rebuild the stamped copy and compare; write nothing")
     args = ap.parse_args()
-    NAME, rev = args.name, args.rev
+    NAME, rev = args.name, args.rev or suite_rev(args.name)
     SRC = os.path.join(IETF, f"{NAME}.md")
     if args.check:
         return check(NAME, rev)
@@ -75,8 +103,7 @@ def main() -> int:
         pos = end + 3
 
     xml = os.path.join(IETF, f"{doc}.xml")
-    with open(xml, "w", encoding="utf-8") as out:
-        subprocess.run(["kramdown-rfc", f"{doc}.md"], cwd=IETF, env=env, check=True, stdout=out, stderr=subprocess.PIPE)
+    kramdown(doc, IETF, env, rev)
     result = run(["xml2rfc", "--v3", "--text", "--html", xml], cwd=IETF, env=env)
     warnings = [line for line in (result.stdout + result.stderr).splitlines() if "Warning" in line or "Error" in line]
     if warnings:
@@ -103,8 +130,7 @@ def check(name: str, rev: str) -> int:
         return 0
     with tempfile.TemporaryDirectory() as tmp:
         shutil.copy(stamped, tmp)
-        with open(os.path.join(tmp, f"{doc}.xml"), "w", encoding="utf-8") as out:
-            subprocess.run(["kramdown-rfc", f"{doc}.md"], cwd=tmp, env=env, check=True, stdout=out, stderr=subprocess.PIPE)
+        kramdown(doc, tmp, env, rev)
         run(["xml2rfc", "--v3", "--text", os.path.join(tmp, f"{doc}.xml")], cwd=tmp, env=env)
         bad, moved = [], []
         for ext in ("xml", "txt"):

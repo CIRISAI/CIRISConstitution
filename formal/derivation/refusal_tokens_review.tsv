@@ -4,21 +4,37 @@
 # defining section is pinned (the tool's rank would pick a mention), or one token has two meanings.
 token	kind	section	why
 ACTION_RESULT	not_a_token		enum of another surface (shutdown severity, trace result, capability gate, guardrail)
+benefit_exchanged	not_a_token		payload or envelope member
+bound_hi	not_a_token		payload or envelope member
+bound_lo	not_a_token		payload or envelope member
 CANONICAL_BYTES_VIOLATION	http_code		wire error code of the HTTP surface
 CLOCK_SKEW_VIOLATION	http_code		wire error code of the HTTP surface
+CONFERRAL_END	not_a_token		registry or manifest member, or a file name
+distinct_requesters_floor	not_a_token		payload or envelope member
 ENVELOPE_TOO_LARGE	http_code		wire error code of the HTTP surface
+feature_dim	not_a_token		payload or envelope member
 IDEMPOTENT_CONFLICT	http_code		wire error code of the HTTP surface
 INCIDENT_CONSTITUTIONAL	not_a_token		enum of another surface (shutdown severity, trace result, capability gate, guardrail)
 INTERNAL_ERROR	http_code		wire error code of the HTTP surface
 MALFORMED_REQUEST	http_code		wire error code of the HTTP surface
 MEASUREMENT_METHODOLOGY	not_a_token		registry or manifest member, or a file name
+min_feature_dim	not_a_token		payload or envelope member
+n_eff_floor	not_a_token		payload or envelope member
 NEVER_ALLOWED	not_a_token		enum of another surface (shutdown severity, trace result, capability gate, guardrail)
 NOT_FOUND	http_code		wire error code of the HTTP surface
+not_measured	not_a_token		enumeration value, not a fault
 RATE_LIMITED	http_code		wire error code of the HTTP surface
 RECEIPT_QUORUM_NOT_MET	http_code		wire error code of the HTTP surface
+requester_id	not_a_token		payload or envelope member
+requester_kind	not_a_token		payload or envelope member
 RESERVED_PREFIX_VIOLATION	http_code		wire error code of the HTTP surface
+rows_excluded	not_a_token		payload or envelope member
+run_kind	not_a_token		payload or envelope member
+sample_size	not_a_token		payload or envelope member
+sample_size_gate	not_a_token		payload or envelope member
 SIGNATURE_VERIFICATION_FAILED	http_code		wire error code of the HTTP surface
 SUBSTRATE_LAGGING	http_code		wire error code of the HTTP surface
+target_n_eff	not_a_token		payload or envelope member
 TPM_2_0	not_a_token		enumeration value, not a fault
 acceptance_by_grantee	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing
 acceptance_not_by_owner	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing
@@ -92,7 +108,7 @@ autonomous_deception	not_a_token		enumeration value, not a fault
 av_binding_malformed	refusal		A/V refusal token of the closed vocabulary
 av_binding_other_room	refusal		A/V refusal token of the closed vocabulary
 av_binding_part_malformed	refusal		A/V refusal token of the closed vocabulary
-av_binding_publisher_not_member	refusal		A/V refusal token of the closed vocabulary
+av_binding_publisher_not_member	refusal	5.3.3.5	A/V refusal token of the closed vocabulary
 av_binding_signature_unverified	refusal		A/V refusal token of the closed vocabulary
 av_binding_stale_epoch	refusal		A/V refusal token of the closed vocabulary
 av_binding_stream_not_derived	refusal		A/V refusal token of the closed vocabulary
@@ -117,6 +133,7 @@ binding_names_no_record	detail		detail of genesis_bundle_row_invalid
 binding_no_transport_destination	detail		detail of genesis_bundle_row_invalid
 binding_xwing_member	detail		detail of genesis_bundle_row_invalid
 biometric_inference	not_a_token		enumeration value, not a fault
+blind_member_sealed	refusal	2.6.1.10	a row that carries clear a member its family blinds is refused at the door
 body_number_unrepresentable	refusal		the text says refused
 budget_bytes	not_a_token		payload or envelope member
 build_manifest	not_a_token		family or row-type name
@@ -143,6 +160,8 @@ build_row_other_head	refusal		the text says refused
 build_row_stands_on_nothing	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing
 bundle_fingerprint	not_a_token		charter or bundle member
 by_rule	not_a_token		enumeration value, not a fault
+bytes_in_row	refusal	3.1.3.3	a request for a small file's bytes as a blob; the bytes are in its row
+bytes_not_held	refusal	3.1.3.3	the offering node does not hold the bytes
 call_argument_unrepresentable	refusal		the text says refused
 call_fingerprint	not_a_token		payload or envelope member
 canonical_binding	not_a_token		family or row-type name
@@ -191,6 +210,7 @@ community_key_id	not_a_token		payload or envelope member
 community_trust	not_a_token		consent family leaf
 community_unmoderated	not_a_token		bare spelling of a hard_case kind that has its own row
 conferral_outside_charter_scope	concludes_nothing		confers nothing, and is reported
+conferral_two	not_a_token		registry or manifest member, or a file name
 consensus_protocol	not_a_token		payload or envelope member
 consensus_protocol_entrenched	not_a_token		payload or envelope member
 consent_basis	not_a_token		payload or envelope member
@@ -203,7 +223,6 @@ content_id	not_a_token		payload or envelope member
 content_moderation	not_a_token		enumeration value, not a fault
 content_sha256	not_a_token		payload or envelope member
 correlated_action	not_a_token		detection family leaf
-cosigned_at	not_a_token		payload or envelope member
 counter_be	not_a_token		constant or parameter name
 court_order	not_a_token		enumeration value, not a fault
 crisis_escalation	not_a_token		enumeration value, not a fault
@@ -243,7 +262,7 @@ digital_identity	not_a_token		enumeration value, not a fault
 dissolved_at	not_a_token		a payload member
 duty_holders	not_a_token		payload or envelope member
 ed25519_pubkey	not_a_token		registry or manifest member, or a file name
-edition2_payload_invalid	refusal		the text says refused
+edition2_payload_invalid	refusal	2.6.1.4	the text says refused
 effect_untrusted_unacknowledged	hold		the text says held or waits
 election_interference	not_a_token		enumeration value, not a fault
 emergent_deception	not_a_token		detection family leaf
@@ -300,14 +319,17 @@ federation_set_semantics_unsorted	refusal	2.6.1.2	a verifier refuses a set out o
 federation_trace_dimension_invalid	refusal		the text says refused
 federation_withdraws_not_admitted	refusal		the text says refused
 field_processor_matrix	not_a_token		constant or parameter name
+file_head_not_the_producers	refusal	3.1.3.4	a head of a chunked file's stream whose author is not the stream's producer
+file_manifest_not_bound_to_head	refusal	3.1.3.4	a chunked file's manifest whose chunk digests do not recompute the root of the head that seals its stream
 final_seq	not_a_token		payload or envelope member
 fold_source_count_exceeded	refusal		the text says refused
 for_key_id	not_a_token		payload or envelope member
 founder_only	not_a_token		enumeration value, not a fault
 functions_root	not_a_token		payload or envelope member
 further_prev	not_a_token		a refs role
+further_prev_not_newest	detail		detail of genesis_bundle_malformed
 gcp_cloud_hsm	not_a_token		enumeration value, not a fault
-genesis_bundle_count_unmet	hold		the count is not met and the bundle is held
+genesis_bundle_count_unmet	hold	2.6.1.11	the count is not met and the bundle is held
 genesis_bundle_malformed	refusal		the text says Invalid
 genesis_bundle_not_anchored	concludes_nothing		answer of the bundle order from step 3 on, which is Waiting or concludes nothing
 genesis_bundle_prev_not_valid	concludes_nothing		answer of the bundle order from step 3 on, which is Waiting or concludes nothing
@@ -315,6 +337,7 @@ genesis_bundle_row_invalid	concludes_nothing		the text says concludes nothing
 genesis_bundle_row_unplaced	concludes_nothing		answer of the bundle order from step 3 on, which is Waiting or concludes nothing
 genesis_bundle_schema	detail		detail of genesis_bundle_malformed
 genesis_holder_custody	concludes_nothing		answer of the bundle order from step 3 on, which is Waiting or concludes nothing
+genesis_join_contested	report		a state reported as a fork is: two joins of different regimes over the same predecessors, neither stands
 gifct_cip	not_a_token		enumeration value, not a fault
 goal_body_malformed	detail		reason carried with federation_malformed_row
 goal_id	not_a_token		payload or envelope member
@@ -399,6 +422,7 @@ kat_outfox_xwing_v1	not_a_token		registry or manifest member, or a file name
 kat_split_and_seed_forms_agree	not_a_token		registry or manifest member, or a file name
 keeps_cites_no_end	concludes_nothing		the text says concludes nothing
 keff_saturation	not_a_token		registry or manifest member, or a file name
+key_exchange	not_a_token		charter or bundle member
 key_grant	not_a_token		family or row-type name
 key_id	not_a_token		payload or envelope member
 key_record_bad_attestation_evidence	refusal		the text says refused
@@ -447,6 +471,7 @@ membership_basis	not_a_token		payload or envelope member
 membership_declined	concludes_nothing		terminal reason of a membership widening that seats no one
 membership_founding_member_unsigned	concludes_nothing		terminal reason of a membership widening that seats no one
 membership_proposal_expired	concludes_nothing		terminal reason of a membership widening that seats no one
+membership_room_key_ended	concludes_nothing		terminal reason of a seating of a room key whose stay in the room has ended
 membership_proposal_unresolved	hold		waits for the row it names
 membership_reply_conflict	concludes_nothing		terminal reason of a membership widening that seats no one
 membership_supersede_cannot_add	concludes_nothing		terminal reason of a membership widening that seats no one
@@ -478,10 +503,13 @@ ncmec_csam	not_a_token		enumeration value, not a fault
 net_send	not_a_token		enumeration value, not a fault
 network_presence	not_a_token		scope, duty or role name
 news_article	not_a_token		family or row-type name
+no_file_row	refusal	3.1.3.3	no file row names the digest of the blob offered
 no_row	detail		detail of admission_none or admission_receipt_missing
 node_id	not_a_token		payload or envelope member
 node_kid	not_a_token		payload or envelope member
 nodes_owned_by	not_a_token		function, predicate or rule name
+not_implemented	detail	2.6.1.13	detail of suite_refused: a suite the reader's software does not implement
+not_in_force	detail	2.6.1.13	detail of suite_refused: a suite not in force for the reader
 not_proven	not_a_token		enumeration value, not a fault
 not_sent	not_a_token		enumeration value, not a fault
 novel_context	hard_case		hard-case kind, spelt bare in the list of canonical kinds
@@ -501,6 +529,7 @@ org_id	not_a_token		payload or envelope member
 org_membership	not_a_token		retired token, named as refused by spelling
 org_type	not_a_token		payload or envelope member
 oversight_mode	not_a_token		payload or envelope member
+own_receipt_pending	hold	3.1.3.3	the offer of a blob waits for the offering node's own receipt
 owner_binding	not_a_token		enumeration value, not a fault
 on_behalf_of	not_a_token		a payload member
 owner_binding_not_an_affiliation	refusal		the text says refused
@@ -541,7 +570,6 @@ purge_selection_digest_mismatch	concludes_nothing		the text says concludes nothi
 purge_tombstoned	refusal		bytes not kept and never served, by this reason; best reading
 purge_unauthorised	hold		waits for the row it names
 quorum_weight	not_a_token		payload or envelope member
-recantation_reason	not_a_token		payload or envelope member
 receipt_cadence_secs	not_a_token		charter or bundle member
 receipt_quorum	not_a_token		charter or bundle member
 receipt_quorum_mismatch	detail		detail of genesis_bundle_malformed
@@ -550,6 +578,9 @@ recipient_revoke	not_a_token		enumeration value, not a fault
 recipient_see	not_a_token		enumeration value, not a fault
 record_hard_case	not_a_token		scope, duty or role name
 record_id	not_a_token		payload or envelope member
+redacted_claim_keys	not_a_token		payload or envelope member
+receipt_no_instant	refusal		the text says refused: a receipt that carries no instant of issue
+recovery_behind_head	concludes_nothing		the text says concludes nothing: a recovery whose prev is in the past of a bundle its holder signed and is none of its named predecessors
 recovery_changes_other_seat	detail		detail of genesis_bundle_malformed
 recovery_commitment_is_holder_key	detail		detail of genesis_bundle_malformed
 recovery_commitment_mismatch	refusal		listed among the refusals of its row or object
@@ -607,16 +638,17 @@ seat_opted_out	report	3.3.6.2	a serve seat carrying the opt-out marker is out of
 seat_record_ended	detail		detail of genesis_bundle_row_invalid
 seat_without_hop_key	report		out of conformance, no disposition word; best reading
 selection_counts	not_a_token		payload or envelope member
-self_admit	not_a_token		enumeration value, not a fault
 self_roster_evict	not_a_token		function, predicate or rule name
 self_verify	not_a_token		family or row-type name
 semantic_disambiguation	not_a_token		enumeration value, not a fault
+sender_no_receipt	refusal	3.1.3.3	a blob from a sender outside the file row's audience, or whose receipt for it is ended
+sender_receipt_pending	hold	3.1.3.3	a blob from a sender in the file row's audience whose receipt is not yet held waits
 serve_nodes	not_a_token		charter or bundle member
 serve_seat_owner_unannounced	refusal		the text says refused
 serve_transit_pair_rotation_before_rebind	concludes_nothing		not counted
-serve_transport_destinations	not_a_token		charter or bundle member
 service_key	not_a_token		key, suite or member name
 session_claim_out_of_window	refusal		the text says refused
+set_order	not_a_token		prefix of a verifier reason that names a member (set_order:<member>); the substrate's token is federation_set_semantics_unsorted
 share_count	not_a_token		payload or envelope member
 share_index	not_a_token		payload or envelope member
 signed_at	not_a_token		payload or envelope member
@@ -658,7 +690,7 @@ subject_of	not_a_token		function, predicate or rule name
 subject_outside_audience	concludes_nothing		the text says concludes nothing
 subject_target	not_a_token		payload or envelope member
 substrate_rung	not_a_token		payload or envelope member
-supersession_reason	not_a_token		payload or envelope member
+suite_refused	refusal	2.6.1.13	a row, wrap or reference under a suite not in force or not implemented, refused at the door
 surveillance_mass	not_a_token		enumeration value, not a fault
 symbol_envelope	not_a_token		payload or envelope member
 symbol_index	not_a_token		payload or envelope member
@@ -677,6 +709,7 @@ trace_format_v	not_a_token		registry or manifest member, or a file name
 trace_id	not_a_token		payload or envelope member
 trace_manifest	not_a_token		payload or envelope member
 trace_run_kind_mock	refusal		the text says refused
+trace_signer_not_agent	refusal		the text says refused
 transit_xwing_hkdf_sha256	not_a_token		key, suite or member name
 transit_xwing_pubkey	not_a_token		payload or envelope member
 transmission_principle	not_a_token		enumeration value, not a fault
@@ -704,6 +737,7 @@ under_13	not_a_token		enumeration value, not a fault
 unit_lease_max_secs	not_a_token		constant or parameter name
 unix_seconds	not_a_token		payload or envelope member
 unresolved_consent	hard_case		hard-case kind, spelt bare in the list of canonical kinds
+unsolicited_blob	refusal	3.1.3.3	a blob received with no standing file row naming it, or outside its audience
 untrusted_service	detail		detail of admission_none or admission_receipt_missing
 user_canonical_hash	not_a_token		payload or envelope member
 valid_from	not_a_token		payload or envelope member
@@ -716,15 +750,16 @@ violation_attempt	not_a_token		bare spelling of a hard_case kind that has its ow
 vod_of	not_a_token		enumeration value, not a fault
 vote_variance	hard_case		hard-case kind, spelt bare in the list of canonical kinds
 wa_adjudication_ref	not_a_token		payload or envelope member
+wait_row	hold	3.1.3.3	a blob's offer or receipt waits on a row the file row needs and the node does not hold
 watchlist_enabled	not_a_token		bare spelling of a hard_case kind that has its own row
 watchlist_match	not_a_token		bare spelling of a hard_case kind that has its own row
 weapons_harmful	not_a_token		enumeration value, not a fault
-what_was_false	not_a_token		payload or envelope member
 widened_at	not_a_token		payload or envelope member
 window_end	not_a_token		payload or envelope member
+window_from	not_a_token		payload or envelope member
 window_secs	not_a_token		constant or parameter name
+window_to	not_a_token		payload or envelope member
 wise_authority	not_a_token		enumeration value, not a fault
-withdrawal_reason	not_a_token		payload or envelope member
 witness_relation	not_a_token		payload or envelope member
 worker_impact_assessment	not_a_token		payload or envelope member
 wrap_algorithm	not_a_token		payload or envelope member
@@ -751,7 +786,6 @@ leaf_key	not_a_token		an element of a leaf vouch entry
 leaf_vouch_max_secs	not_a_token		a constant
 membership_binding_ack_unresolved	hold		RETRYABLE: the widening waits for the receipt it cites
 membership_private_refused	refusal		the text says refused
-membership_public_to_private	concludes_nothing		a version declaring private over a public room concludes nothing
 membership_not_a_community	refusal		the text says refused
 person_count_binding_missing	hold		the count is held at the node
 leaf_vouch_absent	refusal		the text says the door refuses the leaf
@@ -760,6 +794,7 @@ leaf_vouch_other_room	refusal		the text says the door refuses the leaf
 leaf_vouch_other_leaf	refusal		the text says the door refuses the leaf
 leaf_vouch_not_by_member	refusal		the text says the door refuses the leaf
 leaf_vouch_presentation_invalid	refusal		the text says refused
+leaf_vouch_suite_retired	refusal		the text says refused
 founding_duty_holders_unnamed	refusal		the text says refused
 founding_duty_unheld	refusal		the text says refused
 duty_holders_after_founding	refusal		the text says refused
@@ -772,3 +807,11 @@ seat_not_withdrawable_by_conferrer	concludes_nothing		the text says concludes no
 deputy_under_not_held	concludes_nothing		the text says concludes nothing
 deputy_sub_delegation_not_granted	concludes_nothing		the text says concludes nothing
 deputy_depth_exceeded	concludes_nothing		the text says concludes nothing
+licensure_authority_locked	concludes_nothing		the text says concludes nothing
+overseen_by	not_a_token		payload or envelope member
+room_row_voice_head_malformed	refusal		the text says refused
+room_row_owner_binding_malformed	refusal		the text says refused
+last_resort	not_a_token		a payload member marking a last-resort KeyPackage
+mls_welcome_unopened	concludes_nothing	5.4.4	a Welcome that does not open under its row's info and aad concludes nothing at the joiner; the row stays Valid
+acceptance_other_scope	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing
+refused_peers	not_a_token		a body member of a config:admission row

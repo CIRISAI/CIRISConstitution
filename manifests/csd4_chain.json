@@ -2,11 +2,11 @@
  "_meta": {
   "source": "tools/build_csd4_chain.py",
   "pins": {
-   "state_table_sha256": "49806bf07e99955b159a5dbc4939e46ea976b30c93ea7e2580ec2a101a60de9f",
-   "invariants_sha256": "e1b09d1e61ee68e403e252962d2b975b4a9ace0d28a9c3ff69ab1afd4c3c32cc",
+   "state_table_sha256": "de3bceb432d393ec73ecc6960f12d752d16a0636e184cf55ac71fa1005504da6",
+   "invariants_sha256": "23ebd901ad2fe1a5990e3caae660836c0d915a66ff1db7f5766fcc1f0f4771e1",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "d29a9be2b6aef2ace49d09a002f105ad20c93b311c7190b2fcdd09a5fcc4f3db",
+   "claims_sha256": "2234fab7e03c88991fa9a42f91e7e81a6590016cb1850e389279a005fee8bd81",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -29,17 +29,17 @@
   "counts": {
    "atoms": 156,
    "states": 242,
-   "invariants": 272,
-   "claims": 608,
+   "invariants": 317,
+   "claims": 609,
    "entries": 20,
-   "refusal_tokens": 147
+   "refusal_tokens": 166
   },
   "not_here": {
    "trace_step_refusals": "the per-step refused map of each T0–T19 trace is CIRISServer's harness output (packaging/csd4/traces.json vendored in CIRISClient); CC indexes the tokens it names by section under refusal_tokens",
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "b831217f28dd7f3e9750cadc49049cf6bde319f1f72befb56d56b47254515178"
+  "chain_sha256": "f0612c61e4bf43066c7c596c9a8dbf21df87483ce30db5fd627df7ff984cd6f0"
  },
  "chain": [
   {
@@ -409,6 +409,42 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
+    },
+    {
      "inv_id": "AB.count",
      "model": "accord_roster",
      "source": "formal/accord_roster/AccordBundle.tla",
@@ -479,6 +515,78 @@
      "kind": "safety",
      "claim_id": "CLM-accord-livequorum",
      "verdict": "closes; seatretired twin fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.spend",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoSpend",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant recite_retires fails"
+    },
+    {
+     "inv_id": "RP.two",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_TwoRecords",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant place_by_held fails"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -530,6 +638,25 @@
      ]
     },
     {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
+       ]
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-accord-livequorum",
      "cc_ref": "4.2.6",
      "status": "staged",
@@ -538,6 +665,46 @@
       {
        "kind": "staged",
        "ticket": "CIRISVerify#302"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -1436,6 +1603,42 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
+    },
+    {
      "inv_id": "AB.count",
      "model": "accord_roster",
      "source": "formal/accord_roster/AccordBundle.tla",
@@ -1506,6 +1709,78 @@
      "kind": "safety",
      "claim_id": "CLM-accord-livequorum",
      "verdict": "closes; seatretired twin fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.spend",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoSpend",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant recite_retires fails"
+    },
+    {
+     "inv_id": "RP.two",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_TwoRecords",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant place_by_held fails"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -1557,6 +1832,25 @@
      ]
     },
     {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
+       ]
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-accord-livequorum",
      "cc_ref": "4.2.6",
      "status": "staged",
@@ -1565,6 +1859,46 @@
       {
        "kind": "staged",
        "ticket": "CIRISVerify#302"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -6802,11 +7136,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -6986,11 +7316,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -13636,6 +13962,87 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-root-restricts-only",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.new",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoNewUnplaced",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the first-bundle and strict readings of S1; fails under S1 as written (NoNewUnplaced_any)"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -13733,6 +14140,46 @@
         "Inv_RestrictNeedsRoot",
         "Prop_RestrictOnly"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -14240,12 +14687,11 @@
     {
      "claim_id": "CLM-consent-grant-shape",
      "cc_ref": "3.3.7",
-     "status": "staged",
+     "status": "normative",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISServer#326"
+       "kind": "normative-only"
       }
      ]
     },
@@ -14403,12 +14849,11 @@
     {
      "claim_id": "CLM-consent-grant-shape",
      "cc_ref": "3.3.7",
-     "status": "staged",
+     "status": "normative",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISServer#326"
+       "kind": "normative-only"
       }
      ]
     },
@@ -14486,6 +14931,87 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-root-restricts-only",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.new",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoNewUnplaced",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the first-bundle and strict readings of S1; fails under S1 as written (NoNewUnplaced_any)"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -14583,6 +15109,46 @@
         "Inv_RestrictNeedsRoot",
         "Prop_RestrictOnly"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#867"
       }
      ]
     }
@@ -15229,6 +15795,105 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
+    },
+    {
+     "inv_id": "RG.waitbytes",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitHoldsNoBytes",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_holds_bytes fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RG.waitend",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Act_WaitEnds",
+     "kind": "safety-action",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_lapses fails"
+    },
+    {
+     "inv_id": "RG.waitlive",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Prop_WaitEnds",
+     "kind": "liveness",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes under weak fairness of custody reports reaching the receiver; plant wait_never_ends fails"
     }
    ],
    "claims": [
@@ -15301,6 +15966,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     }
@@ -15371,6 +16060,105 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
+    },
+    {
+     "inv_id": "RG.waitbytes",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitHoldsNoBytes",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_holds_bytes fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RG.waitend",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Act_WaitEnds",
+     "kind": "safety-action",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_lapses fails"
+    },
+    {
+     "inv_id": "RG.waitlive",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Prop_WaitEnds",
+     "kind": "liveness",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes under weak fairness of custody reports reaching the receiver; plant wait_never_ends fails"
     }
    ],
    "claims": [
@@ -15443,6 +16231,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     }
@@ -15578,6 +16390,105 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
+    },
+    {
+     "inv_id": "RG.waitbytes",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitHoldsNoBytes",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_holds_bytes fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RG.waitend",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Act_WaitEnds",
+     "kind": "safety-action",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_lapses fails"
+    },
+    {
+     "inv_id": "RG.waitlive",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Prop_WaitEnds",
+     "kind": "liveness",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes under weak fairness of custody reports reaching the receiver; plant wait_never_ends fails"
     }
    ],
    "claims": [
@@ -15650,6 +16561,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     }
@@ -15730,6 +16665,105 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
+    },
+    {
+     "inv_id": "RG.waitbytes",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitHoldsNoBytes",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_holds_bytes fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RG.waitend",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Act_WaitEnds",
+     "kind": "safety-action",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_lapses fails"
+    },
+    {
+     "inv_id": "RG.waitlive",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Prop_WaitEnds",
+     "kind": "liveness",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes under weak fairness of custody reports reaching the receiver; plant wait_never_ends fails"
     },
     {
      "inv_id": "WA.goodhart",
@@ -15892,6 +16926,33 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.form",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RowForm",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant form_unchecked fails"
+    },
+    {
+     "inv_id": "BD.clear",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_NoClearAdmitted",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant door_admits_clear fails"
+    },
+    {
+     "inv_id": "BD.same",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_SameVerdict",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant fold_reads_blind fails"
     }
    ],
    "claims": [
@@ -15964,6 +17025,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     },
@@ -16684,6 +17769,105 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
+    },
+    {
+     "inv_id": "RG.waitbytes",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitHoldsNoBytes",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_holds_bytes fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RG.waitend",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Act_WaitEnds",
+     "kind": "safety-action",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_lapses fails"
+    },
+    {
+     "inv_id": "RG.waitlive",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Prop_WaitEnds",
+     "kind": "liveness",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes under weak fairness of custody reports reaching the receiver; plant wait_never_ends fails"
     }
    ],
    "claims": [
@@ -16758,6 +17942,30 @@
        ]
       }
      ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
+      }
+     ]
     }
    ],
    "promised_by": [
@@ -16829,11 +18037,7 @@
       },
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#537"
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -20565,6 +21769,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.same",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; the clock twin fails by design"
+    },
+    {
+     "inv_id": "ME.close",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAfterClose",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.accept",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAccepted",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.pass",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_PassedByRow",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; a landing passing over the first seats the second (witness)"
     }
    ],
    "claims": [
@@ -20585,6 +21825,18 @@
        "symbols": [
         "check_promotion_cohort_standing"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
       }
      ]
     },
@@ -27519,6 +28771,42 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
+    },
+    {
      "inv_id": "AB.count",
      "model": "accord_roster",
      "source": "formal/accord_roster/AccordBundle.tla",
@@ -27589,6 +28877,78 @@
      "kind": "safety",
      "claim_id": "CLM-accord-livequorum",
      "verdict": "closes; seatretired twin fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.spend",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoSpend",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant recite_retires fails"
+    },
+    {
+     "inv_id": "RP.two",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_TwoRecords",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant place_by_held fails"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -27616,6 +28976,25 @@
      ]
     },
     {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
+       ]
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-accord-livequorum",
      "cc_ref": "4.2.6",
      "status": "staged",
@@ -27624,6 +29003,46 @@
       {
        "kind": "staged",
        "ticket": "CIRISVerify#302"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#867"
       }
      ]
     },
@@ -31840,6 +33259,42 @@
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
     }
    ],
    "claims": [
@@ -31862,6 +33317,25 @@
         "Inv_FirstBundleStands",
         "Inv_T7",
         "Inv_RecoverEnabled"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
        ]
       }
      ]
@@ -32140,6 +33614,42 @@
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
     }
    ],
    "claims": [
@@ -32162,6 +33672,25 @@
         "Inv_FirstBundleStands",
         "Inv_T7",
         "Inv_RecoverEnabled"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
        ]
       }
      ]
@@ -32391,7 +33920,7 @@
      "cc_ref": "2.4.1.1",
      "enters_by": "key:revocation:v1 without bound",
      "signer": "revoking key",
-     "model_ref": "trust_root.TrustRootVerdict.tla:krev=0",
+     "model_ref": "trust_root.TrustRootVerdict.tla:unb",
      "status": "modelled"
     }
    ],
@@ -32440,6 +33969,42 @@
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.R1",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R1_LiveBase",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; revoked_in_base plant fails"
+    },
+    {
+     "inv_id": "TR.R2",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R2_OwnRow",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; foreign_shrinks_base plant fails"
+    },
+    {
+     "inv_id": "TR.R3",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_R3_Floor",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.worn",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_WornDown",
+     "kind": "safety",
+     "claim_id": "CLM-later-bundle-floor",
+     "verdict": "closes; one_voice_concludes plant fails"
     }
    ],
    "claims": [
@@ -32462,6 +34027,25 @@
         "Inv_FirstBundleStands",
         "Inv_T7",
         "Inv_RecoverEnabled"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-later-bundle-floor",
+     "cc_ref": "2.6.1.11",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConstitution",
+       "path": "formal/trust_root/TrustRootVerdict.tla",
+       "symbols": [
+        "Inv_R1_LiveBase",
+        "Inv_R2_OwnRow",
+        "Inv_R3_Floor",
+        "Inv_WornDown"
        ]
       }
      ]
@@ -35250,6 +36834,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.same",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; the clock twin fails by design"
+    },
+    {
+     "inv_id": "ME.close",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAfterClose",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.accept",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAccepted",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.pass",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_PassedByRow",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; a landing passing over the first seats the second (witness)"
     }
    ],
    "claims": [
@@ -35270,6 +36890,18 @@
        "symbols": [
         "check_promotion_cohort_standing"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
       }
      ]
     },
@@ -35411,6 +37043,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.same",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; the clock twin fails by design"
+    },
+    {
+     "inv_id": "ME.close",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAfterClose",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.accept",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAccepted",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.pass",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_PassedByRow",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; a landing passing over the first seats the second (witness)"
     }
    ],
    "claims": [
@@ -35431,6 +37099,18 @@
        "symbols": [
         "check_promotion_cohort_standing"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
       }
      ]
     },
@@ -35572,6 +37252,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.same",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; the clock twin fails by design"
+    },
+    {
+     "inv_id": "ME.close",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAfterClose",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.accept",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_SeatAccepted",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ME.pass",
+     "model": "moderator_election",
+     "source": "formal/moderator_election/ElectionSeat.tla",
+     "symbol": "Inv_PassedByRow",
+     "kind": "safety",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes; a landing passing over the first seats the second (witness)"
     }
    ],
    "claims": [
@@ -35592,6 +37308,18 @@
        "symbols": [
         "check_promotion_cohort_standing"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
       }
      ]
     },
@@ -38703,12 +40431,11 @@
     {
      "claim_id": "CLM-consent-grant-shape",
      "cc_ref": "3.3.7",
-     "status": "staged",
+     "status": "normative",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISServer#326"
+       "kind": "normative-only"
       }
      ]
     },
@@ -38921,6 +40648,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.form",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RowForm",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant form_unchecked fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "BD.clear",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_NoClearAdmitted",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant door_admits_clear fails"
+    },
+    {
+     "inv_id": "BD.same",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_SameVerdict",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant fold_reads_blind fails"
     }
    ],
    "claims": [
@@ -39092,6 +40855,18 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
       }
      ]
     },
@@ -39372,6 +41147,42 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.form",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RowForm",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant form_unchecked fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "BD.clear",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_NoClearAdmitted",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant door_admits_clear fails"
+    },
+    {
+     "inv_id": "BD.same",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/BlindDoor.tla",
+     "symbol": "Inv_SameVerdict",
+     "kind": "safety",
+     "claim_id": "CLM-blind-member-door (proposed)",
+     "verdict": "closes; plant fold_reads_blind fails"
     }
    ],
    "claims": [
@@ -39543,6 +41354,18 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
       }
      ]
     },
@@ -39912,6 +41735,105 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
+    },
+    {
+     "inv_id": "RG.waitbytes",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitHoldsNoBytes",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_holds_bytes fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RG.waitend",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Act_WaitEnds",
+     "kind": "safety-action",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_lapses fails"
+    },
+    {
+     "inv_id": "RG.waitlive",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Prop_WaitEnds",
+     "kind": "liveness",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes under weak fairness of custody reports reaching the receiver; plant wait_never_ends fails"
     }
    ],
    "claims": [
@@ -39984,6 +41906,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     },
@@ -40409,6 +42355,87 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-root-restricts-only",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.new",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoNewUnplaced",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the first-bundle and strict readings of S1; fails under S1 as written (NoNewUnplaced_any)"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -40506,6 +42533,46 @@
         "Inv_RestrictNeedsRoot",
         "Prop_RestrictOnly"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#867"
       }
      ]
     }
@@ -40567,6 +42634,87 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-root-restricts-only",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RP.root",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_RootReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant no_sentence fails; reading superseded_void fails"
+    },
+    {
+     "inv_id": "RP.order",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_OrderFree",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plants refuse_wait and refuse_unnamed fail"
+    },
+    {
+     "inv_id": "RP.borrow",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoBorrowedPlacement",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant any_held fails"
+    },
+    {
+     "inv_id": "RP.door",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoWiderDoor",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant wide_door fails"
+    },
+    {
+     "inv_id": "RP.past",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_PastStillReads",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes; plant in_force_only fails"
+    },
+    {
+     "inv_id": "RP.new",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_NoNewUnplaced",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the first-bundle and strict readings of S1; fails under S1 as written (NoNewUnplaced_any)"
+    },
+    {
+     "inv_id": "RP.health",
+     "model": "root_placement",
+     "source": "formal/root_placement/RootPlacement.tla",
+     "symbol": "Inv_HealthStays",
+     "kind": "safety",
+     "claim_id": "CLM-multi-steward",
+     "verdict": "closes under the strict reading of S1; fails under S1 as written and under the first-bundle reading (HealthStays_any, HealthStays_first)"
     }
    ],
    "claims": [
@@ -40664,6 +42812,46 @@
         "Inv_RestrictNeedsRoot",
         "Prop_RestrictOnly"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-multi-steward",
+     "cc_ref": "5.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "verify_genesis_bundle"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "symbols": [
+        "authorization_digest"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/validation.rs",
+       "symbols": [
+        "select_trust_root"
+       ]
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISConformance#90"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#867"
       }
      ]
     }
@@ -47583,6 +49771,105 @@
      "kind": "safety",
      "claim_id": "CLM-consent-directed",
      "verdict": "closes; blind_send twin fails"
+    },
+    {
+     "inv_id": "RG.recv",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_RecvUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants recv_no_sender_receipt and none_ignored fail"
+    },
+    {
+     "inv_id": "RG.offer",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_OfferUnderReceipt",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plants offer_no_receipt and withdrawal_ignored fail"
+    },
+    {
+     "inv_id": "RG.aud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_AudienceOnly",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant recv_no_audience fails"
+    },
+    {
+     "inv_id": "RG.small",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_NoSmallBlob",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plant small_blob fails"
+    },
+    {
+     "inv_id": "RG.erase",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ErasedGone",
+     "kind": "safety",
+     "claim_id": "CLM-files-directories",
+     "verdict": "closes; plants readmit_dropped_row and erase_keeps_bytes fail"
+    },
+    {
+     "inv_id": "RG.plane",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_ShapedNoLargeBytes",
+     "kind": "safety",
+     "claim_id": "CLM-large-file-not-shaped",
+     "verdict": "closes; plant plane_by_row_length fails"
+    },
+    {
+     "inv_id": "RG.clock",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_GateClockFree",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant gate_reads_clock fails"
+    },
+    {
+     "inv_id": "RG.waitbytes",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitHoldsNoBytes",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_holds_bytes fails"
+    },
+    {
+     "inv_id": "RG.waitaud",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Inv_WaitInAudience",
+     "kind": "safety",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant outsider_waits fails"
+    },
+    {
+     "inv_id": "RG.waitend",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Act_WaitEnds",
+     "kind": "safety-action",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes; plant wait_lapses fails"
+    },
+    {
+     "inv_id": "RG.waitlive",
+     "model": "receipt_gate",
+     "source": "formal/receipt_gate/ReceiptGate.tla",
+     "symbol": "Prop_WaitEnds",
+     "kind": "liveness",
+     "claim_id": "CLM-custody-receipt",
+     "verdict": "closes under weak fairness of custody reports reaching the receiver; plant wait_never_ends fails"
     }
    ],
    "claims": [
@@ -47655,6 +49942,30 @@
        "symbols": [
         "test_570_structural_invisibility"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-files-directories",
+     "cc_ref": "3.1.3.4",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#962"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-large-file-not-shaped",
+     "cc_ref": "5.4.3",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#953"
       }
      ]
     },
@@ -49904,7 +52215,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -49938,10 +52249,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -49982,7 +52289,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -50016,10 +52323,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -50060,7 +52363,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -50094,10 +52397,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -50138,7 +52437,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -50172,10 +52471,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -50789,7 +53084,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISServer#536"
+       "ticket": "CIRISServer#930"
       }
      ]
     },
@@ -52712,7 +55007,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -52746,10 +55041,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -52790,7 +55081,7 @@
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
@@ -52824,10 +55115,6 @@
        "symbols": [
         "resolve_transit_eligibility"
        ]
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#536"
       }
      ]
     },
@@ -53950,10 +56237,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -54007,10 +56290,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -54064,10 +56343,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -54121,10 +56396,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -54159,10 +56430,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -54197,10 +56464,6 @@
       {
        "kind": "staged",
        "ticket": "CIRISRegistry#150"
-      },
-      {
-       "kind": "staged",
-       "ticket": "CIRISAgent#1331"
       }
      ]
     }
@@ -54468,7 +56731,8 @@
   },
   "accord_holder": {
    "2.4.1.1": "after_refusal",
-   "2.6.1.7": "after_refusal"
+   "2.6.1.7": "after_refusal",
+   "4.5.8.1": "after_refusal"
   },
   "accountable_root": {
    "4.5.5": "bold"
@@ -54495,6 +56759,9 @@
   "authority_id": {
    "2.4.1.3": "bold"
   },
+  "av_binding_publisher_not_member": {
+   "5.1": "after_refusal"
+  },
   "av_call_frame_forged": {
    "5.3.3.5": "after_refusal"
   },
@@ -54518,6 +56785,13 @@
   },
   "ballot_tally_partials_mismatch": {
    "3.1.3": "after_refusal"
+  },
+  "benefit_exchanged": {
+   "3.1.5": "bold"
+  },
+  "blind_member_sealed": {
+   "2.6.1.10": "after_refusal",
+   "2.7.1": "after_refusal"
   },
   "body_number_unrepresentable": {
    "2.6.1.2": "after_refusal"
@@ -54545,6 +56819,9 @@
   },
   "bundle_fingerprint": {
    "8.11.24": "bold"
+  },
+  "bytes_not_held": {
+   "3.1.3.3": "after_refusal"
   },
   "call_argument_unrepresentable": {
    "2.7.11": "after_refusal"
@@ -54594,8 +56871,10 @@
    "4.5.4": "after_refusal"
   },
   "edition2_payload_invalid": {
+   "2.1": "after_refusal",
    "2.6.1.11": "after_refusal",
-   "2.6.1.4": "after_refusal"
+   "2.6.1.4": "after_refusal",
+   "3.1.3.4": "after_refusal"
   },
   "envelope_member_missing": {
    "8.11.9": "after_refusal"
@@ -54631,6 +56910,7 @@
    "2.6.8": "after_refusal"
   },
   "federation_addressed_not_recipient": {
+   "2.1": "after_refusal",
    "3.1.3": "after_refusal",
    "6.1.9": "after_refusal"
   },
@@ -54660,6 +56940,12 @@
   "federation_withdraws_not_admitted": {
    "2.4.1.1": "after_refusal",
    "8.11.9": "after_refusal"
+  },
+  "file_head_not_the_producers": {
+   "3.1.3.4": "after_refusal"
+  },
+  "file_manifest_not_bound_to_head": {
+   "3.1.3.4": "after_refusal"
   },
   "fold_source_count_exceeded": {
    "6.1.2.3": "after_refusal"
@@ -54740,6 +57026,9 @@
   "leaf_vouch_presentation_invalid": {
    "5.1": "after_refusal"
   },
+  "leaf_vouch_suite_retired": {
+   "5.1": "after_refusal"
+  },
   "legal_hold": {
    "4.4.3.12": "bold"
   },
@@ -54748,6 +57037,9 @@
   },
   "licence_issuer_not_trusted": {
    "4.4.3.34": "after_refusal"
+  },
+  "licensure_authority_locked": {
+   "2.4.1.3": "bold"
   },
   "licensure_delegator_not_authority": {
    "2.4.1.3": "bold"
@@ -54800,6 +57092,12 @@
   "namespace_vocab_value_unregistered": {
    "3.1.7": "bold"
   },
+  "no_file_row": {
+   "3.1.3.3": "after_refusal"
+  },
+  "not_in_force": {
+   "2.6.1.13": "after_refusal"
+  },
   "onion_hop_ml_kem_768_reuse": {
    "3.3.6.2": "after_refusal"
   },
@@ -54821,8 +57119,20 @@
   "purge_selection_count_mismatch": {
    "3.3.2": "after_refusal"
   },
+  "receipt_no_instant": {
+   "2.6.1.11": "after_refusal"
+  },
   "receipt_quorum_mismatch": {
    "3.2": "after_refusal"
+  },
+  "refused_peers": {
+   "3.4.5": "after_refusal"
+  },
+  "requester_id": {
+   "3.1.5": "bold"
+  },
+  "requester_kind": {
+   "3.1.5": "bold"
   },
   "resignation_not_a_member_at_head": {
    "3.3.4": "after_refusal"
@@ -54857,11 +57167,14 @@
   "room_key_other_room": {
    "3.1.3.2": "after_refusal"
   },
+  "room_row_owner_binding_malformed": {
+   "3.1.3.2": "after_refusal"
+  },
   "room_row_signer_not_room_key": {
    "3.1.3.2": "after_refusal"
   },
-  "run_kind": {
-   "3.1.5": "bold"
+  "room_row_voice_head_malformed": {
+   "3.1.3.2": "after_refusal"
   },
   "score_outside_declared_polarity": {
    "3.1.5.4": "after_refusal",
@@ -54870,6 +57183,10 @@
   "sealed_descriptor": {
    "3.3.13": "bold",
    "5.3.2.12": "after_refusal"
+  },
+  "sender_no_receipt": {
+   "3.1.3.3": "after_refusal",
+   "8.3.4": "after_refusal"
   },
   "serve_seat_owner_unannounced": {
    "5.4.6": "after_refusal"
@@ -54895,10 +57212,17 @@
   "stream_head_room_mismatch": {
    "5.3.3.8": "after_refusal"
   },
+  "suite_refused": {
+   "2.6.1.13": "after_refusal",
+   "8.3.4": "after_refusal"
+  },
   "trace_field_shape_violation": {
    "3.1.5": "after_refusal"
   },
   "trace_run_kind_mock": {
+   "3.1.5": "after_refusal"
+  },
+  "trace_signer_not_agent": {
    "3.1.5": "after_refusal"
   },
   "transparency_members_partial": {
@@ -54922,6 +57246,9 @@
   "under_13": {
    "3.1.2": "after_refusal",
    "3.3.12": "after_refusal"
+  },
+  "unsolicited_blob": {
+   "3.1.3.3": "after_refusal"
   },
   "write_author_has_no_wrap_target": {
    "5.2": "after_refusal"

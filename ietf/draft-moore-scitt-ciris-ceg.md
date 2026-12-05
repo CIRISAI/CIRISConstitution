@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-ceg-latest
 number:
-date: 2026-11-25
+date: 2026-12-04
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -39,6 +39,7 @@ normative:
   RFC4648:
   RFC8032:
   RFC9943:
+  RFC10073:
   FIPS204:
     title: "Module-Lattice-Based Digital Signature Standard"
     author:
@@ -49,7 +50,6 @@ normative:
       DOI: 10.6028/NIST.FIPS.204
   CDE: I-D.draft-ietf-cbor-cde-13
   COMPOSITE-JOSE: I-D.draft-ietf-jose-pq-composite-sigs-06
-  COMPOSITE-LAMPS: I-D.draft-ietf-lamps-pq-composite-sigs-19
 
 informative:
   RFC6962:
@@ -62,28 +62,28 @@ informative:
   RFC9964:
   SD-CWT: I-D.draft-ietf-spice-sd-cwt-09
   CC:
-    title: "CIRIS Constitution 1.0-rc22"
+    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre13"
     author:
       org: CIRIS L3C
-    date: 2026-11
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc22
-    annotation: "The tag v1.0-rc22 is commit f4671933f2b22b33d2db868d4654036162104123."
+    date: 2026-12
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre13
+    annotation: "The tag v1.0-rc23-pre13, a pre-release of 1.0-rc23, is commit 835509a21d1fed916596778384b462461477e51a."
   I-D.moore-scitt-ciris-trace:
-    title: "The CIRIS Agent Reasoning Trace"
+    title: "Signed Reasoning Traces of CIRIS Agents"
     author:
       ins: E. Moore
       name: Eric Moore
     date: 2026-11
     seriesinfo:
-      Internet-Draft: draft-moore-scitt-ciris-trace-00
+      Internet-Draft: draft-moore-scitt-ciris-trace-01
   I-D.moore-scitt-ciris-trace-context:
-    title: "Context Manifests for the CIRIS Agent Trace: Prompt Context Provenance for AI Agent Decision Traces"
+    title: "Context Manifests: Prompt Context Provenance for AI Agent Decision Traces"
     author:
       ins: E. Moore
       name: Eric Moore
     date: 2026-11
     seriesinfo:
-      Internet-Draft: draft-moore-scitt-ciris-trace-context-00
+      Internet-Draft: draft-moore-scitt-ciris-trace-context-01
   CC-VECTORS:
     title: "CIRISVerify v23.4.1"
     author:
@@ -105,6 +105,22 @@ informative:
     date: false
     seriesinfo:
       Internet-Draft: draft-sparysh-pala-audit-02
+  I-D.laurie-scitt-tmif-profile:
+    title: "A SCITT Profile for Falsifiable System Transparency and Software Provenance"
+    author:
+     -
+      ins: B. Laurie
+     -
+      ins: A. Mathur
+     -
+      ins: T. Santoro
+     -
+      ins: P. Anthonysamy
+     -
+      ins: S. de Haas
+    date: 2026-11
+    seriesinfo:
+      Internet-Draft: draft-laurie-scitt-tmif-profile-00
 
 --- abstract
 
@@ -554,17 +570,22 @@ order.
 
 A blinded array element is tag 60 over its disclosure's digest, and
 its disclosure is `[salt, value]`.  A digest is SHA-256 over the
-disclosure's bytes.  A disclosure travels beside its statement, in
-the unprotected header's `sd_claims` (label 17), only to one who may
-see it.
+disclosure's bytes.  A row's disclosures are its disclosure set, held
+apart from its statement.  A set of at most 16 KiB (16,384 bytes), by
+its whole encoded size, travels beside its statement, in the
+unprotected header's `sd_claims` (label 17), only to one who may see
+it.  A larger set moves on the bytes plane, with the statement as its
+naming row (CC 2.6.1.10).
 
 Erasure drops a disclosure and alters no signed byte.  Which members
-are blind is fixed by the family in {{CC}}.  No fold, verdict or
-admission reads a member that can be blinded.
+are blind is fixed by the family in {{CC}}, so a row that seals a
+member its family blinds is refused at the door,
+`blind_member_sealed` ({{tokens}}).  No fold, verdict or admission
+reads a member that can be blinded.
 
 # Names {#names}
 
-## The Row Id
+## The Row Id {#row-id}
 
 A row is named by one digest, its row id.  It is SHA-256 over the
 deterministic encoding of this array:
@@ -584,6 +605,9 @@ row id.  So every voice of a counted row has the same row id.  The
 row id does not change when a voice, a receipt or a disclosure is
 added.  The row id commits to `iat`, `nbf` and `exp`, because they
 are derived from payload members.  It does not read `cty`.
+
+A row id and an object id keep the digest form they were made in.
+After that form retires, they resolve as {{suites}} states.
 
 ## The Statement Id
 
@@ -616,8 +640,8 @@ the row id.  `refs` is a map with these members:
 |---|---|
 | head | The head the row is at: the head a count is over ({{counted}}), the head an act is exercised at, or the head an end acts from ({{standing-end}}) |
 | further_heads | Further tips beside `head` |
-| prev | The predecessor in a signer's own series; on a content row, a content row its author signed in the same room |
-| further_prev | Further content rows of the same author in the same room, beside `prev` |
+| prev | The predecessor in a signer's own series; on a content row, a content row its author signed in the same room; on a later genesis bundle, its predecessor bundle, by object id |
+| further_prev | Further content rows of the same author in the same room, beside `prev`; on a genesis bundle that joins tips, the further predecessor bundles, by object id ({{objects}}) |
 | answers | The row this row answers: the proposal voted on or accepted, the window opened, the row replied to |
 | target | The row a `supersedes`, `withdraws` or `recants` row names; on a rotation record, the old key's record ({{rotation}}); the act a cut ends or the member a removal removes; and, on a halt's confirmation or resumption, that halt ({{halt}}) |
 | trusted_through | On a key revocation, the last rows of the key held good; on a row that ends a member's seat and on a `keeps` row, the member's newest content rows held good.  At most 64 |
@@ -633,13 +657,18 @@ The roles of `also` are a closed registry of five (CC 2.6.1.3):
 
 - `ack` names a row acknowledged, as a receipt of acts does
   ({{standing-end}}).
-- `cites` names a row the row cites.
+- `cites` names a row the row cites.  A capacity row names there the
+  consent grants it relied on, a set of at least one, and its
+  `evidence_refs` names blobs only (CC 2.6.1.4, CC 3.4.5).
 - `under` names the one edge a deputy's edge hangs from.  It is a set
   of exactly one.
 - `stands_on` names the one acceptance that a row signed under a root
   grant stands on.  It is a set of exactly one ({{standing-end}}).
-- `voice` names the head of the key roster of the voice a room key
-  signs for.  It is a set of exactly one ({{idref}}).
+- `voice` names the head of the key roster its signer is seated in:
+  a room key's voice roster, or a self's roster on a consent row, or
+  on an MLS Commit, KeyPackage, Welcome or leaf vouch row, that a
+  roster key of that self signs.  It is a set of exactly one
+  ({{idref}}, CC 2.6.1.11, CC 3.3.1, CC 5.1).
 
 A role is a key of the `also` map and is not a member of `refs`.  Any
 other role is Invalid, `unexpected:also`.
@@ -676,11 +705,14 @@ that count is accepted too.  Any other `iss` is Invalid,
 
 # Signatures and Keys {#sig}
 
-## The Composite Signature
+## The Composite Signature {#composite}
 
 A statement's signature is the composite ML-DSA-65 with Ed25519 of
-{{COMPOSITE-JOSE}}, over {{COMPOSITE-LAMPS}}, at the revisions cited.
-It is computed over the Sig_structure of {{Section 4.4 of RFC9052}},
+{{RFC10073}}, id-MLDSA65-Ed25519-SHA512, byte for byte: a signature
+made here verifies under that RFC, and its known answer is that
+RFC's.  {{COMPOSITE-JOSE}} carries the same construction in COSE, and
+this document takes from it the key type and the layout of the key
+and the signature.  It is computed over the Sig_structure of {{Section 4.4 of RFC9052}},
 with an empty `external_aad`.  That Sig_structure is the message M.
 
 Both halves sign one message representative:
@@ -698,11 +730,14 @@ halves, so neither half verifies alone.
 
 The encoding is the ML-DSA-65 signature (3309 bytes) followed by the
 Ed25519 signature (64 bytes), 3373 bytes in all.  The algorithm
-identifier is -70100, a private-use value.  A key's thumbprint covers
+identifier is -70100, a private-use value; no COSE algorithm
+identifier is assigned to the construction.  A key's thumbprint covers
 the identifier, so `kid` and `iss` carry it, and a new identifier
-would rename every identity.  A lineage therefore keeps -70100 for
-its keys.  A move to an assigned identifier is a planned migration,
-by a later genesis bundle that seats the renamed keys (CC 2.6.1.7).
+would rename every identity.  A lineage keeps a key's identifier for
+that key's life.  A key under another suite is another key, reached
+by rotation ({{suites}}).  A move to an assigned identifier, or to
+another suite, is a planned migration by a later genesis bundle,
+never a silent change (CC 2.6.1.7).
 ML-DSA-65 alone is COSE algorithm -49 {{RFC9964}}; CEG does not use
 it alone.
 
@@ -846,16 +881,44 @@ Invalid.
   the verifier could name is missing: each held record of the key is
   of another identity, or the record names no predecessor, or the
   chain does not reach the genesis key, or the rotation is contested,
-  or the occurrence that binds the key is of another identity or
-  evicted.  Where a link fails only by its predecessor's own
-  `revoked_after`, the reason carries the detail
-  `rotation_after_revocation`.
+  or the occurrence that binds the key is of another identity.  It is
+  also Invalid, `kid_not_of_iss`, where an occurrence of `iss` is
+  evicted by a concluded eviction, the statement is after that
+  eviction, and no later occurrence of `iss` is held.  Where a link
+  fails only by its predecessor's own `revoked_after`, the reason
+  carries the detail `rotation_after_revocation`.
+
+: Waiting is the answer for a key that is not yet shown to be a key
+  of `iss`: the statement is held and what it waits on is asked for
+  again.  Invalid is the answer for a key that the rows held show is
+  not one.
+
+After a revocation.
+: A statement whose `asserted_at` is at or after the `revoked_after`
+  of a revocation of its key is Invalid, `kid_not_of_iss`, with the
+  detail `statement_after_revocation`.  The revocation is one of the
+  statement's key, whoever of the three that may revoke a key signed
+  it: the key itself, its owner, or the roster that seats it (CC
+  2.4.1.1).  A revocation without `revoked_after` revokes all, so
+  every statement of that key is Invalid so.  Where several
+  revocations of the key are held, the least `revoked_after` decides,
+  and a later revocation only ever lowers it (CC 2.4.1.1).  A
+  statement whose key is held, that no held record of that key
+  covers, and that is dated at or after the `revoked_after` of a
+  revocation of that key, is not left Waiting at step 6 of
+  {{verify}}.  It is Invalid so, since no record the verifier could
+  be sent makes it Valid.
+
+: This answer is read at the time of reading, over the revocations
+  held.  It is never a reason to refuse a row at admission: a
+  Substrate admits and holds the row, and a revocation that arrives
+  later changes the answer for a statement already held (CC 2.4.1.1).
 
 Bare keys.
 : A verifier that holds bare keys and no rows can show only the first
   way.  It holds no row that names another, so it can name nothing as
   missing.  For a statement whose `kid` is not the thumbprint inside
-  `iss`, its answer is Invalid, `kid_not_of_iss`.
+  `iss`, its answer is Invalid, `kid_not_of_iss` (CC 2.6.1.7).
 
 `kid_not_of_iss` is an answer over the rows held.  {{CC}} states that
 a contested rotation is `kid_not_of_iss` until a rotation names both,
@@ -865,6 +928,183 @@ answer is final ({{verify}}).
 The statements of a genesis bundle and of the accord's rows bind
 their key to the holder by the bundle in force instead (CC 2.6.1.11,
 CC 4.2.1.1).
+
+## Suites in Force {#suites}
+
+A suite is an algorithm identifier of one kind: a signature, a key
+exchange or a digest.  A suite rests on one or more schemes.  A
+statement, wrap or digest under it falls only when every one of its
+schemes is broken.  The break of a suite is the first instant at
+which a party other than a key's holder can sign, open or collide
+under it.  No row marks the break, so this section protects only what
+was registered before it.
+
+The logs of this section are the serve seats of the genesis bundle in
+force ({{genesis}}): n seats, each keeping a log with its
+checkpoints.  A receipt is a seat's receipt over its log (CC
+2.6.1.11).  Q is a strict majority of the n seats.
+
+### The Suites a Reader Holds
+
+The suites in force for a reader MUST be those named by the `suites`
+member of the charter of its genesis bundle in force.  Where the
+member is absent, they are the composite signature of {{composite}},
+the key exchanges of {{CC}} (CC 3.3.2, CC 2.6.1.11), and the digest
+of {{row-id}}.
+
+`suites` is a map of exactly three members, each a non-empty set:
+`signature`, of COSE algorithm identifiers; `key_exchange`, of
+`wrap_algorithm` wire strings; and `digest`, of COSE hash algorithm
+identifiers.  Each member is a set ({{canon}}), so one out of order
+or holding a repeat is `federation_set_semantics_unsorted`.  An
+empty map, a missing or empty member, or any other
+member is malformed: the bundle is Invalid,
+`genesis_bundle_malformed`, with the detail `genesis_bundle_schema`
+({{genesis}}).
+
+A reader MUST NOT hold a row, wrap or reference under a suite or
+digest form that is not in force for it, or that its software does
+not implement.  It refuses it at the door, `suite_refused`, and
+stores nothing of it.  The refusal is never a wait.  Its first detail
+is the kind, `signature`, `key_exchange` or `digest`.  Its second
+detail is the cause, `not_in_force` or `not_implemented`.  A suite
+neither in force nor implemented is `not_in_force`.  A reader whose
+bundle in force names a suite its software lacks MUST report that it
+is behind.  That report is the reader's own notice, and no row.  It
+MAY pull the rows it refused again after upgrading.
+
+### Adding and Retiring a Suite
+
+A suite MUST be added or retired only by a later genesis bundle,
+counted as a later bundle is counted ({{genesis}}).  Software that
+verifies a suite MUST ship before the bundle that adds it.  Adding a
+suite MUST NOT change the verdict on any row a reader holds.  A
+bundle MUST NOT leave the set of any kind empty.  Each suite added
+MUST rest on at least two schemes not known broken.  A recovery MUST
+NOT change `suites`; one that does is Invalid,
+`recovery_changes_other_seat`.
+
+Before a suite retires, every holder MUST be seated, and every
+recovery commitment made again, under a suite that stays in force.
+The retiring bundle MUST join every honest tip its signers hold, and
+its statements MAY be under the suite it retires.
+
+A reader MUST acknowledge only the retirement first registered at Q
+of the seats.  It acknowledges nothing until one qualifies.  After
+acknowledging, a reader MUST count a statement under the retired
+suite only where it is in the lineage past of the acknowledged
+retirement.  A rival retirement anchors nothing.  A retirement MUST
+stay in effect for a reader whatever other heads it holds.  A reader
+that acknowledged another retirement MUST change it only by its
+owner's re-anchoring.
+
+### A Key across a Retirement
+
+A key MUST stand after a retirement only through its key record
+({{key-records}}), whose object id a row named before the break under
+a digest form then kept.
+
+A key record MAY carry a commitment to its successor record.  A
+rotation that reveals the committed record MUST stand whatever the
+logs show, and nothing signed under a retired suite ends it.  A
+commitment MUST pin the successor record together with that record's
+own next commitment.  It MUST blind the options not chosen, and it
+MUST be computed under two independent digests.  A person with a
+commitment MUST rotate before every suite its commitment names is
+broken.
+
+Without a commitment, a first rotation ({{rotation}}) of a key MUST
+stand where it is first in at least Q live checkpoints and no rival
+is first in Q.  A rotation MUST NOT count as protected below R
+receipts from before the break, where (n - R) + e < Q and e <= R - Q
+for e lying seats.  For one lying seat, R is 3 at three seats, 4 at
+four seats and 4 at five seats.  A protected rotation MUST keep
+standing while lying seats number at most R - Q and withholding
+seats at most n - R.  A later rotation MUST stand only on a standing
+earlier rotation, each decided at its own retirement's checkpoint.
+
+### Voids, Revocations and Evictions
+
+A void of a rotation MUST be signed by the key that rotation rotated
+into.  It ends that rotation and MUST NOT give its place to another.
+A revocation of a key MUST end a rotation of that key only where it
+precedes the rotation in at least Q live checkpoints.
+
+Each roster key MUST be rotated by a protected rotation, or evicted
+by a standing eviction, with that rotation or eviction registered
+before the break.  A roster eviction MUST be signed by the kept-suite
+key of the rotation that wins its line.  Two valid evictions of
+different lines MUST annul each other, and the roster is then
+contested.  An eviction no rival answers MUST stand only if it is at
+least two checkpoints old at the retirement.  A rival eviction annuls
+whatever its age.
+
+### Grants and Removals
+
+After a retirement, a grant MUST stand only if it was re-attested
+under a kept suite, with the re-attestation registered before the
+break with R receipts.  An old-suite removal MUST end a grant only
+where it precedes the re-attestation in at least Q live checkpoints.
+A kept-suite removal by the grantor MUST end any re-attested grant.
+Any other row under the retired suite MUST NOT count after the
+retirement.
+
+### Digest Forms
+
+After a digest form retires, a name in it MUST resolve only among
+objects pinned under a kept form.  Two pinned candidates MUST be
+reported as a break.  Software shipped after a digest form is added
+MUST carry the genesis anchor under the kept form.  A reader anchored
+only under the retired form MUST be refused.  A tally MUST count one
+voice per signer per resolved object.
+
+### Key Exchange
+
+A writer MUST wrap only under a key-exchange suite in force for it,
+to the newest occurrence of the recipient it holds.  A recipient
+without a key of such a suite MUST get no wrap.  A link MUST settle
+only on a key-exchange suite in force for both ends.
+
+### What a Retirement Costs
+
+A person who neither committed nor registered a rotation with R
+receipts before the break loses the key's standing.  So does a person
+whose key a thief rotated first, and a person who stays dormant
+between the break and the retirement.  Each one's remedy is to be
+seated again, by its roster or by the accord.  A person with a
+commitment falls to the rule without one when every suite its
+commitment names breaks before it rotates again.  At three or four
+seats one lying seat forces R to equal n, so no withholding seat is
+tolerated; five seats are the fewest that tolerate one of each.  More
+lying or withholding seats than the bounds above lock a protected
+person out without taking the key.  A void under the old suite counts
+for nothing, so a person voids its own rotation only with the new
+key.  A revocation made after the rotation it names does not end it.
+A roster key neither rotated nor evicted lets whoever holds the break
+evict the rotated one.  A thief holding a roster line that answers an
+eviction leaves the roster contested, and recovery is denied.  An
+eviction no rival answers takes two checkpoints to stand.  A grant
+not re-attested under a kept suite before the break ends with the
+suite, and so does any row nobody registered with R receipts before
+the break.  A reader that acknowledged a forged retirement first
+stays on it until its owner re-anchors it, and a forged retirement
+registered first wins every reader.  An eviction made after the
+retiring bundle exists is not in its past and stops counting at the
+acknowledgement.  A reader that has not received the retiring bundle
+accepts what it accepted before.  Content wrapped under a suite
+before its retirement stays readable to whoever breaks every scheme
+of that suite.
+
+### Where the Rule Is Checked
+
+{{CC}} checks every requirement of this section as a property of its
+models of suite rotation, closed by a model checker at stated bounds,
+and each has a planted break that fails it.  The bounds are three to
+five serve seats, one lying seat, up to eight bundles and four forged
+ones.  The removal rule is run at one log only, where Q is 1, and its
+order at more than one seat is not run.  The contents of the receipt
+a person holds are not stated: the runs take a receipt to bind a
+position in its log (CC 2.6.1.13).
 
 ## Counted Rows {#counted}
 
@@ -887,6 +1127,7 @@ they share.
 Verifying a statement gives one of three answers: Valid, Invalid with
 a reason, or Waiting on what it names as missing.  What is missing is
 a key at step 6 below, and a row or a statement of a row at step 8.
+A row read under its family can also wait on its target, at step 9.
 
 - A bad signature under a held key is Invalid, and that answer is
   final.  A structural fault is Invalid whatever keys are held.
@@ -902,8 +1143,9 @@ A verifier proceeds in this order:
 
 1. Decode strictly: tag 18, and the protected header and the payload
    in the deterministic encoding.
-2. Check the header: `typ` on the closed list; `alg` -70100; edition
-   2; `cty` the constant; a row's type and family labels present, the
+2. Check the header: `typ` on the closed list; `alg` a signature
+   suite in force and implemented ({{suites}}); edition 2; `cty` the
+   constant; a row's type and family labels present, the
    type one of the five and the family registered; an object's
    absent.
 3. Check the payload against the schema: no float or null, the sets,
@@ -920,23 +1162,36 @@ A verifier proceeds in this order:
 7. Verify the composite signature over the bytes received.
 8. Check that `kid`'s key is a key of `iss` ({{key-of-iss}}).  Answer
    Waiting on a chain link, a statement, the bundle in force or an
-   occurrence that is not held; otherwise Invalid, `kid_not_of_iss`.
+   occurrence that is not held or does not cover the statement.
+   Answer Invalid, `kid_not_of_iss`, after a concluded eviction of an
+   occurrence of `iss` where no later one is held; otherwise Invalid,
+   `kid_not_of_iss`.
 9. Check `iss` against `author`, or against the party of a role the
-   family names ({{author}}).
+   family names ({{author}}).  For a `withdraws` or a `recants` row,
+   whose family is its target's ({{family}}), answer Waiting on the
+   target where that family's authorship turns on the target's
+   dimension and the target is not held.
 10. On Valid, apply the defaults of {{CC}} to absent members, at
     interpretation time only, and then the Consumer's own policy.
 11. Store or forward the statement as received.
 
-A failure at steps 1 to 5 or 7 to 9 is Invalid.  Steps 6 and 8 alone
-answer Waiting.  The reason is that of the first step that fails.
+A failure at steps 1 to 5 or 7 to 9 is Invalid.  Steps 6, 8 and 9
+alone answer Waiting, and step 9 only for a row read under its
+family.  The reason is that of the first step that fails.  One
+statement is not left Waiting at step 6: where its key is held, no
+held record covers its instant, and it is dated at or after the
+`revoked_after` of a revocation of that key, verification goes on,
+and step 8 answers
+Invalid ({{key-of-iss}}).
 
 Step 6 is where a key's liveness at the statement's instant is read.
 A statement whose `asserted_at` no held record of its key covers is
-not Invalid.  It waits for a record that covers the instant, as a
-statement signed by a key not yet held waits for the key (CC
-2.4.1.1).  A renewal signed later can supply that record.  A verifier
-that holds bare keys reads no record, so it reads no instant at this
-step.
+not Invalid, whether that instant is before a record's `asserted_at`
+or at or after its `valid_until`.  It waits for a record that covers
+the instant, as a statement signed by a key not yet held waits for
+the key (CC 2.4.1.1).  A renewal signed later can supply that record.
+A verifier that holds bare keys reads no record, so it reads no
+instant at this step.
 
 A Waiting answer says what is missing.  The vectors of {{vectors}}
 write it as `waiting:`, the kind of thing missing and, in some files,
@@ -951,11 +1206,12 @@ what identifies it.
 | 8 | A statement that a held rotation record or occurrence lacks | `waiting:voice` |
 | 8 | An occurrence of `iss` that covers the statement's instant | `waiting:covering` |
 | 8 | The bundle in force | `waiting:bundle` |
+| 9 | The target of a `withdraws` or a `recants` row read under its family | `waiting:row:<row id>` |
 {: #tab-waiting title="Waiting answers"}
 
 `<kid>` is the thumbprint of the key that is missing, of the key
 whose statement is missing, or of the key that lacks a covering
-record.  `<row id>` is the row id of the record named.  Each is 64
+record.  `<row id>` is the row id of the record or the target named.  Each is 64
 lowercase hexadecimal digits.  `<instant>` is the statement's
 `asserted_at`, in decimal.  `voice` is the vectors' word for one
 signer's statement over a row.
@@ -965,16 +1221,13 @@ earlier key-of-issuer file writes `waiting:kid:<kid>` and
 `waiting:record:<row id>` in full.  The later key-of-issuer file
 writes every answer by its kind alone: `waiting:kid`,
 `waiting:voice`, `waiting:record`, `waiting:bundle`, and
-`waiting:covering` for a covering record.  So the last three answers
-of {{tab-waiting}} are known by kind only, and no file says how the
-missing statement, occurrence or bundle is identified.
+`waiting:covering` for a covering record.  So the three answers of
+step 8 after the first are known by kind only, and no file says how
+the missing statement, occurrence or bundle is identified.
 
-One further Waiting answer lies outside the eleven steps.  It arises
-when a row is read under its family.  A `withdraws` or a `recants`
-row takes the family of its target ({{family}}).  Where that family's
-authorship turns on the target's dimension and the target is not
-held, the reading waits on the target, as a row waits for the rows it
-names ({{refs}}).  The vectors write it `waiting:row:<row id>`.
+The Waiting answer of step 9 arises only when a row is read under its
+family.  It waits on the target as a row waits for the rows it names
+({{refs}}).  The vectors write it `waiting:row:<row id>`.
 
 # Other Signed Objects and Receipts {#objects}
 
@@ -987,15 +1240,22 @@ from one closed list: `ceg-genesis-bundle/2`,
 `ceg-revocation-snapshot/2` and `ceg-boot-manifest/2`.  A verifier
 MUST refuse any other `typ`.  The protected header carries exactly
 `alg`, `kid`, the CWT claims and `typ`, with no `cty`.  Its CWT
-claims are `iss`, the edition claim, and `iat` where the object
-states an instant.
+claims are closed: `iss`, the edition claim, `iat` where the object
+states an instant, and an optional `sub`, a text string.
+
+A genesis bundle's statement carries `sub`, which MUST equal the
+payload's `family_key_id`, and a verifier refuses one whose `sub`
+differs (CC 2.6.1.11).  A revocation snapshot SHOULD carry `sub`, its
+author's identity reference.  A boot manifest SHOULD carry `sub`,
+`build:` followed by the build's target.  A verifier checks `sub` on
+a genesis bundle only.
 
 Such an object is named by its object id: SHA-256 over the
 deterministic encoding of `["CEG-object/2", typ, author, payload]`.
 `author` is the payload's `author`, or null where it has none.  Like
 a row id, it is the same for every voice of a counted object.
 
-## The Genesis Bundle
+## The Genesis Bundle {#genesis}
 
 A trust root is the lineage of a genesis bundle, named by the
 bundle's `family_key_id`, and that is the only kind of root (CC 3.2).
@@ -1005,7 +1265,8 @@ The bundle's payload is a closed map.  `holders` is the root's roster
 and `serve_nodes` its seats, each a set of identity references.
 `charter` carries the root's parameters, which no row carries: the
 recovery commitment of each holder, the scope, `attach_window_secs`,
-`halt_fuse_secs` and, where the root names Transparency Services,
+`halt_fuse_secs`, `suites` where the root names its suites
+({{suites}}) and, where the root names Transparency Services,
 `transparency_services`, `receipt_quorum` and `receipt_cadence_secs`
 ({{heads}}).  Every row the bundle seats stands in `refs.also` under
 `cites`, by row id: the key record of each holder, seat and named
@@ -1014,6 +1275,18 @@ service, and the transport binding of each seat.  `holders`,
 stands by the bundle that names it, and the end of the seat's key
 record does not unseat it (CC 2.6.1.11).
 
+A row the first bundle of a lineage names MAY state no
+`cohort_scope`, and a later bundle of that lineage MAY name it again.
+Every other row a bundle names states one.  A bundle Valid under the
+reader's anchor places such a row at `federation`, and a bundle
+merely held places nothing.  A key record or seat binding that states
+no `cohort_scope` waits on a Valid bundle that names it; a row of any
+other family that states none is Invalid.  A record a bundle names by
+row id serves that bundle when a later record supersedes it.  An
+accord invocation and an accord lifecycle row state no
+`cohort_scope`, since their payloads are closed, and a reader reads
+each at `federation` (CC 2.6.1.11).
+
 The bundle is counted: one statement for each holder, over one
 payload.  Each statement carries `iat`, equal to the payload's
 `asserted_at` divided by 1000 and rounded down.
@@ -1021,8 +1294,11 @@ payload.  Each statement carries `iat`, equal to the payload's
 The first bundle counts when every holder it lists has a valid
 statement over it.  A later bundle names its predecessor as
 `refs.prev`.  It counts when a strict majority of the predecessor's
-holders have valid statements over it.  Each holder it adds signs it
-too.
+live holders have valid statements over it, and at least two do, or
+one where the predecessor lists one holder.  Each holder it adds
+signs it too.  For this count a holder's key is revoked only by that
+key's own row; a revocation of it by any other key takes nobody out
+of the live holders (CC 2.6.1.11).
 
 A roster change is such a later bundle, with no proposal, window or
 separate vote.  A holder's recovery is also a later bundle, with one
@@ -1030,6 +1306,28 @@ statement under the holder's recovery key.  That statement counts
 only where the predecessor's recovery commitment for the holder
 matches.  Two later bundles that count on one predecessor are a fork,
 and a reader reports it.
+
+A later bundle MAY carry `further_prev`, a set of at least one
+object reference, beside `prev` and never without it.  Such a bundle
+is a join of tips.  `prev` names the predecessor of greatest
+`version`, and among equals the one whose object id is least
+bytewise; otherwise the bundle is Invalid, `version_prev_mismatch`.
+Its `version` is one greater than the greatest `version` among the
+predecessors it names.  All the predecessors it names carry one
+`family_key_id`.  A join waits on a predecessor it names that is not
+held, and concludes nothing, `genesis_bundle_prev_not_valid`, on one
+that is held and not Valid.  A join that names a predecessor in the
+lineage past of another predecessor it names is Invalid,
+`further_prev_not_newest`.
+
+A join counts when, for each predecessor it names, a strict majority
+of that predecessor's live holders have valid statements over it,
+each under the key that predecessor seats it at.  A holder that one
+branch rotated therefore signs under each of its keys to count on
+both.  A join inherits the union of its branches: a key retired or
+left, or a recovery commitment spent, on any branch stays so, and a
+join revives nothing.  A recovery carries no `further_prev`, and one
+that does is Invalid, `recovery_changes_other_seat` (CC 2.6.1.11).
 
 A reader's anchor is what it was built or configured to trust: the
 object id of one first bundle, or the set of its holders'
@@ -1094,7 +1392,10 @@ A receipt is a COSE Receipt {{RFC9942}} over the SHA-256 tree of
 Service keeps its own append-only log, registers a Signed Statement
 in it as one leaf, and issues a Receipt for that leaf under its own
 key.  The Receipt states the service's identity, the subject of the
-registered statement and the service's own instant of issue.  No
+registered statement and the service's own instant of issue.  That
+instant is the CWT claim `iat` in the Receipt's protected header, and
+it is REQUIRED.  A Receipt without one is refused,
+`receipt_no_instant`, and is not held (CC 2.6.1.11).  No
 service signs over another party's root.  A stream's receipts cover
 batches, never single chunks (CC 2.6.1.11, CC 5.3.1).
 
@@ -1174,7 +1475,9 @@ Stream heads.
   and its root.  A stream's id is `av-` or `file-` followed by 64
   lowercase hexadecimal digits.  An inline blob's one-leaf log is
   named by 64 hexadecimal digits alone, and an inline file publishes
-  no head.
+  no head.  An inline file of more than 16,384 bytes is a separate
+  blob of one leaf.  One of at most 16,384 bytes is carried in its row
+  as `bytes` and has no separate blob (CC 3.1.3.4).
 
 : A head that carries `room` is accountable, and one without it is
   best-effort.  A room may name `transparency_services` and
@@ -1232,6 +1535,7 @@ of {{vectors}} carry the same strings.
 | 6 | The signer's key record is not itself Invalid | `key_not_valid` |
 | 7 | The composite signature verifies | `bad_signature` |
 | 8 | `kid`'s key is a key of `iss` ({{key-of-iss}}) | `kid_not_of_iss` |
+| 8 | Where a revocation of the statement's key is held, the statement is dated before its `revoked_after` ({{key-of-iss}}) | `kid_not_of_iss`, with the detail `statement_after_revocation` |
 | 9 | Whether the family is authored or counted can be read | `authorship_undetermined` |
 | 9 | `author` is present on an authored family and absent on a counted one | `author_column` |
 | 9 | `iss` is the author or fills a role the family names | `iss_not_in_role` |
@@ -1239,7 +1543,10 @@ of {{vectors}} carry the same strings.
 | 9 | A row supplied as the target of a `withdraws` or a `recants` is the row `refs.target` names | `target_mismatch` |
 {: #tab-verify title="Verification checks and their reasons"}
 
-Steps 6 and 8 also answer Waiting, as {{tab-waiting}} lists.
+Steps 6, 8 and 9 also answer Waiting, as {{tab-waiting}} lists.  The
+detail `statement_after_revocation` is a verdict read at the time of
+reading; a Substrate admits a row whose statement has it, and holds
+it ({{key-of-iss}}).
 
 ## How a Reason Is Written {#reason-names}
 
@@ -1323,14 +1630,23 @@ A Substrate refuses a row with a token.  {{CC}} names the tokens of
 | Each set is sorted and without duplicates ({{canon}}) | `federation_set_semantics_unsorted`, naming the member |
 | Termed delegation within 365 days ({{types}}) | `delegation_term_required` |
 | Withdrawal meets {{withdraw-rule}} | `federation_withdraws_not_admitted` |
+| No member its family blinds is sealed ({{erasable}}) | `blind_member_sealed` |
+| The row, wrap or reference is under a suite or digest form in force and implemented ({{suites}}) | `suite_refused`, with the kind and the cause |
 {: #tab-admit title="Admission checks and their tokens"}
 
 The first check needs no verification: a Substrate refuses at its
-ceiling without completing the decode.  The last two are made on a
-statement that verified.
+ceiling without completing the decode.  The checks of a termed
+delegation and of a withdrawal are made on a statement that verified.
+The check of blind members is made at the door: a row carries each
+member its family blinds absent or blind, and one that carries such a
+member clear is malformed (CC 2.6.1.10, CC 2.7.1).  The check of a
+suite is made at the door as well, and stores nothing of what it
+refuses.  Its first detail is the kind, `signature`, `key_exchange`
+or `digest`, and its second the cause, `not_in_force` or
+`not_implemented` ({{suites}}, CC 2.6.1.13).  It is never a wait.
 
-The other three are faults that verification also finds, so a
-statement that has one never verifies.  A verifier and a Substrate
+The checks of the type, of a null member and of a set are faults that
+verification also finds, so a statement that has one never verifies.  A verifier and a Substrate
 then name one fault in two vocabularies, and neither name is a second
 check:
 
@@ -1352,14 +1668,17 @@ fold concludes from several rows has its own names, such as those of
 {{tab-verify}} are those the verifier's vectors carry at the commit
 {{vectors}} pins, with three that no row statement vector carries:
 `kid_mismatch`, and `edition2_payload_invalid` and
-`key_record_bad_attestation_evidence`, which {{CC}} names.
+`key_record_bad_attestation_evidence`, which {{CC}} names.  No vector
+carries the detail `statement_after_revocation`.
 
 {{CC}} names in its own text `kid_not_of_iss`,
 `key_record_out_of_window`, `valid_until_not_after_asserted_at`,
 `body_number_unrepresentable`, `edition2_payload_invalid`,
-`key_record_bad_pq_custody`, `key_record_bad_attestation_evidence`
-and the tokens of {{tab-admit}}.  It states the remaining checks
-without a name, and it does not state the rule for `<member>` above.
+`key_record_bad_pq_custody`, `key_record_bad_attestation_evidence`,
+`malformed:<member>`, `set_order:<member>` and the tokens of
+{{tab-admit}}.  It states the rule for `<member>` above and the three
+faults of {{tab-both}} (CC 2.6.1.8).  It states the remaining checks
+without a name.
 The HTTP error codes of {{CC}}'s write path are transport status and
 are not reasons of this document.  A refusal for size is
 `envelope_too_large` on every write path, and over HTTP it is carried
@@ -1380,7 +1699,7 @@ A `withdraws` row against a target row T is admitted when its signer
 meets one of these rules:
 
 Rule 0:
-: If T is a counted row, rules 1 to 4 do not reach it.  T is
+: If T is a counted row, rules 1 to 5 do not reach it.  T is
   withdrawn only by a `withdraws` counted under T's own rule.  A
   quorum's act is undone only by a quorum.
 
@@ -1399,6 +1718,29 @@ Rule 3:
 Rule 4:
 : The signer holds a live `delegates_to` from a party of rules 1 to
   3, and the kept list binds it as it binds them.
+
+Rule 5:
+: The signer is the owner of the `agent` key that signed T.  The
+  withdrawal names in `refs.head` an owner-binding of that key by the
+  withdrawal's own signer, and the binding is in T's own past.  At
+  that head the withdrawal's signer is the key's one live owner and
+  the only granter in force over it (CC 3.2).
+
+Rule 5 is the owner's erasure of what its agent recorded about the
+owner and about others.  It reaches every row the agent's key signed
+that rule 1 reaches, traces included.  It is one owner's act and
+needs no count.  A key with no live owner-binding, or with live
+bindings by two distinct owners, has no owner, and nobody withdraws
+its rows under rule 5.  An owner whose binding ended does not
+withdraw what the agent signed after that end, since that binding is
+not in force in the row's own past.  A later owner does not withdraw
+a row the agent signed before its own binding, since that binding is
+not in the row's own past.  The agent's own withdrawal under rule 1
+is unchanged.  The kept list binds a named party under rules 2 to 4,
+and it binds rule 5 no more than it binds rule 1.  A party the row
+names still contests it by `reconsideration:{grounds}`, and MAY keep
+its own copy at `self` scope.  A duty to delete still outranks any
+kept copy (CC 2.4.1.1).
 
 Where T names several parties, an admitted withdrawal from one
 retires T for all of them.  A withdrawal reaches forward only: acts
@@ -1480,7 +1822,9 @@ can tell it from an honest earlier act, and no rule tries.
 A key's revocation is read differently, by signed instant: a
 statement by a revoked key stands where its `asserted_at` precedes
 the revocation's `revoked_after`, and a revocation without that
-member revokes all (CC 2.4.1.1).
+member revokes all (CC 2.4.1.1).  A statement that does not stand so
+is Invalid, `kid_not_of_iss`, with the detail
+`statement_after_revocation` ({{key-of-iss}}).
 
 # The Safety Model the Rows Carry {#safety}
 
@@ -1661,9 +2005,10 @@ row id ({{names}}).
 Algorithm.
 : The composite signature uses the private-use COSE algorithm
   identifier -70100.  A Transparency Service or Relying Party must
-  support that construction to verify a statement.  Its parent drafts
-  {{COMPOSITE-JOSE}} and {{COMPOSITE-LAMPS}} are not yet published as
-  RFCs.  The header labels -70001, -70002 and -70003 are also from
+  support that construction to verify a statement.  The construction
+  is that of {{RFC10073}}; its COSE form {{COMPOSITE-JOSE}} is not yet
+  published as an RFC, and no COSE algorithm identifier is assigned
+  to it.  The header labels -70001, -70002 and -70003 are also from
   the private-use range.
 
 Registered values.
@@ -1727,6 +2072,40 @@ Statement identifier.
   with an empty `external_aad`, and is a different digest from one
   over the `Sig_structure` or over the whole COSE_Sign1.
 
+## A Profile of Payloads About Artifacts {#tmif}
+
+{{I-D.laurie-scitt-tmif-profile}} is a SCITT profile that defines
+payloads about artifacts and systems: provenance and disclosure,
+rebuild and replay, audit, and composite release manifests.  This
+document defines the statement: its header, its encoding, its names,
+its signature and its admission checks.  The two relate at four
+points.
+
+References between statements.
+: That profile cross-references statements by the CWT `cti` claim.
+  This document uses the statement id, a digest of the protected
+  header and the payload ({{names}}), so a reference commits to the
+  bytes it names.
+
+Witnesses.
+: That profile adds a Witness that cosigns a Transparency Service's
+  checkpoints, and asks for a quorum of Witnesses.  This document asks
+  for Receipts from a strict majority of independent services, each
+  an ordinary {{RFC9942}} Receipt from that service's own log
+  ({{heads}}).
+
+Chaining.
+: That profile chains statements by `supersedes-cti`.  Here a
+  `supersedes` row names its target by row id, in `refs.target`
+  ({{refs}}), and a registered head is one for each position
+  ({{heads}}).
+
+The protected header.
+: That profile carries `cti` among the CWT claims of every statement.
+  A row's protected header carries exactly seven members, and `cti`
+  is not among them ({{object}}).  A row is therefore not a statement
+  of that profile, and need not be.
+
 ## Registering a Head {#loghead}
 
 Revision -03 of this document proposed that the signer of a log's
@@ -1773,8 +2152,9 @@ row.
 
 Note to the RFC Editor: please remove this section before publication.
 
-- The composite algorithm has no assigned COSE identifier, and the
-  drafts that define it may still change ({{deltas}}).
+- The composite algorithm has no assigned COSE identifier.  Its
+  construction is fixed by {{RFC10073}}, and its COSE form
+  {{COMPOSITE-JOSE}} may still change ({{deltas}}).
 
 - Several encodings are open in {{CC}}, each waiting on its owner.
   They include the payload rule of `ceg-boot-manifest/2` and the
@@ -1782,35 +2162,71 @@ Note to the RFC Editor: please remove this section before publication.
   its table of open encodings (CC 2.6.1.12).
 
 - {{CC}} names only some of the reasons of {{admission}} in its own
-  text ({{tokens}} says which), and it does not state the rule by
-  which a reason names a member ({{reason-names}}).  It is to adopt
-  both as written here.
-
-- {{CC}} lists two vector files at versions that predate its own
-  text, and this document pins their successors ({{vectors}}).
+  text ({{tokens}} says which).  It is to adopt the complete list of
+  {{tab-verify}}, {{tab-waiting}} and {{tab-admit}} as written here.
 
 - {{CC}} states its verification order with Waiting at steps 6 and 8
-  alone.  A `withdraws` or a `recants` row read under its family can
-  also wait on its target ({{verify}}), and {{CC}} gives that reading
-  no step.
+  alone.  This document gives the reading of a `withdraws` or a
+  `recants` row under its family a Waiting answer at step 9
+  ({{verify}}), and {{CC}} is to adopt that step.
 
-- {{CC}} does not state the row type of a rotation record, the
-  answer of a verifier that holds bare keys, the `iss` of the bound
-  key's statement over an occurrence, or the answer for a statement
-  dated at or after its key's own revocation.  For the first three
-  this document gives what the pinned vectors carry ({{key-of-iss}},
-  {{vectors}}).  For the fourth it gives only the rule of {{CC}}
-  ({{standing-end}}), and no vector carries a reason.
+- {{CC}} states that a statement dated at or after the
+  `revoked_after` of a revocation of its key does not stand, read at
+  the time of reading (CC 2.4.1.1).  It names no reason for it, and it does not state that
+  such a statement is Invalid where no held record covers its instant.
+  {{CC}} is to adopt the answer of {{key-of-iss}}: `kid_not_of_iss`,
+  with the detail `statement_after_revocation`, never an admission
+  refusal.  It is also to adopt the sentence of {{key-of-iss}} that a
+  key not yet shown to be a key of `iss` is held and asked for again.
+
+- {{CC}} does not state the row type of a rotation record, or the
+  `iss` of the bound key's statement over an occurrence.  This
+  document gives what the pinned vectors carry ({{key-of-iss}},
+  {{vectors}}).
+
+- {{CC}} states that a genesis bundle's statement carries `sub`.  It
+  does not state that a revocation snapshot and a boot manifest
+  SHOULD carry one, or that a verifier checks `sub` on a genesis
+  bundle only ({{objects}}); it is to adopt both.  It names no reason
+  for a genesis bundle whose `sub` differs from its `family_key_id`.
+
+- {{CC}} states that a Receipt carries its instant of issue as `iat`
+  (CC 2.6.1.11), and not where.  This document places it in the CWT
+  claims of the Receipt's protected header ({{receipts}}), and {{CC}}
+  is to adopt that.  The schema of {{cddl}} types a Receipt's
+  protected header only as a byte string.
 
 - No row statement vector carries the detail
-  `rotation_after_revocation`, a role of `also` other than `ack` and
+  `rotation_after_revocation`, the detail
+  `statement_after_revocation`, a role of `also` other than `ack` and
   `cites`, or a pair of statements that differ only in the
   unprotected header.  Such a pair
   is proposed for the next row statements file;
   {{kat-statement-id}} states what it shows.
 
+- A third trust relation, `trust:registers:v1`, and a reference from
+  a statement to a companion signed under an algorithm that a
+  Transparency Service accepts, are proposed for this document.  They
+  wait on the SCITT design team, which is to see a Receipt and settle
+  whether a companion is placed in the protected header or in the
+  payload.
+
+- A draft of the SCITT design team on statement references may name
+  the CEG statement id ({{names}}) as a scheme, with its known answer
+  ({{kat-statement-id}}).  This document tracks that draft.
+
 - Known-answer vectors of the revocation snapshot and the boot
   manifest are not yet published.
+
+- No implementation yet reads the suites in force ({{suites}}) or
+  refuses with `suite_refused` ({{implementation-status}}).
+
+- Under a room's first MLS ciphersuite, 0x004D, the leaf signatures
+  inside MLS messages are classical, by Ed25519.  A node applies an
+  MLS message only as the `message` of a row signed under the
+  composite of {{composite}}, so the row rule contains them (CC 5.1).
+  The second suite, 0xF04D, signs leaves with the composite; no
+  implementation of it is yet released.
 
 - No second implementation exists ({{implementation-status}}).
 
@@ -1834,10 +2250,14 @@ CIRISPersist:
   document makes no claim about its support for the form described
   here.  <https://github.com/CIRISAI/CIRISPersist>
 
+No tagged release of either reads the `suites` member of a genesis
+bundle's charter or refuses a row with `suite_refused` ({{suites}}).
+No tagged release implements the second MLS ciphersuite, 0xF04D.
+
 No second, independent implementation of the full signing and
 admission path exists yet.  A reader working from the text of
 revision -03 alone has run the known-answer cases of a statement, a
-key record's payload, a value and an object, and this revision
+key record's payload, a value and an object, and revision -04
 answers what that run found ({{vectors}}).
 
 # Security Considerations
@@ -1977,11 +2397,11 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} 1.0-rc22 is the tag `v1.0-rc22`, commit
-f4671933f2b22b33d2db868d4654036162104123.  It vendors the models and
-proofs of its causal kernel (CC 2.7), the proof of the key-of-issuer
-check of {{key-of-iss}} among them, from the repository CIRISKernel
-at the tag `kernel-v0.3.0`, commit 5e5a40906eea.
+{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre13`, a pre-release of
+1.0-rc23, commit 835509a21d1fed916596778384b462461477e51a.  It vendors
+the models and proofs of its causal kernel (CC 2.7), the proof of the
+key-of-issuer check of {{key-of-iss}} among them, from the repository
+CIRISKernel at the tag `kernel-v0.4.0`, commit e53eb23587ac.
 
 Every vector file of this document is pinned at one tag of
 CIRISVerify, v23.4.1, which is commit
@@ -2033,8 +2453,8 @@ stream_key_binding_v2_composite_v3.json
 The two files whose names begin `mldsa65` and `stream_key_binding`
 are under `src/ciris-crypto/tests/vectors/composite/`.  The others
 are under `src/ciris-verify-core/tests/vectors/`.  The composite
-signature's vectors are checked against the examples of
-{{COMPOSITE-JOSE}}.
+signature's vectors are checked against the known answer of
+{{RFC10073}} for id-MLDSA65-Ed25519-SHA512.
 
 A key of the vectors is made from a seed n: its ML-DSA-65 seed is 32
 bytes of the value n, and its Ed25519 seed is 32 bytes of the value
@@ -2098,9 +2518,10 @@ One case of the row statements file has two faults.
 faulty references under `refs.also`, and its reason names `also`,
 which comes first in the encoding of `refs`.
 
-{{CC}} lists the row statements file at its third version and the
-key-of-issuer file at its first alone, both at the tag v23.3.0 (CC
-2.6.5).  Revision -03 of this document pinned those.  The third
+{{CC}} lists the fourth row statements file and the third
+key-of-issuer file at the tag v23.4.1, each with its digest, beside
+the first key-of-issuer file at v23.3.0 (CC 2.6.5).  Revision -03 of
+this document pinned the third row statements file.  The third
 version of the row statements file predates the rule that each key
 signs its own record, and the end rule of step 4.  The fourth differs from it in three places: its
 directory cases are read by a key's own statement over its record
@@ -2201,6 +2622,119 @@ Ed25519 and an ML-DSA-65 signature.  Revision -00 of this document
 described it.  {{CC}} keeps it as an annex (CC 8.11).  No node of the
 current edition reads it, and no row of the current form names an
 object of it.
+
+# Changes since draft-moore-scitt-ciris-ceg-04
+{:numbered="false"}
+
+Note to the RFC Editor: please remove this section before publication.
+
+This revision settles the verification answers that -04 listed as
+open, adds rules of {{CC}} for the suites in force, for an owner's
+withdrawal, for the other signed objects and for receipts, and
+relates this document to another SCITT profile.
+
+Verification:
+
+- A statement dated at or after the `revoked_after` of a revocation
+  of its key, by whichever of the three may revoke it, is Invalid, `kid_not_of_iss`, with the detail
+  `statement_after_revocation`.  The answer is read at the time of
+  reading and is never an admission refusal.  Where the statement's
+  key is held and no held record covers its instant, it is Invalid
+  and not Waiting ({{key-of-iss}}, {{verify}}).
+- A statement outside every held record of its key waits, at either
+  end of the record ({{verify}}).  A key not yet shown to be a key of
+  `iss` is held and asked for again; one that the rows held show is
+  not one is Invalid ({{key-of-iss}}).
+- Step 8 answers Waiting on an occurrence that does not cover the
+  statement, and Invalid, `kid_not_of_iss`, after a concluded eviction
+  of an occurrence of `iss` where no later one is held ({{verify}},
+  {{key-of-iss}}).
+- The Waiting answer of a `withdraws` or a `recants` row read under
+  its family is step 9, and {{tab-waiting}} lists it ({{verify}}).
+- The list of reasons gains the detail `statement_after_revocation`,
+  and {{tokens}} says which reasons {{CC}} names, the rule for
+  `<member>` among them.
+
+Keys, suites and withdrawal:
+
+- {{suites}} states the suites in force, named by a genesis bundle's
+  charter member `suites`, and how a suite is added and retired by a
+  later bundle.  It states how a key, a grant and a digest name stand
+  across a retirement, what a retirement costs, and the bounds at
+  which {{CC}} checks the rule.  Step 2 of {{verify}} reads `alg`
+  against the signature suites in force.  Each member of `suites` is
+  a set, and one out of order or holding a repeat is
+  `federation_set_semantics_unsorted`.
+- A row that seals a member its family blinds is refused at the door,
+  `blind_member_sealed`, and {{tab-admit}} lists it ({{erasable}}).
+- A disclosure set of at most 16 KiB travels in `sd_claims` beside
+  its statement, and a larger one on the bytes plane ({{erasable}}).
+- {{withdraw-rule}} adds rule 5 of {{CC}}: an agent's one live owner,
+  by a binding in force in the row's own past, withdraws the rows the
+  agent signed, traces included.
+
+Other signed objects and receipts:
+
+- A later genesis bundle may join tips by `further_prev`, and the
+  join's rules are stated ({{objects}}, {{refs}}).
+- A row the first bundle of a lineage names MAY state no
+  `cohort_scope`, and a Valid bundle places it at `federation`.  An
+  accord invocation and an accord lifecycle row state none and are
+  read at `federation` ({{genesis}}).
+- The CWT claims of an object that is not a row are closed and
+  include an optional `sub`.  A genesis bundle's `sub` equals its
+  `family_key_id`; a revocation snapshot and a boot manifest SHOULD
+  carry one ({{objects}}).
+- A Receipt's `iat` is REQUIRED, and a Receipt without one is
+  refused, `receipt_no_instant` ({{receipts}}).
+- An inline file of at most 16,384 bytes is carried in its row and
+  has no separate blob ({{heads}}).
+
+Signature, names and suites, at 1.0-rc23:
+
+- The composite's construction is that of {{RFC10073}},
+  id-MLDSA65-Ed25519-SHA512, byte for byte, with that RFC's known
+  answer, and {{RFC10073}} is its normative reference.  The COSE
+  algorithm identifier stays the private-use -70100, and none is
+  assigned ({{composite}}, {{deltas}}).
+- The also-role `voice` names the head of the key roster its signer
+  is seated in: a room key's voice roster, or a self's roster on a
+  consent row or an MLS row.  A capacity row names the consent grants it relied on
+  under `cites`, and `evidence_refs` names blobs only ({{refs}}).
+- A row, wrap or reference under a suite or digest form not in force
+  or not implemented is refused at the door, `suite_refused`, with
+  the kind and the cause as details.  The refusal is never a wait and
+  stores nothing, and {{tab-admit}} lists it ({{suites}}, {{tokens}}).
+- A later genesis bundle counts on a strict majority of its
+  predecessor's live holders and at least two statements, or one
+  where the predecessor lists one holder; for that count a holder's
+  key is revoked only by its own row ({{genesis}}).
+- {{open}} and {{implementation-status}} state that no
+  implementation yet reads the suites in force or refuses with
+  `suite_refused`, and that the MLS leaf signature under the first
+  ciphersuite is classical and contained by the row rule.
+
+Relationship to SCITT:
+
+- A subsection relates this document to
+  {{I-D.laurie-scitt-tmif-profile}} ({{tmif}}).
+
+Open issues and the submission:
+
+- The open issues are restated: those above are closed, and the
+  proposals for a third trust relation, a companion reference and
+  the statement-references scheme are listed ({{open}}).
+- {{CC}} is pinned at the tag `v1.0-rc23-pre13`, a pre-release of
+  1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`.  The vector files stay at the
+  verifier's tag v23.4.1, and {{CC}} lists the row statements and
+  key-of-issuer files this document pins ({{vectors}}).
+- The CDDL of {{cddl}} is the schema at that tag, and carries
+  `further_prev` on a genesis bundle, `sub` in an object's claims and
+  `suites` in a genesis bundle's charter.  It also carries a room's
+  MLS group ids derived from the room, the call and the generation
+  `gen`, a leaf vouch entry under either MLS ciphersuite, the wider
+  `voice` role, and the manifest of a chunked file.
+- The XML is RFCXML v3 throughout.
 
 # Changes since draft-moore-scitt-ciris-ceg-03
 {:numbered="false"}

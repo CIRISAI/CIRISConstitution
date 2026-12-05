@@ -21,6 +21,8 @@ prose cannot disagree. README.md's figures are held the same way:
   the edition of "This tree"            VERSION
   divergence entries, by status and by implementer   manifests/divergences.json
 
+and constitution/EXECUTIVE_SUMMARY.md's models, catalogue entries and divergence cases the same way.
+
 and CC 4.5.1's register of declared privileges against the bound its revision condition states (the
 condition's mechanical evaluator), and formal/derivation/README.md's headline numbers against formal/derivation/rule_inventory.tsv
 (statements by Part, scope and role) and rule_cut_candidates.tsv (blocks).
@@ -42,7 +44,14 @@ def num(g):
     """A stated figure as an integer: digits (with thousands commas) or a number word below twenty."""
     if g.replace(",", "").isdigit():
         return int(g.replace(",", ""))
-    return SMALL.index(g.lower()) if g.lower() in SMALL else g
+    tens = {w: n for n, w in WORDS.items()}
+    w = g.lower()
+    if "-" in w:
+        t, _, u = w.partition("-")
+        if t in tens and u in SMALL[1:10]:
+            return tens[t] + SMALL.index(u)
+        return g
+    return SMALL.index(w) if w in SMALL else tens.get(w, g)
 
 
 def rows(p):
@@ -91,8 +100,8 @@ def main():
     checks = [
         ("formal/README.md", r"written as a property: (\d+) of them today, across (\d+) models", (c["properties"], c["models"])),
         ("formal/README.md", r"\((\d+) states over (\d+) variables in (\d+) planes\)", (c["states"], c["variables"], c["planes"])),
-        ("formal/README.md", r"\((\w+) entries, `T0`–`T(\d+)`", (WORDS.get(c["entries"], str(c["entries"])), last)),
-        ("formal/cewp_node/README.md", r"the (\w+) entries `T0`–`T(\d+)`", (WORDS.get(c["entries"], str(c["entries"])), last)),
+        ("formal/README.md", r"\(([\w-]+) entries, `T0`–`T(\d+)`", (c["entries"], last)),
+        ("formal/cewp_node/README.md", r"the ([\w-]+) entries `T0`–`T(\d+)`", (c["entries"], last)),
         ("formal/cewp_node/README.md", r"\((\d+) states, (\d+) variables, (\d+) planes\) and the (\d+) properties",
          (c["states"], c["variables"], c["planes"], c["properties"])),
         ("formal/cewp_node/README.md", r"the (\d+) atoms \(catalogue version (\d+)\)", (c["atoms"], c["catalogue_version"])),
@@ -106,13 +115,16 @@ def main():
         ("formal/ADEQUACY.md", r"the (\d+) unexercised are", ((c["states"] - c["exercised"]) if c["exercised"] is not None else None,)),
         ("README.md", r"(\d+) established rows, (\d+) normative, (\d+) staged",
          (status.get("established", 0), status.get("normative", 0), status.get("staged", 0))),
-        ("README.md", r"(\w+) machine-checked models carrying (\d+) properties", (c["models"], c["properties"])),
+        ("README.md", r"([\w-]+) machine-checked models carrying (\d+) properties", (c["models"], c["properties"])),
         ("README.md", r"\*\*This tree:\*\* ([0-9][^ ,]*)", (version,)),
         ("README.md", r"differs from this text: (\d+) entries, of which (\d+) runnable, (\d+) stated and (\d+) wording only",
          (dmeta["total"], dst.get("runnable", 0), dst.get("stated", 0), dst.get("wording-only", 0))),
         ("README.md", r"\[persist\]\([^)]*\) (\d+), \[tooling\]\([^)]*\) (\d+), "
                       r"\[agent\]\([^)]*\) (\d+), \[edge\]\([^)]*\) (\d+)\.",
          tuple(dimp.get(k, 0) for k in ("persist", "tooling", "agent", "edge"))),
+        ("constitution/EXECUTIVE_SUMMARY.md", r"([\w-]+) machine-checked models, a table of every state", (c["models"],)),
+        ("constitution/EXECUTIVE_SUMMARY.md", r"and ([\w-]+) test networks", (c["entries"],)),
+        ("constitution/EXECUTIVE_SUMMARY.md", r"a published list of (\d+) cases", (dmeta["total"],)),
     ]
     if sum(dimp.values()) != dmeta["total"] or set(dimp) - {"persist", "tooling", "agent", "edge"}:
         errs.append(f"README.md names the implementers persist, tooling, agent and edge; manifests/divergences.json has {dimp}")
@@ -183,7 +195,7 @@ def main():
     # CC 4.5.1's revision condition: the register of declared privileges holds no more entries than the bound
     # its sentence states, counted from the register table (the condition's mechanical evaluator)
     p4 = open(os.path.join(ROOT, "constitution/part_4_composition_governance.md"), encoding="utf-8").read()
-    bound_pat = r"if the register grows past (\w+) entries, counted from the register table of this section"
+    bound_pat = r"if the register grows past ([\w-]+) entries, counted from the register table of this section"
 
     def register_bound(text):
         b = re.search(bound_pat, text)

@@ -249,7 +249,7 @@
         "note": "A family ending in `*` covers every dimension sharing its stem segments with at least one further segment: `accord:*` covers `accord:invoke:notify:{notify_id}`. A consumer that requires len(segments) == len(parts) for a wildcard family has misread the registry. The segments below the wildcard are classed by the leaf's own row where one exists, else `vocab` unless the leaf row says otherwise."
       }
     },
-    "cc_version": "1.0-rc22",
+    "cc_version": "1.0-rc23",
     "components_outside_normative": [
       "cirisbench",
       "holon"
@@ -257,18 +257,18 @@
     "generator": "tools/build_cc_namespace.py",
     "n_components": 10,
     "n_components_normative": 8,
-    "n_families": 187,
+    "n_families": 194,
     "per_component": {
       "accord-agent": 36,
       "anti-sybil": 6,
       "attestation": 18,
       "cirisbench": 1,
-      "holon": 1,
+      "holon": 2,
       "lens": 9,
-      "node": 51,
-      "persist": 37,
+      "node": 53,
+      "persist": 38,
       "registry": 20,
-      "transport-delivery": 8
+      "transport-delivery": 11
     },
     "polarity_classes": {
       "+1.0 only": {
@@ -328,7 +328,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "5f8ff71fd1415c88179b73a8b7d9a047613b22cb81f609909ca9ab9ccc2a8d69",
+    "registry_sha256": "40b7d1ae79b5dd719e9442000df11870859cff3bd520a4145d63b037761dc259",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -343,7 +343,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "b7d87df89be792d6dce014aa22c64b724cafb9657a0eb6b07683782988cc67d7"
+    "source_sha256": "61e78c9e693ff1b5fef6035771bb1e1eba8d884bfe6ae18f4c1b3972d0aa25b7"
   },
   "families": [
     {
@@ -925,6 +925,29 @@
     },
     {
       "cc_section": "3.1.3",
+      "description": "A member's vote on a moderation action where no moderator acts (CC 4.5.13): community_id, the proposal it answers, and a choice of for or against.",
+      "owning_component": "persist",
+      "owning_repo": "CIRISPersist",
+      "polarity": "signed",
+      "prefix": "ballot:moderation_action",
+      "reserved": true,
+      "reserved_rule": {
+        "cc_ref": "CC 4.5.13",
+        "rule": "a member of the roster the proposal names, one ballot a person; never a substrate self-report"
+      },
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "ballot"
+        },
+        {
+          "class": "literal",
+          "segment": "moderation_action"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.3",
       "description": "A member's ballot in a moderator election (CC 4.5.13): community_id, the election id (digest of the community id and the last seating row, or of the roster's genesis for an unseated room), ranks (up to three member keys in order).",
       "owning_component": "persist",
       "owning_repo": "CIRISPersist",
@@ -1432,7 +1455,7 @@
     },
     {
       "cc_section": "3.1.3",
-      "description": "A node's census return, one share of two (CC 6.1.9): an addressed row whose signed for_key_id is one of the period's two serve seats, carrying period, return_token, share_index \u2208 {0, 1}, expires_at = the period's end, and an opaque body (th",
+      "description": "A node's census return, one share of two (CC 6.1.9): an addressed row whose signed for_key_id names a serve seat.",
       "owning_component": "persist",
       "owning_repo": "CIRISPersist",
       "polarity": "signed",
@@ -1561,7 +1584,7 @@
     },
     {
       "cc_section": "3.1.1",
-      "description": "A public community's own discovery row (CC 3.2 public): a federation-scoped scores row by a moderate-holder of the room, carrying the room's name, description, cohort_subkind, admission policy, named moderator and community_key_id, ranked b",
+      "description": "A public community's own discovery row (CC 3.2 public): a federation-scoped scores row by a moderate-holder of the room, carrying the room's name, description, cohort_subkind, admission policy, named moderator and community_key_id.",
       "owning_component": "registry",
       "owning_repo": "CIRISRegistry",
       "polarity": "positive-only",
@@ -2918,7 +2941,7 @@
     },
     {
       "cc_section": "3.1.11",
-      "description": "A signer's statement that the checks of a holon declaration's spec held for one claim over the digests the row cites.",
+      "description": "A signer's statement that the checks of the Holon Situation Language held for one claim over the digests the row cites.",
       "owning_component": "holon",
       "owning_repo": "CIRISHolon",
       "polarity": "boolean-via-score",
@@ -2932,6 +2955,25 @@
         {
           "class": "literal",
           "segment": "claim"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.11",
+      "description": "A signer's statement that the checks of the Holon Situation Language held for one stake statement over the digests the row cites.",
+      "owning_component": "holon",
+      "owning_repo": "CIRISHolon",
+      "polarity": "boolean-via-score",
+      "prefix": "holon:stake",
+      "reserved": false,
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "holon"
+        },
+        {
+          "class": "literal",
+          "segment": "stake"
         }
       ]
     },
@@ -3132,7 +3174,7 @@
     },
     {
       "cc_section": "3.1.3",
-      "description": "A key's claim of itself: attesting_key_id = attested_key_id = the key, envelope carrying pubkey_ed25519_base64, pubkey_ml_dsa_65_base64, identity_type and roles.",
+      "description": "A key's claim of itself: attesting_key_id = attested_key_id = the key, payload carrying the one composite key (CC 2.6.1.7), identity_type and roles.",
       "owning_component": "persist",
       "owning_repo": "CIRISPersist",
       "polarity": "positive-only",
@@ -3155,7 +3197,7 @@
     },
     {
       "cc_section": "3.1.3",
-      "description": "A key-plane revocation (CC 2.4.1.1): subject revoked_key_sha256_ed25519_raw, revoked_after only ever lowering across versions.",
+      "description": "A key-plane revocation (CC 2.4.1.1): subject the revoked key's identity reference, the thumbprint of its whole composite key (CC 2.6.1.7), revoked_after only ever lowering across versions.",
       "owning_component": "persist",
       "owning_repo": "CIRISPersist",
       "polarity": "-1 only",
@@ -3511,6 +3553,52 @@
     },
     {
       "cc_section": "3.1.4",
+      "description": "One member's MLS Commit in a room's group (CC 5.1).",
+      "owning_component": "transport-delivery",
+      "owning_repo": "CIRISEdge",
+      "polarity": "positive-only",
+      "prefix": "mls:commit",
+      "reserved": true,
+      "reserved_rule": {
+        "cc_ref": "CC 3.4.3",
+        "rule": "substrate-self-report"
+      },
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "mls"
+        },
+        {
+          "class": "literal",
+          "segment": "commit"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.4",
+      "description": "A member's KeyPackage for the MLS leaf of one of its devices (CC 5.1).",
+      "owning_component": "transport-delivery",
+      "owning_repo": "CIRISEdge",
+      "polarity": "positive-only",
+      "prefix": "mls:key_package",
+      "reserved": true,
+      "reserved_rule": {
+        "cc_ref": "CC 3.4.3",
+        "rule": "substrate-self-report"
+      },
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "mls"
+        },
+        {
+          "class": "literal",
+          "segment": "key_package"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.4",
       "description": "A member's vouch for the MLS leaf key of one of its devices (CC 5.1).",
       "owning_component": "transport-delivery",
       "owning_repo": "CIRISEdge",
@@ -3529,6 +3617,29 @@
         {
           "class": "literal",
           "segment": "leaf_vouch"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.4",
+      "description": "The committer's MLS Welcome to one joiner (CC 5.1).",
+      "owning_component": "transport-delivery",
+      "owning_repo": "CIRISEdge",
+      "polarity": "positive-only",
+      "prefix": "mls:welcome",
+      "reserved": true,
+      "reserved_rule": {
+        "cc_ref": "CC 5.1",
+        "rule": "the committer of the standing Commit it follows, under its own key on the device; sub is the one joiner; never a substrate self-report"
+      },
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "mls"
+        },
+        {
+          "class": "literal",
+          "segment": "welcome"
         }
       ]
     },
@@ -4219,6 +4330,35 @@
       ]
     },
     {
+      "cc_section": "3.1.9.3",
+      "description": "A signer's regard for one subject, more or less of it relative to the rest (registered under CC 3.1.7 R2(a); CC 4.4.3.13): a scores row whose signed score is the regard, positive for more and negative for less.",
+      "owning_component": "node",
+      "owning_repo": "CIRISNodeCore",
+      "polarity": "signed",
+      "prefix": "regard:{subject_kind}",
+      "reserved": false,
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "regard"
+        },
+        {
+          "class": "vocab",
+          "open": false,
+          "segment": "{subject_kind}",
+          "values": [
+            "key",
+            "room",
+            "publisher",
+            "topic",
+            "kind",
+            "class",
+            "rating"
+          ]
+        }
+      ]
+    },
+    {
       "cc_section": "3.1.9.2",
       "description": "Regime declaration for {artifact} \u2208 manifest/composition/gate/onwire: reserved \u2014 substrate-steward-emitted, the emitter rule pinned at mint per R2(a), so the ProducerSteward default never applies.",
       "owning_component": "node",
@@ -4751,6 +4891,29 @@
           "class": "wildcard",
           "segment": "*",
           "variadic": true
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.9.2",
+      "description": "A viewer's consent to view an item behind the interstitial (CC 4.5.13): {class} is the flag it answers, canonical reported and infohazard.",
+      "owning_component": "node",
+      "owning_repo": "CIRISNodeCore",
+      "polarity": "positive-only",
+      "prefix": "view_consent:{class}",
+      "reserved": true,
+      "reserved_rule": {
+        "cc_ref": "CC 4.5.13",
+        "rule": "self: attester == subject == the viewer; nobody signs one for another; placed where the item is placed"
+      },
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "view_consent"
+        },
+        {
+          "class": "vocab",
+          "segment": "{class}"
         }
       ]
     },

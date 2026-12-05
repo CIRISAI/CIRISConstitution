@@ -14,7 +14,9 @@ into the Commons or a public room runs the tripwire); replicate under the one au
 federating); emit a holding claim with the audience its emitter gives it; withdraw; widen scope;
 a moderator lapses (the room locks in the same step and its members elect, CC 4.5.4 and CC 4.5.13); open admission to the
 public room (CC 4.5.4); a root restricts (relieve-never-expand); the owner widens an allow list;
-un-trust in one row (T3); an accord act from the closed enumeration.
+un-trust in one row (T3); an accord act from the closed enumeration. A replication here is the audience rule alone: the
+receipt gates on top of it (a node offers a blob only under its own `here`, receives one only under the sender's,
+and a file of at most 16,384 bytes has no blob, CC 3.1.3.3 and CC 3.1.3.4) are [`formal/receipt_gate`](../receipt_gate/).
 
 **Three configurations, one module.**
 

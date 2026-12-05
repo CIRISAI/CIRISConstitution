@@ -1,0 +1,24 @@
+# frame_summary at the relabelled module (Note 2026-11-29 at the end), inputs H0 = 67.4 km/s/Mpc, Omega_Lambda = 0.685 (cargo run -p holon-closure --example frame_summary)
+h0 = 6.740000e1 km/s/Mpc
+omega_lambda = 6.850000e-1 
+cell = 1.616255e-35 m
+frame = 5.391247e-44 s
+n = 8.491895e60 cells
+n_final = 1.026028e61 cells
+n_over_n_final = 8.276473e-1 
+age = 8.075669e60 frames
+age_gyr = 1.379634e1 Gyr
+to_090 = 1.994590e60 frames
+to_090_gyr = 3.407524e0 Gyr
+to_099 = 1.002793e61 frames
+to_099_gyr = 1.713155e1 Gyr
+to_0999 = 1.791842e61 frames
+to_0999_gyr = 3.061153e1 Gyr
+n_frames_gyr = 1.752849e1 Gyr
+record_capacity = 3.307262e122 nats
+record_written_fraction = 6.850000e-1 
+lambda_cell_units = 2.849723e-122 cell^-2
+lambda_per_m2 = 1.090895e-52 m^-2
+dark_energy_density_planck = 1.133869e-123 Planck units
+{"h0": 6.740000e1, "omega_lambda": 6.850000e-1, "cell": 1.616255e-35, "frame": 5.391247e-44, "n": 8.491895e60, "n_final": 1.026028e61, "n_over_n_final": 8.276473e-1, "age": 8.075669e60, "age_gyr": 1.379634e1, "to_090": 1.994590e60, "to_090_gyr": 3.407524e0, "to_099": 1.002793e61, "to_099_gyr": 1.713155e1, "to_0999": 1.791842e61, "to_0999_gyr": 3.061153e1, "n_frames_gyr": 1.752849e1, "record_capacity": 3.307262e122, "record_written_fraction": 6.850000e-1, "lambda_cell_units": 2.849723e-122, "lambda_per_m2": 1.090895e-52, "dark_energy_density_planck": 1.133869e-123}
+# Note 2026-11-29: record_capacity was printed in "cells" and is in nats (the horizon's entropy, a quarter of its area 4 pi N^2 in cell areas); no value changed. First digest of the declaration that cites this file: 09e552adc735518f505d3a5a14f6c173782dfc58d95df499ffafc579381000a7.

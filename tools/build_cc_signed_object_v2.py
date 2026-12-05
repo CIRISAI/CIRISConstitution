@@ -80,10 +80,14 @@ OBJECTS = [
     ("genesis", "The genesis bundle (typ `ceg-genesis-bundle/2`)"),
     ("accord", "The accord's rows: an invocation and a lifecycle row"),
     ("roster", "The roster version: the payload of a `group:roster` row"),
-    ("membership", "A membership change, a keeps row and a reply: the payloads of a `membership:{stage}` row at the stages `widening`, `removal`, `keeps`, `acceptance` and `decline`"),
+    ("membership", "A membership change, a keeps row, a resignation and a reply: the payloads of a `membership:{stage}` row at the stages `widening`, `removal`, `keeps`, `resignation`, `acceptance` and `decline`"),
     ("occurrence_revocation", "An occurrence revocation: the payload of an `identity:occurrence_revocation` row"),
     ("revocation", "An entity revocation: the payload of a `revocation:{entity_type}:{reason}` row"),
     ("takedown", "A takedown notice: the payload of a `takedown_notice:{basis}` row"),
+    ("reconsideration", "A reconsideration: the payload of a `reconsideration:{grounds}` row, a filing or a ruling"),
+    ("quarantine", "A quarantine marker: the payload of a `quarantine:{state}` row"),
+    ("slashing", "A slashing verdict: the payload of a `slashing:{outcome}` row"),
+    ("content_class", "A content class: the payload of a `content_class:{class}` row"),
     ("custody", "A custody report: the payload of a `custody:{kind}` row"),
     ("key_grant", "A key grant: the payload of a `key_grant:{axis}` row"),
     ("delivery_ack", "A delivery ack: the payload of a `delivery_ack:{stream_id}` row"),
@@ -94,9 +98,24 @@ OBJECTS = [
     ("receipt", "A receipt: the payload of an `act:ack` row"),
     ("objection", "An objection vote: the payload of an `objection:{state}` row"),
     ("window_step", "A step of a window: the payload of a `window:{state}` row"),
+    ("mesh_config", "A mesh configuration: the payload of a `mesh_config:{key}` row"),
+    ("consent_replication", "A replication grant: the payload of a `consent:replication:{version}` row"),
+    ("consent", "A consent row of any other leaf: the payload of a `consent:*` row other than `consent:replication`"),
+    ("config", "A node's configuration: the payload of a `config:{scope}` row"),
+    ("capacity_factor", "A capacity factor: the payload of a `capacity:{factor}` row, and an entry of its `consent_basis`"),
+    ("capacity_composite", "The capacity composite: the payload of a `capacity:composite` row"),
+    ("capacity_relay", "A relay's measured delivery: the payload of a `capacity:relay_delivery` row"),
     ("owner_binding", "An owner-binding: the payload of an `ownership:{relation}:{target_kind}:{version}` row"),
     ("holon_claim", "A holon claim: the payload of a `holon:claim` row"),
+    ("holon_stake", "A holon stake: the payload of a `holon:stake` row"),
+    ("trace", "A trace: the members this form names of a `trace:complete` row"),
     ("leaf_vouch", "A leaf vouch: the payload of an `mls:leaf_vouch` row"),
+    ("mls_key_package", "A KeyPackage: the payload of an `mls:key_package` row"),
+    ("mls_commit", "A Commit: the payload of an `mls:commit` row"),
+    ("mls_welcome", "A Welcome: the payload of an `mls:welcome` row"),
+    ("content_body", "The body of a room's content row: a private room's, and a public room's message by its form"),
+    ("location_proof", "A location proof: the payload of a `location_proof:{version}` row"),
+    ("view_consent", "A viewer's consent to view: the payload of a `view_consent:{class}` row"),
     ("occurrence", "An occurrence: the payload of an `identity:occurrence` row"),
     ("amendment", "An identity amendment: the payload of an `identity_amendment` row"),
     ("admission", "An admission of a unit: the members of an `admission:unit` row"),
@@ -108,6 +127,7 @@ OBJECTS = [
     ("room_binding", "The binding of a voice to its person, and what a wrap to a room key seals"),
     ("mls_group", "A room's MLS group ids: what each is derived from"),
     ("group_id", "The id of a group: what its first version derives it from"),
+    ("chunk_manifest", "The manifest of a chunked file: a JSON blob named by its digest, at version 1 and at version 4"),
     ("disclosure", "A disclosure of a blinded member"),
     ("logical", "Logical names with no member of their own"),
 ]
@@ -313,6 +333,22 @@ class Tag:
         self.tag, self.value = tag, value
 
 
+def _welcome_message_ok(m):
+    """A Welcome row's message is the deterministic encoding of [enc, ct]: enc a byte string of exactly 1120
+    bytes, ct a byte string, and nothing after them (CC 5.4.4)."""
+    if not isinstance(m, (bytes, bytearray)) or len(m) < 4 or m[0] != 0x82 or m[1:4] != b"\x59\x04\x60":
+        return False
+    rest = bytes(m[4 + 1120:])
+    if len(m) < 4 + 1120 or not rest or rest[0] >> 5 != 2:
+        return False
+    n, ai = rest[0] & 0x1f, 1
+    if n == 24: n, ai = rest[1], 2
+    elif n == 25: n, ai = int.from_bytes(rest[1:3], "big"), 3
+    elif n == 26: n, ai = int.from_bytes(rest[1:5], "big"), 5
+    elif n > 26: return False
+    return len(rest) == ai + n and cde(rest[ai:]) == rest
+
+
 def cde(v):
     """CBOR deterministic encoding for the types the sample uses: shortest heads, definite lengths,
     map keys sorted by their encoded bytes."""
@@ -484,13 +520,45 @@ def leaf_and_group_samples():
             ("an entry with a leaf key of 31 bytes", cde([bytes(31), gref(5), 77])),
             ("an entry naming its room by a key id", cde([bytes(32), "A1", 77])),
             ("an entry under another suite", cde([bytes(32), gref(5), 1])),
+            ("an entry with a leaf key of 1983 bytes", cde([bytes(1983), gref(5), 61517])),
             ("an entry that names an epoch", cde(entry + [3]))]), "entry of a leaf vouch"),
-        ("mls-group-id-input", (cde(["CEG-mls-group/2", gref(5)]), [
-            ("a chat group id under the call label", cde(["CEG-mls-call-group/2", gref(5)])),
-            ("a chat group id over a room string", cde(["CEG-mls-group/2", "chat:room:v1:abc"]))]), "chat group id input"),
-        ("mls-call-group-id-input", (cde(["CEG-mls-call-group/2", gref(5), bytes(32)]), [
-            ("a call group id with no call", cde(["CEG-mls-call-group/2", gref(5)])),
-            ("a call group id under the chat label", cde(["CEG-mls-group/2", gref(5), bytes(32)]))]), "call group id input"),
+        ("mls-group-id-input", (cde(["CEG-mls-group/3", gref(5), 0]), [
+            ("a chat group id under the call label", cde(["CEG-mls-call-group/3", gref(5), 0])),
+            ("a chat group id with no generation", cde(["CEG-mls-group/3", gref(5)])),
+            ("a chat group id under the earlier label", cde(["CEG-mls-group/2", gref(5)])),
+            ("a chat group id over a room string", cde(["CEG-mls-group/3", "chat:room:v1:abc", 0]))]), "chat group id input"),
+        ("mls-call-group-id-input", (cde(["CEG-mls-call-group/3", gref(5), bytes(32), 1]), [
+            ("a call group id with no call", cde(["CEG-mls-call-group/3", gref(5), 1])),
+            ("a call group id with no generation", cde(["CEG-mls-call-group/3", gref(5), bytes(32)])),
+            ("a call id of 31 bytes", cde(["CEG-mls-call-group/3", gref(5), bytes(31), 1])),
+            ("a call id as its hex text", cde(["CEG-mls-call-group/3", gref(5), "00" * 32, 1])),
+            ("a call group id under the chat label", cde(["CEG-mls-group/3", gref(5), bytes(32), 1]))]), "call group id input"),
+    ] + chunk_manifest_samples()
+
+
+def chunk_manifest_samples():
+    """[(root, (valid, broken), what)]: the manifest of a chunked file (CC 3.1.3.4), versions 1 and 4. The manifest is
+    JSON; its rules are checked here over the same data model in CBOR, which the schema reads alike."""
+    sha = lambda n: format(n, "02x") * 32
+    v1 = {"chunks": [{"sha": sha(1), "size": 524288}, {"sha": sha(2), "size": 100}], "total_size": 524388, "v": 1}
+    c4 = [{"epoch": 0, "seq": 0, "sha": sha(1), "size": 524316}, {"epoch": 0, "seq": 1, "sha": sha(2), "size": 128}]
+    v4 = {"chunk_keys": "stream_epoch", "chunk_tier": "community_dek", "chunks": c4,
+          "stream_id": "file-" + "ab" * 32, "total_size": 524444, "v": 4}
+    return [
+        ("chunk-manifest", (cde(v1), [
+            ("a version 1 manifest with no chunks", cde(dict(v1, chunks=[]))),
+            ("a chunk address in upper-case hex", cde(dict(v1, chunks=[{"sha": "AB" * 32, "size": 1}]))),
+            ("a chunk address of 31 bytes", cde(dict(v1, chunks=[{"sha": "ab" * 31, "size": 1}]))),
+            ("a version 1 manifest that names its stream", cde(dict(v1, stream_id="file-" + "ab" * 32))),
+            ("a version 1 chunk that carries a seq", cde(dict(v1, chunks=[{"seq": 0, "sha": sha(1), "size": 1}]))),
+            ("a manifest of version 2", cde(dict(v1, v=2)))]), "chunk manifest of version 1"),
+        ("chunk-manifest", (cde(v4), [
+            ("a version 4 manifest with no chunk_keys", cde(_without(v4, "chunk_keys"))),
+            ("a version 4 manifest naming no stream", cde(_without(v4, "stream_id"))),
+            ("a stream id in its av- form", cde(dict(v4, stream_id="av-" + "ab" * 32))),
+            ("a version 4 chunk with no epoch", cde(dict(v4, chunks=[{"seq": 0, "sha": sha(1), "size": 1}]))),
+            ("a version 4 chunk with no seq", cde(dict(v4, chunks=[{"epoch": 0, "sha": sha(1), "size": 1}]))),
+            ("a tier outside the three", cde(dict(v4, chunk_tier="community")))]), "chunk manifest of version 4"),
     ]
 
 
@@ -624,15 +692,37 @@ def recovery_samples():
 
 # ---------------------------------------------------------------- the payloads of nine families (CC 2.6.1.4)
 PAYLOAD_INVALID = "edition2_payload_invalid"
+TRACE_SHAPE = "trace_field_shape_violation"           # a trace:complete payload that breaks its shape (CC 3.1.5)
 LEAF_VOUCH_MAX_MS = 2592000 * 1000                       # leaf_vouch_max_secs (CC 5.1)
 XWING_WRAP = "xwing_hpke_aes256_gcm_hkdf_sha256"         # the wrap_algorithm of a wrap to a room key (CC 2.6.1.11)
 TIPS_MAX, TIPS_TOO_MANY = 64, "trusted_through_too_many"   # refs.trusted_through on any row (CC 3.1.3.2)
 ACK_MAX, ACK_TOO_MANY = 256, "ack_names_too_many"          # the acts one receipt names under refs.also.ack (CC 3.1.3)
 FAMILY_UNREGISTERED = "namespace_family_unregistered"   # a family label under a retired stem (CC 3.1.7)
+MESH_CONFIG_EMERGENCY_MS = 259200 * 1000                  # mesh_config_emergency_ttl_secs (CC 4.2.1 rule (3), constants.tsv)
 
 
 def _ref(n):
     return [2, [-16, bytes([n]) * 32]]
+
+
+CAPACITY_FACTORS = ("core_identity", "integrity", "resilience", "incompleteness_awareness", "sustained_coherence")   # CC 3.1.8.1
+CAPACITY_WINDOW = ("projection", "window_from", "window_to", "rows_excluded", "distinct_requesters", "distinct_requesters_floor")
+CAPACITY_INDETERMINATE = ("consent_basis", "sample_size", "feature_dim", "n_eff_pr", "n_eff_h", "window", "rows_excluded",
+                          "distinct_requesters", "window_from", "window_to", "projection")   # the evidence row (CC 3.1.8.1)
+
+
+def _capacity_common(t):
+    """The members every capacity:* row carries: one subject, a result, and the grant it relies on, named twice."""
+    return {"author": iref(2), "subject_key_ids": [iref(4)], "score": 412000, "confidence": 800000,
+            "consent_basis": [{"principal": iref(4), "paths": sorted(["subject", "delegates_to"], key=cde), "grant": _ref(40)}],
+            "cohort_scope": "self", "refs": {"also": {"cites": [_ref(40)]}}, "asserted_at": t}
+
+
+def _capacity_window(t):
+    """A trace window's measures (CC 3.1.8.1), with two configured gates set."""
+    return {"sample_size": 120, "feature_dim": 9, "n_eff_pr": Tag(4, [-1, 485]), "n_eff_h": 51, "window": 131,
+            "rows_excluded": 11, "distinct_requesters": 7, "window_from": t - 604800000, "window_to": t,
+            "projection": "trace_features:v2", "sample_size_gate": 100, "n_eff_floor": 30}
 
 
 def family_payloads():
@@ -643,7 +733,7 @@ def family_payloads():
         "group-roster": ("group:roster", {
             "group_kind": "community", "group": gref(5), "name": "Austin", "version": 2, "members": members,
             "founded_at": t, "consensus_protocol": "majority", "consensus_protocol_entrenched": False,
-            "cohort_subkind": "geographic", "membership": "public",
+            "cohort_subkind": "geographic", "membership": "public", "mls": {"gen": 0, "suite": 77},
             "refs": {"head": _ref(1), "also": {"cites": [_ref(2)]}}, "asserted_at": t}),
         "membership-change": ("membership:.stage", {
             "dimension": "membership:widening:v1", "group_kind": "family", "group": gref(5), "member": iref(2),
@@ -652,16 +742,50 @@ def family_payloads():
             "dimension": "membership:keeps:v1", "group_kind": "community", "group": gref(5), "member": iref(2),
             "refs": {"head": _ref(1), "also": {"cites": [_ref(16)]}, "trusted_through": sorted([_ref(17), _ref(18)], key=cde)},
             "asserted_at": t}),
+        "membership-resignation": ("membership:.stage", {
+            "author": iref(2), "dimension": "membership:resignation:v1", "group_kind": "community", "group": gref(5),
+            "member": iref(2), "cohort_scope": "community", "community_id": gref(5),
+            "refs": {"head": _ref(1), "also": {"cites": [_ref(24)]}}, "asserted_at": t}),
+        "consent-replication": ("consent:replication:.version", {
+            "author": iref(3), "dimension": "consent:replication:v1", "subject_kind": "consent_replication",
+            "grants": "replication", "attestation_prefixes": sorted(["capacity:", "observation:"], key=cde),
+            "subject_key_ids": [iref(4)], "cohort_scope": "federation", "refs": {"also": {"cites": sorted([_ref(31), _ref(32)], key=cde)}},
+            "asserted_at": t, "valid_until": t + 86400000}),
+        "consent-leaf": ("consent:.leaf", {
+            "author": iref(2), "dimension": "consent:state:granted:v1", "scope": sorted(["analyze", "retain"], key=cde),
+            "cohort_scope": "self", "asserted_at": t}),
+        "config-row": ("config:.scope", {
+            "author": iref(3), "dimension": "config:load:v1", "body": {"state": "shedding"}, "cohort_scope": "self",
+            "asserted_at": t}),
+        "capacity-factor": ("capacity:.factor", dict(_capacity_common(t), dimension="capacity:integrity:v1", **_capacity_window(t))),
+        "capacity-composite": ("capacity:composite", dict(_capacity_common(t), dimension="capacity:composite:v1", **_capacity_window(t))),
+        "capacity-relay-delivery": ("capacity:relay_delivery", dict(
+            _capacity_common(t), dimension="capacity:relay_delivery:v1", advertiser_key_id=iref(8), stream_id="stream-7",
+            epoch=3, sample_size=40, feature_dim=6, n_eff_pr=Tag(4, [-1, 215]), n_eff_h=22, window=40)),
         "occurrence-revocation": ("identity:occurrence_revocation", {
             "author": iref(0), "identity_key_id": iref(0), "occurrence_key_id": iref(3), "revoked_at": t, "effective_at": t,
-            "refs": {"head": _ref(10), "also": {"cites": sorted([_ref(13), _ref(14)], key=cde)}}, "asserted_at": t}),
+            "refs": {"head": _ref(10), "also": {"cites": sorted([_ref(13), _ref(14)], key=cde)}}, "cohort_scope": "self",
+            "asserted_at": t}),
         "entity-revocation": ("revocation:.entity_type:.reason", {
             "author": iref(0), "dimension": "revocation:agent:compromised:v1", "revoked_at": t, "effective_at": t,
             "asserted_at": t}),
         "takedown-notice": ("takedown_notice:.basis", {
             "author": iref(0), "dimension": "takedown_notice:dmca512:v1", "legal_basis": "dmca512", "claimant": iref(0),
             "content_sha256": dig, "content_holders": [iref(1)], "jurisdiction": "US", "good_faith_statement": "sample",
-            "claim_text": "sample", "evidence_refs": [dig], "asserted_at": t}),
+            "claim_text": "sample", "evidence_refs": [dig], "cohort_scope": "community", "community_id": gref(5),
+            "refs": {"head": _ref(37), "target": _ref(38)}, "asserted_at": t}),
+        "reconsideration-row": ("reconsideration:.grounds", {
+            "author": iref(2), "dimension": "reconsideration:new_evidence:v1", "cohort_scope": "community", "community_id": gref(5),
+            "refs": {"target": _ref(39)}, "asserted_at": t}),
+        "quarantine-marker": ("quarantine:.state", {
+            "author": iref(1), "dimension": "quarantine:withhold:v1", "cohort_scope": "community", "community_id": gref(5),
+            "asserted_at": t}),
+        "slashing-verdict": ("slashing:.outcome", {
+            "author": iref(1), "dimension": "slashing:proven_rogue:v1", "cohort_scope": "community", "community_id": gref(5),
+            "refs": {"also": {"cites": [_ref(40)]}}, "asserted_at": t}),
+        "content-class-label": ("content_class:.class", {
+            "author": iref(2), "dimension": "content_class:reported:v1", "cohort_scope": "community", "community_id": gref(5),
+            "refs": {"also": {"cites": [_ref(38)]}}, "asserted_at": t}),
         "custody-ack": ("custody:.kind", {
             "author": iref(1), "dimension": "custody:ack:v1", "custody_state": "here", "evidence_refs": [dig], "size": 4096,
             "asserted_at": t}),
@@ -673,7 +797,7 @@ def family_payloads():
             "author": iref(0), "identity_key_id": iref(0), "occurrence_key_id": iref(3), "device_class": "phone",
             "encryption_pubkeys": {"x25519": bytes([5]) * 32, "ml_kem_768": bytes([6]) * 1184},
             "room_binding_xwing_pubkey": bytes([9]) * 1216, "build_manifest_hash": dig, "refs": {"head": _ref(10), "further_heads": [_ref(11)], "also": {"cites": [_ref(4)]}},
-            "asserted_at": t, "valid_until": t + 1}),
+            "cohort_scope": "self", "asserted_at": t, "valid_until": t + 1}),
         "identity-amendment": ("identity_amendment", {
             "author": iref(3), "amendment_digest": dig, "refs": {"also": {"cites": [_ref(5)]}}, "asserted_at": t}),
         "deferral-response": ("deferral:response:.outcome", {
@@ -701,10 +825,11 @@ def family_payloads():
             "evidence_refs": [dig], "refs": {"head": _ref(9), "also": {"stands_on": [_ref(15)]}}, "asserted_at": t}),
         "trust-confers": ("trust:.job:.version", {
             "dimension": "trust:confers:v1", "scope": [PIPELINE_SCOPE],
-            "projects": sorted(["ciris-agent", "ciris-verify"], key=cde), "refs": {"head": _ref(9)}, "asserted_at": t}),
+            "projects": sorted(["ciris-agent", "ciris-verify"], key=cde), "cohort_scope": "federation", "refs": {"head": _ref(9)},
+            "asserted_at": t}),
         "membership-reply": ("membership:.stage", {
             "author": iref(2), "dimension": "membership:acceptance:v1", "group_kind": "family", "group": gref(5),
-            "role": "member", "refs": {"answers": _ref(20)}, "asserted_at": t}),
+            "role": "member", "cohort_scope": "family", "family_id": gref(5), "refs": {"answers": _ref(20)}, "asserted_at": t}),
         "grant-withdrawal": ("trust:.job:.version", {
             "refs": {"head": _ref(9), "target": _ref(15)}, "lifts": True, "asserted_at": t}),
         "act-ack": ("act:ack", {
@@ -712,21 +837,47 @@ def family_payloads():
             "refs": {"also": {"ack": sorted([_ref(21), _ref(22)], key=cde)}}, "asserted_at": t}),
         "objection-vote": ("objection:.state", {
             "author": iref(1), "dimension": "objection:raised:v1", "cohort": "self", "cohort_key_id": "fed-1",
-            "grounds": "sample", "refs": {"answers": _ref(23)}, "asserted_at": t}),
+            "cohort_scope": "self", "grounds": "sample", "refs": {"answers": _ref(23)}, "asserted_at": t}),
         "window-step": ("window:.state", {
             "author": iref(1), "dimension": "window:held:v1", "refs": {"target": _ref(27)}, "asserted_at": t}),
+        "mesh-config-row": ("mesh_config:.key", {
+            "author": iref(1), "dimension": "mesh_config:antientropy.round_secs:v1", "mesh_config_key": "antientropy.round_secs",
+            "value": 120, "root_ref": "sample-root", "form": "emergency", "valid_until": t + MESH_CONFIG_EMERGENCY_MS,
+            "grounds": "sample", "refs": {"head": _ref(9)}, "asserted_at": t}),
         "owner-binding": ("ownership:.relation:.target_kind:.version", {
             "author": iref(0), "dimension": "ownership:responsible_party:node:v1", "delegation_purpose": "owner_binding",
             "scope": sorted(["infra:attest", "infra:serve"], key=cde), "delegation_valid_until": t + 86400000,
             "cohort_scope": "self", "asserted_at": t}),
         "leaf-vouch": ("mls:leaf_vouch", {
             "author": iref(1), "dimension": "mls:leaf_vouch:v1", "suite": 77, "leaves": [Tag(60, bytes([i]) * 32) for i in range(8)],
-            "valid_from": t, "valid_until": t + LEAF_VOUCH_MAX_MS, "asserted_at": t}),
+            "cohort_scope": "self", "valid_from": t, "valid_until": t + LEAF_VOUCH_MAX_MS, "asserted_at": t}),
+        "mls-key-package": ("mls:key_package", {
+            "author": iref(1), "dimension": "mls:key_package:v1", "message": bytes([0, 1, 0, 5]) + bytes(60), "suite": 77,
+            "cohort_scope": "community", "community_id": gref(5), "asserted_at": t}),
+        "mls-commit": ("mls:commit", {
+            "author": iref(1), "dimension": "mls:commit:v1", "message": bytes([0, 1, 0, 1]) + bytes(60),
+            "mls": {"gen": 0, "suite": 77}, "cohort_scope": "community", "community_id": gref(5),
+            "refs": {"head": _ref(1), "prev": _ref(33), "also": {"cites": [_ref(34)]}}, "asserted_at": t}),
+        "mls-welcome": ("mls:welcome", {
+            "author": iref(1), "dimension": "mls:welcome:v1", "message": cde([bytes(1120), bytes(3373 + 64)]),
+            "cohort_scope": "self", "refs": {"also": {"cites": [_ref(35)]}}, "asserted_at": t}),
+        "location-proof": ("location_proof:.version", {
+            "author": iref(1), "dimension": "location_proof:v1", "cell_id": "872830828ffffff", "cell_resolution": 7,
+            Simple(59): [bytes([9]) * 32], "cohort_scope": "federation", "asserted_at": t}),
+        "view-consent": ("view_consent:.class", {
+            "author": iref(1), "dimension": "view_consent:reported:v1", "cohort_scope": "community", "community_id": gref(5),
+            "refs": {"also": {"cites": [_ref(44)]}}, "asserted_at": t}),
         "holon-claim": ("holon:claim", {
-            "author": iref(1), "dimension": "holon:claim:v1", "spec": "ciris/holon-decl/0", "holon": "sample.holon",
-            "view": "sample.view", "consumer": "sample.consumer", "kind": "bound", "declaration": dig,
-            "evidence_refs": [dig, [-16, bytes([8]) * 32]], "score": 1000000, "confidence": 900000,
+            "author": iref(1), "dimension": "holon:claim:v1", "cohort_scope": "federation", "spec": "ciris/hsl/0", "holon": "sample.holon",
+            "read": "sample.read", "readers": ["sample.reader"], "of": "reader", "reader": "sample.reader", "joint": "single",
+            "kind": "bound", "cut": [-16, bytes([6]) * 32], "declaration": dig,
+            "evidence_refs": [dig, [-16, bytes([6]) * 32], [-16, bytes([8]) * 32]], "score": 1000000, "confidence": 900000,
             "body": {"bound": Tag(4, [-2, 5]), "unit": "ratio", "basis": "price"}, "asserted_at": t}),
+        "trace-complete": ("trace:.form:.version", {
+            "trace": {"trace_level": "generic", "components": []}, "run_kind": "production", "refs": {"head": _ref(24)}}),
+        "holon-stake": ("holon:stake", {
+            "author": iref(1), "dimension": "holon:stake:v1", "cohort_scope": "federation", "spec": "ciris/hsl/0", "stake": "sample.stake",
+            "evidence_refs": [[-16, bytes([5]) * 32], [-16, bytes([4]) * 32]], "score": 1000000, "asserted_at": t}),
     }
 
 
@@ -746,8 +897,9 @@ def admission_edge(**change):
 def purge_notice():
     """A steward purge (CC 2.4.1.1): counted over the holders of the bundle in force, with no author and no claimant."""
     p = _without(family_payloads()["takedown-notice"][1], "author", "claimant")
+    p = _without(p, "community_id")
     return dict(p, dimension="takedown_notice:steward_purge:v1", legal_basis="steward_purge", content_holders=[],
-                refs={"head": _ref(9)})
+                cohort_scope="federation", refs={"head": _ref(9)})
 
 
 def org_binding(**change):
@@ -763,6 +915,20 @@ def holon_follows(**change):
     return dict(dict(family_payloads()["holon-claim"][1], refs={"prev": _ref(25)}), **change)
 
 
+def holon_set(**change):
+    """A holon claim for the readers together (CC 3.1.11): three readers read in sequence, the order authored, of set,
+    no reader, the joint held, and an exact value carried as its enclosure."""
+    p = _without(family_payloads()["holon-claim"][1], "reader")
+    return dict(dict(p, readers=["sample.a", "sample.b", "sample.c"], among="sequence", order=["sample.c", "sample.a", "sample.b"],
+                     of="set", joint="held", body={"bound_lo": Tag(4, [-3, 125]), "bound_hi": Tag(4, [-3, 126]), "exact": "q_sqrt2",
+                                                   "unit": "ratio", "basis": "price"}), **change)
+
+
+def holon_staked(**change):
+    """A holon claim that follows a stake (CC 3.1.11): it names the stake's row under the also role cites."""
+    return dict(dict(family_payloads()["holon-claim"][1], refs={"also": {"cites": [_ref(36)]}}), **change)
+
+
 def window_landing(**change):
     """The landing of a window (CC 3.3.6.4): it names the opener, its signer's held row under prev and the rows it counted."""
     return dict(dict(family_payloads()["window-step"][1], dimension="window:landed:v1", asserted_at=1763078400000 + 86400000,
@@ -771,8 +937,8 @@ def window_landing(**change):
 
 def grant_reply(**change):
     """The reply to a grant (CC 3.1.2.1): the membership-reply payload with no group members, by the grantee's owner."""
-    p = _without(family_payloads()["membership-reply"][1], "group_kind", "group", "role")
-    return dict(dict(p, author=iref(0), refs={"answers": _ref(15), "also": {"cites": [_ref(20)]}}), **change)
+    p = _without(family_payloads()["membership-reply"][1], "group_kind", "group", "role", "family_id")
+    return dict(dict(p, author=iref(0), cohort_scope="federation", refs={"answers": _ref(15), "also": {"cites": [_ref(20)]}}), **change)
 
 
 def _without(p, *keys):
@@ -788,6 +954,9 @@ def family_payload_samples():
     return [
         ("group-roster", "group:roster payload", cde(P["group-roster"]), [
             ("a roster version with no members", D("group-roster", "members")),
+            ("a roster version that states no MLS group", D("group-roster", "mls")),
+            ("a roster version under a suite outside the two", W("group-roster", mls={"gen": 0, "suite": 1})),
+            ("a roster version whose generation is text", W("group-roster", mls={"gen": "0", "suite": 77})),
             ("a member named by a key id", W("group-roster", members=[{"key": "A1", "joined_at": 1763078400000}])),
             ("an entrenchment written as text", W("group-roster", consensus_protocol_entrenched="true")),
             ("a member's joined_at as text", W("group-roster", members=[{"key": iref(0), "joined_at": "2026-11-14T00:00:00Z"}]))]),
@@ -801,8 +970,60 @@ def family_payload_samples():
             ("a keeps row in a group of another kind", W("membership-keeps", group_kind="room")),
             ("tips as one bare reference", W("membership-keeps", refs=dict(P["membership-keeps"]["refs"], trusted_through=_ref(17)))),
             ("an empty set of tips", W("membership-keeps", refs=dict(P["membership-keeps"]["refs"], trusted_through=[])))]),
+        ("consent-replication", "consent:replication payload", cde(P["consent-replication"]), [
+            ("a grant with no prefixes", W("consent-replication", attestation_prefixes=[])),
+            ("a grant naming two peers", W("consent-replication", subject_key_ids=[iref(4), iref(5)])),
+            ("a grant of another kind", W("consent-replication", grants="analysis")),
+            ("a grant with no author", D("consent-replication", "author")),
+            ("a grant with no cohort_scope", D("consent-replication", "cohort_scope")),
+            ("a cohort of an unknown scope", W("consent-replication", for_key_id=iref(6), cohorts=[{"scope": "federation", "target": gref(5)}])),
+            ("a cohort with a further member", W("consent-replication", for_key_id=iref(6), cohorts=[{"scope": "self", "note": "x"}]))]),
+        ("consent-leaf", "consent:state:granted payload", cde(P["consent-leaf"]), [
+            ("a consent row with no author", D("consent-leaf", "author")),
+            ("a consent row at an unknown scope", W("consent-leaf", cohort_scope="world")),
+            ("a scope as a number", W("consent-leaf", scope=3)),
+            ("a consent row with no instant", D("consent-leaf", "asserted_at"))]),
+        ("config-row", "config:{scope} payload", cde(P["config-row"]), [
+            ("a configuration with no value", D("config-row", "body")),
+            ("a configuration with no author", D("config-row", "author")),
+            ("a configuration placed at no scope", D("config-row", "cohort_scope")),
+            ("a configuration value as bare text", W("config-row", body="shedding"))]),
+        ("capacity-factor", "capacity:{factor} payload", cde(P["capacity-factor"]), [
+            ("a factor row naming no grant", D("capacity-factor", "refs")),
+            ("a factor row with no author", D("capacity-factor", "author")),
+            ("an effective sample size as a decimal with a non-negative exponent", W("capacity-factor", n_eff_pr=Tag(4, [0, 48]))),
+            ("an effective sample size as text", W("capacity-factor", n_eff_h="51")),
+            ("a window start as RFC 3339 text", W("capacity-factor", window_from="2026-11-07T00:00:00.000Z")),
+            ("a negative people count", W("capacity-factor", distinct_requesters=-1)),
+            ("a score above 10^6", W("capacity-factor", score=1000001)),
+            ("a grant named by a bare digest", W("capacity-factor", consent_basis=[dict(P["capacity-factor"]["consent_basis"][0], grant=bytes([40]) * 32)])),
+            ("a basis entry with no paths", W("capacity-factor", consent_basis=[{"principal": iref(4), "paths": [], "grant": _ref(40)}])),
+            ("a path outside the three", W("capacity-factor", consent_basis=[{"principal": iref(4), "paths": ["owner"], "grant": _ref(40)}]))]),
+        ("capacity-composite", "capacity:composite payload", cde(P["capacity-composite"]), [
+            ("an indeterminate composite", D("capacity-composite", "score", "confidence")),
+            ("a composite with no confidence", D("capacity-composite", "confidence")),
+            ("a composite naming no grant", D("capacity-composite", "refs"))]),
+        ("capacity-relay-delivery", "capacity:relay_delivery payload", cde(P["capacity-relay-delivery"]), [
+            ("a measurement keyed to no claim", D("capacity-relay-delivery", "advertiser_key_id")),
+            ("a measurement with no epoch", D("capacity-relay-delivery", "epoch")),
+            ("an indeterminate measurement", D("capacity-relay-delivery", "score", "confidence")),
+            ("an epoch as text", W("capacity-relay-delivery", epoch="3"))]),
+        ("membership-resignation", "membership:resignation payload", cde(P["membership-resignation"]), [
+            ("a resignation with no refs", D("membership-resignation", "refs")),
+            ("a resignation naming no member", D("membership-resignation", "member")),
+            ("a resignation with no author", D("membership-resignation", "author")),
+            ("a resignation with no cohort_scope", D("membership-resignation", "cohort_scope")),
+            ("a resignation from a group of another kind", W("membership-resignation", group_kind="room")),
+            ("a reason in free text", W("membership-resignation", reason="moving"))]),
+        ("occurrence-revocation", "identity:occurrence_revocation payload addressed to one contact", W("occurrence-revocation", for_key_id=iref(6)), [
+            ("a contact named by a bare key", W("occurrence-revocation", for_key_id=bytes(32)))]),
+        ("occurrence-revocation", "identity:occurrence_revocation payload of an eviction naming the evicted key's rows held good",
+         W("occurrence-revocation", refs=dict(P["occurrence-revocation"]["refs"], trusted_through=sorted([_ref(15), _ref(16)], key=cde))), [
+            ("rows held good as one bare reference", W("occurrence-revocation", refs=dict(P["occurrence-revocation"]["refs"], trusted_through=_ref(15)))),
+            ("an eviction naming a role outside its refs", W("occurrence-revocation", refs=dict(P["occurrence-revocation"]["refs"], target=_ref(15))))]),
         ("occurrence-revocation", "identity:occurrence_revocation payload", cde(P["occurrence-revocation"]), [
             ("a revocation with no occurrence_key_id", D("occurrence-revocation", "occurrence_key_id")),
+            ("a revocation that states no cohort_scope", D("occurrence-revocation", "cohort_scope")),
             ("an effective_at as text", W("occurrence-revocation", effective_at="2026-11-14T00:00:00Z")),
             ("a revocation naming no self-roster head", D("occurrence-revocation", "refs")),
             ("a revocation whose refs name tips but no head", W("occurrence-revocation", refs={"further_heads": [_ref(11)], "also": {"cites": [_ref(13)]}})),
@@ -814,7 +1035,25 @@ def family_payload_samples():
         ("takedown-notice", "takedown_notice:{basis} payload", cde(P["takedown-notice"]), [
             ("a notice on an unlisted basis", W("takedown-notice", legal_basis="DMCA512")),
             ("a content digest in hex", W("takedown-notice", content_sha256="00" * 32)),
-            ("a claimant that is a key id", W("takedown-notice", claimant="A1"))]),
+            ("a claimant that is a key id", W("takedown-notice", claimant="A1")),
+            ("a notice with no refs", D("takedown-notice", "refs")),
+            ("a notice placed at no scope", D("takedown-notice", "cohort_scope"))]),
+        ("reconsideration-row", "reconsideration:{grounds} payload of a filing", cde(P["reconsideration-row"]), [
+            ("a filing naming no action", D("reconsideration-row", "refs")),
+            ("a filing with no author", D("reconsideration-row", "author")),
+            ("an outcome outside the three", W("reconsideration-row", outcome="dismissed"))]),
+        ("reconsideration-row", "reconsideration:{grounds} payload of a ruling",
+         W("reconsideration-row", outcome="reversed", refs={"head": _ref(41), "target": _ref(39)}), [
+            ("a ruling placed at no scope", cde(_without(dict(P["reconsideration-row"], outcome="reversed"), "cohort_scope")))]),
+        ("quarantine-marker", "quarantine:{state} payload", cde(P["quarantine-marker"]), [
+            ("a marker with no author", D("quarantine-marker", "author")),
+            ("a marker placed at no scope", D("quarantine-marker", "cohort_scope"))]),
+        ("slashing-verdict", "slashing:{outcome} payload", cde(P["slashing-verdict"]), [
+            ("a verdict with no author", D("slashing-verdict", "author")),
+            ("a verdict with no instant", D("slashing-verdict", "asserted_at"))]),
+        ("content-class-label", "content_class:{class} payload", cde(P["content-class-label"]), [
+            ("a label with no author", D("content-class-label", "author")),
+            ("a label placed at no scope", D("content-class-label", "cohort_scope"))]),
         ("takedown-notice", "takedown_notice:steward_purge payload", cde(purge_notice()), [
             ("a purge whose refs are a bare reference", cde(dict(purge_notice(), refs=_ref(9))))]),
         ("custody-ack", "custody:{kind} payload", cde(P["custody-ack"]), [
@@ -829,6 +1068,8 @@ def family_payload_samples():
             ("a wrap under an unnamed X-Wing string", W("key-grant", wrap_algorithm="xwing_aes256_gcm"))]),
         ("identity-occurrence", "a seat's binding as an identity:occurrence", binding_samples()[0], [
             ("a seat binding without refs.head", cde(_seat_binding_without_head()))]),
+        ("identity-occurrence", "identity:occurrence payload addressed to one contact", W("identity-occurrence", for_key_id=iref(6)), [
+            ("a contact named by a bare key", W("identity-occurrence", for_key_id=bytes(32)))]),
         ("identity-occurrence", "identity:occurrence payload", cde(P["identity-occurrence"]), [
             ("an occurrence of an unlisted device class", W("identity-occurrence", device_class="tablet")),
             ("an ML-KEM-768 key of 1183 bytes", W("identity-occurrence", encryption_pubkeys={"x25519": bytes(32), "ml_kem_768": bytes(1183)})),
@@ -899,7 +1140,8 @@ def family_payload_samples():
             ("a reply with no author", D("membership-reply", "author")),
             ("a reply with no refs", D("membership-reply", "refs")),
             ("a reply to a group of another kind", W("membership-reply", group_kind="room")),
-            ("a reply whose group is a key id", W("membership-reply", group="A1"))]),
+            ("a reply whose group is a key id", W("membership-reply", group="A1")),
+            ("a reply with no cohort_scope", D("membership-reply", "cohort_scope"))]),
         ("membership-reply", "membership:acceptance payload answering a grant", cde(grant_reply()), [
             ("an acceptance of a grant with no author", cde(_without(grant_reply(), "author"))),
             ("an acceptance naming no grant", cde(_without(grant_reply(), "refs")))]),
@@ -911,6 +1153,9 @@ def family_payload_samples():
             ("a receipt with no dimension", D("act-ack", "dimension")),
             ("acts as one bare reference", W("act-ack", refs={"also": {"ack": _ref(21)}})),
             ("an empty set of acts", W("act-ack", refs={"also": {"ack": []}}))]),
+        ("owner-binding", "ownership:responsible_party:node payload addressed to one contact", W("owner-binding", for_key_id=iref(6)), [
+            ("a contact named by a bare key", W("owner-binding", for_key_id=bytes(32))),
+            ("two contacts", W("owner-binding", for_key_id=[iref(6), iref(7)]))]),
         ("owner-binding", "ownership:responsible_party:node payload", cde(P["owner-binding"]), [
             ("a binding with no author", D("owner-binding", "author")),
             ("a binding with no purpose", D("owner-binding", "delegation_purpose")),
@@ -927,8 +1172,18 @@ def family_payload_samples():
             ("a claim with no author", D("holon-claim", "author")),
             ("a claim with no spec", D("holon-claim", "spec")),
             ("a claim naming no holon", D("holon-claim", "holon")),
-            ("a claim naming no view", D("holon-claim", "view")),
-            ("a claim naming no consumer", D("holon-claim", "consumer")),
+            ("a claim naming no read", D("holon-claim", "read")),
+            ("a claim naming no readers", D("holon-claim", "readers")),
+            ("an empty readers", W("holon-claim", readers=[])),
+            ("a reader that is not text", W("holon-claim", readers=[7])),
+            ("a claim that states no of", D("holon-claim", "of")),
+            ("an of outside the two", W("holon-claim", of="pair")),
+            ("a claim that states no joint", D("holon-claim", "joint")),
+            ("a joint outside the four", W("holon-claim", joint="partial")),
+            ("an among outside the three", W("holon-claim", among="all")),
+            ("a claim naming no cut", D("holon-claim", "cut")),
+            ("a cut digest in hex", W("holon-claim", cut="06" * 32)),
+            ("a view in place of a read", cde(dict(_without(P["holon-claim"], "read"), view="sample.view"))),
             ("a claim with no kind", D("holon-claim", "kind")),
             ("a kind of 65 bytes", W("holon-claim", kind="k" * 65)),
             ("a holon id of 129 bytes", W("holon-claim", holon="h" * 129)),
@@ -936,12 +1191,12 @@ def family_payload_samples():
             ("a declaration digest in hex", W("holon-claim", declaration="07" * 32)),
             ("a claim citing no evidence", D("holon-claim", "evidence_refs")),
             ("an empty evidence_refs", W("holon-claim", evidence_refs=[])),
+            ("an evidence_refs of the declaration alone", W("holon-claim", evidence_refs=[[-16, bytes([7]) * 32]])),
             ("a path as evidence", W("holon-claim", evidence_refs=["engine/holon.py"])),
             ("a claim with no score", D("holon-claim", "score")),
             ("a score as text", W("holon-claim", score="+1")),
             ("a bound as an integer", W("holon-claim", body={"bound": 5, "unit": "ratio", "basis": "price"})),
             ("a bound with no unit", W("holon-claim", body={"bound": Tag(4, [-2, 5]), "basis": "price"})),
-            ("a body with no bound", W("holon-claim", body={"unit": "ratio", "basis": "price"})),
             ("a basis outside the two", W("holon-claim", body={"bound": Tag(4, [-2, 5]), "unit": "ratio", "basis": "model"})),
             ("a realised value as an integer", W("holon-claim", body={"bound": Tag(4, [-2, 5]), "realised": 1, "unit": "ratio", "basis": "realised"}))]),
         ("holon-claim", "holon:claim payload of a claim that did not hold, on a realised basis",
@@ -952,10 +1207,57 @@ def family_payload_samples():
             ("an empty refs", cde(holon_follows(refs={})))]),
         ("holon-claim", "holon:claim payload of a claim of exact agreement", D("holon-claim", "body"), [
             ("an exact claim with a score as a decimal", cde(dict(_without(P["holon-claim"], "body"), score=Tag(4, [-1, 5]))))]),
+        ("holon-claim", "holon:claim payload placed in a community", W("holon-claim", cohort_scope="community", community_id=gref(5)), [
+            ("a claim that states no cohort_scope", D("holon-claim", "cohort_scope"))]),
+        ("holon-claim", "holon:claim payload of a claim for three readers together, in sequence, with an exact value's enclosure", cde(holon_set()), [
+            ("an order that is not an array", cde(holon_set(order="sample.c"))),
+            ("an enclosure end as an integer", cde(holon_set(body={"bound_lo": 1, "bound_hi": Tag(4, [-3, 126]), "exact": "q_sqrt2", "unit": "ratio", "basis": "price"}))),
+            ("an exact field that is not text", cde(holon_set(body={"bound_lo": Tag(4, [-3, 125]), "bound_hi": Tag(4, [-3, 126]), "exact": 2, "unit": "ratio", "basis": "price"})))]),
+        ("holon-claim", "holon:claim payload of a claim over a blob of ciris/holon-decl/0", W("holon-claim", spec="ciris/holon-decl/0", read="sample.view/sample.consumer"), [
+            ("a spec of 129 bytes", W("holon-claim", spec="s" * 129))]),
+        ("holon-claim", "holon:claim payload of a claim that follows a stake", cde(holon_staked()), [
+            ("a stake's row named as a bare reference", cde(holon_staked(refs={"also": {"cites": _ref(36)}})))]),
+        ("trace-complete", "trace:complete payload, the trace inline", cde(P["trace-complete"]), [
+            ("a trace that states no run_kind", D("trace-complete", "run_kind")),
+            ("a run_kind outside the six", W("trace-complete", run_kind="test")),
+            ("a trace that is not a map", W("trace-complete", trace="a trace as text")),
+            ("an owner-binding as a bare digest", W("trace-complete", refs={"head": [-16, bytes([24]) * 32]}))]),
+        ("trace-complete", "trace:complete payload of the oversize form, of an agent with no owner",
+         cde(dict(_without(P["trace-complete"], "trace", "refs"), run_kind="qa",
+                  manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "byte_len": 70000, "component_count": 12})), [
+            ("a manifest of another schema", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                                      manifest={"schema": "trace_manifest:v2", "content_hash": "sha256:" + "ab" * 32, "byte_len": 70000, "component_count": 12}))),
+            ("a content_hash with no prefix", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                                       manifest={"schema": "trace_manifest:v1", "content_hash": "ab" * 32, "byte_len": 70000, "component_count": 12}))),
+            ("a content_hash in upper case", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                                      manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "AB" * 32, "byte_len": 70000, "component_count": 12}))),
+            ("a byte_len of zero", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                            manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "byte_len": 0, "component_count": 12}))),
+            ("a negative component_count", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                                    manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "byte_len": 70000, "component_count": -1}))),
+            ("a manifest with no byte_len", cde(dict(_without(P["trace-complete"], "trace", "refs"),
+                                                     manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "component_count": 12})))]),
+        ("holon-stake", "holon:stake payload", cde(P["holon-stake"]), [
+            ("a stake with no author", D("holon-stake", "author")),
+            ("a stake with no spec", D("holon-stake", "spec")),
+            ("a stake naming no stake", D("holon-stake", "stake")),
+            ("a stake id of 129 bytes", W("holon-stake", stake="s" * 129)),
+            ("a stake citing no evidence", D("holon-stake", "evidence_refs")),
+            ("a stake citing its statement alone", W("holon-stake", evidence_refs=[[-16, bytes([5]) * 32]])),
+            ("a stake statement's digest in hex", W("holon-stake", evidence_refs=["05" * 32, [-16, bytes([4]) * 32]])),
+            ("a path as evidence", W("holon-stake", evidence_refs=["stakes/drift1.md", [-16, bytes([4]) * 32]])),
+            ("a stake with no score", D("holon-stake", "score")),
+            ("a score as text", W("holon-stake", score="+1")),
+            ("a stake that states no cohort_scope", D("holon-stake", "cohort_scope"))]),
+        ("holon-stake", "holon:stake payload of a stake that did not hold, with two amendments, placed in a family",
+         W("holon-stake", score=-1000000, cohort_scope="family", family_id=gref(6),
+           evidence_refs=[[-16, bytes([5]) * 32], [-16, bytes([4]) * 32], [-16, bytes([3]) * 32], [-16, bytes([2]) * 32]]), [
+            ("a stake with a score as a decimal", W("holon-stake", score=Tag(4, [-1, 5])))]),
         ("leaf-vouch", "mls:leaf_vouch payload", cde(P["leaf-vouch"]), [
             ("a vouch with no author", D("leaf-vouch", "author")),
             ("a vouch with no suite", D("leaf-vouch", "suite")),
             ("a vouch under another suite", W("leaf-vouch", suite=1)),
+            ("a vouch under the second suite's signature scheme number", W("leaf-vouch", suite=0xFE4D)),
             ("a suite as text", W("leaf-vouch", suite="0x004D")),
             ("a vouch with no end", D("leaf-vouch", "valid_until")),
             ("a vouch with no start", D("leaf-vouch", "valid_from")),
@@ -967,16 +1269,101 @@ def family_payload_samples():
             ("a leaf entry in the clear", W("leaf-vouch", leaves=[[bytes(32), gref(5), 77]])),
             ("a bare digest for an entry", W("leaf-vouch", leaves=[bytes(32)]))]),
         ("leaf-vouch", "mls:leaf_vouch payload of a room key's vouch, one entry",
-         W("leaf-vouch", leaves=[Tag(60, bytes(32))], refs={"also": {"voice": [_ref(30)]}}), [
-            ("a digest of 31 bytes", W("leaf-vouch", leaves=[Tag(60, bytes(31))]))]),
+         W("leaf-vouch", leaves=[Tag(60, bytes(32))], cohort_scope="community", community_id=gref(5), refs={"also": {"voice": [_ref(30)]}}), [
+            ("a digest of 31 bytes", W("leaf-vouch", leaves=[Tag(60, bytes(31))])),
+            ("a vouch placed at no scope", D("leaf-vouch", "cohort_scope")),
+            ("a vouch placed at a scope outside the seven", W("leaf-vouch", cohort_scope="room"))]),
         ("leaf-vouch", "mls:leaf_vouch payload of thirty-two entries",
          W("leaf-vouch", leaves=[Tag(60, bytes([i]) * 32) for i in range(32)]), []),
+        ("mls-key-package", "mls:key_package payload of a last-resort KeyPackage", W("mls-key-package", last_resort=True), [
+            ("a last_resort written as false", W("mls-key-package", last_resort=False)),
+            ("a last_resort as text", W("mls-key-package", last_resort="true"))]),
+        ("mls-key-package", "mls:key_package payload", cde(P["mls-key-package"]), [
+            ("a KeyPackage row with no author", D("mls-key-package", "author")),
+            ("a KeyPackage row with no suite", D("mls-key-package", "suite")),
+            ("a KeyPackage row under a suite outside the two", W("mls-key-package", suite=1)),
+            ("a KeyPackage row carrying no message", D("mls-key-package", "message")),
+            ("a KeyPackage as text", W("mls-key-package", message="AAEABQ==")),
+            ("a KeyPackage row placed at no scope", D("mls-key-package", "cohort_scope"))]),
+        ("mls-key-package", "mls:key_package payload of a joiner outside a private room, with its static X-Wing key",
+         W("mls-key-package", kem_xwing_pubkey=bytes([7]) * 1216), [
+            ("a static key of 1215 bytes", W("mls-key-package", kem_xwing_pubkey=bytes([7]) * 1215)),
+            ("a static key as the content pair", W("mls-key-package", kem_xwing_pubkey={"x25519": bytes(32), "ml_kem_768": bytes(1184)}))]),
+        ("mls-commit", "mls:commit payload", cde(P["mls-commit"]), [
+            ("a Commit with no author", D("mls-commit", "author")),
+            ("a Commit carrying no message", D("mls-commit", "message")),
+            ("a Commit naming no row", D("mls-commit", "refs")),
+            ("a Commit placed at no scope", D("mls-commit", "cohort_scope")),
+            ("a predecessor named as a sequence", W("mls-commit", refs=dict(P["mls-commit"]["refs"], prev=[_ref(33)])))]),
+        ("mls-commit", "mls:commit payload of a Commit a roster key of a self signs, naming its key-roster head",
+         W("mls-commit", refs=dict(P["mls-commit"]["refs"], also={"cites": [_ref(34)], "voice": [_ref(30)]})), [
+            ("a key-roster head named as one bare reference", W("mls-commit", refs=dict(P["mls-commit"]["refs"], also={"cites": [_ref(34)], "voice": _ref(30)}))),
+            ("a key-roster head named as text", W("mls-commit", refs=dict(P["mls-commit"]["refs"], also={"cites": [_ref(34)], "voice": ["head"]})))]),
+        ("mls-key-package", "mls:key_package payload of a KeyPackage a roster key of a self signs, naming its key-roster head",
+         W("mls-key-package", refs={"also": {"voice": [_ref(30)]}}), [
+            ("a key-roster head named as one bare reference", W("mls-key-package", refs={"also": {"voice": _ref(30)}}))]),
+        ("mls-key-package", "mls:key_package payload naming the Commit its signer joined at",
+         W("mls-key-package", refs={"also": {"cites": [_ref(33)]}}), [
+            ("the Commit named as one bare reference", W("mls-key-package", refs={"also": {"cites": _ref(33)}})),
+            ("the Commit named as text", W("mls-key-package", refs={"also": {"cites": ["commit"]}}))]),
+        ("mls-key-package", "mls:key_package payload of a KeyPackage a roster key of a self signs, naming its key-roster head and the Commit its signer joined at",
+         W("mls-key-package", refs={"also": {"cites": [_ref(33)], "voice": [_ref(30)]}}), [
+            ("a key-roster head named as one bare reference beside the Commit", W("mls-key-package", refs={"also": {"cites": [_ref(33)], "voice": _ref(30)}})),
+            ("the Commit named as one bare reference beside the head", W("mls-key-package", refs={"also": {"cites": _ref(33), "voice": [_ref(30)]}}))]),
+        ("mls-commit", "mls:commit payload of a call group's Commit under the second suite",
+         W("mls-commit", call=bytes([3]) * 32, mls={"gen": 1, "suite": 61517}, evidence_refs=[[-16, bytes([8]) * 32]]), [
+            ("a Commit naming two tree blobs", W("mls-commit", call=bytes([3]) * 32, mls={"gen": 1, "suite": 61517}, evidence_refs=[[-16, bytes([8]) * 32], [-16, bytes([9]) * 32]])),
+            ("a tree blob named by a bare digest", W("mls-commit", call=bytes([3]) * 32, mls={"gen": 1, "suite": 61517}, evidence_refs=[bytes(32)])),
+            ("a Commit with no mls", D("mls-commit", "mls")),
+            ("an mls with no suite", W("mls-commit", mls={"gen": 1})),
+            ("an mls under a suite outside the two", W("mls-commit", mls={"gen": 1, "suite": 1})),
+            ("an mls with a member beside gen and suite", W("mls-commit", mls={"gen": 1, "suite": 77, "group": bytes(32)})),
+            ("a call id of 31 bytes", W("mls-commit", call=bytes([3]) * 31)),
+            ("a call id as its hex text", W("mls-commit", call="03" * 32))]),
+        ("mls-commit", "mls:commit payload of a Commit that names two branches",
+         W("mls-commit", refs=dict(P["mls-commit"]["refs"], further_prev=[_ref(36)])), [
+            ("a further branch as one bare reference", W("mls-commit", refs=dict(P["mls-commit"]["refs"], further_prev=_ref(36))))]),
+        ("content-body-private", "a private room's content body", cde({"epoch": 3, "minter": iref(1), Simple(59): [bytes(32)]}), [
+            ("a body with no epoch", cde({"minter": iref(1), Simple(59): [bytes(32)]})),
+            ("a negative epoch", cde({"epoch": -1, "minter": iref(1), Simple(59): [bytes(32)]})),
+            ("a body with no minter", cde({"epoch": 3, Simple(59): [bytes(32)]}))]),
+        ("content-body-private", "a private room's content body with its ciphertext disclosed", cde({"epoch": 3, "minter": iref(1), "sealed": bytes(48)}), [
+            ("ciphertext as text", cde({"epoch": 3, "minter": iref(1), "sealed": "AAAA"}))]),
+        ("chat-body-text", "a public room's message", cde({"t": "text", Simple(59): [bytes(32)]}), [
+            ("a message of another form", cde({"t": "video", Simple(59): [bytes(32)]})),
+            ("a message with no form", cde({Simple(59): [bytes(32)]}))]),
+        ("chat-body-reaction", "a public room's reaction", cde({"t": "reaction", "emoji": "x"}), [
+            ("a reaction as bytes", cde({"t": "reaction", "emoji": b"x"}))]),
+        ("chat-body-call", "a public room's call", cde({"t": "call", "call_id": "0c" * 32, "video": True, "alert": False}), [
+            ("a call with no id", cde({"t": "call", "video": True, "alert": False})),
+            ("a call id that is not 64 hex digits", cde({"t": "call", "call_id": "c-1", "video": True, "alert": False})),
+            ("a call id as bytes", cde({"t": "call", "call_id": bytes(32), "video": True, "alert": False})),
+            ("video as text", cde({"t": "call", "call_id": "0c" * 32, "video": "yes", "alert": False}))]),
+        ("location-proof", "location_proof payload", cde(P["location-proof"]), [
+            ("a proof with no author", D("location-proof", "author")),
+            ("a cell id of 16 characters", W("location-proof", cell_id="0872830828ffffff")),
+            ("a resolution of 8", W("location-proof", cell_resolution=8)),
+            ("an end written as null", W("location-proof", valid_until=None))]),
+        ("view-consent", "view_consent payload", cde(P["view-consent"]), [
+            ("a viewer's row with no author", D("view-consent", "author")),
+            ("a viewer's row naming no item", D("view-consent", "refs"))]),
+        ("mls-welcome", "mls:welcome payload", cde(P["mls-welcome"]), [
+            ("a Welcome with no author", D("mls-welcome", "author")),
+            ("a Welcome carrying no message", D("mls-welcome", "message")),
+            ("a Welcome naming no Commit", D("mls-welcome", "refs")),
+            ("a Welcome placed in a room", W("mls-welcome", cohort_scope="community", community_id=gref(5)))]),
         ("objection-vote", "objection:{state} payload", cde(P["objection-vote"]), [
             ("a vote with no author", D("objection-vote", "author")),
             ("a vote with no cohort", D("objection-vote", "cohort")),
             ("a vote with no cohort_key_id", D("objection-vote", "cohort_key_id")),
             ("a vote with no refs", D("objection-vote", "refs")),
+            ("a vote placed at no scope", D("objection-vote", "cohort_scope")),
             ("grounds as a number", W("objection-vote", grounds=7))]),
+        ("mesh-config-row", "mesh_config:{key} payload of an emergency relief", cde(P["mesh-config-row"]), [
+            ("a relief with no value", D("mesh-config-row", "value")),
+            ("a value as text", W("mesh-config-row", value="120")),
+            ("a form outside the two", W("mesh-config-row", form="standing")),
+            ("a relief with no bundle", D("mesh-config-row", "refs"))]),
         ("window-step", "window:{state} payload of a held row", cde(P["window-step"]), [
             ("a held row with no author", D("window-step", "author")),
             ("a held row with no refs", D("window-step", "refs")),
@@ -997,7 +1384,7 @@ def _strip_none(p):
     return {k: v for k, v in p.items() if v is not None}
 
 
-HOLON_ID = re.compile(r"[a-z0-9_]+(\.[a-z0-9_]+)*")   # a holon's, a view's or a consumer's id (CC 3.1.11)
+HOLON_ID = re.compile(r"[a-z0-9_]+(\.[a-z0-9_]+)*")   # a holon's id (CC 3.1.11)
 
 
 def _segment(dim, i):
@@ -1012,6 +1399,9 @@ def family_payload_rule(root, p, family=None):
     if family is not None and any(family.startswith(stem) for stem in retired_stems()):
         return FAMILY_UNREGISTERED                        # no family stands under the stem: the payload is never read
     dim = p.get("dimension", "")
+    cs = p.get("cohort_scope")
+    if cs is not None and (("community_id" in p) != (cs in ("community", "affiliations")) or ("family_id" in p) != (cs == "family")):
+        return PAYLOAD_INVALID                            # the group member the scope asks, and no other (CC 2.1)
     if len(p.get("refs", {}).get("trusted_through", [])) > TIPS_MAX:
         return TIPS_TOO_MANY                              # at most 64 tips on any row (CC 3.1.3.2)
     if root == "membership-keeps":
@@ -1020,6 +1410,57 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # counted over the roster head refs.head names, with no author
         if len(r.get("also", {}).get("cites", [])) != 1 or not r.get("trusted_through"):
             return PAYLOAD_INVALID                        # exactly one end cited, and 1 to 64 tips
+    if root == "consent-replication":
+        if dim.split(":")[:2] != ["consent", "replication"] or len(p.get("subject_key_ids", [])) != 1:
+            return PAYLOAD_INVALID
+        if p.get("attestation_prefixes") != sorted(set(p.get("attestation_prefixes", [])), key=cde):
+            return PAYLOAD_INVALID                        # a set (CC 2.6.1.2)
+        if "cohorts" in p:
+            c = p["cohorts"]
+            if "for_key_id" not in p or c != sorted({cde(e): e for e in c}.values(), key=cde):
+                return PAYLOAD_INVALID                    # on an owner's grant only, and a set (CC 3.3.7)
+            if any((e.get("scope") == "self") == ("target" in e) for e in c):
+                return PAYLOAD_INVALID                    # target absent on self, present on every other scope
+        if "valid_until" in p and p["valid_until"] <= p["asserted_at"]:
+            return PAYLOAD_INVALID                        # later than asserted_at
+    if root == "consent-leaf":
+        if not dim.startswith("consent:") or dim.startswith("consent:replication:"):
+            return PAYLOAD_INVALID                        # a replication grant has its own rule
+        if dim.startswith("consent:state:granted:") != ("scope" in p):
+            return PAYLOAD_INVALID                        # scope on a granted row, and on no other (CC 3.3.1)
+        if "valid_until" in p and p["valid_until"] <= p["asserted_at"]:
+            return PAYLOAD_INVALID
+    if root == "config-row" and not dim.startswith("config:"):
+        return PAYLOAD_INVALID
+    if root in ("capacity-factor", "capacity-composite", "capacity-relay-delivery"):
+        seg = dim.split(":")
+        leaf = {"capacity-composite": "composite", "capacity-relay-delivery": "relay_delivery"}.get(root)
+        if len(seg) != 3 or seg[0] != "capacity" or (seg[1] != leaf if leaf else seg[1] not in CAPACITY_FACTORS):
+            return PAYLOAD_INVALID                        # the family's own leaf, with its version (CC 3.1.8.1, CC 3.1.4)
+        if len(p.get("subject_key_ids", [])) != 1 or ("score" in p) != ("confidence" in p):
+            return PAYLOAD_INVALID                        # one subject; score and confidence both or neither
+        cites = p.get("refs", {}).get("also", {}).get("cites", [])
+        if not cites or cites != sorted({cde(c): c for c in cites}.values(), key=cde):
+            return PAYLOAD_INVALID                        # the grants under cites: a set of at least one (CC 3.4.5)
+        basis = p.get("consent_basis")
+        if basis is not None:
+            if any(e.get("paths") != sorted(set(e.get("paths", [])), key=cde) for e in basis):
+                return PAYLOAD_INVALID                    # paths a set (CC 2.6.1.2)
+            if {cde(e.get("grant")) for e in basis} != {cde(c) for c in cites}:
+                return PAYLOAD_INVALID                    # the grants consent_basis names are the rows refs cites
+        if "window_from" in p and "window_to" in p and p["window_from"] >= p["window_to"]:
+            return PAYLOAD_INVALID
+        if root == "capacity-factor" and "score" not in p and any(m not in p for m in CAPACITY_INDETERMINATE):
+            return PAYLOAD_INVALID                        # the evidence row carries the window's eleven (CC 3.1.8.1)
+        if root != "capacity-factor" and "score" not in p:
+            return PAYLOAD_INVALID                        # no indeterminate composite, and no indeterminate measurement
+        if root == "capacity-relay-delivery" and any(m in p for m in CAPACITY_WINDOW):
+            return PAYLOAD_INVALID                        # the trace-window members are refused on a relay's measurement
+    if root == "membership-resignation":
+        if dim != "membership:resignation:v1" or "head" not in p.get("refs", {}):
+            return PAYLOAD_INVALID                        # the member's own end, naming the head it acts from (CC 2.4.1.1)
+        if p.get("author") != p.get("member"):
+            return PAYLOAD_INVALID                        # signed by the leaving member alone, with no count (CC 3.3.4)
     if root == "membership-change":
         stage = _segment(dim, 1)
         if stage not in ("widening", "removal"):
@@ -1047,6 +1488,26 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # counted over the holders of the bundle in force (CC 2.4.1.1)
         if not purge and "claimant" not in p:
             return PAYLOAD_INVALID                        # every other notice names the identity that issues it
+        if not purge and "target" not in p.get("refs", {}):
+            return PAYLOAD_INVALID                        # the content row it reaches, under target (CC 4.5.5)
+    if root == "reconsideration-row":
+        r = p.get("refs", {})
+        if not dim.startswith("reconsideration:") or "target" not in r:
+            return PAYLOAD_INVALID                        # the action contested, under target
+        if "outcome" in p and "head" not in r:
+            return PAYLOAD_INVALID                        # a ruling names the head of the review standing it exercises
+    if root == "quarantine-marker":
+        if not dim.startswith("quarantine:"):
+            return PAYLOAD_INVALID
+        if _segment(dim, 1) == "release" and "target" not in p.get("refs", {}):
+            return PAYLOAD_INVALID                        # a release names the withhold it lifts (CC 3.1.9.2)
+    if root == "slashing-verdict" and not dim.startswith("slashing:"):
+        return PAYLOAD_INVALID
+    if root == "content-class-label":
+        if not dim.startswith("content_class:"):
+            return PAYLOAD_INVALID
+        if _segment(dim, 1) == "reported" and not p.get("refs", {}).get("also", {}).get("cites"):
+            return PAYLOAD_INVALID                        # reported is signed against a row (CC 3.3.12)
     if root == "deferral-response" and "reason_digest" in p:
         return PAYLOAD_INVALID                            # the reason is the request's; a response carries none
     if root == "canonical-rebind" and "head" not in p.get("refs", {}):
@@ -1100,18 +1561,38 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # the group member the placement asks, and no other (CC 2.1)
         if ("on_behalf_of" in p) != ("refs" in p) or (refs and set(refs) != {"head"}):
             return PAYLOAD_INVALID                        # an organisation's binding names that affiliation's head, and no row else
-    if root == "holon-claim":
-        if dim != "holon:claim:v1" or not set(refs) <= {"prev", "further_prev", "target"} or ("further_prev" in refs and "prev" not in refs):
-            return PAYLOAD_INVALID                        # the one leaf; only rows of its own group: those it follows and the one it acts on; no head (CC 3.1.11)
-        if p.get("declaration") not in p.get("evidence_refs", []):
-            return PAYLOAD_INVALID                        # the declaration's digest is among evidence_refs
+    if root == "trace-complete":
+        if ("trace" in p) == ("manifest" in p):
+            return TRACE_SHAPE                            # exactly one of an inline trace and a manifest (CC 3.1.5)
+        if "refs" in p and "head" not in p["refs"]:
+            return TRACE_SHAPE                            # a trace names its agent's owner-binding under head, or no refs (CC 3.1.5)
+    if root in ("holon-claim", "holon-stake"):
+        if dim != ("holon:claim:v1" if root == "holon-claim" else "holon:stake:v1"):
+            return PAYLOAD_INVALID                        # the one leaf of each family (CC 3.1.11)
+        if not set(refs) <= {"prev", "further_prev", "target", "also"} or ("further_prev" in refs and "prev" not in refs):
+            return PAYLOAD_INVALID                        # only rows of its own group: those it follows and the one it acts on; no head
+        if "also" in refs and (root != "holon-claim" or set(refs["also"]) != {"cites"} or len(refs["also"]["cites"]) != 1):
+            return PAYLOAD_INVALID                        # a claim names the one stake's row it follows, under cites, and no other role
         if p.get("score") not in (1000000, -1000000):
             return PAYLOAD_INVALID                        # held, or run and not held; an undecided result is no row
-        if any(not HOLON_ID.fullmatch(p.get(k, "")) for k in ("holon", "view", "consumer")):
+    if root == "holon-claim":
+        if p.get("evidence_refs", [])[:2] != [p.get("declaration"), p.get("cut")]:
+            return PAYLOAD_INVALID                        # the declaration first, the cut second (CC 3.1.11)
+        if not HOLON_ID.fullmatch(p.get("holon", "")):
             return PAYLOAD_INVALID                        # lower-case words joined by full stops
+        rs = p.get("readers", [])
+        if rs != sorted(set(rs), key=cde):
+            return PAYLOAD_INVALID                        # a set (CC 2.6.1.2)
+        if ("among" in p) != (len(rs) > 1) or ("order" in p) != (p.get("among") == "sequence"):
+            return PAYLOAD_INVALID                        # among on a read of two readers or more; order exactly on a sequence
+        if ("reader" in p) != (p.get("of") == "reader"):
+            return PAYLOAD_INVALID                        # the one reader exactly when the claim is for one reader
         b = p.get("body", {})
         if ("realised" in b) != (b.get("basis") == "realised"):
             return PAYLOAD_INVALID                        # a realised value only on a realised basis, and always there
+        enclosure = [k in b for k in ("bound_lo", "bound_hi", "exact")]
+        if "body" in p and (any(enclosure) != all(enclosure) or all(enclosure) == ("bound" in b)):
+            return PAYLOAD_INVALID                        # a bound, or an exact value's enclosure of three members, never both
     if root == "leaf-vouch":
         if dim != "mls:leaf_vouch:v1" or refs:
             return PAYLOAD_INVALID                        # the one leaf; it names no row but a room key's voice head, set aside above
@@ -1119,12 +1600,56 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # a required end, at most leaf_vouch_max_secs after the start (CC 5.1)
         if len(p["leaves"]) not in (1, 8, 32) or len(set(cde(x) for x in p["leaves"])) != len(p["leaves"]):
             return PAYLOAD_INVALID                        # exactly 1, 8 or 32 digests, no two alike
+    if root == "mls-key-package":
+        if dim != "mls:key_package:v1":
+            return PAYLOAD_INVALID                        # the one leaf
+        if refs and (set(refs) != {"also"} or set(refs["also"]) != {"cites"} or not isinstance(refs["also"]["cites"], list)
+                     or len(refs["also"]["cites"]) != 1):
+            return PAYLOAD_INVALID                        # beside the voice head set aside above, only the Commit its signer joined at, under cites (CC 5.1)
+        # A reference alone cannot tell a Commit from another row: a cite of another family closes nothing, and no reader refuses the row for it.
+    if root == "mls-commit":
+        if dim != "mls:commit:v1" or "author" not in p or "head" not in refs:
+            return PAYLOAD_INVALID                        # one member's, never counted; the roster head it realises (CC 5.1)
+        if not set(refs) <= {"head", "prev", "further_prev", "also"} or ("further_prev" in refs and "prev" not in refs):
+            return PAYLOAD_INVALID                        # the Commit it extends under prev, the other branch beside it
+        if "also" in refs and set(refs["also"]) != {"cites"}:
+            return PAYLOAD_INVALID                        # the KeyPackages it spends and the vouch withdrawals it follows stand under cites, and under no other role
+        if "evidence_refs" in p and (p.get("mls") or {}).get("suite") != 61517:
+            return PAYLOAD_INVALID                        # a tree blob only under the second suite (CC 5.1)
+    if root == "location-proof":
+        cid = p.get("cell_id", "")
+        if dim != "location_proof:v1" or "refs" in p or not (isinstance(cid, str) and len(cid) == 15 and all(ch in "0123456789abcdef" for ch in cid)):
+            return PAYLOAD_INVALID                        # the subject's own; 15 lower-case hex characters; names no row (CC 3.3.3)
+        if (int(cid, 16) >> 52) & 0xF != p.get("cell_resolution"):
+            return PAYLOAD_INVALID                        # the resolution is the one decoded from cell_id (CC 3.3.3)
+        if "valid_until" in p and not p["valid_until"] > p["asserted_at"]:
+            return PAYLOAD_INVALID                        # an end after its instant
+    if root == "view-consent":
+        if not re.fullmatch(r"view_consent:[a-z0-9][a-z0-9_.-]*:v[1-9][0-9]*", dim) or set(refs) != {"also"} or set(refs["also"]) != {"cites"} or len(refs["also"]["cites"]) != 1:
+            return PAYLOAD_INVALID                        # names the one item it answers under cites, and no other row (CC 4.5.13)
+    if root == "group-roster" and isinstance(p.get("cohort_subkind_payload", {}).get("geographic_constraint"), dict):
+        g = p["cohort_subkind_payload"]["geographic_constraint"]
+        cid = g.get("cell_id", "")
+        if not (isinstance(cid, str) and len(cid) == 15 and all(ch in "0123456789abcdef" for ch in cid)) or (int(cid, 16) >> 52) & 0xF != g.get("cell_resolution"):
+            return PAYLOAD_INVALID                        # the community's cell, its resolution the one decoded from it (CC 3.2)
+    if root == "mls-welcome":
+        if dim != "mls:welcome:v1" or set(refs) != {"also"} or set(refs["also"]) != {"cites"} or len(refs["also"]["cites"]) != 1:
+            return PAYLOAD_INVALID                        # names the one Commit it follows under cites, and no head (CC 5.1)
+        if not _welcome_message_ok(p.get("message")):
+            return PAYLOAD_INVALID                        # [enc, ct], enc exactly 1120 bytes (CC 5.4.4)
     if root == "act-ack":
         acks = refs.get("also", {}).get("ack", [])
         if len(acks) > ACK_MAX:
             return ACK_TOO_MANY                           # at most 256 acts in one receipt (CC 3.1.3)
         if dim != "act:ack:v1" or not acks or "head" in refs:
             return PAYLOAD_INVALID                        # names the acts it acknowledges, and no head
+    if root == "mesh-config-row":
+        if dim != "mesh_config:%s:v1" % p.get("mesh_config_key") or "head" not in refs:
+            return PAYLOAD_INVALID                        # the dimension's leaf is the key; the bundle in force under head (CC 4.2.1)
+        if p["form"] == "emergency" and ("author" not in p or not p["asserted_at"] < p.get("valid_until", 0) <= p["asserted_at"] + MESH_CONFIG_EMERGENCY_MS):
+            return PAYLOAD_INVALID                        # one holder's relief, ended at most 72 h after its instant (CC 4.2.1 rule (3))
+        if p["form"] == "durable" and "author" in p:
+            return PAYLOAD_INVALID                        # a durable setting is counted over the holders, with no author (CC 4.2.1)
     if root == "window-step":
         if dim not in ("window:held:v1", "window:landed:v1", "window:refused:v1") or "target" not in refs:
             return PAYLOAD_INVALID                        # the states are closed at held, landed and refused; the opener under target
@@ -1332,20 +1857,68 @@ def family_payload_rule_checks():
         bad.append("the reply to a grant breaks its prose rule")
     if family_payload_rule("membership-reply", grant_reply(dimension="membership:decline:v1")) is not None:
         bad.append("the decline of a grant breaks its prose rule")
+    if family_payload_rule("capacity-factor", _without(P["capacity-factor"][1], "score", "confidence")) is not None:
+        bad.append("an indeterminate factor row carrying the window's eleven breaks its prose rule")
+    if family_payload_rule("capacity-factor", _without(P["capacity-factor"][1], "score", "confidence", "sample_size_gate", "n_eff_floor")) is not None:
+        bad.append("an indeterminate factor row with no configured gate breaks its prose rule")
     if family_payload_rule("holon-claim", holon_follows()) is not None:
         bad.append("a holon claim that names the row it follows breaks its prose rule")
     if family_payload_rule("holon-claim", holon_follows(refs={"prev": _ref(25), "further_prev": [_ref(26)]})) is not None:
         bad.append("a holon claim that names two heads of its group breaks its prose rule")
     if family_payload_rule("holon-claim", holon_follows(refs={"target": _ref(25)})) is not None:
         bad.append("a holon claim that supersedes the row it names breaks its prose rule")
+    if family_payload_rule("holon-claim", holon_set()) is not None:
+        bad.append("a holon claim for three readers together, with an enclosure, breaks its prose rule")
+    if family_payload_rule("holon-claim", _without(holon_set(among="together"), "order")) is not None:
+        bad.append("a holon claim for readers that read together breaks its prose rule")
+    if family_payload_rule("holon-claim", holon_staked()) is not None:
+        bad.append("a holon claim that names the stake it follows breaks its prose rule")
+    if family_payload_rule("holon-claim", holon_staked(refs={"prev": _ref(25), "also": {"cites": [_ref(36)]}})) is not None:
+        bad.append("a holon claim that follows its group's row and a stake breaks its prose rule")
+    if family_payload_rule("holon-stake", dict(P["holon-stake"][1], refs={"prev": _ref(36)})) is not None:
+        bad.append("a holon stake that names the row it follows breaks its prose rule")
     if family_payload_rule("leaf-vouch", dict(P["leaf-vouch"][1], leaves=[Tag(60, bytes(32))], refs={"also": {"voice": [_ref(30)]}})) is not None:
         bad.append("a room key's vouch of one entry breaks its prose rule")
     if family_payload_rule("leaf-vouch", dict(P["leaf-vouch"][1], valid_until=P["leaf-vouch"][1]["valid_from"] + 1)) is not None:
         bad.append("a vouch with a short term breaks its prose rule")
+    if family_payload_rule("mls-commit", dict(P["mls-commit"][1], refs={"head": _ref(1), "also": {"cites": [_ref(34)]}})) is not None:
+        bad.append("a group's first Commit breaks its prose rule")
+    if family_payload_rule("mls-commit", dict(P["mls-commit"][1], mls={"gen": 1, "suite": 61517}, evidence_refs=[[-16, bytes([8]) * 32]])) is not None:
+        bad.append("a second-suite Commit that names its tree blob breaks its prose rule")
+    if family_payload_rule("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], further_prev=[_ref(36)]))) is not None:
+        bad.append("a Commit that names two branches breaks its prose rule")
+    if family_payload_rule("membership-reply", dict(P["membership-reply"][1], refs={"answers": _ref(20), "also": {"cites": [_ref(43)]}})) is not None:
+        bad.append("an acceptance that names the joiner's KeyPackage breaks its prose rule")
+    if family_payload_rule("location-proof", dict(P["location-proof"][1], valid_until=1763078400001, cohort_scope="community", community_id=gref(5))) is not None:
+        bad.append("a location proof with an end, placed in a community, breaks its prose rule")
+    if family_payload_rule("view-consent", dict(P["view-consent"][1], dimension="view_consent:infohazard:v1")) is not None:
+        bad.append("a viewer's consent to an infohazard breaks its prose rule")
+    if family_payload_rule("group-roster", dict(P["group-roster"][1], cohort_subkind_payload={"geographic_constraint": {"cell_id": "85283473fffffff", "cell_resolution": 5}})) is not None:
+        bad.append("a geographic community's constraint breaks its prose rule")
+    if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"voice": [_ref(30)]}})) is not None:
+        bad.append("a room key's KeyPackage breaks its prose rule")
+    if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"cites": [_ref(33)]}})) is not None:
+        bad.append("a KeyPackage that names the Commit its signer joined at breaks its prose rule")
+    if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"cites": [_ref(33)], "voice": [_ref(30)]}})) is not None:
+        bad.append("a KeyPackage that names its key-roster head and the Commit its signer joined at breaks its prose rule")
+    if family_payload_rule("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], also={"cites": [_ref(34)], "voice": [_ref(30)]}))) is not None:
+        bad.append("a Commit a roster key of a self signs, naming its key-roster head, breaks its prose rule")
+    if family_payload_rule("mls-welcome", dict(P["mls-welcome"][1], refs={"also": {"cites": [_ref(35)], "voice": [_ref(30)]}})) is not None:
+        bad.append("a Welcome a roster key of a self signs, naming its key-roster head, breaks its prose rule")
+    if family_payload_rule("reconsideration-row", dict(P["reconsideration-row"][1], outcome="reversed", refs={"head": _ref(41), "target": _ref(39)})) is not None:
+        bad.append("a ruling on a reconsideration breaks its prose rule")
+    if family_payload_rule("quarantine-marker", dict(P["quarantine-marker"][1], dimension="quarantine:release:v1", refs={"target": _ref(42)})) is not None:
+        bad.append("a quarantine release breaks its prose rule")
+    if family_payload_rule("content-class-label", dict(_without(P["content-class-label"][1], "refs"), dimension="content_class:generated:v1")) is not None:
+        bad.append("a producer's content class breaks its prose rule")
     if family_payload_rule("act-ack", dict(P["act-ack"][1], refs={"also": dict(P["act-ack"][1]["refs"]["also"], voice=[_ref(30)])})) is not None:
         bad.append("a receipt of a private room that names its signer's voice head breaks its prose rule")
     if family_payload_rule("objection-vote", dict(P["objection-vote"][1], dimension="objection:assent:v1")) is not None:
         bad.append("an assent breaks its prose rule")
+    if family_payload_rule("mesh-config-row", P["mesh-config-row"][1]) is not None:
+        bad.append("an emergency relief breaks its prose rule")
+    if family_payload_rule("mesh-config-row", dict(_without(P["mesh-config-row"][1], "author", "valid_until"), form="durable")) is not None:
+        bad.append("a durable setting breaks its prose rule")
     if family_payload_rule("window-step", window_landing()) is not None:
         bad.append("a landing breaks its prose rule")
     if family_payload_rule("window-step", window_landing(dimension="window:refused:v1", refs={"target": _ref(27), "prev": _ref(28)})) is not None:
@@ -1362,6 +1935,34 @@ def family_payload_rule_checks():
         ("membership-keeps", dict(P["membership-keeps"][1], refs=_without(P["membership-keeps"][1]["refs"], "also")), None),
         ("membership-keeps", dict(P["membership-keeps"][1], refs=_without(P["membership-keeps"][1]["refs"], "trusted_through")), None),
         ("membership-keeps", dict(P["membership-keeps"][1], dimension="membership:removal:v1"), None),
+        ("membership-resignation", dict(P["membership-resignation"][1], dimension="membership:removal:v1"), None),
+        ("membership-resignation", _without(P["membership-resignation"][1], "community_id"), None),
+        ("membership-reply", dict(P["membership-reply"][1], cohort_scope="community"), None),
+        ("config-row", dict(P["config-row"][1], family_id=gref(5)), None),
+        ("consent-replication", dict(P["consent-replication"][1], attestation_prefixes=["observation:", "capacity:"]), None),
+        ("consent-replication", dict(P["consent-replication"][1], cohorts=[{"scope": "self"}]), None),
+        ("consent-replication", dict(P["consent-replication"][1], for_key_id=iref(6), cohorts=[{"scope": "family"}]), None),
+        ("consent-replication", dict(P["consent-replication"][1], for_key_id=iref(6), cohorts=[{"scope": "self", "target": gref(5)}]), None),
+        ("consent-replication", dict(P["consent-replication"][1], valid_until=P["consent-replication"][1]["asserted_at"]), None),
+        ("consent-leaf", _without(P["consent-leaf"][1], "scope"), None),
+        ("consent-leaf", dict(P["consent-leaf"][1], dimension="consent:state:revoked:v1"), None),
+        ("consent-leaf", dict(P["consent-leaf"][1], dimension="consent:replication:v1"), None),
+        ("config-row", dict(P["config-row"][1], dimension="capacity:load:v1"), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], dimension="capacity:honesty:v1"), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], dimension="capacity:composite:v1"), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], subject_key_ids=[iref(4), iref(5)]), None),
+        ("capacity-factor", _without(P["capacity-factor"][1], "confidence"), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], refs={"also": {"cites": [_ref(41)]}}), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], refs={"also": {"cites": [_ref(40), _ref(40)]}}), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], consent_basis=[{"principal": iref(4), "paths": ["subject", "subject"], "grant": _ref(40)}]), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], window_from=P["capacity-factor"][1]["window_to"]), None),
+        ("capacity-factor", _without(P["capacity-factor"][1], "score", "confidence", "projection"), None),
+        ("capacity-composite", _without(P["capacity-composite"][1], "score", "confidence"), None),
+        ("capacity-relay-delivery", dict(P["capacity-relay-delivery"][1], projection="trace_features:v2"), None),
+        ("capacity-relay-delivery", dict(P["capacity-relay-delivery"][1], distinct_requesters=3), None),
+        ("capacity-relay-delivery", dict(P["capacity-relay-delivery"][1], dimension="capacity:integrity:v1"), None),
+        ("membership-resignation", dict(P["membership-resignation"][1], refs={"also": {"cites": [_ref(24)]}}), None),
+        ("membership-resignation", dict(P["membership-resignation"][1], author=iref(0)), None),
         ("custody-ack", _without(P["custody-ack"][1], "size"), None),
         ("key-grant", _without(P["key-grant"][1], "minter"), None),
         ("key-grant", dict(P["key-grant"][1], dimension="key_grant:content:v1"), None),
@@ -1373,6 +1974,16 @@ def family_payload_rule_checks():
         ("takedown-notice", dict(purge_notice(), claimant=iref(0)), None),
         ("takedown-notice", _without(purge_notice(), "refs"), None),
         ("takedown-notice", _without(P["takedown-notice"][1], "claimant"), None),
+        ("takedown-notice", dict(P["takedown-notice"][1], refs={"head": _ref(37)}), None),
+        ("takedown-notice", _without(P["takedown-notice"][1], "community_id"), None),
+        ("reconsideration-row", dict(P["reconsideration-row"][1], refs={"head": _ref(41)}), None),
+        ("reconsideration-row", dict(P["reconsideration-row"][1], outcome="upheld"), None),
+        ("reconsideration-row", dict(P["reconsideration-row"][1], dimension="moderation:rogue_vote:v1"), None),
+        ("quarantine-marker", dict(P["quarantine-marker"][1], dimension="quarantine:release:v1"), None),
+        ("quarantine-marker", dict(P["quarantine-marker"][1], family_id=gref(5)), None),
+        ("slashing-verdict", dict(P["slashing-verdict"][1], dimension="quarantine:withhold:v1"), None),
+        ("content-class-label", dict(P["content-class-label"][1], refs={"answers": _ref(38)}), None),
+        ("content-class-label", dict(P["content-class-label"][1], dimension="cw_class:horror:v1"), None),
         ("group-roster", dict(P["group-roster"][1], version=1), None),
         ("canonical-rebind", dict(P["canonical-rebind"][1], refs={"also": {"cites": [_ref(9)]}}), None),
         ("deferral-response", dict(P["deferral-response"][1], reason_digest=[-16, bytes([7]) * 32]), None),
@@ -1408,19 +2019,45 @@ def family_payload_rule_checks():
         ("holon-claim", dict(P["holon-claim"][1], dimension="holon:claim:v2"), None),
         ("holon-claim", dict(P["holon-claim"][1], dimension="holon:declaration:v1"), None),
         ("holon-claim", dict(P["holon-claim"][1], declaration=[-16, bytes([9]) * 32]), None),
+        ("holon-claim", dict(P["holon-claim"][1], cut=[-16, bytes([9]) * 32]), None),
+        ("holon-claim", dict(P["holon-claim"][1], evidence_refs=[[-16, bytes([6]) * 32], [-16, bytes([7]) * 32], [-16, bytes([8]) * 32]]), None),
+        ("holon-claim", dict(P["holon-claim"][1], readers=["sample.b", "sample.a"]), None),
+        ("holon-claim", dict(P["holon-claim"][1], readers=["sample.a", "sample.a"]), None),
+        ("holon-claim", dict(P["holon-claim"][1], among="together"), None),
+        ("holon-claim", _without(holon_set(), "among"), None),
+        ("holon-claim", _without(holon_set(), "order"), None),
+        ("holon-claim", holon_set(among="any"), None),
+        ("holon-claim", dict(P["holon-claim"][1], order=["sample.reader"]), None),
+        ("holon-claim", _without(P["holon-claim"][1], "reader"), None),
+        ("holon-claim", holon_set(reader="sample.a"), None),
+        ("holon-claim", holon_set(body={"bound": Tag(4, [-2, 5]), "bound_lo": Tag(4, [-3, 125]), "bound_hi": Tag(4, [-3, 126]), "exact": "q_sqrt2", "unit": "ratio", "basis": "price"}), None),
+        ("holon-claim", holon_set(body={"bound_lo": Tag(4, [-3, 125]), "bound_hi": Tag(4, [-3, 126]), "unit": "ratio", "basis": "price"}), None),
+        ("holon-claim", holon_set(body={"bound_lo": Tag(4, [-3, 125]), "exact": "q_sqrt2", "unit": "ratio", "basis": "price"}), None),
+        ("holon-claim", holon_set(body={"unit": "ratio", "basis": "price"}), None),
+        ("holon-claim", holon_staked(refs={"also": {"cites": [_ref(36), _ref(37)]}}), None),
+        ("holon-claim", holon_staked(refs={"also": {"ack": [_ref(36)]}}), None),
+        ("holon-claim", holon_staked(refs={"also": {"cites": [_ref(36)], "ack": [_ref(37)]}}), None),
+        ("trace-complete", dict(P["trace-complete"][1], manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "byte_len": 70000, "component_count": 12}), None),
+        ("trace-complete", _without(P["trace-complete"][1], "trace"), None),
+        ("trace-complete", dict(P["trace-complete"][1], refs={"also": {"cites": [_ref(24)]}}), None),
+        ("holon-stake", dict(P["holon-stake"][1], dimension="holon:claim:v1"), None),
+        ("holon-stake", dict(P["holon-stake"][1], dimension="holon:stake:v2"), None),
+        ("holon-stake", dict(P["holon-stake"][1], score=0), None),
+        ("holon-stake", dict(P["holon-stake"][1], score=500000), None),
+        ("holon-stake", dict(P["holon-stake"][1], refs={"head": _ref(9)}), None),
+        ("holon-stake", dict(P["holon-stake"][1], refs={"also": {"cites": [_ref(36)]}}), None),
+        ("holon-stake", dict(P["holon-stake"][1], refs={"further_prev": [_ref(26)]}), None),
+        ("holon-stake", dict(P["holon-stake"][1], cohort_scope="community"), None),
         ("holon-claim", dict(P["holon-claim"][1], score=0), None),
         ("holon-claim", dict(P["holon-claim"][1], score=500000), None),
         ("holon-claim", dict(P["holon-claim"][1], refs={"head": _ref(9)}), None),
         ("holon-claim", holon_follows(refs={"prev": _ref(25), "head": _ref(9)}), None),
-        ("holon-claim", dict(P["holon-claim"][1], refs={"also": {"cites": [_ref(9)]}}), None),
         ("holon-claim", dict(P["holon-claim"][1], refs={"target": _ref(25), "head": _ref(9)}), None),
         ("holon-claim", dict(P["holon-claim"][1], refs={"answers": _ref(25)}), None),
         ("holon-claim", dict(P["holon-claim"][1], refs={"further_prev": [_ref(26)]}), None),
         ("holon-claim", dict(P["holon-claim"][1], body=dict(P["holon-claim"][1]["body"], realised=Tag(4, [-1, 3]))), None),
         ("holon-claim", dict(P["holon-claim"][1], body=dict(P["holon-claim"][1]["body"], basis="realised")), None),
         ("holon-claim", dict(P["holon-claim"][1], holon="Sample.Holon"), None),
-        ("holon-claim", dict(P["holon-claim"][1], view="sample..view"), None),
-        ("holon-claim", dict(P["holon-claim"][1], consumer="engine/consumer"), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], dimension="mls:leaf_vouch:v2"), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], valid_until=P["leaf-vouch"][1]["valid_from"] + LEAF_VOUCH_MAX_MS + 1), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], valid_until=P["leaf-vouch"][1]["valid_from"]), None),
@@ -1428,6 +2065,41 @@ def family_payload_rule_checks():
         ("leaf-vouch", dict(P["leaf-vouch"][1], refs={"also": {"cites": [_ref(9)]}}), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], leaves=[Tag(60, bytes(32))] * 8), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], leaves=[Tag(60, bytes([i]) * 32) for i in range(2)]), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], dimension="mls:key_package:v2"), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"cites": sorted([_ref(33), _ref(34)], key=cde)}}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"cites": _ref(33)}}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"ack": [_ref(33)]}}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"head": _ref(33)}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"prev": _ref(33)}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"target": _ref(33), "also": {"cites": [_ref(33)]}}), None),
+        ("mls-key-package", _without(P["mls-key-package"][1], "community_id"), None),
+        ("mls-commit", dict(P["mls-commit"][1], dimension="mls:welcome:v1"), None),
+        ("mls-commit", _without(P["mls-commit"][1], "author"), None),
+        ("mls-commit", dict(P["mls-commit"][1], refs={"prev": _ref(33)}), None),
+        ("mls-commit", dict(P["mls-commit"][1], refs={"head": _ref(1), "further_prev": [_ref(36)]}), None),
+        ("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], answers=_ref(33))), None),
+        ("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], also={"ack": [_ref(34)]})), None),
+        ("mls-commit", dict(P["mls-commit"][1], evidence_refs=[[-16, bytes([8]) * 32]]), None),
+        ("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], also={"cites": [_ref(34)], "voice": [_ref(30), _ref(31)]})), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"voice": [_ref(30), _ref(31)]}}), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], refs={"also": {"cites": [_ref(35)], "voice": [_ref(30), _ref(31)]}}), None),
+        ("location-proof", dict(P["location-proof"][1], cell_resolution=5), None),
+        ("location-proof", dict(P["location-proof"][1], cell_id="872830828FFFFFF"), None),
+        ("location-proof", dict(P["location-proof"][1], dimension="location_proof:v2"), None),
+        ("location-proof", dict(P["location-proof"][1], valid_until=1763078400000), None),
+        ("location-proof", dict(P["location-proof"][1], refs={"also": {"cites": [_ref(44)]}}), None),
+        ("view-consent", dict(P["view-consent"][1], refs={"also": {"cites": sorted([_ref(44), _ref(45)], key=cde)}}), None),
+        ("view-consent", dict(P["view-consent"][1], refs={"target": _ref(44)}), None),
+        ("view-consent", dict(P["view-consent"][1], dimension="view_consent:reported"), None),
+        ("group-roster", dict(P["group-roster"][1], cohort_subkind_payload={"geographic_constraint": {"cell_id": "85283473fffffff", "cell_resolution": 7}}), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], dimension="mls:commit:v1"), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], refs={"head": _ref(1), "also": {"cites": [_ref(35)]}}), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], refs={"also": {"cites": sorted([_ref(35), _ref(36)], key=cde)}}), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], refs={"prev": _ref(35)}), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], message=bytes(1120 + 3373 + 64)), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], message=cde([bytes(1119), bytes(64)])), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], message=cde([bytes(1120), bytes(64), bytes(1)])), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], message=cde([bytes(1120), "ct"])), None),
         ("act-ack", dict(P["act-ack"][1], refs={"also": {"cites": [_ref(21)]}}), None),
         ("act-ack", dict(P["act-ack"][1], refs={"also": dict(P["act-ack"][1]["refs"]["also"], voice=sorted([_ref(30), _ref(31)], key=cde))}), None),
         ("act-ack", dict(P["act-ack"][1], refs={"also": {"voice": [_ref(30)]}}), None),
@@ -1437,6 +2109,12 @@ def family_payload_rule_checks():
         ("objection-vote", dict(P["objection-vote"][1], dismisses_objection_id="a-1"), None),
         ("objection-vote", dict(P["objection-vote"][1], dimension="objection:proposal:v1"), None),
         ("objection-vote", dict(P["objection-vote"][1], dimension="objection:dismissed:v1"), None),
+        ("mesh-config-row", dict(P["mesh-config-row"][1], mesh_config_key="antientropy.page_limit"), None),
+        ("mesh-config-row", dict(P["mesh-config-row"][1], refs={"also": {"stands_on": [_ref(15)]}}), None),
+        ("mesh-config-row", _without(P["mesh-config-row"][1], "valid_until"), None),
+        ("mesh-config-row", dict(P["mesh-config-row"][1], valid_until=P["mesh-config-row"][1]["asserted_at"] + MESH_CONFIG_EMERGENCY_MS + 1), None),
+        ("mesh-config-row", _without(P["mesh-config-row"][1], "author"), None),
+        ("mesh-config-row", dict(P["mesh-config-row"][1], form="durable"), None),
         ("window-step", dict(P["window-step"][1], refs={"target": _ref(27), "prev": _ref(28)}), None),
         ("window-step", dict(P["window-step"][1], refs={"target": _ref(27), "head": _ref(9)}), None),
         ("window-step", dict(P["window-step"][1], refs={"also": {"ack": [_ref(27)]}}), None),
@@ -1453,10 +2131,11 @@ def family_payload_rule_checks():
         ("window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "further_prev": [_ref(31)]}), None),
         ("grant-withdrawal", dict(P["grant-withdrawal"][1], refs={"target": _ref(15)}), None),
         ("grant-withdrawal", dict(P["grant-withdrawal"][1], refs={"head": _ref(9)}), None),
+        ("holon-claim", dict(P["holon-claim"][1], cohort_scope="community"), None),
     ]
     caught = 0
     for root, p, fam in breaks:
-        if family_payload_rule(root, p, fam) == PAYLOAD_INVALID:
+        if family_payload_rule(root, p, fam) == (TRACE_SHAPE if root == "trace-complete" else PAYLOAD_INVALID):
             caught += 1
         else:
             bad.append(f"deliberate break not caught: a {root} payload the prose refuses passed")
@@ -1468,7 +2147,8 @@ def family_payload_rule_checks():
     keeps, change = P["membership-keeps"][1], P["membership-change"][1]
     removal = dict(_without(change, "joined_at"), dimension="membership:removal:v1", removed_at=change["effective_at"])
     with_tips = lambda p, n: dict(p, refs=dict(p["refs"], trusted_through=tips(n)))
-    for what, root, p in (("keeps row", "membership-keeps", keeps), ("removal", "membership-change", removal)):
+    for what, root, p in (("keeps row", "membership-keeps", keeps), ("removal", "membership-change", removal),
+                          ("eviction", "occurrence-revocation", P["occurrence-revocation"][1])):
         if family_payload_rule(root, with_tips(p, TIPS_MAX)) is not None:
             bad.append(f"a {what} with {TIPS_MAX} tips breaks its prose rule")
         if family_payload_rule(root, with_tips(p, TIPS_MAX + 1)) != TIPS_TOO_MANY:
@@ -1479,8 +2159,8 @@ def family_payload_rule_checks():
         bad.append(f"a receipt of {ACK_MAX} acts breaks its prose rule")
     if family_payload_rule("act-ack", acks(ACK_MAX + 1)) != ACK_TOO_MANY:
         bad.append(f"deliberate break not caught: a receipt of {ACK_MAX + 1} acts was not refused {ACK_TOO_MANY}")
-    return (f"family payload rules: {len(P)} samples pass; {caught} breaks refused {PAYLOAD_INVALID}; "
-            f"{TIPS_MAX + 1} tips on a keeps row and on a removal refused {TIPS_TOO_MANY}, {TIPS_MAX} pass; "
+    return (f"family payload rules: {len(P)} samples pass; {caught} breaks refused {PAYLOAD_INVALID}, or {TRACE_SHAPE} on a trace; "
+            f"{TIPS_MAX + 1} tips on a keeps row, a removal and an eviction refused {TIPS_TOO_MANY}, {TIPS_MAX} pass; "
             f"a receipt of {ACK_MAX + 1} acts refused {ACK_TOO_MANY}, {ACK_MAX} pass; "
             f"a statement labelled with the retired family cosign:.state is refused {FAMILY_UNREGISTERED}"), bad
 
@@ -1500,18 +2180,23 @@ def family_cddl_checks(text, ftext):
         if r.returncode:
             return lines, [f"{os.path.relpath(FAMILY_CDDL, ROOT)} does not parse with the schema: {(r.stderr or r.stdout).strip()[:300]}"]
         lines.append(f"{os.path.relpath(FAMILY_CDDL, ROOT)} parses with the schema")
-        for root, what, ok, broken in family_payload_samples():
+        fam = list(family_payload_samples())
+        jobs = []
+        for root, what, ok, broken in fam:
             rp = os.path.join(d, root + ".cddl")
-            open(rp, "w", encoding="utf-8").write(f"sample-root = {root}\n" + both)
-            open(f, "wb").write(ok)
-            r = subprocess.run([tool, rp, "validate", f], capture_output=True, text=True)
-            if r.returncode:
-                bad.append(f"{what} sample does not validate: {(r.stderr or r.stdout).strip()[:300]}")
+            if not os.path.exists(rp):
+                open(rp, "w", encoding="utf-8").write(f"sample-root = {root}\n" + both)
+            jobs.append((rp, ok))
+            jobs += [(rp, blob) for _, blob in broken]
+        res = iter(validate_all(tool, jobs))
+        for root, what, ok, broken in fam:
+            rc, msg = next(res)
+            if rc:
+                bad.append(f"{what} sample does not validate: {msg}")
             else:
                 ok_n += 1
             for why, blob in broken:
-                open(f, "wb").write(blob)
-                if subprocess.run([tool, rp, "validate", f], capture_output=True).returncode == 0:
+                if next(res)[0] == 0:
                     bad.append(f"deliberate break not caught: {why} validated")
                 else:
                     ref_n += 1
@@ -1522,18 +2207,35 @@ def family_cddl_checks(text, ftext):
 # ---------------------------------------------------------------- the family payload schema, emitted from the table
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
-                  "build_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "leaf_vouch", "window_step")
+                  "build_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "trace", "leaf_vouch", "window_step", "mesh_config",
+                  "consent_replication", "consent", "config", "capacity_factor", "capacity_composite", "capacity_relay", "mls_key_package", "mls_commit", "mls_welcome",
+                  "reconsideration", "quarantine", "slashing", "content_class", "content_body", "location_proof", "view_consent")
 FAMILY_RULE_HEAD = {
     "group-roster": "group:roster: a counted row, with no author; sub is the group's identity reference.",
     "roster-member": "A member of a roster version: a closed map.",
     "membership-change": "membership:{stage}, the stages widening and removal: counted, with no author; sub is the member.",
     "membership-keeps": "membership:keeps (CC 3.1.3.2): counted over the roster head refs.head names, with no author; sub is the member whose content it keeps. It cites exactly one end of that member's seat and names 1 to 64 tips.",
+    "membership-resignation": "membership:resignation (CC 3.1.3.2, CC 3.3.4): authored by the leaving member alone, with no count; author and sub are the member. It names the roster head it acts from in refs.head, and is no head itself.",
+    "consent-replication": "consent:replication:{version} (CC 3.3.7): authored by the granting node, or by the owner on an owner's grant, which names its node in for_key_id; type scores; sub is the recipient peer, the one entry of subject_key_ids. At federation it cites the federation owner-binding of each of its two nodes.",
+    "replication-cohort": "An entry of an owner's cohort allow list (CC 3.3.7): a closed map; target is absent on self.",
+    "consent-leaf": "consent:{leaf} other than replication (CC 3.3.1): authored by the emitter the leaf's class names; type scores; sub is the subject. scope is on consent:state:granted and on no other leaf.",
+    "config-row": "config:{scope} (CC 3.1.9, CC 3.4.5): authored by the node or its live owner; type scores; sub is the node. The configuration value is the body.",
+    "capacity-factor": "capacity:{factor} (CC 3.1.8.1, CC 3.4.5): authored by the scorer, never the subject; type scores; sub is the subject, the one entry of subject_key_ids. score and confidence both or neither; neither is an indeterminate result, which carries consent_basis and the ten measures of the window. refs cites each grant consent_basis names, and no other row; window_from is before window_to.",
+    "consent-basis": "An entry of consent_basis (CC 2.1): paths a set of at least one; grant a row refs names under the also role cites.",
+    "capacity-composite": "capacity:composite (CC 3.1.8.1, CC 3.4.5): the members of capacity:{factor}, scored only; an indeterminate composite is refused.",
+    "capacity-relay-delivery": "capacity:relay_delivery (CC 3.1.4, CC 3.4.5): authored by the consumer that measured; sub is the relay. Keyed to the relay's own claim by advertiser_key_id, stream_id and epoch; scored only. The trace-window members are refused on it.",
     "occurrence-revocation": "identity:occurrence_revocation: authored by the revoker, or counted over a user self's roster at the head refs names.",
     "self-roster-refs": "The refs of a self-roster row (CC 3.3.6.4): the head it stands on, required; a closed map.",
-    "eviction-refs": "The refs of an eviction (CC 2.6.1.7, CC 3.3.6.4): the head, and the proof of its signers, both required; a closed map.",
+    "eviction-refs": "The refs of an eviction (CC 2.6.1.7, CC 3.3.6.4): the head, and the proof of its signers, both required; the evicted key's rows held good, at most 64 (CC 4.4.3.30); a closed map.",
+    "trace-complete": "trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head, and no refs where the agent has no owner. The members whose types the text does not state are not named here.",
+    "trace-manifest": "trace_manifest:v1 (CC 3.1.5): the oversize form of a trace, a payload schema and not a family.",
     "eviction-proof": "The proof an eviction carries (CC 2.6.1.7): the rows that resolve its voices; a closed map.",
     "entity-revocation": "revocation:{entity_type}:{reason}: authored by the revoker; sub is the revoked entity.",
-    "takedown-notice": "takedown_notice:{basis}: authored, or counted where an affiliation has one deciding seat (CC 4.4.3.12), with sub the claimant; or on a steward purge counted over the holders of the bundle in force, with no author and no claimant, sub the lineage's name and the bundle in refs.head.",
+    "takedown-notice": "takedown_notice:{basis}: authored, or counted where an affiliation has one deciding seat (CC 4.4.3.12), with sub the claimant; or on a steward purge counted over the holders of the bundle in force, with no author and no claimant, sub the lineage's name and the bundle in refs.head. Every other notice names the content row in refs.target, and is placed where that content is placed.",
+    "reconsideration-row": "reconsideration:{grounds} (CC 3.1.9.2, CC 4.5.5): authored by the filer, or on a ruling by a holder of the review duty; type scores. It names the action contested in refs.target; a ruling states its outcome and names the head of the review standing in refs.head. Placed as the action it contests.",
+    "quarantine-marker": "quarantine:{state} (CC 3.1.9.2): authored by a holder of the slash duty; type scores; sub is the subject the marker is scoped to. A release names the withhold it lifts in refs.target.",
+    "slashing-verdict": "slashing:{outcome} (CC 3.1.9.2): authored by a holder of the slash duty; type scores; sub is the subject of the verdict.",
+    "content-class-label": "content_class:{class} (CC 3.3.12): authored by the producer, or on reported by the member of the room who raises it; type scores. The row it labels stands under the also role cites; a reported row is placed at the room's scope.",
     "custody-ack": "custody:{kind}: the device's own report; author, iss and sub are the device.",
     "key-grant": "key_grant:{axis}: authored by the sealer; sub is the recipient.",
     "delivery-ack": "delivery_ack:{stream_id}: authored by the subscriber; author, iss and sub are the subscriber.",
@@ -1541,14 +2243,27 @@ FAMILY_RULE_HEAD = {
     "build-manifest-row": "provenance:build_manifest:{target} (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores; the manifest blob is unsigned and cited by its digest.",
     "build-descriptor": "The descriptor of a manifest blob (CC 3.1.2.1, CC 5.3.2.11): a closed map of exactly four members.",
     "trust-confers": "trust:confers (CC 3.1.2.1, CC 4.2.1): a delegates_to row counted over the holders of the bundle in force, with no author; sub is the key the grant names.",
-    "membership-reply": "membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): authored by the invitee, or on the reply to a grant by the owner of the key the grant names, at federation scope. It names the one row it answers in refs.answers, and no head and no target.",
+    "membership-reply": "membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): a reply answers one row, a membership proposal, a duty conferral or a root's grant, and is placed as the row it answers. On a reply to a proposal or a conferral, author and sub are the one replying. On a reply to a root's grant (trust:confers) the author is the owner of the key the grant names, the sub is the grantee, and the row is placed at federation. Which of the three it is, is read with the answered row held, never from the absence of group. It names the one row it answers in refs.answers, and no head and no target.",
     "grant-withdrawal": "The withdraws row that ends a grant (CC 4.2.1, CC 2.4.1.1): counted over the holders of the bundle in force, with no author.",
     "act-ack": "act:ack (CC 3.1.3, CC 2.7.5): a receipt, type scores; one voice's, or a body's count with no author. It names 1 to 256 acts under refs.also ack, and no head. In a private room a seated duty holder's receipt of a joiner's acceptance, under its room key, is its acknowledgement of that joiner's binding, and the widening cites it (CC 4.5.5).",
     "owner-binding": "ownership:{relation}:{target_kind}:{version} (CC 3.2): the owner-binding, a delegates_to row authored by the owner; sub is the key owned, whose own statement over the same payload is the first-binding cosign. Its placement is cohort_scope with the group member that scope asks; a key held for an organisation names its affiliation in on_behalf_of.",
-    "holon-claim": "holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration is an unsigned blob cited by its digest, which is among evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; no head.",
-    "holon-claim-body": "The body of a holon:claim that states a bound (CC 3.1.11); a claim of exact agreement carries no body.",
+    "holon-claim": "holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration and the cut statement are unsigned blobs cited by their digests, the first and the second of evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; and the one stake's row it follows, under the also role cites; no head.",
+    "holon-claim-body": "The body of a holon:claim that states a bound (CC 3.1.11): a bound, or an exact value's enclosure of bound_lo, bound_hi and exact, never both; a claim of exact agreement carries no body.",
+    "holon-stake": "holon:stake (CC 3.1.11): authored by the signer under its own name; one stake, type scores; sub is the stake's id as text. The stake statement is an unsigned blob cited by its digest, the first of evidence_refs, and the frozen stake file the second. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; no head.",
     "leaf-vouch": "mls:leaf_vouch (CC 5.1, CC 3.1.4): authored by the member whose leaf it is and signed under that member's device key; type scores; author, iss and sub are the member. It vouches for the device's MLS leaf key in each room it names, as blinded elements; a presentation discloses one. It names no row, but for a room key the head of its voice roster.",
+    "content-body-private": "The body of a content row in a private room (CC 3.1.3.2): the epoch and the minter sealed, the ciphertext minted blind.",
+    "chat-body-text": "A message's body in a public room (CC 3.1.3.2), the form text: its words minted blind.",
+    "chat-body-reaction": "A reaction's body in a public room (CC 3.1.3.2): the emoji minted blind.",
+    "chat-body-call": "A call's body in a public room (CC 3.1.3.2): nothing blind.",
+    "location-proof": "location_proof:{version} (CC 3.3.3, CC 4.5.9): authored by its subject alone, author and sub the subject; type scores. Its cell is 15 lower-case hex characters, at resolution 7 or coarser and equal to the one decoded from the cell. Its evidence is minted blind, and it names no row. Only its signer's withdrawal ends it.",
+    "view-consent": "view_consent:{class} (CC 4.5.13, CC 3.1.9.2): authored by the viewer, author and sub the viewer, and by nobody for another; type scores. It names the one item it answers under the also role cites, and is placed where the item is placed.",
+    "geographic-constraint": "A geographic community's constraint (CC 3.2): its H3 cell, at any resolution of 0 to 15, equal to the one decoded from the cell.",
+    "mls-key-package": "mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names, and a last-resort one carries RFC 9420's last_resort extension inside it. It names no row but the head of its signer's key roster under also.voice and, under also.cites, the one Commit its signer joined at; a cite of a row that is not an mls:commit closes nothing, and no reader refuses the row for it.",
+    "mls-state": "The MLS group a room's roster version states, and a Commit states (CC 5.1): its generation and suite, a closed map.",
+    "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends and each vouch withdrawal it follows under the also role cites.",
+    "mls-welcome": "mls:welcome (CC 5.1, CC 5.4.4): authored by the committer, whose row signature is the Welcome's sender authentication; type scores; sub is the one joiner. Placed at self with the joiner named. It names the one Commit it follows under the also role cites, and no head. Its message is the deterministic encoding of [enc, ct], enc exactly 1120 bytes.",
     "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.",
+    "mesh-config-row": "mesh_config:{key} (CC 4.2.1, CC 3.1.9.2): the emergency form is one holder's relief, authored and bounded by valid_until; the durable form is counted over a strict majority of the holders of the bundle in force, with no author. Type scores, with no score; it names the bundle in force under refs.head.",
     "objection-vote": "objection:{state}, the states assent and raised (CC 3.1.9.2, CC 3.3.6.4): authored by the voter; it names in refs.answers the one proposal it answers or act it objects to.",
     "identity-occurrence": "identity:occurrence (CC 3.3.6): authored by a live roster key of the identity; the occurrence key's own statement is the second voice. Its binding members (the X-Wing keys, the opt-out) are those of transport-destination-binding.",
     "encryption-pubkeys": "The content-KEM keys of an occurrence (CC 3.3.6.1): a closed map.",
@@ -1558,7 +2273,7 @@ FAMILY_RULE_HEAD = {
     "deferral-response": "deferral:response:{outcome} (CC 3.1.9.3, CC 4.3): the members this form names; the response's further members are the store's.",
     "admission-unit": "admission:unit (CC 2.7.11, CC 3.1.3): authored by one person, or counted over refs.head with no author; one person's row naming an effect admits only on that person's own host; sub is the unit's digest as canonical:sha256:{hex}.",
 }
-FAMILY_CLOSED = {"roster-member", "encryption-pubkeys", "self-roster-refs", "eviction-refs", "eviction-proof", "build-descriptor"}            # every other family rule keeps a member it does not name (CC 2.1.1)
+FAMILY_CLOSED = {"replication-cohort", "roster-member", "mls-state", "encryption-pubkeys", "self-roster-refs", "eviction-refs", "eviction-proof", "build-descriptor"}            # every other family rule keeps a member it does not name (CC 2.1.1)
 FAMILY_EXTRA = {"admission-unit": [
     "; The capabilities of CC 2.7.11: a closed set; the last five are effects.",
     'capability = "compute" / "read" / "net_send" / "submit" / "sign" / "store_write" / "actuate"'],
@@ -1588,7 +2303,8 @@ def family_cddl_text(rows):
     for rule, rs in rules.items():
         out += ["", "; " + FAMILY_RULE_HEAD.get(rule, rule), rule + " = {"]
         for r in rs:
-            entry = f'  {"" if r["required_when"] == "always" else "? "}{r["member"]}: {r["type"]},'
+            sep = " =>" if r["member"] == "redacted_claim_keys" else ":"   # a key named by its rule: simple(59)
+            entry = f'  {"" if r["required_when"] == "always" else "? "}{r["member"]}{sep} {r["type"]},'
             when = "" if r["required_when"] == "always" else f" ({r['required_when']})"
             out.append(f"{entry:<43} ; {r['note']}{when}")
         if rule not in FAMILY_CLOSED:
@@ -2389,6 +3105,28 @@ def reader_checks():
             f"Valid; {caught} broken bundles give their own answer"), bad
 
 
+CDDL_JOBS = max(1, int(os.environ.get("CC_CDDL_JOBS", "6")))      # validator processes at once, over both checks
+
+
+def validate_all(tool, jobs):
+    """Run `cddl <schema> validate <sample>` for each (schema path, sample bytes), CDDL_JOBS at a time.
+    Returns one (returncode, message) for each job, in the order given. Each sample has its own file."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def one(job):
+        schema, blob = job
+        fd, f = tempfile.mkstemp(suffix=".cbor", dir=os.path.dirname(schema))
+        with os.fdopen(fd, "wb") as h:
+            h.write(blob)
+        try:
+            r = subprocess.run([tool, schema, "validate", f], capture_output=True, text=True)
+        finally:
+            os.unlink(f)
+        return r.returncode, (r.stderr or r.stdout).strip()[:300]
+    with ThreadPoolExecutor(CDDL_JOBS) as ex:
+        return list(ex.map(one, jobs))
+
+
 def cddl_checks(text, later=True):
     """(lines, problems): parse the CDDL and validate the samples, with the `cddl` gem when present."""
     tool = find_tool("cddl")
@@ -2404,19 +3142,18 @@ def cddl_checks(text, later=True):
             return lines, [f"manifests/signed_object_v2.cddl does not parse: {(r.stderr or r.stdout).strip()[:300]}"]
         lines.append("manifests/signed_object_v2.cddl parses")
         n = 0
-        for name, blob in sample_statement():
-            f = os.path.join(d, name + ".cbor")
-            open(f, "wb").write(blob)
-            r = subprocess.run([tool, src, "validate", f], capture_output=True, text=True)
-            if r.returncode:
-                bad.append(f"schema sample {name} does not validate: {(r.stderr or r.stdout).strip()[:300]}")
+        good_s, broken_s = list(sample_statement()), list(broken_samples())
+        res = iter(validate_all(tool, [(src, blob) for _, blob in good_s] + [(src, blob) for _, blob in broken_s]))
+        for name, blob in good_s:
+            rc, msg = next(res)
+            if rc:
+                bad.append(f"schema sample {name} does not validate: {msg}")
             n += 1
         f = os.path.join(d, "broken.cbor")
         # deliberate breaks: each sample below differs from a valid one in one way the text refuses
         refused = 0
-        for why, blob in broken_samples():
-            open(f, "wb").write(blob)
-            if subprocess.run([tool, src, "validate", f], capture_output=True).returncode == 0:
+        for why, blob in broken_s:
+            if next(res)[0] == 0:
                 bad.append(f"deliberate break not caught: {why} validated")
             else:
                 refused += 1
@@ -2427,14 +3164,13 @@ def cddl_checks(text, later=True):
         groot = os.path.join(d, "genesis.cddl")
         open(groot, "w", encoding="utf-8").write("genesis-root = ceg-genesis-bundle\n" + text)
         good, broken = genesis_samples()
-        open(f, "wb").write(good)
-        r = subprocess.run([tool, groot, "validate", f], capture_output=True, text=True)
-        if r.returncode:
-            bad.append(f"genesis bundle sample does not validate: {(r.stderr or r.stdout).strip()[:300]}")
+        res = iter(validate_all(tool, [(groot, good)] + [(groot, blob) for _, blob in broken]))
+        rc, msg = next(res)
+        if rc:
+            bad.append(f"genesis bundle sample does not validate: {msg}")
         grefused = 0
         for why, blob in broken:
-            open(f, "wb").write(blob)
-            if subprocess.run([tool, groot, "validate", f], capture_output=True).returncode == 0:
+            if next(res)[0] == 0:
                 bad.append(f"deliberate break not caught: {why} validated")
             else:
                 grefused += 1
@@ -2448,15 +3184,15 @@ def cddl_checks(text, later=True):
                                          ("accord-lifecycle", acc["accord-lifecycle"], "accord lifecycle payload"),
                                          ("transport-destination-binding", binding_samples(), "transport destination binding")):
             rp = os.path.join(d, root + ".cddl")
-            open(rp, "w", encoding="utf-8").write(f"sample-root = {root}\n" + text)
-            open(f, "wb").write(ok)
-            r = subprocess.run([tool, rp, "validate", f], capture_output=True, text=True)
-            if r.returncode:
-                bad.append(f"{what} sample does not validate: {(r.stderr or r.stdout).strip()[:300]}")
+            if not os.path.exists(rp):
+                open(rp, "w", encoding="utf-8").write(f"sample-root = {root}\n" + text)
+            res = iter(validate_all(tool, [(rp, ok)] + [(rp, blob) for _, blob in broken]))
+            rc, msg = next(res)
+            if rc:
+                bad.append(f"{what} sample does not validate: {msg}")
             n_ref = 0
             for why, blob in broken:
-                open(f, "wb").write(blob)
-                if subprocess.run([tool, rp, "validate", f], capture_output=True).returncode == 0:
+                if next(res)[0] == 0:
                     bad.append(f"deliberate break not caught: {why} validated")
                 else:
                     n_ref += 1
@@ -2579,7 +3315,7 @@ def main(argv):
     if family_cddl_text([r for r in rows if r is not first]) == ftext:
         bad.append("deliberate break not caught: a family row dropped leaves the emitted family schema unchanged")
     from concurrent.futures import ThreadPoolExecutor
-    with ThreadPoolExecutor(2) as ex:        # the schema's samples and the families', side by side: two cddl processes at most
+    with ThreadPoolExecutor(2) as ex:        # the schema's samples and the families', side by side; each runs CDDL_JOBS validators
         cfut, ffut = ex.submit(cddl_checks, text), ex.submit(family_cddl_checks, text, ftext)
         (lines, cbad), (flines, fbad2) = cfut.result(), ffut.result()
     bad += cbad

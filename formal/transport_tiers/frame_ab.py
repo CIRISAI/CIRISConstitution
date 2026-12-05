@@ -36,7 +36,10 @@ AEAD_TAG_B = 16             # the frame's own seal tag
 LINK_SEAL_B = 25            # the E1 transit seal around the frame, on the wire and outside the constant
 PACKET_HEADER_B = 107       # the transport packet's header and token around each frame (edge's measurement, 2026-11-08)
 PROOF_B = 83                # the proof the receiver returns per packet
-ROWS = {"local-tier row": 500, "federation row (hybrid-signed)": 4_000, "onion packet": 15_296, "largest shaped row": 65_536}
+SMALL_FILE_B = 16_384      # shaped_file_max_bytes: a file of at most this whole size is carried in its row (CC 3.1.3.4)
+ROWS = {"local-tier row": 500, "federation row (hybrid-signed)": 4_000, "onion packet": 15_296,
+        "small file in its row (16,384 B + a federation row)": SMALL_FILE_B + 4_000, "largest shaped row": 65_536}
+SEAT = (33_000, 600)        # the `seat` class, offered only between two serve seats and outside the eight
 HANDSHAKE_STEPS = (2, 4, 7)
 TARGET_S = 30.0             # Eric's first-contact target
 UNSHAPED_BASE_S = 17.5      # request-seen with no shaping on the path, midpoint of the 15 to 20 s edge measured
@@ -179,13 +182,30 @@ def check():
             errs.append(f"{cls}: the gap at 1,400 B is {g:.2f} s, the text says {stated[cls]} s")
     if math.ceil(ROWS["onion packet"] / payload(fb)) != 12:
         errs.append("an onion packet does not span twelve 1,400 B frames")
+    # CC 5.4.3, why 16 KiB: a file of 16,384 bytes in its row fills 15 shaped frames; on an unloaded link the mean
+    # is 0.6 / 3 / 7.5 / 15 / 60 s and the 95th percentile 0.93 / 4.4 / 10.9 / 21.9 / 87.6 s (seat, server, home,
+    # phone-wifi, phone-cellular): k frames at the class's frame rate, an Erlang-k
+    k = math.ceil(ROWS["small file in its row (16,384 B + a federation row)"] / payload(fb))
+    if k != 15:
+        errs.append(f"a 16,384 B file in its row spans {k} frames at 1,400 B, the text says 15")
+    stated16 = {"seat": ("0.6", "0.93"), "server": ("3", "4.4"), "home": ("7.5", "10.9"), "phone-wifi": ("15", "21.9"),
+                "phone-cellular": ("60", "87.6")}     # as the text writes them; each is read to one unit in its last place
+    same = lambda x, t: abs(x - float(t)) <= 10 ** -(len(t.split(".")[1]) if "." in t else 0)
+    # (the cellular 95th percentile is 87.55 s, 87.5 at one decimal: the text's 87.6 is one unit high)
+    for cls, (rate, _) in [("seat", SEAT)] + list(CLASSES.items()):
+        l = lam(rate, fb)
+        mean, p95 = k / l, erlang_quantile(k, l, 0.95)
+        m_t, p_t = stated16[cls]
+        if not (same(mean, m_t) and same(p95, p_t)):
+            errs.append(f"{cls}: a 16 KiB file in its row takes {mean:.2f} s mean, {p95:.2f} s p95; the text says {m_t} s, {p_t} s")
     if errs:
         print("frame A/B: FAIL"); [print("  " + e) for e in errs]
         return 1
     print("frame A/B: λ scales as the frame ratio; real bytes per window within 3% between arms; wire bytes about a tenth over the budget at 1,400 B; "
           "seven shaped waits at 1,400 B fit the contact target at p95 on server, home and phone-wifi and "
           "at the MDU on none but server below one in twenty; gaps 0.2 / 0.5 / 1.0 / 4.0 s as the text states; "
-          "an onion packet spans twelve frames")
+          "an onion packet spans twelve frames; a 16 KiB file in its row spans fifteen, at the means and 95th "
+          "percentiles CC 5.4.3 states")
     return 0
 
 

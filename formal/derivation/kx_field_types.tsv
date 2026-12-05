@@ -5,6 +5,7 @@
 # is_signer: yes for a member that holds the row's own signer; self for a member every row grouped by which is one self's
 # (its occurrences). An ordering within one value of such a member ranks one voice's own rows.
 member	type	note	is_signer
+cut	digest	the digest of a cut statement; read by equality only
 C	value
 I_inc	value
 I_int	value
@@ -72,12 +73,16 @@ members	set	a roster's member keys
 moderation_track_record	value	a count
 names	set	the digests a row names
 object	key	the key of the object (a group, a person)
+of	value	identifier; read by equality only
 owner	key	a key id (the digest of a key: ordering by it is ordering by a digest)
 period	value
 person	key	a person (fedID)
 present	value
+proposal	value	the id of the moderation action a ballot answers; read by equality only
 proposal_id	value	identifier; read by equality only
 quorum_weight	value	a count of cosigners
+read	value	identifier; read by equality only
+reader	value	identifier; read by equality only
 recovery_commitments	set	commitments to recovery keys
 references_attestation_id	digest	the digest of the row referenced
 relay_countersignature	digest	signature bytes
@@ -97,6 +102,7 @@ session_id	value	identifier; read by equality only
 share_index	value
 signed_at	signed_instant	an instant its signer states
 signer	key	a key id (the digest of a key: ordering by it is ordering by a digest)	yes
+stake	value	identifier; read by equality only
 stalled	value
 state	value
 stream_id	value	identifier; read by equality only

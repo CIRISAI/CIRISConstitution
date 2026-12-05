@@ -14,6 +14,9 @@ A mesh is what three people make when they perform the genesis ceremony. It is *
 ### The bundle
 The bundle is the one thing the ceremony produces: the charter, the three holders' key records, the first canonical's key and signed route, the consensus rule, and the holders' authorizations over all of it. It is pinned by its fingerprint, which is published with the release and baked into every conformant build. Names inside it are names, not anchors; the fingerprint is the anchor. A bundle is re-minted by a fresh ceremony (every holder signs) or amended by a majority with the members carried byte for byte and a higher version; two verifying bundles at the same version with different fingerprints are equivocation and fail closed. *Proved by `trust_root` (the standing a node reaches from it) and `accord_roster` (the majority arithmetic).*
 
+### A suite
+A suite is the algorithm a signature, a key exchange or a digest is made under. The charter of the bundle names the suites **in force**; a later bundle may **add** one, once the software that verifies it has shipped, and may **retire** one, once every holder sits under a suite that stays. A row under a suite not in force is never held: the reader says it is behind, and pulls the row again after it upgrades. When a suite is broken, a key keeps its standing only by a rotation it committed to, or registered with enough serve-seat receipts before the break; anyone else is seated again by their roster or the accord. Proved by [`suite_churn`](suite_churn/RULE.md).
+
 ### A holder
 A holder is a person seated in the bundle, holding their own key on their own hardware. A holder is **honest**, or has been **censored**, **lost** or **coerced**; the design never knows which, so it is built so that any one of those cannot move the root alone. A lost holder is replaced by a majority of the others re-minting. *Proved by `accord_roster` (a strict majority is needed to seize, for any roster size) and `accord_halt`.*
 
@@ -116,6 +119,9 @@ When an agent cannot decide it defers: the deferral is **pending** and the agent
 ### Retirement
 Retiring an agent runs one way through seven rows: **decided**, **frozen**, **secrets_destroyed**, **handed_over**, **notified**, **custodian_minted**, **retired**. It can be cancelled only before frozen; the seal is opened by one row; custody passes only to the named custodian; a walk-away keeps the record; a refusal stands. *Proved by `retirement`.*
 
+### A record of benefit
+An agent's trace says whom it served, blinded: **other**, **owner** or **none**, a reference under a secret the agent holds, and whether benefit was **exchanged**, which only a passing conscience pass releases. The people count of a window is the number of distinct references among the traces with benefit exchanged; it is credited to the owner bound at each trace's instant and stays there through a handover. It is **evidence only**: nothing gates on it, nothing transfers, and speaking and halting stay enabled whatever it says. *Proved by `benefit_capacity`: the count is of persons, never of exchanges or deliveries; no clock, handover or model change moves it; an observer cannot tell two served persons apart; and the giver's own account is shown to be uncheckable, which is why the record decides nothing.*
+
 ### A goal
 A community's goal tree is **staged** by the canonical as stamped, unsigned rows, **proposed** when a founder scrubs it, and **declared** when the founder quorum cosigns it under the community's protocol. Its declarer may **supersede**, **withdraw** or **recant** it. An approach, a method at a substrate rung, and a progress measure are each **declared** under it. *Proved by `mesh_life` (goal family): staged, proposed, declared, withdrawn; approach, method and measure in that order.*
 
@@ -168,7 +174,7 @@ The things people do on a social network, each mapped to the story and the rule 
 | add a contact, be added, accept, ignore, block | the contact: request, acceptance, private ignore, private block | step 4; CC 5.4.6; `contact`, `mesh_life` |
 | message someone | a pair room between contacts, sealed end to end, direct after consent | step 4, step 5; CC 5.4.6 |
 | join a group, be invited, leave, be removed | the membership ceremony: proposal, acceptance, decline, resignation, removal by the others | step 5; CC 3.1.3.2; `membership` |
-| follow a public page or channel | a public community: founded by anyone, open admission, discoverable by its listing row, plaintext at the Commons tier | step 5; CC 3.1.3.2 (public rooms) |
+| follow a public page or channel | a public community: founded by anyone, invitation-only, readable by anyone, discoverable by its listing row, plaintext at the Commons tier | step 5; CC 3.1.3.2 (public rooms) |
 | post, reply, react, thread | rows in a room; a reply is a row that names the row it answers; a reaction is a score on a row | step 6; CC 3.1.9, 2.1 |
 | turn replies off, run a channel, an event channel, a moderated chat | a room whose record names who may publish; the others read; the moderator grants and withdraws the right; a reply elsewhere never enters it | step 5; CC 3.1.3.2 |
 | share media, go live | blobs inline or chunked; streams and calls under the A/V seal | step 6; CC 8.11.5, 5.3.3 |

@@ -9,7 +9,6 @@ accord:invoke:drill:{drill_id}	subject_rule	accord_named	{"attested_party": ["Ta
 accord:invoke:notify:{notify_id}	subject_rule	accord_named	{"attested_party": ["Targeted only (AV-84, cohort_standing_core)", "PROSE: envelope accord_root named (= attested for accord:lifecycle:v1)"], "cardinality": "any", "for_key_id": "none", "in_audience": "no", "kind": "any", "must_be_registered": "attested yes, subjects no"}
 accord:lifecycle	subject_rule	accord_named	{"attested_party": ["Targeted only (AV-84, cohort_standing_core)", "PROSE: envelope accord_root named (= attested for accord:lifecycle:v1)"], "cardinality": "any", "for_key_id": "none", "in_audience": "no", "kind": "any", "must_be_registered": "attested yes, subjects no"}
 accord:lifecycle:{kind}	subject_rule	accord_named	{"attested_party": ["Targeted only (AV-84, cohort_standing_core)", "PROSE: envelope accord_root named (= attested for accord:lifecycle:v1)"], "cardinality": "any", "for_key_id": "none", "in_audience": "no", "kind": "any", "must_be_registered": "attested yes, subjects no"}
-act:ack	placement	unbuilt	null
 act:ack	subject_rule	unbuilt	null
 act:ack	cosign_rule	unbuilt	null
 act:ack	freshness	unbuilt	null
@@ -18,7 +17,6 @@ act:ack	replication	unbuilt	null
 act:ack	projection	unbuilt	null
 act:ack	erasure_route	unbuilt	null
 act:ack	governance	unbuilt	null
-admission:unit	placement	unbuilt	null
 admission:unit	subject_rule	unbuilt	null
 admission:unit	cosign_rule	unbuilt	null
 admission:unit	freshness	unbuilt	null
@@ -28,13 +26,22 @@ admission:unit	projection	unbuilt	null
 admission:unit	erasure_route	unbuilt	null
 admission:unit	governance	unbuilt	null
 age_assurance:{level}:{band}:{version}	subject_rule	verdict_not_yours	{"attested_party": ["Targeted only (AV-84, cohort_standing_core)", "not_subject (attester != attested)"], "cardinality": "any", "for_key_id": "none", "in_audience": "no", "kind": "any", "must_be_registered": "attested yes, subjects no"}
-archive_release:{basis}	placement	unbuilt	"none (held shut: never stored)"
+age_self_declared:band:{band}:{version}	placement	age_band_self	"self_collective"
 archive_release:{basis}	subject_rule	unbuilt	"none (held shut)"
 archive_release:{basis}	lifecycle	unbuilt	"none (held shut)"
 archive_release:{basis}	replication	unbuilt	"none (held shut)"
 archive_release:{basis}	projection	unbuilt	"none (never stored)"
 archive_release:{basis}	erasure_route	unbuilt	"none (never stored)"
 attestation:registry_consensus	placement	registry_consensus_public	"commons"
+ballot:moderation_action	placement	unbuilt	"targeted_room"
+ballot:moderation_action	subject_rule	unbuilt	null
+ballot:moderation_action	cosign_rule	unbuilt	null
+ballot:moderation_action	freshness	unbuilt	null
+ballot:moderation_action	lifecycle	unbuilt	null
+ballot:moderation_action	replication	unbuilt	null
+ballot:moderation_action	projection	unbuilt	null
+ballot:moderation_action	erasure_route	unbuilt	null
+ballot:moderation_action	governance	unbuilt	null
 ballot:moderator	placement	unbuilt	"targeted_room"
 ballot:moderator	subject_rule	unbuilt	null
 ballot:moderator	freshness	unbuilt	null
@@ -74,7 +81,7 @@ census:partial:{class}	placement	census_published	"commons"
 census:share:{class}	placement	census_addressed	"addressed"
 census:share:{class}	subject_rule	census_addressed	"CC for_key_id = serve_seat; not enforced"
 collection:{kind}	cosign_rule	quorum	"CC group_consensus_protocol for amendments; not built"
-community:listing	placement	listing_public	"commons (public_room.rs:229, listing_not_federation)"
+community:listing	placement	listing_public	"commons"
 community:listing	subject_rule	listing_one_row	{"kind": "names exactly one community", "must_be_registered": "the community record held"}
 community:listing	lifecycle	listing_one_row	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": ["no", "one live row per community (read fold live_listing)"], "supersedes": "same_attester", "withdraws_by": "{attester, subject}"}
 community:listing	replication	listing_public	{"audience": "everyone", "held": "settle_on_key", "non_recipient": null, "tier": "federation"}
@@ -88,7 +95,7 @@ consent:replication:{version}	projection	derived_no_rebuild	{"rebuild": "none", 
 consent:state:{stance}	subject_rule	consent_addressed	{"for_key_id": ["recipient (the node)", "scope tokens parsed"]}
 consent:state:{stance}	freshness	standing_at_signing	{"W": "W on the owner's standing", "judged_at": "signed_instant_with_W"}
 content_class:{class}	lifecycle	read_note	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": ["no", "withdrawal clears only its emitter's flag (read)"], "supersedes": "same_attester", "withdraws_by": "{attester, subject}"}
-contribution:{subject_kind}	placement	unbuilt	null
+contribution:{subject_kind}	placement	unbuilt	"commons"
 contribution:{subject_kind}	subject_rule	unbuilt	null
 contribution:{subject_kind}	freshness	unbuilt	null
 contribution:{subject_kind}	lifecycle	unbuilt	null
@@ -97,7 +104,7 @@ contribution:{subject_kind}	projection	unbuilt	null
 contribution:{subject_kind}	erasure_route	unbuilt	null
 contribution:{subject_kind}	governance	unbuilt	null
 credits:{domain}:{language}:{subject}	projection	typed_view	{"rebuild": "byte_equal", "table": "credits_ledger"}
-custody:{kind}	placement	custody_scope	"the blob's held claim scope (holding_claim::check_holding_claim_scope)"
+custody:{kind}	placement	custody_scope	["self_collective", "targeted_family", "targeted_room", "commons"]
 custody:{kind}	subject_rule	custody_own_report	{"for_key_id": "none", "kind": ["the device", "attested == attester", "evidence_refs exactly 1 blob digest"]}
 custody:{kind}	lifecycle	custody_own_withdrawal	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}
 deferral:request	placement	deferral_in_cell	["self_collective", "targeted_family", "targeted_room"]
@@ -117,12 +124,12 @@ detection:{detector}	lifecycle	adverse	{"expires": "expires_at honoured", "retra
 detection:{detector}	projection	typed_view	{"rebuild": "byte_equal", "table": "detection_events"}
 detection:{detector}	erasure_route	signer_erases_adverse	["dsar (producer withdraws + tombstone)", "purge"]
 device:label	placement	device_name	"self_collective"
-duty:{kind}	placement	duty_scope	"never wider than the referenced permission's projection"
+duty:{kind}	placement	duty_scope	["self_collective", "targeted_family", "targeted_room", "commons"]
 evidence:{suite}:{kind}:{cell}:{prefix}	placement	evidence_public	"commons"
 expertise:{domain}:{language}	projection	typed_view	{"rebuild": "byte_equal", "table": "expertise_ledger"}
 goal:{scale}	lifecycle	read_note	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": ["no", "amendment = declarer's supersedes with whole body"], "supersedes": "same_attester", "withdraws_by": "{attester, subject}"}
 goal:{scale}	projection	typed_view	{"rebuild": "byte_equal", "table": "goals"}
-group:roster	placement	roster_in_group	["targeted_family", "targeted_room (cohort_scope family|community + group_kind)"]
+group:roster	placement	roster_in_group	["targeted_family", "targeted_room"]
 group:roster	cosign_rule	quorum	"group_consensus_protocol (count_distinct_roster_scrubs over base + additional_scrubs[])"
 group:roster	lifecycle	quorum	{"expires": "expires_at honoured", "retraction_class": "cosigned", "rotation_on_removal": "yes", "supersedes": "typed record supersede only", "withdraws_by": "{cosigned}"}
 group:roster	replication	group_plane	{"audience": "may_receive_group_plane", "held": "settle_on_key", "non_recipient": null, "tier": "federation"}
@@ -130,7 +137,6 @@ group:roster	projection	typed_view	{"rebuild": "byte_equal", "table": ["federati
 hard_case:{kind}	lifecycle	adverse; accountability	{"expires": "expires_at honoured", "retraction_class": "duty_record", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}
 hard_case:{kind}	projection	typed_view	{"rebuild": "byte_equal", "table": "hard_case_events"}
 hard_case:{kind}	erasure_route	accountability	"none (accountability record, unpurgeable: migration.rs:606)"
-holon:claim	placement	unbuilt	"commons"
 holon:claim	subject_rule	unbuilt	null
 holon:claim	freshness	unbuilt	null
 holon:claim	lifecycle	unbuilt	null
@@ -138,36 +144,42 @@ holon:claim	replication	unbuilt	null
 holon:claim	projection	unbuilt	null
 holon:claim	erasure_route	unbuilt	null
 holon:claim	governance	unbuilt	null
+holon:stake	subject_rule	unbuilt	null
+holon:stake	freshness	unbuilt	null
+holon:stake	lifecycle	unbuilt	null
+holon:stake	replication	unbuilt	null
+holon:stake	projection	unbuilt	null
+holon:stake	erasure_route	unbuilt	null
+holon:stake	governance	unbuilt	null
 identity:canonical_binding:{canonical_hash}	subject_rule	outside_name	"subject: the canonical hash in the dimension (read: issuer's own rows)"
-identity:occurrence	placement	key	"minted by the key plane"
+identity:occurrence	placement	key	["self_collective", "targeted_family", "targeted_room", "addressed", "commons"]
 identity:occurrence	cosign_rule	quorum	"self-roster two_path over policy rows self_roster_add/evict (no vocabulary value)"
 identity:occurrence	replication	key	{"audience": "key-plane reach", "held": "settle_on_key", "non_recipient": null, "tier": "federation"}
 identity:occurrence	projection	key; typed_view	{"rebuild": "byte_equal", "table": "federation_identity_occurrences"}
 identity:occurrence	erasure_route	key	"purge (row only; the key/occurrence stays held, projection SET NULL)"
 identity:occurrence	governance	own_devices_policy	"policy_row: self_roster_add, self_roster_evict (governance_policy.rs:407)"
-identity:occurrence_revocation	placement	key	"commons (cohort_scope federation, minted)"
+identity:occurrence_revocation	placement	key	["self_collective", "targeted_family", "targeted_room", "addressed", "commons"]
 identity:occurrence_revocation	cosign_rule	quorum	"roster cosignatures in additional_scrubs"
 identity:occurrence_revocation	lifecycle	revocation_stands	{"expires": "expires_at honoured", "retraction_class": "none", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{}"}
 identity:occurrence_revocation	replication	key	{"audience": "key-plane reach", "held": "settle_on_key", "non_recipient": null, "tier": "federation"}
 identity:occurrence_revocation	projection	legacy_revocation_local	{"rebuild": "none", "table": "legacy framed projection"}
 identity_amendment	subject_rule	identity_change_applied	"attested = the agent; amendment_digest hex64"
-key:record	placement	key	"minted by the key plane"
+key:record	placement	key	["commons", "targeted_family", "targeted_room"]
 key:record	subject_rule	key_by_possession	{"kind": ["key", "attested == attester == the key", "key_id fingerprint checked"]}
 key:record	replication	key	{"audience": "key-plane reach", "held": "settle_on_key", "non_recipient": null, "tier": "federation"}
 key:record	projection	key; typed_view	{"rebuild": "byte_equal", "table": "federation_keys"}
 key:record	erasure_route	key	"purge (row only; the key/occurrence stays held, projection SET NULL)"
-key:revocation	placement	key	"minted by the key plane"
+key:revocation	placement	key	["commons", "targeted_family", "targeted_room"]
 key:revocation	lifecycle	revocation_stands	{"expires": "expires_at honoured", "retraction_class": "none", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{}"}
 key:revocation	replication	key	{"audience": "key-plane reach", "held": "settle_on_key", "non_recipient": null, "tier": "federation"}
 key:revocation	projection	key; typed_view	{"rebuild": "byte_equal", "table": "federation_revocations"}
 key:revocation	erasure_route	accountability	"none (accountability record, unpurgeable: migration.rs:606)"
-key_grant:{axis}	placement	key_wrap	"the content's scope (attested = recipient, AV-84 exception)"
+key_grant:{axis}	placement	key_wrap	["self_collective", "targeted_family", "targeted_room"]
 key_grant:{axis}	subject_rule	key_wrap	{"for_key_id": "none", "kind": ["attested = recipient occurrence (AV-84 exception)", "cardinality 0"]}
 key_grant:{axis}	freshness	standing_at_signing	{"W": "W: past W the sealer must also stand at receipt (asserted_at_stale)", "judged_at": "signed_instant_with_W"}
 key_grant:{axis}	lifecycle	shared_stays_shared	{"expires": "expires_at honoured", "retraction_class": "none", "rotation_on_removal": "yes", "supersedes": "same_attester", "withdraws_by": "{}"}
 key_grant:{axis}	replication	wrap_reaches_recipient	{"audience": "addressee", "held": "refuse", "non_recipient": null, "tier": "federation"}
 key_grant:{axis}	projection	derived_no_rebuild	{"rebuild": "none", "table": "federation_key_grant_pending"}
-lawful_order:release	placement	unbuilt	"none (held shut: never stored)"
 lawful_order:release	subject_rule	unbuilt	"none (held shut)"
 lawful_order:release	lifecycle	unbuilt	"none (held shut)"
 lawful_order:release	replication	unbuilt	"none (held shut)"
@@ -177,16 +189,14 @@ ledger:checkpoint:{unit}:{version}	subject_rule	one_ledger	{"attested_party": ["
 ledger:head:{unit}:{version}	subject_rule	one_ledger	{"attested_party": ["Targeted only (AV-84, cohort_standing_core)", "PROSE: ledger_id == derive_ledger_id(attested, unit, standard_version)"], "cardinality": "any", "for_key_id": "none", "in_audience": "no", "kind": "any", "must_be_registered": "attested yes, subjects no"}
 ledger:promotion:{version}	subject_rule	one_ledger	{"attested_party": ["Targeted only (AV-84, cohort_standing_core)", "PROSE: ledger_id == derive_ledger_id(attested, unit, standard_version)"], "cardinality": "any", "for_key_id": "none", "in_audience": "no", "kind": "any", "must_be_registered": "attested yes, subjects no"}
 licensure:{authority_id}	lifecycle	adverse	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}
-location_proof:{version}	placement	unbuilt	null
+location_proof:{version}	placement	unbuilt	["commons", "targeted_room"]
 location_proof:{version}	subject_rule	unbuilt	null
-location_proof:{version}	cosign_rule	unbuilt	null
-location_proof:{version}	freshness	unbuilt	null
-location_proof:{version}	lifecycle	unbuilt	null
+location_proof:{version}	lifecycle	unbuilt	{"expires": "valid_until honoured", "retraction_class": "peer", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}
 location_proof:{version}	replication	unbuilt	null
 location_proof:{version}	projection	unbuilt	null
-location_proof:{version}	erasure_route	unbuilt	null
+location_proof:{version}	erasure_route	unbuilt	["dsar (the subject's request)", "purge"]
 location_proof:{version}	governance	unbuilt	null
-membership:{stage}	placement	two_consents	["targeted_family", "targeted_room (at the group)"]
+membership:{stage}	placement	two_consents	["targeted_family", "targeted_room"]
 membership:{stage}	subject_rule	two_consents	{"proposal": "cardinality exactly 1 invitee (0 for a standing offer in an open public room), expires_at <= 30 d", "reply": "attested = invitee"}
 membership:{stage}	cosign_rule	quorum	{"proposal/reply/resignation": "none", "widening/removal": "group_consensus_protocol"}
 membership:{stage}	lifecycle	quorum	{"expires": "expires_at honoured", "retraction_class": "cosigned", "rotation_on_removal": "yes", "supersedes": "typed record supersede only", "withdraws_by": "{cosigned}"}
@@ -194,7 +204,23 @@ membership:{stage}	replication	group_plane	{"audience": "may_receive_group_plane
 membership:{stage}	projection	typed_view	{"rebuild": "byte_equal", "table": "federation_{family,community}_membership_{widenings,revocations}"}
 membership:{stage}	governance	room_door_policy	"none (community_invite / community_remove rows vendored, not read)"
 mesh_config:{key}	lifecycle	read_note	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": ["no", "read-time clamp (fold_mesh_config)"], "supersedes": "same_attester", "withdraws_by": "{attester, subject}"}
-mls:leaf_vouch	placement	unbuilt	["self_collective", "targeted_room"]
+mls:commit	placement	unbuilt	["targeted_family", "targeted_room"]
+mls:commit	subject_rule	unbuilt	null
+mls:commit	freshness	unbuilt	null
+mls:commit	lifecycle	unbuilt	null
+mls:commit	replication	unbuilt	null
+mls:commit	projection	unbuilt	null
+mls:commit	erasure_route	unbuilt	null
+mls:commit	governance	unbuilt	null
+mls:key_package	placement	unbuilt	["targeted_family", "targeted_room"]
+mls:key_package	subject_rule	unbuilt	null
+mls:key_package	freshness	unbuilt	null
+mls:key_package	lifecycle	unbuilt	null
+mls:key_package	replication	unbuilt	null
+mls:key_package	projection	unbuilt	null
+mls:key_package	erasure_route	unbuilt	null
+mls:key_package	governance	unbuilt	null
+mls:leaf_vouch	placement	unbuilt	["self_collective", "targeted_family", "targeted_room"]
 mls:leaf_vouch	subject_rule	unbuilt	null
 mls:leaf_vouch	freshness	unbuilt	null
 mls:leaf_vouch	lifecycle	unbuilt	null
@@ -202,6 +228,14 @@ mls:leaf_vouch	replication	unbuilt	null
 mls:leaf_vouch	projection	unbuilt	null
 mls:leaf_vouch	erasure_route	unbuilt	null
 mls:leaf_vouch	governance	unbuilt	null
+mls:welcome	placement	unbuilt	"addressed"
+mls:welcome	subject_rule	unbuilt	null
+mls:welcome	freshness	unbuilt	null
+mls:welcome	lifecycle	unbuilt	null
+mls:welcome	replication	unbuilt	null
+mls:welcome	projection	unbuilt	null
+mls:welcome	erasure_route	unbuilt	null
+mls:welcome	governance	unbuilt	null
 moderation:{allegation_type}	lifecycle	adverse; accountability	{"expires": "expires_at honoured", "retraction_class": "duty_record", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}
 moderation:{allegation_type}	erasure_route	accountability	"none (accountability record, unpurgeable: migration.rs:606)"
 moderation:{allegation_type}	governance	room_door_policy	"none (moderation_action mirror row vendored, not read)"
@@ -212,16 +246,14 @@ objection:{state}	cosign_rule	quorum	"reverse quorum (1-of-N protect, m-of-n und
 objection:{state}	governance	own_devices_policy	"policy_row: self_roster_add, self_roster_evict (governance_policy.rs:407)"
 observation:access_assumption	subject_rule	observation_names_observed	"CC cardinality >= 1, never the attester; not enforced"
 observation:reachability	subject_rule	observation_names_observed	"CC cardinality 0; not enforced"
-ownership:{relation}:{target_kind}:{version}	placement	binding_cosigned_by_affiliation	"affiliation named must admit the owner"
+ownership:{relation}:{target_kind}:{version}	placement	owner_binding_addressed	["self_collective", "targeted_family", "targeted_room", "addressed", "commons"]
 ownership:{relation}:{target_kind}:{version}	subject_rule	own_record; minor_not_announced	"attested = the node; a minor's binding never announced at federation"
 ownership:{relation}:{target_kind}:{version}	freshness	standing_at_signing	{"W": "W on incumbents (check_roster_act_fresh)", "judged_at": "signed_instant_with_W"}
-preserve_request	placement	unbuilt	"none (held shut: never stored)"
 preserve_request	subject_rule	unbuilt	"none (held shut)"
 preserve_request	lifecycle	unbuilt	"none (held shut)"
 preserve_request	replication	unbuilt	"none (held shut)"
 preserve_request	projection	unbuilt	"none (never stored)"
 preserve_request	erasure_route	unbuilt	"none (never stored)"
-preserve_response	placement	unbuilt	"none (held shut: never stored)"
 preserve_response	subject_rule	unbuilt	"none (held shut)"
 preserve_response	lifecycle	unbuilt	"none (held shut)"
 preserve_response	replication	unbuilt	"none (held shut)"
@@ -229,8 +261,14 @@ preserve_response	projection	unbuilt	"none (never stored)"
 preserve_response	erasure_route	unbuilt	"none (never stored)"
 provenance:build_manifest:{target}	placement	build_manifest_public	"commons"
 quarantine:{state}	lifecycle	withhold_outranks_release	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": ["no", "released supersedes withheld (fold)"], "supersedes": "same_attester", "withdraws_by": "{attester, subject}"}
+regard:{subject_kind}	subject_rule	unbuilt	null
+regard:{subject_kind}	freshness	unbuilt	null
+regard:{subject_kind}	lifecycle	unbuilt	null
+regard:{subject_kind}	replication	unbuilt	null
+regard:{subject_kind}	projection	unbuilt	null
+regard:{subject_kind}	erasure_route	unbuilt	null
+regard:{subject_kind}	governance	unbuilt	null
 rendezvous:route	placement	rendezvous_public	"commons"
-retirement:{state}	placement	unbuilt	"none (held shut: never stored)"
 retirement:{state}	subject_rule	unbuilt	"none (held shut)"
 retirement:{state}	lifecycle	unbuilt	"none (held shut)"
 retirement:{state}	replication	unbuilt	"none (held shut)"
@@ -243,7 +281,7 @@ session:{kind}	subject_rule	own_record	{"kind": ["occurrence", "attested == atte
 session:{kind}	lifecycle	earliest_claim	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": ["no", "earliest claimed_at wins (fold)"], "supersedes": "same_attester", "withdraws_by": "{attester, subject}"}
 slashing:{outcome}	lifecycle	adverse; accountability	{"expires": "expires_at honoured", "retraction_class": "duty_record", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}
 slashing:{outcome}	erasure_route	accountability	"none (accountability record, unpurgeable: migration.rs:606)"
-stream:head	placement	unbuilt	null
+stream:head	placement	unbuilt	["self_collective", "targeted_family", "targeted_room", "commons"]
 stream:head	subject_rule	unbuilt	null
 stream:head	freshness	unbuilt	null
 stream:head	lifecycle	unbuilt	null
@@ -262,9 +300,17 @@ transport:canonical_rebind	cosign_rule	quorum	"holder quorum (CC 5.3.4)"
 trust:{job}:{version}	subject_rule	trust_edge_is_a_delegation	"delegation term required, no cycle, node agency scopes infra-only"
 trust:{job}:{version}	cosign_rule	quorum	"family charter witness quorum (check_charter_witness_quorum)"
 trust:{job}:{version}	freshness	standing_at_signing	{"W": "attach freshness window W (check_attach_freshness, CC 2.6.7); charter/cycle read received_at", "judged_at": "signed_instant_with_W"}
+view_consent:{class}	placement	unbuilt	["self_collective", "targeted_family", "targeted_room", "commons"]
+view_consent:{class}	subject_rule	unbuilt	null
+view_consent:{class}	freshness	unbuilt	null
+view_consent:{class}	lifecycle	unbuilt	null
+view_consent:{class}	replication	unbuilt	null
+view_consent:{class}	projection	unbuilt	null
+view_consent:{class}	erasure_route	unbuilt	null
+view_consent:{class}	governance	unbuilt	null
 wa_adjudication:{state}	cosign_rule	quorum	"WA quorum re-derived (no vocabulary value; CC moderator_quorum? no)"
 watchlist:{id}	placement	watchlist_per_group	"targeted_room"
-window:{state}	placement	unbuilt	null
+window:{state}	placement	unbuilt	["self_collective", "targeted_family", "targeted_room"]
 window:{state}	subject_rule	unbuilt	null
 window:{state}	freshness	unbuilt	null
 window:{state}	lifecycle	unbuilt	null

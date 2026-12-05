@@ -8,12 +8,16 @@ vocabulary the repository already has: a registry family or leaf, a row state, a
 condition, an identity type, a policy row, a scope, and a refusal token or hard-case kind that stands in the
 text. It is used by tools/build_transitions.py, which reads formal/derivation/guard_text.tsv.
 
+`covers` reads a scope against a need (CC 3.3.1): the left slot holds a token or a set of tokens, and it covers the
+need on the right where one token equals the need or is a segment prefix of it. `analyze` covers `analyze:capacity`;
+`analyze:capacity` covers itself and no bare `analyze`; `analyze:train` covers neither.
+
     guard   := "none" | clause *( " & " clause )
     clause  := [ "each(" KEYS ") " ] [ "when(" cond *( "," cond ) ") " ] ( atom | "(" guard ")" ) [ " else " outcome ]
     cond    := "verb=" VERB | "leaf=" LEAF *( "|" LEAF ) | "subkind=" SUBKIND | "has=" MEMBER | "not has=" MEMBER | atom
     atom    := rowatom | keyatom
     rowatom := QUANT " " FAMILYSET "@" STATE "[" join *( "," join ) "]" [ " as " NAME ] [ " at " INSTANT ] [ " " window ]
-    join    := SLOT OP SLOT
+    join    := SLOT OP SLOT          ; OP: = >= <= in commits covers
     keyatom := [ "not " ] ( ROLE "(" KEY "," TARGET [ ",via=" VIA ] ")" | CONDITION "(" KEY ")" | "type(" KEY "," TYPE ")" | "signs(" KEY ")" ) [ " at " ( INSTANT | "head" ) ]
     window  := ( "within" | "after" ) "(" POLICY ")"        ; also a clause of its own
     outcome := ( VERDICT [ "(" TOKEN ")" ] | "advise" ) [ "+" HARD_CASE_KIND ]
@@ -54,7 +58,7 @@ import re, sys
 QUANTS = ("one", "all", "latest", "no")
 STATES = ("admitted", "withdrawn", "recanted", "superseded", "landed", "named")
 VERDICTS = ("refuse", "void", "contested", "exclude", "withhold")
-OPS = (">=", "<=", "=", " in ", " commits ")
+OPS = (">=", "<=", " covers ", "=", " in ", " commits ")
 INSTANTS = ("asserted_at", "receipt", "its_asserted_at")
 HEAD = "head"                # not an instant: the head the row names (CC 2.4.1.1)
 HEAD_SENTENCE = re.compile(r"\bat the head\b|\bhead (?:it|the [a-z]+|its [a-z]+) names\b")
@@ -67,6 +71,12 @@ PLAIN_SLOTS = ("id", "signer", "attested", "subject", "object", "key")
 
 class GuardError(ValueError):
     pass
+
+
+def covers(granted, need):
+    """The `covers` join (CC 3.3.1): a token, or one of a set of tokens, equal to the need or a segment prefix of it."""
+    toks = [granted] if isinstance(granted, str) else list(granted or ())
+    return isinstance(need, str) and any(isinstance(t, str) and (t == need or need.startswith(t + ":")) for t in toks)
 
 
 def split_top(s, sep):
@@ -107,8 +117,8 @@ def parse_slot(s, marks):
         kind, arg = "ref", "*"; marks.append("ref:*")
     elif re.fullmatch(r"(ref|val|leaf):[a-z_0-9A-Z]+", body):
         kind, arg = body.split(":", 1)
-    elif re.fullmatch(r"[a-z_]+", body):
-        kind, arg = "const", body          # a literal value on the right of a join (val:scope=analyze)
+    elif re.fullmatch(r"[a-z_]+(?::[a-z_]+)*", body):
+        kind, arg = "const", body          # a literal value on the right of a join (val:scope=analyze, val:scope=analyze:capacity)
     else:
         raise GuardError(f"slot {s!r}")
     return {"slot": kind, "arg": arg, "of": name}
@@ -339,6 +349,7 @@ def self_test():
         "one consent:state:granted@admitted[signer=attested] else withhold",
         "when(verb=withdraw,not has=x) one a:b@named[id=ref:target,signer=signer] else void(t)",
         "when(type(signer,node)) owner(subject,attested) at head else void",
+        "one consent:state:granted@named[id=ref:cites,val:scope covers analyze:capacity] else void",
         "one a:b@named[id=ref:x] as R else void(t) & wa(R.signer,subject,via=none) at head else void(t)",
     ]
     bad = ["one x@held[id=id]", "some x@admitted[id=id]", "member(key) else refuse(a)(b)", "one x@admitted[id~id]", "each(subject one x@admitted[id=id]",
@@ -359,6 +370,11 @@ def self_test():
     assert placement(parse("one x@admitted[object=object] else contested")[0]) and not placement(parse(good[9])[0])
     assert parse(good[12])[0][0]["when"][1] == {"cond": "lacks", "values": ["x"]}
     assert top_conds(parse("when(verb=withdraw,leaf=decided) no a@admitted[object=object] else refuse")[0], "verb") == ["withdraw"]
+    j = parse(good[-2])[0][0]["atom"]["joins"][1]
+    assert j["op"] == "covers" and j["right"] == {"slot": "const", "arg": "analyze:capacity", "of": None}
+    assert covers("analyze", "analyze:capacity") and covers("analyze:capacity", "analyze:capacity")
+    assert not covers("analyze:train", "analyze:capacity") and not covers("analyze:capacity", "analyze")
+    assert covers(["retain", "analyze"], "analyze:capacity") and not covers(["analyzed"], "analyze:capacity") and not covers(None, "analyze")
     assert family_ok("membership:acceptance", {"membership:{stage}"}) and not family_ok("membership", {"membership:{stage}"})
     # The planted break for `at head`: the two cells as they stood, reading an instant under a sentence that reads a head.
     head_cells = [
@@ -389,7 +405,8 @@ def self_test():
     assert not head_sentence_at_instant(parse("when(adult(signer)) owner(subject,attested) at head else void")[0], head_cells[0][2])
     print(f"guard grammar: {len(good)} forms parse, {len(bad)} malformed forms refused; "
           f"{len(head_cells)} cells that read an instant under a head sentence refused, their head form admitted; "
-          f"{view} forms that read the receiver's view under a head sentence refused, and a guard with no atom at the head")
+          f"{view} forms that read the receiver's view under a head sentence refused, and a guard with no atom at the head; "
+          f"`covers` reads a segment prefix")
 
 
 if __name__ == "__main__":

@@ -9,12 +9,12 @@
 # value: true | false for the five boolean columns; offer | end | acceptance | exercise | none for standing_act; - where open.
 column	family	selector	value	source	cc_ref	words
 _meta	subject_may_withdraw.default	*	true	quote	CC 2.4.1.1	Consent can be taken back, so a named party may retire a row about itself.
-_meta	subject_may_withdraw.counted	*	false	quote	CC 2.4.1.1	Rules 1 to 4 do not reach `T`: a quorum's act is undone only by a quorum.
+_meta	subject_may_withdraw.counted	*	false	quote	CC 2.4.1.1	Rules 1 to 5 do not reach `T`: a quorum's act is undone only by a quorum.
 _meta	subject_may_withdraw.affiliation_subject	*	a row whose subject is an affiliation's own id is withdrawn by nobody acting for that affiliation, in every family; its path is reconsideration	quote	CC 4.4.3.12	The affiliation never retracts it and contests by reconsideration
 _meta	subject_may_withdraw.affiliation_subject	*	a row whose subject is an affiliation's own id is withdrawn by nobody acting for that affiliation, in every family; its path is reconsideration	quote	CC 2.4.1.1	An affiliation withdraws no statement about itself, whatever the statement.
 _meta	subject_may_withdraw.legal_weight_act	*	a row that is an act of a body under a class its record declares with legal_weight true is not withdrawn by its subject, in every family	quote	CC 4.4.3.12	A row whose emitter resolves to that authority under such a class is an act under a declared legal-weight class
 _meta	subject_may_withdraw.legal_weight_act	*	a row that is an act of a body under a class its record declares with legal_weight true is not withdrawn by its subject, in every family	quote	CC 2.4.1.1	an act of a body under a declared legal-weight class, such as a conviction or a licence
-_meta	accountability_record.rule	*	true where the row is kept as the record of its signer's own acts, so that the signer's owner may stop holding its bytes and may not withdraw it; false for a family no sentence keeps so	quote	CC 3.1.5	The agent's owner MAY stop their own node holding a trace's bytes; that is not an erasure
+_meta	accountability_record.rule	*	false for every family: no sentence keeps a row from its signer's owner, who withdraws every row its agent's key signed that rule 1 reaches, traces included, under rule 5	quote	CC 2.4.1.1	It reaches every row the agent's key signed that rule 1 reaches, traces included.
 _meta	may_carry_under.rule	*	true only for a family whose row may be a deputy's edge; refs.also.under names the one row that edge hangs from, a set of exactly one	quote	CC 4.5.5	A deputy's edge names the edge it hangs from, its delegator's seat edge, in `refs.also.under`
 _meta	may_carry_under.rule	*	true only for a family whose row may be a deputy's edge; refs.also.under names the one row that edge hangs from, a set of exactly one	quote	CC 4.5.4	Its edge names its delegator's seat edge in `refs.also.under`, and it needs no membership
 _meta	standing_act.exercise	*	a family whose names_head is roster, standing or by_placement is exercise, and one whose names_head is none is none: a row that names a head is signed in exercise of the standing that head seats; under by_placement a row that names no head exercises none	quote	CC 2.4.1.1	A row signed in exercise of a standing names the head it is at, in `refs.head`.
@@ -43,8 +43,7 @@ subject_may_withdraw	key:revocation	*	false	quote	CC 2.4.1.1	A `key:revocation:v
 subject_may_withdraw	identity:occurrence_revocation	*	false	quote	CC 2.4.1.1	an occurrence revocation, a key grant, a cosignature already sent and a receipt are never withdrawn either
 subject_may_withdraw	key_grant:	*	false	quote	CC 2.4.1.1	an occurrence revocation, a key grant, a cosignature already sent and a receipt are never withdrawn either
 subject_may_withdraw	moderation_track_record:	*	false	quote	CC 2.4.1.1	a `moderation:*` report or action, a `moderation_track_record:*`, a `hard_case:*`, a `slashing:*` verdict, a `quarantine:*` marker
-accountability_record	trace:	*	true	quote	CC 3.1.5	An agent's trace is erased only by its signer's `withdraws` under [CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1) rule 1
-may_carry_under	trust:{job}:{version}	leaf=confers	true	quote	CC 3.1.3	A delegation that claims a job rides `trust:{job}` ([CC 3.1.1](part_3_the_namespace.md#3.1.1)): a scope-carrying grant is `trust:confers:v1`.
+may_carry_under	trust:{job}:{version}	leaf=confers	true	quote	CC 3.1.3	A grant by a root rides `trust:{job}`, and a root's grant of a scope is `trust:confers:v1`.
 may_carry_under	trust:{job}:{version}	leaf=accepts	false	quote	CC 3.1.1	`trust:accepts:v1` (owner→root acceptance, a person's row that every node and agent they own reads
 may_carry_under	trust:{job}:{version}	leaf=charter	false	quote	CC 3.1.1	A root's charter is the `charter` member of its bundle, and no row is a charter.
 may_carry_under	self:delegates_to	*	-	open	CC 3.1.3	a sentence saying whether a deputy's edge may carry this label, which claims no job, or always rides `trust:confers:v1` as a scope-carrying grant
@@ -96,4 +95,5 @@ names_stands_on	census:composite:{class}	*	true	quote	CC 3.4.7	| `census:partial
 names_stands_on	provenance:build_manifest:{target}	*	true	quote	CC 3.1.2.1	The row MUST also name in `refs.also.stands_on` the acceptance of the grant it stands on
 names_stands_on	provenance:build_manifest:{target}:locale:{lang_code}	*	true	quote	CC 3.1.2.1	A build pipeline's scope token is `infra:attest:provenance:build_manifest`: the capability, sub-scoped to this family's stem
 subject_may_withdraw	holon:claim	*	false	quote	CC 3.1.11	A row of another signer is in no group but its own, and it never voids or replaces a claim, whatever it names.
+subject_may_withdraw	holon:stake	*	false	quote	CC 3.1.11	A row of another signer is in no group but its own, and it never voids or replaces a claim, whatever it names.
 subject_may_withdraw	window:{state}	*	false	quote	CC 3.3.6.4	A held row and a landing are never withdrawn, and only a later landing that names a landing answers it.

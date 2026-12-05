@@ -1,0 +1,686 @@
+{
+  "spec": "ciris/holon-decl/0",
+  "id": "cosmos.frame_walk",
+  "name": "the frame's own walk: two step orders on frames of fixed duration",
+  "plain": "The frame gives the matter excess, at the grand-unification scale, and ties it to dark energy. On frames of fixed duration, the frame's own walk, the two step orders differ at first order in one over the frame count, with coefficient minus the integral of rho(z) z^-2 dz, predicted in advance and measured within 1 percent, in a two-sector leptogenesis model. The law behind it: the difference between the two orders is the change in the read's strength from one frame to the next times the yield's sensitivity to the read's rate, c = d ln Tr / d ln kappa, 12 of 12 cells with worst error 5.3e-5, and exactly zero where the read's strength does not change. One decay feeds one sector, so the net per decay is half the earlier figure; the observed excess 6.1e-10 then gives 5.56e4 to 2.55e4 frames per Hubble time and the origin of matter at 1.25e16 to 1.85e16 GeV, no lower than 1.25e16 GeV. With N x n* = 4.883e65 those frame counts give a final horizon of 8.8e60 to 1.9e61 cells; the measured horizon is 1.026e61, at n* = 4.76e4 and 1.35e16 GeV, inside the walk's range, and the same relation gives the lightest neutrino at 2.24 meV. The walk runs at a reader rate of 0.03 to 0.5 of the expansion rate; the Standard Model's tau Yukawa gives 2.5e-5, so the frame predicts a lepton-flavour interaction a thousand times stronger at 1e16 GeV. The cell is exactly one Planck length.",
+  "status": "measured",
+  "standing": "rung",
+  "carrier": {
+    "state": "the two-sector leptogenesis walk of the holon-baryo crate on frames of fixed duration (edges_tau: n(z) = n_M z^2 frames per e-fold of z), washout strengths 10 and 46, flavour mix 0.5"
+  },
+  "step": {
+    "kind": "measured"
+  },
+  "below": [
+    {
+      "id": "cosmos.frame",
+      "relation": "context"
+    }
+  ],
+  "source": [
+    {
+      "path": "OBJECT.md",
+      "quote": "`c = d ln Tr / d ln κ`. 12 of 12 cells, worst error `5.3e-5`.",
+      "note": "finding 1"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "the difference is first order in one over the frame count (order `1.00` to `1.02`), with coefficient `−∫ρ(z) z⁻² dz`: predicted in advance, measured within `1%`",
+      "note": "finding 2"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "One decay feeds one sector (net per decay `0.500000` of the earlier figure).",
+      "note": "finding 3"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
+      "note": "finding 3"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
+      "note": "finding 4"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range.",
+      "note": "finding 4"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "The same relation gives the lightest neutrino `2.24` meV.",
+      "note": "finding 4"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "The walk runs at a reader rate of `0.03` to `0.5` of the expansion rate.",
+      "note": "finding 5"
+    },
+    {
+      "path": "OBJECT.md",
+      "quote": "The Standard Model's tau Yukawa gives `2.5e-5` at that epoch.",
+      "note": "finding 5"
+    },
+    {
+      "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+      "quote": "The claim under test (from ORDER.md, as I read it)"
+    },
+    {
+      "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+      "quote": "The staked value is the n_ref = 1024 column"
+    }
+  ],
+  "views": [
+    {
+      "id": "order_difference_fixed_duration_walk",
+      "reads": "the two-sector walk's order difference n_M D = n_M (Tr_RE - Tr_ER) / Tr_sym on frames of fixed duration (edges_tau, ticks uniform in z^2), as its first-order coefficient a_tau = lim n_M D by Richardson on n_M = 32, 64, 128, compared with the coefficient a_pred = - sum_k rho_k / z_k^2 committed before the run; reported at washout 10 and 46 and reader rates 0.0889 to 1.0; not the fixed-count ladder of cosmos.frame",
+      "consumers": [
+        {
+          "id": "predicted_coefficient",
+          "kind": "target",
+          "stated": {
+            "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+            "quote": "S3b (coefficient): MET if `|a_tau - a_pred| <= 0.10 |a_pred|` at every cell with `|a_pred| >= 0.02`"
+          },
+          "budget": {
+            "quantity": "the relative difference |a_tau - a_pred| / |a_pred| the stake S3b allows at a cell with |a_pred| >= 0.02",
+            "bound": 0.1,
+            "unit": "relative"
+          }
+        }
+      ]
+    }
+  ],
+  "regime": "the two-flavour pure-reader walk of the holon-baryo crate, washout strengths K = 10 and 46 at flavour mix p = 0.5 only, reader rates 0.0889 to 1.0 of the expansion rate (kappa), n_M = 8 to 128 on the fixed-duration ladder in the radiation era, the walk's z from 0.01 to 60",
+  "certificate": {
+    "kind": "bound",
+    "for": {
+      "view": "order_difference_fixed_duration_walk",
+      "consumer": "predicted_coefficient"
+    },
+    "bound": {
+      "value": 0.004789342,
+      "unit": "relative"
+    },
+    "basis": "realised",
+    "evidence": [
+      {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "sha256": "1da651d828217426858b2410c16fbc9e89f01e6102fabd108131a0db60f03788",
+        "quote": "46 0.0889 | -3.14077e-1 -2.73730e-1 -2.54788e-1 -2.48388e-1 -2.46482e-1 | -2.44577e-1 2.59e-3 1.024 | 3.47108e-1 opp -2.45754e-1"
+      },
+      {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+        "sha256": "ed0bafa43eca4fbb003a5b34c1e30f8452a4407fe275856a53c926e7d6173ca8",
+        "quote": "S3b (coefficient): MET if `|a_tau - a_pred| <= 0.10 |a_pred|` at every cell with `|a_pred| >= 0.02`"
+      },
+      {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_PRED.md",
+        "sha256": "5ab7fc2d2c463585599af389f918db9a72588d28b61c40ead8c2c491b48d2073",
+        "quote": "The staked value is the n_ref = 1024 column"
+      },
+      {
+        "path": "engine/crates/holon-baryo/src/two_sector.rs",
+        "sha256": "51a785401839813ef987b2e2b31be2fd4e7c9b721d7abc889a0442664fea855f",
+        "quote": "pub fn rho_frames(s: &Source, p: f64, kappa: f64, edges: &[f64]) -> Vec<f64> {"
+      },
+      {
+        "path": "engine/crates/holon-baryo/tests/const_tau.rs",
+        "sha256": "491568ef02fba5c66c04493ac257f6cd23de12291a4afa2012b88a97a4ae27a8",
+        "quote": "fn s2_uniform_in_z_ladder_has_no_first_order_defect() {"
+      },
+      {
+        "path": "engine/crates/holon-baryo/examples/const_tau.rs",
+        "sha256": "9b64c1a841e56c689b2f037224f5baa4fba5737559d197f9606094b5d66998c4",
+        "quote": "`const_tau pred|tau|epoch`. Stake: `conformance/baryo/overshoot1/CONST_TAU_STAKE.md`."
+      },
+      {
+        "gate": "holon-baryo: the instrument suite passes (staked reproduction tests are ignored by design)"
+      }
+    ]
+  },
+  "parameters": {
+    "stake_s3b_tolerance": {
+      "value": 0.10,
+      "unit": "relative",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+        "quote": "S3b (coefficient): MET if `|a_tau - a_pred| <= 0.10 |a_pred|` at every cell with `|a_pred| >= 0.02`",
+        "note": "the staked tolerance of the coefficient"
+      }
+    },
+    "stake_s3b_cell_floor": {
+      "value": 0.02,
+      "unit": "coefficient",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+        "quote": "S3b (coefficient): MET if `|a_tau - a_pred| <= 0.10 |a_pred|` at every cell with `|a_pred| >= 0.02`",
+        "note": "cells below this are held to an absolute 2e-3"
+      }
+    },
+    "stake_s3a_order_band": {
+      "value": 0.05,
+      "unit": "relative",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+        "quote": "measured order `q` within 0.05 of 1 at the cells with kappa <= 0.5",
+        "note": "the staked band of the measured order"
+      }
+    },
+    "stake_s2_bound": {
+      "value": 0.001,
+      "unit": "coefficient",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+        "quote": "MET at every one of the 12 cells: (i) `|n_L D| <= 1e-3` at `n_L = 256`",
+        "note": "the staked bound on the uniform-in-z ladder"
+      }
+    },
+    "stake_s1_bound": {
+      "value": 0.0005,
+      "unit": "coefficient",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_STAKE.md",
+        "quote": "MET: at every one of the 12 cells `E <= 1e-4` AND `|c - G(0.02)| <= 5e-4`",
+        "note": "the staked bound of the identity c = d ln Tr_sym / d ln kappa"
+      }
+    },
+    "net_per_decay_ratio_to_banked": {
+      "value": 0.5,
+      "unit": "relative",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 0.1581 geo64 -2.83446237e-4 -1.41723119e-4 0.500000",
+        "note": "measured ratio of the half source to the full source, 0.500000 on every printed row"
+      }
+    },
+    "worst_relative_difference_to_prediction": {
+      "value": 0.004789342,
+      "unit": "relative",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 0.0889 | -3.14077e-1 -2.73730e-1 -2.54788e-1 -2.48388e-1 -2.46482e-1 | -2.44577e-1 2.59e-3 1.024 | 3.47108e-1 opp -2.45754e-1",
+        "note": "formula: |a_tau - a_pred| / |a_pred| at the cell with the largest value among those with |a_pred| >= 0.02: (-2.44577e-1 - -2.45754e-1) / 2.45754e-1, from the printed digits"
+      }
+    },
+    "frames_at_washout_10": {
+      "value": 5.56E+4,
+      "unit": "frames per Hubble time at z = 1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "| 10 | tau, n_M | 0.358 | +3.53e-3 | 5.56e4 | 1.25e16 |",
+        "note": "an upper bound: the maximum over a free reader rate"
+      }
+    },
+    "temperature_at_washout_10": {
+      "value": 1.25E+16,
+      "unit": "GeV",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "| 10 | tau, n_M | 0.358 | +3.53e-3 | 5.56e4 | 1.25e16 |",
+        "note": "T = M at the frame count above"
+      }
+    },
+    "reader_rate_at_maximum_washout_10": {
+      "value": 0.358,
+      "unit": "expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "| 10 | tau, n_M | 0.358 | +3.53e-3 | 5.56e4 | 1.25e16 |",
+        "note": "the reader rate that maximises the net"
+      }
+    },
+    "frames_at_washout_46": {
+      "value": 2.55E+4,
+      "unit": "frames per Hubble time at z = 1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "| 46 | tau, n_M | 0.242 | +1.62e-3 | 2.55e4 | 1.85e16 |",
+        "note": "an upper bound: the maximum over a free reader rate"
+      }
+    },
+    "temperature_at_washout_46": {
+      "value": 1.85E+16,
+      "unit": "GeV",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "| 46 | tau, n_M | 0.242 | +1.62e-3 | 2.55e4 | 1.85e16 |",
+        "note": "T = M at the frame count above"
+      }
+    },
+    "reader_rate_at_maximum_washout_46": {
+      "value": 0.242,
+      "unit": "expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "| 46 | tau, n_M | 0.242 | +1.62e-3 | 2.55e4 | 1.85e16 |",
+        "note": "the reader rate that maximises the net"
+      }
+    },
+    "reader_rate_required_low": {
+      "value": 0.03,
+      "unit": "expansion rate",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The walk runs at a reader rate of `0.03` to `0.5` of the expansion rate.",
+        "note": "the declaration's prediction of the reader, stated as a prediction"
+      }
+    },
+    "reader_rate_required_high": {
+      "value": 0.5,
+      "unit": "expansion rate",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The walk runs at a reader rate of `0.03` to `0.5` of the expansion rate.",
+        "note": "the declaration's prediction of the reader, stated as a prediction"
+      }
+    },
+    "standard_model_reader_rate": {
+      "value": 0.000025,
+      "unit": "expansion rate",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The Standard Model's tau Yukawa gives `2.5e-5` at that epoch.",
+        "note": "the Standard Model value; its implied frame counts (tau_k10_reader_2p5em5_frames, tau_k46_reader_2p5em5_frames) are the coefficient inverted at n_M below 30, outside the first-order regime and not a walk at that count"
+      }
+    },
+    "tau_k10_reader_2p5em5_net_per_decay": {
+      "value": 7.60040E-7,
+      "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 10, reader rate 2.50e-5 of the expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 2.50e-5 | 7.60040e-7 1.1961e1 8.5240e17 |",
+        "note": "the Standard Model tau Yukawa rate; the first-order coefficient inverted, not a walk at the implied frame count (n_M below 30): outside the first-order regime"
+      }
+    },
+    "tau_k10_reader_2p5em5_frames": {
+      "value": 11.961,
+      "unit": "frames per Hubble time at z = 1 that the observed excess 6.1e-10 asks, K = 10, reader rate 2.50e-5",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 2.50e-5 | 7.60040e-7 1.1961e1 8.5240e17 |",
+        "note": "the Standard Model tau Yukawa rate; the first-order coefficient inverted, not a walk at the implied frame count (n_M below 30): outside the first-order regime"
+      }
+    },
+    "tau_k10_reader_2p5em5_temperature": {
+      "value": 8.5240E+17,
+      "unit": "GeV, T = M, K = 10, reader rate 2.50e-5",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 2.50e-5 | 7.60040e-7 1.1961e1 8.5240e17 |",
+        "note": "the Standard Model tau Yukawa rate; the first-order coefficient inverted, not a walk at the implied frame count (n_M below 30): outside the first-order regime"
+      }
+    },
+    "tau_k10_reader_0p03_net_per_decay": {
+      "value": 0.000820689,
+      "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 10, reader rate 3.00e-2 of the expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 3.00e-2 | 8.20689e-4 1.2916e4 2.5940e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p03_frames": {
+      "value": 12916,
+      "unit": "frames per Hubble time at z = 1 that the observed excess 6.1e-10 asks, K = 10, reader rate 3.00e-2",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 3.00e-2 | 8.20689e-4 1.2916e4 2.5940e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p03_temperature": {
+      "value": 2.5940E+16,
+      "unit": "GeV, T = M, K = 10, reader rate 3.00e-2",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 3.00e-2 | 8.20689e-4 1.2916e4 2.5940e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p1_net_per_decay": {
+      "value": 0.00215787,
+      "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 10, reader rate 1.00e-1 of the expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 1.00e-1 | 2.15787e-3 3.3960e4 1.5997e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p1_frames": {
+      "value": 33960,
+      "unit": "frames per Hubble time at z = 1 that the observed excess 6.1e-10 asks, K = 10, reader rate 1.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 1.00e-1 | 2.15787e-3 3.3960e4 1.5997e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p1_temperature": {
+      "value": 1.5997E+16,
+      "unit": "GeV, T = M, K = 10, reader rate 1.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 1.00e-1 | 2.15787e-3 3.3960e4 1.5997e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p2_net_per_decay": {
+      "value": 0.00313740,
+      "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 10, reader rate 2.00e-1 of the expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 2.00e-1 | 3.13740e-3 4.9376e4 1.3267e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p2_frames": {
+      "value": 49376,
+      "unit": "frames per Hubble time at z = 1 that the observed excess 6.1e-10 asks, K = 10, reader rate 2.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 2.00e-1 | 3.13740e-3 4.9376e4 1.3267e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p2_temperature": {
+      "value": 1.3267E+16,
+      "unit": "GeV, T = M, K = 10, reader rate 2.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 2.00e-1 | 3.13740e-3 4.9376e4 1.3267e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p5_net_per_decay": {
+      "value": 0.00337169,
+      "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 10, reader rate 5.00e-1 of the expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 5.00e-1 | 3.37169e-3 5.3063e4 1.2798e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p5_frames": {
+      "value": 53063,
+      "unit": "frames per Hubble time at z = 1 that the observed excess 6.1e-10 asks, K = 10, reader rate 5.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 5.00e-1 | 3.37169e-3 5.3063e4 1.2798e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k10_reader_0p5_temperature": {
+      "value": 1.2798E+16,
+      "unit": "GeV, T = M, K = 10, reader rate 5.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "10 5.00e-1 | 3.37169e-3 5.3063e4 1.2798e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_2p5em5_net_per_decay": {
+      "value": 4.78653E-7,
+      "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 46, reader rate 2.50e-5 of the expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 2.50e-5 | 4.78653e-7 7.5329e0 1.0741e18 |",
+        "note": "the Standard Model tau Yukawa rate; the first-order coefficient inverted, not a walk at the implied frame count (n_M below 30): outside the first-order regime"
+      }
+    },
+    "tau_k46_reader_2p5em5_frames": {
+      "value": 7.5329,
+      "unit": "frames per Hubble time at z = 1 that the observed excess 6.1e-10 asks, K = 46, reader rate 2.50e-5",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 2.50e-5 | 4.78653e-7 7.5329e0 1.0741e18 |",
+        "note": "the Standard Model tau Yukawa rate; the first-order coefficient inverted, not a walk at the implied frame count (n_M below 30): outside the first-order regime"
+      }
+    },
+    "tau_k46_reader_2p5em5_temperature": {
+      "value": 1.0741E+18,
+      "unit": "GeV, T = M, K = 46, reader rate 2.50e-5",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 2.50e-5 | 4.78653e-7 7.5329e0 1.0741e18 |",
+        "note": "the Standard Model tau Yukawa rate; the first-order coefficient inverted, not a walk at the implied frame count (n_M below 30): outside the first-order regime"
+      }
+    },
+    "tau_k46_reader_0p03_net_per_decay": {
+      "value": 0.000501335,
+      "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 46, reader rate 3.00e-2 of the expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 3.00e-2 | 5.01335e-4 7.8899e3 3.3189e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p03_frames": {
+      "value": 7889.9,
+      "unit": "frames per Hubble time at z = 1 that the observed excess 6.1e-10 asks, K = 46, reader rate 3.00e-2",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 3.00e-2 | 5.01335e-4 7.8899e3 3.3189e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p03_temperature": {
+      "value": 3.3189E+16,
+      "unit": "GeV, T = M, K = 46, reader rate 3.00e-2",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 3.00e-2 | 5.01335e-4 7.8899e3 3.3189e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p1_net_per_decay": {
+      "value": 0.00122518,
+      "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 46, reader rate 1.00e-1 of the expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 1.00e-1 | 1.22518e-3 1.9282e4 2.1231e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p1_frames": {
+      "value": 19282,
+      "unit": "frames per Hubble time at z = 1 that the observed excess 6.1e-10 asks, K = 46, reader rate 1.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 1.00e-1 | 1.22518e-3 1.9282e4 2.1231e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p1_temperature": {
+      "value": 2.1231E+16,
+      "unit": "GeV, T = M, K = 46, reader rate 1.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 1.00e-1 | 1.22518e-3 1.9282e4 2.1231e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p2_net_per_decay": {
+      "value": 0.00159743,
+      "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 46, reader rate 2.00e-1 of the expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 2.00e-1 | 1.59743e-3 2.5140e4 1.8593e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p2_frames": {
+      "value": 25140,
+      "unit": "frames per Hubble time at z = 1 that the observed excess 6.1e-10 asks, K = 46, reader rate 2.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 2.00e-1 | 1.59743e-3 2.5140e4 1.8593e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p2_temperature": {
+      "value": 1.8593E+16,
+      "unit": "GeV, T = M, K = 46, reader rate 2.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 2.00e-1 | 1.59743e-3 2.5140e4 1.8593e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p5_net_per_decay": {
+      "value": 0.00120508,
+      "unit": "net excess per decay on the fixed-duration walk, A_tau/2, K = 46, reader rate 5.00e-1 of the expansion rate",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 5.00e-1 | 1.20508e-3 1.8965e4 2.1407e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p5_frames": {
+      "value": 18965,
+      "unit": "frames per Hubble time at z = 1 that the observed excess 6.1e-10 asks, K = 46, reader rate 5.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 5.00e-1 | 1.20508e-3 1.8965e4 2.1407e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "tau_k46_reader_0p5_temperature": {
+      "value": 2.1407E+16,
+      "unit": "GeV, T = M, K = 46, reader rate 5.00e-1",
+      "source": {
+        "path": "conformance/baryo/overshoot1/CONST_TAU_WALK.md",
+        "quote": "46 5.00e-1 | 1.20508e-3 1.8965e4 2.1407e16 |",
+        "note": "as printed in the table of the net against the reader rate; frames counted at T = M"
+      }
+    },
+    "origin_of_matter_temperature_low": {
+      "value": 1.25E+16,
+      "unit": "GeV, no lower than this",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
+        "note": "the epoch, as the result states it"
+      }
+    },
+    "origin_of_matter_temperature_high": {
+      "value": 1.85E+16,
+      "unit": "GeV",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
+        "note": "the epoch, as the result states it"
+      }
+    },
+    "origin_of_matter_frames_high": {
+      "value": 5.56E+4,
+      "unit": "frames per Hubble time",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
+        "note": "with origin_of_matter_frames_low, the range the observed excess gives; see also frames_at_washout_10"
+      }
+    },
+    "origin_of_matter_frames_low": {
+      "value": 2.55E+4,
+      "unit": "frames per Hubble time",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "the origin of matter at `1.25e16` to `1.85e16` GeV, the grand-unification scale, and no lower than `1.25e16` GeV",
+        "note": "see also frames_at_washout_46"
+      }
+    },
+    "join_relation_product": {
+      "value": 4.883E+65,
+      "unit": "cells x frames per Hubble time (N x n*)",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
+        "note": "the frame's relation between the final horizon and the frame count at the epoch"
+      }
+    },
+    "final_horizon_from_walk_low": {
+      "value": 8.8E+60,
+      "unit": "cells",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
+        "note": "from the walk's frame counts and the relation"
+      }
+    },
+    "final_horizon_from_walk_high": {
+      "value": 1.9E+61,
+      "unit": "cells",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "With `N × n* = 4.883e65`, those frame counts give a final horizon of `8.8e60` to `1.9e61` cells.",
+        "note": "from the walk's frame counts and the relation"
+      }
+    },
+    "final_horizon_measured": {
+      "value": 1.026E+61,
+      "unit": "cells",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range.",
+        "note": "see horizon_final_radius of cosmos.frame, 1.026028e61"
+      }
+    },
+    "frames_at_the_epoch": {
+      "value": 4.76E+4,
+      "unit": "frames per Hubble time",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The measured horizon is `1.026e61`, at `n* = 4.76e4` and `1.35e16` GeV, inside the walk's range.",
+        "note": "n* inside the walk's range"
+      }
+    },
+    "lightest_neutrino_mass": {
+      "value": 2.24,
+      "unit": "meV",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The same relation gives the lightest neutrino `2.24` meV.",
+        "note": "given by the relation"
+      }
+    },
+    "reader_tau_yukawa_low": {
+      "value": 0.4,
+      "unit": "dimensionless",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The frame predicts a lepton-flavour interaction a thousand times stronger at `1e16` GeV: a tau Yukawa of `0.4` to `0.7`, the value of Yukawa unification at tan β of 45 to 55.",
+        "note": "the predicted tau Yukawa, a prediction of this declaration"
+      }
+    },
+    "reader_tau_yukawa_high": {
+      "value": 0.7,
+      "unit": "dimensionless",
+      "source": {
+        "path": "OBJECT.md",
+        "quote": "The frame predicts a lepton-flavour interaction a thousand times stronger at `1e16` GeV: a tau Yukawa of `0.4` to `0.7`, the value of Yukawa unification at tan β of 45 to 55.",
+        "note": "the predicted tau Yukawa, a prediction of this declaration"
+      }
+    }
+  },
+  "rules": [
+    "One frame has a fixed duration, so the frame width in z shrinks as 1 over z on the radiation-era walk: n(z) = n_M z^2 frames per e-fold of z.",
+    "The two step orders differ by a half-frame shift of the read; the difference shows only when the read's strength changes between frames, and its size is that change times the yield's sensitivity.",
+    "On a ladder where the read's strength does not change between frames the two orders agree exactly (D = 0.0).",
+    "The order coefficient is the logarithmic slope of the yield in the reader's rate, c = d ln Tr / d ln kappa, and on fixed-duration frames the difference is minus the integral of rho(z) z^-2 dz over n_M.",
+    "Each heavy-neutrino decay feeds one sector, so the net per decay is half the earlier banked figure."
+  ],
+  "remainder": "the reader: the rate of 0.03 to 0.5 of the expansion rate that the walk requires (CAMPAIGNS.md, campaign 23)",
+  "kill": {
+    "text": "The signer's own recants, when a check that held for the coefficient claim is found not to hold (CC 3.1.11); the claim is recanted if a re-run of the const_tau example reads a relative difference above the claim's bound budget of 0.1 at any cell with |a_pred| >= 0.02. The root documents state no kill for the frame, and none is written here.",
+    "stated_at": "2026-11-29"
+  },
+  "not_claimed": [
+    "Measured in the two-sector leptogenesis model of the holon-baryo crate; the claim is one row, the relative difference of the measured coefficient to its prediction."
+  ],
+  "owed": [
+    "The washout 50 to 60 stake (running, blind)."
+  ]
+}

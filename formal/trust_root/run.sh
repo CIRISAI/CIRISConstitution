@@ -31,6 +31,9 @@ expect=(
   "plant_fork_freezes:Inv_ForkNeverFreezes"
   "plant_freeze_blocks_ends:Inv_FreezeAdoptionOnly"
   "plant_unnamed_receipts_count:Inv_NoServicesNoReceipt"
+  "plant_revoked_in_base:Inv_R1_LiveBase"
+  "plant_foreign_shrinks_base:Inv_R2_OwnRow"
+  "plant_one_voice_concludes:Inv_WornDown"
   "reading_vii_freeze:Inv_vii_Unconditional"
   "reading_vii_uncount:Inv_vii_Unconditional"
 )
@@ -43,6 +46,7 @@ witness=(
   "Wit_Rooted:anchored" "Wit_Stalled:anchored" "Wit_TipsWait:anchored"
   "Wit_ReceiptsHeldUnnamed:anchored" "Wit_ThirdVersion:anchored"
   "Wit_ThirdVersion:deep" "Wit_RecoveredRooted:deep"
+  "Wit_WornDownHeld:named" "Wit_ForeignVoiceCounts:named" "Wit_RecoveredFromUnbounded:named"
 )
 cfg_of() { [ "$1" = named ] && echo TrustRootVerdict.cfg || echo "TrustRootVerdict_$1.cfg"; }
 for e in "${expect[@]}"; do
@@ -53,7 +57,8 @@ for e in "${expect[@]}"; do
   if [ "$want" = ok ]; then
     echo "$out" | grep -q 'No error has been found' && r=PASS || r=FAIL
   else
-    echo "$out" | grep -qE "(Invariant|Action property) $want is violated" && r=PASS || r=FAIL
+    # a property over constants alone (the named count cases) is reported as "equal to FALSE"
+    echo "$out" | grep -qE "(Invariant|Action property) $want is violated|The invariant of $want is equal to FALSE" && r=PASS || r=FAIL
   fi
   [ -n "${LOGDIR:-}" ] && echo "$out" > "$LOGDIR/$c.log"
   [ $r = FAIL ] && { fail=1; echo "$out" | tail -25; }

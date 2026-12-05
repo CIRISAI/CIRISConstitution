@@ -15,7 +15,7 @@ the rows a host holds, the host owner's key and the host's clock:
 | `submit` | whether a host runs a unit another host submitted | 2.7.11 |
 | `halted` | the accord's halt at a host: one holder latches, the fuse, a majority confirms or resumes | 4.2.1.1, 4.2.1.3 |
 | `chain`, `load` | the profile digest derived from the `identity_amendment` chain from its base link, and the load gate; with no base link, the template alone | 2.7.11, 3.1.5 |
-| `may_dispatch` | the dispatch gate: a review record over the recomputed fingerprint; an objection binds its fingerprint and is carried into later reviews; an approval | 2.7.11, 4.3 |
+| `may_dispatch` | the dispatch gate: a review record over the recomputed fingerprint; an objection binds its fingerprint, is withdrawn only by a later pass of all its faculties naming it or else needs a trusted row, and is carried into later reviews; an approval | 2.7.11, 4.3 |
 | `trust_of`, `may_effect` | derived trust as the least over a row's past, and the effect gate: a declared derivation, claimed authority, a row binding others | 2.7.11, 2.7.5 |
 
 **What is checked** (`check_admission.py`, compared with `admission_expected.tsv`). Each case's expected answer is
@@ -31,14 +31,14 @@ written by the case from how its world was made, never by the model.
 | P6 | a withdrawal ends it forward | withdrawals ignored; a stranger withdraws |
 | P7 | a halt stops every effect from receipt | no halt; a stranger halts; no fuse; one holder resumes; the halt stops computing |
 | P8 | capabilities only attenuate | no attenuation; the sender's standing carries to the receiver |
-| P9 | dispatch executes only the reviewed fingerprint | unreviewed dispatch; the reviewed fingerprint trusted over a recomputation; three of four; a self-discharged objection; the same fingerprint passing over an undischarged objection; an objection binding the whole thought; an earlier objection not carried; an approval not bound to its call |
+| P9 | dispatch executes only the reviewed fingerprint | unreviewed dispatch; the reviewed fingerprint trusted over a recomputation; three of four; a self-discharged objection; the same fingerprint passing over an undischarged objection; an objection binding the whole thought; an earlier objection not carried; an approval not bound to its call; a withdrawal by any faculty; by some of the objecting faculties; by a pass before the objection; by a pass that does not name it |
 | P10 | a profile loads only when its derived digest matches; with no base link the template alone runs; a base link anchors only when a seated person approved its exact digest | no check; a fork resolved by picking one; an amendment approved by the agent's key; the digests read as a set; an orphan amendment read as a base; amendments counted on an unanchored profile; an approval not bound to its digest |
 | P11 | a result is no more trusted than what it derives from | trust declared by the row; an undeclared derivation passes; claimed authority without its row; a binding row without acknowledgements |
 | P12 | every answer is the same in every arrival order | only the first statement held is read |
 | P13 | profile and code are one admission | the code scope accepts a program; the profile scope accepts an unauthorised amendment |
 | P14 | a unit of the attested build runs under the build alone | an unblessed build; a build that names any digest |
 
-Fourteen properties hold over 92 cases, and all 48 planted breaks are caught, in twelve arrival orders, under a
+Fourteen properties hold over 106 cases, and all 54 planted breaks are caught, in twelve arrival orders, under a
 second.
 
 **The derived digests** (`digest_vectors.py`, written to `digest_vectors.json`): twenty-four known answers for the call

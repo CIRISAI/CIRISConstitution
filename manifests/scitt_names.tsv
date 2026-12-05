@@ -40,7 +40,7 @@ token	lineage_head_lags_roster	keep		a head that does not cover a roster change
 token	cosignatures	keep		the voices of a counted row	
 token	cosigned	keep		counted under a group's protocol	
 token	cosigned_act	keep		the policy of a counted act	
-token	cosigned_at	keep		the instant of a count	
+token	cosigned_at	retire		the instant of a count	A voice is a further statement over the same payload and states no instant beyond the payload's own (CC 2.6.2); the earlier form keeps the member at CC 8.11.9.
 token	witness	keep		the identity type and the age-assurance level	Kept by ruling.
 token	witness_relation	keep		how an attester stands to what it attests	
 token	witness_diversity	keep		the family's stem	
@@ -49,3 +49,7 @@ token	witness_quorum	rename	receipt_quorum	the charter member, as the text names
 token	witness_cadence_secs	rename	receipt_cadence_secs	the charter member, as the text names it	
 member	attestation-envelope receipter	new		who acknowledges the acts exercised under an offer	A receipt here is the kernel's: a voice's acknowledgement of an act (CC 2.7.5), not the Receipt of RFC 9943.
 token	receipter	new		the offer's member, as the text names it	As above.
+token	receipt_no_instant	keep		a Receipt that carries no instant of issue	The verifier already refuses a head Receipt so; the text extends it to every Receipt.
+token	own_receipt_pending	new		an offer of a blob waiting for the offering node's own custody report	A receipt here is a holder's `here` custody report (CC 3.1.3.3), not the Receipt of RFC 9943.
+token	sender_no_receipt	new		a blob received from a sender outside the file row's audience, or whose custody report for it is ended	As above.
+token	sender_receipt_pending	new		a blob from a sender in the file row's audience waiting for that sender's custody report	As above.
