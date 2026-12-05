@@ -4006,8 +4006,8 @@ p6	175	6.1.5	kernel	erasure	none		MUST	restates	6.1.2	Revocation does not requir
 p6	175	6.1.5	kernel	erasure	erasure_route	*	MAY	restates	2.4.1.1	The signer of a withdrawn row, and a party the row names, may keep the row and its withdrawal at self scope, served to no one; a second declared gate before forced descent; withdrawn content descends on every other holder	
 p6	175	6.1.5	kernel	erasure	erasure_route	*	is	restates	2.4.1.1	The kept-copy gate never stands in front of a deletion window, an affiliation's erasure limb or a decay stage the keeper owes	
 p6	176	6.1.5	family	row_shape	evidence_screen	custody	MUST	states		N6: a holding claim counted toward holders or rarity is possession-challengeable (answers a chunk request or carries a proof of possession)	
-p6	176	6.1.5	kernel	audience	evidence_screen	custody	MUST_NOT	states		Unverified holding claims never lower another node's retention priority	
-p6	176	6.1.5	kernel	audience	formula	custody	is	states		Weight rule where no challenger runs: a possession-verified claim counts 2, a signed-only claim 1, an unverified claim 0	
+p6	176	6.1.5	kernel	audience	evidence_screen	custody	is	states		No holding claim lowers another node's retention priority; a node sets its own by its writes alone	
+p6	176	6.1.5	kernel	audience	formula	custody	is	states		Where no challenger runs, a signed here counts as held	
 p6	177	6.1.5	mechanism	media	none		MUST	states		N7: a holder and a recovering node verify each chunk against the item's signed per-chunk SHA-256	
 p6	178	6.1.5	kernel	audience	replication		MUST	states	5.4.6	SR-2/SR-3: anonymous-tier content is exempt from swarm retention (LRU only, no holding claim, compress request or rarest-first); recover-from-any-holder covers only the witnessed corpus	
 p6	179	6.1.5	mechanism	conformance	none		is	states		PIN line: holding-claim and compress-request preimages are pin-normative with chunk ids sorted ascending; compute_rarity_score is a recommendation; retention_priority is edge-internal, never on the wire	
