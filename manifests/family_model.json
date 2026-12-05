@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "ee84c152ea7f47dfa958af5cfbcefbc70f8e86037849c7b52b0fb815c9d5f1e0",
+  "registry_sha256": "38729091b8df3e84054daf58bbc7d840dae1e18539d3d5bf69a535740bca6fb4",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
