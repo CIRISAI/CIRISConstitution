@@ -2737,7 +2737,7 @@ p4	945	4.4.3.20	family	expiry	lifecycle	consent	is	restates	4.4.3.28,8.11.2	A PA
 p8	x	8.11.23	kernel	wire	body	consent	MUST_NOT	restates	2.1,8.11.2	All other envelope fields ride the omit rule; the signer must not re-default	
 p4	945	4.4.3.20	family	row_shape	body	consent	is	states		Additional REQUIRED members are a :v2 bump, never a silent :v1 addition	
 p4	945	4.4.3.20	mechanism	wire	body	consent	is	restates	2.6.1.1,2.6.1.2	attesting_key_id and subject_key_id are identity references, never re-cased; hash and pubkey byte fields are byte strings	
-p4	947	4.4.3.20	family	row_shape	body	delegates_to	is	states	2.4.1	The login delegates_to carries attested_key_id the agent occurrence, canonical scopes, purpose act_as_user, valid_from, valid_until and signed_at	
+p4	947	4.4.3.20	family	row_shape	body	delegates_to	is	states	2.4.1	The login delegates_to carries attested_key_id the agent occurrence, canonical scopes, purpose act_as_user, valid_from, valid_until and asserted_at	
 p4	959	4.4.3.20	family	row_shape	body	identity_occurrence	is	states	3.3.6,3.3.6.2	The transport binding is a scores row of subject_kind identity_occurrence carrying identity_key_id, occurrence_key_id, device_class and transport_destination	
 p4	959	4.4.3.20	family	signer	signer_rule	identity_occurrence	is	states		The transport binding is signed by identity_key_id or a current occurrence	
 p4	966	4.4.3.20	family	row_shape	body	identity_occurrence	is	states	3.3.7	device_class is the closed set phone, laptop, server, embedded, service, agent; personal is phone or laptop	

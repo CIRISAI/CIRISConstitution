@@ -1115,7 +1115,8 @@ community {
   members: [
     // founders: the three holders the genesis bundle names — human-held accord_holder
     // keys, founders directly. Each signs the birth row once, after the genesis;
-    // every later change is 2-of-3. Not the installs' keys.
+    // every later change is 2-of-3. Not the installs' keys. Each entry also
+    // carries joined_at, POSIX milliseconds (CC 2.6.1.4), left out here.
     {key_id: "A1", role: founder},
     {key_id: "B1", role: founder},
     {key_id: "C1", role: founder},
@@ -1222,7 +1223,7 @@ A front-run that installs a live adversarial owner is therefore reversible. A pa
 
 Reclaim MUST NOT move a key from incumbent to claimant in one act. Passing through the unowned state is what keeps the single-owner invariant, and keeps an unclaimed node closed to the first claimant.
 
-**Adding a device.** The genesis binding of a person's *next* node is set by the owner's own pen on a node they already own, while the self's roster holds one key. With two or more keys a new `user`-role key lands by the self-roster door ([CC 3.3.6.4](#3.3.6.4)). That door is a strict majority of the live roster, the proposer included, or the lone path after its window unless a strict majority of the other members objects. Either way it is peer to peer, with no canonical store. **(a)** On the pairing plane an unowned node may originate exactly one kind of message: a **device-join request**. Its own key record and its own route are possession rows, public like any unowned node's ([CC 5.4.6](part_5_transport_substrate.md#5.4.6)), and this rule does not reach them. It is an opaque request of kind `0x0000_0002` that carries exactly two fields, `key_record` (the sender's own key record, self-signed: scrub key, `key_id` and signing key are one key) and `challenge` (32 fresh random bytes, present exactly when `key_record` is). It is signed by its node key, with the public halves of its occurrence keys in the record, and carries no attestation, no route and no third party's record. The receiver checks, in this order and before any cryptography: a per-sender-key rate, a per-link rate, then a node-wide ceiling on pending requests; only then does it verify the record and the signature. A known key takes the ordinary path and its record is ignored; an unknown key without a record is dropped; it serves and asserts nothing else until bound. The request moves no trust state and confers nothing, so T8 (i) is untouched, and the receiving node holds it only while its owner has opened "add a device" for a bounded window. **(b)** The owner's one approval signs **two rows, each standing alone**: the owner-binding `delegates_to(owner → new node, infra:*)` of this section and the new node's device occurrence under the owner's self ([CC 3.3.6](#3.3.6)). The binding is admitted first and the occurrence second, and the new node applies the binding through its own setup door before it links. **(c)** The availability residual is accepted and bounded. The receiving node holds at most a fixed number of pending join requests and one per sender key. So a flooder who refills free keys can keep the receiving node's ceiling full and delay a join. That is availability, not safety, and is met by the owner-opened window, fair eviction and the joiner's retry. It is never met by a proof-of-work stamp, which would price joining against the preamble's precondition that joining costs nothing. **(d)** The **matching code** the owner compares MUST be derived by the owner's own node from the request (requester key and challenge) and MUST NOT be supplied by the requester; the derivation is the implementer's. The request's signature, and any proof of the join a host signs, is under a signature suite in force ([CC 2.6.1.13](part_2_the_grammar.md#2.6.1.13)); its preimage stays the implementer's. **(e) Under the per-link hybrid seal ([CC 5.3.3.10](part_5_transport_substrate.md#5.3.3.10) E1), the joining device is unowned but never anonymous.** The seal admits an initiator with no owner-binding on the pairing plane only, and binds the initiator's **self-signed node key** into the handshake. The key that opened the sealed link, the key that signed the device-join request and the key the matching code is derived from MUST be one key. The responder is the owner's announced node authenticated by its published transit pair, and a link opened this way carries the pairing plane and nothing else. Proof of possession verifies the key's `key_id` fingerprint against its public key ([CC 2.6.8](part_2_the_grammar.md#2.6.8)), so a self-signed record cannot claim another key's id. Together these close on-path substitution. What the person types into the new device and the device's fresh keys cross under post-quantum confidentiality. The device they approve is provably the device that asked, the first device still tells a stranger nothing before approval, and nobody can dial an unowned node. A fresh device roots the canonical nodes' transit pairs from the genesis bundle ([CC 5.3.4](part_5_transport_substrate.md#5.3.4), `serve_transport_destinations`), seals to one, and replicates the owner node's announced binding before it dials the owner node. **(f) Offline or LAN-only pairing:** where no canonical node is reachable, the owner's device-join pairing payload (the [CC 2.6.8](part_2_the_grammar.md#2.6.8) contact code or its QR form) carries the owner node's transit pair. The new device pins it **for that one pairing link only**, never stores it as Rooted, and every key-bound rule of (e) applies unchanged.
+**Adding a device.** The genesis binding of a person's *next* node is set by the owner's own pen on a node they already own, while the self's roster holds one key. With two or more keys a new `user`-role key lands by the self-roster door ([CC 3.3.6.4](#3.3.6.4)). That door is a strict majority of the live roster, the proposer included, or the lone path after its window unless a strict majority of the other members objects. Either way it is peer to peer, with no canonical store. **(a)** On the pairing plane an unowned node may originate exactly one kind of message: a **device-join request**. Its own key record and its own route are possession rows, public like any unowned node's ([CC 5.4.6](part_5_transport_substrate.md#5.4.6)), and this rule does not reach them. It is an opaque request of kind `0x0000_0002` that carries exactly two fields, `key_record` (the sender's own key record, self-signed: scrub key, `key_id` and signing key are one key) and `challenge` (32 fresh random bytes, present exactly when `key_record` is). It is signed by its node key, with the public halves of its occurrence keys in the record, and carries no attestation, no route and no third party's record. The receiver checks, in this order and before any cryptography: a per-sender-key rate, a per-link rate, then a node-wide ceiling on pending requests; only then does it verify the record and the signature. A known key takes the ordinary path and its record is ignored; an unknown key without a record is dropped; it serves and asserts nothing else until bound. The request moves no trust state and confers nothing, so T8 (i) is untouched, and the receiving node holds it only while its owner has opened "add a device" for a bounded window. **(b)** The owner's one approval signs **two rows, each standing alone**: the owner-binding `delegates_to(owner → new node, infra:*)` of this section and the new node's device occurrence under the owner's self ([CC 3.3.6](#3.3.6)). The binding is admitted first and the occurrence second, and the new node applies the binding through its own setup door before it links. **(c)** The availability residual is accepted and bounded. The receiving node holds at most a fixed number of pending join requests and one per sender key. So a flooder who refills free keys can keep the receiving node's ceiling full and delay a join. That is availability, not safety, and is met by the owner-opened window, fair eviction and the joiner's retry. It is never met by a proof-of-work stamp, which would price joining against the preamble's precondition that joining costs nothing. **(d)** The **matching code** the owner compares MUST be derived by the owner's own node from the request (requester key and challenge) and MUST NOT be supplied by the requester; the derivation is the implementer's. The request's signature, and any proof of the join a host signs, is under a signature suite in force ([CC 2.6.1.13](part_2_the_grammar.md#2.6.1.13)); its preimage stays the implementer's. **(e) Under the per-link hybrid seal ([CC 5.3.3.10](part_5_transport_substrate.md#5.3.3.10) E1), the joining device is unowned but never anonymous.** The seal admits an initiator with no owner-binding on the pairing plane only, and binds the initiator's **self-signed node key** into the handshake. The key that opened the sealed link, the key that signed the device-join request and the key the matching code is derived from MUST be one key. The responder is the owner's announced node authenticated by its published transit pair, and a link opened this way carries the pairing plane and nothing else. Proof of possession verifies the key's `key_id` fingerprint against its public key ([CC 2.6.8](part_2_the_grammar.md#2.6.8)), so a self-signed record cannot claim another key's id. Together these close on-path substitution. What the person types into the new device and the device's fresh keys cross under post-quantum confidentiality. The device they approve is provably the device that asked, the first device still tells a stranger nothing before approval, and nobody can dial an unowned node. A fresh device roots the canonical nodes' transit pairs from the genesis bundle ([CC 5.3.4](part_5_transport_substrate.md#5.3.4), the seat bindings the bundle names), seals to one, and replicates the owner node's announced binding before it dials the owner node. **(f) Offline or LAN-only pairing:** where no canonical node is reachable, the owner's device-join pairing payload (the [CC 2.6.8](part_2_the_grammar.md#2.6.8) contact code or its QR form) carries the owner node's transit pair. The new device pins it **for that one pairing link only**, never stores it as Rooted, and every key-bound rule of (e) applies unchanged.
 
 ##### Stewardship by kind of key, and the guardianship of a minor
 
@@ -1571,17 +1572,18 @@ A `takedown_notice` is a signed wire artifact carrying a legal takedown request.
 ```
 takedown_notice {
   content_sha256: bytes32 // SHA-256, a byte string per CC 2.6.1.2
-  content_holder_key_ids: [key_id,...] // peers known to hold the bytes
-  claimant_key_id: key_id // the federation_keys row issuing the notice; absent on a steward purge
+  content_holder_key_ids: [identity_ref,...] // peers known to hold the bytes
+  claimant_key_id: identity_ref // the federation_keys row issuing the notice; absent on a steward purge
   legal_basis: LegalBasis // closed-set enum per below
   jurisdiction: string // ISO 3166-1 alpha-2 + optional sub-division
   good_faith_statement: string // claimant's good-faith assertion text
   claim_text: string // the substantive claim being made
-  evidence_refs: [URI or sha256,...] // backing material
+  evidence_refs: [hash_digest,...] // backing material, by content hash (CC 2.6.1.4)
   perceptual_hash: Option<PerceptualHash> // optional; PDQ / PhotoDNA / etc.
   counter_notice_channel: Option<URI> // where counter-notices may be filed
   asserted_at: uint // POSIX milliseconds per CC 2.6.2
   expires_at: Option<uint> // optional auto-expiry; milliseconds per CC 2.6.2
+  // and refs, cohort_scope and the logical names of CC 2.6.1.4 (takedown-notice)
 }
 ```
 
@@ -1888,11 +1890,11 @@ The canonical envelope shape when consent is the primary subject of the Contribu
 consent_record {
   subject_key_id: key_id // the subject declaring stance, or on a partnership half the partner, CC 4.4.3.20 (federation_keys
     // OR canonical-hash per CC 2.3.2)
-  target_key_id: key_id | null // optional: producer/recipient for bilateral grants
+  target_key_id: Option<identity_ref> // optional, absent and never null: producer/recipient for bilateral grants
   stance: ConsentStance // closed-set enum per below
   scope: [ConsentScope,...] // open vocab; see CC 3.3.1
   asserted_at: uint // POSIX milliseconds per CC 2.6.2
-  valid_until: Option<rfc3339> // null = indefinite
+  valid_until: Option<uint> // POSIX milliseconds; absent = indefinite
   deletion_sla_days: Option<u32> // for revocations: producer obligation window
     // (composes with `consent:deletion_sla:{days}`)
   decay_protocol: Option<string> // optional: named multi-stage decay path
@@ -2388,7 +2390,8 @@ Value transfer itself is **not** a CEG primitive — it rides external rails (US
 
 ```
 settlement {
-  settled_action_ref: contribution_id // the federation action this paid for
+  settled_action_ref: row_id // the federation action this paid for, named in refs
+    // under the also role cites (CC 2.6.1.3)
     // (or via subject_key_ids / topical_relation:settles)
   rail: string // open vocab; e.g. "base:usdc", "stellar:usdc", "x402"
   settlement_ref: string // chain tx hash / x402 receipt id — cited the way
@@ -2396,7 +2399,7 @@ settlement {
     // is just another evidence reference
   amount_commitment: Option<string> // cleartext "12.50" (public case) OR a hash/range
     // commitment (private/selective-disclosure case)
-  settled_at: rfc3339_canonical
+  settled_at: ms_time // POSIX milliseconds
   // visibility via the envelope cohort_scope: default the narrowest cohort holding payer and payee;
   // `federation` opt-in for transparency (e.g. creator revenue, DAO treasury flows)
 }
@@ -2554,7 +2557,7 @@ scores {
   dimension: "identity:canonical_binding:{H}", // H = the canonical hash being claimed
   score: <positive>,
   witness_relation: self,
-  asserted_at: rfc3339_canonical,
+  asserted_at: <ms-time>,
 }
 ```
 
@@ -2632,9 +2635,9 @@ These are `hard_case` **event kinds** — the `kind` column of a hard-case event
 ```
 hard_case:family_membership_change:{family_key_id} (payload)
   change_kind: "added" | "removed" // the direction (pins the removal signal)
-  subject_key_id: key_id // the member added/removed
-  cohort_key_id: key_id // the family (or community) key
-  effective_at: rfc3339_canonical // the membership-change instant; on removal this is
+  subject_key_id: identity_ref // the member added/removed
+  cohort_key_id: group_ref // the family (or community) id
+  effective_at: ms_time // the membership-change instant; on removal this is
     // the re-key epoch boundary (CC 4.4.3.22) after which the
     // removed member receives no new wrapped content
 ```
