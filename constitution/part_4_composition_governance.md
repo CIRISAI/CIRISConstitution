@@ -79,7 +79,7 @@ This entry fixes the scope of the accord's authority. It says what a `HUMANITY_A
 - `accord:lifecycle:active`, and the accord heartbeat `accord:lifecycle:v1` ([CC 3.4.1](part_3_the_namespace.md#3.4.1));
 - the genesis bundle ([CC 5.3.4](part_5_transport_substrate.md#5.3.4)), whose count is the **canonical conferral**, and the **pipeline-attest grant** below;
 - the [CC 4.5.1](#4.5.1) step-5 amendment sign-off and the [CC 4.5.1.2](#4.5.1.2) entrenched ratification;
-- the agent text manifest statement of [CC 3.1.2](part_3_the_namespace.md#3.1.2);
+- the agent text manifest statements of [CC 3.1.2](part_3_the_namespace.md#3.1.2), of the accord, template and reasoning manifests;
 - every later genesis bundle, a roster change or a holder's recovery ([CC 4.2.6](#4.2.6)); and
 - the corresponding `FederationAnnouncement` priority `AccordCarrier`.
 

@@ -28,6 +28,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 - A device ends its vouch for one room by a `withdraws` row, and a Commit with that withdrawal in its past does not carry the leaf (5.1).
 - A joiner reads the Commit its Welcome cites against the Welcome's tree (5.1).
 - An agent its owner has stopped stays stopped until that owner clears the stop (7.5.5).
+- An agent loads three holder-signed manifests, the accord manifest, the template manifest and the reasoning manifest (domain `ciris.reasoning_manifest.v1`), verifies each before it acts and does not run on one that fails, `agent_manifest_unverified` (3.1.2.1, CIRISAgent#1410). A change to a covered file is a re-sign. Every trace carries `reasoning_manifest_sha256`, the generic member of RATCHET crc-v1e section 10, beside `policy_version` and `policy_sha256` (3.1.5; the store's re-pin is CIRISPersist#1308). The template's base link reads the holder-signed template manifest (2.7.11).
 - A Welcome makes the Commit it cites a start for its reader only where the reader is a joiner, asked to enter, or has acknowledged that Commit; a start takes the place of no Commit it names (5.1).
 - A device that takes a start places a KeyPackage row naming the Commit it joined at, under `refs.also.cites` (5.1, 2.6.1.4).
 - A seated device whose leaf is out asks to be added again by withdrawing its earlier vouch, and the committer names that withdrawal (5.1).

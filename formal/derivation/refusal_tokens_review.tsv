@@ -74,6 +74,7 @@ age_assurance	not_a_token		family or row-type name
 age_self_declared	not_a_token		enumeration value, not a fault
 agent_files	not_a_token		family or row-type name
 agent_integrity	not_a_token		family or row-type name
+agent_manifest_unverified	refusal		the agent does not run; best reading
 aggregate_source_duplicate	detail		reason carried with federation_malformed_row
 aggregation_algorithm_id	not_a_token		payload or envelope member
 aggregation_meta	not_a_token		registry or manifest member, or a file name
