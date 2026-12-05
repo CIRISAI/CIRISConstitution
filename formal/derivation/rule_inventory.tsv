@@ -2795,7 +2795,7 @@ p4	1146	4.4.3.30	kernel	withdraw	projection	consent,withdraws	is	states		An admi
 p4	1152	4.4.3.30	family	supersede	lifecycle	consent	is	states		A revoke is terminal for the grant it names by supersedes_id; a party's revoke puts out every grant of that party asserted at or before it	
 p4	1153	4.4.3.30	family	supersede	lifecycle	consent	is	states		A later grant is a new grant with a new id resolved on its own; no replay or later-dated copy of a revoked grant reopens it	
 p4	1159	4.4.3.30	family	supersede	projection	consent	is	states		Among unrevoked, unsuperseded grants the latest by asserted_at wins	
-p4	1165	4.4.3.30	family	consent_fold	projection	consent	is	states		Result: revoked if no grant stands and a revoke exists; expired if only expired or superseded rows remain	
+p4	1165	4.4.3.30	family	consent_fold	projection	consent	is	states		Result: revoked if no grant stands and a revoke exists; expired if only expired rows remain	
 p4	1168	4.4.3.30	family	expiry	lifecycle	consent	is	states		A grant is expired when a consent:state:expired row supersedes it or its valid_until passed without renewal; otherwise granted	
 p4	1173	4.4.3.30	family	consent_fold	projection	consent	MAY	states		A substrate may cache resolution per (T, s) until the earliest valid_until it read, invalidating on any new consent write from a party of s or admitted withdraws against a row it read or an expiry of a row it read	
 p4	1179	4.4.3.31	family	expiry	window	consent	is	states		TEMPORARY is consent:state:granted with valid_until = asserted_at + 14d by default and auto-renew on interaction	table

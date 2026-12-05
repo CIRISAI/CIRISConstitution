@@ -140,11 +140,9 @@ conscience:optimization_veto	recant	admitted	recanted	author	selfAct	false	attes
 consent:community_trust	attest	none	admitted	owner	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 consent:community_trust	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 consent:decay:{stage}	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
-consent:decay:{stage}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
 consent:deletion_complete	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 consent:deletion_sla:{days}	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 consent:deletion_sla:{days}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
-consent:deletion_sla:{days}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
 consent:partnership_accept	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 consent:partnership_accept	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 consent:partnership_grant	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
@@ -155,13 +153,10 @@ consent:replication:{version}	supersede	admitted	superseded	author	selfAct	true	
 consent:scope:{kind}	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 consent:state:{stance}	attest	none	admitted	owner,self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 consent:state:{stance}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
-consent:state:{stance}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
 consent:stream:{kind}	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 consent:stream:{kind}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
-consent:stream:{kind}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
 consent:{kind}	attest	none	admitted	owner,self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 consent:{kind}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
-consent:{kind}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
 content_class:{class}	attest	none	admitted	registered	mirror	true	withdraw	selfAct	true	derived	cc-table	derived
 content_class:{class}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	mirror	false	code-v61	code-v61	derived
 content_rating:{scheme}:{rating}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
@@ -267,6 +262,10 @@ holon:claim	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	d
 holon:claim	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
 holon:claim	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
 holon:claim	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
+holon:stake	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
+holon:stake	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+holon:stake	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+holon:stake	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
 identity:canonical_binding:{canonical_hash}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 identity:canonical_binding:{canonical_hash}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 identity:occurrence	attest	none	admitted	self	two_path	true	withdraw	selfAct	true	derived	cc-table	derived

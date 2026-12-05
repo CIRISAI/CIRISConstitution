@@ -140,6 +140,7 @@ def more(s):
     one("kp:dave", "mls:key_package", "dave", ["self"], "Dave's phone publishes a KeyPackage for its vouched leaf at the room's scope: the member's own row")
     one("commit:1", "mls:commit", "bob", ["self"], "Bob's phone commits the roster head the room's count reached, spending Dave's KeyPackage: one member's row, never counted")
     one("welcome:1", "mls:welcome", "bob", ["member"], "Bob's phone sends Dave the Welcome that follows its Commit, placed at self with Dave named: the committer's row, never the joiner's")
+    one("stake:1", "holon:stake", "dave", ["registered"], "Dave signs that a stake statement's checks held over the digests he cites, before any claim that follows it")
     one("holon:1", "holon:claim", "dave", ["registered"], "Dave signs a claim that a holon declaration's checks held over the digests he cites; the reader's trust set weighs it")
     one("regard:1", "regard:{subject_kind}", "carol", ["registered"], "Carol vouches for the room by her regard for its listing, placed in public; it is her own word and no count")
     # 10. a deferral, and the seat that answers it

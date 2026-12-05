@@ -5,6 +5,8 @@
 token	kind	section	why
 ACTION_RESULT	not_a_token		enum of another surface (shutdown severity, trace result, capability gate, guardrail)
 benefit_exchanged	not_a_token		payload or envelope member
+bound_hi	not_a_token		payload or envelope member
+bound_lo	not_a_token		payload or envelope member
 CANONICAL_BYTES_VIOLATION	http_code		wire error code of the HTTP surface
 CLOCK_SKEW_VIOLATION	http_code		wire error code of the HTTP surface
 CONFERRAL_END	not_a_token		registry or manifest member, or a file name
@@ -20,6 +22,7 @@ min_feature_dim	not_a_token		payload or envelope member
 n_eff_floor	not_a_token		payload or envelope member
 NEVER_ALLOWED	not_a_token		enum of another surface (shutdown severity, trace result, capability gate, guardrail)
 NOT_FOUND	http_code		wire error code of the HTTP surface
+not_measured	not_a_token		enumeration value, not a fault
 RATE_LIMITED	http_code		wire error code of the HTTP surface
 RECEIPT_QUORUM_NOT_MET	http_code		wire error code of the HTTP surface
 requester_id	not_a_token		payload or envelope member

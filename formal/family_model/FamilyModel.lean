@@ -272,13 +272,13 @@ def f42 : FamilyRow :=
   ⟨"consent:community_trust", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit42 : fits f42 = true := by decide
 def f43 : FamilyRow :=
-  ⟨"consent:decay:{stage}", ⟨.process, [.attest, .replace], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"consent:decay:{stage}", ⟨.process, [.attest], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit43 : fits f43 = true := by decide
 def f44 : FamilyRow :=
   ⟨"consent:deletion_complete", ⟨.facts, [.attest], some ⟨.pre, some .identity⟩⟩, ⟨true, .legalHold, .byteEqual⟩⟩
 theorem fit44 : fits f44 = true := by decide
 def f45 : FamilyRow :=
-  ⟨"consent:deletion_sla:{days}", ⟨.rules, [.attest, .replace, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"consent:deletion_sla:{days}", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit45 : fits f45 = true := by decide
 def f46 : FamilyRow :=
   ⟨"consent:partnership_accept", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
@@ -293,13 +293,13 @@ def f49 : FamilyRow :=
   ⟨"consent:scope:{kind}", ⟨.facts, [.attest], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit49 : fits f49 = true := by decide
 def f50 : FamilyRow :=
-  ⟨"consent:state:{stance}", ⟨.rules, [.attest, .replace, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"consent:state:{stance}", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit50 : fits f50 = true := by decide
 def f51 : FamilyRow :=
-  ⟨"consent:stream:{kind}", ⟨.rules, [.attest, .replace, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"consent:stream:{kind}", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit51 : fits f51 = true := by decide
 def f52 : FamilyRow :=
-  ⟨"consent:{kind}", ⟨.rules, [.attest, .replace, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"consent:{kind}", ⟨.rules, [.attest, .withdraw], some ⟨.pre, some .identity⟩⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit52 : fits f52 = true := by decide
 def f53 : FamilyRow :=
   ⟨"content_class:{class}", ⟨.identity, [.attest, .withdraw], none⟩, ⟨false, .dsar, .none⟩⟩
@@ -707,27 +707,30 @@ def f187 : FamilyRow :=
   ⟨"holon:claim", ⟨.facts, [.attest, .replace, .withdraw, .recant], none⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit187 : fits f187 = true := by decide
 def f188 : FamilyRow :=
-  ⟨"mls:leaf_vouch", ⟨.identity, [.attest, .withdraw], none⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"holon:stake", ⟨.facts, [.attest, .replace, .withdraw, .recant], none⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit188 : fits f188 = true := by decide
 def f189 : FamilyRow :=
-  ⟨"mls:key_package", ⟨.identity, [.attest], none⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"mls:leaf_vouch", ⟨.identity, [.attest, .withdraw], none⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit189 : fits f189 = true := by decide
 def f190 : FamilyRow :=
-  ⟨"mls:commit", ⟨.process, [.attest], none⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"mls:key_package", ⟨.identity, [.attest], none⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit190 : fits f190 = true := by decide
 def f191 : FamilyRow :=
-  ⟨"mls:welcome", ⟨.process, [.attest], none⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"mls:commit", ⟨.process, [.attest], none⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit191 : fits f191 = true := by decide
 def f192 : FamilyRow :=
-  ⟨"window:{state}", ⟨.facts, [.attest], none⟩, ⟨false, .dsar, .none⟩⟩
+  ⟨"mls:welcome", ⟨.process, [.attest], none⟩, ⟨false, .dsar, .none⟩⟩
 theorem fit192 : fits f192 = true := by decide
+def f193 : FamilyRow :=
+  ⟨"window:{state}", ⟨.facts, [.attest], none⟩, ⟨false, .dsar, .none⟩⟩
+theorem fit193 : fits f193 = true := by decide
 
-def families : List FamilyRow := [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34, f35, f36, f37, f38, f39, f40, f41, f42, f43, f44, f45, f46, f47, f48, f49, f50, f51, f52, f53, f54, f55, f56, f57, f58, f59, f60, f61, f62, f63, f64, f65, f66, f67, f68, f69, f70, f71, f72, f73, f74, f75, f76, f77, f78, f79, f80, f81, f82, f83, f84, f85, f86, f87, f88, f89, f90, f91, f92, f93, f94, f95, f96, f97, f98, f99, f100, f101, f102, f103, f104, f105, f106, f107, f108, f109, f110, f111, f112, f113, f114, f115, f116, f117, f118, f119, f120, f121, f122, f123, f124, f125, f126, f127, f128, f129, f130, f131, f132, f133, f134, f135, f136, f137, f138, f139, f140, f141, f142, f143, f144, f145, f146, f147, f148, f149, f150, f151, f152, f153, f154, f155, f156, f157, f158, f159, f160, f161, f162, f163, f164, f165, f166, f167, f168, f169, f170, f171, f172, f173, f174, f175, f176, f177, f178, f179, f180, f181, f182, f183, f184, f185, f186, f187, f188, f189, f190, f191, f192]
+def families : List FamilyRow := [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34, f35, f36, f37, f38, f39, f40, f41, f42, f43, f44, f45, f46, f47, f48, f49, f50, f51, f52, f53, f54, f55, f56, f57, f58, f59, f60, f61, f62, f63, f64, f65, f66, f67, f68, f69, f70, f71, f72, f73, f74, f75, f76, f77, f78, f79, f80, f81, f82, f83, f84, f85, f86, f87, f88, f89, f90, f91, f92, f93, f94, f95, f96, f97, f98, f99, f100, f101, f102, f103, f104, f105, f106, f107, f108, f109, f110, f111, f112, f113, f114, f115, f116, f117, f118, f119, f120, f121, f122, f123, f124, f125, f126, f127, f128, f129, f130, f131, f132, f133, f134, f135, f136, f137, f138, f139, f140, f141, f142, f143, f144, f145, f146, f147, f148, f149, f150, f151, f152, f153, f154, f155, f156, f157, f158, f159, f160, f161, f162, f163, f164, f165, f166, f167, f168, f169, f170, f171, f172, f173, f174, f175, f176, f177, f178, f179, f180, f181, f182, f183, f184, f185, f186, f187, f188, f189, f190, f191, f192, f193]
 -- DATA END
 
 /-- Every family of the registry's classification fits its kind's profile, the carries firewall
 and the Record rule: one small theorem per family above (`fit0` ... ), generated with the data. -/
-theorem registry_fits : families.length = 193 := by rfl
+theorem registry_fits : families.length = 194 := by rfl
 
 /-- The one cell the registry fills that the first grid called a gap: Facts that carry. -/
 theorem facts_may_carry : allowed .facts .carries = true := rfl

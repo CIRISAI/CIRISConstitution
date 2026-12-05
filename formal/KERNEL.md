@@ -222,12 +222,12 @@ delegate only with the delegate's own signature (CC 4.4.3.19), and a custodian h
 need none and say why: a node in an infrastructure community, a key of a person's own roster, and a device
 under its owner. **open**: how the second signature travels and from when a delegation without it stops
 seating are not settled. **measured** (`manifests/family_model.json`, `formal/derivation/confers_text.tsv`): what a family confers is
-stated for 167 of 193 families. 143 claim and content families take one default, that a claim seats no one
+stated for 168 of 194 families. 144 claim and content families take one default, that a claim seats no one
 (CC 3.4.5.1). Twenty consents take their seat from `family_shapes.tsv`, and four families have a sentence of
 their own. **open**: 26 families confer nothing that a sentence states: 23 doors, two consents the shape
 table cannot run, and the consent prefix. Which segment of a family's name binds a key is filled for 163
 families; 28 have a segment that names another row and no word yet says so, a limit CC 8.3.4 names. Which answers read a family's
-rows is filled for all 193 from the expression language: every family is read by **state** and **stands**
+rows is filled for all 194 from the expression language: every family is read by **state** and **stands**
 through the default fold, a default checked for none of the 79 that take it, and 44 are also read by another
 answer. A row that must equal its own recomputation is stated for three families (CC 6.1.9) and for no other.
 
@@ -338,7 +338,7 @@ most one lease against that person's other devices.
 
 Every row family is one of four shapes: a **consent**, a **door**, a **claim** or **content**. A roster is a
 consent given by a count, and an acknowledgement is a claim. **measured**
-(`formal/derivation/family_shapes.tsv`, `formal/causal_kernel/check_shapes.py`): of the 193 families, 119 are
+(`formal/derivation/family_shapes.tsv`, `formal/causal_kernel/check_shapes.py`): of the 194 families, 120 are
 claims, 24 content, 25 doors, 15 consents and 7 both a consent and a door. Three fit none.
 
 The four are labels over two mechanisms. Removing the shapes in order, three orders leave the same two:

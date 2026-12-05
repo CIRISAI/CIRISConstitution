@@ -257,13 +257,13 @@
     "generator": "tools/build_cc_namespace.py",
     "n_components": 10,
     "n_components_normative": 8,
-    "n_families": 193,
+    "n_families": 194,
     "per_component": {
       "accord-agent": 36,
       "anti-sybil": 6,
       "attestation": 18,
       "cirisbench": 1,
-      "holon": 1,
+      "holon": 2,
       "lens": 9,
       "node": 53,
       "persist": 38,
@@ -328,7 +328,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "d825c6ae08f1b654de792e5a565f24b4b263ef4b27f6fa5098717922e00d10eb",
+    "registry_sha256": "e4fd00604001771ae71c5e152019500073fe5c0d76b5bce90119f6e6102c64b1",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -343,7 +343,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "c5ac01e93ce527a857217af10475c40d8cd7615a84a139751dc2d5a9d7971f95"
+    "source_sha256": "35b5adc1a9d1feb95d21d9efa5068c895958e08c7874b178a8b38c3498e79703"
   },
   "families": [
     {
@@ -2941,7 +2941,7 @@
     },
     {
       "cc_section": "3.1.11",
-      "description": "A signer's statement that the checks of a holon declaration's spec held for one claim over the digests the row cites.",
+      "description": "A signer's statement that the checks of the Holon Situation Language held for one claim over the digests the row cites.",
       "owning_component": "holon",
       "owning_repo": "CIRISHolon",
       "polarity": "boolean-via-score",
@@ -2955,6 +2955,25 @@
         {
           "class": "literal",
           "segment": "claim"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.11",
+      "description": "A signer's statement that the checks of the Holon Situation Language held for one stake statement over the digests the row cites.",
+      "owning_component": "holon",
+      "owning_repo": "CIRISHolon",
+      "polarity": "boolean-via-score",
+      "prefix": "holon:stake",
+      "reserved": false,
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "holon"
+        },
+        {
+          "class": "literal",
+          "segment": "stake"
         }
       ]
     },

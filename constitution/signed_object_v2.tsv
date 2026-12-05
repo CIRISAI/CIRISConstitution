@@ -218,6 +218,7 @@ occurrence_revocation	occurrence-revocation	"refs"	-	payload	eviction-refs	alway
 occurrence_revocation	occurrence-revocation	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 occurrence_revocation	eviction-refs	"head"	-	payload:refs	row-ref	always	3.3.6.4 2.7.8	The last landed self-roster row the signers stood on.
 occurrence_revocation	eviction-refs	"further_heads"	-	payload:refs	row-ref-set	where the row merges tips	3.3.6.4 2.7.8 2.6.1.2	The other tips the row merges, as a roster version names them: a set.
+occurrence_revocation	eviction-refs	"trusted_through"	-	payload:refs	row-ref-set	where the eviction names rows held good	4.4.3.30 2.6.1.11 3.1.3.2 2.6.1.2	The last rows of the evicted key held good: a set of at most 64.
 occurrence_revocation	eviction-refs	"also"	-	payload:refs	eviction-proof	always	2.6.1.7 3.3.6.4	The proof of the signers, which travels with the row.
 occurrence_revocation	eviction-proof	"cites"	-	payload:refs	row-ref-set	always	2.6.1.7 2.6.1.2	Each voice's key record and, where that key is bound by an occurrence, the occurrence: a set.
 revocation	entity-revocation	"author"	attesting_key_id	payload	identity-ref	always	3.1.1	The revoker.
@@ -315,6 +316,7 @@ mls_key_package	mls-key-package	"author"	attesting_key_id	payload	identity-ref	a
 mls_key_package	mls-key-package	"dimension"	dimension	payload	tstr	always	3.1.4	mls:key_package:v1; the row's type is scores.
 mls_key_package	mls-key-package	"message"	-	payload	bstr	always	5.1 2.6.1.10	The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind. A last-resort KeyPackage carries RFC 9420's own last_resort extension inside it.
 mls_key_package	mls-key-package	"suite"	-	payload	77 / 61517	always	5.1	The MLS ciphersuite of the KeyPackage, as an unsigned integer: 77 (0x004D) or 61517 (0xF04D), and no other value. It equals the suite inside message.
+mls_key_package	mls-key-package	"last_resort"	-	payload	true	iff the KeyPackage inside message carries the last_resort extension	5.1	The KeyPackage is a last-resort one: not spent by use, and served while no other KeyPackage of that device is unspent. A member's door checks it agrees with the extension inside message.
 mls_key_package	mls-key-package	"kem_xwing_pubkey"	-	payload	bstr .size 1216	on a joiner's row outside a private room	5.1 5.4.4	The device's static X-Wing public key, from its own seed. The Welcome that spends this KeyPackage is sealed to it.
 mls_key_package	mls-key-package	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed.
 mls_key_package	mls-key-package	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
@@ -330,7 +332,7 @@ mls_commit	mls-commit	"evidence_refs"	evidence_refs	payload	[hash-digest]	where 
 mls_commit	mls-commit	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	Where the row is placed: the room's scope.
 mls_commit	mls-commit	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
 mls_commit	mls-commit	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
-mls_commit	mls-commit	"refs"	-	payload	refs	always	5.1 2.6.1.3 2.7.7	The roster version it realises, under head, the room's version for a call group too; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev, each of the same gen and call; each KeyPackage it spends, under the also role cites; and the newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs.
+mls_commit	mls-commit	"refs"	-	payload	refs	always	5.1 2.6.1.3 2.7.7	The roster version it realises, under head, the room's version for a call group too; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev, each of the same gen and call; each KeyPackage it spends and each vouch withdrawal it follows, under the also role cites; and the newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs.
 mls_commit	mls-commit	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 mls_welcome	mls-welcome	"author"	attesting_key_id	payload	identity-ref	always	5.1 3.1.4	The committer. The CWT sub is the one joiner.
 mls_welcome	mls-welcome	"dimension"	dimension	payload	tstr	always	3.1.4	mls:welcome:v1; the row's type is scores.
@@ -538,21 +540,30 @@ holon_claim	holon-claim	"dimension"	dimension	payload	tstr	always	3.1.11	holon:c
 holon_claim	holon-claim	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.11	Where the row is placed: any scope; a claim's blobs are held for that scope's audience.
 holon_claim	holon-claim	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
 holon_claim	holon-claim	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
-holon_claim	holon-claim	"spec"	-	payload	tstr .size (1..128)	always	3.1.11	The declaration format whose checks were run, as ciris/holon-decl/0.
-holon_claim	holon-claim	"holon"	-	payload	tstr .size (1..128)	always	3.1.11	The holon's id: lower-case words joined by full stops, at most 128 bytes.
-holon_claim	holon-claim	"view"	-	payload	tstr .size (1..128)	always	3.1.11	The view's id, in the form of the holon's id.
-holon_claim	holon-claim	"consumer"	-	payload	tstr .size (1..128)	always	3.1.11	The consumer's id, in the form of the holon's id.
-holon_claim	holon-claim	"kind"	-	payload	tstr .size (1..64)	always	3.1.11	A token of the declaration's vocabulary, read from the blob; this document closes no set of kinds.
-holon_claim	holon-claim	"declaration"	-	payload	hash-digest	always	3.1.11 2.6.1.6	The SHA-256 digest of the declaration blob's stored bytes; it is among evidence_refs.
-holon_claim	holon-claim	"evidence_refs"	evidence_refs	payload	[+ hash-digest]	always	3.1.11 2.6.1.6	The declaration and every file the claim cites, each by its digest: a sequence.
+holon_claim	holon-claim	"spec"	-	payload	tstr .size (1..128)	always	3.1.11	The format whose checks were run: ciris/hsl/0, or ciris/holon-decl/0 until the format is frozen.
+holon_claim	holon-claim	"holon"	-	payload	tstr .size (1..128)	always	3.1.11	The holon's id: lower-case words joined by full stops, at most 128 bytes. The fold reads it.
+holon_claim	holon-claim	"read"	-	payload	tstr .size (1..128)	always	3.1.11	The id of the read, as text. The fold reads it.
+holon_claim	holon-claim	"readers"	-	payload	[+ tstr .size (1..128)]	always	3.1.11 2.6.1.2	The id of every reader of the read: a set, sorted bytewise, with no repeat.
+holon_claim	holon-claim	"among"	-	payload	"sequence" / "together" / "any"	iff readers holds two readers or more	3.1.11	How the readers read: absent on a read of one reader.
+holon_claim	holon-claim	"order"	-	payload	[+ tstr .size (1..128)]	iff among is sequence	3.1.11 2.6.1.2	The readers in their authored order: a sequence.
+holon_claim	holon-claim	"of"	-	payload	"reader" / "set"	always	3.1.11	reader where the claim is for one reader; set where it is for the readers together. The fold reads it.
+holon_claim	holon-claim	"reader"	-	payload	tstr .size (1..128)	iff of is reader	3.1.11	The one reader the claim is for. The fold reads it.
+holon_claim	holon-claim	"joint"	-	payload	"single" / "held" / "nothing" / "not_measured"	always	3.1.11	What the readers together hold, read from the blob; single on a claim of one reader.
+holon_claim	holon-claim	"kind"	-	payload	tstr .size (1..64)	always	3.1.11	A token of the format's vocabulary, read from the blob; this document closes no set of kinds. The fold reads it.
+holon_claim	holon-claim	"cut"	-	payload	hash-digest	always	3.1.11 2.6.1.6	The SHA-256 digest of the cut statement's stored bytes, the second of evidence_refs. The fold reads it.
+holon_claim	holon-claim	"declaration"	-	payload	hash-digest	always	3.1.11 2.6.1.6	The SHA-256 digest of the declaration blob's stored bytes, the first of evidence_refs.
+holon_claim	holon-claim	"evidence_refs"	evidence_refs	payload	[2* hash-digest]	always	3.1.11 2.6.1.6	The declaration, the cut, then every file the claim cites in the blob's order, each by its digest: a sequence.
 holon_claim	holon-claim	"score"	score	payload	fixed6-score	always	3.1.11 2.6.1.5	+10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
 holon_claim	holon-claim	"confidence"	confidence	payload	fixed6-unit	where the signer states a confidence	2.6.1.5	fixed6 in [0, 10^6].
-holon_claim	holon-claim	"body"	-	payload	holon-claim-body	where the claim states a bound	3.1.11 2.6.1.10	The bound the claim states; a claim of exact agreement carries no bound.
-holon_claim	holon-claim	"refs"	-	payload	refs	where the row follows an earlier row of its signer for the same claim	3.1.11 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role.
+holon_claim	holon-claim	"body"	-	payload	holon-claim-body	where the claim states a bound	3.1.11 2.6.1.10	The bound the claim states, or its enclosure; a claim of exact agreement carries no bound.
+holon_claim	holon-claim	"refs"	-	payload	refs	where the row follows an earlier row of its signer for the same claim, or a stake	3.1.11 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the stake's row it follows, under the also role cites, a set of one. No head and no other role.
 holon_claim	holon-claim	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
-holon_claim	holon-claim-body	"bound"	-	payload:body	body-decimal	always	3.1.11 2.6.1.2	The bound, a decimal fraction (tag 4); it MAY be negative.
+holon_claim	holon-claim-body	"bound"	-	payload:body	body-decimal	where the body carries no enclosure	3.1.11 2.6.1.2	The bound, a decimal fraction (tag 4); it MAY be negative.
+holon_claim	holon-claim-body	"bound_lo"	-	payload:body	body-decimal	iff the value is exact	3.1.11 2.6.1.5	The low end of an exact value's enclosure, a decimal fraction (tag 4). The exact value stays in the blob.
+holon_claim	holon-claim-body	"bound_hi"	-	payload:body	body-decimal	iff the value is exact	3.1.11 2.6.1.5	The high end of an exact value's enclosure, a decimal fraction (tag 4).
+holon_claim	holon-claim-body	"exact"	-	payload:body	tstr .size (1..64)	iff the value is exact	3.1.11	The token naming the exact value's field, of the format's vocabulary, read from the blob.
 holon_claim	holon-claim-body	"realised"	-	payload:body	body-decimal	iff basis is realised	3.1.11 2.6.1.2	The value realised, a decimal fraction (tag 4).
-holon_claim	holon-claim-body	"unit"	-	payload:body	tstr .size (1..64)	always	3.1.11	The bound's unit: a token of the declaration's vocabulary, read from the blob.
+holon_claim	holon-claim-body	"unit"	-	payload:body	tstr .size (1..64)	always	3.1.11	The bound's unit: a token of the format's vocabulary, read from the blob.
 holon_claim	holon-claim-body	"basis"	-	payload:body	"price" / "realised"	always	3.1.11	What the bound is stated on.
 window_step	window-step	"author"	attesting_key_id	payload	identity-ref	always	3.3.6.4	The key that holds the opener, or that lands the window: a key seated in the counted set at the head the opener names.
 window_step	window-step	"dimension"	dimension	payload	tstr	always	3.1.3	window:held:v1, window:landed:v1 or window:refused:v1; the states are closed at these three. The row's type is scores.
@@ -699,3 +710,23 @@ chunk_manifest	chunk-v4	"epoch"	-	object	uint	always	5.1	The epoch whose key sea
 chunk_manifest	chunk-v4	"seq"	-	object	uint	always	5.3.3.8	The chunk's index in the stream, strictly greater than the one before it. The chunk's seal binds the stream's id and seq.
 chunk_manifest	chunk-v4	"sha"	-	object	tstr .regexp "[0-9a-f]{64}"	always	3.1.3.4	The chunk's SHA-256 as 64 lowercase hexadecimal digits: its address.
 chunk_manifest	chunk-v4	"size"	-	object	uint	always	3.1.3.4	The chunk's length as stored, in bytes.
+holon_stake	holon-stake	"author"	attesting_key_id	payload	identity-ref	always	3.1.11	The signer, under its own name. The CWT sub is the stake's id as text.
+holon_stake	holon-stake	"dimension"	dimension	payload	tstr	always	3.1.11	holon:stake:v1; the row's type is scores.
+holon_stake	holon-stake	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.11	Where the row is placed: any scope; a stake's blobs are held for that scope's audience.
+holon_stake	holon-stake	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+holon_stake	holon-stake	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+holon_stake	holon-stake	"spec"	-	payload	tstr .size (1..128)	always	3.1.11	The format whose checks were run: ciris/hsl/0, or ciris/holon-decl/0 until the format is frozen.
+holon_stake	holon-stake	"stake"	-	payload	tstr .size (1..128)	always	3.1.11	The stake's id, as text. The fold reads it.
+holon_stake	holon-stake	"evidence_refs"	evidence_refs	payload	[2* hash-digest]	always	3.1.11 2.6.1.6	The stake statement, the frozen stake file, then each amendment in the blob's order, each by its digest: a sequence.
+holon_stake	holon-stake	"score"	score	payload	fixed6-score	always	3.1.11 2.6.1.5	+10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+holon_stake	holon-stake	"confidence"	confidence	payload	fixed6-unit	where the signer states a confidence	2.6.1.5	fixed6 in [0, 10^6].
+holon_stake	holon-stake	"refs"	-	payload	refs	where the row follows an earlier row of its signer for the same stake	3.1.11 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role.
+holon_stake	holon-stake	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+trace	trace-complete	"trace"	-	payload	{ * tstr => any }	iff the row carries no manifest	3.1.5 2.6.1.6	The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest.
+trace	trace-complete	"manifest"	-	payload	trace-manifest	iff the row carries no trace	3.1.5	The oversize form, a trace_manifest:v1 object, where the trace exceeds the envelope cap. Exactly one of trace and manifest.
+trace	trace-complete	"run_kind"	-	payload	"production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock"	always	3.1.5	The run the trace is of, closed. A mock trace is refused at federation-tier admission, trace_run_kind_mock.
+trace	trace-complete	"refs"	-	payload	refs	where the agent has an owner	3.1.5 2.4.1.1 2.6.1.3	The agent's owner-binding it signs under, under head; a trace of an agent with no owner names none.
+trace	trace-manifest	"schema"	-	payload	"trace_manifest:v1"	always	3.1.5	The pinned literal.
+trace	trace-manifest	"content_hash"	-	payload	tstr .regexp "sha256:[0-9a-f]{64}"	always	3.1.5 2.6.3	The SHA-256 of the referenced trace, sha256:-prefixed, in hex.
+trace	trace-manifest	"byte_len"	-	payload	uint .ge 1	always	3.1.5	The canonical byte length of the referenced trace, a positive integer.
+trace	trace-manifest	"component_count"	-	payload	uint	always	3.1.5	The components in the referenced trace, an integer of at least 0.

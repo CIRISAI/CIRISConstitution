@@ -131,10 +131,11 @@ occurrence-revocation = {
   * tstr => ceg-value,
 }
 
-; The refs of an eviction (CC 2.6.1.7, CC 3.3.6.4): the head, and the proof of its signers, both required; a closed map.
+; The refs of an eviction (CC 2.6.1.7, CC 3.3.6.4): the head, and the proof of its signers, both required; the evicted key's rows held good, at most 64 (CC 4.4.3.30); a closed map.
 eviction-refs = {
   "head": row-ref,                          ; The last landed self-roster row the signers stood on.
   ? "further_heads": row-ref-set,           ; The other tips the row merges, as a roster version names them: a set. (where the row merges tips)
+  ? "trusted_through": row-ref-set,         ; The last rows of the evicted key held good: a set of at most 64. (where the eviction names rows held good)
   "also": eviction-proof,                   ; The proof of the signers, which travels with the row.
 }
 
@@ -294,6 +295,7 @@ mls-key-package = {
   "dimension": tstr,                        ; mls:key_package:v1; the row's type is scores.
   "message": bstr,                          ; The serialized KeyPackage, signed inside by the leaf key the device's vouch names: a sealed member, never blind. A last-resort KeyPackage carries RFC 9420's own last_resort extension inside it.
   "suite": 77 / 61517,                      ; The MLS ciphersuite of the KeyPackage, as an unsigned integer: 77 (0x004D) or 61517 (0xF04D), and no other value. It equals the suite inside message.
+  ? "last_resort": true,                    ; The KeyPackage is a last-resort one: not spent by use, and served while no other KeyPackage of that device is unspent. A member's door checks it agrees with the extension inside message. (iff the KeyPackage inside message carries the last_resort extension)
   ? "kem_xwing_pubkey": bstr .size 1216,    ; The device's static X-Wing public key, from its own seed. The Welcome that spends this KeyPackage is sealed to it. (on a joiner's row outside a private room)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
@@ -303,7 +305,7 @@ mls-key-package = {
   * tstr => ceg-value,
 }
 
-; mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends under the also role cites.
+; mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends and each vouch withdrawal it follows under the also role cites.
 mls-commit = {
   "author": identity-ref,                   ; The one member whose device commits; the row is never counted.
   "dimension": tstr,                        ; mls:commit:v1; the row's type is scores.
@@ -314,7 +316,7 @@ mls-commit = {
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the room's scope.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The roster version it realises, under head, the room's version for a call group too; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev, each of the same gen and call; each KeyPackage it spends, under the also role cites; and the newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs.
+  "refs": refs,                             ; The roster version it realises, under head, the room's version for a call group too; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev, each of the same gen and call; each KeyPackage it spends and each vouch withdrawal it follows, under the also role cites; and the newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -575,33 +577,42 @@ owner-binding = {
   * tstr => ceg-value,
 }
 
-; holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration is an unsigned blob cited by its digest, which is among evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; no head.
+; holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration and the cut statement are unsigned blobs cited by their digests, the first and the second of evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; and the one stake's row it follows, under the also role cites; no head.
 holon-claim = {
   "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the holon's id as text.
   "dimension": tstr,                        ; holon:claim:v1; the row's type is scores.
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a claim's blobs are held for that scope's audience.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "spec": tstr .size (1..128),              ; The declaration format whose checks were run, as ciris/holon-decl/0.
-  "holon": tstr .size (1..128),             ; The holon's id: lower-case words joined by full stops, at most 128 bytes.
-  "view": tstr .size (1..128),              ; The view's id, in the form of the holon's id.
-  "consumer": tstr .size (1..128),          ; The consumer's id, in the form of the holon's id.
-  "kind": tstr .size (1..64),               ; A token of the declaration's vocabulary, read from the blob; this document closes no set of kinds.
-  "declaration": hash-digest,               ; The SHA-256 digest of the declaration blob's stored bytes; it is among evidence_refs.
-  "evidence_refs": [+ hash-digest],         ; The declaration and every file the claim cites, each by its digest: a sequence.
+  "spec": tstr .size (1..128),              ; The format whose checks were run: ciris/hsl/0, or ciris/holon-decl/0 until the format is frozen.
+  "holon": tstr .size (1..128),             ; The holon's id: lower-case words joined by full stops, at most 128 bytes. The fold reads it.
+  "read": tstr .size (1..128),              ; The id of the read, as text. The fold reads it.
+  "readers": [+ tstr .size (1..128)],       ; The id of every reader of the read: a set, sorted bytewise, with no repeat.
+  ? "among": "sequence" / "together" / "any", ; How the readers read: absent on a read of one reader. (iff readers holds two readers or more)
+  ? "order": [+ tstr .size (1..128)],       ; The readers in their authored order: a sequence. (iff among is sequence)
+  "of": "reader" / "set",                   ; reader where the claim is for one reader; set where it is for the readers together. The fold reads it.
+  ? "reader": tstr .size (1..128),          ; The one reader the claim is for. The fold reads it. (iff of is reader)
+  "joint": "single" / "held" / "nothing" / "not_measured", ; What the readers together hold, read from the blob; single on a claim of one reader.
+  "kind": tstr .size (1..64),               ; A token of the format's vocabulary, read from the blob; this document closes no set of kinds. The fold reads it.
+  "cut": hash-digest,                       ; The SHA-256 digest of the cut statement's stored bytes, the second of evidence_refs. The fold reads it.
+  "declaration": hash-digest,               ; The SHA-256 digest of the declaration blob's stored bytes, the first of evidence_refs.
+  "evidence_refs": [2* hash-digest],        ; The declaration, the cut, then every file the claim cites in the blob's order, each by its digest: a sequence.
   "score": fixed6-score,                    ; +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
   ? "confidence": fixed6-unit,              ; fixed6 in [0, 10^6]. (where the signer states a confidence)
-  ? "body": holon-claim-body,               ; The bound the claim states; a claim of exact agreement carries no bound. (where the claim states a bound)
-  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role. (where the row follows an earlier row of its signer for the same claim)
+  ? "body": holon-claim-body,               ; The bound the claim states, or its enclosure; a claim of exact agreement carries no bound. (where the claim states a bound)
+  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the stake's row it follows, under the also role cites, a set of one. No head and no other role. (where the row follows an earlier row of its signer for the same claim, or a stake)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
 
-; The body of a holon:claim that states a bound (CC 3.1.11); a claim of exact agreement carries no body.
+; The body of a holon:claim that states a bound (CC 3.1.11): a bound, or an exact value's enclosure of bound_lo, bound_hi and exact, never both; a claim of exact agreement carries no body.
 holon-claim-body = {
-  "bound": body-decimal,                    ; The bound, a decimal fraction (tag 4); it MAY be negative.
+  ? "bound": body-decimal,                  ; The bound, a decimal fraction (tag 4); it MAY be negative. (where the body carries no enclosure)
+  ? "bound_lo": body-decimal,               ; The low end of an exact value's enclosure, a decimal fraction (tag 4). The exact value stays in the blob. (iff the value is exact)
+  ? "bound_hi": body-decimal,               ; The high end of an exact value's enclosure, a decimal fraction (tag 4). (iff the value is exact)
+  ? "exact": tstr .size (1..64),            ; The token naming the exact value's field, of the format's vocabulary, read from the blob. (iff the value is exact)
   ? "realised": body-decimal,               ; The value realised, a decimal fraction (tag 4). (iff basis is realised)
-  "unit": tstr .size (1..64),               ; The bound's unit: a token of the declaration's vocabulary, read from the blob.
+  "unit": tstr .size (1..64),               ; The bound's unit: a token of the format's vocabulary, read from the blob.
   "basis": "price" / "realised",            ; What the bound is stated on.
   * tstr => ceg-value,
 }
@@ -782,5 +793,40 @@ capacity-relay-delivery = {
   "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
   ? "expires_at": ms-time,                  ; POSIX milliseconds. (where the row states its end)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; holon:stake (CC 3.1.11): authored by the signer under its own name; one stake, type scores; sub is the stake's id as text. The stake statement is an unsigned blob cited by its digest, the first of evidence_refs, and the frozen stake file the second. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; no head.
+holon-stake = {
+  "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the stake's id as text.
+  "dimension": tstr,                        ; holon:stake:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a stake's blobs are held for that scope's audience.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "spec": tstr .size (1..128),              ; The format whose checks were run: ciris/hsl/0, or ciris/holon-decl/0 until the format is frozen.
+  "stake": tstr .size (1..128),             ; The stake's id, as text. The fold reads it.
+  "evidence_refs": [2* hash-digest],        ; The stake statement, the frozen stake file, then each amendment in the blob's order, each by its digest: a sequence.
+  "score": fixed6-score,                    ; +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+  ? "confidence": fixed6-unit,              ; fixed6 in [0, 10^6]. (where the signer states a confidence)
+  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role. (where the row follows an earlier row of its signer for the same stake)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head, and no refs where the agent has no owner. The members whose types the text does not state are not named here.
+trace-complete = {
+  ? "trace": { * tstr => any },             ; The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest. (iff the row carries no manifest)
+  ? "manifest": trace-manifest,             ; The oversize form, a trace_manifest:v1 object, where the trace exceeds the envelope cap. Exactly one of trace and manifest. (iff the row carries no trace)
+  "run_kind": "production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock", ; The run the trace is of, closed. A mock trace is refused at federation-tier admission, trace_run_kind_mock.
+  ? "refs": refs,                           ; The agent's owner-binding it signs under, under head; a trace of an agent with no owner names none. (where the agent has an owner)
+  * tstr => ceg-value,
+}
+
+; trace_manifest:v1 (CC 3.1.5): the oversize form of a trace, a payload schema and not a family.
+trace-manifest = {
+  "schema": "trace_manifest:v1",            ; The pinned literal.
+  "content_hash": tstr .regexp "sha256:[0-9a-f]{64}", ; The SHA-256 of the referenced trace, sha256:-prefixed, in hex.
+  "byte_len": uint .ge 1,                   ; The canonical byte length of the referenced trace, a positive integer.
+  "component_count": uint,                  ; The components in the referenced trace, an integer of at least 0.
   * tstr => ceg-value,
 }

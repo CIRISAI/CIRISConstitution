@@ -55,16 +55,16 @@ conscience:entropy	self_collective|targeted_family|targeted_room|commons		attest
 conscience:epistemic_humility	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no		CC 3.4.5.1
 conscience:optimization_veto	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no		CC 3.4.5.1
 consent:community_trust	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no	cut=boundary(asserted_at)|reads=own&signer:owner|self|key=attested_key_id,attesting_key_id|reads=own&signer:owner|self; key=attested_key_id,attesting_key_id; pick=max(asserted_at),min(attestation_id); cut=boundary(asserted_at); absent=none; result=bool; by=node	CC 3.4.5.1
-consent:decay:{stage}	self_collective|targeted_family|targeted_room|commons		attest|replace	no		CC 3.4.5.1
+consent:decay:{stage}	self_collective|targeted_family|targeted_room|commons		attest	no		CC 3.4.5.1
 consent:deletion_complete	self_collective|targeted_family|targeted_room|commons		attest	no		CC 3.4.5.1
-consent:deletion_sla:{days}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
+consent:deletion_sla:{days}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1
 consent:partnership_accept	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no	key=bilateral_pair_id,attesting_key_id; pick=max(asserted_at)|reads=consent:partnership_grant+consent:partnership_accept&live; key=bilateral_pair_id,attesting_key_id; pick=pair(consent:partnership_grant),max(asserted_at); result=bool; by=reader	CC 3.4.5.1
 consent:partnership_grant	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no	key=bilateral_pair_id,attesting_key_id; pick=max(asserted_at)|reads=consent:partnership_grant+consent:partnership_accept&live; key=bilateral_pair_id,attesting_key_id; pick=pair(consent:partnership_accept),max(asserted_at); result=bool; by=reader	CC 3.4.5.1
 consent:replication:{version}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no	cut=whole|key=attesting_key_id,attested_key_id; pick=pair(consent:replication:{version}); result=bool	CC 3.4.5.1
 consent:scope:{kind}	self_collective|targeted_family|targeted_room|commons		attest	no		CC 3.4.5.1
-consent:state:{stance}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no	pick=rank(revoked>granted)|@stance=revoked: cut=boundary(asserted_at)|@stance=revoked: cut=boundary(asserted_at),terminal|@stance=revoked: cut=terminal|pick=max(asserted_at); by=reader|reads=own&signer:subject|proxy|absent=unspecified|pick=max(asserted_at)|result=state(granted|revoked|expired|unspecified)	CC 3.4.5.1
-consent:stream:{kind}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
-consent:{kind}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
+consent:state:{stance}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no	pick=rank(revoked>granted)|@stance=revoked: cut=boundary(asserted_at)|@stance=revoked: cut=boundary(asserted_at),terminal|@stance=revoked: cut=terminal|pick=max(asserted_at); by=reader|reads=own&signer:subject|proxy|absent=unspecified|pick=max(asserted_at)|result=state(granted|revoked|expired|unspecified)	CC 3.4.5.1
+consent:stream:{kind}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1
+consent:{kind}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1
 content_class:{class}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	yes		CC 3.4.5.1
 content_rating:{scheme}:{rating}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
 contribution:{subject_kind}	commons		attest	no		CC 3.1.9.3
@@ -103,7 +103,8 @@ group:roster	targeted_family|targeted_room		attest|replace|withdraw	no	bound=dro
 hard_case:{kind}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1
 hardware_custody:{platform}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no	feeds=accord:*	CC 3.4.5.1
 health:liveness:{version}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
-holon:claim	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no	key=attesting_key_id,holon,view,consumer,kind; pick=tips; absent=none; by=reader	CC 3.1.11
+holon:claim	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no	key=attesting_key_id,holon,read,of,reader,kind,cut; pick=tips; absent=none; by=reader	CC 3.1.11
+holon:stake	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no	key=attesting_key_id,stake; pick=tips; absent=none; by=reader	CC 3.1.11
 identity:canonical_binding:{canonical_hash}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1
 identity:occurrence	self_collective|targeted_family|targeted_room|addressed|commons		attest|replace|withdraw	yes	reads=own&at(now); key=identity_key_id; result=set; by=node|over=live@named/key	CC 5.4.6
 identity:occurrence_revocation	self_collective|targeted_family|targeted_room|addressed|commons		attest	yes		CC 3.1.3
