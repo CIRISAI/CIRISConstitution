@@ -86,6 +86,7 @@ CLASSES = {
         (r"\bplain rules? \d+[a-z]?\b|\(G\d{1,2}\)|\(Scope; plain", None),
         (r"^#{2,6} .*\bD[1-9]\b|\(normative — D\d|\bD\d(?: / D\d)+\b", r"3\.3\.1|D-rules"),
         (r"ethically optimal|prioritisation heuristic|must be balanced|locally optimised|principle conflicts or trade-offs", None),
+        (r"stated, not filled|\bis theater\b|\bstrands no one\b|most abuse-prone instrument", None),
     ],
     "raw-paths": [
         (r"\bformal/[a-z_]+(?:/[A-Za-z_]+\.(?:tla|lean|py|md))?|\btools/[a-z_]+\.py|\bconstitution/[a-z_]+\.tsv|\blean:[a-z-]+:", r"Where the rest lives|What it promises|^\| (?:\d+|all of them) |evidence_refs|governance_policy\.tsv|claims\.tsv|evidence_pins\.tsv"),
