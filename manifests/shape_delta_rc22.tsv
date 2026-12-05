@@ -76,7 +76,7 @@ mls_key_package (mls-key-package)	"kem_xwing_pubkey"	bstr .size 1216	on a joiner
 mls_key_package (mls-key-package)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	added
 mls_key_package (mls-key-package)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 mls_key_package (mls-key-package)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
-mls_key_package (mls-key-package)	"refs"	refs	iff a roster key of a self or a room key signs	2.6.1.11 2.6.1.3	added
+mls_key_package (mls-key-package)	"refs"	refs	iff a roster key of a self or a room key signs, or the row names the Commit its signer joined at	2.6.1.11 2.6.1.3 5.1	added
 mls_key_package (mls-key-package)	"asserted_at"	ms-time	always	2.6.2	added
 mls_commit (mls-commit)	"author"	identity-ref	always	5.1 3.1.4	added
 mls_commit (mls-commit)	"dimension"	tstr	always	3.1.4	added

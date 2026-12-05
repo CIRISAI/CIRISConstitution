@@ -359,6 +359,7 @@ suite_refused	refusal	2.6.1.13	p2:1940	It refuses it at the door, `suite_refused
 takedown_unauthorised	refusal	3.4.7	p3:2743	`takedown_notice:{basis}`, the legal bases | the holder of the duty over the target | `takedown` | the content's subject, or the community's authority set | `takedown_unauthorised`
 trace_field_shape_violation	refusal	3.1.5	p3:548	A row that violates the pinned schema is **refused, never truncated** (`trace_field_shape_violation`): a truncated row is a silently altered signed record.
 trace_run_kind_mock	refusal	3.1.5	p3:548	A `mock` trace is refused at federation-tier admission outright (`trace_run_kind_mock`): a mock LLM's output attests nothing about any agent.
+trace_signer_not_agent	refusal	3.1.5	p3:552	A row whose signer's key record, at the row's instant, is not an agent's is refused (`trace_signer_not_agent`).
 transparency_members_partial	detail	2.6.1.11	p2:1862	`transparency_members_partial` | the three transparency members stand only in part
 transport_rebind_without_holder_quorum	concludes_nothing	3.1.3	p3:209	It lands Rooted on every node that holds the root and **supersedes the bundle-seeded binding**, so a transit-pair rotation is a quorum act and not a re-mint; a re-bind below that count concludes nothing (`transport_rebind_without_holder_quorum`).
 trust_accepts_classes_malformed	refusal	4.4.3.34	p4:1468	Admission refuses shape only (`trust_accepts_classes_malformed`, `trust_accepts_depth_out_of_range`; [CC 2.7.3](part_2_the_grammar.md#2.7.3)).

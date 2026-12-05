@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "ee84c152ea7f47dfa958af5cfbcefbc70f8e86037849c7b52b0fb815c9d5f1e0",
+  "registry_sha256": "0a17f6fa9d890d61c176fb22942c0aa84bf9622ef6776208c9bb66bd3d77acdc",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -61526,7 +61526,7 @@
        "member": "refs",
        "type": "refs",
        "presence": "optional",
-       "when": "iff a roster key of a self or a room key signs",
+       "when": "iff a roster key of a self or a room key signs, or the row names the Commit its signer joined at",
        "in_cddl": true,
        "cc_ref": "CC 2.6.1.11"
       },

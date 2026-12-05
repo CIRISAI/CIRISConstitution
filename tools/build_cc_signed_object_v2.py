@@ -692,6 +692,7 @@ def recovery_samples():
 
 # ---------------------------------------------------------------- the payloads of nine families (CC 2.6.1.4)
 PAYLOAD_INVALID = "edition2_payload_invalid"
+TRACE_SHAPE = "trace_field_shape_violation"           # a trace:complete payload that breaks its shape (CC 3.1.5)
 LEAF_VOUCH_MAX_MS = 2592000 * 1000                       # leaf_vouch_max_secs (CC 5.1)
 XWING_WRAP = "xwing_hpke_aes256_gcm_hkdf_sha256"         # the wrap_algorithm of a wrap to a room key (CC 2.6.1.11)
 TIPS_MAX, TIPS_TOO_MANY = 64, "trusted_through_too_many"   # refs.trusted_through on any row (CC 3.1.3.2)
@@ -1301,6 +1302,14 @@ def family_payload_samples():
         ("mls-key-package", "mls:key_package payload of a KeyPackage a roster key of a self signs, naming its key-roster head",
          W("mls-key-package", refs={"also": {"voice": [_ref(30)]}}), [
             ("a key-roster head named as one bare reference", W("mls-key-package", refs={"also": {"voice": _ref(30)}}))]),
+        ("mls-key-package", "mls:key_package payload naming the Commit its signer joined at",
+         W("mls-key-package", refs={"also": {"cites": [_ref(33)]}}), [
+            ("the Commit named as one bare reference", W("mls-key-package", refs={"also": {"cites": _ref(33)}})),
+            ("the Commit named as text", W("mls-key-package", refs={"also": {"cites": ["commit"]}}))]),
+        ("mls-key-package", "mls:key_package payload of a KeyPackage a roster key of a self signs, naming its key-roster head and the Commit its signer joined at",
+         W("mls-key-package", refs={"also": {"cites": [_ref(33)], "voice": [_ref(30)]}}), [
+            ("a key-roster head named as one bare reference beside the Commit", W("mls-key-package", refs={"also": {"cites": [_ref(33)], "voice": _ref(30)}})),
+            ("the Commit named as one bare reference beside the head", W("mls-key-package", refs={"also": {"cites": _ref(33), "voice": [_ref(30)]}}))]),
         ("mls-commit", "mls:commit payload of a call group's Commit under the second suite",
          W("mls-commit", call=bytes([3]) * 32, mls={"gen": 1, "suite": 61517}, evidence_refs=[[-16, bytes([8]) * 32]]), [
             ("a Commit naming two tree blobs", W("mls-commit", call=bytes([3]) * 32, mls={"gen": 1, "suite": 61517}, evidence_refs=[[-16, bytes([8]) * 32], [-16, bytes([9]) * 32]])),
@@ -1554,9 +1563,9 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # an organisation's binding names that affiliation's head, and no row else
     if root == "trace-complete":
         if ("trace" in p) == ("manifest" in p):
-            return PAYLOAD_INVALID                        # exactly one of an inline trace and a manifest (CC 3.1.5)
+            return TRACE_SHAPE                            # exactly one of an inline trace and a manifest (CC 3.1.5)
         if "refs" in p and "head" not in p["refs"]:
-            return PAYLOAD_INVALID                        # a trace names its agent's owner-binding under head, or no refs (CC 3.1.5)
+            return TRACE_SHAPE                            # a trace names its agent's owner-binding under head, or no refs (CC 3.1.5)
     if root in ("holon-claim", "holon-stake"):
         if dim != ("holon:claim:v1" if root == "holon-claim" else "holon:stake:v1"):
             return PAYLOAD_INVALID                        # the one leaf of each family (CC 3.1.11)
@@ -1592,8 +1601,12 @@ def family_payload_rule(root, p, family=None):
         if len(p["leaves"]) not in (1, 8, 32) or len(set(cde(x) for x in p["leaves"])) != len(p["leaves"]):
             return PAYLOAD_INVALID                        # exactly 1, 8 or 32 digests, no two alike
     if root == "mls-key-package":
-        if dim != "mls:key_package:v1" or refs:
-            return PAYLOAD_INVALID                        # the one leaf; it names no row but a room key's voice head, set aside above
+        if dim != "mls:key_package:v1":
+            return PAYLOAD_INVALID                        # the one leaf
+        if refs and (set(refs) != {"also"} or set(refs["also"]) != {"cites"} or not isinstance(refs["also"]["cites"], list)
+                     or len(refs["also"]["cites"]) != 1):
+            return PAYLOAD_INVALID                        # beside the voice head set aside above, only the Commit its signer joined at, under cites (CC 5.1)
+        # A reference alone cannot tell a Commit from another row: a reader that holds the named row checks it is an mls:commit.
     if root == "mls-commit":
         if dim != "mls:commit:v1" or "author" not in p or "head" not in refs:
             return PAYLOAD_INVALID                        # one member's, never counted; the roster head it realises (CC 5.1)
@@ -1884,6 +1897,10 @@ def family_payload_rule_checks():
         bad.append("a geographic community's constraint breaks its prose rule")
     if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"voice": [_ref(30)]}})) is not None:
         bad.append("a room key's KeyPackage breaks its prose rule")
+    if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"cites": [_ref(33)]}})) is not None:
+        bad.append("a KeyPackage that names the Commit its signer joined at breaks its prose rule")
+    if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"cites": [_ref(33)], "voice": [_ref(30)]}})) is not None:
+        bad.append("a KeyPackage that names its key-roster head and the Commit its signer joined at breaks its prose rule")
     if family_payload_rule("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], also={"cites": [_ref(34)], "voice": [_ref(30)]}))) is not None:
         bad.append("a Commit a roster key of a self signs, naming its key-roster head, breaks its prose rule")
     if family_payload_rule("mls-welcome", dict(P["mls-welcome"][1], refs={"also": {"cites": [_ref(35)], "voice": [_ref(30)]}})) is not None:
@@ -2049,7 +2066,12 @@ def family_payload_rule_checks():
         ("leaf-vouch", dict(P["leaf-vouch"][1], leaves=[Tag(60, bytes(32))] * 8), None),
         ("leaf-vouch", dict(P["leaf-vouch"][1], leaves=[Tag(60, bytes([i]) * 32) for i in range(2)]), None),
         ("mls-key-package", dict(P["mls-key-package"][1], dimension="mls:key_package:v2"), None),
-        ("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"cites": [_ref(33)]}}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"cites": sorted([_ref(33), _ref(34)], key=cde)}}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"cites": _ref(33)}}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"ack": [_ref(33)]}}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"head": _ref(33)}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"prev": _ref(33)}), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"target": _ref(33), "also": {"cites": [_ref(33)]}}), None),
         ("mls-key-package", _without(P["mls-key-package"][1], "community_id"), None),
         ("mls-commit", dict(P["mls-commit"][1], dimension="mls:welcome:v1"), None),
         ("mls-commit", _without(P["mls-commit"][1], "author"), None),
@@ -2113,7 +2135,7 @@ def family_payload_rule_checks():
     ]
     caught = 0
     for root, p, fam in breaks:
-        if family_payload_rule(root, p, fam) == PAYLOAD_INVALID:
+        if family_payload_rule(root, p, fam) == (TRACE_SHAPE if root == "trace-complete" else PAYLOAD_INVALID):
             caught += 1
         else:
             bad.append(f"deliberate break not caught: a {root} payload the prose refuses passed")
@@ -2137,7 +2159,7 @@ def family_payload_rule_checks():
         bad.append(f"a receipt of {ACK_MAX} acts breaks its prose rule")
     if family_payload_rule("act-ack", acks(ACK_MAX + 1)) != ACK_TOO_MANY:
         bad.append(f"deliberate break not caught: a receipt of {ACK_MAX + 1} acts was not refused {ACK_TOO_MANY}")
-    return (f"family payload rules: {len(P)} samples pass; {caught} breaks refused {PAYLOAD_INVALID}; "
+    return (f"family payload rules: {len(P)} samples pass; {caught} breaks refused {PAYLOAD_INVALID}, or {TRACE_SHAPE} on a trace; "
             f"{TIPS_MAX + 1} tips on a keeps row, a removal and an eviction refused {TIPS_TOO_MANY}, {TIPS_MAX} pass; "
             f"a receipt of {ACK_MAX + 1} acts refused {ACK_TOO_MANY}, {ACK_MAX} pass; "
             f"a statement labelled with the retired family cosign:.state is refused {FAMILY_UNREGISTERED}"), bad
@@ -2236,7 +2258,7 @@ FAMILY_RULE_HEAD = {
     "location-proof": "location_proof:{version} (CC 3.3.3, CC 4.5.9): authored by its subject alone, author and sub the subject; type scores. Its cell is 15 lower-case hex characters, at resolution 7 or coarser and equal to the one decoded from the cell. Its evidence is minted blind, and it names no row. Only its signer's withdrawal ends it.",
     "view-consent": "view_consent:{class} (CC 4.5.13, CC 3.1.9.2): authored by the viewer, author and sub the viewer, and by nobody for another; type scores. It names the one item it answers under the also role cites, and is placed where the item is placed.",
     "geographic-constraint": "A geographic community's constraint (CC 3.2): its H3 cell, at any resolution of 0 to 15, equal to the one decoded from the cell.",
-    "mls-key-package": "mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names, and a last-resort one carries RFC 9420's last_resort extension inside it. It names no row, but for a room key the head of its voice roster.",
+    "mls-key-package": "mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names, and a last-resort one carries RFC 9420's last_resort extension inside it. It names no row but the head of its signer's key roster under also.voice and, under also.cites, the one Commit its signer joined at; a reader that holds the named row checks it is an mls:commit.",
     "mls-state": "The MLS group a room's roster version states, and a Commit states (CC 5.1): its generation and suite, a closed map.",
     "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends and each vouch withdrawal it follows under the also role cites.",
     "mls-welcome": "mls:welcome (CC 5.1, CC 5.4.4): authored by the committer, whose row signature is the Welcome's sender authentication; type scores; sub is the one joiner. Placed at self with the joiner named. It names the one Commit it follows under the also role cites, and no head. Its message is the deterministic encoding of [enc, ct], enc exactly 1120 bytes.",
