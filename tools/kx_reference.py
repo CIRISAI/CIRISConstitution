@@ -1020,7 +1020,7 @@ def event_ref(e, s, held, clocks, now, folds=None, family=None):
         f = (folds or {}).get((family, of))
         return None if f is None else RefFold(f["parts"], family, held, s, now, {}, f["when"]).run()[3] == of
     if k == "renewed":      # a later row of the family names this one in refs.prev (CC 3.3.1)
-        return any(fam_match(x["fam"], family or "*") and x["id"] != s["id"] and (x.get("ref") or {}).get("prev") == s["id"] for x in held)
+        return any(fam_match(x["fam"], family or "*") and (x.get("ref") or {}).get("prev") == s["id"] for x in held)
     rows = [s] if of == "self" else [x for x in held if x["id"] == (s.get("ref") or {}).get("target")] if of == "target" else [x for x in held if fam_match(x["fam"], of) and x["id"] != s["id"]]
     if e.get("by") == "producer": rows = [x for x in rows if x.get("signer") == s.get("signer")]
     if e.get("by") == "subject": rows = [x for x in rows if x.get("signer") == s.get("subject")]
@@ -1038,6 +1038,12 @@ def re_ref(clauses, held, s, now, folds=None, family=None):
             if d is None: d = dur_of(c.get("default"), s)
             if d is not None and c.get("max"): d = min(d, dur_of(c["max"], s))
             clocks[c["name"]] = None if (o is None or d is None) else o + d
+    for c in clauses:      # close(expiry): the row's own stated end, from the first expiry clause whose selector holds
+        if c["kind"] != "expiry" or c["mode"] not in ("required", "optional") or "expiry" in clocks: continue
+        if (c.get("leaves") and s.get("leafname") not in c["leaves"]) or (c.get("scope") and getf(s, ["scope"]) != c["scope"]): continue
+        v = getf(s, [c["member"]]) if c.get("member") else None
+        o = origin_ref(c, s, held) if c.get("from") else getf(s, ["asserted_at"])
+        clocks["expiry"] = v if v is not None else (o + dur_of(c["default"], s) if c.get("default") and o is not None and dur_of(c["default"], s) is not None else None)
     for c in clauses:
         if c.get("leaves") and s.get("leafname") not in c["leaves"]: continue
         if c.get("scope") and getf(s, ["scope"]) != c["scope"]: continue

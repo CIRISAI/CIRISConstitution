@@ -611,15 +611,26 @@ def re_kx(clauses, only=None, folds=None, family=None):
                 st = f"eq(state(x), {q(e['event'])})"
                 alts.append(f"and(isfam(x, {q(e['of'])}), {st})")
         return f"min(sel(held, \\x: or({', '.join(alts) or 'false'})), \\x: arrival(x))"
+    # close(expiry): the row's own stated end has passed (KERNEL 5), read from the first expiry clause whose selector holds
+    ends = []
+    for c in clauses:
+        if c["kind"] != "expiry" or c["mode"] not in ("required", "optional"): continue
+        g = f"member(self.leafname, {{{', '.join(q(x) for x in c['leaves'])}}})" if c.get("leaves") else "true"
+        if c.get("scope"): g = f"and({g}, eq(self.scope, {q(c['scope'])}))"
+        v = f"self.{c['member']}" if c.get("member") else "none"
+        dflt = f"let DE = {dur(c['default'])} in first(isnone(OE) -> none, isnone(DE) -> none, else -> add(OE, DE))" if c.get("default") else "none"
+        ends.append(f"{g} -> let OE = {origin(c) if c.get('from') else 'self.asserted_at'} in first(not(isnone({v})) -> {v}, else -> {dflt})")
+    if ends: lets.append(("C_expiry", f"first({', '.join(ends)}, else -> none)"))
     def event(e):
         k, of = e["event"], e["of"]
+        if k == "close" and of == "expiry" and ends: return "and(not(isnone(C_expiry)), ge(now, C_expiry))"
         if k == "close": return f"and(not(isnone(C_{of})), ge(now, C_{of}))" if any(c.get("name") == of and c["kind"] == "clock" for c in clauses) else "false"
         if k == "fold":
             f = (folds or {}).get((family, of))
             if f is None: unresolved.append(f"fold({of})"); return None
             return f"eq({Tx(f['parts'], family, f['when']).build(verdict_only=True)}, {q(of)})"
         if k == "renewed":      # a later row of the family names this one in refs.prev (CC 3.3.1)
-            return f"some(sel(held, \\x: and(isfam(x, {q(family or '*')}), ne(x.id, self.id), eq(x.ref.prev, self.id))))"
+            return f"some(sel(held, \\x: and(isfam(x, {q(family or '*')}), eq(x.ref.prev, self.id))))"
         rows = "single(self)" if of == "self" else None
         src = ("sel(held, \\x: eq(x.id, self.id))" if of == "self" else "named(self, 'target')" if of == "target" else f"sel(held, \\x: and(isfam(x, {q(of)}), ne(x.id, self.id)))")
         if e.get("by") == "producer": src = f"sel({src}, \\x: eq(x.signer, self.signer))"
