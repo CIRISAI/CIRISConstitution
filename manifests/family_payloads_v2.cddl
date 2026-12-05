@@ -283,7 +283,7 @@ leaf-vouch = {
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "valid_from": ms-time,                    ; The start of the vouch, POSIX milliseconds.
   "valid_until": ms-time,                   ; Required. Later than valid_from, and at most leaf_vouch_max_secs after it.
-  ? "refs": refs,                           ; The head of the signer's voice roster, under the also role voice, and no other row. (iff a room key signs)
+  ? "refs": refs,                           ; Only the newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs. It names no other row. (iff a roster key of a self or a room key signs)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -298,7 +298,7 @@ mls-key-package = {
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  ? "refs": refs,                           ; The head of the signer's voice roster, under the also role voice, and no other row. (iff a room key signs)
+  ? "refs": refs,                           ; Only the newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs. It names no other row. (iff a roster key of a self or a room key signs)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -314,7 +314,7 @@ mls-commit = {
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the room's scope.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The roster version it realises, under head, the room's version for a call group too; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev, each of the same gen and call; each KeyPackage it spends, under the also role cites.
+  "refs": refs,                             ; The roster version it realises, under head, the room's version for a call group too; the Commit it extends, under prev, absent on a group's first; the other branch it decides, under further_prev, each of the same gen and call; each KeyPackage it spends, under the also role cites; and the newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -325,7 +325,7 @@ mls-welcome = {
   "dimension": tstr,                        ; mls:welcome:v1; the row's type is scores.
   "message": bstr,                          ; The deterministic encoding of the two-element array [enc, ct]: enc the X-Wing encapsulation, a byte string of exactly 1120 bytes, and ct the AEAD ciphertext, a byte string (CC 5.4.4). A sealed member, never blind.
   "cohort_scope": "self",                   ; Where the row is placed: self, with the joiner named; held by the committer's own nodes and the joiner alone.
-  "refs": refs,                             ; The Commit it follows, under the also role cites.
+  "refs": refs,                             ; The Commit it follows, under the also role cites; and the newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
