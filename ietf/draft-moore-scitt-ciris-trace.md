@@ -1601,6 +1601,16 @@ accord_manifest_sha256, template_manifest_sha256, reasoning_manifest_sha256:
   checks the signature against it.  In the 4.0.0 schema file the three
   are required members of `ACTION_RESULT`.
 
+profile_in_force_sha256:
+: The digest of the agent's identity profile in force when the
+  thought's context was gathered.  It is the base template's link and
+  the identity amendments counted in force, digested as the
+  Constitution's profile digest ({{CC}}).  It changes when an amendment
+  is approved or the base template changes.  The boot record
+  `identity_profile_sha256` of THOUGHT_START is the profile verified
+  when the process started, and does not.  It is absent when the
+  profile has no base link.
+
 signed_guidance_in_force, amendment_in_force, id_scoped, advisory_rule:
 : The four facts of the context manifests of the thought's model
   calls, each true when the fact of that name is true in the manifest
@@ -1640,6 +1650,7 @@ action-result = {
   ? accord_manifest_sha256: tstr,   ; G  4.0.0, required; 64 hex
   ? template_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
   ? reasoning_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
+  ? profile_in_force_sha256: tstr,  ; G  4.0.0; 64 hex
   ? signed_guidance_in_force: bool, ; G  4.0.0, required
   ? amendment_in_force: bool,       ; G  4.0.0, required
   ? id_scoped: bool,                ; G  4.0.0, required

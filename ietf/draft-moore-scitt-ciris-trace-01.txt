@@ -118,39 +118,39 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      5.9.  ACTION_RESULT . . . . . . . . . . . . . . . . . . . . . .  33
      5.10. LLM_CALL  . . . . . . . . . . . . . . . . . . . . . . . .  36
      5.11. Other Event Types . . . . . . . . . . . . . . . . . . . .  39
-   6.  attempt_index . . . . . . . . . . . . . . . . . . . . . . . .  39
+   6.  attempt_index . . . . . . . . . . . . . . . . . . . . . . . .  40
    7.  Trace Levels as a Disclosure Profile  . . . . . . . . . . . .  40
-   8.  Signatures  . . . . . . . . . . . . . . . . . . . . . . . . .  42
-     8.1.  The Normative Signature . . . . . . . . . . . . . . . . .  42
-     8.2.  The Current Form: Per-Trace Ed25519 . . . . . . . . . . .  43
-       8.2.1.  What Is Signed  . . . . . . . . . . . . . . . . . . .  43
-       8.2.2.  Canonical Shapes by Version . . . . . . . . . . . . .  44
-       8.2.3.  Keys  . . . . . . . . . . . . . . . . . . . . . . . .  45
-       8.2.4.  Verification  . . . . . . . . . . . . . . . . . . . .  45
-   9.  Carriage as a CEG Row . . . . . . . . . . . . . . . . . . . .  46
-     9.1.  The trace:complete:v1 Row . . . . . . . . . . . . . . . .  46
-     9.2.  The Run Kind  . . . . . . . . . . . . . . . . . . . . . .  48
-     9.3.  The Oversize Form . . . . . . . . . . . . . . . . . . . .  49
-     9.4.  trace_summary . . . . . . . . . . . . . . . . . . . . . .  50
-     9.5.  Numbers in the Row  . . . . . . . . . . . . . . . . . . .  50
-   10. The Action Anchor and Orphan Purge  . . . . . . . . . . . . .  50
-   11. Validation by a Consumer  . . . . . . . . . . . . . . . . . .  51
-   12. Relationship to Other Work  . . . . . . . . . . . . . . . . .  52
-   13. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  53
-   14. Implementation Status . . . . . . . . . . . . . . . . . . . .  56
-   15. Security Considerations . . . . . . . . . . . . . . . . . . .  58
-   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  59
-   17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  61
-   18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  61
-     18.1.  Normative References . . . . . . . . . . . . . . . . . .  61
-     18.2.  Informative References . . . . . . . . . . . . . . . . .  62
-   Appendix A.  Divergences Between the Sources  . . . . . . . . . .  67
-   Appendix B.  Example  . . . . . . . . . . . . . . . . . . . . . .  72
-     B.1.  A Signed Trace of Release 2.9.9 . . . . . . . . . . . . .  72
-     B.2.  Components of Release v2.24.4-stable  . . . . . . . . . .  77
-   Changes since draft-moore-scitt-ciris-trace-00  . . . . . . . . .  80
-   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  84
-   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  84
+   8.  Signatures  . . . . . . . . . . . . . . . . . . . . . . . . .  43
+     8.1.  The Normative Signature . . . . . . . . . . . . . . . . .  43
+     8.2.  The Current Form: Per-Trace Ed25519 . . . . . . . . . . .  44
+       8.2.1.  What Is Signed  . . . . . . . . . . . . . . . . . . .  44
+       8.2.2.  Canonical Shapes by Version . . . . . . . . . . . . .  45
+       8.2.3.  Keys  . . . . . . . . . . . . . . . . . . . . . . . .  46
+       8.2.4.  Verification  . . . . . . . . . . . . . . . . . . . .  46
+   9.  Carriage as a CEG Row . . . . . . . . . . . . . . . . . . . .  47
+     9.1.  The trace:complete:v1 Row . . . . . . . . . . . . . . . .  47
+     9.2.  The Run Kind  . . . . . . . . . . . . . . . . . . . . . .  49
+     9.3.  The Oversize Form . . . . . . . . . . . . . . . . . . . .  50
+     9.4.  trace_summary . . . . . . . . . . . . . . . . . . . . . .  51
+     9.5.  Numbers in the Row  . . . . . . . . . . . . . . . . . . .  51
+   10. The Action Anchor and Orphan Purge  . . . . . . . . . . . . .  51
+   11. Validation by a Consumer  . . . . . . . . . . . . . . . . . .  52
+   12. Relationship to Other Work  . . . . . . . . . . . . . . . . .  53
+   13. Open Issues . . . . . . . . . . . . . . . . . . . . . . . . .  54
+   14. Implementation Status . . . . . . . . . . . . . . . . . . . .  57
+   15. Security Considerations . . . . . . . . . . . . . . . . . . .  59
+   16. Privacy Considerations  . . . . . . . . . . . . . . . . . . .  60
+   17. IANA Considerations . . . . . . . . . . . . . . . . . . . . .  62
+   18. References  . . . . . . . . . . . . . . . . . . . . . . . . .  62
+     18.1.  Normative References . . . . . . . . . . . . . . . . . .  62
+     18.2.  Informative References . . . . . . . . . . . . . . . . .  63
+   Appendix A.  Divergences Between the Sources  . . . . . . . . . .  68
+   Appendix B.  Example  . . . . . . . . . . . . . . . . . . . . . .  73
+     B.1.  A Signed Trace of Release 2.9.9 . . . . . . . . . . . . .  73
+     B.2.  Components of Release v2.24.4-stable  . . . . . . . . . .  78
+   Changes since draft-moore-scitt-ciris-trace-00  . . . . . . . . .  81
+   Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . .  85
+   Author's Address  . . . . . . . . . . . . . . . . . . . . . . . .  85
 
 1.  Introduction
 
@@ -1911,6 +1911,15 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       or verified: a verifier checks the signature against it.  In the
       4.0.0 schema file the three are required members of ACTION_RESULT.
 
+   profile_in_force_sha256:  The digest of the agent's identity profile
+      in force when the thought's context was gathered.  It is the base
+      template's link and the identity amendments counted in force,
+      digested as the Constitution's profile digest ([CC]).  It changes
+      when an amendment is approved or the base template changes.  The
+      boot record identity_profile_sha256 of THOUGHT_START is the
+      profile verified when the process started, and does not.  It is
+      absent when the profile has no base link.
+
    signed_guidance_in_force, amendment_in_force, id_scoped,
    advisory_rule:  The four facts of the context manifests of the
       thought's model calls, each true when the fact of that name is
@@ -1945,15 +1954,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? requester_kind: "owner" / "other" / "none", ; G  4.0.0, required
      ? requester_id: tstr / null,      ; G  4.0.0; 16 lowercase hex
      ? benefit_exchanged: bool,        ; G  4.0.0, required
-     ? policy_version: int / null,     ; G  4.0.0
-     ? accord_manifest_sha256: tstr,   ; G  4.0.0, required; 64 hex
-     ? template_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
-     ? reasoning_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
-     ? signed_guidance_in_force: bool, ; G  4.0.0, required
-     ? amendment_in_force: bool,       ; G  4.0.0, required
-     ? id_scoped: bool,                ; G  4.0.0, required
-     ? advisory_rule: bool,            ; G  4.0.0, required
-     ? follow_up_thought_id: tstr,     ; D
 
 
 
@@ -1962,6 +1962,16 @@ Moore                      Expires 7 June 2027                 [Page 35]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
+     ? policy_version: int / null,     ; G  4.0.0
+     ? accord_manifest_sha256: tstr,   ; G  4.0.0, required; 64 hex
+     ? template_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
+     ? reasoning_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
+     ? profile_in_force_sha256: tstr,  ; G  4.0.0; 64 hex
+     ? signed_guidance_in_force: bool, ; G  4.0.0, required
+     ? amendment_in_force: bool,       ; G  4.0.0, required
+     ? id_scoped: bool,                ; G  4.0.0, required
+     ? advisory_rule: bool,            ; G  4.0.0, required
+     ? follow_up_thought_id: tstr,     ; D
      ? executed_action_sha256: tstr,   ; D  stage digest
      ? effect_refs: [* effect-ref],    ; D
      ? parameter_sources: { * tstr => "drafter" / "second_pass"
@@ -2001,6 +2011,13 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    parent without breaking the signature.  An emitter MUST carry both
    whenever the issuing step is known.
 
+
+
+Moore                      Expires 7 June 2027                 [Page 36]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    The implementation names the parent from the pipeline step that is
    running when the call is made.  At CIRISAgent v2.24.4-stable a call
    made outside such a step, which includes every verb second-pass call
@@ -2008,15 +2025,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    parent_attempt_index 0 and no parent_event_type (Appendix A).  Such a
    call has no parent link: a parent_attempt_index without a
    parent_event_type names no event.
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 36]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    handler_name names the component that made the call.  The values the
    reference agent emits at v2.24.4-stable are CSDMAEvaluator,
@@ -2058,14 +2066,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       subject_id_form is withheld and the identifier is omitted, never
       sent as it is.
 
-   *  At full_traces it is the identifier as verified, with
-      subject_id_form raw.
-
-   *  At generic the context_manifest member is omitted.
-
-
-
-
 
 
 
@@ -2073,6 +2073,11 @@ Moore                      Expires 7 June 2027                 [Page 37]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
+
+   *  At full_traces it is the identifier as verified, with
+      subject_id_form raw.
+
+   *  At generic the context_manifest member is omitted.
 
    The keyed form is used because user identifiers are low-entropy: an
    unkeyed digest could be reversed by trying candidates, and would link
@@ -2084,6 +2089,46 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    per-level schema names it from trace format 3.1.0, its facts from
    3.1.1 and the amendment commitment in its authz from 3.2.0
    ([TRACE-SCHEMA-JSON], Section 13).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 38]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    llm-call = {
      attempt_index: uint,
@@ -2119,17 +2164,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    llm-status = "ok" / "timeout" / "rate_limited"
      / "model_not_available" / "instructor_retry" / "other_error"
 
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 38]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
 5.11.  Other Event Types
 
    The implementation's event taxonomy has five more types, for a credit
@@ -2142,6 +2176,15 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    DEFERRAL_ROUTED records a deferral the agent routed to a Wise
    Authority; it joins the deferring thought's trace.  Its published
    shape is DeferralRoutedData of [TRACE-SCHEMA-JSON]:
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 39]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    deferral-routed = {
      attempt_index: uint,
@@ -2177,21 +2220,27 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    agent_id_hash, which prevents one agent from claiming a key that
    another agent's trace will need.
 
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 39]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
 7.  Trace Levels as a Disclosure Profile
 
    The trace level is chosen by the operator for each emitter and is the
    same for every component of a trace.  It is in the signed bytes, so a
    trace re-signed at another level has another signature, and a
    consumer cannot be misled about which profile it holds.
+
+
+
+
+
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 40]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    +=============+===================================+=================+
    | Level       | Carries                           | Does not carry  |
@@ -2230,23 +2279,24 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
                            Table 3: Trace levels
 
-
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 40]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
    The default level is generic.  The implementation lowers a configured
    full_traces to detailed, with a warning, when its node does not scrub
    personal data from full traces.  At CIRISAgent v2.24.4-stable the
    node does not, so every trace that release signs is generic or
    detailed.
+
+
+
+
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 41]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
 
    From trace format 3.3.0 the implementation moves to full_traces the
    members that 3.2.0 carries at detailed and that hold text a model or
@@ -2291,18 +2341,19 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    what the agent attests to.  Before v2.23.0 the alteration is silent
    in the signed bytes.
 
-
-
-Moore                      Expires 7 June 2027                 [Page 41]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
-
    From v2.23.0 the emitter records each alteration in the component's
    signed data, as egress_alterations: a list of at most 64 marks.  When
    there are more than 64 alterations, a 65th mark {"path": "*", "kind":
    "more"} follows, whose original_length is the number of alterations
    not listed.  A mark gives the member's path, the kind of alteration
+
+
+
+Moore                      Expires 7 June 2027                 [Page 42]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    (truncated, dropped_wrong_type or dropped_not_in_schema), and
    original_length, the length of the original value; original_length is
    present only where that value was text, a list or a map, and is
@@ -2349,7 +2400,12 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 42]
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 43]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2405,7 +2461,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 43]
+Moore                      Expires 7 June 2027                 [Page 44]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2461,7 +2517,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 44]
+Moore                      Expires 7 June 2027                 [Page 45]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2517,7 +2573,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 45]
+Moore                      Expires 7 June 2027                 [Page 46]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2573,7 +2629,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 46]
+Moore                      Expires 7 June 2027                 [Page 47]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2629,7 +2685,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 47]
+Moore                      Expires 7 June 2027                 [Page 48]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2685,7 +2741,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 48]
+Moore                      Expires 7 June 2027                 [Page 49]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2741,7 +2797,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 49]
+Moore                      Expires 7 June 2027                 [Page 50]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2797,7 +2853,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 50]
+Moore                      Expires 7 June 2027                 [Page 51]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2853,7 +2909,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 51]
+Moore                      Expires 7 June 2027                 [Page 52]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2909,7 +2965,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 52]
+Moore                      Expires 7 June 2027                 [Page 53]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -2965,7 +3021,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 53]
+Moore                      Expires 7 June 2027                 [Page 54]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3021,7 +3077,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 54]
+Moore                      Expires 7 June 2027                 [Page 55]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3077,7 +3133,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 55]
+Moore                      Expires 7 June 2027                 [Page 56]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3133,7 +3189,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 56]
+Moore                      Expires 7 June 2027                 [Page 57]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3189,7 +3245,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 57]
+Moore                      Expires 7 June 2027                 [Page 58]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3245,7 +3301,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 58]
+Moore                      Expires 7 June 2027                 [Page 59]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3301,7 +3357,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 59]
+Moore                      Expires 7 June 2027                 [Page 60]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3357,7 +3413,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 60]
+Moore                      Expires 7 June 2027                 [Page 61]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3413,7 +3469,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 61]
+Moore                      Expires 7 June 2027                 [Page 62]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3469,7 +3525,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 62]
+Moore                      Expires 7 June 2027                 [Page 63]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3525,7 +3581,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 63]
+Moore                      Expires 7 June 2027                 [Page 64]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3581,7 +3637,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 64]
+Moore                      Expires 7 June 2027                 [Page 65]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3637,7 +3693,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 65]
+Moore                      Expires 7 June 2027                 [Page 66]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3693,7 +3749,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 66]
+Moore                      Expires 7 June 2027                 [Page 67]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3749,7 +3805,7 @@ Appendix A.  Divergences Between the Sources
 
 
 
-Moore                      Expires 7 June 2027                 [Page 67]
+Moore                      Expires 7 June 2027                 [Page 68]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3805,7 +3861,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 68]
+Moore                      Expires 7 June 2027                 [Page 69]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3861,7 +3917,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 69]
+Moore                      Expires 7 June 2027                 [Page 70]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3917,7 +3973,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 70]
+Moore                      Expires 7 June 2027                 [Page 71]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -3973,7 +4029,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 71]
+Moore                      Expires 7 June 2027                 [Page 72]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4029,7 +4085,7 @@ B.1.  A Signed Trace of Release 2.9.9
 
 
 
-Moore                      Expires 7 June 2027                 [Page 72]
+Moore                      Expires 7 June 2027                 [Page 73]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4085,7 +4141,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 73]
+Moore                      Expires 7 June 2027                 [Page 74]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4141,7 +4197,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 74]
+Moore                      Expires 7 June 2027                 [Page 75]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4197,7 +4253,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 75]
+Moore                      Expires 7 June 2027                 [Page 76]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4253,7 +4309,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 76]
+Moore                      Expires 7 June 2027                 [Page 77]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4309,7 +4365,7 @@ B.2.  Components of Release v2.24.4-stable
 
 
 
-Moore                      Expires 7 June 2027                 [Page 77]
+Moore                      Expires 7 June 2027                 [Page 78]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4365,7 +4421,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 78]
+Moore                      Expires 7 June 2027                 [Page 79]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4421,7 +4477,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 79]
+Moore                      Expires 7 June 2027                 [Page 80]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4477,7 +4533,7 @@ Changes since draft-moore-scitt-ciris-trace-00
 
 
 
-Moore                      Expires 7 June 2027                 [Page 80]
+Moore                      Expires 7 June 2027                 [Page 81]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4533,7 +4589,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 81]
+Moore                      Expires 7 June 2027                 [Page 82]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4589,7 +4645,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 82]
+Moore                      Expires 7 June 2027                 [Page 83]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4645,7 +4701,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 83]
+Moore                      Expires 7 June 2027                 [Page 84]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
@@ -4701,4 +4757,4 @@ Author's Address
 
 
 
-Moore                      Expires 7 June 2027                 [Page 84]
+Moore                      Expires 7 June 2027                 [Page 85]
