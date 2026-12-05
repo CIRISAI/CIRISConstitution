@@ -908,17 +908,20 @@ p8	x	8.11.16	mechanism	wire	body	provenance	is	states	8.11.11	Per-locale leaf ha
 p3	122	3.1.2.1	mechanism	wire	body	provenance	is	states		Locale ordering is lexicographic by ISO 639-1 / BCP 47 byte representation; polyglot sorts last.	
 p3	122	3.1.2.1	mechanism	wire	body	provenance	is	restates	6.1.1	Padding repeats the last leaf to the next power of two; one leaf per locale, no leaf repeats except by padding.	
 p8	x	8.11.16	mechanism	conformance	none	provenance	MUST	states		Producers MUST emit the v2 provenance canonical forms.	
-p3	128	3.1.2.1	mechanism	conformance	none		is	states		An agent ships the texts it reasons from beside a manifest naming each file by SHA-256.	
-p3	128	3.1.2.1	mechanism	signature	none		is	states		A steward vouches for the text manifest by signing a statement of it (a fixed-size digest), never the file's own bytes.	
+p3	128	3.1.2.1	mechanism	conformance	none		is	states		An agent loads three manifests (accord, template, reasoning), each naming every file it covers by SHA-256.	
+p3	128	3.1.2.1	mechanism	signature	none		is	states		A steward vouches for each manifest by signing a statement of it (a fixed-size digest), never the file's own bytes.	
 p8	x	8.11.15	mechanism	wire	body		is	states	8.11.11,5.3.2.11	The earlier-form accord manifest statement canonical bytes are sha256 of JCS over domain ciris.accord_manifest.v1, manifest_sha256, manifest_size and signer_identity.	
 p8	x	8.11.15	mechanism	signature	none		is	restates	5.3.2.8	Hybrid signature: Ed25519 over canonical_bytes; ML-DSA-65 over canonical_bytes concatenated with the Ed25519 signature (bound payload).	
 p8	x	8.11.15	mechanism	signature	none		is	states		The Ed25519 half is pure RFC 8032; a pre-hashed or context variant is another algorithm and does not verify.	
 p3	141	3.1.2.1	family	signer	signer_rule		is	states	3.1.9.1,4.2.1	The manifest statement signer is a human-held steward key of the canonical attester resolved to its hybrid key record; for the shipped root an accord holder.	
 p3	141	3.1.2.1	family	trust_fold	none		is	states		An agent pins the set of manifest-statement signers it accepts.	
 p3	141	3.1.2.1	mechanism	signature	none		is	states		signer_identity is inside the signed bytes so one holder's signature cannot be presented as another's.	
-p3	143	3.1.2.1	mechanism	conformance	none		is	states	5.3.2.11	An agent rebuilds the statement from the manifest bytes it holds, size before digest, never from a copy carried beside the signature.	
+p3	143	3.1.2.1	mechanism	conformance	none		is	states	5.3.2.11	An agent rebuilds each statement from the manifest bytes it holds, size before digest, never from a copy carried beside the signature.	
 p3	143	3.1.2.1	mechanism	conformance	none		is	states		An agent verifies the composite signature against the signer's key record before it makes any decision.	
-p3	143	3.1.2.1	mechanism	conformance	none		is	states		A missing signature, a signer outside the pinned set, a key record held only in part, or a failed verification stops the agent; it does not run on unvouched text	
+p3	143	3.1.2.1	mechanism	conformance	none		is	states		A missing manifest, a missing signature, a signer outside the pinned set, a key record held only in part, or a failed verification stops the agent; it does not run on unvouched text	
+p3	x	3.1.2.1	mechanism	conformance	none		is	states		An agent MUST verify all three manifests before it acts and MUST NOT run on one that fails.	
+p3	x	3.1.2.1	mechanism	conformance	none		is	states		A change to a covered file changes the manifest; the agent MUST NOT run it until a holder signs a statement of the changed manifest.	
+p3	x	3.1.2.1	mechanism	conformance	none		is	states		A context-policy ledger entry is canonical only where the reasoning manifest covers the file it names.	
 p3	147	3.1.3	family	signer	signer_rule	system,audit_chain,corpus_health,identity_continuity,federation_directory	is	restates	3.4.3	Substrate self-report dimensions are emittable only by the running Persist instance.	
 p3	149	3.1.3	family	reserved_prefix	signer_rule	system	is	states	3.4.3,3.1.4	system:* is one family reserved to the substrate component and registered once; the persist and edge components of a node each emit on it for that node.	
 p3	151	3.1.3	family	row_shape	body	system,audit_chain,corpus_health,identity_continuity,federation_directory	is	states	8.1	Persist canonical leaves are system:*, audit_chain:hash_continuity, corpus_health:n_eff_measurable, identity_continuity:relational_anchor, federation_directory:replication_lag; polarity signed.	

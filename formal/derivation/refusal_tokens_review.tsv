@@ -74,6 +74,7 @@ age_assurance	not_a_token		family or row-type name
 age_self_declared	not_a_token		enumeration value, not a fault
 agent_files	not_a_token		family or row-type name
 agent_integrity	not_a_token		family or row-type name
+agent_manifest_unverified	refusal		the agent does not run; best reading
 aggregate_source_duplicate	detail		reason carried with federation_malformed_row
 aggregation_algorithm_id	not_a_token		payload or envelope member
 aggregation_meta	not_a_token		registry or manifest member, or a file name
@@ -510,6 +511,7 @@ node_kid	not_a_token		payload or envelope member
 nodes_owned_by	not_a_token		function, predicate or rule name
 not_implemented	detail	2.6.1.13	detail of suite_refused: a suite the reader's software does not implement
 not_in_force	detail	2.6.1.13	detail of suite_refused: a suite not in force for the reader
+not_loaded	not_a_token		enum value of a trace member (profile_in_force_status)
 not_proven	not_a_token		enumeration value, not a fault
 not_sent	not_a_token		enumeration value, not a fault
 novel_context	hard_case		hard-case kind, spelt bare in the list of canonical kinds
@@ -559,6 +561,7 @@ prev_head_digest	not_a_token		payload or envelope member
 procedural_error	not_a_token		enumeration value, not a fault
 profile_contested	refusal		the profile does not load; best reading
 profile_digest_mismatch	refusal		the profile does not load; best reading
+profile_in_force_sha256	not_a_token		payload or envelope member
 profile_unanchored	report		the shipped template alone runs; best reading
 progress_measure	not_a_token		family or row-type name
 proposal_hash	not_a_token		a member of the earlier form; a reply that carries it is malformed
