@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "ee84c152ea7f47dfa958af5cfbcefbc70f8e86037849c7b52b0fb815c9d5f1e0",
+  "registry_sha256": "be3ed639a22fdd340ac204140943787dc8f5912d75c64feaa4ce8913f38ece2a",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -569,7 +569,7 @@
    ],
    "members_from_text": {
     "in_cddl": 114,
-    "named_by_the_text_alone": 143
+    "named_by_the_text_alone": 141
    }
   },
   "fold": {
@@ -78438,13 +78438,6 @@
        "presence": "unstated",
        "in_cddl": true,
        "cc_ref": "CC 4.4.3.19"
-      },
-      {
-       "member": "signed_at",
-       "type": "unstated",
-       "presence": "unstated",
-       "in_cddl": false,
-       "cc_ref": "CC 4.4.3.20"
       }
      ]
     },

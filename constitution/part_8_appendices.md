@@ -3531,7 +3531,7 @@ Second signers: `delegate` by `sub` (CC 2.6.1.9); `delegate_owner` by `owner_of_
 Fold:
 - `by=none` (CC 3.1.3)
 
-Body: `attested_key_id`, `delegation_purpose`, `delegation_valid_from`, `delegation_valid_until`, `scope`, `signed_at` (text only)
+Body: `attested_key_id`, `delegation_purpose`, `delegation_valid_from`, `delegation_valid_until`, `scope`
 
 **`session:{kind}`** — Circumstances, thing
 
