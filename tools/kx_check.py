@@ -279,6 +279,7 @@ def reaction_sets(c, clauses, rnd, n, called=()):
     members = {x.get("member") for x in clauses if x.get("member")} | {x["from"] for x in clauses if isinstance(x.get("from"), str) and x["from"] != "first_held"}
     members |= {d.split(".", 1)[1] for x in clauses for d in (x.get("dur"), x.get("default"), x.get("max"), x.get("eq")) if d and d.startswith("self.")}
     leaves = sorted({l for x in clauses for l in x.get("leaves", [])})
+    renews = any(e["event"] == "renewed" for x in clauses for e in x.get("on", []) + x.get("unless", []))
     for _ in range(n):
         rows = []
         for f in (fams + lands)[:3]:
@@ -318,6 +319,10 @@ def reaction_sets(c, clauses, rnd, n, called=()):
                 later.append({"id": oid + "a", "fam": "seat:accept", "verb": "attest", "signer": k, "attested": k, "object": s["object"], "asserted_at": 0,
                               "val": {}, "leaf": {}, "ref": {}, "names": frozenset([oid])})
                 if rnd.random() < .85: s["names"] = s["names"] | {oid, oid + "a"}
+        if renews and rnd.random() < .5:      # the party's next row of the family, naming this one in refs.prev (CC 3.3.1)
+            later.append({"id": "N", "fam": s["fam"] if rnd.random() < .8 else "other:row",
+                          "verb": "attest", "signer": s["signer"], "attested": None, "object": s["object"], "asserted_at": 4, "val": {}, "leaf": {},
+                          "ref": {"prev": "self"} if rnd.random() < .8 else {}, "names": frozenset(["self"])})
         yield rows + [s] + later, rnd.randint(0, 8)
 
 

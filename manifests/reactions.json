@@ -16,7 +16,8 @@
   "new_event_words": {
    "purged": 7,
    "matched": 1,
-   "sealed": 4
+   "sealed": 4,
+   "renewed": 3
   },
   "landing": {
    "rule": "a land entry names who concludes a clock or an expiry of its family: a seat and the row it signs, or `local` where each node reads the close on its own clock and nothing is signed",
@@ -176,7 +177,7 @@
    ],
    "unless": [
     {
-     "event": "superseded",
+     "event": "renewed",
      "of": "self"
     }
    ],
@@ -218,15 +219,17 @@
    "on": [
     {
      "event": "withdrawn",
-     "of": "self"
+     "of": "target",
+     "by": "producer"
     },
     {
      "event": "superseded",
-     "of": "self"
+     "of": "target",
+     "by": "producer"
     },
     {
      "event": "purged",
-     "of": "self"
+     "of": "target"
     }
    ],
    "effects": [

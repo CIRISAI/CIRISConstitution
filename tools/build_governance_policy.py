@@ -551,6 +551,8 @@ def part_table(rows):
         who = f"`{esc(c['count_set'])}`, {voice[c['voice']]}, {at[c['counted_at']]}"
         if c["target_silent"] == "yes": who += ", the target silent"
         win = "none" if not r["window_secs"] else f"{r['window_secs']:,}".replace(",", " ") + " s"
+        if r["window_class"] == "fuse_24h":      # the charter's fuse; the number is its value where the charter states none (CC 4.2.1.1)
+            win = f"the charter's `halt_fuse_secs`, {win} where it states none"
         out.append(f"| `{r['family']}` | {who} | {esc(r['enact'])} | {esc(r['cancel'])} | {esc(r['floor'])} | {win} | {r['at_window']} | {who_word(r['opener'])} | {who_word(r['concluder'])} |")
     return out
 

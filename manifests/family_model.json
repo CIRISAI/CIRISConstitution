@@ -678,11 +678,11 @@
     }
    ],
    "typed_families": 78,
-   "statements": 155,
+   "statements": 153,
    "marks": {
     "agree": 4,
     "authority": 1,
-    "boundary": 6,
+    "boundary": 5,
     "chain": 4,
     "deciding_seats": 1,
     "forward": 2,
@@ -694,11 +694,11 @@
     "proxy": 1,
     "seated": 1,
     "seating": 1,
-    "terminal": 3,
+    "terminal": 1,
     "trusted": 6,
     "whole": 1
    },
-   "marks_total": 47
+   "marks_total": 44
   },
   "conferral": {
    "confers": {
@@ -26424,7 +26424,7 @@
       ]
      },
      {
-      "fold": "reads=own&signer:owner|self; key=attested_key_id,attesting_key_id; pick=max(asserted_at),min(attestation_id); cut=boundary(asserted_at); absent=none; result=bool; by=node",
+      "fold": "reads=own&signer:owner|self; key=attested_key_id,attesting_key_id; pick=tips; cut=boundary(asserted_at); absent=none; result=bool; by=node",
       "cc_ref": [
        "CC 3.3.1"
       ]
@@ -30202,13 +30202,6 @@
      },
      {
       "grammar": "fold",
-      "cell": "formal/derivation/fold_text.tsv#consent:state:{stance} (CC 4.4.3.25)",
-      "answers": [
-       "state"
-      ]
-     },
-     {
-      "grammar": "fold",
       "cell": "formal/derivation/fold_text.tsv#consent:state:{stance} (CC 4.4.3.30)",
       "answers": [
        "state",
@@ -30233,7 +30226,6 @@
       "grammar": "reaction",
       "cell": "formal/derivation/reaction_text.tsv#consent:state:{stance} (CC 3.3.1)",
       "answers": [
-       "state",
        "owed"
       ]
      },
@@ -30241,7 +30233,6 @@
       "grammar": "reaction",
       "cell": "formal/derivation/reaction_text.tsv#consent:state:{stance} (CC 3.3.1)",
       "answers": [
-       "state",
        "owed"
       ]
      },
@@ -30249,7 +30240,6 @@
       "grammar": "reaction",
       "cell": "formal/derivation/reaction_text.tsv#consent:state:{stance} (CC 4.4.3.30)",
       "answers": [
-       "state",
        "owed"
       ]
      }
@@ -30358,23 +30348,12 @@
      {
       "fold": "@stance=revoked: cut=boundary(asserted_at)",
       "cc_ref": [
-       "CC 3.3.1"
-      ]
-     },
-     {
-      "fold": "@stance=revoked: cut=boundary(asserted_at),terminal",
-      "cc_ref": [
+       "CC 3.3.1",
        "CC 4.4.3.30"
       ]
      },
      {
-      "fold": "@stance=revoked: cut=terminal",
-      "cc_ref": [
-       "CC 4.4.3.30"
-      ]
-     },
-     {
-      "fold": "pick=max(asserted_at); by=reader",
+      "fold": "by=reader",
       "cc_ref": [
        "CC 4.4.3.25"
       ]
@@ -30392,7 +30371,7 @@
       ]
      },
      {
-      "fold": "pick=max(asserted_at)",
+      "fold": "pick=tips",
       "cc_ref": [
        "CC 4.4.3.30"
       ]

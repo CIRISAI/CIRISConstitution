@@ -19,8 +19,8 @@ membership:{stage}	@stage=acceptance|decline: key=proposal_id,attesting_key_id; 
 membership:{stage}	@stage=resignation: cut=forward; feeds=group:roster	CC 3.1.3.2	Leaving is the member's own `membership:resignation`, which reaches forward only.
 consent:state:{stance}	pick=rank(revoked>granted)	CC 3.3.1	`revoked` overrides prior `granted`
 consent:state:{stance}	@stance=revoked: cut=boundary(asserted_at)	CC 3.3.1	`consent:state:*` rows on one subject use the same boundary fold party by party ([CC 4.4.3.30](part_4_composition_governance.md#4.4.3.30)), a party's latest admitted revocation's `asserted_at` putting every earlier grant of that party out; and a decay protocol that
-consent:state:{stance}	@stance=revoked: cut=boundary(asserted_at),terminal	CC 4.4.3.30	Every other grant of the party is out, whichever row was named.
-consent:state:{stance}	@stance=revoked: cut=terminal	CC 4.4.3.30	// revoked grant, and no later-dated copy of it, reopens it.
+consent:state:{stance}	@stance=revoked: cut=boundary(asserted_at)	CC 4.4.3.30	Every other grant of the party is out, whichever row was named.
+consent:state:{stance}	@stance=revoked: cut=boundary(asserted_at)	CC 4.4.3.30	// revoked grant, and no later-dated copy of it, reopens it.
 consent:community_trust	cut=boundary(asserted_at)	CC 3.3.1	**A node owner's grant that the node's sealed reasoning traces may be captured** for the community-trust plane (lens-core's per-seal consent gate; the *capture* gate of
 consent:community_trust	cut=boundary(asserted_at)	CC 3.3.1	A revocation is therefore a **hard stop** no configuration overrides.
 consent:community_trust	cut=boundary(asserted_at)	CC 3.3.1	the agent key's withdrawal is folded like the owner's, a boundary `R`
@@ -100,10 +100,10 @@ group:roster	order=min(key_id)	CC 4.4.3.8	- **member ordering** — the returned
 group:roster	feeds=replication.audience	CC 4.4.3.10	subscriber_set(C) = resolve_community(C.community_id, now)
 group:roster	reads=head	CC 4.4.3.21	a family has one head, the roster version this node holds
 identity:occurrence	reads=own&at(now); key=identity_key_id; result=set; by=node	CC 4.4.3.23	For identity `I`, the current self-collective is computed as:
-consent:state:{stance}	pick=max(asserted_at); by=reader	CC 4.4.3.25	consent state evolves over time; consumer policy resolves the effective consent verdict by folding each party's `consent:state:*` rows apart, gated by `valid_until`, and tracks
+consent:state:{stance}	by=reader	CC 4.4.3.25	consent state evolves over time; consumer policy resolves the effective consent verdict by folding each party's `consent:state:*` rows apart, gated by `valid_until`, and tracks
 consent:state:{stance}	reads=own&signer:subject|proxy	CC 4.4.3.30	.where(group(row) ∈ parties(s) OR signer(row) is a roster key of a party of s)
 consent:state:{stance}	absent=unspecified	CC 4.4.3.30	if rows is empty: return unspecified
-consent:state:{stance}	pick=max(asserted_at)	CC 4.4.3.30	// Third, latest-wins among the grants that remain
+consent:state:{stance}	pick=tips	CC 4.4.3.30	// is in the other's causal past; concurrent grants both count and their scopes unite
 consent:state:{stance}	result=state(granted|revoked|expired|unspecified)	CC 4.4.3.30	expired if live is empty
 licensure:{authority_id}	reads=own&declared(licence_class); by=reader	CC 4.4.3.12	A `licensure` row in a class the charter does not declare is admitted as a row and honoured by no reader ([CC 4.4.3.34](#4.4.3.34), `licence_class_not_trusted`).
 agent_files:{kind}:{platform_or_target}	reads=own&signer:member; test=score>=threshold ?default_trust:untrusted; by=reader	CC 4.4.3.33	An `agent_files:*` attestation at or above the root's published threshold from a key of that roster puts a file in the default-trust state.
@@ -144,7 +144,7 @@ group:roster	@cohort_subkind=infrastructure: over=founders@named/person	CC 3.2	U
 group:roster	reads=head+membership:{stage}&at(now)&seat:human	CC 3.2	It is applied identically at admission and in the active founder set below.
 group:roster	reads=head+membership:{stage}&at(now)&seat:human	CC 3.2	*The active founder set.* Founder *f* counts at instant *t* iff all five of these hold.
 group:roster	@cohort_subkind=infrastructure: over=founders@now/person; test=count>m ?live:stalled	CC 3.2	It is **live** while its active founder set holds at least **M + 1** signers and **stalled** when it holds M or fewer.
-consent:community_trust	reads=own&signer:owner|self; key=attested_key_id,attesting_key_id; pick=max(asserted_at),min(attestation_id); cut=boundary(asserted_at); absent=none; result=bool; by=node	CC 3.3.1	Between two grants of a party where one is in the other's causal past, the later by instant is taken, the [CC 3.5.1](#3.5.1) default.
+consent:community_trust	reads=own&signer:owner|self; key=attested_key_id,attesting_key_id; pick=tips; cut=boundary(asserted_at); absent=none; result=bool; by=node	CC 3.3.1	Two concurrent grants of one party, neither in the other's causal past, both count and their scopes unite. Between two grants of a party where one is in the other's causal past, the later by instant is taken
 key_grant:{axis}	key=dimension,attesting_key_id,attested_key_id,axis_identity; pick=union; cut=none; by=node	CC 3.3.2	the identity of a wrap is `(dimension, attesting_key_id, attested_key_id, axis identity)`. The [CC 2](part_2_the_grammar.md) latest-wins / dedup key `(attester, dimension, attested)` MUST NOT be applied
 key_grant:{axis}	@axis=epoch|stream: key=stream_id; pick=union; bound=raise_only(epoch)	CC 5.1	**Epoch index is monotonic and per-`stream_id`.** The epoch index is a **separate addressing axis** from `key_grant.rotation_chain`
 licensure:{authority_id}	key=license_id; bound=raise_only(revision); pick=max(quorum_weight),rank(revoked>suspended>active)	CC 3.3.9	A licence carries a monotonic `revision`. A write with a lower `revision` than one held for the same `license_id` is kept and never wins the merge, so a stale `active` never overwrites a revocation. Current state is resolved by stable-id grouping, `supersedes` to amend and `withdraws` to revoke, and never requires chain completeness ([CC 3.5.1](#3.5.1)). The order among writes is the `monotonic_quorum` merge of [CC 5.3.2.3](part_5_transport_substrate.md#5.3.2.3): the greater `quorum_weight`, then the more restrictive state.
