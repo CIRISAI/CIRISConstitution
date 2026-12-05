@@ -279,17 +279,21 @@ pattern of its members: flat `pdma_*` and `idma_rule_*` members, no
 `generic` a 4.0.0 trace names the policy's version but not the policy
 document itself.
 
-**After 4.0.0.**  The next trace format version, which agent 3.0.1
-carries and which is not yet named, adds `reasoning_manifest_sha256` to
-`ACTION_RESULT` at every level ({{action-result}}).  It is the SHA-256
-of the reasoning manifest the agent verified at startup.  That
-manifest is signed by the accord holder.  It covers the policy
-document, the stage prompts, the strings files and the response
-schemas the model is shown.  A `generic` trace of that format
-therefore names a signed set that includes the policy document, not
-only the policy's version.  In 4.0.0 the reference agent keeps a
-ledger in which each `policy_version` names exactly one policy
-document; the ledger is not signed.
+**The manifests.**  In trace format 4.0.0 `ACTION_RESULT` also
+carries, at every level, the digests of the three manifests the agent
+ran under ({{action-result}}).  `accord_manifest_sha256` names the
+ethics, accord and guide texts.  `template_manifest_sha256` names the
+identity templates.  `reasoning_manifest_sha256` names the reasoning
+text: the policy document and its ledger, the stage prompts, the
+strings files and the response schemas the model is shown.  The
+accord holder signs each manifest.  A `generic` 4.0.0 trace therefore
+names the reasoning set that includes the policy document, not only
+the policy's version.  In the reference agent at version 3.0 the
+accord manifest is verified at startup, and the reasoning manifest's
+digest is emitted without that check.  A verifier therefore checks the
+holder's signature against the digest; it does not assume that one
+exists.  The reference agent also keeps a ledger in which each
+`policy_version` names exactly one policy document.
 
 ## Sources and Their Status {#sources}
 
@@ -1586,14 +1590,15 @@ policy_version:
   sealed trace when no call of the thought had a manifest.  It is not
   a required member.
 
-reasoning_manifest_sha256:
-: Not in 4.0.0; from the next trace format version (agent 3.0.1).  The
-  SHA-256, as 64 lowercase hexadecimal digits, of the signed reasoning
-  manifest the agent verified at startup, the same value as in each
-  context manifest of the thought ({{I-D.moore-scitt-ciris-trace-context}}).
-  An agent that verified no such manifest does not start, so the
-  member is present on every trace of that format.  It is absent, not
-  null, on a trace of an earlier format.
+accord_manifest_sha256, template_manifest_sha256, reasoning_manifest_sha256:
+: The digests, each as 64 lowercase hexadecimal digits, of the accord
+  manifest, the template manifest and the reasoning manifest the agent
+  loaded.  Each is the digest that the accord holder's signature over
+  that manifest covers.  `reasoning_manifest_sha256` is also carried in
+  each context manifest of the thought
+  ({{I-D.moore-scitt-ciris-trace-context}}).  The digest of a manifest
+  is not evidence that the manifest was signed or verified: a verifier
+  checks the signature against it.
 
 signed_guidance_in_force, amendment_in_force, id_scoped, advisory_rule:
 : The four facts of the context manifests of the thought's model
@@ -1631,7 +1636,9 @@ action-result = {
   ? requester_id: tstr / null,      ; G  4.0.0; 16 lowercase hex
   ? benefit_exchanged: bool,        ; G  4.0.0, required
   ? policy_version: int / null,     ; G  4.0.0
-  ? reasoning_manifest_sha256: tstr, ; G  after 4.0.0 (agent 3.0.1); 64 lowercase hex
+  ? accord_manifest_sha256: tstr,   ; G  4.0.0; 64 lowercase hex
+  ? template_manifest_sha256: tstr, ; G  4.0.0; 64 lowercase hex
+  ? reasoning_manifest_sha256: tstr, ; G  4.0.0; 64 lowercase hex
   ? signed_guidance_in_force: bool, ; G  4.0.0, required
   ? amendment_in_force: bool,       ; G  4.0.0, required
   ? id_scoped: bool,                ; G  4.0.0, required
