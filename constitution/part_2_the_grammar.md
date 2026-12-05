@@ -1312,22 +1312,48 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [3.1.11](part_3_the_namespace.md#3.1.11) | Where the row is placed: any scope; a claim's blobs are held for that scope's audience. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
-| — | `"spec"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The declaration format whose checks were run, as ciris/holon-decl/0. |
-| — | `"holon"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The holon's id: lower-case words joined by full stops, at most 128 bytes. |
-| — | `"view"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The view's id, in the form of the holon's id. |
-| — | `"consumer"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The consumer's id, in the form of the holon's id. |
-| — | `"kind"` | payload | `tstr .size (1..64)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | A token of the declaration's vocabulary, read from the blob; this document closes no set of kinds. |
-| — | `"declaration"` | payload | `hash-digest` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.6](#2.6.1.6) | The SHA-256 digest of the declaration blob's stored bytes; it is among evidence_refs. |
-| `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.6](#2.6.1.6) | The declaration and every file the claim cites, each by its digest: a sequence. |
+| — | `"spec"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The format whose checks were run: ciris/hsl/0, or ciris/holon-decl/0 until the format is frozen. |
+| — | `"holon"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The holon's id: lower-case words joined by full stops, at most 128 bytes. The fold reads it. |
+| — | `"read"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The id of the read, as text. The fold reads it. |
+| — | `"readers"` | payload | `[+ tstr .size (1..128)]` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.2](#2.6.1.2) | The id of every reader of the read: a set, sorted bytewise, with no repeat. |
+| — | `"among"` | payload | `"sequence" / "together" / "any"` | iff readers holds two readers or more | [3.1.11](part_3_the_namespace.md#3.1.11) | How the readers read: absent on a read of one reader. |
+| — | `"order"` | payload | `[+ tstr .size (1..128)]` | iff among is sequence | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.2](#2.6.1.2) | The readers in their authored order: a sequence. |
+| — | `"of"` | payload | `"reader" / "set"` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | reader where the claim is for one reader; set where it is for the readers together. The fold reads it. |
+| — | `"reader"` | payload | `tstr .size (1..128)` | iff of is reader | [3.1.11](part_3_the_namespace.md#3.1.11) | The one reader the claim is for. The fold reads it. |
+| — | `"joint"` | payload | `"single" / "held" / "nothing" / "not_measured"` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | What the readers together hold, read from the blob; single on a claim of one reader. |
+| — | `"kind"` | payload | `tstr .size (1..64)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | A token of the format's vocabulary, read from the blob; this document closes no set of kinds. The fold reads it. |
+| — | `"cut"` | payload | `hash-digest` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.6](#2.6.1.6) | The SHA-256 digest of the cut statement's stored bytes, the second of evidence_refs. The fold reads it. |
+| — | `"declaration"` | payload | `hash-digest` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.6](#2.6.1.6) | The SHA-256 digest of the declaration blob's stored bytes, the first of evidence_refs. |
+| `evidence_refs` | `"evidence_refs"` | payload | `[2* hash-digest]` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.6](#2.6.1.6) | The declaration, the cut, then every file the claim cites in the blob's order, each by its digest: a sequence. |
 | `score` | `"score"` | payload | `fixed6-score` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.5](#2.6.1.5) | +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value. |
 | `confidence` | `"confidence"` | payload | `fixed6-unit` | where the signer states a confidence | [2.6.1.5](#2.6.1.5) | fixed6 in [0, 10^6]. |
-| — | `"body"` | payload | `holon-claim-body` | where the claim states a bound | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.10](#2.6.1.10) | The bound the claim states; a claim of exact agreement carries no bound. |
-| — | `"refs"` | payload | `refs` | where the row follows an earlier row of its signer for the same claim | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.3](#2.6.1.3) | The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role. |
+| — | `"body"` | payload | `holon-claim-body` | where the claim states a bound | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.10](#2.6.1.10) | The bound the claim states, or its enclosure; a claim of exact agreement carries no bound. |
+| — | `"refs"` | payload | `refs` | where the row follows an earlier row of its signer for the same claim, or a stake | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.3](#2.6.1.3) | The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the stake's row it follows, under the also role cites, a set of one. No head and no other role. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
-| — | `"bound"` | payload:body | `body-decimal` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.2](#2.6.1.2) | The bound, a decimal fraction (tag 4); it MAY be negative. |
+| — | `"bound"` | payload:body | `body-decimal` | where the body carries no enclosure | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.2](#2.6.1.2) | The bound, a decimal fraction (tag 4); it MAY be negative. |
+| — | `"bound_lo"` | payload:body | `body-decimal` | iff the value is exact | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.5](#2.6.1.5) | The low end of an exact value's enclosure, a decimal fraction (tag 4). The exact value stays in the blob. |
+| — | `"bound_hi"` | payload:body | `body-decimal` | iff the value is exact | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.5](#2.6.1.5) | The high end of an exact value's enclosure, a decimal fraction (tag 4). |
+| — | `"exact"` | payload:body | `tstr .size (1..64)` | iff the value is exact | [3.1.11](part_3_the_namespace.md#3.1.11) | The token naming the exact value's field, of the format's vocabulary, read from the blob. |
 | — | `"realised"` | payload:body | `body-decimal` | iff basis is realised | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.2](#2.6.1.2) | The value realised, a decimal fraction (tag 4). |
-| — | `"unit"` | payload:body | `tstr .size (1..64)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The bound's unit: a token of the declaration's vocabulary, read from the blob. |
+| — | `"unit"` | payload:body | `tstr .size (1..64)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The bound's unit: a token of the format's vocabulary, read from the blob. |
 | — | `"basis"` | payload:body | `"price" / "realised"` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | What the bound is stated on. |
+
+**A holon stake: the payload of a `holon:stake` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The signer, under its own name. The CWT sub is the stake's id as text. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | holon:stake:v1; the row's type is scores. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [3.1.11](part_3_the_namespace.md#3.1.11) | Where the row is placed: any scope; a stake's blobs are held for that scope's audience. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"spec"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The format whose checks were run: ciris/hsl/0, or ciris/holon-decl/0 until the format is frozen. |
+| — | `"stake"` | payload | `tstr .size (1..128)` | always | [3.1.11](part_3_the_namespace.md#3.1.11) | The stake's id, as text. The fold reads it. |
+| `evidence_refs` | `"evidence_refs"` | payload | `[2* hash-digest]` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.6](#2.6.1.6) | The stake statement, the frozen stake file, then each amendment in the blob's order, each by its digest: a sequence. |
+| `score` | `"score"` | payload | `fixed6-score` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.5](#2.6.1.5) | +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value. |
+| `confidence` | `"confidence"` | payload | `fixed6-unit` | where the signer states a confidence | [2.6.1.5](#2.6.1.5) | fixed6 in [0, 10^6]. |
+| — | `"refs"` | payload | `refs` | where the row follows an earlier row of its signer for the same stake | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.3](#2.6.1.3) | The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **A leaf vouch: the payload of an `mls:leaf_vouch` row**
 
