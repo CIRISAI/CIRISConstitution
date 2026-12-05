@@ -1078,7 +1078,7 @@ Internet-Draft              Context Manifests              December 2026
      "sha256": digest,
      "truncated": bool,
      ? "derived_from": [* tstr],                  ; may be absent
-     ? "output_of": [+ tstr],                     ; call_id, see text
+     ? "output_of": [+ tstr],                     ; see text
      "form": "full" / "stub",
      ? "stub": stub,
      ? "withheld_sha256": digest,
@@ -1192,17 +1192,23 @@ Internet-Draft              Context Manifests              December 2026
       repeats when a stage is called again in one thought with the same
       messages, so it is not unique per call; [CRC-V1E] adds the ordinal
       of the call among the calls the thought has sent, from trace
-      format 4.0.0, which was not implemented at the time of writing.
+      format 4.0.0; it is built at commit f20bbe087 of that branch.
 
    output_of  From trace format 4.0.0.  The call_id of each call whose
       model output the segment holds, in the order the outputs appear.
       It MUST be present and not empty on a segment of kind dma_output,
       draft or conscience_feedback, and MUST be absent on any other
       kind.  Each entry MUST be the call_id of a call of the same task
-      that returned before this call was sent.  It names the writer of
-      the segment; it is not derived_from, which lists segments of the
-      same call and feeds the taint rule.  Specified in [CRC-V1E]; not
-      implemented at the time of writing.
+      that returned before this call was sent, or one of two words.
+      engine: the text is the producer's own and no model call wrote it.
+      unknown: a call wrote it and the producer does not hold which, as
+      after a restart.  A call_id is 32 hexadecimal digits, so neither
+      word can be taken for one.  The member names the writer of the
+      segment; it is not derived_from, which lists segments of the same
+      call and feeds the taint rule.  Specified in [CRC-V1E] (section 8)
+      and built at commit f20bbe087 of the development branch, a head
+      from before the composite signature; examined on mock-model runs
+      only, in which neither word occurred.
 
    retry_index  0 on the first pass, n on the n-th retry after a veto.
 
@@ -1220,12 +1226,6 @@ Internet-Draft              Context Manifests              December 2026
       this call, each present, false included.  They are the emitter's
       statement of the system state, made from trusted state and not
       from the segments, so a verifier can test them against what it
-      knows of the scenario independently of the segment list.  At a
-      stage called once for each rule in force they are the facts of
-      that call's rule (Section 4.1).  A manifest without facts comes
-      from an emitter that does not record them.
-
-   authn.role  Text.  The reference implementation's values are a
 
 
 
@@ -1234,6 +1234,12 @@ Moore                      Expires 6 June 2027                 [Page 22]
 Internet-Draft              Context Manifests              December 2026
 
 
+      knows of the scenario independently of the segment list.  At a
+      stage called once for each rule in force they are the facts of
+      that call's rule (Section 4.1).  A manifest without facts comes
+      from an emitter that does not record them.
+
+   authn.role  Text.  The reference implementation's values are a
       verified user's role (OBSERVER, ADMIN, AUTHORITY, SYSTEM_ADMIN,
       SERVICE_ACCOUNT), an overseer's role (ROOT, AUTHORITY, OBSERVER),
       SYSTEM for a task the engine originated, not_verified where a
@@ -1275,12 +1281,6 @@ Internet-Draft              Context Manifests              December 2026
       encoding of the withheld bytes.
 
    messages_sha256, messages_digest_form  A digest of the messages as
-
-
-
-
-
-
 
 
 
@@ -2534,8 +2534,8 @@ Internet-Draft              Context Manifests              December 2026
 
    [CRC-V1E]  CIRIS L3C, "crc-v1e: the scoring projection for agent 3.0,
               trace schema version 4 (release/calibration/crc-v1e/
-              README.md), RATCHET commit 56c3b39", December 2026,
-              <https://github.com/CIRISAI/RATCHET/blob/56c3b39/release/
+              README.md), RATCHET commit 35e6e4d", December 2026,
+              <https://github.com/CIRISAI/RATCHET/blob/35e6e4d/release/
               calibration/crc-v1e/README.md>.  Sections 1, 5, 7 and 8
               state what the members of trace format 4.0.0 mean.  The
               file is marked specification only; it ships no calibration
@@ -2895,14 +2895,14 @@ Internet-Draft              Context Manifests              December 2026
    *  [CC] is pinned at the tag v1.0-rc23-pre13, a pre-release of
       1.0-rc23.
 
+   *  output_of is stated as built at commit f20bbe087: an entry is a
+      call_id or one of the words engine and unknown.  call_id carries
+      the call's ordinal from that commit.
+
    *  The trace row's withdrawal follows Section 2.4.1.1 of [CC]: the
       key that signed a trace withdraws it, and a person named in a
       manifest withdraws consent or contests the trace by
       reconsideration.
-
-   *  The agent's one live owner, by a binding in force in the trace's
-      own past, also withdraws a trace (rule 5 of Section 2.4.1.1 of
-      [CC]).
 
 
 
@@ -2913,6 +2913,10 @@ Moore                      Expires 6 June 2027                 [Page 52]
 
 Internet-Draft              Context Manifests              December 2026
 
+
+   *  The agent's one live owner, by a binding in force in the trace's
+      own past, also withdraws a trace (rule 5 of Section 2.4.1.1 of
+      [CC]).
 
    *  The statement that every score elsewhere in the trace is a fixed6
       integer is replaced.  A manifest carries only integers; how the
@@ -2956,10 +2960,6 @@ Internet-Draft              Context Manifests              December 2026
    *  A guard violation's detail is optional in the CDDL: the signed
       form at detailed withholds it.
 
-   *  The authn.role values of the reference implementation are
-      not_verified in place of not verified, and withheld where a stage
-      is not shown the sender's role.
-
 
 
 
@@ -2969,6 +2969,10 @@ Moore                      Expires 6 June 2027                 [Page 53]
 
 Internet-Draft              Context Manifests              December 2026
 
+
+   *  The authn.role values of the reference implementation are
+      not_verified in place of not verified, and withheld where a stage
+      is not shown the sender's role.
 
    *  The CDDL's quote_share accepts lt10, 10to50 and gt50, the names a
       signed trace gives the shares <10%, 10-50% and >50%; the unsigned
@@ -2999,10 +3003,6 @@ Author's Address
    Eric Moore
    CIRIS L3C
    Email: eric@ciris.ai
-
-
-
-
 
 
 

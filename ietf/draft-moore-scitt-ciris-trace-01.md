@@ -133,11 +133,11 @@ informative:
     target: https://github.com/CIRISAI/CIRISAgent/blob/84c9c80/ciris_adapters/ciris_accord_metrics/egress_schema.py
     annotation: "A development branch, not a release: the development branch of CIRISAgent 3.0; it numbers itself 2.25.0 and no 2.25 is to be released. To be re-pointed at the CIRISAgent 3.0 release tag when that tag exists; no such tag exists yet."
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 56c3b39"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 35e6e4d"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/56c3b39/release/calibration/crc-v1e/README.md
+    target: https://github.com/CIRISAI/RATCHET/blob/35e6e4d/release/calibration/crc-v1e/README.md
     annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 3.0 release tag exists. The file's own title names agent 3.0."
   TRACE-SCHEMA-JSON-270:
     title: "CIRIS Reasoning Trace v2.7.0 JSON Schema (ciris_adapters/ciris_accord_metrics/schemas/trace_format_v2_7_0.json), CIRISAgent 59b7e5d"
@@ -1282,21 +1282,30 @@ Each shard's member is present when that shard answered:
   `call_id` of each verdict.  A stage that was not called for the
   draft is not listed.  They say that the verdicts were read together
   and over which calls; they do not say whether the verdicts depend on
-  one another.  Specified in {{CRC-V1E}}; not in the schema file at
-  blob 3b51b40a and not implemented at the time of writing.
+  one another.  Specified in {{CRC-V1E}} (section 8) and in the schema file at blob
+  a678e501 at commit f20bbe087 of the development branch, a head
+  from before the composite signature; examined on mock-model runs
+  only.
 * The manifest digest members of `ACTION_RESULT`, from trace format
   4.0.0, are carried at every level.  The digest of one call's context
   manifest {{I-D.moore-scitt-ciris-trace-context}} is taken, with the
   algorithm `manifest_digest_alg` names (an entry of the Named
   Information Hash Algorithm Registry {{RFC6920}}; `sha-256`), over
-  the JSON canonicalization {{RFC8785}} of the manifest with its
-  `subject_id_form` and every segment's `authn.subject_id` removed,
+  the JSON canonicalization {{RFC8785}} of the manifest as sealed
+  ({{strip}}) with its `subject_id_form`, every segment's
+  `authn.subject_id` and every guard violation's `detail` removed,
   so that it is the same at `detailed` and `full_traces`.
-  `call_manifest_digests` has one entry per call of the thought in
-  the order they were sent, retries included, the digest or `null`
-  for a call that has no manifest, and
-  `thought_manifests_digest` is the digest of the canonicalization of
-  that array.  The trace of an ending thought, one that leaves its task
+  `call_manifest_digests` has one entry per model call of the
+  thought, in the order of the thought's `LLM_CALL` components in the
+  trace, retries included: the digest, or the word `none` for a call
+  that has no manifest.  The word is used and not null because the
+  sealing component removes a null element of an array, which would
+  move every later entry.  A thought that made no call has no
+  `call_manifest_digests` member, the sealing component having
+  removed the empty array, and a consumer MUST read an absent member
+  as the empty array.  `thought_manifests_digest` is the digest of
+  the canonicalization of that array, and is carried by every
+  thought.  The trace of an ending thought, one that leaves its task
   completed, rejected or deferred, also carries
   `task_thought_ids` and `task_thought_manifests` (every thought of
   the task in order, and its `thought_manifests_digest`),
@@ -1310,9 +1319,10 @@ Each shard's member is present when that shard answered:
   its next ending thought, over all its thoughts.  A consumer MUST NOT
   treat a task with more than one value in `task_policy_digests` as
   evidence under one policy.  At `generic` these are digests of an
-  object the level does not carry.  Specified in {{CRC-V1E}}; not in
-  the schema file at blob 3b51b40a and not implemented at the time of
-  writing.
+  object the level does not carry.  Specified in {{CRC-V1E}} (section 8) and in the schema file at blob
+  a678e501 at commit f20bbe087 of the development branch, a head
+  from before the composite signature; examined on mock-model runs
+  only.
 * `m1_confidence` in `VERB_SECOND_PASS_RESULT`, from trace format
   4.0.0, is carried only when `verb` is `task_complete`: a number from
   0 to 1, the answer of a review of the completed task's record to how
@@ -1615,7 +1625,7 @@ action-result = {
   ? execution_error: tstr,          ; F  at most 500 characters
   ? audit_signature: tstr,          ; D
   ? manifest_digest_alg: tstr,      ; G  4.0.0, "sha-256"
-  ? call_manifest_digests: [* tstr / null], ; G  4.0.0, send order
+  ? call_manifest_digests: [+ tstr], ; G  4.0.0, hex or "none"
   ? thought_manifests_digest: tstr, ; G  4.0.0
   ? task_thought_ids: [* tstr],     ; G  4.0.0, ending thought only
   ? task_thought_manifests: [* tstr], ; G  4.0.0, ending thought only
@@ -3344,6 +3354,12 @@ Note to the RFC Editor: please remove this section before publication.
 
 * {{CC}} is pinned at the tag `v1.0-rc23-pre13`, a pre-release of
   1.0-rc23.
+
+* The manifest digest members and `verdict_read_stages` /
+  `verdict_read_calls` are stated as built at commit f20bbe087
+  (schema file blob a678e501): the entry for a call with no manifest
+  is the word `none`, an absent `call_manifest_digests` is the empty
+  array, and a guard violation's `detail` is outside the digest.
 
 * Withdrawal and erasure follow Section 2.4.1.1 of {{CC}}.  A new row
   rule ({{carriage}}, rule 8) states that a party named in a trace
