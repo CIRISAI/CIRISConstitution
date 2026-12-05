@@ -289,7 +289,7 @@ leaf-vouch = {
   * tstr => ceg-value,
 }
 
-; mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names, and a last-resort one carries RFC 9420's last_resort extension inside it. It names no row but the head of its signer's key roster under also.voice and, under also.cites, the one Commit its signer joined at; a reader that holds the named row checks it is an mls:commit.
+; mls:key_package (CC 5.1, CC 3.1.4): authored by the member whose leaf it is, under that member's device key; type scores; author, iss and sub are the member. The KeyPackage inside is signed by the leaf key the device's vouch names, and a last-resort one carries RFC 9420's last_resort extension inside it. It names no row but the head of its signer's key roster under also.voice and, under also.cites, the one Commit its signer joined at; a cite of a row that is not an mls:commit closes nothing, and no reader refuses the row for it.
 mls-key-package = {
   "author": identity-ref,                   ; The member whose leaf it is, under its device key: author, iss and sub are the member.
   "dimension": tstr,                        ; mls:key_package:v1; the row's type is scores.
@@ -300,7 +300,7 @@ mls-key-package = {
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a seated member's at the room's scope; a joiner's as the joiner's acceptance is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  ? "refs": refs,                           ; The newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs. MAY name, under the also role cites, a set of exactly one, an mls:commit row: the Commit its signer joined at; a reader that holds the named row checks it is an mls:commit. It names no other row and no other role. (iff a roster key of a self or a room key signs, or the row names the Commit its signer joined at)
+  ? "refs": refs,                           ; The newest head of the signer's key roster in which the signing key is seated, under the also role voice, a set of exactly one: a self's roster where a roster key of a self signs, a voice roster where a room key signs; none where a key in no roster signs. MAY name, under the also role cites, a set of exactly one, an mls:commit row: the Commit its signer joined at. A cite of a row that is not an mls:commit closes nothing, and no reader refuses the row for it. It names no other row and no other role. (iff a roster key of a self or a room key signs, or the row names the Commit its signer joined at)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
