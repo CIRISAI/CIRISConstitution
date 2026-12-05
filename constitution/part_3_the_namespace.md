@@ -1423,12 +1423,13 @@ A consumer MUST NOT silently adopt a first-seen fork ([CC 2.7.8](part_2_the_gram
 
 *One founder predicate.* Founder eligibility under *Infrastructure does not vote* is **one predicate**: a `user` key named by a row counted over the holders of the bundle in force, or a current holder of that bundle. It is applied identically at admission and in the active founder set below. A key that admission seats as founder and the fold does not count would leave the room born stalled.
 
-*The active founder set.* Founder *f* counts at instant *t* iff all four of these hold.
+*The active founder set.* Founder *f* counts at instant *t* iff all five of these hold.
 
 - *f* was seated as founder by the base row or an admitted widening whose `effective_at ≤ t`.
 - No admitted revocation or `withdraws` of or by *f* has `effective_at ≤ t`.
 - *t* < the effective `revoked_after` of *f*'s key (the minimum across its revocations, [CC 2.6](part_2_the_grammar.md#2.6)).
 - *f*'s `identity_type` **as read at its seating row** does not include `node` (*Infrastructure does not vote*).
+- *f* is eligible at *t* by the one predicate above.
 
 A later key record that adds `node` is a resignation at that record's `asserted_at`, so no `node`-bearing seat ever moves a state by being one. In this fold a resignation and a removal are read alike: each takes the seat out of the count. Everywhere else the leaf decides which it is ([CC 3.1.3.2](#3.1.3.2)).
 

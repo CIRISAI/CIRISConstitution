@@ -14,7 +14,7 @@ relates two families and half its triggers are a clock, which is no transition, 
     land     := "land " NAME ( " local" | " by " ROLE " as " famref ) [ " late " ( "closed" | "counts" ) ]
     while    := "while " NAME ( " in_force" | " pending" )
     react    := "on " event *( "|" event ) [ " unless " event *( "|" event ) ] " -> " effect *( ", " effect )
-    event    := STATE "(" famref [ "," ACTOR ] ")" | "close(" NAME ")" | "fold(" FOLDNAME ")"
+    event    := STATE "(" famref [ "," ACTOR ] ")" | "renewed(self)" | "close(" NAME ")" | "fold(" FOLDNAME ")"
     effect   := [ "should " | "may " ] ( "emit " famref " by " ROLE | "read " VERDICT [ " of " famref ] | "do " ACT | "open " POLICY_ROW )
     dur      := CONSTANT | POLICY_ROW ".window_secs" | HOLDER "." MEMBER
     origin   := "first_held" | SIGNED_MEMBER | event *( "|" event )
@@ -23,7 +23,9 @@ A duration is a name and never a number: a row of constitution/constants.tsv, a 
 a member of a signed holder (a charter, a group record, the row itself). `emit` produces a row, which enters by
 the door like any other; every other effect is a verdict a node recomputes. The rule that a row a clock or a
 fold causes has one emitter (CC 4.5.13) is checked: such an emit not signed `by origin_door` is listed, and the
-list may only shrink.
+list may only shrink. An event on the row's own withdrawn, superseded or recanted state is refused where no
+transition of the family reaches that state: such a clause never fires. `renewed(self)` holds when a later row
+of the family names the row in `refs.prev`, the renewal of a consent leaf, which is never superseded (CC 3.3.1).
 
 A `land` clause says who concludes a window. NAME is a clock of the same family and leaves, or `expiry` for the
 row's own stated end. `by ROLE as FAMREF` names the seat that signs the outcome and the row that carries it.
@@ -48,8 +50,13 @@ TEXT = os.path.join(ROOT, "formal", "derivation", "reaction_text.tsv")
 OUT = os.path.join(ROOT, "manifests", "reactions.json")
 MODES = ("required", "optional", "forbidden", "none")
 JUDGES = ("signed", "receipt", "origin_door")
-STATES = ("admitted", "withdrawn", "superseded", "recanted", "purged", "inert", "matched", "sealed")   # inert: kept, concludes nothing (CC 2.7.3)
-NEW_STATES = ("purged", "matched", "sealed")
+STATES = ("admitted", "withdrawn", "superseded", "recanted", "purged", "inert", "matched", "sealed", "renewed")   # inert: kept, concludes nothing (CC 2.7.3)
+NEW_STATES = ("purged", "matched", "sealed", "renewed")
+# renewed(self): a later row of the family names this one in refs.prev, the renewal of a consent leaf (CC 3.3.1)
+RETRACTED = ("withdrawn", "superseded", "recanted")   # reached on self only by a transition of the family
+# (family, state) pairs a clause names on self that no transition reaches, each an open conflict of the text; the list only shrinks.
+# consent:replication: CC 3.3.7 retracts a grant by withdraws/recants, and the family has no recant transition.
+UNREACHED_OPEN = {("consent:replication:{version}", "recanted")}
 SCOPES = ("self", "family", "affiliations", "community", "federation", "accord", "public")
 HOLDERS = ("charter", "group", "self", "decay_protocol", "community")
 SIGNED_ORIGINS = ("asserted_at", "claimed_at", "effective_at", "cosigned_at", "delegation_valid_from")
@@ -75,6 +82,8 @@ def parse_events(s, need):
         kind, arg = m.groups()
         arg, _, actor = arg.partition(",")
         if actor and (kind not in STATES or actor not in ACTORS): raise ReactionError(f"event {e!r}: actor {actor!r}")
+        if kind == "renewed" and (arg != "self" or actor): raise ReactionError(f"event {e!r}: a renewal is of self")
+        if kind in RETRACTED and arg == "self": need["self_states"].append(kind)
         if kind in STATES and arg not in ("self", "target"): need["families"].append(arg)
         if kind in NEW_STATES: need["marks"].append(kind)
         out.append({"event": kind, "of": arg, **({"by": actor} if actor else {})})
@@ -178,7 +187,7 @@ def parse_clause(raw, need):
 
 
 def parse(s):
-    need = {"families": [], "roles": [], "policy_rows": [], "durs": [], "marks": []}
+    need = {"families": [], "roles": [], "policy_rows": [], "durs": [], "marks": [], "self_states": []}
     return [parse_clause(x, need) for x in s.strip().split("; ")], need
 
 
@@ -190,7 +199,8 @@ def vocab():
         fams.add(f["prefix"]); fams.update(f.get("leaves", []))
     pol = {f["family"] for f in json.load(open(os.path.join(ROOT, "manifests", "governance_policy.json"), encoding="utf-8"))["families"]}
     consts = {l.split("\t")[0] for l in open(os.path.join(ROOT, "constitution", "constants.tsv"), encoding="utf-8").read().split("\n")[1:] if l}
-    return {"families": fams, "model": {r["family"] for r in tr["rows"]}, "policy_rows": pol, "constants": consts,
+    reach = {r["family"]: {t["to"] for t in r["transitions"]} for r in tr["rows"]}
+    return {"families": fams, "model": {r["family"] for r in tr["rows"]}, "reach": reach, "policy_rows": pol, "constants": consts,
             "roles": set(tr["_meta"]["role_tokens"]) | {"author", "origin_door"}}
 
 
@@ -219,6 +229,10 @@ def build():
             sys.exit(f"{where}: {e}")
         bad = closure(need, voc)
         if r["family"] != "*" and r["family"] not in voc["model"]: bad.append("no such family")
+        # a reaction on a state of its own row that no transition of the family reaches never fires: a consent leaf
+        # is never superseded (CC 3.3.1), so its renewal is renewed(self), never superseded(self)
+        bad += [f"{k}(self), which no transition of the family reaches" for k in need["self_states"]
+                if r["family"] in voc["reach"] and k not in voc["reach"][r["family"]] and (r["family"], k) not in UNREACHED_OPEN]
         if bad: sys.exit(f"{where}: outside the vocabularies: " + "; ".join(bad))
         span = section_span(r["cc_ref"])
         if span is None or r["quote"] not in span:
@@ -281,10 +295,11 @@ def self_test():
             "@community on sealed(self) -> emit key_grant:epoch by author",
             "on withdrawn(self)|recanted(self) -> do cease_replication, should do deregister_peer",
             "on close(sla) unless withdrawn(target,producer)|purged(target) -> read breached",
+            "[granted] on close(expiry) unless renewed(self) -> read lapsed",
             "land fuse local late closed", "[pending] land hold local", "land window by winner as ballot:moderator_acceptance late counts",
             "while fuse in_force", "[harm_report] while window pending"]
     bad = ["expiry sometimes", "clock x = 86400 from first_held", "clock x = a_secs", "on landed(self) -> read x", "on close(x) -> shout", "@galaxy expiry none",
-           "on withdrawn(target,anyone) -> read x", "on close(sla,producer) -> read x",
+           "on withdrawn(target,anyone) -> read x", "on close(sla,producer) -> read x", "on renewed(target) -> read x",
            "land fuse", "land fuse by holder", "land fuse local as hard_case:x", "land fuse local late sometimes", "land fuse late closed",
            "while fuse", "while fuse sometimes", "while fuse in_force late closed"]
     for g in good: parse(g)

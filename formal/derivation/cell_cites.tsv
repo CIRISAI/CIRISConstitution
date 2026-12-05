@@ -343,7 +343,7 @@ goal:{scale}	placement	agree	CC 3.1.9.7	`cohort_scope` is the declarer's choice
 goal:{scale}	placement	fills	CC 3.1.9.7	`cohort_scope` is the declarer's choice
 goal:{scale}	projection	agree	CC 3.1.9.7	a substrate's `goals` table is a rebuildable projection of declaration rows, never replicated itself
 goal:{scale}	projection	fills	CC 3.1.9.7	a substrate's `goals` table is a rebuildable projection of declaration rows, never replicated itself
-group:roster	fold	agree	CC 3.2	Founder *f* counts at instant *t* iff all four of these hold.
+group:roster	fold	agree	CC 3.2	Founder *f* counts at instant *t* iff all five of these hold.
 group:roster	fold	agree	CC 3.2	It is **live** while its active founder set holds at least **M + 1** signers and **stalled** when it holds M or fewer.
 group:roster	fold	agree	CC 4.4.3.7	// one held version per group id: a new version waits until the head its signed
 group:roster	fold	agree	CC 4.4.3.8	A new version waits until the head its signed `prev_head_digest` names is held

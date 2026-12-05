@@ -136,7 +136,7 @@ conscience:epistemic_humility	recant	admitted	recanted	*	any-of(agent,person)	ac
 conscience:optimization_veto	attest	none	admitted	*	any-of(agent,person)	actor_content	CC 3.1.5.3 (registry); CC 3.4.7.3 Clause C, Clause E	P3:2585, P3:2613	
 conscience:optimization_veto	withdraw	admitted	withdrawn	*	any-of(agent,person)	actor_content	CC 3.1.5.3 (registry); CC 3.4.7.3 Clause C, Clause E	P3:2585, P3:2613	
 conscience:optimization_veto	recant	admitted	recanted	*	any-of(agent,person)	actor_content	CC 3.1.5.3 (registry); CC 3.4.7.3 Clause C, Clause E	P3:2585, P3:2613	
-consent:community_trust	attest	none	admitted	*	person	consent_trust	CC 3.1.5 (registry); CC 3.3.1 consent:community_trust	P3:393, P3:1322	
+consent:community_trust	attest	none	admitted	*	any-of(node,person)	consent_trust	CC 3.1.5 (registry); CC 3.3.1 consent:community_trust	P3:393, P3:1322	
 consent:community_trust	withdraw	admitted	withdrawn	*	person	consent_trust	CC 3.1.5 (registry); CC 3.3.1 consent:community_trust	P3:393, P3:1322	
 consent:decay:{stage}	attest	none	admitted	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:388, P3:383	
 consent:deletion_complete	attest	none	admitted	*	any-of(agent,node,person)	consent_producer	CC 3.1.5 (registry); CC 3.3.1 producer-side leaves	P3:387, P3:383	
