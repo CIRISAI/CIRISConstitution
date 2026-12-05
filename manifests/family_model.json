@@ -61089,7 +61089,7 @@
        "member": "refs",
        "type": "refs",
        "presence": "optional",
-       "when": "iff a room key signs",
+       "when": "iff a roster key of a self or a room key signs",
        "in_cddl": true,
        "cc_ref": "CC 2.6.1.11"
       },
@@ -61463,7 +61463,7 @@
        "member": "refs",
        "type": "refs",
        "presence": "optional",
-       "when": "iff a room key signs",
+       "when": "iff a roster key of a self or a room key signs",
        "in_cddl": true,
        "cc_ref": "CC 2.6.1.11"
       },
