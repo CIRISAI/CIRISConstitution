@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "593709fdfed1c02ff9ab5751e910bb645bac818693bc5da1db3709f87a33009e",
-   "formal/derivation/signer_kind.tsv": "429fc66416b732c6c84c2c45056ee1089959fe06bc62c8595a6505f6943303dc"
+   "manifests/transitions.json": "46de350c7edfbc6375beac3588218965d716ba3700441e475757073a49c8be09",
+   "formal/derivation/signer_kind.tsv": "9fc23d0c104ad1d10bfcd6ff73a8a78ad1ed5ae871c019ce712e75451cd8f48a"
   },
   "kinds": [
    "person",
@@ -63,8 +63,8 @@
    ]
   },
   "counts": {
-   "uses": 519,
-   "transitions": 478,
+   "uses": 515,
+   "transitions": 474,
    "open_uses": 0,
    "open_questions": 0
   },
@@ -5234,82 +5234,6 @@
    "at": "P3:816"
   },
   {
-   "use": "holon:stake#attest:none>admitted",
-   "family": "holon:stake",
-   "verb": "attest",
-   "leaf": null,
-   "roles": [
-    "registered"
-   ],
-   "kinds": [
-    "agent",
-    "node",
-    "person"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "machine_claim",
-   "cc_ref": "CC 3.1.11 (registry); the family's row: any key may sign under its own name",
-   "at": "P3:816"
-  },
-  {
-   "use": "holon:stake#recant:admitted>recanted",
-   "family": "holon:stake",
-   "verb": "recant",
-   "leaf": null,
-   "roles": [
-    "author"
-   ],
-   "kinds": [
-    "agent",
-    "node",
-    "person"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "machine_claim",
-   "cc_ref": "CC 3.1.11 (registry); the family's row: any key may sign under its own name",
-   "at": "P3:816"
-  },
-  {
-   "use": "holon:stake#supersede:admitted>superseded",
-   "family": "holon:stake",
-   "verb": "supersede",
-   "leaf": null,
-   "roles": [
-    "author"
-   ],
-   "kinds": [
-    "agent",
-    "node",
-    "person"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "machine_claim",
-   "cc_ref": "CC 3.1.11 (registry); the family's row: any key may sign under its own name",
-   "at": "P3:816"
-  },
-  {
-   "use": "holon:stake#withdraw:admitted>withdrawn",
-   "family": "holon:stake",
-   "verb": "withdraw",
-   "leaf": null,
-   "roles": [
-    "author"
-   ],
-   "kinds": [
-    "agent",
-    "node",
-    "person"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "machine_claim",
-   "cc_ref": "CC 3.1.11 (registry); the family's row: any key may sign under its own name",
-   "at": "P3:816"
-  },
-  {
    "use": "identity:canonical_binding:{canonical_hash}#attest:none>admitted",
    "family": "identity:canonical_binding:{canonical_hash}",
    "verb": "attest",
@@ -9739,10 +9663,6 @@
    "holon:claim#recant:admitted>recanted",
    "holon:claim#supersede:admitted>superseded",
    "holon:claim#withdraw:admitted>withdrawn",
-   "holon:stake#attest:none>admitted",
-   "holon:stake#recant:admitted>recanted",
-   "holon:stake#supersede:admitted>superseded",
-   "holon:stake#withdraw:admitted>withdrawn",
    "identity:canonical_binding:{canonical_hash}#attest:none>admitted",
    "identity:canonical_binding:{canonical_hash}#withdraw:admitted>withdrawn",
    "identity:occurrence[agent]#attest",
@@ -10143,10 +10063,6 @@
    "holon:claim#recant:admitted>recanted",
    "holon:claim#supersede:admitted>superseded",
    "holon:claim#withdraw:admitted>withdrawn",
-   "holon:stake#attest:none>admitted",
-   "holon:stake#recant:admitted>recanted",
-   "holon:stake#supersede:admitted>superseded",
-   "holon:stake#withdraw:admitted>withdrawn",
    "identity:canonical_binding:{canonical_hash}#attest:none>admitted",
    "identity:canonical_binding:{canonical_hash}#withdraw:admitted>withdrawn",
    "identity:occurrence_revocation#attest:none>admitted",
@@ -10413,10 +10329,6 @@
    "holon:claim#recant:admitted>recanted",
    "holon:claim#supersede:admitted>superseded",
    "holon:claim#withdraw:admitted>withdrawn",
-   "holon:stake#attest:none>admitted",
-   "holon:stake#recant:admitted>recanted",
-   "holon:stake#supersede:admitted>superseded",
-   "holon:stake#withdraw:admitted>withdrawn",
    "identity:occurrence[node]#attest",
    "identity:occurrence[node]#supersede",
    "identity:occurrence[node]#withdraw",

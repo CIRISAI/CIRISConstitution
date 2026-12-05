@@ -1,7 +1,7 @@
 {
  "_meta": {
   "source": "manifests/family_model.json",
-  "source_sha256": "6e56770d488f5e8e7e8c03d279876c0dc8009f55a0ec20beeedac176c3b9a09f",
+  "source_sha256": "d57f63dd46130d1e7f06dca48f441b0c54b359ab13467c561b3c0bc0b977fad2",
   "cc_section": "4.5.13",
   "model": "formal/event_lifecycle",
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",
@@ -88,10 +88,10 @@
   "widens_when": "one rule reads every widens and confirm cell: the boolean never under-states, and `when` narrows it. widens.when is always, by_scope (widening is read from where a row is entered: a row placed at `self`, or at the scope of the surface it is entered on, does not widen, and a row placed at any other scope does; a person's own space is the surface at `self`, CC 4.5.13) or by_scope_change (a replacing row widens when its scope is wider than the row it replaces, CC 4.4.3.14). confirm.when is always (the row widens at every scope, or this table offers no way back) or if_widens (a way back is offered, and the item is confirmed only when widens.when holds for the row as signed, so a consumer reads it from the scope the row is placed at and the scope of the surface it is entered on). A way back means this table offers a withdraw or recant of the row; a copy a peer took is not recalled",
   "confirm": "a confirm cell is true when the transition widens or has no way back: the item is confirmed before it is signed; false is one step",
   "conditions": "a roles cell with `conditions` carries the signer rule's conditions; not_subject closes the transition to a signer who is the row's subject",
-  "families": 194,
-  "transitions": 478,
+  "families": 193,
+  "transitions": 474,
   "gap_cells": 1,
-  "confirmed": 263,
+  "confirmed": 262,
   "undo_gap_cells": 2,
   "note": "draft 0: states are the five retraction states of CC 2.4.1.1; a family with its own lifecycle (membership stages, the moderator election, the halt) refines these in its chapter model; gap cells mean the queue generator treats the transition as closed until the manifest says otherwise"
  },
@@ -12144,181 +12144,6 @@
   },
   {
    "family": "holon:claim",
-   "kind": "Facts",
-   "transitions": [
-    {
-     "verb": "attest",
-     "from": "none",
-     "to": "admitted",
-     "roles": {
-      "value": [
-       "registered"
-      ],
-      "source": "derived"
-     },
-     "policy": {
-      "value": {
-       "policy": "selfAct",
-       "rows": []
-      },
-      "source": "cc-table",
-      "cc_ref": [
-       "CC 3.1.11"
-      ],
-      "count": "none"
-     },
-     "widens": {
-      "source": "cc-table",
-      "cc_ref": "CC 3.1.11",
-      "value": true,
-      "when": "by_scope"
-     },
-     "undo": {
-      "value": true,
-      "via": "withdraw",
-      "policy": "selfAct",
-      "source": "derived"
-     },
-     "confirm": {
-      "value": true,
-      "source": "derived",
-      "when": "if_widens"
-     },
-     "guard": {
-      "value": [],
-      "source": "generic"
-     },
-     "change": {
-      "value": [],
-      "source": "generic"
-     }
-    },
-    {
-     "verb": "withdraw",
-     "from": "admitted",
-     "to": "withdrawn",
-     "roles": {
-      "source": "cc-table",
-      "cc_ref": "CC 3.1.11",
-      "value": [
-       "author"
-      ]
-     },
-     "policy": {
-      "source": "cc-table",
-      "cc_ref": "CC 3.1.11",
-      "value": {
-       "policy": "selfAct",
-       "rows": []
-      }
-     },
-     "widens": {
-      "value": false,
-      "source": "derived"
-     },
-     "undo": {
-      "value": true,
-      "via": "attest",
-      "policy": "selfAct",
-      "source": "derived"
-     },
-     "confirm": {
-      "value": false,
-      "source": "derived"
-     },
-     "guard": {
-      "value": [],
-      "source": "generic"
-     },
-     "change": {
-      "value": [],
-      "source": "generic"
-     }
-    },
-    {
-     "verb": "recant",
-     "from": "admitted",
-     "to": "recanted",
-     "roles": {
-      "value": [
-       "author"
-      ],
-      "source": "cc-table"
-     },
-     "policy": {
-      "value": {
-       "policy": "selfAct",
-       "rows": []
-      },
-      "source": "cc-table"
-     },
-     "widens": {
-      "value": false,
-      "source": "derived"
-     },
-     "undo": {
-      "value": true,
-      "via": "attest",
-      "policy": "selfAct",
-      "source": "derived"
-     },
-     "confirm": {
-      "value": false,
-      "source": "derived"
-     },
-     "guard": {
-      "value": [],
-      "source": "generic"
-     },
-     "change": {
-      "value": [],
-      "source": "generic"
-     }
-    },
-    {
-     "verb": "supersede",
-     "from": "admitted",
-     "to": "superseded",
-     "roles": {
-      "value": [
-       "author"
-      ],
-      "source": "derived"
-     },
-     "policy": {
-      "value": {
-       "policy": "selfAct",
-       "rows": []
-      },
-      "source": "derived"
-     },
-     "widens": {
-      "value": false,
-      "source": "derived"
-     },
-     "undo": {
-      "value": true,
-      "via": "supersede",
-      "policy": "selfAct",
-      "source": "derived"
-     },
-     "confirm": {
-      "value": false,
-      "source": "derived"
-     },
-     "guard": {
-      "value": [],
-      "source": "generic"
-     },
-     "change": {
-      "value": [],
-      "source": "generic"
-     }
-    }
-   ]
-  },
-  {
-   "family": "holon:stake",
    "kind": "Facts",
    "transitions": [
     {

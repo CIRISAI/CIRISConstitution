@@ -1320,6 +1320,8 @@ For a target Contribution `T` carrying `subject_key_ids` of length ≥ 1, the ef
 
 **Who a party is (normative).** The party of a consent row is the one its signer speaks for at that row, never read at a later head. A roster key of a self speaks for that person, so the roster keys of one self are one party ([CC 3.3.6.4](part_3_the_namespace.md#3.3.6.4)). A key that is in no self's roster is its own party: an agent key or a node key speaks for itself and never for its owner ([CC 4.5.13](#4.5.13)). A revocation by a roster key evicted since therefore still blocks until that person grants again. A roster key speaks for no party where two selves' rosters hold it, or where no roster head the row names seats it. Such a key's grant counts for no one, and its revocation blocks until that same key grants again. An owner's row counts toward a key it owns only where it names that key in `for_key_id`.
 
+**A key that has ended (normative).** A roster eviction or a key revocation ends that key's voice. For a reader that holds the end, a row the key signed counts for its person only where the end has the row among its ancestors or names it in `trusted_through`. A grant the end does not reach counts for no one. A revocation the end does not reach still blocks, and that person's later grant from a live key, with the revocation in its causal past, lifts it. A row that ends a key names the key's newest rows held good in `trusted_through` ([CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1)). This paragraph reads the party of an authored row, and a count over persons is read as [CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1) reads it.
+
 ```
 resolve_consent(T, s, now):
   // group(row): the party its signer speaks for at that row, or the signer key where it is a roster key that speaks for no party
@@ -1335,31 +1337,34 @@ resolve_consent(T, s, now):
 
 fold_party(P, now):
   // First, an admitted `withdraws` has precedence over every state row: a
-  // withdrawn row is out of the fold, and its withdrawal still sets the boundary R below
+  // withdrawn grant is out of the fold. A withdrawn revocation stays in the boundary
+  // at its own instant, and its withdrawal sets the boundary too
   withdrawn(row) = ∃ w ∈ admitted withdraws: w.target == row.id
   W = {w ∈ admitted withdraws: w.target ∈ P}
-  P = P.where(NOT withdrawn(row))
-  if P is empty AND W is empty: return unspecified
+  if P is empty: return unspecified
 
-  // Second, the boundary fold of CC 3.3.1, over this party's rows alone: R is the latest asserted_at
-  // among the party's admitted revokes and the withdrawals of its rows.
-  // Every grant of the party asserted at or before R is out, whichever row was named. A later
+  // Second, the boundary fold of CC 3.3.1, over this party's rows alone: B is the party's
+  // admitted revokes, withdrawn or not, and the withdrawals of its rows; R is the latest
+  // asserted_at in B, so for a withdrawn revoke R is the later of it and its withdrawal.
+  // A grant is after R only where it is asserted after R and every row of B is in its
+  // causal past. Every other grant of the party is out, whichever row was named. A later
   // grant is a new grant with a new id and is resolved on its own: no replay of a
   // revoked grant, and no later-dated copy of it, reopens it.
-  R = max(asserted_at) over P.where(dimension == "consent:state:revoked") ∪ W
-  revoked(g) = R IS NOT NULL AND g.asserted_at ≤ R
-  // Third, latest-wins among the grants that remain
-  grants = P.where(dimension == "consent:state:granted").where(NOT revoked(g))
+  B = P.where(dimension == "consent:state:revoked") ∪ W
+  R = max(asserted_at) over B
+  revoked(g) = R IS NOT NULL AND NOT (g.asserted_at > R AND every b ∈ B is in the causal past of g)
+  // Third, latest-wins among the grants that remain, only between two grants one of which
+  // is in the other's causal past; concurrent grants both count and their scopes unite
+  grants = P.where(dimension == "consent:state:granted").where(NOT withdrawn(g)).where(NOT revoked(g))
             .where(NOT superseded by a later grant in its supersedes chain)
-            .order_by(asserted_at DESC)
+            .where(NOT in the causal past of another grant of grants)
 
-  g = first(grants)
+  live = grants.where(NOT (∃ row "consent:state:expired" with consent_supersedes == g.id OR
+      g.valid_until passed without renewal))
   return:
-    revoked if g is null AND R IS NOT NULL
-    expired if g is null                      // only expired or superseded rows remain
-    expired if ∃ row "consent:state:expired" with consent_supersedes == g.id OR
-      g.valid_until passed without renewal
-    granted otherwise
+    revoked if grants is empty AND R IS NOT NULL
+    expired if live is empty                  // only expired or superseded rows remain
+    granted otherwise, over the union of the scopes of live
 ```
 
 The result is granted where at least one party's fold is granted and no party's fold is revoked. A party whose consent is withdrawn blocks as one revoked does. An expired or unspecified party neither grants nor blocks.

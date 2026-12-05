@@ -358,7 +358,7 @@ Four boundary modes:
 
 | Mode | Meaning | Standards |
 |---|---|---|
-| **Export profile** | re-sign / re-encode a CEG attestation so a standard verifier reads it without knowing CEG | COSE Sign1, RFC 9421 (HTTP Message Signatures / Web Bot Auth), SD-JWT VC presentation |
+| **Export profile** | re-sign / re-encode a CEG attestation so a standard verifier reads it without knowing CEG | COSE Sign1, SD-JWT VC presentation |
 | **Import bridge** | a foreign signed artifact is **cited** via the `evidence_refs` member ([CC 2.1](part_2_the_grammar.md#2.1)) (deliberately lossy) | **C2PA manifests** (CC 8.4.2), eIDAS / W3C VC credentials, artifact-signing transparency-log bundles |
 | **Already interior** | the standard *is* a primitive CEG builds on | MLS / TreeKEM ([CC 3.1.5](part_3_the_namespace.md#3.1.5)), RFC 6962 / 9162 transparency logs ([CC 3.1](part_3_the_namespace.md#3.1)), SLSA (`provenance:slsa:{level}`, [CC 2.4](part_2_the_grammar.md#2.4)) |
 | **Explicitly NOT adopted** | vendor rails / competing semantic layers | DIDs *as a resolution stack* (export syntax only), AP2 / Visa TAP / Mastercard Agent Pay (bridge via [CC 2.4](part_2_the_grammar.md#2.4) `settlement`), SPIFFE (datacenter-tier mapping only) |
@@ -411,7 +411,6 @@ These are committed dispositions whose detailed profiles are written as each lan
 
 | Profile | Mode | Note |
 |---|---|---|
-| **RFC 9421 + Web Bot Auth** | export | CIRIS agents sign outbound HTTP with their existing Ed25519 keys; JWKS published at `/.well-known/http-message-signatures-directory` → legible to the existing web. Keys already in `identity_occurrence` / `federation_keys`. |
 | **COSE Sign1 / deterministic CBOR** | export | Re-sign profile so any IETF JOSE/COSE verifier checks a CEG attestation of the earlier form ([CC 8.11](#8.11)). A row of this form is already a `COSE_Sign1` over deterministic CBOR ([CC 2.6.1](part_2_the_grammar.md#2.6.1)) and needs no re-signing. |
 | **SD-JWT VC / W3C VC 2.0 + OpenID4VP** | export + import bridge | eIDAS-forced (EUDI wallets); CEG attestation → SD-JWT VC presentation on export, eIDAS credential → `evidence_refs` on import. Never rebuild on VCs. |
 | **Tiled/static logs + IETF KEYTRANS** | already-interior + watch | Keep the [CC 3.1](part_3_the_namespace.md#3.1) RFC 6962 abstraction; adopt tiled-log (Sunlight-lineage) serialization for log ops. KEYTRANS is what `resolve_encryption_keys` already *is* — express it there when KEYTRANS stabilizes. |
@@ -2909,9 +2908,9 @@ Change:
 - supersede: `replace: field=revoked_after:lower` (CC 2.4, CC 2.4.1.1)
 
 Fold:
-- `key=revoked_key_sha256_ed25519_raw; pick=union; bound=lower_only(revoked_after)` (CC 2.4, CC 3.1.3)
-- `key=revoked_key_sha256_ed25519_raw; pick=union` (CC 2.4.1.1)
-- `key=revoked_key_sha256_ed25519_raw; pick=union; bound=lower_only(revoked_after); combine=min(revoked_after)` (CC 2.4.1.1, CC 5.3.2.3)
+- `key=attested_key_id; pick=union; bound=lower_only(revoked_after)` (CC 2.4, CC 3.1.3)
+- `key=attested_key_id; pick=union` (CC 2.4.1.1)
+- `key=attested_key_id; pick=union; bound=lower_only(revoked_after); combine=min(revoked_after)` (CC 2.4.1.1, CC 5.3.2.3)
 - `cut=boundary(revoked_after)` (CC 3.2)
 
 **`key_grant:{axis}`** — Rules, thing

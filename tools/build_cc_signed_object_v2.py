@@ -1264,6 +1264,13 @@ def family_payload_samples():
             ("a Commit naming no row", D("mls-commit", "refs")),
             ("a Commit placed at no scope", D("mls-commit", "cohort_scope")),
             ("a predecessor named as a sequence", W("mls-commit", refs=dict(P["mls-commit"]["refs"], prev=[_ref(33)])))]),
+        ("mls-commit", "mls:commit payload of a Commit a roster key of a self signs, naming its key-roster head",
+         W("mls-commit", refs=dict(P["mls-commit"]["refs"], also={"cites": [_ref(34)], "voice": [_ref(30)]})), [
+            ("a key-roster head named as one bare reference", W("mls-commit", refs=dict(P["mls-commit"]["refs"], also={"cites": [_ref(34)], "voice": _ref(30)}))),
+            ("a key-roster head named as text", W("mls-commit", refs=dict(P["mls-commit"]["refs"], also={"cites": [_ref(34)], "voice": ["head"]})))]),
+        ("mls-key-package", "mls:key_package payload of a KeyPackage a roster key of a self signs, naming its key-roster head",
+         W("mls-key-package", refs={"also": {"voice": [_ref(30)]}}), [
+            ("a key-roster head named as one bare reference", W("mls-key-package", refs={"also": {"voice": _ref(30)}}))]),
         ("mls-commit", "mls:commit payload of a call group's Commit under the second suite",
          W("mls-commit", call=bytes([3]) * 32, mls={"gen": 1, "suite": 61517}, evidence_refs=[[-16, bytes([8]) * 32]]), [
             ("a Commit naming two tree blobs", W("mls-commit", call=bytes([3]) * 32, mls={"gen": 1, "suite": 61517}, evidence_refs=[[-16, bytes([8]) * 32], [-16, bytes([9]) * 32]])),
@@ -1842,6 +1849,10 @@ def family_payload_rule_checks():
         bad.append("a geographic community's constraint breaks its prose rule")
     if family_payload_rule("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"voice": [_ref(30)]}})) is not None:
         bad.append("a room key's KeyPackage breaks its prose rule")
+    if family_payload_rule("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], also={"cites": [_ref(34)], "voice": [_ref(30)]}))) is not None:
+        bad.append("a Commit a roster key of a self signs, naming its key-roster head, breaks its prose rule")
+    if family_payload_rule("mls-welcome", dict(P["mls-welcome"][1], refs={"also": {"cites": [_ref(35)], "voice": [_ref(30)]}})) is not None:
+        bad.append("a Welcome a roster key of a self signs, naming its key-roster head, breaks its prose rule")
     if family_payload_rule("reconsideration-row", dict(P["reconsideration-row"][1], outcome="reversed", refs={"head": _ref(41), "target": _ref(39)})) is not None:
         bad.append("a ruling on a reconsideration breaks its prose rule")
     if family_payload_rule("quarantine-marker", dict(P["quarantine-marker"][1], dimension="quarantine:release:v1", refs={"target": _ref(42)})) is not None:
@@ -2009,6 +2020,9 @@ def family_payload_rule_checks():
         ("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], answers=_ref(33))), None),
         ("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], also={"ack": [_ref(34)]})), None),
         ("mls-commit", dict(P["mls-commit"][1], evidence_refs=[[-16, bytes([8]) * 32]]), None),
+        ("mls-commit", dict(P["mls-commit"][1], refs=dict(P["mls-commit"][1]["refs"], also={"cites": [_ref(34)], "voice": [_ref(30), _ref(31)]})), None),
+        ("mls-key-package", dict(P["mls-key-package"][1], refs={"also": {"voice": [_ref(30), _ref(31)]}}), None),
+        ("mls-welcome", dict(P["mls-welcome"][1], refs={"also": {"cites": [_ref(35)], "voice": [_ref(30), _ref(31)]}}), None),
         ("location-proof", dict(P["location-proof"][1], cell_resolution=5), None),
         ("location-proof", dict(P["location-proof"][1], cell_id="872830828FFFFFF"), None),
         ("location-proof", dict(P["location-proof"][1], dimension="location_proof:v2"), None),

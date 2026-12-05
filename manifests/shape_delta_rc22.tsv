@@ -5,6 +5,9 @@ genesis (genesis-charter)	"suites"	genesis-suites	where the charter names its su
 genesis (genesis-suites)	"signature"	[+ int]	always	2.6.1.13 2.6.1.7 2.6.1.2	added
 genesis (genesis-suites)	"key_exchange"	[+ tstr]	always	2.6.1.13 3.3.2 2.6.1.2	added
 genesis (genesis-suites)	"digest"	[+ int]	always	2.6.1.13 2.6.1.3 2.6.1.2	added
+roster (group-roster)	"mls"	mls-state	always	5.1 2.6.1.11	added
+roster (mls-state)	"gen"	uint	always	5.1 2.6.1.11	added
+roster (mls-state)	"suite"	77 / 61517	always	5.1	added
 roster (geographic-constraint)	"cell_id"	tstr .size 15	always	3.2 2.6.6	added
 roster (geographic-constraint)	"cell_resolution"	0..15	always	3.2 2.6.6	added
 membership (membership-resignation)	"author"	identity-ref	always	3.1.3.2 3.3.4	added
@@ -22,6 +25,9 @@ membership (membership-reply)	"cohort_scope"	"self" / "family" / "community" / "
 membership (membership-reply)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 membership (membership-reply)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
 occurrence_revocation (occurrence-revocation)	"for_key_id"	identity-ref	where the row is addressed to one contact	2.1 3.3.6.4	added
+occurrence_revocation (occurrence-revocation)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.3 5.4.6	added
+occurrence_revocation (occurrence-revocation)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+occurrence_revocation (occurrence-revocation)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
 takedown (takedown-notice)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 4.5.5	added
 takedown (takedown-notice)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 takedown (takedown-notice)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
@@ -55,22 +61,27 @@ content_class (content-class-label)	"community_id"	group-ref	iff cohort_scope is
 content_class (content-class-label)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
 content_class (content-class-label)	"refs"	refs	on reported, and where the label is about a row	3.3.12 4.5.13 2.6.1.3	added
 content_class (content-class-label)	"asserted_at"	ms-time	always	2.6.2	added
+leaf_vouch (leaf-vouch)	"suite"	77 / 61517	always	5.1	changed:type
 leaf_vouch (leaf-vouch)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	added
 leaf_vouch (leaf-vouch)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 leaf_vouch (leaf-vouch)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+leaf_vouch (leaf-vouch)	"refs"	refs	iff a roster key of a self or a room key signs	2.6.1.11 2.6.1.3	changed:required_when
 mls_key_package (mls-key-package)	"author"	identity-ref	always	5.1 3.1.4	added
 mls_key_package (mls-key-package)	"dimension"	tstr	always	3.1.4	added
 mls_key_package (mls-key-package)	"message"	bstr	always	5.1 2.6.1.10	added
+mls_key_package (mls-key-package)	"suite"	77 / 61517	always	5.1	added
 mls_key_package (mls-key-package)	"kem_xwing_pubkey"	bstr .size 1216	on a joiner's row outside a private room	5.1 5.4.4	added
 mls_key_package (mls-key-package)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	added
 mls_key_package (mls-key-package)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 mls_key_package (mls-key-package)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
-mls_key_package (mls-key-package)	"refs"	refs	iff a room key signs	2.6.1.11 2.6.1.3	added
+mls_key_package (mls-key-package)	"refs"	refs	iff a roster key of a self or a room key signs	2.6.1.11 2.6.1.3	added
 mls_key_package (mls-key-package)	"asserted_at"	ms-time	always	2.6.2	added
 mls_commit (mls-commit)	"author"	identity-ref	always	5.1 3.1.4	added
 mls_commit (mls-commit)	"dimension"	tstr	always	3.1.4	added
 mls_commit (mls-commit)	"message"	bstr	always	5.1 2.6.1.10	added
-mls_commit (mls-commit)	"group"	bstr .size 32	where the row names its group	5.1 2.6.1.11	added
+mls_commit (mls-commit)	"mls"	mls-state	always	5.1 2.6.1.11	added
+mls_commit (mls-commit)	"call"	bstr .size 32	iff the Commit is of a call group	5.1 2.6.1.11	added
+mls_commit (mls-commit)	"evidence_refs"	[hash-digest]	where a second-suite Commit names its tree	5.1 2.6.1.6	added
 mls_commit (mls-commit)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	added
 mls_commit (mls-commit)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 mls_commit (mls-commit)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
@@ -115,12 +126,22 @@ view_consent (view-consent)	"family_id"	group-ref	iff cohort_scope is family	2.1
 view_consent (view-consent)	"refs"	refs	always	4.5.13 2.6.1.3	added
 view_consent (view-consent)	"asserted_at"	ms-time	always	2.6.2	added
 occurrence (identity-occurrence)	"for_key_id"	identity-ref	where the row is addressed to one contact	2.1 5.4.6	added
+occurrence (identity-occurrence)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	unless the row is a seat's binding the first bundle of a lineage names	2.1 5.4.6 2.6.1.11	added
+occurrence (identity-occurrence)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+occurrence (identity-occurrence)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+disclosure (leaf-vouch-entry)	leaf_key	bstr .size 32 / bstr .size 1984	always	5.1	changed:type
+disclosure (leaf-vouch-entry)	suite	77 / 61517	always	5.1	changed:type
+mls_group (mls-group-id-input)	gen	uint	always	2.6.1.11 5.1	added
 mls_group (mls-call-group-id-input)	call	bstr .size 32	always	2.6.1.11 2.6.1.12	changed:type
+mls_group (mls-call-group-id-input)	gen	uint	always	2.6.1.11 5.1	added
 grant (trust-confers)	"cohort_scope"	"federation"	always	2.1 3.1.2.1	added
 objection (objection-vote)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.9.2 3.3.6.4	added
 objection (objection-vote)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 objection (objection-vote)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
 owner_binding (owner-binding)	"for_key_id"	identity-ref	where the row is addressed to one contact	2.1 3.2	added
+holon_claim (holon-claim)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.11	added
+holon_claim (holon-claim)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+holon_claim (holon-claim)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
 mesh_config (mesh-config-row)	"author"	identity-ref	on the emergency form	4.2.1 2.6.1.3	added
 mesh_config (mesh-config-row)	"dimension"	tstr	always	3.1.9.2	added
 mesh_config (mesh-config-row)	"mesh_config_key"	tstr	always	4.2.1 3.1.9.2	added
@@ -151,6 +172,7 @@ consent (consent-leaf)	"author"	identity-ref	always	3.3.1 3.4.5	added
 consent (consent-leaf)	"dimension"	tstr	always	3.3.1	added
 consent (consent-leaf)	"scope"	tstr / [* tstr]	on consent:state:granted, and on no other leaf	3.3.1 2.6.1.2	added
 consent (consent-leaf)	"for_key_id"	identity-ref	where the leaf names one key it is for	3.3.1	added
+consent (consent-leaf)	"refs"	refs	where the row names a head, a voice or an earlier row of its series	3.3.1 2.6.1.3	added
 consent (consent-leaf)	"valid_until"	ms-time	where the row states its own end	3.3.1 2.6.2	added
 consent (consent-leaf)	"body"	body	where the leaf carries one	3.3.1 2.6.1.10	added
 consent (consent-leaf)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
@@ -165,6 +187,87 @@ config (config-row)	"community_id"	group-ref	iff cohort_scope is community or af
 config (config-row)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
 config (config-row)	"refs"	refs	where the row supersedes an earlier one	3.4.5.1 2.6.1.3	added
 config (config-row)	"asserted_at"	ms-time	always	2.6.2	added
+capacity_factor (capacity-factor)	"author"	identity-ref	always	3.4.5 3.1.8.1	added
+capacity_factor (capacity-factor)	"dimension"	tstr	always	3.1.8.1	added
+capacity_factor (capacity-factor)	"subject_key_ids"	[identity-ref]	always	3.4.5 2.1	added
+capacity_factor (capacity-factor)	"score"	fixed6-score	where the row states a result	3.1.8.1 2.6.1.5	added
+capacity_factor (capacity-factor)	"confidence"	fixed6-unit	iff score is present	3.1.8.1 2.6.1.5	added
+capacity_factor (capacity-factor)	"sample_size"	uint	on an indeterminate result	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"feature_dim"	uint	on an indeterminate result	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"n_eff_pr"	int / body-decimal	on an indeterminate result	2.1 2.6.1.5	added
+capacity_factor (capacity-factor)	"n_eff_h"	int / body-decimal	on an indeterminate result	2.1 2.6.1.5	added
+capacity_factor (capacity-factor)	"window"	uint	on an indeterminate result	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"rows_excluded"	uint	on an indeterminate result	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"distinct_requesters"	uint	on an indeterminate result	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"window_from"	ms-time	on an indeterminate result	2.1 3.1.8.1 2.6.2	added
+capacity_factor (capacity-factor)	"window_to"	ms-time	on an indeterminate result	2.1 3.1.8.1 2.6.2	added
+capacity_factor (capacity-factor)	"projection"	tstr	on an indeterminate result	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"sample_size_gate"	uint	where set under the row's projection	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"target_n_eff"	int / body-decimal	where set under the row's projection	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"min_feature_dim"	uint	where set under the row's projection	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"n_eff_floor"	int / body-decimal	where set under the row's projection	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"distinct_requesters_floor"	uint	where set under the row's projection	2.1 3.1.8.1	added
+capacity_factor (capacity-factor)	"consent_basis"	[* consent-basis]	on an indeterminate result	2.1 3.4.5	added
+capacity_factor (capacity-factor)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
+capacity_factor (capacity-factor)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+capacity_factor (capacity-factor)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+capacity_factor (capacity-factor)	"refs"	refs	always	3.4.5 2.6.1.3	added
+capacity_factor (capacity-factor)	"expires_at"	ms-time	where the row states its end	2.6.2	added
+capacity_factor (capacity-factor)	"asserted_at"	ms-time	always	2.6.2	added
+capacity_factor (consent-basis)	"principal"	tstr	always	2.1	added
+capacity_factor (consent-basis)	"paths"	[+ ("subject" / "occurrence_of" / "delegates_to")]	always	2.1 2.6.1.2	added
+capacity_factor (consent-basis)	"grant"	row-ref	always	2.1 3.4.5	added
+capacity_composite (capacity-composite)	"author"	identity-ref	always	3.4.5 3.1.8.1	added
+capacity_composite (capacity-composite)	"dimension"	tstr	always	3.1.8.1	added
+capacity_composite (capacity-composite)	"subject_key_ids"	[identity-ref]	always	3.4.5 2.1	added
+capacity_composite (capacity-composite)	"score"	fixed6-score	always	3.1.8.1 2.6.1.5	added
+capacity_composite (capacity-composite)	"confidence"	fixed6-unit	always	3.1.8.1 2.6.1.5	added
+capacity_composite (capacity-composite)	"sample_size"	uint	where the row states it	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"feature_dim"	uint	where the row states it	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"n_eff_pr"	int / body-decimal	where the row states it	2.1 2.6.1.5	added
+capacity_composite (capacity-composite)	"n_eff_h"	int / body-decimal	where the row states it	2.1 2.6.1.5	added
+capacity_composite (capacity-composite)	"window"	uint	where the row states it	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"rows_excluded"	uint	where the row states it	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"distinct_requesters"	uint	where the row states it	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"window_from"	ms-time	where the row states it	2.1 3.1.8.1 2.6.2	added
+capacity_composite (capacity-composite)	"window_to"	ms-time	where the row states it	2.1 3.1.8.1 2.6.2	added
+capacity_composite (capacity-composite)	"projection"	tstr	where the row states it	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"sample_size_gate"	uint	where set under the row's projection	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"target_n_eff"	int / body-decimal	where set under the row's projection	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"min_feature_dim"	uint	where set under the row's projection	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"n_eff_floor"	int / body-decimal	where set under the row's projection	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"distinct_requesters_floor"	uint	where set under the row's projection	2.1 3.1.8.1	added
+capacity_composite (capacity-composite)	"consent_basis"	[* consent-basis]	where the row states it	2.1 3.4.5	added
+capacity_composite (capacity-composite)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
+capacity_composite (capacity-composite)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+capacity_composite (capacity-composite)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+capacity_composite (capacity-composite)	"refs"	refs	always	3.4.5 2.6.1.3	added
+capacity_composite (capacity-composite)	"expires_at"	ms-time	where the row states its end	2.6.2	added
+capacity_composite (capacity-composite)	"asserted_at"	ms-time	always	2.6.2	added
+capacity_relay (capacity-relay-delivery)	"author"	identity-ref	always	3.1.4 3.4.5	added
+capacity_relay (capacity-relay-delivery)	"dimension"	tstr	always	3.1.4	added
+capacity_relay (capacity-relay-delivery)	"subject_key_ids"	[identity-ref]	always	3.4.5 2.1	added
+capacity_relay (capacity-relay-delivery)	"score"	fixed6-score	always	3.1.4 2.6.1.5	added
+capacity_relay (capacity-relay-delivery)	"confidence"	fixed6-unit	always	3.1.4 2.6.1.5	added
+capacity_relay (capacity-relay-delivery)	"advertiser_key_id"	tstr	always	3.1.4	added
+capacity_relay (capacity-relay-delivery)	"stream_id"	tstr	always	3.1.4	added
+capacity_relay (capacity-relay-delivery)	"epoch"	uint	always	3.1.4	added
+capacity_relay (capacity-relay-delivery)	"sample_size"	uint	where the row states it	2.1 3.1.8.1	added
+capacity_relay (capacity-relay-delivery)	"feature_dim"	uint	where the row states it	2.1 3.1.8.1	added
+capacity_relay (capacity-relay-delivery)	"n_eff_pr"	int / body-decimal	where the row states it	2.1 2.6.1.5	added
+capacity_relay (capacity-relay-delivery)	"n_eff_h"	int / body-decimal	where the row states it	2.1 2.6.1.5	added
+capacity_relay (capacity-relay-delivery)	"window"	uint	where the row states it	2.1 3.1.8.1	added
+capacity_relay (capacity-relay-delivery)	"sample_size_gate"	uint	where the row states it	2.1 3.1.8.1	added
+capacity_relay (capacity-relay-delivery)	"target_n_eff"	int / body-decimal	where the row states it	2.1 3.1.8.1	added
+capacity_relay (capacity-relay-delivery)	"min_feature_dim"	uint	where the row states it	2.1 3.1.8.1	added
+capacity_relay (capacity-relay-delivery)	"n_eff_floor"	int / body-decimal	where the row states it	2.1 3.1.8.1	added
+capacity_relay (capacity-relay-delivery)	"consent_basis"	[* consent-basis]	where the row states it	2.1 3.4.5	added
+capacity_relay (capacity-relay-delivery)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
+capacity_relay (capacity-relay-delivery)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+capacity_relay (capacity-relay-delivery)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+capacity_relay (capacity-relay-delivery)	"refs"	refs	always	3.4.5 2.6.1.3	added
+capacity_relay (capacity-relay-delivery)	"expires_at"	ms-time	where the row states its end	2.6.2	added
+capacity_relay (capacity-relay-delivery)	"asserted_at"	ms-time	always	2.6.2	added
 chunk_manifest (chunk-manifest-v1)	"chunks"	[+ chunk-v1]	always	3.1.3.4	added
 chunk_manifest (chunk-manifest-v1)	"total_size"	uint	always	3.1.3.4	added
 chunk_manifest (chunk-manifest-v1)	"v"	1	always	3.1.3.4	added
