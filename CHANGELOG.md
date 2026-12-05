@@ -27,6 +27,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 - A consent-leaf row is renewed by the party's next row and never superseded (4.4.3.30).
 - A device ends its vouch for one room by a `withdraws` row, and a Commit with that withdrawal in its past does not carry the leaf (5.1).
 - A joiner reads the Commit its Welcome cites against the Welcome's tree (5.1).
+- A member applies an MLS handshake message only inside a composite-signed row whose signer speaks for the member whose leaf signed it; each Add carries a KeyPackage a cited row carries; a node refuses every MLS application message; the Ed25519 residual of a 0x004D Welcome's tree is stated (5.1).
 - An agent its owner has stopped stays stopped until that owner clears the stop (7.5.5).
 - A Welcome makes the Commit it cites a start for its reader only where the reader is a joiner, asked to enter, or has acknowledged that Commit; a start takes the place of no Commit it names (5.1).
 - A device that takes a start places a KeyPackage row naming the Commit it joined at, under `refs.also.cites` (5.1, 2.6.1.4).
