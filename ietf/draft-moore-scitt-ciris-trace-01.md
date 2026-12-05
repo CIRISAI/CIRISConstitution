@@ -279,6 +279,18 @@ pattern of its members: flat `pdma_*` and `idma_rule_*` members, no
 `generic` a 4.0.0 trace names the policy's version but not the policy
 document itself.
 
+**After 4.0.0.**  The next trace format version, which agent 3.0.1
+carries and which is not yet named, adds `reasoning_manifest_sha256` to
+`ACTION_RESULT` at every level ({{action-result}}).  It is the SHA-256
+of the reasoning manifest the agent verified at startup.  That
+manifest is signed by the accord holder.  It covers the policy
+document, the stage prompts, the strings files and the response
+schemas the model is shown.  A `generic` trace of that format
+therefore names a signed set that includes the policy document, not
+only the policy's version.  In 4.0.0 the reference agent keeps a
+ledger in which each `policy_version` names exactly one policy
+document; the ledger is not signed.
+
 ## Sources and Their Status {#sources}
 
 The normative content of this document mirrors the agent's wire
@@ -1574,6 +1586,15 @@ policy_version:
   sealed trace when no call of the thought had a manifest.  It is not
   a required member.
 
+reasoning_manifest_sha256:
+: Not in 4.0.0; from the next trace format version (agent 3.0.1).  The
+  SHA-256, as 64 lowercase hexadecimal digits, of the signed reasoning
+  manifest the agent verified at startup, the same value as in each
+  context manifest of the thought ({{I-D.moore-scitt-ciris-trace-context}}).
+  An agent that verified no such manifest does not start, so the
+  member is present on every trace of that format.  It is absent, not
+  null, on a trace of an earlier format.
+
 signed_guidance_in_force, amendment_in_force, id_scoped, advisory_rule:
 : The four facts of the context manifests of the thought's model
   calls, each true when the fact of that name is true in the manifest
@@ -1610,6 +1631,7 @@ action-result = {
   ? requester_id: tstr / null,      ; G  4.0.0; 16 lowercase hex
   ? benefit_exchanged: bool,        ; G  4.0.0, required
   ? policy_version: int / null,     ; G  4.0.0
+  ? reasoning_manifest_sha256: tstr, ; G  after 4.0.0 (agent 3.0.1); 64 lowercase hex
   ? signed_guidance_in_force: bool, ; G  4.0.0, required
   ? amendment_in_force: bool,       ; G  4.0.0, required
   ? id_scoped: bool,                ; G  4.0.0, required

@@ -785,6 +785,7 @@ context-manifest = {
   ? "max_tokens_sent": uint,
   "policy_version": uint,
   "policy_sha256": digest,
+  ? "reasoning_manifest_sha256": digest,  ; after 4.0.0 (agent 3.0.1)
   "assembler_version": tstr,
   "guard_mode": "fail_closed" / "strip_and_incident",
   ? "facts": facts,
@@ -1293,6 +1294,14 @@ thought's calls and the four `facts`, each true when it is true in
 the manifest of any call ({{I-D.moore-scitt-ciris-trace}}).  The
 manifest is not carried at `generic`.
 
+From the next trace format version (agent 3.0.1; not in 4.0.0), each
+manifest carries `reasoning_manifest_sha256` beside `policy_sha256`.
+It is the SHA-256 of the reasoning manifest the agent verified at
+startup.  That manifest is signed by the accord holder and covers the
+policy document among other files.  The trace's `ACTION_RESULT`
+carries the same value at every level
+({{I-D.moore-scitt-ciris-trace}}).
+
 **Size.**  Measured on 22,239 calls of one run of the reference agent
 at v2.24.4-stable, as JSON with empty values removed, a context
 manifest is about 7 to 15 KB per call for the evaluators, drafters and
@@ -1580,7 +1589,10 @@ above.
 * This document gives the policy's parts ({{policy}}) but no schema for
   the policy document.  `policy_sha256` is over the policy document's
   bytes, and `policy_version` does not by itself distinguish two
-  policies, so the digest is what identifies a policy.
+  policies, so the digest is what identifies a policy.  The reference
+  agent keeps an unsigned ledger in which each version names one
+  document.  From agent 3.0.1 the policy is also covered by a signed
+  reasoning manifest named by `reasoning_manifest_sha256`.
 
 * No member names the revision of this document whose vocabulary a
   manifest was written under.
