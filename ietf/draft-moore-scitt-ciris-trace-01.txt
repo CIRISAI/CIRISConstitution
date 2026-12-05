@@ -116,7 +116,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
      5.8.  CONSCIENCE_RESULT . . . . . . . . . . . . . . . . . . . .  27
      5.9.  ACTION_RESULT . . . . . . . . . . . . . . . . . . . . . .  33
-     5.10. LLM_CALL  . . . . . . . . . . . . . . . . . . . . . . . .  36
+     5.10. LLM_CALL  . . . . . . . . . . . . . . . . . . . . . . . .  37
      5.11. Other Event Types . . . . . . . . . . . . . . . . . . . .  39
    6.  attempt_index . . . . . . . . . . . . . . . . . . . . . . . .  40
    7.  Trace Levels as a Disclosure Profile  . . . . . . . . . . . .  40
@@ -1918,7 +1918,14 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       when an amendment is approved or the base template changes.  The
       boot record identity_profile_sha256 of THOUGHT_START is the
       profile verified when the process started, and does not.  It is
-      absent when the profile has no base link.
+      present when the profile verified, or was contested with an
+      expected digest.
+
+   profile_in_force_status:  The status of that same profile: verified,
+      contested, unanchored (no base link), mismatch (the held text does
+      not match its signed rows, and no amendment counts) or not_loaded
+      (the thought's context held no identity profile).  It is required,
+      so an absent profile_in_force_sha256 is always explained.
 
    signed_guidance_in_force, amendment_in_force, id_scoped,
    advisory_rule:  The four facts of the context manifests of the
@@ -1947,13 +1954,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? cost_cents: number,             ; G
      ? carbon_grams: number,           ; G
      ? energy_mwh: number,             ; G
-     ? llm_calls: uint,                ; G
-     ? audit_sequence_number: int,     ; G
-     ? audit_entry_hash: tstr,         ; G
-     ? action_executed: tstr,          ; G
-     ? requester_kind: "owner" / "other" / "none", ; G  4.0.0, required
-     ? requester_id: tstr / null,      ; G  4.0.0; 16 lowercase hex
-     ? benefit_exchanged: bool,        ; G  4.0.0, required
 
 
 
@@ -1962,11 +1962,20 @@ Moore                      Expires 7 June 2027                 [Page 35]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
+     ? llm_calls: uint,                ; G
+     ? audit_sequence_number: int,     ; G
+     ? audit_entry_hash: tstr,         ; G
+     ? action_executed: tstr,          ; G
+     ? requester_kind: "owner" / "other" / "none", ; G  4.0.0, required
+     ? requester_id: tstr / null,      ; G  4.0.0; 16 lowercase hex
+     ? benefit_exchanged: bool,        ; G  4.0.0, required
      ? policy_version: int / null,     ; G  4.0.0
      ? accord_manifest_sha256: tstr,   ; G  4.0.0, required; 64 hex
      ? template_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
      ? reasoning_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
      ? profile_in_force_sha256: tstr,  ; G  4.0.0; 64 hex
+     ? profile_in_force_status: "verified" / "contested" / "unanchored" /
+         "mismatch" / "not_loaded",   ; G  4.0.0, required
      ? signed_guidance_in_force: bool, ; G  4.0.0, required
      ? amendment_in_force: bool,       ; G  4.0.0, required
      ? id_scoped: bool,                ; G  4.0.0, required
@@ -1999,6 +2008,16 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
      ? handed_sha256: tstr,            ; 64 lowercase hex
    }
 
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 36]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
 5.10.  LLM_CALL
 
    One call to a language model provider, successful or not.  Every call
@@ -2010,13 +2029,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    they are in the signed bytes, nobody can move a call to a different
    parent without breaking the signature.  An emitter MUST carry both
    whenever the issuing step is known.
-
-
-
-Moore                      Expires 7 June 2027                 [Page 36]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    The implementation names the parent from the pipeline step that is
    running when the call is made.  At CIRISAgent v2.24.4-stable a call
@@ -2052,6 +2064,16 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    prompt_hash is the SHA-256 of the messages sent, as lowercase hex.
    It is the messages_sha256 of [I-D.moore-scitt-ciris-trace-context].
 
+
+
+
+
+
+Moore                      Expires 7 June 2027                 [Page 37]
+
+Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
+
+
    An LLM_CALL component MAY carry a member context_manifest at trace
    level detailed and above: the per-call context manifest specified by
    [I-D.moore-scitt-ciris-trace-context], which describes each piece of
@@ -2065,14 +2087,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
       hmac_sha256_16.  Where the secret cannot be read or created,
       subject_id_form is withheld and the identifier is omitted, never
       sent as it is.
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 37]
-
-Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
-
 
    *  At full_traces it is the identifier as verified, with
       subject_id_form raw.
@@ -2089,20 +2103,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    per-level schema names it from trace format 3.1.0, its facts from
    3.1.1 and the amendment commitment in its authz from 3.2.0
    ([TRACE-SCHEMA-JSON], Section 13).
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

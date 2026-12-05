@@ -1608,8 +1608,15 @@ profile_in_force_sha256:
   Constitution's profile digest ({{CC}}).  It changes when an amendment
   is approved or the base template changes.  The boot record
   `identity_profile_sha256` of THOUGHT_START is the profile verified
-  when the process started, and does not.  It is absent when the
-  profile has no base link.
+  when the process started, and does not.  It is present when the
+  profile verified, or was contested with an expected digest.
+
+profile_in_force_status:
+: The status of that same profile: `verified`, `contested`,
+  `unanchored` (no base link), `mismatch` (the held text does not
+  match its signed rows, and no amendment counts) or `not_loaded` (the
+  thought's context held no identity profile).  It is required, so an
+  absent `profile_in_force_sha256` is always explained.
 
 signed_guidance_in_force, amendment_in_force, id_scoped, advisory_rule:
 : The four facts of the context manifests of the thought's model
@@ -1651,6 +1658,8 @@ action-result = {
   ? template_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
   ? reasoning_manifest_sha256: tstr, ; G  4.0.0, required; 64 hex
   ? profile_in_force_sha256: tstr,  ; G  4.0.0; 64 hex
+  ? profile_in_force_status: "verified" / "contested" / "unanchored" /
+      "mismatch" / "not_loaded",   ; G  4.0.0, required
   ? signed_guidance_in_force: bool, ; G  4.0.0, required
   ? amendment_in_force: bool,       ; G  4.0.0, required
   ? id_scoped: bool,                ; G  4.0.0, required
