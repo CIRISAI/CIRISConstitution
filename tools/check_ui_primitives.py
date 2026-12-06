@@ -18,8 +18,8 @@ of those is either closed inside the file or is another manifest's vocabulary. T
      outcomes a read has too, or no primitive carries the law of a write in flight's Stop;
   9. `model.breaks` names a break formal/screen does not plant and catch (formal/screen/screen_expected.tsv),
      or leaves out a break of a write in flight or of a write that signs no row (properties 7 and 8 there);
- 10. `rowless_confirm_allowed` is not a list of {card, write} pairs, or `model.breaks` lists the break of a write that
-     signs no row and the list names none.
+ 10. `rowless_confirm_allowed` is not a list of {card, write} pairs or names none, or `model.breaks` leaves out
+     `rowless_confirm_unruled` or `rowless_irreversible_unconfirmed`.
 
   python3 tools/check_ui_primitives.py
 """
@@ -85,8 +85,11 @@ def main():
     ruled = ui.get("rowless_confirm_allowed", [])
     if not isinstance(ruled, list) or any(not isinstance(r, dict) or sorted(r) != ["card", "write"] or not all(isinstance(v, str) and v for v in r.values()) for r in ruled):
         errs.append("rowless_confirm_allowed is not a list of {card, write} pairs of non-empty strings")
-    if "rowless_confirm_unruled" in ui["model"].get("breaks", {}) and not ruled:
-        errs.append("model.breaks lists rowless_confirm_unruled and rowless_confirm_allowed names no ruled write")
+    for brk in ("rowless_confirm_unruled", "rowless_irreversible_unconfirmed"):
+        if brk not in ui["model"].get("breaks", {}):
+            errs.append(f"model.breaks does not list {brk}, a break of a write that signs no row")
+    if not ruled:
+        errs.append("rowless_confirm_allowed names no ruled write")
     wo = ui.get("write_outcomes", {})
     if sorted(wo) != ["done", "failed", "pending"]:
         errs.append(f"write_outcomes {sorted(wo)} is not done, failed and pending")

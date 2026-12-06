@@ -29,8 +29,8 @@ The properties:
   5 a fact not sent is never drawn as sent
   6 waiting is shown as waiting               a held row that waits on a missing row is drawn as waiting, with the
                                               rows it waits on, never as refused and never as done
-  8 a write that signs no row                 a ConfirmSheet exactly when the registry's `rowless_confirm_allowed` names it
-                                              ruled; every other such write takes one step
+  8 a write that signs no row                 a ConfirmSheet when it cannot be undone, or when the registry's
+                                              `rowless_confirm_allowed` names it ruled; every other such write takes one step
   7 a write in flight                         each start drawn in its own one outcome of `write_outcomes`; how it
                                               started and what it sends are those of the press; progress only while
                                               pending, a number only as the node answered or as this device's count
@@ -74,7 +74,7 @@ BREAKS = {  # break -> the property that must catch it
     "waiting_as_refused": 6, "waiting_as_done": 6, "waiting_unnamed": 6,
     "progress_unanswered": 7, "progress_after_end": 7, "failed_as_refused": 7, "stop_after_end": 7,
     "stop_unnamed": 7, "stop_confirmed": 7, "resend_at_answer": 7, "sent_as_received": 7,
-    "rowless_confirm_unruled": 8,
+    "rowless_confirm_unruled": 8, "rowless_irreversible_unconfirmed": 8,
 }
 
 
@@ -305,11 +305,12 @@ def run_flights(errs):
 
 # ---- writes that sign no row ------------------------------------------------------------------------------
 ROWLESS_PROBES = (("CSD-000", "stop"), ("CSD-000", "act"), ("CSD-999", "shutdown"))     # (card, write); none is ruled
+ROWLESS_IRREVERSIBLE = (("CSD-000", "erase"), ("CSD-999", "wipe"))                       # signs no row, cannot be undone
 
 
 def run_rowless(errs):
-    """Each write the registry names ruled is drawn with a ConfirmSheet. Every other write that signs no row is drawn
-    as one step, whatever its card or name."""
+    """Each write the registry names ruled is drawn with a ConfirmSheet, and so is each write that signs no row and
+    cannot be undone. Every other write that signs no row is drawn as one step, whatever its card or name."""
     n = 0
     ruled = sorted(SC.RULED_ROWLESS)
     if not ruled: errs[8].append("the registry names no ruled write in `rowless_confirm_allowed`")
@@ -320,6 +321,10 @@ def run_rowless(errs):
         assert (card, write) not in SC.RULED_ROWLESS, (card, write)
         n += 1
         if SC.rowless(card, write) != (card, write, "one_step"): errs[8].append(f"{card} {write}, not ruled, is drawn with a sheet")
+    for card, write in ROWLESS_IRREVERSIBLE:
+        assert (card, write) not in SC.RULED_ROWLESS, (card, write)
+        n += 1
+        if SC.rowless(card, write, cannot_be_undone=True) != (card, write, "sheet"): errs[8].append(f"{card} {write}, which cannot be undone, is drawn in one step")
     return n
 
 

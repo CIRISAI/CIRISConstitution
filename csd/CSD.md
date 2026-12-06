@@ -330,8 +330,8 @@ its tables. It holds:
 - the write verbs of a row;
 - the laws, in short form (Section 6);
 - the model's effects, breaks and `not_modelled` list;
-- the writes without a row that the steward has ruled confirmed, `rowless_confirm_allowed`, as `{card, write}` pairs
-  (L6).
+- the one write that signs no row, can be undone and is ruled confirmed, `rowless_confirm_allowed`, as `{card, write}`
+  pairs (L6).
 
 A checker MUST fail when the registry it holds is not byte for byte the pinned copy, and when the registry breaks its
 own rules. The registry's own checker names those rules. Where a pin is recorded is an open question for CC.
@@ -480,8 +480,9 @@ An `undo` cell that is false with source `gap` means that nobody has written the
 "cannot be undone" from it, and MUST NOT draw "can be undone" from `if_widens`. The table says what the row offers, and
 it is not a claim about the effect in the world.
 
-One write that signs no row is confirmed by the steward's ruling: the shutdown of the assistant on this device, which a
-restart undoes. No other write without a row is confirmed.
+A write that signs no row is confirmed when it cannot be undone, as an erasure of the person's own data cannot. One
+write that signs no row and can be undone is confirmed by the steward's ruling: the shutdown of the assistant on this
+device, which a restart undoes. No other write without a row is confirmed.
 
 **L7. The preview is the execution.** A write that has a preview MUST be sent only while that preview is held. It MUST
 send only values the preview covered. A write MAY declare `adds:`, values that the preview did not need to cover because
@@ -529,7 +530,7 @@ finished wizard is taken over by the shell.
 
 A checker MUST count the dead ends of each card. The count MUST only fall, and the record MUST fail in both directions:
 a card that gains a dead end fails with one example state, and a card that loses one MUST re-record. A card explored in
-parts is not counted. A dead end that the card should not have is a mismatch between card and code, to fix and not to
+parts is not counted. A dead end that the card does not mean is a mismatch between card and code, to fix and not to
 record. A model checker that runs with deadlock checking off cannot see it, so the explorer's own count holds it.
 
 ### 6.1 Where the laws come from (informative)
@@ -555,13 +556,14 @@ The laws sort by how much of each CC's work carries. A pass carries no more than
 This standard does not compose CC's kernel with the card model. A card MUST NOT claim that anything checks one against
 the other.
 
-### 6.2 The breaks a card must not make
+### 6.2 The breaks a card MUST NOT make
 
 CC's screen model names breaks that a card MUST NOT make, in the registry under `model.breaks`. A checker MUST refuse
 each one and name it.
 
-One of them is `rowless_confirm_unruled`: put a ConfirmSheet in front of a write that signs no row other than the ruled
-one (L6).
+Two of them are breaks of a write that signs no row (L6). `rowless_confirm_unruled` is to put a ConfirmSheet in front of
+a write that signs no row and can be undone, other than the ruled one. `rowless_irreversible_unconfirmed` is to take a
+write that signs no row and cannot be undone in one step.
 
 ## 7. The blocks
 
@@ -630,7 +632,7 @@ announce: {row: {...}, confirm: held,
 
 `instance` names the signing Action (`step`) or the Choice that asks (`held`). `cost` names the instance that draws what
 the write does. `ruling` is a citation and MUST NOT be blank. `local` (`held`) is what the Choice binds, and `after`
-(`held`) is the outcome that must stand before the write is sent. A checker MUST fail when any of these holds.
+(`held`) is the outcome that MUST stand before the write is sent. A checker MUST fail when any of these holds.
 
 - `instance`, `cost` or `off_text` is not an instance of the card.
 - A `step` write is issued by any Action but its named one, or a ConfirmSheet also stands in front of it.
@@ -643,11 +645,19 @@ the write does. `ruling` is a citation and MUST NOT be blank. `local` (`held`) i
 
 A card with neither mode is not affected. A card explored in parts is not checked for either mode.
 
-**A write that signs no row.** A write with `row: null` and any confirm (`true`, `step` or `held`) MUST fail, except the
-one write that the steward ruled (L6). The exception is a named entry of the registry's `rowless_confirm_allowed`, a
-list of `{card, write}` pairs, and a checker MUST NOT find it by a search for words. A checker MAY record a confirmed
-rowless write that is under question, with its reason, by card and write. An entry MAY only be deleted, and one that the
-card does not need MUST fail as stale.
+**A write that signs no row.** A write with `row: null` has no cell of the transition table to read. It declares
+`way_back: none` when it cannot be undone, as an erasure of the person's own data cannot. A checker MUST apply three
+rules.
+
+- A write with `row: null` and `way_back: none` MUST have `confirm: true`.
+- A write with `row: null`, without `way_back: none`, and with any confirm (`true`, `step` or `held`) MUST fail, unless
+  it is the ruled write.
+- A `way_back` on a write that signs a row MUST fail, because the cell decides there.
+
+The ruled write is a named entry of the registry's `rowless_confirm_allowed`, a list of `{card, write}` pairs. A checker
+MUST NOT find it by a search for words. A checker MAY record a confirmed write that signs no row and is under question,
+with its reason, by card and write. An entry MAY only be deleted, and one that the card does not need MUST fail as
+stale.
 
 **`via:`.** A read or a write MAY say which route it is. `via: local` says a read is no route. When `via` is a route,
 the pair MUST be one the client's route map has. A checker SHOULD record each read and write with no `via` by name, per
@@ -679,10 +689,10 @@ block and not from prose.
 - A `csd:code_gaps` entry that names the member: the route is expected and missing.
 - `served_by: <host>[@<edition>]` on the member: the route is another host's, so this host's 404 is the right answer.
 
-A route the node should serve and does not is a defect. It is never a state of the model. The value's spelling is the
-card's, and it is not the edition answer of Section 9.4, even where the two share a word.
+A route the node is expected to serve and does not is a defect. It is never a state of the model. The value's spelling
+is the card's, and it is not the edition answer of Section 9.4, even where the two share a word.
 
-A checker MUST read enum members from the block as flow mappings, which may span lines. An enum it cannot read MUST fail
+A checker MUST read enum members from the block as flow mappings, which MAY span lines. An enum it cannot read MUST fail
 loudly as unparsed and MUST NOT be skipped.
 
 **A bool that means the route is absent.** A read's outcome enum cannot see a second answer hidden in a carried bool. A
@@ -755,7 +765,7 @@ hand-off is not checked.
 ### 7.2 `csd:view`
 
 ```yaml
-kotlin: [<locators of the client source files that draw the card>]   # the card's key, not a registry column
+source: [<the locators of the source files that draw the card>]
 instances:
   - id: standing
     primitive: StateBlock
@@ -777,7 +787,7 @@ instances:
 ```
 
 Every instance has `present:` and its default is always. A Field or Choice names the local `var:` it edits. A Metric
-names `shown:` and what must have been `sent:`. A ConfirmSheet names the guard it stays open `while:` and what its
+names `shown:` and what MUST have been `sent:`. A ConfirmSheet names the guard it stays open `while:` and what its
 confirm does. A ConfirmSheet or Action that sends a write lists under `shows:` the sent values it draws itself.
 
 A StateBlock MUST give one guard per state. L2 requires that exactly one holds in every reachable state.
@@ -1387,12 +1397,13 @@ fails unless every one goes red. It MUST plant at least:
 - an unknown key, an empty glob, and a block that parses to nothing;
 - a stage advance with a missing row, and a model state the card leaves out;
 - a closed gap that was not deleted, and a fixture smaller than the card on one layer;
-- a dead end, a bare `terminal:`, a confirmed write that signs no row, and a `via: none` with no gap;
+- a dead end, a bare `terminal:`, a confirmed write that signs no row and can be undone, a write that signs no row and
+  cannot be undone in one step, a `way_back` on a write that signs a row, and a `via: none` with no gap;
 - a `step` write whose cost is not drawn, a `held` write sent before its outcome, and a hand-off that the chain does not
   cite back;
 - an id in one of two joined files and not the other, and a bool that is neither `facet` nor `absent_route`.
 
-It MUST also plant cases that must stay green, such as a message at the surface's own scope, a decline, and a write in
+It MUST also plant cases that MUST stay green, such as a message at the surface's own scope, a decline, and a write in
 flight with its Stop, each in one step. A checker that reads a second model of the same card SHOULD require the two to
 agree on the number of states reached. CC is asked to publish shared known answers as `manifests/csd_vectors.json`.
 
@@ -1430,8 +1441,9 @@ A card that passes says nothing about the matters below. A reader MUST NOT infer
 13. **That the checks agree with the Constitution's kernel.** The two models are not composed (Section 6.1).
 14. **Section 9.** No implementation checks it. A digest of a route list shows only that the file is the one named, not
     that it is complete or correct. A `served` route may still misbehave, and a stake's date is the register's word.
-15. **A ruling's content.** `confirmed_at: {ruling: ...}` must not be blank. That the citation says what the card says
-    is not checked, and nor is the content of the registry's `rowless_confirm_allowed`.
+15. **A ruling's content.** `confirmed_at: {ruling: ...}` MUST NOT be blank. That the citation says what the card says
+    is not checked, and nor is the content of the registry's `rowless_confirm_allowed`. That a write declared `way_back:
+    none` cannot be undone is the author's claim.
 16. **Confirmed by a step or a held answer, in a card explored in parts,** and that a passed local is final at a
     hand-off.
 17. **A passing card is not a run.** A card says separately which claims were observed on a node and which were read
@@ -1498,13 +1510,6 @@ custody or roots of a real deployment.
 - CC `manifests/csd4_chain.json`: the chain from the formal models to topologies.
 - CC `manifests/refusal_tokens.tsv`: the refusal tokens of the Constitution's doors.
 - The server's topology document, and the route list it is asked to publish.
-- CIRISClient implements the blocks and laws it already checks: `csd:stage` as a single `stage:` with `day_one:`,
-  `csd:surface`, `csd:shows`, `csd:states`, the flow and its byte identity, `csd:inputs`, `csd:view`, `csd:acts`,
-  `csd:model`, `csd:code_gaps`, `csd:parts` and the laws L1 to L13 with CC's `confirm` cell. It also implements the
-  `step` and `held` confirms, `rowless_confirm_unruled`, `via: none`, `answers:`, `hands_off:`, `takes:` and
-  `cited_by:`, `facet:` and `absent_route:`, `keyed_on:` and `served_by:`, the dead-end ratchet L14, and cases with
-  `csd-case:` markers. It does not implement Section 9, per-edition stage, a pins member, or open-question blocks. It
-  uses `kotlin:` for the client-source key, and keeps its per-primitive columns in a file of its own. It is one
-  implementation, and it is not the reference.
+- One implementation exists. It is not the reference.
 - Specification by Example, approval testing, spec-driven development, controlled vocabularies, and design by contract:
   prior art for a document that is also a test.

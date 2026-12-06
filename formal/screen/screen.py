@@ -272,13 +272,15 @@ def draw_flight(f, inputs):
 RULED_ROWLESS = {(a["card"], a["write"]) for a in UI.get("rowless_confirm_allowed", ())}
 
 
-def rowless(card, write):
+def rowless(card, write, cannot_be_undone=False):
     """A write that signs no row has no family, so no cell of manifests/transitions.json says whether it is confirmed.
-    It is confirmed only where the steward ruled it, a named entry of manifests/ui_primitives.json
-    `rowless_confirm_allowed` (the shutdown of the assistant on this device, which a restart undoes), and takes one
-    step otherwise. Drawn as (card, write, a ConfirmSheet or one step)."""
-    sheet = (card, write) in RULED_ROWLESS
-    if "rowless_confirm_unruled" in MUT: sheet = True
+    It is confirmed when it cannot be undone (`way_back: none` on the card), as an erasure of the person's own data
+    cannot; or where the steward ruled it, a named entry of manifests/ui_primitives.json `rowless_confirm_allowed` (the
+    shutdown of the assistant on this device, which a restart undoes); and it takes one step otherwise. Drawn as
+    (card, write, a ConfirmSheet or one step)."""
+    sheet = cannot_be_undone or (card, write) in RULED_ROWLESS
+    if "rowless_confirm_unruled" in MUT and not cannot_be_undone: sheet = True
+    if "rowless_irreversible_unconfirmed" in MUT and cannot_be_undone: sheet = False
     return (card, write, "sheet" if sheet else "one_step")
 
 
