@@ -34,6 +34,8 @@ Standing over an object is read from the rows (seat.py and the row itself, forma
 `self` over the viewer's own slots, `registered` for every key. Nothing is read from arrival order or an instant;
 `now` is read only against a row's own stated end (`valid_until`), which draws the object as lapsed.
 
+  rowless   a write that signs no row (`rowless`): a ConfirmSheet only where the registry names it ruled, else one step.
+
 MUT names deliberate breaks; formal/screen/check_screen.py switches each on and must see it caught.
 """
 import json
@@ -264,6 +266,20 @@ def draw_flight(f, inputs):
         else:
             result = ("refused", f["refusal"]) if f["refusal"] else ("admitted", f["admitted"])
     return (f["id"], o, f["started"], sends, prog, stop, result)
+
+
+# ---- a write that signs no row (CSD/5 L6) ----------------------------------------------------------------
+RULED_ROWLESS = {(a["card"], a["write"]) for a in UI.get("rowless_confirm_allowed", ())}
+
+
+def rowless(card, write):
+    """A write that signs no row has no family, so no cell of manifests/transitions.json says whether it is confirmed.
+    It is confirmed only where the steward ruled it, a named entry of manifests/ui_primitives.json
+    `rowless_confirm_allowed` (the shutdown of the assistant on this device, which a restart undoes), and takes one
+    step otherwise. Drawn as (card, write, a ConfirmSheet or one step)."""
+    sheet = (card, write) in RULED_ROWLESS
+    if "rowless_confirm_unruled" in MUT: sheet = True
+    return (card, write, "sheet" if sheet else "one_step")
 
 
 def waits_on(r, offered, kept):
