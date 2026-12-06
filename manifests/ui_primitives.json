@@ -12,7 +12,6 @@
    "widening": "manifests/transitions.json `_meta.widens_when` (what widening is; L6 reads it)",
    "screen": "formal/screen (the model of a screen over the kernel; `model.breaks` names the breaks it plants, each with what a card must not do)"
   },
-  "reference_client_columns": "`status`, `ships`, `kotlin`, `legacy_prefixes` and `basis` record where the reference client stands against each entry. They carry no meaning of the standard, and a second client ignores them.",
   "checked_by": "tools/check_ui_primitives.py",
   "bump_rule": "a new primitive, prefix, slot, state or law, or a changed meaning, bumps `draft`; a new note does not"
  },
@@ -82,87 +81,70 @@
  "states": {
   "idle": {
    "outcome": "idle",
-   "ships": false,
    "meaning": "Nothing was asked yet. Only a read the person starts by hand can rest here."
   },
   "loading": {
    "outcome": "pending",
-   "ships": true,
    "meaning": "Asked, no answer yet."
   },
   "loading_known": {
    "outcome": "pending",
-   "ships": false,
    "meaning": "Asked, no answer yet, and the length is known."
   },
   "error": {
    "outcome": "failed",
-   "ships": true,
    "meaning": "No answer arrived, or it could not be read. Never drawn as empty or zero."
   },
   "populated": {
    "outcome": "ok",
-   "ships": true,
    "meaning": "The node answered and there is something to draw."
   },
   "empty": {
    "outcome": "ok",
-   "ships": true,
    "meaning": "The node answered and there is nothing. This is a fact the node stated."
   },
   "refused": {
    "outcome": "ok",
-   "ships": false,
    "meaning": "The node answered and declined, with its reason token."
   },
   "gone": {
    "outcome": "ok",
-   "ships": true,
    "meaning": "The thing existed and was withdrawn or purged."
   },
   "withheld": {
    "outcome": "ok",
-   "ships": false,
    "meaning": "Held, and drawn under a cover: an act has stopped it being shown. The cover says on what ground and who acted. It says when the window closes, where one runs, and it offers the viewer a way to lift it for themselves alone, where the act allows one. It may still come back."
   },
   "lapsed": {
    "outcome": "ok",
-   "ships": false,
    "meaning": "It ran out: a grant, a seat, a session or a claim passed its end and nobody took it back."
   },
   "ended": {
    "outcome": "ok",
-   "ships": false,
    "meaning": "The question is no longer open: its window ran out or it was answered. The rules' own word for this verdict is `closed`; the state is named apart from the wire values `closed` that a populated view may carry."
   },
   "locked": {
    "outcome": "ok",
-   "ships": false,
    "meaning": "The group is locked while it seats someone it needs; nothing new is admitted to it until it does. A state of a group, apart from the wire value `locked` a populated view may carry."
   },
   "hidden_by_rules": {
    "outcome": "ok",
-   "ships": true,
    "meaning": "The reader's own rules hide it; the count hidden is stated."
   },
   "unreviewed": {
    "outcome": "ok",
-   "ships": true,
    "meaning": "Held, and nobody the reader trusts has reviewed it."
   },
   "waiting": {
    "outcome": "ok",
-   "ships": false,
    "meaning": "The node answered; the thing waits on someone else's hand."
   },
   "unknown": {
    "outcome": "ok",
-   "ships": false,
    "meaning": "The node answered that it could not read its own state."
   },
   "not_on_this_node": {
    "outcome": "ok",
-   "ships": false,
    "meaning": "The node answered that it does not hold this."
   }
  },
@@ -172,7 +154,7 @@
   "L3": "An honest zero. A StateBlock's state belongs to the outcome of the read it is bound to: `error` only when the read failed, `loading` only while it is pending, and never `empty` or `populated` unless the node answered. Anything else drawn from a read is present only when that read was answered, and anything drawn from a preview only while the preview is held. Anything drawn from the progress of a write in flight is present only while that write is `pending`. A number in it is what the node answered, or this device's count of what it sent, drawn as sent, never as received, stored or delivered.",
   "L4": "An honest number. A Metric shows a value only when its read was answered and the value was sent.",
   "L5": "A reasoned refusal. An Action that is present and disabled names the reason it shows. An act that is not the reader's to know is absent. A card writes `reason: null` for a disabled Action that draws no reason today; each is counted in the baseline and the count may only fall.",
-  "L6": "Confirmed when it widens or has no way back, and only then. A write is `confirm: true` when CIRISConstitution manifests/transitions.json says so for its family and verb, at its stage where the cell answers one: the row widens, or the table offers no way back (CC 4.5.13). Where the cell's `when` is `if_widens`, the row widens exactly when the scope it is placed at is neither `self` nor the scope of the surface it is entered on (its `entered_at`): the circle the card is opened in, and its group where the circle has more than one. Such a write is sent only from the confirm of a ConfirmSheet. Every other write takes one step: an Action sends it and no sheet stands in front of it, so withdrawing a consent or leaving a membership is never slowed by a confirm. A write in flight is confirmed or not once, at the press that starts it, and never asked again while it runs; a confirmed one starts only from its ConfirmSheet. The same write MAY be started again while an earlier start is pending: each start is its own press, with its own confirm and its own outcome. Every write says which it is. (CC formal/event_lifecycle: confirm_is_lookup, exit_is_one_step.)",
+  "L6": "Confirmed when it widens or has no way back, and only then. A write is `confirm: true` when CIRISConstitution manifests/transitions.json says so for its family and verb, at its stage where the cell answers one: the row widens, or the table offers no way back (CC 4.5.13). Where the cell's `when` is `if_widens`, the row widens exactly when the scope it is placed at is neither `self` nor the scope of the surface it is entered on (its `entered_at`): the circle the card is opened in, and its group where the circle has more than one. Such a write is sent only from the confirm of a ConfirmSheet. Every other write takes one step: an Action sends it and no sheet stands in front of it, so withdrawing a consent or leaving a membership is never slowed by a confirm. A write in flight is confirmed or not once, at the press that starts it, and never asked again while it runs; a confirmed one starts only from its ConfirmSheet. The same write MAY be started again while an earlier start is pending: each start is its own press, with its own confirm and its own outcome. Every write says which it is. (CC formal/event_lifecycle: confirm_is_lookup, exit_is_one_step.) One write that signs no row is confirmed by the steward's ruling: the shutdown of the assistant on this device, which a restart undoes. No other write without a row is confirmed.",
   "L7": "The preview is the execution. A write that has a preview is sent only while that preview is held, and sends only values the preview covered (CC formal/event_lifecycle preview_is_execution).",
   "L8": "A function of its inputs. What is drawn is decided by the card's context, local state and read outcomes and by nothing else; a guard names only what the card declares.",
   "L9": "Nothing declared is unreachable. Every instance is present in some reachable state and every declared state of a StateBlock is reached.",
@@ -183,15 +165,8 @@
  },
  "primitives": {
   "CardShell": {
-   "basis": "B01",
    "prefixes": [
     "card"
-   ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/CardShell.kt",
-   "legacy_prefixes": [
-    "section",
-    "block"
    ],
    "slots": [
     "title"
@@ -199,15 +174,8 @@
    "keyed": false
   },
   "FieldRow": {
-   "basis": "B02",
    "prefixes": [
     "txt"
-   ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/FieldRow.kt",
-   "legacy_prefixes": [
-    "text",
-    "field"
    ],
    "slots": [
     "wire",
@@ -217,15 +185,8 @@
    "note": "One label and one value the node sent. A value the node did not send is drawn as 'This node did not send this', never as blank."
   },
   "ItemRow": {
-   "basis": "B03",
    "prefixes": [
     "row"
-   ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/ItemRow.kt",
-   "legacy_prefixes": [
-    "item",
-    "list"
    ],
    "slots": [
     "flag",
@@ -234,12 +195,9 @@
    "keyed": true
   },
   "ScopePill": {
-   "basis": "B04",
    "prefixes": [
     "scope"
    ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/ScopePill.kt",
    "slots": [
     "group"
    ],
@@ -247,27 +205,17 @@
    "note": "One pill; the group name is a slot, present when the circle has more than one group."
   },
   "Chip": {
-   "basis": "B05",
    "prefixes": [
     "chip"
    ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/Chip.kt",
    "slots": [],
    "keyed": false,
    "note": "One status token; its value is the token the node sent. A set of chips the person picks from is a Choice (`opt`), not chips."
   },
   "Action": {
-   "basis": "B06",
    "prefixes": [
     "btn",
     "mi"
-   ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/Controls.kt",
-   "legacy_prefixes": [
-    "menu",
-    "fab"
    ],
    "slots": [
     "reason"
@@ -282,12 +230,9 @@
    "note": "`btn` is a control on the surface, `mi` the same act inside a menu. Present and disabled means the reason is drawn. The Stop of a write in flight is an Action (L13)."
   },
   "ReceiptSheet": {
-   "basis": "B07",
    "prefixes": [
     "receipt"
    ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/ReceiptSheet.kt",
    "slots": [
     "open",
     "fact_1",
@@ -303,18 +248,8 @@
    "note": "`__open` is the button that opens it; it replaces `btn_receipt_<id>`, which gave a second primitive a share of `btn`."
   },
   "StateBlock": {
-   "basis": "B08",
    "prefixes": [
     "state"
-   ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/StateBlock.kt",
-   "legacy_prefixes": [
-    "spinner",
-    "banner",
-    "progress",
-    "empty",
-    "failure"
    ],
    "slots": [
     "@states",
@@ -330,11 +265,9 @@
    "note": "The root tag is always present and its value is the state's name. `__<state>` is the body drawn in that state. One block per read, so one surface may hold several."
   },
   "Metric": {
-   "basis": "B09",
    "prefixes": [
     "stat"
    ],
-   "status": "proposed",
    "slots": [
     "unit",
     "source"
@@ -347,15 +280,8 @@
    "note": "A number with its unit and where it came from. Not sent or not read is drawn as an em dash, never as zero."
   },
   "ConfirmSheet": {
-   "basis": "B10",
    "prefixes": [
     "sheet"
-   ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/ConfirmSheet.kt",
-   "legacy_prefixes": [
-    "dialog",
-    "dlg"
    ],
    "slots": [
     "fact_1",
@@ -374,21 +300,8 @@
    "note": "`__confirm` and `__cancel` are Actions that belong to the sheet; they replace `btn_<x>_confirm` and `btn_<x>_cancel`."
   },
   "Choice": {
-   "basis": "B11",
    "prefixes": [
     "opt"
-   ],
-   "status": "proposed",
-   "legacy_prefixes": [
-    "switch",
-    "toggle",
-    "seg",
-    "segment",
-    "radio",
-    "dropdown",
-    "dd",
-    "chk",
-    "checkbox"
    ],
    "slots": [
     "cost",
@@ -401,23 +314,18 @@
    ]
   },
   "DestinationPicker": {
-   "basis": "B12",
    "prefixes": [
     "pick"
    ],
-   "status": "proposed",
    "slots": [
     "group"
    ],
    "keyed": true
   },
   "Field": {
-   "basis": "B13",
    "prefixes": [
     "input"
    ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/Controls.kt",
    "slots": [
     "ceiling",
     "error"
@@ -429,11 +337,9 @@
    ]
   },
   "StepFlow": {
-   "basis": "B14",
    "prefixes": [
     "step"
    ],
-   "status": "proposed",
    "slots": [
     "next",
     "back"
@@ -442,12 +348,9 @@
    "note": "Each step is a key. A skipped step is absent, not greyed."
   },
   "Ceremony": {
-   "basis": "B15",
    "prefixes": [
     "ceremony"
    ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/CeremonyBlock.kt",
    "slots": [
     "act_price",
     "undo_price",
@@ -459,11 +362,9 @@
    "note": "Numbers come from the node's answer or manifests/governance_policy.json; a card states none. `__signer.<who>` replaces `<id>_signer_<who>`."
   },
   "LineageChain": {
-   "basis": "B16",
    "prefixes": [
     "chain"
    ],
-   "status": "planned",
    "slots": [
     "link",
     "cascade"
@@ -471,11 +372,9 @@
    "keyed": true
   },
   "CodeCompare": {
-   "basis": "B17",
    "prefixes": [
     "code"
    ],
-   "status": "proposed",
    "slots": [
     "words",
     "digits",
@@ -484,13 +383,10 @@
    "keyed": false
   },
   "QrCode": {
-   "basis": "B18",
    "prefixes": [
     "qr",
     "scan"
    ],
-   "status": "ships",
-   "kotlin": "client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/ui/primitives/QrCode.kt",
    "slots": [
     "paste"
    ],
@@ -498,14 +394,9 @@
    "note": "`qr` shows a code, `scan` reads one. A scan fills a Field and never submits. `scan` replaces `btn_scan_<what>`."
   },
   "Transcript": {
-   "basis": "B19",
    "prefixes": [
     "msg",
     "note"
-   ],
-   "status": "proposed",
-   "legacy_prefixes": [
-    "chat"
    ],
    "slots": [
     "receipt",
@@ -514,11 +405,9 @@
    "keyed": true
   },
   "ConscienceStep": {
-   "basis": "B20",
    "prefixes": [
     "conscience"
    ],
-   "status": "planned",
    "slots": [
     "cost",
     "faculty"
@@ -527,11 +416,9 @@
    "note": "The client has four faculties as CEG dimensions (CC 3.1.5.3) and no per-faculty result on the wire today (CSD-010)."
   },
   "PolicyLens": {
-   "basis": "B21",
    "prefixes": [
     "lens"
    ],
-   "status": "planned",
    "slots": [
     "hidden_count",
     "helpers",
@@ -540,14 +427,8 @@
    "keyed": false
   },
   "GraphView": {
-   "basis": "B22",
    "prefixes": [
     "canvas"
-   ],
-   "status": "proposed",
-   "legacy_prefixes": [
-    "viz",
-    "graph"
    ],
    "slots": [
     "twin"
@@ -556,11 +437,9 @@
    "note": "The list twin is ItemRow instances (`row`); the canvas owns only `canvas`."
   },
   "Document": {
-   "basis": "B23",
    "prefixes": [
     "doc"
    ],
-   "status": "proposed-new",
    "slots": [
     "claim",
     "recant",
@@ -571,16 +450,8 @@
    "note": "Raised by CIRISNodeCore external_content. A recanted claim is struck with its reason beside it, never removed."
   },
   "Media": {
-   "basis": "B24",
    "prefixes": [
     "media"
-   ],
-   "status": "proposed-new",
-   "legacy_prefixes": [
-    "call",
-    "img",
-    "tile",
-    "attachment"
    ],
    "slots": [
     "alt",
@@ -628,8 +499,15 @@
    "resend_at_answer": "send, or draw as sent, a value the person changed after the press",
    "widens_from_self": "read widening from `self` instead of the write's `entered_at`",
    "confirm_ignores_stage": "read the confirm cell's `value` where the cell answers the write's stage",
-   "undeclared_as_own": "read a write that declares no `entered_at` as entered at its row's own scope, so not widening"
+   "undeclared_as_own": "read a write that declares no `entered_at` as entered at its row's own scope, so not widening",
+   "rowless_confirm_unruled": "put a ConfirmSheet in front of a write that signs no row other than the ruled one"
   },
   "writes": "A write declares `sends:` (and `adds:`) the local values it carries, `confirm:` true or false, `row:` the family and verb of the row it signs, or null when it signs none, with the scope that row is placed at wherever the card's format keeps it, and `entered_at:` the scope of the surface it is entered on; a write that declares no `entered_at:` is read by the cell's boolean, which never under-states. A write that runs past its press (an upload, a call join) declares `in_flight: true` and has the outcomes of `write_outcomes`; a write that declares nothing is instantaneous and has none. A write is in flight only until its answer: a session that goes on after the answer (a call after its join is answered) is not a write in flight, and leaving it is an exit of the card, not a Stop. The family is a family of manifests/namespace_registry.json; `confirm` is the cell of manifests/transitions.json for that family and verb, at the write's stage where the cell answers one and narrowed by its `when` (L6), which is one value for each, so a card's copy is checked by lookup."
- }
+ },
+ "rowless_confirm_allowed": [
+  {
+   "card": "CSD-145",
+   "write": "stop"
+  }
+ ]
 }

@@ -90,6 +90,8 @@ run python3 tools/check_rule_entries.py
 run python3 tools/check_restatements.py
 run python3 tools/check_text_lints.py
 run python3 tools/check_ui_primitives.py
+run python3 tools/check_csd_cards.py
+run python3 tools/check_csd_cards.py --self-test
 run python3 -I formal/screen/check_screen.py
 echo "fail=$fail"
 exit $fail

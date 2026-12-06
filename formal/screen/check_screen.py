@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_screen.py: the seven properties of formal/screen/screen.py over four sets of worlds, each with its breaks.
+"""check_screen.py: the eight properties of formal/screen/screen.py over five sets of worlds, each with its breaks.
 
   story   the 98 (view, standing) pairs of manifests/mesh_story_trace.json: the items drawn are the queue the story
           served, and properties 1 to 3 hold at every step.
@@ -29,6 +29,8 @@ The properties:
   5 a fact not sent is never drawn as sent
   6 waiting is shown as waiting               a held row that waits on a missing row is drawn as waiting, with the
                                               rows it waits on, never as refused and never as done
+  8 a write that signs no row                 a ConfirmSheet exactly when the registry's `rowless_confirm_allowed` names it
+                                              ruled; every other such write takes one step
   7 a write in flight                         each start drawn in its own one outcome of `write_outcomes`; how it
                                               started and what it sends are those of the press; progress only while
                                               pending, a number only as the node answered or as this device's count
@@ -72,6 +74,7 @@ BREAKS = {  # break -> the property that must catch it
     "waiting_as_refused": 6, "waiting_as_done": 6, "waiting_unnamed": 6,
     "progress_unanswered": 7, "progress_after_end": 7, "failed_as_refused": 7, "stop_after_end": 7,
     "stop_unnamed": 7, "stop_confirmed": 7, "resend_at_answer": 7, "sent_as_received": 7,
+    "rowless_confirm_unruled": 8,
 }
 
 
@@ -300,11 +303,31 @@ def run_flights(errs):
     return n
 
 
+# ---- writes that sign no row ------------------------------------------------------------------------------
+ROWLESS_PROBES = (("CSD-000", "stop"), ("CSD-000", "act"), ("CSD-999", "shutdown"))     # (card, write); none is ruled
+
+
+def run_rowless(errs):
+    """Each write the registry names ruled is drawn with a ConfirmSheet. Every other write that signs no row is drawn
+    as one step, whatever its card or name."""
+    n = 0
+    ruled = sorted(SC.RULED_ROWLESS)
+    if not ruled: errs[8].append("the registry names no ruled write in `rowless_confirm_allowed`")
+    for card, write in ruled:
+        n += 1
+        if SC.rowless(card, write) != (card, write, "sheet"): errs[8].append(f"{card} {write}, ruled, is not drawn with a sheet")
+    for card, write in ROWLESS_PROBES:
+        assert (card, write) not in SC.RULED_ROWLESS, (card, write)
+        n += 1
+        if SC.rowless(card, write) != (card, write, "one_step"): errs[8].append(f"{card} {write}, not ruled, is drawn with a sheet")
+    return n
+
+
 def run(breaks=None, limit=None):
     """The property suites with the breaks in `breaks` switched on; returns (counts, errs)."""
     SC.MUT.clear(); SC.MUT.update(breaks or ())
-    errs = {p: [] for p in range(1, 8)}
-    counts = {"flights": run_flights(errs), "story": run_story(errs),
+    errs = {p: [] for p in range(1, 9)}
+    counts = {"rowless": run_rowless(errs), "flights": run_flights(errs), "story": run_story(errs),
               "grid": run_grid(errs, families=list(SC.FAMILIES_FOR_BREAKS) if breaks else None),
               "worlds": run_worlds(errs, limit=limit)}
     SC.MUT.clear()
@@ -317,7 +340,7 @@ def main():
     counts, errs = run()
     rows = []
     breach = sum(len(v) for v in errs.values())
-    for p in range(1, 8):
+    for p in range(1, 9):
         for e in errs[p][:5]: print(f"  property {p} breached: {e}")
     for b, p in sorted(BREAKS.items()):
         _, e = run({b}, limit=BREAK_WORLDS)
@@ -326,7 +349,7 @@ def main():
     out = ["property\tbreak\tverdict"] + [f"{p}\t{b}\t{v}" for p, b, v, _ in sorted(rows)]
     stated = sorted(f"{r['family']} {t['verb']}" for r in SC.TR["rows"] for t in r["transitions"]
                     if t["undo"].get("stated") and t["undo"]["via"] not in {u["verb"] for u in r["transitions"]})
-    out += [f"#\tstory steps\t{counts['story']}", f"#\tgrid views\t{counts['grid']}", f"#\tgenerated worlds\t{counts['worlds']}", f"#\twrites in flight\t{counts['flights']}",
+    out += [f"#\tstory steps\t{counts['story']}", f"#\tgrid views\t{counts['grid']}", f"#\tgenerated worlds\t{counts['worlds']}", f"#\twrites in flight\t{counts['flights']}", f"#\twrites that sign no row\t{counts['rowless']}",
             f"#\tbreaches\t{breach}",
             f"#\tways back the text states that no transition of the table offers (not drawable)\t{len(stated)}"]
     text = "\n".join(out) + "\n"
