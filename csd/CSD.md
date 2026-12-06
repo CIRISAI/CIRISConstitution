@@ -673,8 +673,9 @@ true` takes one step wherever it is drawn. A stop that cannot be undone and does
 The confirmation of a stop is a ConfirmSheet that asks for nothing else: no reason, no typed word, no wait. A write that
 is not a stop, has `row: null` and `way_back: none` MUST have `confirm: true`. A write that is not a stop, has `row:
 null` and no `way_back: none` MUST NOT be confirmed in any mode (`true`, `step` or `held`). A `way_back` on a write that
-signs a row MUST fail, because the cell decides there. The Stop of a write in flight is one step as L13 says, and
-`reach` does not govern it.
+signs a row MUST fail, because the cell decides there. No verb of manifests/transitions.json is a stop verb, so a
+checker cannot know that a write is a stop unless the card says so, and a stop that declares no `reach` is not checked.
+The Stop of a write in flight is one step as L13 says, and `reach` does not govern it.
 
 A checker MUST fail on each of these.
 
@@ -1477,7 +1478,9 @@ A card that passes says nothing about the matters below. A reader MUST NOT infer
     delay `delay_harms`, are the author's claims.
 16. **Confirmed by a step or a held answer, in a card explored in parts,** and that a passed local is final at a
     hand-off.
-17. **A passing card is not a run.** A card says separately which claims were observed on a node and which were read
+17. **A stop that declares no `reach`.** No verb of the transition table is a stop verb. A write that is a stop and says
+    nothing is not known to be one, and it is not checked.
+18. **A passing card is not a run.** A card says separately which claims were observed on a node and which were read
     from source. A flow that ran green once is one run on one edition.
 
 A derivation from source text follows what it can resolve. It does not see state that reaches the screen by a path
