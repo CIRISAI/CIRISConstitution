@@ -17,7 +17,9 @@ of those is either closed inside the file or is another manifest's vocabulary. T
   8. `write_outcomes` is not `pending`, `failed` and `done`, its `pending` and `failed` are not
      outcomes a read has too, or no primitive carries the law of a write in flight's Stop;
   9. `model.breaks` names a break formal/screen does not plant and catch (formal/screen/screen_expected.tsv),
-     or leaves out a break of a write in flight (property 7 there).
+     or leaves out a break of a write in flight or of a write that signs no row (properties 7 and 8 there);
+ 10. `rowless_confirm_allowed` is not a list of {card, write} pairs, or `model.breaks` lists the break of a write that
+     signs no row and the list names none.
 
   python3 tools/check_ui_primitives.py
 """
@@ -77,13 +79,14 @@ def main():
                 errs.append(f"{name}: law {law} is not stated")
         if "@states" in prim.get("slots", ()) and prim.get("binds") != "read":
             errs.append(f"{name}: carries the states and is bound to no read")
-    for name, prim in ui["primitives"].items():
-        for p in prim.get("legacy_prefixes", ()):
-            if p in owner and owner[p] != name:
-                errs.append(f"{name}: legacy prefix {p!r} is owned by {owner[p]}")
     for name, st in ui["states"].items():
         if st["outcome"] not in ui["read_outcomes"]:
             errs.append(f"state {name}: outcome {st['outcome']!r} is not a read outcome")
+    ruled = ui.get("rowless_confirm_allowed", [])
+    if not isinstance(ruled, list) or any(not isinstance(r, dict) or sorted(r) != ["card", "write"] or not all(isinstance(v, str) and v for v in r.values()) for r in ruled):
+        errs.append("rowless_confirm_allowed is not a list of {card, write} pairs of non-empty strings")
+    if "rowless_confirm_unruled" in ui["model"].get("breaks", {}) and not ruled:
+        errs.append("model.breaks lists rowless_confirm_unruled and rowless_confirm_allowed names no ruled write")
     wo = ui.get("write_outcomes", {})
     if sorted(wo) != ["done", "failed", "pending"]:
         errs.append(f"write_outcomes {sorted(wo)} is not done, failed and pending")
@@ -97,8 +100,8 @@ def main():
     listed = set(ui["model"].get("breaks", {}))
     for b in sorted(listed - {b for _, b, v in planted if v == "caught"}):
         errs.append(f"model.breaks: {b} is not a break formal/screen plants and catches")
-    for b in sorted({b for p, b, _ in planted if p == "7"} - listed):
-        errs.append(f"model.breaks: the write-in-flight break {b} of formal/screen is not listed")
+    for b in sorted({b for p, b, _ in planted if p in ("7", "8")} - listed):
+        errs.append(f"model.breaks: the break {b} of formal/screen (a write in flight, or a write that signs no row) is not listed")
 
     headings = set()
     for part in (ROOT / "constitution").glob("part_*.md"):

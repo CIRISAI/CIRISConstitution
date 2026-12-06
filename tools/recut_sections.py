@@ -140,6 +140,7 @@ CHECKS = [
     "python3 tools/check_transition_roles.py",
     "python3 tools/check_signer_gate.py",
     "python3 tools/check_ui_primitives.py",
+    "python3 tools/check_csd_cards.py",
     "python3 tools/check_compliance_wire_forms.py",
     "python3 -I formal/causal_kernel/check_shapes.py",
     "python3 tools/guard_grammar.py",
