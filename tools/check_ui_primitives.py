@@ -18,8 +18,9 @@ of those is either closed inside the file or is another manifest's vocabulary. T
      outcomes a read has too, or no primitive carries the law of a write in flight's Stop;
   9. `model.breaks` names a break formal/screen does not plant and catch (formal/screen/screen_expected.tsv),
      or leaves out a break of a write in flight or of a write that signs no row (properties 7 and 8 there);
- 10. `rowless_confirm_allowed` is not a list of {card, write} pairs or names none, or `model.breaks` leaves out
-     `rowless_confirm_unruled` or `rowless_irreversible_unconfirmed`.
+ 10. `model.breaks` leaves out a break of a write that signs no row or of a stop (`rowless_irreversible_unconfirmed`,
+     `rowless_undoable_confirmed`, `landing_stop_unconfirmed`, `navigated_stop_confirmed`,
+     `harmful_delay_stop_confirmed`, `stop_confirm_asks_more`), or the registry still names a ruled write.
 
   python3 tools/check_ui_primitives.py
 """
@@ -82,14 +83,12 @@ def main():
     for name, st in ui["states"].items():
         if st["outcome"] not in ui["read_outcomes"]:
             errs.append(f"state {name}: outcome {st['outcome']!r} is not a read outcome")
-    ruled = ui.get("rowless_confirm_allowed", [])
-    if not isinstance(ruled, list) or any(not isinstance(r, dict) or sorted(r) != ["card", "write"] or not all(isinstance(v, str) and v for v in r.values()) for r in ruled):
-        errs.append("rowless_confirm_allowed is not a list of {card, write} pairs of non-empty strings")
-    for brk in ("rowless_confirm_unruled", "rowless_irreversible_unconfirmed"):
+    for brk in ("rowless_irreversible_unconfirmed", "rowless_undoable_confirmed", "landing_stop_unconfirmed",
+                "navigated_stop_confirmed", "harmful_delay_stop_confirmed", "stop_confirm_asks_more"):
         if brk not in ui["model"].get("breaks", {}):
-            errs.append(f"model.breaks does not list {brk}, a break of a write that signs no row")
-    if not ruled:
-        errs.append("rowless_confirm_allowed names no ruled write")
+            errs.append(f"model.breaks does not list {brk}, a break of a write that signs no row or of a stop")
+    if "rowless_confirm_allowed" in ui:
+        errs.append("rowless_confirm_allowed is in the registry: a stop is confirmed as CC 4.5.13 places it, and no write is ruled by name")
     wo = ui.get("write_outcomes", {})
     if sorted(wo) != ["done", "failed", "pending"]:
         errs.append(f"write_outcomes {sorted(wo)} is not done, failed and pending")

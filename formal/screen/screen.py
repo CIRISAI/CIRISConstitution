@@ -34,7 +34,7 @@ Standing over an object is read from the rows (seat.py and the row itself, forma
 `self` over the viewer's own slots, `registered` for every key. Nothing is read from arrival order or an instant;
 `now` is read only against a row's own stated end (`valid_until`), which draws the object as lapsed.
 
-  rowless   a write that signs no row (`rowless`): a ConfirmSheet only where the registry names it ruled, else one step.
+  rowless   a write that signs no row (`rowless`), and a stop (`stop`, `signed_stop`): a ConfirmSheet as CC 4.5.13 places it.
 
 MUT names deliberate breaks; formal/screen/check_screen.py switches each on and must see it caught.
 """
@@ -268,20 +268,36 @@ def draw_flight(f, inputs):
     return (f["id"], o, f["started"], sends, prog, stop, result)
 
 
-# ---- a write that signs no row (CSD/5 L6) ----------------------------------------------------------------
-RULED_ROWLESS = {(a["card"], a["write"]) for a in UI.get("rowless_confirm_allowed", ())}
-
-
+# ---- a write that signs no row, and a stop (CSD/5 L6, CC 4.5.13) -----------------------------------------
 def rowless(card, write, cannot_be_undone=False):
-    """A write that signs no row has no family, so no cell of manifests/transitions.json says whether it is confirmed.
-    It is confirmed when it cannot be undone (`way_back: none` on the card), as an erasure of the person's own data
-    cannot; or where the steward ruled it, a named entry of manifests/ui_primitives.json `rowless_confirm_allowed` (the
-    shutdown of the assistant on this device, which a restart undoes); and it takes one step otherwise. Drawn as
-    (card, write, a ConfirmSheet or one step)."""
-    sheet = cannot_be_undone or (card, write) in RULED_ROWLESS
-    if "rowless_confirm_unruled" in MUT and not cannot_be_undone: sheet = True
+    """A write that signs no row, and is not a stop, has no family and so no cell of manifests/transitions.json. It is
+    confirmed when it cannot be undone (`way_back: none` on the card), as an erasure of the person's own data cannot,
+    and takes one step otherwise. Drawn as (card, write, a ConfirmSheet or one step, what the confirmation asks)."""
+    sheet = cannot_be_undone
+    if "rowless_undoable_confirmed" in MUT and not cannot_be_undone: sheet = True
     if "rowless_irreversible_unconfirmed" in MUT and cannot_be_undone: sheet = False
-    return (card, write, "sheet" if sheet else "one_step")
+    return (card, write, "sheet" if sheet else "one_step", ())
+
+
+def stop(card, write, can_be_undone, reach, delay_harms=False):
+    """A stop, signed or not (CC 4.5.13, "One step, or a confirmation"). The cell does not change: the draw reads the cell
+    (`can_be_undone`) and where the control is drawn (`reach`: `landing` is a surface the person reaches without choosing
+    to go to it, `navigated` is not). A stop that can be undone is confirmed on a landing surface and is one step when
+    navigated to; a stop whose delay can harm a person is one step wherever it is drawn; a stop that cannot be undone and
+    does not declare that is confirmed. The confirmation is one more step and asks for nothing else."""
+    sheet = (not can_be_undone) or reach == "landing"
+    if delay_harms: sheet = False
+    if "landing_stop_unconfirmed" in MUT and can_be_undone and reach == "landing" and not delay_harms: sheet = False
+    if "navigated_stop_confirmed" in MUT and can_be_undone and reach == "navigated": sheet = True
+    if "harmful_delay_stop_confirmed" in MUT and delay_harms: sheet = True
+    asks = ("a reason",) if sheet and "stop_confirm_asks_more" in MUT else ()
+    return (card, write, "sheet" if sheet else "one_step", asks)
+
+
+def signed_stop(family, verb, reach, delay_harms=False, scope="self", entered_at="self"):
+    """A stop that signs a row: the cell says whether the row alone is confirmed, and `stop` adds the placement."""
+    t = next(x for x in FAM[family]["transitions"] if x["verb"] == verb)
+    return stop(family, verb, not confirm_cell(t, scope, None, entered_at), reach, delay_harms)
 
 
 def waits_on(r, offered, kept):

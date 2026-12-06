@@ -35,7 +35,7 @@ key. `now` is read only against a row's own stated end, which draws an admitted 
 | 5 | a fact not sent is never drawn as sent | `not_sent_as_value` |
 | 6 | waiting is drawn as waiting, with what it waits on, never as refused and never as done | `waiting_as_refused`, `waiting_as_done`, `waiting_unnamed` |
 | 7 | each start of a write in flight is drawn in its own one outcome; how it started and what it sends are the press's; progress only while pending, a number only as the node answered or as this device's count drawn as sent; a Stop only while pending, one step, naming the withdraw that follows or that the rows remain; failed is no answer and never a refusal; a refusal ends in done and is drawn | `progress_unanswered`, `sent_as_received`, `progress_after_end`, `failed_as_refused`, `stop_after_end`, `stop_unnamed`, `stop_confirmed`, `resend_at_answer` |
-| 8 | a write that signs no row has no family and so no confirm cell: it is drawn with a ConfirmSheet when it cannot be undone, and when `manifests/ui_primitives.json` `rowless_confirm_allowed` names it ruled (the shutdown of the assistant on this device, which a restart undoes), and as one step otherwise | `rowless_confirm_unruled`, `rowless_irreversible_unconfirmed` |
+| 8 | a write that signs no row is confirmed exactly when it cannot be undone; a stop, signed or not, is confirmed or one step as CC 4.5.13 places it (confirmed when it can be undone and its control is drawn where the person lands, one step when it is reached by navigating, one step wherever it is drawn when its delay can harm a person), and its confirmation asks for nothing else | `rowless_irreversible_unconfirmed`, `rowless_undoable_confirmed`, `landing_stop_unconfirmed`, `navigated_stop_confirmed`, `harmful_delay_stop_confirmed`, `stop_confirm_asks_more` |
 
 Properties 1 to 6 run over three sets of worlds. **story**: the (view, standing) pairs of `manifests/mesh_story_trace.json`,
 where the items drawn must equal the queue the story served. **grid**: every family, lifecycle state, standing
@@ -45,7 +45,7 @@ place (a row at self entered on self, at community on community, at community on
 as `tools/mesh_story.py` runs it. **worlds**: generated rows at a small bound, a room founded by two duty holders,
 a third key admitted or not and removed or not, one object of one of six families at self or community scope, a
 subset of acts on it, and a row that waits or not, seen by the two holders, the third key and a stranger.
-Property 8 runs over the ruled writes and a few that are not. Property 7 runs over **flights**: a write in flight entered on its own scope, on a narrower surface and with no
+Property 8 runs over writes that sign no row and over stops, each at both places a control can be drawn. Property 7 runs over **flights**: a write in flight entered on its own scope, on a narrower surface and with no
 `entered_at`, in each outcome, with and without a progress answer, with and without this device's count of what it sent, with and without rows already admitted, with each thing a Stop may
 leave, with and without a refusal, and with the person's input unchanged or changed since the press; and two starts of one write, each drawn in its own
 outcome. `manifests/ui_primitives.json` `model.breaks` lists the breaks a card author reads, and

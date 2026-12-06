@@ -329,9 +329,7 @@ its tables. It holds:
 - the context keys, local types, read outcomes and write outcomes;
 - the write verbs of a row;
 - the laws, in short form (Section 6);
-- the model's effects, breaks and `not_modelled` list;
-- the one write that signs no row, can be undone and is ruled confirmed, `rowless_confirm_allowed`, as `{card, write}`
-  pairs (L6).
+- the model's effects, breaks and `not_modelled` list.
 
 A checker MUST fail when the registry it holds is not byte for byte the pinned copy, and when the registry breaks its
 own rules. The registry's own checker names those rules. Where a pin is recorded is an open question for CC.
@@ -461,7 +459,7 @@ transition's `undo` cell is false with source `gap`, the `confirm` value is prov
 
 A write that the quoted rule confirms MUST be sent only from the confirm of a ConfirmSheet, except as Section 7.1 states
 for a ruled `step` or `held` confirm. A card MUST NOT put a ConfirmSheet in front of a write that the rule leaves to one
-step. A checker MUST refuse that as it refuses a missing confirm.
+step, except a stop as the end of this law places it. A checker MUST refuse that as it refuses a missing confirm.
 
 A write in flight is decided once, at the press that starts it. A second confirmation MUST NOT be asked while it runs.
 The same write MAY be started again while an earlier start is pending, each start with its own press, its own confirm
@@ -480,9 +478,18 @@ An `undo` cell that is false with source `gap` means that nobody has written the
 "cannot be undone" from it, and MUST NOT draw "can be undone" from `if_widens`. The table says what the row offers, and
 it is not a claim about the effect in the world.
 
-A write that signs no row is confirmed when it cannot be undone, as an erasure of the person's own data cannot. One
-write that signs no row and can be undone is confirmed by the steward's ruling: the shutdown of the assistant on this
-device, which a restart undoes. No other write without a row is confirmed.
+CC adds a rule for a stop. It reads where the control is drawn, and the cell of the table does not change.
+
+> A stop that can be undone is also confirmed where its control is drawn on a surface the person reaches without
+> choosing to go to it, since a slip is expected there. That confirmation takes one more step and asks for nothing else,
+> and the same stop reached by navigating is one step. A stop whose delay can harm a person is one step wherever it is
+> drawn, since a late stop costs more there than a mistaken one. (CC 4.5.13)
+
+It covers a stop that signs a row and a stop that signs none. A stop that the cell leaves to one step is confirmed when
+its control is `landing`, and the cell is not edited to say so. Section 7.1 states how a card marks a stop.
+
+A write that signs no row is confirmed when it cannot be undone, as an erasure of the person's own data cannot. A stop
+is confirmed or one step as CC 4.5.13 places it. No other write without a row is confirmed.
 
 **L7. The preview is the execution.** A write that has a preview MUST be sent only while that preview is held. It MUST
 send only values the preview covered. A write MAY declare `adds:`, values that the preview did not need to cover because
@@ -550,7 +557,8 @@ The laws sort by how much of each CC's work carries. A pass carries no more than
 - **Method:** L1, L2, L8, L9 and L11. No promise requires them. L11 makes L7 and L12 mean anything on a screen, and
   `shown_digest` is its natural anchor.
 - **Registry:** L13, with the write-in-flight laws, held by CC `formal/screen` over writes in flight. The write that
-  signs no row, and the one the steward ruled, is held by the same model and has no cell of the transition table.
+  signs no row, and a stop with its placement, are held by the same model. A write that signs no row has no cell of the
+  transition table.
 - **Checker-held:** L14. It has no source in the Constitution, and the registry does not list it among its thirteen.
 
 This standard does not compose CC's kernel with the card model. A card MUST NOT claim that anything checks one against
@@ -561,9 +569,18 @@ the other.
 CC's screen model names breaks that a card MUST NOT make, in the registry under `model.breaks`. A checker MUST refuse
 each one and name it.
 
-Two of them are breaks of a write that signs no row (L6). `rowless_confirm_unruled` is to put a ConfirmSheet in front of
-a write that signs no row and can be undone, other than the ruled one. `rowless_irreversible_unconfirmed` is to take a
-write that signs no row and cannot be undone in one step.
+Six of them are breaks of a write that signs no row, or of a stop (L6).
+
+- `rowless_irreversible_unconfirmed`: take a write that signs no row and cannot be undone in one step.
+- `rowless_undoable_confirmed`: put a ConfirmSheet in front of a write that signs no row, can be undone and is not a
+  stop.
+- `landing_stop_unconfirmed`: take a stop that can be undone in one step where its control is drawn on a surface the
+  person reaches without choosing to go to it.
+- `navigated_stop_confirmed`: put a ConfirmSheet in front of a stop that can be undone when its control is reached by
+  navigating.
+- `harmful_delay_stop_confirmed`: put a ConfirmSheet in front of a stop whose delay can harm a person.
+- `stop_confirm_asks_more`: ask for more than the one step in the confirmation of a stop, such as a reason, a typed word
+  or a wait.
 
 ## 7. The blocks
 
@@ -645,19 +662,31 @@ the write does. `ruling` is a citation and MUST NOT be blank. `local` (`held`) i
 
 A card with neither mode is not affected. A card explored in parts is not checked for either mode.
 
-**A write that signs no row.** A write with `row: null` has no cell of the transition table to read. It declares
-`way_back: none` when it cannot be undone, as an erasure of the person's own data cannot. A checker MUST apply three
-rules.
+**A write that signs no row, and a stop.** A write with `row: null` declares `way_back: none` when it cannot be undone,
+as an erasure of the person's own data cannot. A write is a stop when it declares `reach:`. `reach: landing` says that
+its control is drawn on a surface the person reaches without choosing to go to it: the opening surface, or anything that
+persists across surfaces (a bar, a widget, a notification action, a lock-screen control). `reach: navigated` says
+otherwise. A stop declares `delay_harms: true` when a delay in it can harm a person. The cell of
+manifests/transitions.json does not change for a stop, and the law reads the cell and the placement. A stop that can be
+undone is confirmed when it is `landing` and takes one step when it is `navigated`. A stop that declares `delay_harms:
+true` takes one step wherever it is drawn. A stop that cannot be undone and does not declare `delay_harms` is confirmed.
+The confirmation of a stop is a ConfirmSheet that asks for nothing else: no reason, no typed word, no wait. A write that
+is not a stop, has `row: null` and `way_back: none` MUST have `confirm: true`. A write that is not a stop, has `row:
+null` and no `way_back: none` MUST NOT be confirmed in any mode (`true`, `step` or `held`). A `way_back` on a write that
+signs a row MUST fail, because the cell decides there. The Stop of a write in flight is one step as L13 says, and
+`reach` does not govern it.
 
-- A write with `row: null` and `way_back: none` MUST have `confirm: true`.
-- A write with `row: null`, without `way_back: none`, and with any confirm (`true`, `step` or `held`) MUST fail, unless
-  it is the ruled write.
-- A `way_back` on a write that signs a row MUST fail, because the cell decides there.
+A checker MUST fail on each of these.
 
-The ruled write is a named entry of the registry's `rowless_confirm_allowed`, a list of `{card, write}` pairs. A checker
-MUST NOT find it by a search for words. A checker MAY record a confirmed write that signs no row and is under question,
-with its reason, by card and write. An entry MAY only be deleted, and one that the card does not need MUST fail as
-stale.
+- A stop that can be undone, is `landing` and does not declare `delay_harms`, with no confirm.
+- A stop that can be undone and is `navigated`, with a confirm.
+- A stop that declares `delay_harms: true`, with a confirm.
+- A confirm of a stop that asks for more than one step: a Field or Choice drawn with its sheet, or a wait.
+- A `reach` that is not `landing` or `navigated`, a `delay_harms` that is not `true`, or a `delay_harms` with no
+  `reach`.
+
+A checker MAY record a confirmed write that signs no row and is under question, with its reason, by card and write. An
+entry MAY only be deleted, and one that the card does not need MUST fail as stale.
 
 **`via:`.** A read or a write MAY say which route it is. `via: local` says a read is no route. When `via` is a route,
 the pair MUST be one the client's route map has. A checker SHOULD record each read and write with no `via` by name, per
@@ -1399,6 +1428,8 @@ fails unless every one goes red. It MUST plant at least:
 - a closed gap that was not deleted, and a fixture smaller than the card on one layer;
 - a dead end, a bare `terminal:`, a confirmed write that signs no row and can be undone, a write that signs no row and
   cannot be undone in one step, a `way_back` on a write that signs a row, and a `via: none` with no gap;
+- a landing stop that can be undone in one step, a navigated stop with a confirm, a stop whose delay harms with a
+  confirm, and a stop whose confirm asks for more than one step;
 - a `step` write whose cost is not drawn, a `held` write sent before its outcome, and a hand-off that the chain does not
   cite back;
 - an id in one of two joined files and not the other, and a bool that is neither `facet` nor `absent_route`.
@@ -1442,8 +1473,8 @@ A card that passes says nothing about the matters below. A reader MUST NOT infer
 14. **Section 9.** No implementation checks it. A digest of a route list shows only that the file is the one named, not
     that it is complete or correct. A `served` route may still misbehave, and a stake's date is the register's word.
 15. **A ruling's content.** `confirmed_at: {ruling: ...}` MUST NOT be blank. That the citation says what the card says
-    is not checked, and nor is the content of the registry's `rowless_confirm_allowed`. That a write declared `way_back:
-    none` cannot be undone is the author's claim.
+    is not checked. That a write declared `way_back: none` cannot be undone, that a control is `landing`, and that a
+    delay `delay_harms`, are the author's claims.
 16. **Confirmed by a step or a held answer, in a card explored in parts,** and that a passed local is final at a
     hand-off.
 17. **A passing card is not a run.** A card says separately which claims were observed on a node and which were read
