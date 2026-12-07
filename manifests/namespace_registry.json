@@ -328,7 +328,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "40b7d1ae79b5dd719e9442000df11870859cff3bd520a4145d63b037761dc259",
+    "registry_sha256": "6dcf3d20680eb37359ceb28d7c8b0e981eb1517cb45c4d56435e9a61da083cd3",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -343,12 +343,12 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "a077b15600cbd489b7dd320fef23c8c21721d410dd620ca9535b37a2fa60f7bd"
+    "source_sha256": "48a81c2e4c99ccebb3d91aa792d7e79bbdbbe58ca7c65e73c7c2487c424a261b"
   },
   "families": [
     {
       "cc_section": "3.1.1",
-      "description": "Reserved \u2014 only identity_type=accord_holder may emit.",
+      "description": "Reserved \u2014 only a key that holds the accord's roster slot may emit (CC 3.4.1); identity_type opens it to no key.",
       "leaves": [
         "accord:human_dignity",
         "accord:invoke:constitutional:{halt_id}",
@@ -925,7 +925,7 @@
     },
     {
       "cc_section": "3.1.3",
-      "description": "A member's vote on a moderation action where no moderator acts (CC 4.5.13): community_id, the proposal it answers, and a choice of for or against.",
+      "description": "A member's vote on a moderation action where no moderator acts (CC 4.5.13): community_id, the proposal it answers, and a choice of for (keep the item) or against (gate it behind consent).",
       "owning_component": "persist",
       "owning_repo": "CIRISPersist",
       "polarity": "signed",
