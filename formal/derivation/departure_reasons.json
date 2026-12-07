@@ -497,12 +497,12 @@
   },
   {
    "id": "key_wrap",
-   "title": "A key wrap sits with the content and names its one recipient",
-   "when": "The row carries a content key wrapped for one device.",
-   "why": "The key must reach the device it is for and deliver nothing else. The row is placed at the content's scope and names that one device, and it reaches the device's node because it names it.",
+   "title": "A key wrap sits with the content and names its one recipient voice",
+   "when": "The row carries a content key wrapped for one key of a voice.",
+   "why": "The key must reach the voice it is for and deliver nothing else. The row is placed at the content's scope, names that voice and the one key of it the wrap is made to, and it reaches the voice's nodes because it names the voice.",
    "basis": "text",
    "cc_ref": "CC 3.3.2",
-   "quote": "the row is placed at the content's scope and reaches the recipient's node because the row *refers to* it",
+   "quote": "the row is placed at the content's scope and reaches the recipient voice's nodes because the row *refers to* it",
    "moves": {
     "placement": [
      "key_grant:{axis}"
@@ -942,12 +942,12 @@
   },
   {
    "id": "wrap_reaches_recipient",
-   "title": "A key wrap reaches its one recipient by naming it",
-   "when": "The row carries a content key wrapped for one device.",
-   "why": "A wrap goes to the device it names by the audience rule every row follows. A wrap whose key is not yet held waits for it, as every row waits for what it names.",
+   "title": "A key wrap reaches its one recipient voice by naming it",
+   "when": "The row carries a content key wrapped for one key of a voice.",
+   "why": "A wrap goes to the voice it names by the audience rule every row follows. A wrap whose key is not yet held waits for it, as every row waits for what it names.",
    "basis": "text",
    "cc_ref": "CC 3.3.2",
-   "quote": "the row is placed at the content's scope and reaches the recipient's node because the row *refers to* it",
+   "quote": "the row is placed at the content's scope and reaches the recipient voice's nodes because the row *refers to* it",
    "enforced": false,
    "cell": "build",
    "build_note": "The pinned build sends a wrap at the federation tier alone and refuses one whose key it does not yet hold. The text gives neither.",

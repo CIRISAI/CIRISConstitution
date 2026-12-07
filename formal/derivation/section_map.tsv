@@ -391,7 +391,7 @@ old_number	old_anchor	old_slug	new_number	new_anchor	new_slug	title	moved	note
 8.3.1	#8.3.1	acknowledged	8.3.1	#8.3.1	acknowledged	Acknowledged risks (named as bets)	no	
 8.3.2	#8.3.2	child-safety	8.3.2	#8.3.2	child-safety	Child-safety — fails-secure governance vs the shared detection limit	no	
 8.3.3	#8.3.3	observer-share	8.3.3	#8.3.3	observer-share	Observer-share + streaming multicast	no	
-8.3.4	#8.3.4	closed	8.3.4	#8.3.4	closed	Closed gaps	no	
+8.3.4	#8.3.4	closed	8.3.4	#8.3.4	closed	Gaps, closed and open	no	
 8.3.5	#8.3.5	first-adopter	8.3.5	#8.3.5	first-adopter	First-adopter exposures (no prior validation; explicit bets)	no	
 8.3.6	#8.3.6	deferred	8.3.6	#8.3.6	deferred	Deferred to design workshops	no	
 8.3.7	#8.3.7	identified	8.3.7	#8.3.7	identified	Identified overlaps	no	

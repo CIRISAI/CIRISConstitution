@@ -382,13 +382,13 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 |---|---|
 | lifecycle | `session:{kind}` |
 
-## A key wrap sits with the content and names its one recipient
+## A key wrap sits with the content and names its one recipient voice
 
-**When.** The row carries a content key wrapped for one device.
+**When.** The row carries a content key wrapped for one key of a voice.
 
-**Why.** The key must reach the device it is for and deliver nothing else. The row is placed at the content's scope and names that one device, and it reaches the device's node because it names it.
+**Why.** The key must reach the voice it is for and deliver nothing else. The row is placed at the content's scope, names that voice and the one key of it the wrap is made to, and it reaches the voice's nodes because it names the voice.
 
-**Text.** CC 3.3.2: "the row is placed at the content's scope and reaches the recipient's node because the row *refers to* it"
+**Text.** CC 3.3.2: "the row is placed at the content's scope and reaches the recipient voice's nodes because the row *refers to* it"
 
 | column | families |
 |---|---|
@@ -749,13 +749,13 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 |---|---|
 | replication | `consent:replication:{version}` |
 
-## A key wrap reaches its one recipient by naming it
+## A key wrap reaches its one recipient voice by naming it
 
-**When.** The row carries a content key wrapped for one device.
+**When.** The row carries a content key wrapped for one key of a voice.
 
-**Why.** A wrap goes to the device it names by the audience rule every row follows. A wrap whose key is not yet held waits for it, as every row waits for what it names.
+**Why.** A wrap goes to the voice it names by the audience rule every row follows. A wrap whose key is not yet held waits for it, as every row waits for what it names.
 
-**Text.** CC 3.3.2: "the row is placed at the content's scope and reaches the recipient's node because the row *refers to* it"
+**Text.** CC 3.3.2: "the row is placed at the content's scope and reaches the recipient voice's nodes because the row *refers to* it"
 
 **Build.** The text states this and the pinned build does not enforce it; the cell records the build. The pinned build sends a wrap at the federation tier alone and refuses one whose key it does not yet hold. The text gives neither.
 

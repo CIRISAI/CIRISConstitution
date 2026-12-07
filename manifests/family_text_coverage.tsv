@@ -2243,7 +2243,7 @@ key_boundary:{scope}	room_content	text	derived
 key_boundary:{scope}	names_stands_on	text	derived
 key_grant:{axis}	signer_rule	cited	code-v61
 key_grant:{axis}	cosign_rule	cited	code-v61
-key_grant:{axis}	subject_rule	cited	code-v61
+key_grant:{axis}	subject_rule	text	cc-table
 key_grant:{axis}	polarity	text	code-v61
 key_grant:{axis}	placement	text	cc-table
 key_grant:{axis}	lifecycle	unstated	code-v61

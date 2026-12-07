@@ -53,9 +53,9 @@ pointing elsewhere is a row of its own, so the table counts repeats.
 The cut-candidates table gives `file`, `line_start`, `line_end`, `kind` (`rationale`,
 `restated_block`, `informative`, `example`, `duplicate_table`, `history`), `bytes` and a note.
 
-Headline numbers: 4,509 statements (Part 3 1,514, Part 4 953, Part 5 656, Part 2 615, Part 6 227,
-Part 8 232, Part 1 155, Part 7 157); by scope family 1,863, kernel 1,468, mechanism 755, foundation 217,
-stewardship 206; by role states 3,510, restates 692, applies 241, exception 65, reason 1. 206 cut-candidate
+Headline numbers: 4,511 statements (Part 3 1,517, Part 4 952, Part 5 656, Part 2 615, Part 6 227,
+Part 8 232, Part 1 155, Part 7 157); by scope family 1,863, kernel 1,468, mechanism 758, foundation 217,
+stewardship 205; by role states 3,512, restates 692, applies 241, exception 65, reason 1. 206 cut-candidate
 blocks, about 260 KB.
 
 Caveats: twelve readers each took one line range, so a rule stated in two ranges may carry two

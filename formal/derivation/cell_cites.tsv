@@ -6,26 +6,26 @@ family	column	reading	cc_ref	quote
 accord:*	cosign_rule	fills	CC 4.2.6	| **Standing acts** (non-emergency) | strict majority of the standing roster (unchanged) | normal cadence |
 accord:*	fold	agree	CC 4.2.2.1	where no chain verifies, the class is unattested and the multiplier is 0.0
 accord:*	fold	agree	CC 4.2.6	the one the bundle in force names for that holder
-accord:*	signer_rule	agree	CC 3.1.1	**Reserved** — only `identity_type=accord_holder` may emit.
+accord:*	signer_rule	agree	CC 3.1.1	**Reserved** — only a key that holds the accord's roster slot may emit
 accord:*	signer_rule	agree	CC 3.4.1	No delegation confers `accord_holder`: occupancy is fixed by the accord's own charter.
 accord:*	signer_rule	agree	CC 3.4.1	`accord:*` is reserved to the accord's holders, whom the accord's charter fixes ([CC 4.2](part_4_composition_governance.md#4.2)).
-accord:human_dignity	signer_rule	agree	CC 3.1.1	**Reserved** — only `identity_type=accord_holder` may emit.
+accord:human_dignity	signer_rule	agree	CC 3.1.1	**Reserved** — only a key that holds the accord's roster slot may emit
 accord:human_dignity	signer_rule	agree	CC 3.4.1	No delegation confers `accord_holder`: occupancy is fixed by the accord's own charter.
 accord:human_dignity	signer_rule	agree	CC 3.4.1	`accord:*` is reserved to the accord's holders, whom the accord's charter fixes ([CC 4.2](part_4_composition_governance.md#4.2)).
 accord:invoke:constitutional:{halt_id}	governance	fills	CC 4.5.13	one present holder fires, and a roster change counts its yes-votes against the standing roster, because the roster is the capture vector
-accord:invoke:constitutional:{halt_id}	signer_rule	agree	CC 3.1.1	**Reserved** — only `identity_type=accord_holder` may emit.
+accord:invoke:constitutional:{halt_id}	signer_rule	agree	CC 3.1.1	**Reserved** — only a key that holds the accord's roster slot may emit
 accord:invoke:constitutional:{halt_id}	signer_rule	agree	CC 3.4.1	**One accord holder's signed row** — pre-signable, fired on receipt, no vote ([CC 4.2.1.1](part_4_composition_governance.md#4.2.1.1)); a majority of the standing roster lifts it by `accord:lifecycle:active` ([CC 4.2.6](part_4_composition_governance.md#4.2.6))
 accord:invoke:constitutional:{halt_id}	signer_rule	agree	CC 3.4.1	No delegation confers `accord_holder`: occupancy is fixed by the accord's own charter.
 accord:invoke:constitutional:{halt_id}	signer_rule	agree	CC 3.4.1	`accord:*` is reserved to the accord's holders, whom the accord's charter fixes ([CC 4.2](part_4_composition_governance.md#4.2)).
-accord:invoke:drill:{drill_id}	signer_rule	agree	CC 3.1.1	**Reserved** — only `identity_type=accord_holder` may emit.
+accord:invoke:drill:{drill_id}	signer_rule	agree	CC 3.1.1	**Reserved** — only a key that holds the accord's roster slot may emit
 accord:invoke:drill:{drill_id}	signer_rule	agree	CC 3.4.1	No delegation confers `accord_holder`: occupancy is fixed by the accord's own charter.
 accord:invoke:drill:{drill_id}	signer_rule	agree	CC 3.4.1	One accord holder's signed row ([CC 4.2.1.1](part_4_composition_governance.md#4.2.1.1)) — a drill rehearses the fire path, so it needs no more signatures than the fire
 accord:invoke:drill:{drill_id}	signer_rule	agree	CC 3.4.1	`accord:*` is reserved to the accord's holders, whom the accord's charter fixes ([CC 4.2](part_4_composition_governance.md#4.2)).
-accord:invoke:notify:{notify_id}	signer_rule	agree	CC 3.1.1	**Reserved** — only `identity_type=accord_holder` may emit.
+accord:invoke:notify:{notify_id}	signer_rule	agree	CC 3.1.1	**Reserved** — only a key that holds the accord's roster slot may emit
 accord:invoke:notify:{notify_id}	signer_rule	agree	CC 3.4.1	No delegation confers `accord_holder`: occupancy is fixed by the accord's own charter.
 accord:invoke:notify:{notify_id}	signer_rule	agree	CC 3.4.1	`accord:*` is reserved to the accord's holders, whom the accord's charter fixes ([CC 4.2](part_4_composition_governance.md#4.2)).
 accord:invoke:notify:{notify_id}	signer_rule	agree	CC 3.4.1	`accord:invoke:notify:{notify_id}` | +1.0 only | One accord holder's signed row ([CC 4.2.1.1](part_4_composition_governance.md#4.2.1.1)); UI MUST distinguish from `constitutional` ([CC 4.2.1.2](part_4_composition_governance.md#4.2.1.2))
-accord:lifecycle	signer_rule	agree	CC 3.1.1	**Reserved** — only `identity_type=accord_holder` may emit.
+accord:lifecycle	signer_rule	agree	CC 3.1.1	**Reserved** — only a key that holds the accord's roster slot may emit
 accord:lifecycle	signer_rule	agree	CC 3.4.1	**The accord heartbeat** — wire `accord:lifecycle:v1`, frozen and genesis-signed; accord-holder self-attestation about the accord;
 accord:lifecycle	signer_rule	agree	CC 3.4.1	No delegation confers `accord_holder`: occupancy is fixed by the accord's own charter.
 accord:lifecycle	signer_rule	agree	CC 3.4.1	`accord:*` is reserved to the accord's holders, whom the accord's charter fixes ([CC 4.2](part_4_composition_governance.md#4.2)).
@@ -38,7 +38,7 @@ accord:lifecycle:{kind}	cosign_rule	fills	CC 4.2.6	| **Resume** (`accord:lifecyc
 accord:lifecycle:{kind}	fold	agree	CC 4.2.6	the change counts them against the standing roster
 accord:lifecycle:{kind}	fold	agree	CC 4.2.6	the bundle still carries if a strict majority of the standing roster signed it
 accord:lifecycle:{kind}	freshness	agree	CC 4.2.1.3	A confirmation after the fuse has lapsed confirms nothing, and a fresh halt is fired instead.
-accord:lifecycle:{kind}	signer_rule	agree	CC 3.1.1	**Reserved** — only `identity_type=accord_holder` may emit.
+accord:lifecycle:{kind}	signer_rule	agree	CC 3.1.1	**Reserved** — only a key that holds the accord's roster slot may emit
 accord:lifecycle:{kind}	signer_rule	agree	CC 3.4.1	No delegation confers `accord_holder`: occupancy is fixed by the accord's own charter.
 accord:lifecycle:{kind}	signer_rule	agree	CC 3.4.1	`accord:*` is reserved to the accord's holders, whom the accord's charter fixes ([CC 4.2](part_4_composition_governance.md#4.2)).
 age_assurance:{level}:{band}:{version}	fold	agree	CC 3.4.11	A consumer resolving an identity's age-assurance MUST union both prefixes and take the **highest** level on record.
@@ -351,7 +351,7 @@ group:roster	freshness	agree	CC 4.4.3.8	the resolving Consumer's own clock, whic
 group:roster	lifecycle	fills	CC 3.1.3	withdrawn only by a cosigned `withdraws`
 group:roster	lifecycle	fills	CC 3.2	A fresh epoch DEK follows a removal, and history is never re-encrypted
 group:roster	lifecycle	fills	CC 4.2.3	A seat is added or vacated only by a later genesis bundle, counted under the standing-majority rule
-group:roster	lifecycle	fills	CC 4.4.3.5	After a removal each minter **rotates its epoch DEK before its next sealed write**, so the removed member receives no new community content ([CC 4.4.3.22](#4.4.3.22)).
+group:roster	lifecycle	fills	CC 4.4.3.5	After a removal each minter whose current epoch key reached a departed device **rotates its epoch DEK before its next sealed write**, so the removed member receives no new community content ([CC 4.4.3.22](#4.4.3.22)).
 group:roster	lifecycle	fills	CC 4.4.3.10	The epoch rotates because of a removal and never because of an admission
 group:roster	projection	agree	CC 3.2	A consumer's roster fold MUST drop such a seat rather than count it
 group:roster	projection	agree	CC 4.4.3.7	roster = fold(head, membership rows effective at now)
@@ -416,12 +416,12 @@ key:revocation	signer_rule	agree	CC 2.4.1.1	**(3) Self-revocation** is recognise
 key:revocation	signer_rule	agree	CC 3.1.3	**Yes:** the revoker's authority is judged without the subject's record; a `withdraws` naming it concludes nothing
 key:revocation	subject_rule	fills	CC 2.4.1.1	Its subject is its `sub`: the revoked key's identity reference
 key_boundary:{scope}	signer_rule	agree	CC 3.1.4	Substrate-self-reports per [CC 3.4.3](part_3_the_namespace.md#3.4.3).
-key_grant:{axis}	fold	agree	CC 3.3.2	the identity of a wrap is `(dimension, attesting_key_id, attested_key_id, axis identity)`
+key_grant:{axis}	fold	agree	CC 3.3.2	the identity of a wrap is `(dimension, attesting_key_id, attested_key_id, recipient_key, axis identity)`
 key_grant:{axis}	lifecycle	fills	CC 2.4.1.3	`rotation_chain` is supersession lineage, not onward transfer.
 key_grant:{axis}	lifecycle	fills	CC 3.1.3	a `withdraws` naming the row concludes nothing
 key_grant:{axis}	lifecycle	fills	CC 3.3.4	the removed member retains existing key_grants (cannot retroactively un-share)
 key_grant:{axis}	lifecycle	fills	CC 3.3.5.1	a revealed `key_grant` ([CC 3.3.2](#3.3.2)) is forward-only
-key_grant:{axis}	lifecycle	fills	CC 4.4.3.5	After a removal each minter **rotates its epoch DEK before its next sealed write**, so the removed member receives no new community content ([CC 4.4.3.22](#4.4.3.22)).
+key_grant:{axis}	lifecycle	fills	CC 4.4.3.5	After a removal each minter whose current epoch key reached a departed device **rotates its epoch DEK before its next sealed write**, so the removed member receives no new community content ([CC 4.4.3.22](#4.4.3.22)).
 key_grant:{axis}	lifecycle	fills	CC 4.4.3.10	epoch rolls on member removal (mandatory)
 key_grant:{axis}	lifecycle	fills	CC 4.4.3.10	removed members retain extant `key_grant`s
 key_grant:{axis}	lifecycle	fills	CC 4.4.3.10	The epoch rotates because of a removal and never because of an admission
@@ -703,7 +703,7 @@ ratchet:flag:coordinated_voting_cluster	signer_rule	agree	CC 3.4	Most of the nam
 community:listing	subject_rule	agree	CC 3.1.1	signed by a current `moderate`-holder of the community it names; one live row per community
 custody:{kind}	subject_rule	agree	CC 3.1.3.3	`attesting_key_id` is the device the report is about; nobody reports custody for another device
 identity_amendment	subject_rule	agree	CC 3.1.5	Attester = the agent's occurrence key, subject = the agent's identity key.
-key_grant:{axis}	subject_rule	agree	CC 3.1.3	`attested_key_id` is the recipient occurrence; the envelope carries the key's identity on that axis
+key_grant:{axis}	subject_rule	agree	CC 3.1.3	`attested_key_id` is the recipient voice
 session:{kind}	subject_rule	agree	CC 3.1.3.1	Emitter: **self-report** (`attesting_key_id` = `attested_key_id` = the claiming occurrence).
 group:roster	replication	fills	CC 5.2	The keys a roster row seats or removes are always within its audience.
 membership:{stage}	replication	fills	CC 5.2	The keys a roster row seats or removes are always within its audience.

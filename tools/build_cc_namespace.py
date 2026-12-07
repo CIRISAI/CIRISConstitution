@@ -218,9 +218,9 @@ def _reserved_rules():
          "revoker-signed, judged without the subject's record; never withdrawn", "CC 3.1.3"),
         (lambda p, c: p.startswith("identity:occurrence"),
          "signed by the identity or a live occurrence of it (signer_acts_for)", "CC 3.1.3"),
-        # CC 3.3.2 / 3.1.3 key wraps: sealer- or minter-signed, about the recipient occurrence.
+        # CC 3.3.2 / 3.1.3 key wraps: sealer- or minter-signed, about the recipient voice, made to one key of it.
         (lambda p, c: p.startswith("key_grant:"),
-         "sealer-only: attesting_key_id speaks for the content/stream owner (content, stream) or is the epoch's minter (epoch); attested_key_id = the recipient occurrence; never withdrawn", "CC 3.3.2"),
+         "sealer-only: attesting_key_id speaks for the content/stream owner (content, stream) or is the epoch's minter (epoch); attested_key_id = the recipient voice, recipient_key the one key of it the wrap is made to; never withdrawn", "CC 3.3.2"),
         # CC 3.3.3 / 4.5.9: a location proof is the subject's own act.
         (lambda p, c: p.startswith("location_proof:"),
          "subject-only (attesting_key_id is the subject; no delegation mints one)", "CC 4.5.9"),

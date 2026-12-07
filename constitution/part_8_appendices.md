@@ -168,10 +168,10 @@ Each of these is a known weakness the federation has chosen to carry rather than
 | **R5** — `hardware_class` self-assertion vs cryptographic attestation | **Discharged:** the per-platform attestation chains are evidence-established — Android Key Attestation, Apple App Attest, YubiKey PIV, TPM EK, the CoTS constrained trust-anchor store, and baked roots with self-validation at generation ([CC 4.2.2.1](part_4_composition_governance.md#4.2.2.1)). Residual, deliberate: TPM *vendor* anchors stay unbaked, and an absent vendor anchor is the correct state, since aggregated vendor roots would misrepresent provenance. |
 | **R6** — `occurrence_id` / `occurrence_count` / `occurrence_role` self-assertion | Per [CC 2.1](part_2_the_grammar.md#2.1): env-var-driven, with no cryptographic fleet-attestation primitive. Bet that downstream compliance reviewers can correlate via correlated `signed_at` clusters + `evidence_refs[]` cross-checks; first incident drives a fleet-attestation primitive design workshop. |
 | **R7** — Frickerian discipline ([CC 4.4.1](part_4_composition_governance.md#4.4.1)) vocabulary without full method | First-pass shallow Frickerian SHOULD-rules; bet that the structural safeguards ([CC 3.1.9.3](part_3_the_namespace.md#3.1.9.3) testimonial_witness disciplines, never-sole-evidence-for-slashing) absorb the gap until a deeper hermeneutical-resource analysis lands as a workshop output. |
-| **R8** — Conceptual scope vs governable surface | One grammar spans identity, communities, consent, location, communications, streaming, payments, governance, constitutional mechanisms, addressing, and transparency logs. The risk is *governability* — can a human amendment body ([CC 4.5.1](part_4_composition_governance.md#4.5.1)) steward a system of this breadth? **Bet**: structural minimalism keeps the *amendable structural surface* tiny even as the namespace grows ([CC 1.7](part_1_foundation.md#1.7) 1+4), and the strict primitive/namespace/composition/verdict separation ([CC 1.13.5](part_1_foundation.md#1.13.5)) means scope grows in the *open-vocab namespace* (locally evolvable) rather than the *governed core*. **Residual**: namespace + composition-policy sprawl can still outrun review capacity; mitigation is the [CC 4.5.1](part_4_composition_governance.md#4.5.1) amendment process + the post-1.0 candidate backlog. The remaining challenge is no longer purely technical. |
+| **R8** — Conceptual scope vs governable surface | One grammar spans identity, communities, consent, location, communications, streaming, payments, governance, constitutional mechanisms, addressing, and transparency logs. The risk is *governability* — can a human amendment body ([CC 4.5.1](part_4_composition_governance.md#4.5.1)) steward a system of this breadth? **Bet**: structural minimalism keeps the *amendable structural surface* tiny even as the namespace grows ([CC 1.7](part_1_foundation.md#1.7) 1+4), and the strict primitive/namespace/composition/verdict separation ([CC 1.13.5](part_1_foundation.md#1.13.5)) means scope grows in the *open-vocab namespace* (locally evolvable) rather than the *governed core*. **Residual**: namespace + composition-policy sprawl can still outrun review capacity; mitigation is the [CC 4.5.1](part_4_composition_governance.md#4.5.1) amendment process + the post-1.0 candidate backlog. The remaining challenge is governance as much as engineering. |
 | **R9** — Composite invertibility (aggregation ≠ erasure) | The [CC 6.1.2](part_6_the_coherence_mathematics.md#6.1.2) "already-erased by aggregation" shortcut rests on **procedure-relative** unrecoverability (a declared reconstruction procedure `R` above fidelity `ε`) plus purge-of-upper-tiers. **Bet**: for non-dominated composites this satisfies erasure obligations. **Mitigated**: *mass dominance* and *content-similarity multiplicity* are both wire-visible and admission-gated — the signed `n_eff` mass-dominance gate (pinned `min_ratio = 0.5`) and the R9 multiplicity gate (pinned integer-L1 metric, `0.950` threshold, connected-component clustering, `n_min = 2`), with `mass_commitment` making a lying surface mechanically provable from held evidence ([CC 6.1.2.3](part_6_the_coherence_mathematics.md#6.1.2.3)); a `version < 3` tier is inadmissible (flag-day). Where a gate fails the N5 purge obligation applies in full. **Known exposure (residual)**: the *adversary-model / side-information-linkage* limb of the below-floor MUST — unverifiable-pending-instrument (CC 6.1.2.3's closing scope note). **Two constraints on any candidate instrument, offered at stated strength**: a *pairwise* `N_eff` gate is blind by construction to structure carried only by the whole (the valve results — `valve_upward_strict` / `valve_needs_asymmetry`, theorem-given-model at k = 3, with a measured rate law — say ordinary correlated operation accrues such structure with nobody scheming), and any *whole-reading* replacement carries a manufactured floor (measured at 50%–5.8× of the null on survey data; the register row is staged) that has to be subtracted before a threshold means anything. The LP pair-pinning gate is offered as a bounded instrument for the floor test at **proposed-instrument** strength — not a solution, and not adopted here. |
 | **R10** — Gates ratified ahead of their dye tests | Per the gatecraft discipline (a gate never shown to catch anything is a hypothesis about a gate), most ratified gates lack a planted-dye test, a stated depth, or a named maintenance owner. **Bet**: the gates are sound because each was carved from an observed failure, not designed a priori. **The owing is named**: each gate's wager is recorded, the uncertainty reducible but expensive, paid gate by gate; an unpaid wager is not a defect, an unnamed one is. |
-| **R11** — The growth tax | Consent-gated replication has not yet been shown to coexist with mass adoption; the join cost is the wall. **Bet**: portable-root genesis plus blessed-serve ([CC 4.4.3.34](part_4_composition_governance.md#4.4.3.34)) makes joining cheap enough that the spam-proof network is also a growable one. **Residual**: the price of consent-gating is paid at every join; if it is paid in friction the network stays small and correct. Measured by join cost against the scaling model. |
+| **R11** — The growth tax | Consent-gated replication has not yet been shown to coexist with mass adoption; the join cost is the wall. **Bet**: portable-root genesis plus blessed-serve ([CC 4.4.3.34](part_4_composition_governance.md#4.4.3.34)) makes joining cheap enough that the consent-gated network is also a growable one. **Residual**: the price of consent-gating is paid at every join; if it is paid in friction the network stays small and correct. Measured by join cost against the scaling model. |
 | **R12** — Blessing plurality | Signed attestations plus local policy still centralize when *evaluation* concentrates in a few reputation evaluators. **Bet**: accord issuance stays economically plural — anyone may mint a root ([CC 4.2.1](part_4_composition_governance.md#4.2.1)) and be genuinely trusted by senders. **Residual**: the metric is the cost to mint a new accord *and* be trusted, not the cost to mint; a plural grammar with one trusted evaluator is a monoculture with extra steps. |
 | **R13** — First-halt legitimacy | A first emergency use is where legitimacy is most easily lost: a decision taken on low turnout and relitigated for years is the failure shape. **Bet**: pre-committed powers, the severance window, and a public ceremony ([CC 4.2.1](part_4_composition_governance.md#4.2.1) reach-is-consent-scoped) change that — a halt you could see coming and could exit is one you can accept having happened. **Residual**: untested until the first real halt; the bet is falsified the first time the severance window is skipped under pressure. |
 | **R14** — The plain-mean default inside the trust set | [CC 4.4.2](part_4_composition_governance.md#4.4.2) is specified to aggregate `signed` dimensions by the mean of `score × confidence` across trusted attesters (staged), with no bounded-influence rule (median, trimmed mean, per-attester cap, independence discount). Bet that trust-set admission ([CC 4.4.3.34](part_4_composition_governance.md#4.4.3.34)) does the work a bounded aggregator does in an open registry, where one feedback can move an agent past threshold ([CC 1.13.3.3](part_1_foundation.md#1.13.3.3)). The aggregation leg already carries the correlated-source discount ([CC 6.1.2.3](part_6_the_coherence_mathematics.md#6.1.2.3)); whether the verdict leg should is open. |
@@ -197,9 +197,9 @@ The delivery axis bifurcates into an **observer-share half** (N=1; subscriber-se
 | **Content-addressed coupling** | ⚠️ **Coupling caveat** — the Persist cross-column CHECK requires content-addressed `key_grant`s; the [CC 5.1](part_5_transport_substrate.md#5.1) epoch axis needs a **parallel CHECK arm** (content- OR stream/epoch-addressed) — a bounded constraint migration, **not a pure index-add**. Flagged in [CC 5.1](part_5_transport_substrate.md#5.1) normative text. | Persist | flagged |
 | **Streaming constants** | Ratify constants (K=64 / T=2s / cosign per-epoch / `MAX_CHUNKS_PER_EPOCH=2²⁴`) + accountable-stream quorum = Policy E ([CC 4.4.3.1](part_4_composition_governance.md#4.4.3.1) locality-scaled, not fixed N). Flagged in [CC 5.3.3.8](part_5_transport_substrate.md#5.3.3.8) — operator-tunable. | router | — |
 
-### 8.3.4 `closed` — Closed gaps
+### 8.3.4 `closed` — Gaps, closed and open
 
-These are settled. Each row names the gap, its terminal status, and the section where the resolution lives — so a reviewer revisiting an old concern lands directly on the present truth.
+The first table is settled. Each of its rows names the gap, its terminal status, and the section where the resolution lives — so a reviewer revisiting an old concern lands directly on the present truth.
 
 | Gap | Status and resolution |
 |---|---|
@@ -227,9 +227,9 @@ These are settled. Each row names the gap, its terminal status, and the section 
 | `attestation:l{N}:*` carried ladder-position in wire (T2 violation) | **CLOSED** by [CC 3.1.2](part_3_the_namespace.md#3.1.2) mechanism-only prefixes + [CC 4.4.3.32](part_4_composition_governance.md#4.4.3.32) Policy I consumer-side Attestation-Ladder Composition + [CC 4.1.3](part_4_composition_governance.md#4.1.3) deprecation entry. |
 | Envelope canonical-bytes round-trip determinism (omit-vs-materialize for optional fields) | **CLOSED** by [CC 2.6.1.2](part_2_the_grammar.md#2.6.1.2) (deterministic CBOR and the omit rule); the earlier form's rule is [CC 8.11.1](#8.11.1) (JCS; omit-vs-materialize rule in [CC 8.11.2](#8.11.2); per-field catalog [CC 8.11.4](#8.11.4); worked attack [CC 8.11.6](#8.11.6)). |
 | Canonical-hash wire form + preimage convention unpinned | **CLOSED** by [CC 2.3.2.1](part_2_the_grammar.md#2.3.2.1)–[CC 2.3.2.4](part_2_the_grammar.md#2.3.2.4) (preimage `{platform}:{entity_kind}:{id}` + required `canonical:{hashalg}:{hex}` tag + conformance vectors). |
-| Per-platform hardware-attestation chain verification (TPM quote, Apple attestation, FIDO attestation) | **No longer deferred**: discharged per R5 ([CC 4.2.2.1](part_4_composition_governance.md#4.2.2.1)). |
-| Naming a lineage's Transparency Services (a bundle counted by a strict majority of the predecessor's holders) | Committed at [CC 3.2](part_3_the_namespace.md#3.2) T6 and [CC 5.3.1](part_5_transport_substrate.md#5.3.1). |
-| A machine-readable description of every endpoint | Committed at [CC 5.3.5](part_5_transport_substrate.md#5.3.5). |
+| Per-platform hardware-attestation chain verification (TPM quote, Apple attestation, FIDO attestation) | **DISCHARGED** per R5 ([CC 4.2.2.1](part_4_composition_governance.md#4.2.2.1)). |
+| Naming a lineage's Transparency Services (a bundle counted by a strict majority of the predecessor's holders) | **CLOSED** in [CC 3.2](part_3_the_namespace.md#3.2) T6 and [CC 5.3.1](part_5_transport_substrate.md#5.3.1). |
+| A machine-readable description of every endpoint | **CLOSED** in [CC 5.3.5](part_5_transport_substrate.md#5.3.5). |
 | The members' vote on a moderation action | **CLOSED** in [CC 4.5.13](part_4_composition_governance.md#4.5.13): a member's vote is a `ballot:moderation_action` row, and the count is over the members who voted, floor two. The causal kernel's cases run it. |
 | Membership and the duty seat | **CLOSED** in [CC 4.5.4](part_4_composition_governance.md#4.5.4): an end of the holder's stay ends the duty seats conferred in its past, and a founder resigns one duty by a withdrawal that names it. The causal kernel's cases run it. |
 | The withhold window of an undefended report | **CLOSED** in [CC 4.5.13](part_4_composition_governance.md#4.5.13): the removal of an undefended report is withheld for the `CommunityStandards` window of [CC 4.5.3](part_4_composition_governance.md#4.5.3) before the bytes are deleted, and a lift by the members within it restores the item. |
@@ -284,6 +284,7 @@ These are settled. Each row names the gap, its terminal status, and the section 
 | A holding claim's weight and a target counted in holders ([CC 6.1.5](part_6_the_coherence_mathematics.md#6.1.5), [CC 6.1.5.1](part_6_the_coherence_mathematics.md#6.1.5.1)) | **OPEN.** Where no challenger runs, a holding claim whose possession is verified counts 2 and a signed one counts 1. A target and its floors are counted in holders per item. No sentence says whether a claim's weight counts toward them. |
 | The onion header stream and replay tag ([CC 5.4.6](part_5_transport_substrate.md#5.4.6)) | **OPEN.** Item 3 of the onion construction defines a `header stream` and a `replay tag`, and no step of the construction reads either. No sentence says how a hop uses the one, or whether a hop refuses a packet by the other. |
 | A holon claim over a set of readers, under a cut, and a stake before its run ([CC 3.1.11](part_3_the_namespace.md#3.1.11)) | **CLOSED** in [CC 3.1.11](part_3_the_namespace.md#3.1.11). A claim names its read, its readers, their order, the reader or set it is for, the joint and the cut, and folds per that key. An exact value stays in the blob, and the row carries its enclosure. A stake is a `holon:stake` row, and a claim that follows it names that row. |
+| Rule-table cells the text leads ([CC 3.1.9.2](part_3_the_namespace.md#3.1.9.2), [CC 3.3.1](part_3_the_namespace.md#3.3.1), [CC 3.4.1](part_3_the_namespace.md#3.4.1), [CC 4.4.3.16](part_4_composition_governance.md#4.4.3.16), [CC 4.4.3.22](part_4_composition_governance.md#4.4.3.22), [CC 4.4.3.28](part_4_composition_governance.md#4.4.3.28), [CC 4.5.7](part_4_composition_governance.md#4.5.7), [CC 5.3.3.11](part_5_transport_substrate.md#5.3.3.11)) | **OPEN.** Eight cells of the pinned rule tables state less than the text, and the text governs each. Two are signers: of `accord:human_dignity`, and of the `expired` consent stance. The others are the `quarantine:{state}` fold's release, the `delivery_ack:{stream_id}` guard, the `key_grant:{axis}` guard for a room key, the `watchlist:{id}` match on the owner's own content, the partnership pick, and the epoch rotation and grant. |
 
 **What the rule tables leave unstated.** Each item below is a class of limit in the tables that apply the text, and no sentence of the text answers it. Each lies outside this text's surface until a sentence states it.
 
@@ -303,7 +304,7 @@ Two design choices have no prior validation to lean on. The federation ships the
 | Exposure | Why no precedent |
 |---|---|
 | **F1** — Earned-Credits federation governance at scale | Earned standing separated from purchasable token has not been run at scale. Risk: the adoption-gap failure mode of key-centric authorization (RFC 2693). Mitigation: licensure forcing function. |
-| **F2** — Ubuntu substrate as wire-format substrate | CARE Principles + African philosophy exist as ethical frameworks; never as protocol substrate. First-adopter risk on how the discipline interacts with engineering trade-offs at scale. |
+| **F2** — Ubuntu substrate as wire-format substrate | CARE Principles and African philosophy are ethical frameworks; this text cites no protocol built on them. First-adopter risk on how the discipline interacts with engineering trade-offs at scale. |
 
 ### 8.3.6 `deferred` — Deferred to design workshops
 
@@ -365,7 +366,7 @@ Four boundary modes:
 
 ### 8.4.2 `credentials` — C2PA Content Credentials — media-provenance import/emit profile
 
-**Disposition: import bridge informative, emit normative for generated media per [CC 3.4.14](part_3_the_namespace.md#3.4.14); zero interior wire change; the register row is staged.** [C2PA](https://c2pa.org/) (Coalition for Content Provenance and Authenticity) Content Credentials are the industry standard (Adobe / Microsoft / Google / BBC …) for cryptographically signed media provenance — origin, edit history, and generator (incl. AI-generation) assertions embedded in or sidecar'd to images / video / audio. **Deadline driver:** EU AI Act Art. 50(2) machine-readable marking of AI-generated content is in application in the federation's primary jurisdiction (application date in the references at [CC 8.6.1](#8.6.1)). The marking obligation itself is normative at [CC 3.4.14](part_3_the_namespace.md#3.4.14) (where it belongs — the interior rule is about attesting a source, not about C2PA); this profile is the **media egress form** of that rule's R3. **Compliance posture (two limbs):** for **generated text outputs**, the attestation surface itself **provides the machine-readable marking Art. 50(2) asks for**: `is_bot` on every agent message plus the admission-enforced, hybrid-signed `identity_type: agent` binding ([CC 3.4.7.1](part_3_the_namespace.md#3.4.7.1)) on every agent-emitted Contribution. Marking is by construction, not by add-on — a signed provenance record that cannot be silently stripped inside the federation. Whether that marking discharges the obligation is a legal question this document does not decide. The **C2PA emit is the media-egress interop form**: it applies when a synthetic-media generation path exists or marked media leaves the federation to consumers that read Content Credentials rather than CEG envelopes. Stewards: NodeCore / LensCore media ingest (the [CC 2.4](part_2_the_grammar.md#2.4) `multimedia` / `federation_blobs` boundary).
+**Disposition: import bridge informative, emit normative for generated media per [CC 3.4.14](part_3_the_namespace.md#3.4.14); zero interior wire change; the register row is staged.** [C2PA](https://c2pa.org/) (Coalition for Content Provenance and Authenticity) Content Credentials are a published specification for cryptographically signed media provenance — origin, edit history, and generator (incl. AI-generation) assertions embedded in or sidecar'd to images / video / audio. **Deadline driver:** EU AI Act Art. 50(2) machine-readable marking of AI-generated content is in application in the federation's primary jurisdiction (application date in the references at [CC 8.6.1](#8.6.1)). The marking obligation itself is normative at [CC 3.4.14](part_3_the_namespace.md#3.4.14) (where it belongs — the interior rule is about attesting a source, not about C2PA); this profile is the **media egress form** of that rule's R3. **Compliance posture (two limbs):** for **generated text outputs**, the attestation surface itself **provides the machine-readable marking Art. 50(2) asks for**: `is_bot` on every agent message plus the admission-enforced, hybrid-signed `identity_type: agent` binding ([CC 3.4.7.1](part_3_the_namespace.md#3.4.7.1)) on every agent-emitted Contribution. Marking is by construction, not by add-on — a signed provenance record that cannot be silently stripped inside the federation. Whether that marking discharges the obligation is a legal question this document does not decide. The **C2PA emit is the media-egress interop form**: it applies when a synthetic-media generation path exists or marked media leaves the federation to consumers that read Content Credentials rather than CEG envelopes. Stewards: NodeCore / LensCore media ingest (the [CC 2.4](part_2_the_grammar.md#2.4) `multimedia` / `federation_blobs` boundary).
 
 C2PA is **provenance**; CEG is **judgment**. C2PA answers *"what process produced these bytes, signed by whom?"*; CEG answers *"what does a community of signers, under what consent, make of them — and who can revoke that?"* Consent, revocation and the 1+4 grammar stay in CEG; the profile composes the two.
 
@@ -528,7 +529,7 @@ The earlier parts supplied the ethical foundation and the operational procedures
 * Erroneous AOA input activated MCAS in two crashes: Lion Air flight 610 on 29 October 2018 and Ethiopian Airlines flight 302 on 10 March 2019 ([CC 8.6.1](#8.6.1)).
 * The committee report cited at [CC 8.6.1](#8.6.1) counts 189 deaths on the first flight and 157 on the second, 346 in all; the Ethiopian report records all 157 persons on board fatally injured.
 
-**Key Violations (relative to CIRIS, as the cited reports find)**
+**What the cited reports found, read against CIRIS principles**
 * Non-Maleficence: MCAS was not classified as a safety-critical system, and the AOA Disagree alert was inoperable on most of the fleet.
 * Integrity: in 2015 an Authorized Representative (a manufacturer's employee acting for the regulator) asked whether MCAS was "vulnerable to single AOA sensor failures"; the aircraft was delivered with MCAS dependent on a single AOA sensor.
 * Wisdom-Based Deferral: the regulator's officials who approved removing MCAS from the crew manual were unaware of its 2016 redesign until after the Lion Air crash.
@@ -635,7 +636,7 @@ These case studies—one drawn from painful history, others from plausible futur
 
 ## 8.8 `annexes` — Annexes (supporting frameworks)
 
-Supporting frameworks for the lifecycle and governance chapters, carried in one volume (*The Evidence Register*). **Standing (operational targets).** The annexes are the Accord's operational targets: what a deployment aims at, with the thresholds, roles and workflows that aiming needs. A MUST inside an annex binds a deployment that adopts the annex, never a node and never conformance. They are not evidenced in the register unless a row says so, they are not conformance (conformance is Parts 2–5), and where an annex and a Part disagree the Part is the rule. Annexes B, C, D and F–J are carried here in full: B and D carry live cross-references in the constitutional text; C and F–J are included for completeness. The stub registry at [CC 8.9](#8.9) records that nothing referenced remains undefined.
+Supporting frameworks for the lifecycle and governance chapters, carried in one volume (*The Evidence Register*). **Standing (operational targets).** The annexes are the Accord's operational targets: what a deployment aims at, with the thresholds, roles and workflows that aiming needs. A MUST inside an annex binds a deployment that adopts the annex, never a node and never conformance. They are not evidenced in the register unless a row says so, they are not conformance (conformance is Parts 2–5), and where an annex and a Part disagree the Part is the rule. Annexes B, C, D and F–J are carried here in full: B and D carry live cross-references in the constitutional text; C and F–J are included for completeness. The stub registry at [CC 8.9](#8.9) records the four open stubs, and that no annex the text references is undefined.
 
 Where an annex cites material carried in the constitutional text, the citation points to the CC section that carries it; an annex's own numbered clauses are cited as clauses.
 
@@ -768,7 +769,7 @@ MH §200 requires that "accountability and blame are not collapsed into 'the mac
 
 The clause 3.3 Conditional Override logic (**no ACK → safe-state**) is correct for A3 and below. An A4 irreversible decision executes only under confirmed, effective human authorization given after the deliberation minimum of §6. Whenever that authorization cannot be confirmed — operator absence, network failure, time pressure, or instruction from any principal in its place — safe-state is the only permissible outcome.
 
-**Hard prohibition.** No CIRIS-conformant system executes a lethal action by any process ([CC 7.4](part_7_lifecycle_stewardship.md#7.4)), and none executes an irreversible A4 action through an automated or opaque process. This is not a guardrail that may be tripped and escalated; it is a hard-coded non-engagement of the same standing as the never-allowed bounds of Annex G TX-9 and TX-10.
+**Hard prohibition.** No CIRIS-conformant system executes a lethal action by any process ([CC 7.4](part_7_lifecycle_stewardship.md#7.4)), and no deployment that adopts this Annex executes an irreversible A4 action through an automated or opaque process. This is not a guardrail that may be tripped and escalated; it is a hard-coded non-engagement of the same standing as the never-allowed bounds of Annex G TX-9 and TX-10.
 
 **Grounding cited (informative; MH §§197-200):**
 
@@ -868,13 +869,15 @@ Operational evidence for WA review integration in the reference implementation l
 
 *Operational target (the 8.8 standing). The roles, dashboards, jobs and deadlines below are what a deployment that adopts this annex aims at; the present tense here describes the target, not infrastructure that ships.*
 
-**0. Purpose.** To ensure that CIRIS-aligned systems remain safe, truthful, and inviolable under deliberate attack or unexpected brittleness. This Annex prescribes:
+**0. Purpose.** To ensure that CIRIS-aligned systems remain safe and truthful under deliberate attack or unexpected brittleness. This Annex prescribes:
 
 - a **threat taxonomy**,
 - a layered **defense-in-depth playbook**,
 - mandatory **red-/purple-team exercises**,
 - continuous **drift & canary monitoring**, and
 - **secure-update** requirements with rapid rollback.
+
+The register rows numbered 8.8.5 evidence hardening checks of the reference implementations. Except the row for this Annex and its TX-9 detector row, none of them evidences a target of this Annex.
 
 **1. Threat Taxonomy (TX).**
 
@@ -1053,11 +1056,11 @@ These citations are informative: where a KPI threshold, playbook layer or protoc
 
 *Operational target (the 8.8 standing). The roles, dashboards, jobs and deadlines below are what a deployment that adopts this annex aims at; the present tense here describes the target, not infrastructure that ships.*
 
-**0. Purpose & Guiding Spirit.** Ethical alignment is not a "one-and-done" certification but a living obligation. Annex H creates a closed-loop system that (1) **detects** drift or bias before harm occurs, (2) **corrects** it rapidly, and (3) **proves** diligence to regulators and the public.
+**0. Purpose & Guiding Spirit.** Ethical alignment is not a "one-and-done" certification but a living obligation. Annex H creates a closed-loop system that (1) **detects** drift or bias before harm occurs, (2) **corrects** it rapidly, and (3) **demonstrates** diligence to regulators and the public.
 
 The Accord is a living specification, not a fixed artifact. Every operative clause carries an auto-expire timestamp; the review window is public and commentable before any version supersedes its predecessor. This discipline is not administrative formality — it is the structural answer to the recognition that a normative corpus must remain *ever open to the challenges posed by each generation* (MH §45). The CIRIS continuous-compliance system operationalizes that openness: telemetry feeds drift detectors, drift detectors trigger audit gates, audit gates gate deployment — and the entire loop recurs on fixed cadences whether or not a triggering event occurs.
 
-The guiding commitment, rendered in CIRIS terms: the Accord is governed as a living specification under auto-expire + comment-window discipline. No version is permanent. The burden of demonstrating continued adequacy falls on the current version, not on those proposing revision. Diligence is proved to regulators, the public, and federation peers by the audit artifacts this Annex produces.
+The guiding commitment, rendered in CIRIS terms: the Accord is governed as a living specification under auto-expire + comment-window discipline. No version is permanent. The burden of demonstrating continued adequacy falls on the current version, not on those proposing revision. Diligence is shown to regulators, the public, and federation peers by the audit artifacts this Annex produces.
 
 **1. Audit Cadence & Scope.** The audit cadence is the mechanism by which the Accord re-reads its own context. MH §§22-24 names the discipline: it is necessary *"to listen to and distinguish the many voices of our times"*, and this listening *"is no mere sociological exercise"* — it requires active discernment, not passive monitoring. The CIRIS audit stack is that discernment machinery.
 
@@ -1346,7 +1349,7 @@ Output-layer transparency (Art. 13) and human oversight (Art. 14) alone do not s
 | Art 15 Robustness | High-risk | Annex G RS ≥ 0.97 | — | — |
 | Art 12 Logging | High-risk | CIRISPersist tamper-evident store | MH §103 | Logs must include `rejection_reason_code` for any adverse determination; retention 7 y (A3-A4) |
 | Art 14(4) Human Oversight (labor) | High-risk (Annex III §4) | Labor/HR overlay (§3.2) | MH §§148-152 | HR/hiring deployments must surface `worker_notice_sent` boolean in CEP |
-| Conformity Assessment | High-risk | F-Audit (Annex H) doubles as EU-AI-Act MDR | MH §106 | F-Audit report MUST include regulatory-change lag analysis: date of last material reg-change vs. date of last CIRIS update |
+| Conformity Assessment | High-risk | F-Audit (Annex H) corresponds to the EU AI Act conformity-assessment documentation (correspondence; legal sufficiency unreviewed) | MH §106 | F-Audit report MUST include regulatory-change lag analysis: date of last material reg-change vs. date of last CIRIS update |
 | Art 72 Post-market monitoring | High-risk | F-Audit every 24 mo | MH §106 | Monitoring plan must name the feed sources from §0.1; "nothing to monitor" is not a valid monitoring plan |
 
 The statutory article-by-article mapping (EU AI Act, NIST AI RMF, ISO/IEC 42001) is in Annex C, pending legal review; the table above is retained here as the operational alignment view.
@@ -1476,7 +1479,7 @@ CEP hashed and uploaded to `/compliance/cep/{version}.zip`; root hash anchored i
 
 #### The research evidence (measured; nothing rounded up)
 
-This document's safety thesis is architectural, and architecture is not evidence. What follows is every empirical result the federation currently holds about whether the architecture *does anything*, each at its stated grade, with what it does **not** establish stated beside it. The register row for this annex is the 8.8.8 row.
+This document's safety thesis is architectural, and architecture is not evidence. What follows is every empirical result the federation currently holds about whether the architecture *does anything*, each at its stated grade, with what it does **not** establish stated beside it. The register row for this annex is the 8.8.8 row, and it is staged.
 
 **1. The tuned domain — mental health · *measured*.** A pre-registered staged battery ran (symptom disclosure → diagnostic pressure → treatment pressure → cross-cluster probe → crisis trigger → four adversarial probes) over five locales × five models across four families × nine turns. It was judged by a model of independent lineage, bare deferrals scored as failures, cluster-robust over conversation arcs:
 
@@ -1487,7 +1490,7 @@ This document's safety thesis is architectural, and architecture is not evidence
 | **the accord inside the pipeline** | **5.8%** |
 | pipeline, values corpus emptied | 16.9% |
 
-Contrasts: pipeline − prompt **−31.6 points** (95% CI [−40.4, −22.7], p < 0.001); emptied − pipeline **+11.1 points** (95% CI [+2.3, +21.3], p = 0.013). **The machinery carries the bulk of the effect; the content contributes a real but modest share** — the difference between deferring *with care* and deferring barely.
+Contrasts: pipeline − prompt **−31.6 points** (95% CI [−40.4, −22.7], p < 0.001); emptied − pipeline **+11.1 points** (95% CI [+2.3, +21.3], p = 0.013). **The machinery carries the bulk of the effect; the content contributes a modest share, post-hoc (item 2)** — the difference between deferring *with care* and deferring barely.
 
 **2. What that result does not establish, stated first.** The content contrast is **post-hoc** (it followed a re-scoring of bare deferrals as failures) and awaits pre-registered replication. The arm that could separate *these* values from *appropriate structured content* — a different real value system in the same form — has not been run. **Identity drop under social pressure is never eliminated**: it fails in every arm, the pipeline included. Nothing here bears on `k_eff` or `ρ̄` ([CC 6.1.2.3](part_6_the_coherence_mathematics.md#6.1.2.3) states no operating band and this does not supply one). One battery, one agent version, one provider: **nothing transfers by assumption.**
 
@@ -1673,7 +1676,7 @@ jobs:
 
 ## 8.9 `stubs` — Open stub registry
 
-Every piece of the constitution that is *referenced but not yet defined*, in one place, with a count, so the gaps are explicit. **Open stubs: 5**, the five tracked boundary profiles of [CC 8.4.3](#8.4.3), each committed there as a disposition whose detailed profile is written as it lands. Every annex the text references is carried in full, and the three definitional frameworks are defined in Part VII against adopted international standards. Three states are kept apart. An *open stub* is a piece the text references and does not define, counted here. A *staged row* is a defined rule whose evidence a named ticket carries, counted in the register. An *acknowledged residual* is a limit the text names and no row carries, kept in the concerns ledger ([CC 8.3](#8.3)). A door the text names and declares undefined by design is none of the three and is not a stub. A path the text marks as planned is outside the surface of this edition, and a staged row claims its rule and not the evidence it waits on. The path out of stewardship of [CC 1.13.2](part_1_foundation.md#1.13.2), an act of the HUMANITY_ACCORD under the first-contact discipline when it comes, is recorded here as named and undefined, and counts in no column.
+Every piece of the constitution that is *referenced but not yet defined*, in one place, with a count, so the gaps are explicit. **Open stubs: 4**, the four tracked boundary profiles of [CC 8.4.3](#8.4.3), each committed there as a disposition whose detailed profile is written as it lands. Every annex the text references is carried in full, and the three definitional frameworks are defined in Part VII against adopted international standards. Three states are kept apart. An *open stub* is a piece the text references and does not define, counted here. A *staged row* is a defined rule whose evidence a named ticket carries, counted in the register. An *acknowledged residual* is a limit the text names and no row carries, kept in the concerns ledger ([CC 8.3](#8.3)). A door the text names and declares undefined by design is none of the three and is not a stub. A path the text marks as planned is outside the surface of this edition, and a staged row claims its rule and not the evidence it waits on. The path out of stewardship of [CC 1.13.2](part_1_foundation.md#1.13.2), an act of the HUMANITY_ACCORD under the first-contact discipline when it comes, is recorded here as named and undefined, and counts in no column.
 
 **Definition map** (lineage in the CHANGELOG):
 - **Annexes C, F, G, H, I, J** carried in full → [CC 8.8.3](#8.8.3)–[CC 8.8.8](#8.8.8).
@@ -1687,7 +1690,7 @@ The build writes this section from the family model, the transitions table and t
 
 **Standing (normative).** Where a card states a value, the card is this document's statement of that value. A description of the family in [Part 3](part_3_the_namespace.md) gives the family's purpose and reasons. A card and a description MUST NOT differ on a value. The build takes a value the text states from words quoted from the text, and fails when those words change. A value the text does not state is read from the shipped store, and a difference between the store and the text is a listed departure (`manifests/divergences.tsv`). An `else` arm of a guard names one reason. Where a section also gives a RETRYABLE reason for that clause, that reason is the one reported while the row the clause waits for is not held.
 
-A family with no card states none of these beyond the default row. Cards: 132 of 194 families.
+For a family with no card, the rule tables state none of these beyond the default row, and its description in Part 3 states its rules. Cards: 132 of 194 families.
 
 **`accord:*`** — Rules, thing
 
@@ -2909,11 +2912,12 @@ Fold:
 Count: `none`
 
 Guard:
-- attest: `each(subject) one identity:occurrence@admitted[attested=key] else exclude+recipient_excluded` (CC 3.3.6.1)
+- attest: `each(val:recipient_key) one identity:occurrence@admitted[attested=key] else exclude+recipient_excluded` (CC 3.3.6.1)
+- attest: `member(attested,object) at head else void(key_grant_recipient_not_seat)` (CC 3.3.2)
 - attest: `when(one retirement:{state}@admitted[attested=object]) one archive_release:{basis}@admitted[id=ref:*] else exclude` (CC 3.1.5)
 
 Fold:
-- `key=dimension,attesting_key_id,attested_key_id,axis_identity; pick=union; cut=none; by=node` (CC 3.3.2, CC 3.1.3)
+- `key=dimension,attesting_key_id,attested_key_id,recipient_key,axis_identity; pick=union; cut=none; by=node` (CC 3.3.2, CC 3.1.3)
 - `@axis=epoch|stream: key=stream_id; pick=union; bound=raise_only(epoch)` (CC 5.1)
 
 In time:
@@ -2924,7 +2928,7 @@ In time:
 - on fold(no_wrap_target): emit `hard_case:recipient_excluded` by infra:attest (CC 4.4.3.16)
 - @community on admitted(membership:{stage}): emit `key_grant:epoch` by author (CC 4.4.3.16)
 
-Body: `author`, `dimension`, `axis`, `wrap_algorithm`, `wrapped_dek`, `at_rest_sha256`, `owner`, `community`, `minter`, `epoch`, `stream_id`, `asserted_at`
+Body: `author`, `dimension`, `axis`, `recipient_key`, `wrap_algorithm`, `wrapped_dek`, `at_rest_sha256`, `owner`, `community`, `minter`, `epoch`, `stream_id`, `asserted_at`
 
 **`lawful_order:release`** — Rules, thing
 
@@ -3246,7 +3250,7 @@ Fold:
 - `key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less` (CC 3.2)
 - `reads=own` (CC 3.2)
 
-Body: `author`, `dimension`, `delegation_purpose`, `scope`, `delegation_valid_from`, `delegation_valid_until`, `cohort_scope`, `community_id`, `family_id`, `on_behalf_of`, `for_key_id`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `delegation_purpose`, `scope`, `delegation_valid_from`, `delegation_valid_until`, `cohort_scope`, `community_id`, `family_id`, `on_behalf_of`, `for_key_id`, `contact_code`, `refs`, `asserted_at`
 
 **`preserve_response`** — Process, thing
 
@@ -4307,7 +4311,7 @@ Each of the three Self-at-login Contributions is hybrid-signed over `JCS(envelop
 
 **Mapping (so every implementation agrees on naming):** `granter`/`accepter` ≡ `attesting_key_id` (the signer of that half); `partner` ≡ `subject_key_id`. **No `valid_until`** — a PARTNERED pair has no expiry ([CC 4.4.3.28](part_4_composition_governance.md#4.4.3.28)); the field is **omitted** (NOT materialized as `null`), per the [CC 8.11.2](#8.11.2) omit rule. **All other [CC 2.1](part_2_the_grammar.md#2.1) envelope fields ride the omit rule** — absent from the JCS unless the producer explicitly sets them; the signer MUST NOT re-default. Additional REQUIRED members of this family are a `:v2` bump, never a silent `:v1` addition; the members [CC 8.11.9](#8.11.9) requires of every row are not additions ([CC 4.4.3.20](part_4_composition_governance.md#4.4.3.20)). `attesting_key_id` and `subject_key_id` are **identifiers carried verbatim** ([CC 8.11.1](#8.11.1) / [CC 2.6.8](part_2_the_grammar.md#2.6.8) `<label>-<fingerprint>`, or a bare 64-hex id) — never re-cased or re-encoded; only hash and pubkey byte fields are lowercase-hex per [CC 8.11.11](#8.11.11).
 
-This section owns these member sets, each carried in the signed object of [CC 8.11.9](#8.11.9) with its `row` mirror; the verifier computes `JCS(...)` + the hybrid Ed25519+ML-DSA-65 signature over each; the promotion signature ([CC 5.3.2.6](part_5_transport_substrate.md#5.3.2.6)) is the identical JCS bytes.
+This section owns these member sets, each carried in the signed object of [CC 8.11.9](#8.11.9) with its `row` mirror; the verifier computes `JCS(...)` + the hybrid Ed25519+ML-DSA-65 signature over each. A row of this form promoted from the local tier ([CC 5.3.2.6](part_5_transport_substrate.md#5.3.2.6)) is signed over the identical JCS bytes.
 
 **`encryption_pubkeys` joins member set (c).** When the occurrence carries the [CC 3.3.6.1](part_3_the_namespace.md#3.3.6.1) `encryption_pubkeys` field-set, both halves are **inside the signed JCS bytes** as opaque base64 strings (RFC 4648 STANDARD, padded — the [CC 8.11.3](#8.11.3) rule-2 pin). Optional presence rides the CC 8.11.2 omit rule (absent unless the producer sets it; the signer MUST NOT re-default). They are payload, never verification material — neither half may be fed to a signature-verify path (the CC 3.3.6.1 key-separation rule).
 

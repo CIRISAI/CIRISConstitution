@@ -83,6 +83,7 @@ proposal_id	value	identifier; read by equality only
 quorum_weight	value	a count of cosigners
 read	value	identifier; read by equality only
 reader	value	identifier; read by equality only
+recipient_key	key	a key id (the digest of a key: ordering by it is ordering by a digest)
 recovery_commitments	set	commitments to recovery keys
 references_attestation_id	digest	the digest of the row referenced
 relay_countersignature	digest	signature bytes

@@ -123,6 +123,8 @@ jobs:
         run: python3 tools/check_compliance_wire_forms.py
       - name: The screen standard agrees with the view, the choice item, the transitions and the kernel it is built on (CSD/5; CC 4.5.13)
         run: python3 tools/check_ui_primitives.py
+      - name: Every card under csd/cards/ cites a state, signer, policy and confirm that the model has, and the check goes red on a planted break
+        run: python3 tools/check_csd_cards.py && python3 tools/check_csd_cards.py --self-test
       - name: Every place shipped behaviour differs from the text is a test expectation the kernel computes
         run: python3 tools/build_divergences.py --check && python3 tools/check_divergences.py
       - name: The screen standard's closure over the typed tables does not fall

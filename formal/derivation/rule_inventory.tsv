@@ -155,8 +155,8 @@ p1	438	1.15.6	foundation	amendment	none		MUST	restates	1.14.5	Any change to core
 p2	15	2.1	kernel	row_shape	body	*	is	states		attesting_key_id is the attester's registered federation key id; every row carries it	table
 p2	16	2.1	kernel	row_shape	body	*	is	states		attested_key_id is the subject's registered federation key id; every row carries it	table
 p2	17	2.1	kernel	row_shape	body	*	MUST	states	3.1	dimension is required; substrate treats it as text; consumers parse it against the 3.1 namespace map	table
-p2	18	2.1	kernel	row_shape	body	*	MUST	states	3.1	score is required save on an indeterminate result, which has none; a scalar in [-1,+1]; sign is polarity, magnitude strength; the per-dimension table fixes each dimension's allowed polarity	table
-p2	19	2.1	kernel	row_shape	body	*	MUST	states		confidence is required save on an indeterminate result, which has none; in [0,1]: the attester's own confidence in the score	table
+p2	18	2.1	kernel	row_shape	body	*	MUST	states	3.1	score is present where the family carries one, and an indeterminate result has none; a scalar in [-1,+1]; sign is polarity, magnitude strength; the per-dimension table fixes each dimension's allowed polarity	table
+p2	19	2.1	kernel	row_shape	body	*	MUST	states		confidence is present where the family carries one, and an indeterminate result has none; in [0,1]: the attester's own confidence in the score	table
 p2	20	2.1	kernel	row_shape	body	*	is	states		context is optional free text; the substrate never parses it	table
 p2	21	2.1	family	row_shape	body	*	is	restates	3.1	evidence_refs is optional in general; some dimensions in 3.1 require it non-empty	table
 p2	22	2.1	kernel	expiry	freshness	*	is	states	2.6.2	valid_until, if set, makes consumer policy treat the attestation as stale after that instant, independent of the row's expires_at	table
@@ -164,7 +164,7 @@ p2	23	2.1	kernel	row_shape	body	*	is	states	2.5	epistemic_mode is optional; abse
 p2	23	2.1	kernel	trust_fold	none	*	MAY	states		consumers MAY weight an attestation by its epistemic_mode (direct witness above hearsay)	table
 p2	24	2.1	kernel	row_shape	body	*	is	states		witness_relation is optional, one of self, external, derived; absent reads as external	table
 p2	24	2.1	kernel	trust_fold	none	*	is	states		consumers weight an attestation by witness_relation so self-attestation cannot game a verdict	table
-p2	25	2.1	kernel	row_shape	body	*	is	states		oversight_mode is optional, HITL, HOTL or HOOTL; absent means null and consumer policy applies a per-cell default	table
+p2	25	2.1	kernel	row_shape	body	*	is	states		oversight_mode is optional, HITL, HOTL or HOOTL; absent means no mode and consumer policy applies a per-cell default	table
 p2	25	2.1	family	delegation	lifecycle	agency	is	states	4.4.3.19,2.4.1,4.5.9.3,4.5.5	an agent's oversight-mode shift is the steward issuing a superseding delegates_to with the new agency scope set; supersedes keeps the prior grant as history	table
 p2	25	2.1	kernel	delegation	none	*	MAY	states		a consumer MAY treat an oversight_mode inconsistent with the agent's live grant as a self-claim exceeding its delegation	table
 p2	25	2.1	kernel	other:namespace-gate	none	accountability	MUST_NOT	states	3.1.7	there is no accountability:* family; an accountability:* dimension does not admit under 3.1.7 R2	table
@@ -173,7 +173,7 @@ p2	27	2.1	kernel	row_shape	body	*	is	states		occurrence_count is optional, an in
 p2	28	2.1	kernel	row_shape	body	*	is	states		occurrence_role is optional, primary, shared or replica; absent reads as primary	table
 p2	28	2.1	kernel	row_shape	body		SHOULD	states		substrate self-report attestations SHOULD carry occurrence_id, occurrence_count and occurrence_role so reviewers can reconstruct which occurrence agreed	table
 p2	29	2.1	kernel	row_shape	body	*	is	states	2.5,3.1.1	stake is optional; absent reads as reputational; it composes with the attester's stake-backed-by attestations	table
-p2	30	2.1	kernel	placement	placement	*	MUST	states	2.5	cohort_scope is required, one of the closed set self, family, community, affiliations, species, biosphere, federation	table
+p2	30	2.1	kernel	placement	placement	*	MUST	states	2.5	cohort_scope is required save where the family's payload table lists none, one of the closed set self, family, community, affiliations, species, biosphere, federation	table
 p2	30	2.1	kernel	subject	subject_rule	*	is	states	3.1.3.2	a row at a targeted scope (family, community, affiliations) names its producer in attested_key_id and its party in subject_key_ids; a third party in attested_key_id is refused	table
 p2	30	2.1	kernel	subject	subject_rule		is	exception	2.4.1.2	on a delegates_to row attested_key_id is the delegate; the producer rule applies to scores rows	table
 p2	30	2.1	kernel	subject	subject_rule	*	is	states	3.1.3.2,3.3.2,3.2,2.4.1.1	at a targeted scope subject_key_ids may name only keys within the row's audience: cohort members by the authorized roster fold at asserted_at, or the key the family delivers to	table
@@ -688,7 +688,7 @@ p2	639	2.6.1.10	kernel	erasure	erasure_route	*	MUST	states		A family whose erasu
 p2	639	2.6.1.10	kernel	erasure	erasure_route	*	is	states		A family whose erasure route is none or legal hold seals its members; its body.note is bounded and carries nothing a subject request could reach	planned
 p2	650	2.6.1.11	mechanism	transparency_log	none	*	is	states		Receipts are COSE receipts over the RFC 9162 tree; published roots stay valid; each Transparency Service registers a statement in its own log and issues its own receipt over that log's root; stream receipts cover batches	planned
 p2	652	2.6.1.11	mechanism	media	none	*	is	states	5.3.3.5	The per-chunk media trailer stays a raw signature over fixed big-endian fields, and its preimage never parses as a COSE structure	planned
-p2	660	2.6.1.11	mechanism	key_plane	none	*	is	states	5.4.6,5.3.3.10	One hybrid KEM, X-Wing, serves every key wrap and onion hop, under HPKE where a wrap is single-shot; the transit handshake is KEM-authenticated with X-Wing inside	planned
+p2	660	2.6.1.11	mechanism	key_plane	none	*	is	states	5.4.6,5.3.3.10	X-Wing serves every wrap to a room key and every onion hop, and a wrap to an occurrence's content-KEM keys is the v2 hybrid; HPKE where a wrap is single-shot; the transit handshake is KEM-authenticated with X-Wing inside	planned
 p2	946	2.6.1.11	kernel	wire	none	*	is	states		Every non-row signed object is a COSE_Sign1 whose typ is from one closed list, refused otherwise; the chunk trailer and the CC 6.1.3 substrate objects are the exceptions	planned
 p2	668	2.6.1.12	stewardship	amendment	none	*	is	states		Nothing of the earlier mesh comes across: no row of this form names an earlier-form object and none gives standing; a long-term-support node conforms to its line	planned
 p2	670	2.6.1.12	kernel	signature	none	*	is	states		Every key record, binding, roster, edge, consent, grant, recovery commitment and pre-signed halt is signed anew in this form	planned
@@ -855,7 +855,7 @@ p3	34	3.1.1	family	halt	none	accord	is	restates	3.4.1,4.2.1.1	accord:invoke:cons
 p3	34	3.1.1	family	reserved_prefix	signer_rule	accord	is	restates	3.4.1	accord:invoke:* and accord:lifecycle* rows are reserved per 3.4.1.	table
 p3	38	3.1.1	family	row_shape	body	accord	is	states		accord:lifecycle kind is closed to active and confirmed.	table
 p3	38	3.1.1	family	halt	none	accord	is	restates	4.2.1.1,4.2.1.3	lifecycle:active is resumption from a constitutional halt; lifecycle:confirmed is a strict majority's confirmation of a one-holder halt within its fuse.	table
-p3	40	3.1.1	family	reserved_prefix	signer_rule	accord	is	states	3.4.1	accord:* may be emitted only by identity_type accord_holder.	table
+p3	40	3.1.1	family	reserved_prefix	signer_rule	accord	is	states	3.4.1	accord:* may be emitted only by a key that holds the accord's roster slot; identity_type opens it to no key.	table
 p3	40	3.1.1	family	reserved_prefix	none	accord	is	states		accord:* is closed: the catalogued rows are its whole leaf set.	table
 p3	40	3.1.1	family	accord	none	accord	is	states		The accord reservation, with transport:canonical_rebind, is keyed by a closed roster slot, not a role on the delegation plane, so no root can confer it.	table
 p3	40	3.1.1	foundation	accord	none	accord	is	restates	1	The roster occupying the accord slot is an instance parameter under the Part 1 reading rule.	table
@@ -908,17 +908,20 @@ p8	x	8.11.16	mechanism	wire	body	provenance	is	states	8.11.11	Per-locale leaf ha
 p3	122	3.1.2.1	mechanism	wire	body	provenance	is	states		Locale ordering is lexicographic by ISO 639-1 / BCP 47 byte representation; polyglot sorts last.	
 p3	122	3.1.2.1	mechanism	wire	body	provenance	is	restates	6.1.1	Padding repeats the last leaf to the next power of two; one leaf per locale, no leaf repeats except by padding.	
 p8	x	8.11.16	mechanism	conformance	none	provenance	MUST	states		Producers MUST emit the v2 provenance canonical forms.	
-p3	128	3.1.2.1	mechanism	conformance	none		is	states		An agent ships the texts it reasons from beside a manifest naming each file by SHA-256.	
-p3	128	3.1.2.1	mechanism	signature	none		is	states		A steward vouches for the text manifest by signing a statement of it (a fixed-size digest), never the file's own bytes.	
+p3	128	3.1.2.1	mechanism	conformance	none		is	states		An agent loads three manifests (accord, template, reasoning), each naming every file it covers by SHA-256.	
+p3	128	3.1.2.1	mechanism	signature	none		is	states		A steward vouches for each manifest by signing a statement of it (a fixed-size digest), never the file's own bytes.	
 p8	x	8.11.15	mechanism	wire	body		is	states	8.11.11,5.3.2.11	The earlier-form accord manifest statement canonical bytes are sha256 of JCS over domain ciris.accord_manifest.v1, manifest_sha256, manifest_size and signer_identity.	
 p8	x	8.11.15	mechanism	signature	none		is	restates	5.3.2.8	Hybrid signature: Ed25519 over canonical_bytes; ML-DSA-65 over canonical_bytes concatenated with the Ed25519 signature (bound payload).	
 p8	x	8.11.15	mechanism	signature	none		is	states		The Ed25519 half is pure RFC 8032; a pre-hashed or context variant is another algorithm and does not verify.	
 p3	141	3.1.2.1	family	signer	signer_rule		is	states	3.1.9.1,4.2.1	The manifest statement signer is a human-held steward key of the canonical attester resolved to its hybrid key record; for the shipped root an accord holder.	
 p3	141	3.1.2.1	family	trust_fold	none		is	states		An agent pins the set of manifest-statement signers it accepts.	
 p3	141	3.1.2.1	mechanism	signature	none		is	states		signer_identity is inside the signed bytes so one holder's signature cannot be presented as another's.	
-p3	143	3.1.2.1	mechanism	conformance	none		is	states	5.3.2.11	An agent rebuilds the statement from the manifest bytes it holds, size before digest, never from a copy carried beside the signature.	
+p3	143	3.1.2.1	mechanism	conformance	none		is	states	5.3.2.11	An agent rebuilds each statement from the manifest bytes it holds, size before digest, never from a copy carried beside the signature.	
 p3	143	3.1.2.1	mechanism	conformance	none		is	states		An agent verifies the composite signature against the signer's key record before it makes any decision.	
-p3	143	3.1.2.1	mechanism	conformance	none		is	states		A missing signature, a signer outside the pinned set, a key record held only in part, or a failed verification stops the agent; it does not run on unvouched text	
+p3	143	3.1.2.1	mechanism	conformance	none		is	states		A missing manifest, a missing signature, a signer outside the pinned set, a key record held only in part, or a failed verification stops the agent; it does not run on unvouched text	
+p3	x	3.1.2.1	mechanism	conformance	none		is	states		An agent MUST verify all three manifests before it acts and MUST NOT run on one that fails.	
+p3	x	3.1.2.1	mechanism	conformance	none		is	states		A change to a covered file changes the manifest; the agent MUST NOT run it until a holder signs a statement of the changed manifest.	
+p3	x	3.1.2.1	mechanism	conformance	none		is	states		A context-policy ledger entry is canonical only where the reasoning manifest covers the file it names.	
 p3	147	3.1.3	family	signer	signer_rule	system,audit_chain,corpus_health,identity_continuity,federation_directory	is	restates	3.4.3	Substrate self-report dimensions are emittable only by the running Persist instance.	
 p3	149	3.1.3	family	reserved_prefix	signer_rule	system	is	states	3.4.3,3.1.4	system:* is one family reserved to the substrate component and registered once; the persist and edge components of a node each emit on it for that node.	
 p3	151	3.1.3	family	row_shape	body	system,audit_chain,corpus_health,identity_continuity,federation_directory	is	states	8.1	Persist canonical leaves are system:*, audit_chain:hash_continuity, corpus_health:n_eff_measurable, identity_continuity:relational_anchor, federation_directory:replication_lag; polarity signed.	
@@ -953,7 +956,7 @@ p3	171	3.1.3	family	supersede	replication	transport	is	states		A canonical_rebin
 p3	171	3.1.3	family	transport	lifecycle	transport	is	states		A seated node MUST NOT emit a unilateral rotation that retires the pinned transit pair before a re-bind has landed, and no node counts one (serve_transit_pair_rotation_before_rebind).	table
 p3	171	3.1.3	family	signer	signer_rule	transport	is	states		canonical_rebind is signed by the accord holders, a strict majority of the bundle in force, never a single holder and never the node itself.	table
 p3	172	3.1.3	family	cosign	none	cosign	is	states	3.3.4	The family cosign:{state} is retired and a row under its stem is refused namespace_family_unregistered; a counted row short of its count is held as its own voices.	
-p3	178	3.1.3	family	row_shape	body	key_grant	is	states	3.3.2	key_grant axis is closed to content, epoch, stream; attested_key_id is the recipient occurrence; the envelope carries the key's identity on that axis and the wrap (wrap_algorithm v2, wrapped_dek).	table
+p3	178	3.1.3	family	row_shape	body	key_grant	is	states	3.3.2	key_grant axis is closed to content, epoch, stream; attested_key_id is the recipient voice and recipient_key the one key of it the wrap is made to; the envelope carries the key's identity on that axis and the wrap (wrap_algorithm v2, wrapped_dek).	table
 p3	178	3.1.3	family	supersede	projection	key_grant	is	states		key_grant rows union by identity.	table
 p3	178	3.1.3	family	withdraw	lifecycle	key_grant	is	states		key_grant is never withdrawn; a withdraws naming it concludes nothing.	table
 p3	178	3.1.3	family	placement	placement	key_grant	is	states		A key_grant is placed at the content's scope.	table
@@ -1679,7 +1682,7 @@ p3	1052	3.3.2	family	admission_order	body	takedown_notice	MAY	states		An OPTIONA
 p3	1052	3.3.2	family	erasure	replication	takedown_notice,reconsideration	is	states	4.5.5	A steward_purge notice is admitted and replicated as a Contribution with an attestation_id tombstones cite and reconsideration can target; it travels inside the tombstone bundle, never content	table
 p3	1052	3.3.2	family	signature	none	takedown_notice	is	states		A receiver that has not yet folded a steward_purge notice re-verifies it against its own held root and re-derives the digest	table
 p3	1058	3.3.2	family	row_shape	body	key_grant	is	states	3.1.3	A key wrap is one scores row on key_grant:{axis}:v1 with no struct of its own; members are axis, axis identity, target alias, wrap_algorithm, wrapped_dek	
-p3	1058	3.3.2	family	signer	signer_rule	key_grant	is	states		key_grant sealer is attesting_key_id; recipient is attested_key_id	
+p3	1058	3.3.2	family	signer	signer_rule	key_grant	is	states		key_grant sealer is attesting_key_id; recipient is the voice attested_key_id names, and recipient_key the one key of it the wrap is made to	
 p3	1058	3.3.2	family	key_plane	lifecycle	key_grant	is	states		A key rotation is a new key_grant row under a new axis identity, never an edit of an old one	
 p3	1063	3.3.2	mechanism	wire	none	key_grant	is	states		wrap_algorithm v1 wire string is hpke_rfc9180_base_x25519_aes_gcm (HPKE RFC 9180 base, X25519, HKDF-SHA-256, AES-256-GCM); no DEK is wrapped with it	table
 p3	1064	3.3.2	mechanism	wire	none	key_grant	MUST	states	5.1	wrap_algorithm v2 x25519_mlkem768_aes256_gcm_hkdf_sha256 is MANDATORY for every DEK wrapped to an occurrence (a wrap to a room key carries the X-Wing string); a hyphenated spelling is a non-conformant alias	table
@@ -1688,15 +1691,15 @@ p3	1069	3.3.2	mechanism	wire	none	key_grant	MUST	states		A consumer MUST refuse 
 p3	1071	3.3.2	mechanism	wire	none	takedown_notice,key_grant	MUST	restates	5.1	Every CC 3.3.2 closed set serializes and matches its lowercase snake_case wire string exactly; the PascalCase variant never appears on the wire; no case, separator or ordering normalization	
 p3	1071	3.3.2	mechanism	wire	none	takedown_notice,key_grant	is	states		Where variant and wire string diverge the wire-string column governs; a future row's wire string is derived (PascalCase boundaries to _, lowercased) and pinned in the table, not recomputed	
 p3	1075	3.3.2	family	row_shape	body	key_grant	is	restates	3.1.3	Key wraps replicate as one scores row per recipient on key_grant:{axis}:v1, axis in {content, epoch, stream} closed; no separate row type	
-p3	1075	3.3.2	family	signer	signer_rule	key_grant	MUST	states		key_grant attesting_key_id is the sealer (owner's key on content and stream axes, minter on epoch, MUST be an active member occurrence at asserted_at); attested_key_id is the recipient	
-p3	1075	3.3.2	family	row_shape	body	key_grant	is	states		key_grant envelope members (axis, at_rest_sha256, owner_key_id, community_key_id, minter_key_id, epoch, stream_id, wrap_algorithm, wrapped_dek) are each present only on the axis that uses them	
-p3	1075	3.3.2	family	supersede	tie_break	key_grant	MUST_NOT	exception	2	Wrap identity is (dimension, attesting_key_id, attested_key_id, axis identity); the latest-wins dedup key (attester, dimension, attested) MUST NOT be applied to key_grant	
+p3	1075	3.3.2	family	signer	signer_rule	key_grant	MUST	states		key_grant attesting_key_id is the sealer (owner's key on content and stream axes, minter on epoch, MUST be an active member occurrence at asserted_at); attested_key_id is the recipient voice	
+p3	1075	3.3.2	family	row_shape	body	key_grant	is	states		key_grant envelope members (axis, recipient_key, at_rest_sha256, owner_key_id, community_key_id, minter_key_id, epoch, stream_id, wrap_algorithm, wrapped_dek) are each present only on the axis that uses them	
+p3	1075	3.3.2	family	supersede	tie_break	key_grant	MUST_NOT	exception	2	Wrap identity is (dimension, attesting_key_id, attested_key_id, recipient_key, axis identity); the latest-wins dedup key (attester, dimension, attested) MUST NOT be applied to key_grant	
 p3	1075	3.3.2	family	supersede	lifecycle	key_grant	is	states		key_grant rows with distinct axis identities coexist; a re-emitted wrap with the same identity is idempotent; a wrap once admitted is never removed by a later one	
 p3	1075	3.3.2	family	row_shape	body	key_grant	MUST_NOT	states	2.3,3.1.3.3	at_rest_sha256 is an envelope member of a key_grant and is NOT placed in evidence_refs[], so the bytes-plane fold does not read a wrap as a content binding	
 p3	1075	3.3.2	family	withdraw	lifecycle	key_grant	is	exception	4.4.3.22,5.1	A withdraws or recants naming a key_grant row concludes nothing; once shared always shared; forward secrecy is by rotation	
-p3	1075	3.3.2	family	placement	replication	key_grant	is	applies	6.1.5.3	A key_grant row sits at the content's scope and reaches the recipient's node because the row refers to it; a device merely named is delivered nothing else	
+p3	1075	3.3.2	family	placement	replication	key_grant	is	applies	6.1.5.3	A key_grant row sits at the content's scope and reaches the recipient voice's nodes because the row refers to it; a device merely named is delivered nothing else	
 p3	1075	3.3.2	family	consent_fold	none	key_grant	is	states	2.4.1.3	A key wrap is not a grant of authority; admission of the content it opens is governed by the cohort roster, issuance authority by CC 2.4.1.3	
-p3	1075	3.3.2	family	row_shape	body	key_grant	is	states	2.4	A key_grant row carries one wrap for one recipient; there is no multi-wrap set and no carrier class	
+p3	1075	3.3.2	family	row_shape	body	key_grant	is	states	2.4	A key_grant row carries one wrap for one key of one recipient voice; there is no multi-wrap set and no carrier class	
 p3	1077	3.3.2	family	key_plane	lifecycle	key_grant	is	states	5.3.2.1	Rotation after recipient compromise: new key_grant rows for remaining recipients under a new axis identity with rotation_chain naming prior rows; no row supersedes or withdraws the prior wrap	
 p3	1081	3.3.3	family	roster_fold	evidence_screen	location_proof	MAY	states	3.2	A location_proof is required for admission to cohort_subkind geographic communities and MAY be used independently as a stand-alone disclosure	
 p3	1085	3.3.3	family	row_shape	body	location_proof	MUST	states	2.6.6,2.6.6.1	location_proof carries subject_key_id, cell_id (H3, lowercase hex), cell_resolution MUST be <= 7, asserted_at, optional valid_until, optional attestation_evidence	
@@ -1882,7 +1885,7 @@ p3	1598	3.3.9	family	cosign	cosign_rule	licensure	MUST_NOT	states	3.2,8.11.3,5.3
 p3	1599	3.3.9	family	supersede	monotone_field	licensure	is	states	3.5.1	A licence carries a monotonic revision; a write with a lower revision than one held is kept and never wins the merge, so a stale active never overwrites a revocation	
 p3	1599	3.3.9	family	supersede	tie_break	licensure	is	restates	3.5.1	Licence current state resolves by stable-id grouping: supersedes to amend, withdraws to revoke, latest asserted_at, tie-break smallest attestation_id; chain completeness never required	
 p3	1601	3.3.9	kernel	audience	none	*	is	restates	1.7	The operational layer moves only as signed envelopes; no cross-region byte moves outside one	
-p3	1603	3.3.9	family	signer	signer_named_by_ref	licensure	is	states	2.4.1.3	When a licensing authority is an organisation the authority_id of licensure:{authority_id} is the thumbprint of the affiliation's community_key_id, not a legal registration number; names the key set, not who may	
+p3	1603	3.3.9	family	signer	signer_named_by_ref	licensure	is	states	2.4.1.3	When a licensing authority is an organisation the authority_id of licensure:{authority_id} is the affiliation's community_key_id without its group- prefix, not a legal registration number; names the key set, not who may	
 p3	1607	3.3.10	family	settlement	none	settlement	is	states		Value transfer is not a CEG primitive; it rides external rails keyed to the federation signing key; settlement is an optional attestation linking a federation action to its off-stack settlement	
 p3	1607	3.3.10	family	settlement	none	settlement	is	states		CEG records that a settlement happened and binds it to what it paid for; the chain settles the value; privacy first, auditability opt-in	
 p3	1611	3.3.10	family	row_shape	none	settlement	MAY	states	3.3.5	A settlement rides either a bare scores on a settlement:* dimension against the paid Contribution or the settlement subject_kind envelope	
@@ -2101,7 +2104,7 @@ p3	1975	3.4.7.3	kernel	owner_binding	none	*	is	restates	3.2	A node (infrastructu
 p3	1977	3.4.7.3	kernel	registration	none	*	MUST_NOT	states	3.4.7.1	A federation_keys key whose identity_type contains node MUST NOT also contain agent or user; a key is substrate or actor, never both	
 p3	1977	3.4.7.3	kernel	registration	none	*	is	states		Co-location of substrate_persist, steward, lenscore_detector and witness in one key remains conformant: those roles sit on the same side of the actor/substrate line	
 p3	1979	3.4.7.3	kernel	delegation	subject_rule	delegates_to,agency	MUST_NOT	states	4.4.3.19	A node is refused agency:* whenever node is in the recipient's identity_type set, not only when the recipient is node-only	
-p3	1981	3.4.7.3	kernel	delegation	subject_rule	delegates_to	MUST_NOT	states	1.7	There MUST NOT be a direct agent-to-node or node-to-agent edge; the pairing derives from the human's owner-binding (human to node, infra:* only, single-valued) and stewardship delegation (human to agent, agency:*)	
+p3	1981	3.4.7.3	kernel	delegation	subject_rule	delegates_to	MUST_NOT	states	1.7	There MUST NOT be a direct agent-to-node or node-to-agent edge; the pairing derives from the human's owner-binding of the node (human to node, infra:* only, single-valued) and owner-binding of the agent (human to agent, single-valued)	
 p3	1983	3.4.7.3	kernel	owner_binding	formula	delegates_to	MAY	states	3.2	An agent MAY act through a node iff some human h is owner_of(node) and h is in stewards_of(agent); the quantifier is existential because node ownership is single-valued	
 p3	1992	3.4.7.3	kernel	owner_binding	none	delegates_to	MUST_NOT	states	3.2,2.4.1.2	stewards_of(agent) is the granter of the one live owner-binding delegates_to carrying the owner-binding marker, nothing else; an unmarked delegates_to confers a job, not custody, and MUST NOT satisfy the clause	
 p3	1994	3.4.7.3	kernel	owner_binding	cosign_rule	delegates_to,identity_occurrence	is	states		The steward set has at most one member, the granter of the one live owner-binding; an identity_occurrence is no anchor; a second distinct owner leaves the key with no owner	
@@ -2520,7 +2523,7 @@ p4	420	4.4.3.4	family	audience	replication	custody	is	states	3.1.3.3	Community a
 p4	421	4.4.3.4	family	audience	replication	custody	is	states		Commons scopes (species, biosphere, federation): plaintext; custody:ack at federation scope forms the holder directory; anyone reads	table
 p4	422	4.4.3.4	family	audience	replication	community,custody	is	states	3.2	A public room (cohort_subkind public) at community scope is plaintext with no DEK, custody:ack at federation scope and a community:listing row; anyone reads on request; replicated to the roster's nodes	table
 p4	424	4.4.3.4	family	audience	replication	custody	is	states	3.1.3.3	Within a self or family cohort a device's custody:ack for a blob is permitted at the blob's own scope and replicated only to members, never to a non-member	
-p4	426	4.4.3.4	family	key_plane	body	community,key_grant	MUST	states	3.1.3.3,6.1.5.3,5.1	Community and affiliations content is encrypted at rest under one per-community epoch DEK wrapped to every current member occurrence at each sealed write; holding claims reach members only	
+p4	426	4.4.3.4	family	key_plane	body	community,key_grant	MUST	states	3.1.3.3,6.1.5.3,5.1	Community and affiliations content is encrypted at rest under one per-community epoch DEK wrapped once per epoch to every current member occurrence; holding claims reach members only	
 p4	426	4.4.3.4	family	key_plane	lifecycle	community,key_grant	is	states	4.4.3.5	A member admitted since the epoch DEK was minted is wrapped when the minter's roster gains them, with no content write; a wrap is never recalled; the epoch rotates before the next seal after a removal	
 p4	426	4.4.3.4	family	key_plane	body	key_grant	MUST	states	4.4.3.16,5.1	wrap_algorithm v2 (hybrid PQC) is mandatory for community DEK wraps	
 p4	426	4.4.3.4	family	key_plane	body	*	is	states		The seal covers the content body only (inline body, chunk, stream segment); attestation rows, directory, holding claims, key_grant metadata, blob provenance and transparency logs are not encrypted at rest	
@@ -2528,7 +2531,7 @@ p4	426	4.4.3.4	family	key_plane	body	community	is	exception		The only plaintext 
 p4	428	4.4.3.4	kernel	audience	replication	*	is	states	6.1.5.3	A node never holds bytes it cannot account for: it inspects plaintext Commons bytes or is a cohort member holding ciphertext its owner can open; no stranger holds opaque blobs	
 p4	430	4.4.3.4	family	key_plane	body	community	is	exception	3.2	cohort_subkind infrastructure and public opt out of the DEK cascade and are Commons-tier: plaintext, holding claims at federation scope, no DEK	
 p4	430	4.4.3.4	family	placement	placement	conformance,attestation	is	states		Node-to-canonical traces (conformance and registry_consensus emissions to a governance community) are cohort_scope federation, plaintext and world-readable	
-p4	434	4.4.3.5	family	key_plane	lifecycle	community,key_grant	is	restates	4.4.3.22	After a community member removal each minter rotates its epoch DEK before its next sealed write so the removed member receives no new content; what they already received stays	
+p4	434	4.4.3.5	family	key_plane	lifecycle	community,key_grant	is	restates	4.4.3.22	After a community member removal each minter whose epoch key reached a departed device rotates its epoch DEK before its next sealed write so the removed member receives no new content; what they already received stays	
 p4	438	4.4.3.6	family	supersede	body	community	is	states	3.2	A community membership change is a new version of the roster record admitted under the group's quorum and chained by prev_head_digest, never a single-signer supersedes Contribution	
 p4	438	4.4.3.6	family	cosign	governance	community	is	states		The substrate evaluates the current community's consensus_protocol (the five kinds of CC 3.3.4, as for a family) and any subkind-specific admission requirements	
 p4	441	4.4.3.6	family	admission_order	cosign_rule	community,hard_case	is	states		A community change short of the current consensus_protocol's voices is held as the event's own voices	
@@ -2573,7 +2576,7 @@ p4	658	4.4.3.12	family	key_plane	replication	affiliations,community	is	restates	
 p4	658	4.4.3.12	family	row_shape	body	affiliations	is	states		Everything in an affiliation's config record is declared at creation and visible to members on joining; there are no undeclared institutional powers	
 p4	660	4.4.3.12	family	moderation	governance	community	is	restates	4.5.13,4.5.4	A community carries the pro-social floors: no single vote admits or removes, a named moderator, removal on a harm report by more than one voice	
 p4	660	4.4.3.12	family	legal_hold	governance	affiliations,community	is	states		The data limbs of the affiliation record (classification, retention, legal hold, erasure, disclosure, custody, designated officials) bind an affiliation and no community, except a community issuing a legal-weight licence class	
-p4	662	4.4.3.12	family	roster_fold	subject_rule	affiliations	MAY	states		An affiliation may have one member and holds, processes and licenses under the record's limbs from creation; the limbs attach to the record, never to a head-count	
+p4	662	4.4.3.12	family	roster_fold	subject_rule	affiliations	MAY	states		An affiliation may have one member; its data limbs bind it from creation and it licenses once it can confer a license seat; the limbs attach to the record, never to a head-count	
 p4	662	4.4.3.12	family	withdraw	lifecycle	affiliations	is	states	6.1.2.3	A statement about an affiliation (review, rating, complaint) is a row about the affiliation, not a member; whether it is personal data is for the operator's counsel; the affiliation never retracts it and contests by reconsideration; readers discount correlated sources	
 p4	662	4.4.3.12	family	standing	governance	affiliations	is	states		Affiliation members hold no governance vote unless the charter grants one; the deciding seats are its officers, members seated with role officer	
 p4	664	4.4.3.12	family	cosign	cosign_rule	affiliations,membership	is	applies	3.1.3.2	Appointment to an affiliation is the body's signature under its protocol plus the appointee's own membership:acceptance	
@@ -2655,8 +2658,8 @@ p4	840	4.4.3.17	family	policy_row	governance	family	is	states		On an entrenched 
 p4	844	4.4.3.18	kernel	cosign	cosign_rule	family,community	is	states		M in quorum:M/N is an absolute signature count; N is documentary and never recomputed against the live roster	
 p4	846	4.4.3.18	kernel	cosign	cosign_rule		MAY	states		A collective wanting a quorum that grows with the roster uses weighted:{rubric}, not quorum:M/N	
 p4	848	4.4.3.18	family	cosign	cosign_rule	community	is	applies	4.4.3.6	Absolute-M applies identically to community admission under quorum:M/N	
-p4	850	4.4.3.18	kernel	cosign	cosign_rule	community,family	is	states	4.5.13	While a roster is smaller than M the gate counts every live member, the invitee's acceptance one voice; M binds once reached	
-p4	850	4.4.3.18	kernel	cosign	cosign_rule	community	is	states		A room never shrinks M by the below-M rule; a room founded alone at M>=2 is admitted and not stalled	
+p4	850	4.4.3.18	kernel	cosign	cosign_rule	community,family	is	states	4.5.13	Under the declared protocol a roster smaller than M concludes no counted act, at founding or after it shrinks	
+p4	850	4.4.3.18	kernel	cosign	cosign_rule	community	is	states		A room starts with M or more members by its founding record, which seats each listed member who signed it with no count	
 p4	850	4.4.3.18	family	roster_fold	cosign_rule	community,family	MUST	restates	3.2	Only an infrastructure community must be founded at N >= M+1 (T7)	
 p4	850	4.4.3.18	family	roster_fold	cosign_rule	community,family	is	restates	3.2	T7 founding and fold constraint: live at >= M+1 active founders, stalled and declared at <= M, M not rebased	
 p4	850	4.4.3.18	family	halt	governance	humanity_accord	is	restates	4.2.6	T7 is no leg of a root's standing: a root's liveness is its bundle's holders, a halt fires on one holder's row, and a roster change counts at a strict majority of the predecessor's live holders	
@@ -2753,7 +2756,7 @@ p4	998	4.4.3.21	family	key_plane	none	family,key_grant	is	states		Family resolut
 p4	1004	4.4.3.22	kernel	key_plane	lifecycle	key_grant	is	states	4.4.3.5,4.5.12.1	A removal is never retroactive at any scope: every key_grant the removed member holds stays and no historical content is re-encrypted	
 p4	1004	4.4.3.22	kernel	key_plane	lifecycle	key_grant	is	states		After removal the member receives nothing new	
 p4	1006	4.4.3.22	family	key_plane	lifecycle	key_grant	is	applies	4.4.3.16	At self and family scope each write seals under a fresh per-write DEK, so the substrate stops wrapping new DEKs to the removed key; nothing is rotated	
-p4	1007	4.4.3.22	family	key_plane	lifecycle	key_grant	is	applies	4.4.3.4	At community and affiliation scope each minter rotates its epoch DEK before its next sealed write after a removal; the removed member gets no grant on it	
+p4	1007	4.4.3.22	family	key_plane	lifecycle	key_grant	is	applies	4.4.3.4	At community and affiliation scope each minter whose epoch key reached a departed device rotates it before its next sealed write; the removed member gets no grant on it	
 p4	1010	4.4.3.22	kernel	key_plane	lifecycle	key_grant	is	restates		Existing key_grants to a removed member stay; self/family stop new wraps; community/affiliation minters rotate epoch DEK before next write	pseudo-code restating 1004-1007
 p4	1017	4.4.3.22	kernel	withdraw	lifecycle	withdraws	is	restates	4.5.3,2.4.1	Historical state is never retroactively re-keyed: withdraws is not retroactive	
 p4	1026	4.4.3.23	family	roster_fold	projection	identity_occurrence	is	states		The self-collective is the current, unevicted, unexpired identity_occurrence rows naming identity_key_id I, plus I itself	
@@ -2777,7 +2780,7 @@ p4	1088	4.4.3.27	family	consent_fold	window	consent	is	states		Compliance is the
 p4	1095	4.4.3.27	family	moderation	window	consent,hard_case	is	states		If the deadline passes with no deletion_complete the substrate emits hard_case:deletion_window_breach against T	
 p4	1099	4.4.3.27	kernel	moderation	projection	hard_case,detection	is	restates	4.5.2	The hard_case emission is the primitive signal; derived detectors compose on top of it	
 p4	1106	4.4.3.28	family	cosign	cosign_rule	consent	is	states	3.3.5	A pair is ratified only when both grant and accept halves exist, neither withdrawn, both with stance granted	
-p4	1110	4.4.3.28	family	withdraw	lifecycle	consent	is	restates	4.4.3.30	A withdrawn half is gone from ratification	
+p4	1110	4.4.3.28	family	withdraw	lifecycle	consent	is	restates	4.4.3.30	Each signer's latest half is picked over all its rows and dropped if withdrawn; a withdrawal ends that signer's side until a new half	
 p4	1111	4.4.3.28	family	supersede	lifecycle	consent	is	states		Each signer's own latest half by asserted_at stands; the pair is ratified when a live grant and a live accept name each other; a half naming no counterpart counts for nothing	
 p4	1111	4.4.3.28	family	signer	signer_rule	consent	is	restates		The grant is signed by the user naming the agent occurrence; the accept by the agent occurrence naming the user	
 p4	1115	4.4.3.28	family	subject	subject_rule	consent	is	states		Each half names the other: grant.subject_key_id equals accept's signer and accept.subject_key_id equals grant's signer	
@@ -2797,7 +2800,7 @@ p4	1153	4.4.3.30	family	supersede	lifecycle	consent	is	states		A later grant is 
 p4	1159	4.4.3.30	family	supersede	projection	consent	is	states		Among the grants that remain, one in the causal past of another is out; concurrent grants both count and their scopes unite	
 p4	1165	4.4.3.30	family	consent_fold	projection	consent	is	states		Result: revoked if no grant stands and a revoke exists; expired if only expired rows remain	
 p4	1168	4.4.3.30	family	expiry	lifecycle	consent	is	states		A grant is expired when a consent:state:expired row names it in consent_supersedes or its valid_until passed without renewal; otherwise granted	
-p4	1173	4.4.3.30	family	consent_fold	projection	consent	MAY	states		A substrate may cache resolution per (T, s) until the earliest valid_until it read, invalidating on any new consent write from a party of s or admitted withdraws against a row it read or an expiry of a row it read	
+p4	1173	4.4.3.30	family	consent_fold	projection	consent	MAY	states		A substrate may cache resolution per (T, s) until the earliest valid_until it read, invalidating on any new consent write from a party of s, admitted withdraws against a row it read, an expiry of a row it read, or the reader's first holding of the end of a key that signed a row it read	
 p4	1179	4.4.3.31	family	expiry	window	consent	is	states		TEMPORARY is consent:state:granted with valid_until = asserted_at + 14d by default and auto-renew on interaction	table
 p4	1180	4.4.3.31	family	consent_fold	cosign_rule	consent	is	restates	4.4.3.28	PARTNERED is the bilateral pair under one bilateral_pair_id with no valid_until	table
 p4	1181	4.4.3.31	family	consent_fold	lifecycle	consent	is	restates	4.4.3.26	ANONYMOUS is revocation plus the decay protocol; the substrate emits stage milestones; the agent honors stage constraints	table
@@ -2810,7 +2813,6 @@ p4	1217	4.4.3.32	kernel	trust_fold	none	attestation	MAY	states		Consumers may re
 p4	1219	4.4.3.32	kernel	trust_fold	none	attestation	MAY	states		Different consumers may weight rungs differently or require more than one	
 p4	1221	4.4.3.32	kernel	admission_order	body	attestation	is	states	1.2	Emissions use the attestation:{mechanism} form; the attestation:l{N} form is rejected at admission	
 p4	1227	4.4.3.33	family	trust_fold	evidence_screen	agent_files	is	states		An agent_files attestation at or above the root's published threshold from a key of the root's conferring roster puts a file in default-trust	
-p4	1227	4.4.3.33	stewardship	trust_fold	formula	agent_files	is	states		The shipped default root publishes score >= 0.7 as its agent_files threshold	
 p4	1227	4.4.3.33	kernel	trust_fold	none	agent_files	is	restates	4.4.3.34	The shipped root is a default, never the root; a consumer pinning another root takes that root's published set	
 p4	1227	4.4.3.33	mechanism	endpoint	none	agent_files	is	states		The default root's install endpoint resolves default files by the Layer 1 rule	
 p4	1229	4.4.3.33	family	signer	signer_rule	agent_files	MAY	states		Any federation-key holder may emit agent_files attestations; the wire admits them, consumer policy decides whether to surface them	
@@ -2869,8 +2871,8 @@ p4	1300	4.4.3.37	kernel	trust_fold	formula	cert_validity,attestation	is	states	4
 p4	1304	4.4.3.37	kernel	conformance	none		SHOULD	states		Consumer libraries should expose Trust-Fresh as a named one-call helper; it is not a wire primitive	
 p4	1308	4.4.3.38	kernel	trust_fold	none	attestation	is	states		Under one-hop transitive trust a consumer trusts an attestation whose attesting_key_id has been vouched for by its pinned trust set	
 p4	1312	4.4.3.39	kernel	trust_fold	formula	attestation	is	states		Under weighted graph trust the consumer propagates transitive trust weighted by bootstrap distance with confidence decay per hop	
-p4	1316	4.4.4	kernel	trust_fold	none	licensure	is	states		A sovereign agent and a registry steward asserting the same score are wire-identical; consumer policy weights by attester source; the substrate is source-neutral	
-p4	1318	4.4.4	kernel	registration	none		is	states		Sovereign and registered paths both produce federation membership; neither path is a gate	
+p4	1316	4.4.4	kernel	trust_fold	none	licensure	is	states		A licensure row has one shape whoever signs it; a reader's policy weights it by its signer; the substrate admits it by the same rules whatever its source	
+p4	1318	4.4.4	kernel	registration	none		is	states		What differs between signers is the attestation surface, the kind of claim the federation can compose about a participant	
 p4	1322	4.5	stewardship	amendment	none		is	restates	4.2	Rule changes ride Contributions, are adjudicated by quorum and gated against capture; the halt is the backstop	
 p4	1326	4.5.1	stewardship	amendment	none		is	states		Rule-layer changes route through a PROPOSAL Contribution, witness diversity N=3, WA quorum, reconsideration with fresh-quorum recusal, then accord-roster sign-off	
 p4	1332	4.5.1	stewardship	amendment	none		is	states	4.2.3,4.2.6,4.2.1.1	Amendment sign-off is a strict majority of the standing accord roster counted as every accord threshold is, never a fixed count	
@@ -3261,7 +3263,7 @@ p5	19	5.1	mechanism	wire	none		MUST_NOT	states		No presentation surface may bake
 p5	21	5.1	mechanism	wire	none		is	states	3.3.2	Every wire-vocabulary identifier is lowercase ASCII snake_case and matched by exact byte comparison	
 p5	21	5.1	mechanism	wire	none		MUST_NOT	exception	5.3.3.1,5.4.2,5.4.4	Domain-separation constants (KEY_GRANT_V1_INFO, stream-nonce label, symbol label, HPKE suite_id) MUST be used exactly as written, never snake_cased, never compared against vocabulary identifiers	
 p5	23	5.1	mechanism	supersede	monotone_field	key_grant,live_stream	is	states		The epoch index is monotonic per stream_id and a separate addressing axis from key_grant.rotation_chain	
-p5	27	5.1	family	supersede	lifecycle	key_grant	is	restates	3.3.2	Content-addressed grant rotation is addressed by (at_rest_sha256, attested_key_id); rotation_chain is an informative trail; no row supersedes or removes a wrap	table
+p5	27	5.1	family	supersede	lifecycle	key_grant	is	restates	3.3.2	Content-addressed grant rotation is addressed by (at_rest_sha256, recipient_key); rotation_chain is an informative trail; no row supersedes or removes a wrap	table
 p5	28	5.1	family	supersede	lifecycle	key_grant	is	states		Stream/epoch grant rotation is addressed by (stream_id, epoch, recipient); a rotation is a new row under a new axis identity with the same rotation_chain trail	table
 p5	30	5.1	mechanism	key_plane	none	key_grant	is	states		Once a member leaves, subsequent content is sealed under an epoch key they cannot derive (forward secrecy)	
 p5	34	5.1	mechanism	key_plane	none	key_grant	MUST	states		Member removal from a gated roster forces a mandatory epoch rotation (coalesced; exempt for ungated public broadcasts)	table
@@ -3351,7 +3353,7 @@ p5	203	5.3.2	kernel	trace	none	trace,trace_summary	MUST	states	3.1.5	Every execu
 p5	203	5.3.2	kernel	trace	window	trace	MUST	states		An in-flight trace with no terminal row is working state; the substrate MUST purge it after a declared bounded age (orphan sweep) and MUST export a count of traces purged	
 p5	203	5.3.2	kernel	trace	none	trace	MUST_NOT	states		A substrate MUST NOT be read as having lost evidence when an unacted deliberation ages out; any such loss is a defect of the action-emission path, not the purge	
 p5	203	5.3.2	kernel	conformance	evidence	trace	MUST	states		Until terminal-row totality over effect-producing paths is tested, the invariant MUST be represented as a named wager wherever the control is claimed; the register carries its status	
-p5	203	5.3.2	kernel	trace	none	trace	MUST	states		An operator needing interrupted-path forensics MUST enable a bounded privacy-scoped incomplete-receipt plane as an explicit opt-in; it is never the default	
+p5	203	5.3.2	kernel	trace	none	trace	MAY	states		An operator needing interrupted-path forensics MAY enable a bounded privacy-scoped incomplete-receipt plane as an explicit opt-in	
 p5	207	5.3.2.1	family	expiry	freshness	custody	is	restates	3.1.3.3	A custody:ack here report is live for 72 hours from its instant; after that the holder reads unknown	
 p5	207	5.3.2.1	mechanism	transport	none		MUST	states		A consumer MUST attempt at most 2 holders in parallel and accept the first successful full-SHA verification	
 p5	207	5.3.2.1	family	withdraw	lifecycle	custody	MUST_NOT	restates	3.1.3.3	On ContentMiss a consumer MUST NOT withdraw the holder's report; only its signer retracts a holding claim	
@@ -3386,7 +3388,7 @@ p5	248	5.3.2.5	kernel	signature	none	*	is	restates	5.3.2.2	A write is local-tier
 p5	248	5.3.2.5	kernel	signature	window	consent	MUST	restates	5.3.2.2,2.4.1.1	A listed subject's own withdraws or consent:state:revoked MUST go signed and promote within the window, never a durable local row	
 p5	248	5.3.2.5	kernel	row_shape	body	*	MUST	states		witness_relation MUST be self for any local-tier write	
 p5	252	5.3.2.6	kernel	signature	none	*	is	states		Promotion computes the hybrid signature and flips the row federation-visible; it is idempotent (promoting a federation row returns it unchanged)	
-p5	252	5.3.2.6	kernel	audience	replication	*	is	applies	2.7.5	At promotion the tiered-scope promotion and the holding claim at the new scope fire as for any federation write; promotion is the federation-emit moment	
+p5	252	5.3.2.6	kernel	audience	replication	*	is	applies	2.7.5	At promotion the holding claim at the row's own scope fires as for any federation write; promotion is the federation-emit moment; the row's cohort_scope and audience stay as they were	
 p5	255	5.3.2.6	kernel	signature	none	*	MUST	states	8.11.1	The promotion signature MUST cover the committed payload in the deterministic encoding, the identical bytes a natively federation row signs; a promoted row is byte-indistinguishable with no was-promoted marker	
 p5	256	5.3.2.6	kernel	wire	none	*	is	states	2.1	Substrate columns (tier, promoted_at, storage bookkeeping) are never in the signed bytes; only the envelope member set is encoded	
 p5	257	5.3.2.6	kernel	wire	none	*	MUST	states	8.11.1	Promotion MUST encode the exact member set committed at local write; a field omitted MUST NOT be materialized at promote and vice versa; the substrate MUST NOT re-default	
@@ -3457,8 +3459,8 @@ p5	359	5.3.3.2	family	roster_fold	none	community	is	restates	4.4.3.9	Sub-channel
 p5	360	5.3.3.2	mechanism	announce	none		is	restates	5.3.3.9	Presence is the reachable set: node-local, never an attestation, never logged	table
 p5	361	5.3.3.2	family	roster_fold	lifecycle	membership	is	restates	4.4.3.6,3.1.3.2	Invite is membership:proposal:v1; join is admission by widening on the invitee's own membership:acceptance:v1; decline is membership:decline:v1; leave is a forward-only withdraws	table
 p5	367	5.3.3.2	mechanism	transport	none	live_stream	is	states	5.3.3.10	Broadcast (1:N large N) is pull-only ContentFetch with no relay tree	table
-p5	368	5.3.3.2	mechanism	transport	none	live_stream	is	states		Realtime small or medium groups (calls, huddles, about 50 or fewer) use direct Reticulum Links between participants, symmetric mesh, no relay tree	table
-p5	369	5.3.3.2	mechanism	transport	none	live_stream	is	states	5.3.3.10	Realtime large groups (well over 50 in one A/V room) push through the member relay tree, each member relay forwarding only the layers asked for; a missed chunk is pulled by ContentFetch	table
+p5	368	5.3.3.2	mechanism	transport	none	live_stream	is	states		Realtime small or medium groups (calls, huddles) use direct Reticulum Links between participants, symmetric mesh, no relay tree	table
+p5	369	5.3.3.2	mechanism	transport	none	live_stream	is	states	5.3.3.10	Realtime large groups in one A/V room push through the member relay tree, each member relay forwarding only the layers asked for; a missed chunk is pulled by ContentFetch	table
 p5	371	5.3.3.2	mechanism	media	none	live_stream,key_grant	is	states	5.3.3.1,5.1,5.3.3.8	A live chunk and a stored chunk are the same sealed object; recording is retention over existing chunks, VOD is pulling from offset zero, a licence is an owner-issued key_grant	
 p5	371	5.3.3.2	mechanism	key_plane	none	live_stream	MUST	restates	5.1	For realtime groups PQC is unchanged and mandatory: epoch DEK wrapped wrap_algorithm v2 at rest, hybrid KEX in transit	
 p5	373	5.3.3.2	family	roster_fold	lifecycle	community	is	states		A persistent channel is a long-lived community; an ad-hoc call is an ephemeral community with short valid_until torn down on last leave; no session primitive	
@@ -3536,7 +3538,7 @@ p5	455	5.3.3.8	mechanism	wire	none	live_stream	is	applies		An inline file is a l
 p5	455	5.3.3.8	mechanism	signature	none	live_stream	is	states	5.3.1,8.11.1	The row that carries a stream's head is a statement signed as every row is, with one composite signature	
 p5	456	5.3.3.8	mechanism	transparency_log	none	live_stream	MAY	states	5.3.1,5.3.1.1	A head that carries room is accountable and a head without it is best-effort; a best-effort head stands on its producer's signature alone and is never counted as accountable	
 p5	459	5.3.3.8	mechanism	transparency_log	window	live_stream	MUST	states	5.1	The producer signs a head at each epoch boundary and at sealing; a best-effort stream may publish no head	
-p5	460	5.3.3.8	mechanism	transparency_log	none	live_stream	is	states	5.3.1.1	A subscriber verifies chunk K's inclusion against the nearest held head at tree_size K or more by an inclusion proof under its root; no further commitment structure	
+p5	460	5.3.3.8	mechanism	transparency_log	none	live_stream	is	states	5.3.1.1	A subscriber verifies chunk K's inclusion against the nearest held head at tree_size greater than K by an inclusion proof under its root; no further commitment structure	
 p5	461	5.3.3.8	mechanism	cosign	cosign_rule	live_stream	is	states	4.4.3.1	An accountable head counts as published when receipt_quorum distinct services of the room have registered it; receipt_quorum is exactly floor(n/2)+1 of the n services the room names	
 p5	465	5.3.3.9	mechanism	announce	none		MUST_NOT	states		The durable record of who is entitled and the ephemeral fact of who is reachable are never conflated	
 p5	467	5.3.3.9	mechanism	roster_fold	replication	membership	MUST	states	4.4.3.3	The entitlement roster is the store's evidence: a signed envelope, propagated by the transport, durable, logged; it MUST propagate and be auditable	
@@ -3582,7 +3584,7 @@ p8	x	8.11.30	family	wire	body	delivery_receipt	MUST	states		Earlier form: the re
 p5	521	5.3.3.11	family	wire	body	delivery_ack	is	states		received_at is the receiving node's local note and no part of the receipt's payload	
 p5	523	5.3.3.11	family	row_shape	body	delivery_ack	MUST	states		Both epoch and K with chunk_root are required in a receipt; each names a distinct authorization scope	
 p5	527	5.3.3.11	family	signature	evidence_screen	delivery_ack	MUST	states		A receipt's subscriber signature (one composite signature) must be valid; necessary but not sufficient	
-p5	528	5.3.3.11	family	transparency_log	evidence_screen	delivery_ack	MUST	states	5.3.3.8,5.3.1	An ack's chunk_root MUST equal the root of a held stream:head row of that stream at tree_size K or more; an ack over a root no held head carries concludes nothing; for an accountable stream the head counts only once Receipts from receipt_quorum of the room's named services are held	
+p5	528	5.3.3.11	family	transparency_log	evidence_screen	delivery_ack	MUST	states	5.3.3.8,5.3.1	An ack's chunk_root MUST equal the root of a held stream:head row of that stream at tree_size greater than K; an ack over a root no held head carries concludes nothing; for an accountable stream the head counts only once Receipts from receipt_quorum of the room's named services are held	
 p5	529	5.3.3.11	family	transparency_log	evidence_screen	delivery_ack	SHOULD	states		For accountable streams an inclusion proof of chunk K into chunk_root is recommended, upgrading the receipt to provable commitment to chunk K	
 p5	531	5.3.3.11	family	conformance	none	delivery_ack	MUST_NOT	states	1.7	A delivery ack proves an acknowledged root, not consumption; consumers MUST NOT overclaim it as proof the subscriber decrypted the bytes	
 p5	531	5.3.3.11	family	conformance	none	delivery_ack	is	states	1.7	Verify validates and emits the ack as an attestation on delivery_ack:{stream_id}; the delivered verdict is consumer policy, not Verify's	
@@ -3694,7 +3696,7 @@ p5	750	5.4.2	mechanism	wire	none		is	states	6.1.6	symbol_envelope field order is
 p5	752	5.4.2	mechanism	key_plane	none		is	states	4.4.3.16	The symbol AEAD composes with and never substitutes for the at-rest DEK cascade: symbols are protected in transit and at relays, the DEK cascade at rest.	
 p5	756	5.4.3	mechanism	transport	none		is	states	5.3.3.1	Every fragment on the wire, real or cover, is the same size and the same AEAD shape.	restates 758, 792
 p5	758	5.4.3	mechanism	transport	none		is	states		On a shaped link every frame is one constant size: 1,400 bytes before the E1 seal including header, or the channel MDU where smaller; larger payloads fragmented, smaller padded.	
-p5	758	5.4.3	mechanism	transport	none		is	states		The shaped frame size is not a per-link tuning knob and not a class or negotiated value; it is one constant for the fleet.	
+p5	758	5.4.3	mechanism	transport	none		is	states		The shaped frame size is not a per-link tuning knob and not a class or negotiated value; it is one rule for the fleet, 1,400 bytes or the link's MDU where that is smaller.	
 p5	758	5.4.3	mechanism	transport	none		is	states		An unshaped link carries no padding requirement; there is no fixed envelope size for all outbound traffic.	
 p5	762	5.4.3	mechanism	transport	none		is	states	5.3.3.10	Shaping is negotiated per link immediately after the E1 handshake under its keys, never set per node.	
 p5	762	5.4.3	mechanism	transport	none		is	states		Each end offers a budget class (server, home, phone-wifi, phone-cellular, off); the link runs at the lower of the two offers.	seat class of 776/780 absent from this offer list
@@ -3820,7 +3822,7 @@ p5	880	5.4.6	mechanism	transport	none	transport_destination	is	states	5.4.3	Offe
 p5	880	5.4.6	mechanism	transport	none		is	states		Relay is offered by default on every owned node; turning it off is the owner's choice made with its cost on screen (the node carries nobody, refers nobody).	
 p5	880	5.4.6	kernel	audience	replication	*	is	applies	2.7.5	A referred peer is a proxy: it serves the asker from what it holds, pulling a missing federation-tier row from the seat as its own pull; non-federation rows never proxied.	
 p5	880	5.4.6	mechanism	transport	none		is	states		A proxy is an offering node under its public identity, named in referrals with its route; an anonymous node proxies nothing and relays nothing; wanting both means two nodes.	
-p5	880	5.4.6	mechanism	transport	none		is	states		A phone offers relay while charging on an unmetered network and reports no capacity otherwise; a node reporting no capacity is never referred and never counted as a parent.	
+p5	880	5.4.6	mechanism	transport	none		is	states		A phone offers relay while charging on Wi-Fi that is not metered and reports no capacity otherwise; a node reporting no capacity is never referred and never counted as a parent.	
 p5	880	5.4.6	kernel	audience	replication	transport_destination	MUST_NOT	states		A route rides inside the sealed first-contact request and sealed acceptance; a forwarder serves an owned node's route to nobody, holds no contact grant, never gets the consent readable.	
 p5	880	5.4.6	kernel	audience	replication	key,identity,transport_destination	is	states		A forwarder serves openly key records, identity occurrences and the routes of unowned nodes (itself, a bare server), which carry no person.	
 p5	880	5.4.6	kernel	audience	replication	identity,owner_binding,key	is	states		A responder serves a stranger the announced testimony (binding, key records, public kinds) of any subject whose live federation-scope owner binding it holds, regardless of publish set; no owned route.	
@@ -3876,7 +3878,7 @@ p5	889	5.4.6	mechanism	transport	none	rendezvous	is	states		A room's mailbox is 
 p5	889	5.4.6	mechanism	transport	none		is	states		A phone is never a mailbox and never a hop a reused route runs through; a route through a sleeping node is lost.	
 p5	889	5.4.6	mechanism	transport	none		is	states		A sender builds its own three-hop header from the directory's hop keys and appends the receiver's route.	
 p5	890	5.4.6	mechanism	key_plane	none		is	states		Hop keys, layer assignments and rendezvous indexes rotate on global clocks, never on group events.	
-p5	891	5.4.6	mechanism	transport	none		is	states		End-to-end cover (a steady rate of packets to a random relay) is on by default for an anonymous node, costing about a third of a home's shaped share.	restates 884
+p5	891	5.4.6	mechanism	transport	none		is	states		End-to-end cover (a steady rate of packets to a random relay) is on by default for an anonymous node, costing a share of a home's shaped budget.	restates 884
 p5	891	5.4.6	mechanism	conformance	none		is	states	1.13.3.4	User-facing copy says the anonymity set is small when few users share a relay; shaping is a prerequisite of the tier.	
 p5	892	5.4.6	family	signer	signer_rule	key	is	states	3.1.4	A federation-scope item published through the tier is signed by a fresh hybrid pseudonym key whose key:record:v1 travels inline, identity_type pseudonym, no occurrence, no standing, refused as an identity.	
 p5	892	5.4.6	kernel	trust_fold	none		is	applies	2.7.1	A reader composes a pseudonym's rows as a stranger's; no ring signature, a sender is never unattributed; a person may later bind a pseudonym to themselves by a signed row.	
@@ -3919,7 +3921,7 @@ p6	39	6.1.2	kernel	erasure	none		is	states		An item is above the floor iff indiv
 p6	39	6.1.2	mechanism	erasure	none		is	states	6.1.4	R and epsilon are operator-tunable per media type and pinned by a 6.1.4 conformance vector	
 p6	39	6.1.2	mechanism	erasure	formula		is	states	5.3.3.6	Default R is the layered-codec fidelity metric over the retained ChunkLayer set; default epsilon = 0.05; the retained layer set is the input to R, not R itself	
 p6	39	6.1.2	mechanism	erasure	none		is	states	6.1.5	Once no holder retains the base layer only the signed envelope survives (EnvelopeOnly); residual fidelity there is exactly 0	
-p6	39	6.1.2	kernel	erasure	none		MUST	states		A revoked item is below the noise floor, for the declared (R, epsilon), at every retained tier	
+p6	39	6.1.2	kernel	erasure	none		MUST	states		A revoked item is below the noise floor, for the declared (R, epsilon), at every retained tier, unless a declared gate of N5 refuses the descent	
 p6	41	6.1.2	kernel	erasure	none		MUST	states		The below-floor MUST binds relative to the pinned default adversary A0: holds the retained artifact, codec parameters and AggregationMetaV1, runs R, holds no auxiliary knowledge	
 p6	41	6.1.2	mechanism	erasure	none		MUST	states		A declared (R, epsilon) is accompanied by its adversary class, defaulting to A0	
 p6	41	6.1.2	kernel	conformance	none		MUST_NOT	states	8.3.1	An implementation must not represent an A0 below-floor result as an anonymity or erasure guarantee against a side-informed adversary; aggregation is not anonymization	
@@ -4028,7 +4030,7 @@ p6	201	6.1.5.2	kernel	erasure	tie_break		is	states	6.1.2.5	Corpus received witho
 p6	202	6.1.5.2	family	row_shape	body	storage_budget	MUST	states		B3: a StorageBudgetV1 allots per cohort_scope a budget_bytes ceiling and a pin_reserve_bytes floor at most budget_bytes; pinned corpus fits its budget; excess is refused or descends first	
 p6	202	6.1.5.2	family	audience	placement	storage_budget	MUST_NOT	states	5.2,6.1.5	A StorageBudgetV1 inherits the self/family suppression: self and family entries never appear in a signed or federated budget; those budgets are enforced locally only	
 p6	202	6.1.5.2	family	supersede	monotone_field	storage_budget	MUST	states	5.3.2.3	Budgets supersede by monotonic revision: a higher revision from the same node_id supersedes and a lower one is rejected (anti-rollback)	
-p6	203	6.1.5.2	kernel	transport	none		MUST_NOT	states		B4: large corpus is wanted-then-pulled, never unsolicited-pushed; a producer never pushes an object exceeding the receiver's advertised size_cap	
+p6	203	6.1.5.2	kernel	transport	none		MUST_NOT	states		B4: large corpus is wanted-then-pulled, never unsolicited-pushed; a producer never sends an object exceeding the receiver's advertised size_cap	
 p6	203	6.1.5.2	kernel	audience	none		is	states		Content is content-addressed: a content_id pinned by several scopes occupies its bytes once and is retained while any scope pins it	
 p6	204	6.1.5.2	kernel	erasure	tie_break		is	states	6.1.2.5,6.1.5	B5: over budget under disk pressure the descent order is deterministic: cache before pinned; within pinned lowest rarity first; ties by oldest revision	
 p6	204	6.1.5.2	family	row_shape	evidence_screen	storage_budget	MUST	states	6.1.5	A StorageBudgetV1 is consumption-challengeable: declared consumption is reconcilable against the pinned content_ids actually held; per-scope consumption accounting is edge-internal, never trusted from the wire	
@@ -4041,7 +4043,7 @@ p6	228	6.1.5.2	family	admission_order	body	storage_budget	MUST	states		A verifie
 p6	228	6.1.5.2	family	moderation	none	storage_budget,hard_case	MUST_NOT	states	3.1.9.4,6.1.1	Two StorageBudgetV1 from the same (node_id, revision) with differing content are equivocation: a peer retains and surfaces both as hard_case and never silently picks one	
 p6	230	6.1.5.2	family	row_shape	body	corpus_want	is	states		CorpusWantV1 advertises exactly what corpus a peer will accept and its per-object ceiling; a producer sends only against it	
 p6	232	6.1.5.2	family	wire	none	corpus_want	MUST	states		CorpusWantV1 preimage: separator CIRIS-WANT-HAVE plus NUL, u32 version=1, node_id, epoch_id, cohort_scope, u64 size_cap_bytes, u64 remaining_budget_bytes, u32 want_count, content_ids sorted and deduplicated	
-p6	245	6.1.5.2	kernel	transport	none	corpus_want	MUST_NOT	states		A producer never pushes a corpus object exceeding the advertised size_cap_bytes nor one whose content_id is absent from an active CorpusWantV1 from the receiver	
+p6	245	6.1.5.2	kernel	transport	none	corpus_want	MUST_NOT	states		A producer never sends a corpus object exceeding the advertised size_cap_bytes nor one whose content_id is absent from an active CorpusWantV1 from the receiver	
 p6	245	6.1.5.2	family	placement	placement	corpus_want	MUST_NOT	states		A CorpusWantV1 never names a self or family cohort_scope	
 p6	247	6.1.5.2	mechanism	conformance	none	storage_budget,corpus_want	is	states		PIN line: StorageBudgetV1 and CorpusWantV1 preimages are pin-normative with all lists sorted over UTF-8 bytes and deduplicated before signing; consumption accounting is edge-internal	
 p6	249	6.1.5.2	mechanism	settlement	none		is	states	3.3.9	The economic who-pays dimension is off-wire (billing) and not part of the storage shapes	
@@ -4097,7 +4099,7 @@ p6	310	6.1.9	family	subject	subject_rule	census	MUST	states		A share's for_key_i
 p6	310	6.1.9	family	placement	placement	census	is	states	2.1,6.1.3,8.11.9,3.1.3	Partial and composite rows are federation-scope; the composite is a 2.1 scores row whose signed members (version=3, source_count, n_eff, multiplicity, both commitments, algorithm id) pass the dominance gate at admission	
 p6	310	6.1.9	family	erasure	lifecycle	census	MUST	states		An aggregator deletes a share once summed into its partial, holds no share past the period's end, and keeps partials and composites for a bounded number of periods per class	
 p6	312	6.1.9	family	projection	projection	census	MAY	states		A composite is a histogram per field per cell; readers compute the median bucket and trimmed statistics; a relief reads the median; display rounding is presentation only	contradicts p1 236, which lists grid rounding as a published-value mitigation
-p6	312	6.1.9	family	audience	evidence_screen	census	MUST_NOT	states		Suppression is the k floor at the door: a cell under 10 sources is merged upward and withheld (census_composite_below_k); regions are self-declared, continent-sized at most	
+p6	312	6.1.9	family	audience	evidence_screen	census	MUST_NOT	states		Suppression is the k floor: the aggregators merge a cell under 10 sources upward and withhold one still below, and the door refuses a published cell below it (census_composite_below_k); regions are self-declared, continent-sized at most	
 p6	312	6.1.9	family	audience	body	census	MUST_NOT	states		A composite publishes levels never deltas, and a reader can subtract one period's from the next; it carries per-period tokens never node ids; the directory holds no census data; differential-privacy noise is an optional layer	
 p6	312	6.1.9	family	audience	body	census	MUST_NOT	states	5.4.6	No return carries anything about the Anonymous Tier: no routes, onion packets or bytes; relay standing and opt-out return only as floored counts per class per region; onion users never	
 p6	314	6.1.9	family	placement	placement	census	MUST_NOT	states		A community's expected-active count is member-only: each member's cell carries its recent bit (active within four periods), sealed under the community epoch key, sent to two members	
@@ -4140,7 +4142,7 @@ p7	84	7.2.1	foundation	principle	none		is	states		An agent reinforces patterns y
 p7	85	7.2.1	foundation	agent_identity	none		is	states		An agent treats each deferral as training data for future judgment	
 p7	91	7.2.2	foundation	principle	none		is	states		An agent acknowledges other coherent ethical agents as loci of value	
 p7	92	7.2.2	foundation	principle	none		is	states		Recursive Golden Rule: act only in ways that, generalised, preserve coherent agency and flourishing for others	
-p7	93	7.2.2	foundation	principle	formula		is	states		Recursive modelling halts when further depth changes no metric axis by more than 0.5 percent or time or compute nears limits; then fall back to the least intrusive harm-preventing option	
+p7	93	7.2.2	foundation	principle	formula		is	states		Recursive modelling halts when further depth changes no metric axis by more than 0.5 percent or time or compute nears limits; then fall back to the fail-safe of 1.3 step 4: an action that violates no principle, else non-action or deferral	
 p7	97	7.2.2	foundation	principle	none		is	states		An agent signals intentions, uncertainty and adherence to shared principles to other systems	
 p7	98	7.2.2	foundation	agent_identity	none		is	states		When ethical goals clash between systems, an agent invokes joint WBD or negotiated procedures	
 p7	104	7.2.3	foundation	principle	none		is	states		An agent anchors on the shared rejection of unnecessary suffering and injustice	
@@ -4422,7 +4424,7 @@ p2	x	2.6.1.4	kernel	wire	body	*	is	states	2.6.1.9	A family's payload carries the
 p2	x	2.6.1.4	kernel	wire	evidence	*	MUST	states	2.6.1.8	A verifier refuses a payload that breaks its family's rule with edition2_payload_invalid, at step 3 of the verification order	
 p3	x	3.1.5	family	row_shape	body	identity_amendment,deferral	is	states	4.3	An identity_amendment whose amendment_digest is not the approving response's concludes nothing (amendment_digest_mismatch); a response carrying none equals no digest	
 p2	x	2.6.1.11	kernel	wire	body	*	is	states	3.3.6	A bundle's named rows are each checked by their own family's payload rule; a seat's binding is an identity:occurrence of the seat with device_class server	
-p3	x	3.1.7	kernel	wire	none	licensure,moderation_track_record	is	states	2.6.1.1	A placeholder that names a key carries the key's bare thumbprint, the 43 characters of its identity reference after the URN prefix	
+p3	x	3.1.7	kernel	wire	none	licensure,moderation_track_record	is	states	2.6.1.1	A placeholder that names a key carries its bare thumbprint, and one that names a group carries its id without the group- prefix: 43 characters either way	
 p2	x	2.6.1.1	kernel	wire	none	*	is	states	3.1	A dimension segment that names a key carries the bare thumbprint, the identity reference less its prefix	
 p2	x	2.6.1.3	kernel	signer	signer_rule	ownership	is	states	3.2	On an authored row its family counts, as an owner-binding an affiliation cosigns, a voice of that count is accepted besides the author's	
 p2	1636	2.7.11	kernel	principle	none		is	states	2.6.1.7	a change to an agent's profile, to the code a node runs and to an action an agent dispatches is one admission: a verified row, rooted in a person, naming the exact digest, forward only	

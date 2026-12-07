@@ -8,9 +8,9 @@ Each volume opens with its plain-language cover from `constitution/covers/`.
 | The Charter (`charter`) | 89 | 42 |
 | The Constitution (`constitution`) | 53 | 101 |
 | The Wire (`wire`) | 140 | 299 |
-| The Dictionary (`dictionary`) | 77 | 194 |
+| The Dictionary (`dictionary`) | 77 | 197 |
 | The Reader's Policies (`policies`) | 50 | 45 |
-| The Mathematics (`maths`) | 18 | 25 |
-| The Evidence Register (`register`) | 42 | 157 |
+| The Mathematics (`maths`) | 18 | 26 |
+| The Evidence Register (`register`) | 42 | 158 |
 | The Threat Model (`threats`) | 48 | 80 |
 | The Digest (`digest`) | digest + executive summary | 39 |
