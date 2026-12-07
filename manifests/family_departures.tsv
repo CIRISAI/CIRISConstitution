@@ -175,7 +175,7 @@ key:revocation	replication	key	{"audience": "key-plane reach", "held": "settle_o
 key:revocation	projection	key; typed_view	{"rebuild": "byte_equal", "table": "federation_revocations"}
 key:revocation	erasure_route	accountability	"none (accountability record, unpurgeable: migration.rs:606)"
 key_grant:{axis}	placement	key_wrap	["self_collective", "targeted_family", "targeted_room"]
-key_grant:{axis}	subject_rule	key_wrap	{"for_key_id": "none", "kind": ["attested = recipient occurrence (AV-84 exception)", "cardinality 0"]}
+key_grant:{axis}	subject_rule	key_wrap	{"for_key_id": "none", "kind": ["attested = recipient voice, recipient_key one live key of it (AV-84 exception)", "cardinality 0"]}
 key_grant:{axis}	freshness	standing_at_signing	{"W": "W: past W the sealer must also stand at receipt (asserted_at_stale)", "judged_at": "signed_instant_with_W"}
 key_grant:{axis}	lifecycle	shared_stays_shared	{"expires": "expires_at honoured", "retraction_class": "none", "rotation_on_removal": "yes", "supersedes": "same_attester", "withdraws_by": "{}"}
 key_grant:{axis}	replication	wrap_reaches_recipient	{"audience": "addressee", "held": "refuse", "non_recipient": null, "tier": "federation"}

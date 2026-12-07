@@ -43,7 +43,7 @@ They MUST be used exactly as written and MUST NOT be snake_cased. They MUST NOT 
 
 | Axis | Addressing | Where it lives | Supersession |
 |---|---|---|---|
-| Content-addressed grant rotation | `(at_rest_sha256, attested_key_id)` (the recipient) | the substrate's grant store, indexed on the pair | `rotation_chain`, an informative trail of the prior `key_grant_id`s; no row supersedes or removes a wrap ([CC 3.3.2](part_3_the_namespace.md#3.3.2)) |
+| Content-addressed grant rotation | `(at_rest_sha256, recipient_key)` (the recipient key) | the substrate's grant store, indexed on the pair | `rotation_chain`, an informative trail of the prior `key_grant_id`s; no row supersedes or removes a wrap ([CC 3.3.2](part_3_the_namespace.md#3.3.2)) |
 | Stream/epoch-addressed grant rotation | `(stream_id, epoch[, recipient])` | `federation_stream_chunks(stream_id, seq)` | The same `rotation_chain` trail **on the new axis**; a rotation is a new row under a new axis identity |
 
 **Epoch triggers** carry the forward-secrecy guarantee. Once a member leaves, subsequent content is sealed under a key that member cannot derive.
