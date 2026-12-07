@@ -818,3 +818,5 @@ last_resort	not_a_token		a payload member marking a last-resort KeyPackage
 mls_welcome_unopened	concludes_nothing	5.4.4	a Welcome that does not open under its row's info and aad concludes nothing at the joiner; the row stays Valid
 acceptance_other_scope	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing
 refused_peers	not_a_token		a body member of a config:admission row
+community_invite	not_a_token		a governance policy table row name
+contact_code	not_a_token		payload or envelope member

@@ -66957,6 +66957,14 @@
        "cc_ref": "CC 2.1"
       },
       {
+       "member": "contact_code",
+       "type": "tstr",
+       "presence": "optional",
+       "when": "where the contact was added from a code",
+       "in_cddl": true,
+       "cc_ref": "CC 2.6.8"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "optional",
