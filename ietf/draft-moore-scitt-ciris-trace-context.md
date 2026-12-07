@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-trace-context-latest
 number:
-date: 2026-12-03
+date: 2026-12-06
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -62,12 +62,12 @@ informative:
   I-D.birkholz-verifiable-agent-conversations:
   I-D.cosme-audit-agent-traceability:
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 35e6e4d"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit f9460eb"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/35e6e4d/release/calibration/crc-v1e/README.md
-    annotation: "Sections 1, 5, 7 and 8 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release. To be re-pointed, with the CIRISAgent references above, when the CIRISAgent 3.0 release tag exists. The file's own title names agent 3.0."
+    target: https://github.com/CIRISAI/RATCHET/blob/f9460eb/release/calibration/crc-v1e/README.md
+    annotation: "Sections 1, 5, 7, 8 and 10 state what the members of trace format 4.0.0 mean and how a trace of CIRISAgent v3.0.0-stable is read. The file is marked specification only; it ships no calibration values. An untagged commit on RATCHET's master branch, not a release."
   AUDIT-CHARTER:
     title: "Agent Use of Delegation and Interaction Traceability (AUDIT) Working Group Charter (draft)"
     author:
@@ -926,14 +926,14 @@ provider-capture = "not_finalized" / "captured" /
 ## Field Semantics
 
 `call_id`
-: Unique per call.  At the development branch named in Implementation
-  Status, when the producer has none it is the first 32 hexadecimal
-  digits of SHA-256 over the stage, task, thought, retry index and
-  messages digest joined by `|`.  That construction repeats when a
-  stage is called again in one thought with the same messages, so it
-  is not unique per call; {{CRC-V1E}} adds the ordinal of the call
-  among the calls the thought has sent, from trace format 4.0.0; it
-  is built at commit f20bbe087 of that branch.
+: Unique per call.  In CIRISAgent v3.0.0-stable, when the producer
+  has none it is the first 32 hexadecimal digits of SHA-256 over the
+  stage, task, thought, retry index, messages digest and the ordinal
+  of the call among the calls the thought has sent, joined by `|`.
+  Without the ordinal, which {{CRC-V1E}} adds from trace format
+  4.0.0, the construction repeats when a stage is called again in one
+  thought with the same messages.  Measured on the 94 traces of
+  {{impl}}: no `call_id` repeats among the calls of a task.
 
 `output_of`
 : From trace format 4.0.0.  The `call_id` of each call whose model
@@ -948,9 +948,9 @@ provider-capture = "not_finalized" / "captured" /
   neither word can be taken for one.  The member names the writer of
   the segment; it is not `derived_from`, which lists segments of the
   same call and feeds the taint rule.  Specified in {{CRC-V1E}}
-  (section 8) and built at commit f20bbe087 of the development
-  branch, a head from before the composite signature; examined on
-  mock-model runs only, in which neither word occurred.
+  (section 8) and built in CIRISAgent v3.0.0-stable; measured on the
+  94 traces of {{impl}}, from a mock-model run, in which neither word
+  occurred.
 
 `retry_index`
 : 0 on the first pass, n on the n-th retry after a veto.
@@ -1225,15 +1225,12 @@ under a per-agent secret), with `subject_id_form` `hmac_sha256_16`.
 Where the secret is unavailable it gives no identifier, with
 `subject_id_form` `withheld` ({{manifest}}).  The secret is held by the agent and never disclosed in a trace.
 The secret that blinds `requester_id` in `ACTION_RESULT` is one the
-agent holds and discloses to no one ({{CC}}, Section 3.1.5).  On the
-CIRISAgent development branch that emits trace format 4.0.0
-(`feat/m4-next-design` at commit 84c9c8046, not a release), that
-secret ({{I-D.moore-scitt-ciris-trace}}) is this same per-agent secret, the
+agent holds and discloses to no one ({{CC}}, Section 3.1.5).  In
+CIRISAgent v3.0.0-stable, which emits trace format 4.0.0, that secret
+({{I-D.moore-scitt-ciris-trace}}) is this same per-agent secret, the
 one under which `authn.subject_id` is given in the form
-`hmac_sha256_16`.  That is a fact about the secret on that branch, not
-part of either member's definition, and the reference is to be
-re-pointed at the CIRISAgent 3.0 release tag when it exists
-({{open}}).  User
+`hmac_sha256_16`.  That is a fact about the secret at that release,
+not part of either member's definition.  User
 identifiers are often low-entropy (a chat platform's numeric
 identifier, a short handle), so an unkeyed hash could be reversed by
 trying candidates and would link one person across every agent's
@@ -1296,11 +1293,20 @@ manifest is not carried at `generic`.
 
 In trace format 4.0.0 each manifest also carries
 `reasoning_manifest_sha256` beside `policy_sha256`.  It is the digest
-of the reasoning manifest the agent loaded, which the accord holder
-signs and which covers the policy document among other files.  The
-trace's `ACTION_RESULT` carries the same value at every level, beside
-the digests of the accord and template manifests
-({{I-D.moore-scitt-ciris-trace}}).
+of the reasoning manifest the agent loaded, which covers the policy
+document among other files and which the accord holder's signature
+names.  The trace's `ACTION_RESULT` carries the same value at every
+level, beside the digests of the accord and template manifests
+({{I-D.moore-scitt-ciris-trace}}).  The reasoning manifest lists
+files: the policy document and its ledger, the stage prompt files,
+the strings files and the response schemas.  Prompt text that the
+agent holds in its program code is in none of them, so a change to
+such text does not change `reasoning_manifest_sha256`.  Such text
+still reaches the model as a segment of the call, and at `detailed`
+each call's manifest shows it as that segment, with its `sha256`
+({{manifest}}).  A reader therefore tells two runs apart that differ
+only in such text by the agent's version, or per call by the
+segment, not by `reasoning_manifest_sha256`.
 
 **Size.**  Measured on 22,239 calls of one run of the reference agent
 at v2.24.4-stable, as JSON with empty values removed, a context
@@ -1373,9 +1379,7 @@ the rest of the trace.
 `full_traces`, and so is `agent_version`: a `generic` 3.3.0 trace
 carries the attestation summary but names neither the policy nor the
 engine, so at `generic` the first two links cannot be checked from
-the trace alone.  In trace format 4.0.0 (the schema file at blob
-ed234a62 on the development branch named in Implementation Status) a
-`generic` trace carries the engine version and, for each thought, the
+the trace alone.  In trace format 4.0.0 a `generic` trace carries the engine version and, for each thought, the
 greatest `policy_version` and the four `facts` of its calls'
 manifests as members of `ACTION_RESULT`, and its design is known by
 the pattern of its members ({{I-D.moore-scitt-ciris-trace}}).  The
@@ -1592,7 +1596,10 @@ above.
   policies, so the digest is what identifies a policy.  The reference
   agent keeps an unsigned ledger in which each version names one
   document.  The policy is also covered by the reasoning manifest
-  named by `reasoning_manifest_sha256`.
+  named by `reasoning_manifest_sha256`.  That manifest covers prompt
+  files, not prompt text held in the agent's program code; a change
+  to such text leaves the digest unchanged, and is visible per call
+  only as a segment of the manifest at `detailed` ({{carrying}}).
 
 * No member names the revision of this document whose vocabulary a
   manifest was written under.
@@ -1627,16 +1634,6 @@ Note to the RFC Editor: please remove this section before publication.
   manifest has no version member of its own.  A keyed subject
   identifier names its algorithm in `subject_id_form`
   (`hmac_sha256_16`), so it moves by a new value of that set.
-
-- **The development branch at the cited commit at release.**  The statements about the development
-  branch are read from the CIRISAgent development branch
-  `feat/m4-next-design` at commit 84c9c8046, which is not a release: the policy file and its
-  digest in Implementation Status (last changed at commit 8da16ef12),
-  the secret that blinds `requester_id` ({{carrying}}), and the trace
-  schema file at blob ed234a62 ({{establish}}).  They are to be
-  re-pointed at the CIRISAgent 3.0 release tag when it exists, and
-  checked again against the files at that tag.  Agent 3.0, the same
-  trace format on server 0.6, is not built on this branch.
 
 # Implementation Status {#impl}
 
@@ -1689,13 +1686,13 @@ CIRISAgent:
   TLA+ specification are in `formal/h3ere_ctxflow/` of the same
   repository.
 
-CIRISAgent 3.0 (development branch, not released):
-: Not released.  The CIRISAgent development branch `feat/m4-next-design`
-  at commit 84c9c8046, which numbers itself 2.25.0 and is the development
-  branch of agent 3.0 (no 2.25 is to be released), carries the policy
-  file at version 4 (SHA-256
-  ae2242252e36313cd614e427177a85a1d30ee54c4b866254044c6e8db917739f,
-  last changed at commit 8da16ef12).  Its decision runs two evaluators
+CIRISAgent 3.0:
+: Release v3.0.0-stable (commit 96c141613), "agent 3.0", which emits
+  trace format 4.0.0.  No release numbered 2.25 exists.  It carries
+  the policy file at version 7 (SHA-256
+  68b9e95434f4ff416000735aea8ed13c8cae59a6df3b65ed3ac3d7bca01a765c,
+  last changed at commit ecc8ce7fb), and the ledger names that digest
+  as version 7.  Its decision runs two evaluators
   in one pass (`pdma` and `idma`), the drafter `aspdma`, a second
   pass, and three conscience shards at the four judge stages `voice`,
   `govrule`, `govrecord` and `fidelity`.  `csdma` and `dsdma` are not
@@ -1706,9 +1703,9 @@ CIRISAgent 3.0 (development branch, not released):
   and which rows require their kind:
 
   * `pdma` admits `stage_instruction`, `schema_instruction`, `accord`,
-    `guidance`, `identity_base`, `request`, `history`,
-    `pipeline_position` and `dma_output`; no rule, sender, action
-    record or amendment, and the policy file's comment says its
+    `guidance`, `identity_base`, `request`, `history` and
+    `pipeline_position`; no rule, sender, action record, amendment or
+    `dma_output`, and the policy file's comment says its
     `identity_base` is given without its amendments.
 
   * `idma` admits `stage_instruction`, `schema_instruction`,
@@ -1723,6 +1720,11 @@ CIRISAgent 3.0 (development branch, not released):
     `schema_instruction`, `pipeline_position`, `guidance`,
     `rule.signed_guidance`, `rule.amendment`, `sender_identity`,
     `request`, `draft`, `tool_output` and `conscience_feedback`.
+
+  * `tkaspdma`, the review of a completed task, admits
+    `stage_instruction`, `schema_instruction`, `pipeline_position`,
+    `request`, `history`, `action_record` and `tool_output`; no
+    ethics text, rule, sender, guidance or identity.
 
   * `voice` admits what it admits at v2.24.4-stable and `guidance`.
     `govrule` and `govrecord` admit what they admit at v2.24.4-stable
@@ -1740,7 +1742,7 @@ CIRISAgent 3.0 (development branch, not released):
   requires its kind: `idma`, `tsaspdma` and the drafter admit the rule
   rows without requiring them, and `voice` admits `amendment` without
   requiring it.  The `guidance` kind is `system` trust and `standing`
-  lifecycle.  The assembler at that commit also probes, at a judge
+  lifecycle.  The assembler at the tag also probes, at a judge
   given the request, the judge's trusted segments other than residuals
   for the request's bytes; it does not probe a `guidance` segment whose
   text equals the agent's shipped guidance; and it masks the channel
@@ -1753,13 +1755,12 @@ CIRISAgent 3.0 (development branch, not released):
   v2.24.4-stable ablates one judge; the definition of an ablated stage
   (Conventions and Definitions) does not depend on the stage's role.
   The design is stated, and checked against a model, in RATCHET
-  (below).  Names in the branch may change before the release, and
-  nothing in this paragraph has been measured on a run.  The commits
-  named here are to be re-pointed at the CIRISAgent 3.0 release tag
-  when it exists ({{open}}).  Agent 3.0 carries the same trace format
-  on server 0.6 and is not built on this branch; whether its context
-  policy is this one is not stated by any source read for this
-  revision.
+  (below).  The rows above are read from the policy file at the tag.
+  Measured on 94 traces from a mock-model run (RATCHET CI run
+  47733010791) of commit aa6f6a095, whose engine, trace adapter and
+  dependency pins are those of the tag, 48 at `detailed` and 46 at
+  `full_traces`: every manifest names policy version 7 and that
+  policy digest.
 
 RATCHET:
 : CIRIS L3C, commit 9871b73.  A context-map harness that drives the
@@ -1974,6 +1975,14 @@ and the segment list may not cover the call (check V7 of {{verify}}).
 
 Note to the RFC Editor: please remove this section before publication.
 
+* The statements about agent 3.0 are re-pointed from its development
+  branch to CIRISAgent release v3.0.0-stable (commit 96c141613), and
+  {{CRC-V1E}} to RATCHET f9460eb.  {{carrying}} and {{other-agents}}
+  state that the reasoning manifest covers prompt files and not prompt
+  text held in program code, so a change to such text does not change
+  `reasoning_manifest_sha256` and is visible per call as a segment at
+  `detailed`.  The open issue on the development branch is closed.
+
 * The context-set text of {{establish}} and {{carrying}} and the
   secret that blinds `requester_id` cite the Constitution's Section
   3.1.5 at the cited tag (see the {{CC}} reference).  {{establish}} states that the digest the
@@ -1992,12 +2001,11 @@ Note to the RFC Editor: please remove this section before publication.
   the policy and the engine in trace formats 3.3.0 and 4.0.0.  A new
   Open Issues section ({{open}}) holds the issues of this revision.
 
-* Implementation Status records the context policy of the CIRISAgent
-  3.0 development branch, not released: policy version 4 on a
-  development branch, in which two evaluators are called in one pass,
-  two are listed as ablated, `voice` and `fidelity` are rule-blind, and
-  the `guidance` kind is admitted.  It changes no name in this
-  document.
+* Implementation Status records the context policy of CIRISAgent
+  v3.0.0-stable (agent 3.0): policy version 7, in which two evaluators
+  are called in one pass, `voice` is ablated, `voice` and `fidelity`
+  are rule-blind, the `guidance` kind is admitted, and `tkaspdma`
+  reviews a completed task.  It changes no name in this document.
 
 * The document is framed as a carrier-independent specification of the
   context manifest, with the CIRIS agent trace as one binding
@@ -2016,9 +2024,9 @@ Note to the RFC Editor: please remove this section before publication.
 * {{CC}} is pinned at the tag `v1.0-rc23-pre13`, a pre-release of
   1.0-rc23.
 
-* `output_of` is stated as built at commit f20bbe087: an entry is a
-  `call_id` or one of the words `engine` and `unknown`.  `call_id`
-  carries the call's ordinal from that commit.
+* `output_of` is stated as built: an entry is a `call_id` or one of
+  the words `engine` and `unknown`.  `call_id` carries the call's
+  ordinal.
 
 * The trace row's withdrawal follows Section 2.4.1.1 of {{CC}}: the
   key that signed a trace withdraws it, and a person named in a
