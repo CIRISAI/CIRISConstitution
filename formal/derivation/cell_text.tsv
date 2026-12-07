@@ -61,7 +61,8 @@ identity:occurrence	placement	self_collective | targeted_family | targeted_room 
 identity:occurrence_revocation	placement	self_collective | targeted_family | targeted_room | addressed | commons	CC 3.1.3	Its producer signs it at the scope the occurrence it revokes states
 key:record	placement	commons | targeted_family | targeted_room	CC 3.1.3	A key record is placed at federation scope, and a room key's record is placed in its room, a family's room as a community's
 key:revocation	placement	commons | targeted_family | targeted_room	CC 3.1.3	A revocation is placed where the record of the key it revokes is placed.
-key_grant:{axis}	placement	self_collective | targeted_family | targeted_room	CC 3.3.2	the row is placed at the content's scope and reaches the recipient's node because the row *refers to* it
+key_grant:{axis}	placement	self_collective | targeted_family | targeted_room	CC 3.3.2	the row is placed at the content's scope and reaches the recipient voice's nodes because the row *refers to* it
+key_grant:{axis}	subject_rule	attested = recipient voice, recipient_key one live key of it (AV-84 exception) | cardinality 0 | for_key_id: none	CC 3.3.2	`attested_key_id` is the recipient voice.
 community:listing	placement	commons	CC 3.1.1	a federation-scoped `scores` row by a `moderate`-holder of the room
 group:roster	placement	targeted_family | targeted_room	CC 3.2	A public room's roster is public and is read by asking a member's node; every other roster is never enumerable outside its cohort.
 membership:{stage}	placement	targeted_family | targeted_room	CC 3.1.3.2	A **proposal** is an invitation to one key K, targeted at the group (`family_key_id` / `community_key_id`)

@@ -1,7 +1,7 @@
 {
  "_meta": {
   "source": "manifests/family_model.json",
-  "source_sha256": "188a9a61375d4a1f42343b59e7bba8e77946d0603be968f3b962931c4e84cdbf",
+  "source_sha256": "ac899905e4f96d95495ef355217b3c1f8e2c1cd03c8b9e98db795a31a311d8fa",
   "cc_section": "4.5.13",
   "model": "formal/event_lifecycle",
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",
@@ -44,7 +44,7 @@
   },
   "guard": "a guard cell lists what must be held, live or signed for the row to be admitted, as clauses in the grammar of tools/guard_grammar.py, each with the sections that state it and whether it says the whole statement; a failed clause refuses the row only where it reads the row alone, and elsewhere the row is kept and the clause's word says how it is read (void, contested, exclude, withhold); an empty list with source generic is a transition for which no guard is typed, which is not a claim that the text states none",
   "guards": {
-   "statements": 61,
+   "statements": 62,
    "guarded_transitions": 29,
    "marks": {
     "refuse": 31,
@@ -13711,11 +13711,18 @@
         "reach": "partial"
        },
        {
-        "guard": "each(subject) one identity:occurrence@admitted[attested=key] else exclude+recipient_excluded",
+        "guard": "each(val:recipient_key) one identity:occurrence@admitted[attested=key] else exclude+recipient_excluded",
         "cc_ref": [
          "CC 3.3.6.1"
         ],
         "reach": "partial"
+       },
+       {
+        "guard": "member(attested,object) at head else void(key_grant_recipient_not_seat)",
+        "cc_ref": [
+         "CC 3.3.2"
+        ],
+        "reach": "whole"
        }
       ],
       "source": "cc-table"

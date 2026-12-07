@@ -328,7 +328,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "6dcf3d20680eb37359ceb28d7c8b0e981eb1517cb45c4d56435e9a61da083cd3",
+    "registry_sha256": "0feab08ca3ce4e907fbbcb812b0686b730ca653a7d515ebfa0cf4459af004b04",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -343,7 +343,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "48a81c2e4c99ccebb3d91aa792d7e79bbdbbe58ca7c65e73c7c2487c424a261b"
+    "source_sha256": "d359e487b4452a3c57fa5b4350f708bd9d567a4db317aa16633cbd554c3d1b69"
   },
   "families": [
     {
@@ -3251,7 +3251,7 @@
       "reserved": true,
       "reserved_rule": {
         "cc_ref": "CC 3.3.2",
-        "rule": "sealer-only: attesting_key_id speaks for the content/stream owner (content, stream) or is the epoch's minter (epoch); attested_key_id = the recipient occurrence; never withdrawn"
+        "rule": "sealer-only: attesting_key_id speaks for the content/stream owner (content, stream) or is the epoch's minter (epoch); attested_key_id = the recipient voice, recipient_key the one key of it the wrap is made to; never withdrawn"
       },
       "segments": [
         {

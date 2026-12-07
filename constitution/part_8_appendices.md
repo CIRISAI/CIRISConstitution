@@ -2912,11 +2912,12 @@ Fold:
 Count: `none`
 
 Guard:
-- attest: `each(subject) one identity:occurrence@admitted[attested=key] else exclude+recipient_excluded` (CC 3.3.6.1)
+- attest: `each(val:recipient_key) one identity:occurrence@admitted[attested=key] else exclude+recipient_excluded` (CC 3.3.6.1)
+- attest: `member(attested,object) at head else void(key_grant_recipient_not_seat)` (CC 3.3.2)
 - attest: `when(one retirement:{state}@admitted[attested=object]) one archive_release:{basis}@admitted[id=ref:*] else exclude` (CC 3.1.5)
 
 Fold:
-- `key=dimension,attesting_key_id,attested_key_id,axis_identity; pick=union; cut=none; by=node` (CC 3.3.2, CC 3.1.3)
+- `key=dimension,attesting_key_id,attested_key_id,recipient_key,axis_identity; pick=union; cut=none; by=node` (CC 3.3.2, CC 3.1.3)
 - `@axis=epoch|stream: key=stream_id; pick=union; bound=raise_only(epoch)` (CC 5.1)
 
 In time:
@@ -2927,7 +2928,7 @@ In time:
 - on fold(no_wrap_target): emit `hard_case:recipient_excluded` by infra:attest (CC 4.4.3.16)
 - @community on admitted(membership:{stage}): emit `key_grant:epoch` by author (CC 4.4.3.16)
 
-Body: `author`, `dimension`, `axis`, `wrap_algorithm`, `wrapped_dek`, `at_rest_sha256`, `owner`, `community`, `minter`, `epoch`, `stream_id`, `asserted_at`
+Body: `author`, `dimension`, `axis`, `recipient_key`, `wrap_algorithm`, `wrapped_dek`, `at_rest_sha256`, `owner`, `community`, `minter`, `epoch`, `stream_id`, `asserted_at`
 
 **`lawful_order:release`** — Rules, thing
 

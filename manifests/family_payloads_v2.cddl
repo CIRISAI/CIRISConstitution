@@ -244,11 +244,12 @@ custody-ack = {
   * tstr => ceg-value,
 }
 
-; key_grant:{axis}: authored by the sealer; sub is the recipient.
+; key_grant:{axis}: authored by the sealer; sub is the recipient voice, and recipient_key the one key of it the wrap is made to.
 key-grant = {
   "author": identity-ref,                   ; The sealer.
   "dimension": tstr,                        ; key_grant:{axis}:v1.
   "axis": "content" / "epoch" / "stream",   ; The same axis as the leaf.
+  "recipient_key": identity-ref,            ; The one key of the voice in sub whose KEM key the wrap is made to, a live key of that voice; one row per key.
   "wrap_algorithm": "x25519_mlkem768_aes256_gcm_hkdf_sha256" / "xwing_hpke_aes256_gcm_hkdf_sha256", ; The v2 wire string on a wrap to the content-KEM keys of an occurrence; the X-Wing string on a wrap to a room key, which carries no other.
   "wrapped_dek": bstr,                      ; The wrapped data-encryption key, as bytes. On a wrap to a room key: the X-Wing encapsulation of 1120 bytes, then the AEAD ciphertext of the sealed map.
   ? "at_rest_sha256": hash-digest,          ; The content's at-rest digest. (on the content axis)
@@ -401,7 +402,7 @@ identity-occurrence = {
   "occurrence_key_id": identity-ref,        ; The participant's key, equal to the CWT sub; its own statement over the payload is the second voice.
   "device_class": "phone" / "laptop" / "server" / "embedded" / "agent" / "service", ; A closed set; agent stands only under an agent's own identity.
   ? "hardware_attestation": bstr,           ; The attestation blob, as bytes. (where the occurrence carries one)
-  ? "transport_destination": transport-destination, ; The RNS members of the binding's table. (where the occurrence binds an address)
+  ? "transport_destination": transport-destination, ; The RNS members of the binding's table. On an occurrence of any other key it is refused, occurrence_transport_not_node. (where the occurrence binds an address, and only where the identity_type set of identity_key_id contains node)
   ? "encryption_pubkeys": encryption-pubkeys, ; The content-KEM keys. (where the occurrence is a wrap target)
   ? "room_binding_xwing_pubkey": bstr .size 1216, ; The identity's binding key on this device: an X-Wing public key, the ML-KEM-768 key of 1184 bytes then the X25519 key of 32 bytes. Neither half repeats a half of another KEM key on the row. (where the identity makes bindings in private rooms)
   ? "build_manifest_hash": hash-digest,     ; The hash of the pipeline-signed manifest. (where the occurrence names its build)
@@ -409,7 +410,7 @@ identity-occurrence = {
   ? "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: each cohort where a binding of a node its owner owns is placed, and self. A seat's binding the first bundle of a lineage names may state none. (unless the row is a seat's binding the first bundle of a lineage names)
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  ? "dial_hints": [1*8 [uint .le 255, bstr .size (0..255)]], ; An ordered sequence, most preferred first, of at most eight hints. Each is a type and a body, the body byte for byte that of the node code (CC 2.6.8). Never empty: absence is its one encoding. (where the occurrence gives places to dial; on a serve seat's binding in a genesis bundle)
+  ? "dial_hints": [1*8 [uint .le 255, bstr .size (0..255)]], ; An ordered sequence, most preferred first, of at most eight hints. Each is a type and a body, the body byte for byte that of the node code (CC 2.6.8). Never empty: absence is its one encoding. (where the occurrence gives places to dial, and only where the identity_type set of identity_key_id contains node; on a serve seat's binding in a genesis bundle)
   "refs": self-roster-refs,                 ; The self-roster head the signer stood on; a merge's further tips; and the rows the occurrence cites.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   ? "valid_until": ms-time,                 ; Later than asserted_at (CC 2.6.2). (where the occurrence states its own end)

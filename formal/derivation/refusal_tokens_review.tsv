@@ -19,12 +19,14 @@ INTERNAL_ERROR	http_code		wire error code of the HTTP surface
 MALFORMED_REQUEST	http_code		wire error code of the HTTP surface
 MEASUREMENT_METHODOLOGY	not_a_token		registry or manifest member, or a file name
 min_feature_dim	not_a_token		payload or envelope member
+minter_key_id	not_a_token		payload or envelope member
 n_eff_floor	not_a_token		payload or envelope member
 NEVER_ALLOWED	not_a_token		enum of another surface (shutdown severity, trace result, capability gate, guardrail)
 NOT_FOUND	http_code		wire error code of the HTTP surface
 not_measured	not_a_token		enumeration value, not a fault
 RATE_LIMITED	http_code		wire error code of the HTTP surface
 RECEIPT_QUORUM_NOT_MET	http_code		wire error code of the HTTP surface
+recipient_key	not_a_token		payload or envelope member
 requester_id	not_a_token		payload or envelope member
 requester_kind	not_a_token		payload or envelope member
 RESERVED_PREFIX_VIOLATION	http_code		wire error code of the HTTP surface
@@ -425,6 +427,7 @@ keeps_cites_no_end	concludes_nothing		the text says concludes nothing
 keff_saturation	not_a_token		registry or manifest member, or a file name
 key_exchange	not_a_token		charter or bundle member
 key_grant	not_a_token		family or row-type name
+key_grant_key_not_of_voice	concludes_nothing		the text says concludes nothing
 key_id	not_a_token		payload or envelope member
 key_record_bad_attestation_evidence	refusal		the text says refused
 key_record_bad_pq_custody	refusal		the text says refused
@@ -523,6 +526,7 @@ occurrence_mixes_person_and_machine	concludes_nothing		the text says concludes n
 occurrence_of	not_a_token		payload or envelope member
 occurrence_revocation	not_a_token		family or row-type name
 occurrence_role	not_a_token		payload or envelope member
+occurrence_transport_not_node	refusal		the text says refused
 onion_hop_ml_kem_768_reuse	refusal		the text says refused
 onion_hop_x25519_reuse	refusal		the text says refused
 onion_tier_unavailable_floor	report		the onion tier is unavailable at a node; the client shows the counts
@@ -783,7 +787,7 @@ room_key_occurrence_outside_room	refusal		the text says refused
 room_key_binding_outside_room	refusal		the text says refused
 room_row_signer_not_room_key	refusal		the text says refused
 widening_binding_not_held	hold		the cosignature waits until the joiner binding is held
-key_grant_recipient_not_seat	refusal		the text says refused
+key_grant_recipient_not_seat	concludes_nothing		the text says concludes nothing
 xwing_hpke_aes256_gcm_hkdf_sha256	not_a_token		a wrap_algorithm value
 leaf_key	not_a_token		an element of a leaf vouch entry
 leaf_vouch_max_secs	not_a_token		a constant

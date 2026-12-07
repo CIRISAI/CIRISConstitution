@@ -790,7 +790,7 @@ def family_payloads():
             "author": iref(1), "dimension": "custody:ack:v1", "custody_state": "here", "evidence_refs": [dig], "size": 4096,
             "asserted_at": t}),
         "key-grant": ("key_grant:.axis", {
-            "author": iref(0), "dimension": "key_grant:epoch:v1", "axis": "epoch",
+            "author": iref(0), "dimension": "key_grant:epoch:v1", "axis": "epoch", "recipient_key": iref(3),
             "wrap_algorithm": "x25519_mlkem768_aes256_gcm_hkdf_sha256", "wrapped_dek": bytes(40), "community": gref(5),
             "minter": iref(0), "epoch": 3, "asserted_at": t}),
         "identity-occurrence": ("identity:occurrence", {
@@ -1074,7 +1074,9 @@ def family_payload_samples():
         ("key-grant", "key_grant:{axis} payload", cde(P["key-grant"]), [
             ("a grant under the v1 wrap", W("key-grant", wrap_algorithm="hpke_rfc9180_base_x25519_aes_gcm")),
             ("a wrapped key in base64", W("key-grant", wrapped_dek="AAAA")),
-            ("a grant with no axis", D("key-grant", "axis"))]),
+            ("a grant with no axis", D("key-grant", "axis")),
+            ("a grant that names no key of the voice", D("key-grant", "recipient_key")),
+            ("a key named by a bare key", W("key-grant", recipient_key=bytes(32)))]),
         ("key-grant", "key_grant:{axis} payload of a wrap to a room key",
          W("key-grant", wrap_algorithm=XWING_WRAP, wrapped_dek=bytes(1120 + 16 + 40)), [
             ("a wrap under an unnamed X-Wing string", W("key-grant", wrap_algorithm="xwing_aes256_gcm"))]),
@@ -1491,6 +1493,8 @@ def family_payload_rule(root, p, family=None):
                 "stream": ("stream_id", "epoch", "owner")}.get(p.get("axis"), ())
         if _segment(dim, 1) != p.get("axis") or any(m not in p for m in need):
             return PAYLOAD_INVALID
+        if "recipient_key" not in p:
+            return PAYLOAD_INVALID                        # the one key of the voice in sub the wrap is made to, on every axis (CC 3.3.2)
         if p.get("wrap_algorithm") == XWING_WRAP and len(p.get("wrapped_dek", b"")) <= 1120 + 16:
             return PAYLOAD_INVALID                        # the encapsulation, then a ciphertext that holds more than its tag (CC 2.6.1.11)
     if root == "delivery-ack" and _segment(dim, 1) != p.get("stream_id"):
@@ -1982,6 +1986,8 @@ def family_payload_rule_checks():
         ("membership-resignation", dict(P["membership-resignation"][1], author=iref(0)), None),
         ("custody-ack", _without(P["custody-ack"][1], "size"), None),
         ("key-grant", _without(P["key-grant"][1], "minter"), None),
+        ("key-grant", _without(P["key-grant"][1], "recipient_key"), None),
+        ("key-grant", _without(dict(P["key-grant"][1], dimension="key_grant:content:v1", axis="content", at_rest_sha256=[-16, bytes(32)], owner=iref(0)), "recipient_key"), None),
         ("key-grant", dict(P["key-grant"][1], dimension="key_grant:content:v1"), None),
         ("key-grant", dict(P["key-grant"][1], wrap_algorithm=XWING_WRAP, wrapped_dek=bytes(1120)), None),
         ("key-grant", dict(P["key-grant"][1], wrap_algorithm=XWING_WRAP, wrapped_dek=bytes(1120 + 16)), None),
@@ -2255,7 +2261,7 @@ FAMILY_RULE_HEAD = {
     "slashing-verdict": "slashing:{outcome} (CC 3.1.9.2): authored by a holder of the slash duty; type scores; sub is the subject of the verdict.",
     "content-class-label": "content_class:{class} (CC 3.3.12): authored by the producer, or on reported by the member of the room who raises it; type scores. The row it labels stands under the also role cites; a reported row is placed at the room's scope.",
     "custody-ack": "custody:{kind}: the device's own report; author, iss and sub are the device.",
-    "key-grant": "key_grant:{axis}: authored by the sealer; sub is the recipient.",
+    "key-grant": "key_grant:{axis}: authored by the sealer; sub is the recipient voice, and recipient_key the one key of it the wrap is made to.",
     "delivery-ack": "delivery_ack:{stream_id}: authored by the subscriber; author, iss and sub are the subscriber.",
     "trust-accepts": "trust:accepts (CC 3.2 T3, CC 4.4.3.34, CC 2.7.11): the owner's edge, signed by any live key of the owner's roster; a node's own edge is read only while its owner has signed none. sub is what the edge accepts: a lineage's name where it attaches a root, a Transparency Service's key thumbprint or identity, or on the admission walk an author's identity or a group's id. The edge names no refs.head and carries no scope. The members this form names; its further members are the store's.",
     "build-manifest-row": "provenance:build_manifest:{target} (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores; the manifest blob is unsigned and cited by its digest.",
@@ -2410,6 +2416,18 @@ def occurrence_rule(p, types):
     return None
 
 
+OCCURRENCE_TRANSPORT = "occurrence_transport_not_node"
+TRANSPORT_MEMBERS = ("transport_destination", "transit_xwing_pubkey", "onion_hop_xwing_pubkey", "onion_relay", "dial_hints")
+
+
+def occurrence_transport_rule(p, types):
+    """CC 3.3.6.2: an occurrence carries a transport member only where the identity_type set of its identity_key_id
+    contains node; any other carrying one is refused at admission. `types` as for occurrence_rule."""
+    if any(m in p for m in TRANSPORT_MEMBERS) and "node" not in types.get(p["identity_key_id"], set()):
+        return OCCURRENCE_TRANSPORT
+    return None
+
+
 def second_row_checks():
     """(line, problems): the amendment's digest against its approval, and the occurrence's person/machine rule."""
     bad, P = [], family_payloads()
@@ -2432,6 +2450,16 @@ def second_row_checks():
     for why, p, want in ocases:
         if occurrence_rule(p, types) != want:
             bad.append(f"occurrence rule: {why} gives {occurrence_rule(p, types)}, the text gives {want}")
+    node, td = iref(9), {"reticulum_x25519_pubkey": bytes([1]) * 32}
+    ttypes = dict(types, **{node: {"node"}})
+    tcases = [("a node's occurrence with its destination", dict(occ, identity_key_id=node, transport_destination=td), None),
+              ("a person's occurrence with no transport member", occ, None)]
+    tcases += [(f"an agent's occurrence carrying {m}", dict(occ, identity_key_id=iref(8), occurrence_key_id=agent, device_class="agent", **{m: td}),
+                OCCURRENCE_TRANSPORT) for m in TRANSPORT_MEMBERS]
+    tcases += [("a person's occurrence carrying dial_hints", dict(occ, dial_hints=[[0, b"x"]]), OCCURRENCE_TRANSPORT)]
+    for why, p, want in tcases:
+        if occurrence_transport_rule(p, ttypes) != want:
+            bad.append(f"occurrence transport rule: {why} gives {occurrence_transport_rule(p, ttypes)}, the text gives {want}")
     bk = bytes([9]) * 1216
     bocc = dict(occ, room_binding_xwing_pubkey=bk)
     bcases = [("an occurrence with a binding key of its own", bocc, None),
@@ -2459,7 +2487,8 @@ def second_row_checks():
         if room_key_record_rule(p) != want:
             bad.append(f"room key record rule: {why} gives {room_key_record_rule(p)}, the text gives {want}")
     return (f"rules over a second row: {len(cases)} amendment cases ({AMENDMENT_MISMATCH} on a differing and on an absent digest), "
-            f"{len(ocases)} occurrence cases ({OCCURRENCE_MIXED} on an agent key or device_class agent under a person)"), bad
+            f"{len(ocases)} occurrence cases ({OCCURRENCE_MIXED} on an agent key or device_class agent under a person), "
+            f"{len(tcases)} transport cases ({OCCURRENCE_TRANSPORT} on a transport member under any identity but a node's)"), bad
 
 
 # ---------------------------------------------------------------- a build pipeline's standing (CC 3.1.2.1, CC 4.2.1)
