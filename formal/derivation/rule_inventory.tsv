@@ -2523,7 +2523,7 @@ p4	420	4.4.3.4	family	audience	replication	custody	is	states	3.1.3.3	Community a
 p4	421	4.4.3.4	family	audience	replication	custody	is	states		Commons scopes (species, biosphere, federation): plaintext; custody:ack at federation scope forms the holder directory; anyone reads	table
 p4	422	4.4.3.4	family	audience	replication	community,custody	is	states	3.2	A public room (cohort_subkind public) at community scope is plaintext with no DEK, custody:ack at federation scope and a community:listing row; anyone reads on request; replicated to the roster's nodes	table
 p4	424	4.4.3.4	family	audience	replication	custody	is	states	3.1.3.3	Within a self or family cohort a device's custody:ack for a blob is permitted at the blob's own scope and replicated only to members, never to a non-member	
-p4	426	4.4.3.4	family	key_plane	body	community,key_grant	MUST	states	3.1.3.3,6.1.5.3,5.1	Community and affiliations content is encrypted at rest under one per-community epoch DEK wrapped to every current member occurrence at each sealed write; holding claims reach members only	
+p4	426	4.4.3.4	family	key_plane	body	community,key_grant	MUST	states	3.1.3.3,6.1.5.3,5.1	Community and affiliations content is encrypted at rest under one per-community epoch DEK wrapped once per epoch to every current member occurrence; holding claims reach members only	
 p4	426	4.4.3.4	family	key_plane	lifecycle	community,key_grant	is	states	4.4.3.5	A member admitted since the epoch DEK was minted is wrapped when the minter's roster gains them, with no content write; a wrap is never recalled; the epoch rotates before the next seal after a removal	
 p4	426	4.4.3.4	family	key_plane	body	key_grant	MUST	states	4.4.3.16,5.1	wrap_algorithm v2 (hybrid PQC) is mandatory for community DEK wraps	
 p4	426	4.4.3.4	family	key_plane	body	*	is	states		The seal covers the content body only (inline body, chunk, stream segment); attestation rows, directory, holding claims, key_grant metadata, blob provenance and transparency logs are not encrypted at rest	
@@ -2531,7 +2531,7 @@ p4	426	4.4.3.4	family	key_plane	body	community	is	exception		The only plaintext 
 p4	428	4.4.3.4	kernel	audience	replication	*	is	states	6.1.5.3	A node never holds bytes it cannot account for: it inspects plaintext Commons bytes or is a cohort member holding ciphertext its owner can open; no stranger holds opaque blobs	
 p4	430	4.4.3.4	family	key_plane	body	community	is	exception	3.2	cohort_subkind infrastructure and public opt out of the DEK cascade and are Commons-tier: plaintext, holding claims at federation scope, no DEK	
 p4	430	4.4.3.4	family	placement	placement	conformance,attestation	is	states		Node-to-canonical traces (conformance and registry_consensus emissions to a governance community) are cohort_scope federation, plaintext and world-readable	
-p4	434	4.4.3.5	family	key_plane	lifecycle	community,key_grant	is	restates	4.4.3.22	After a community member removal each minter rotates its epoch DEK before its next sealed write so the removed member receives no new content; what they already received stays	
+p4	434	4.4.3.5	family	key_plane	lifecycle	community,key_grant	is	restates	4.4.3.22	After a community member removal each minter whose epoch key reached a departed device rotates its epoch DEK before its next sealed write so the removed member receives no new content; what they already received stays	
 p4	438	4.4.3.6	family	supersede	body	community	is	states	3.2	A community membership change is a new version of the roster record admitted under the group's quorum and chained by prev_head_digest, never a single-signer supersedes Contribution	
 p4	438	4.4.3.6	family	cosign	governance	community	is	states		The substrate evaluates the current community's consensus_protocol (the five kinds of CC 3.3.4, as for a family) and any subkind-specific admission requirements	
 p4	441	4.4.3.6	family	admission_order	cosign_rule	community,hard_case	is	states		A community change short of the current consensus_protocol's voices is held as the event's own voices	
@@ -2756,7 +2756,7 @@ p4	998	4.4.3.21	family	key_plane	none	family,key_grant	is	states		Family resolut
 p4	1004	4.4.3.22	kernel	key_plane	lifecycle	key_grant	is	states	4.4.3.5,4.5.12.1	A removal is never retroactive at any scope: every key_grant the removed member holds stays and no historical content is re-encrypted	
 p4	1004	4.4.3.22	kernel	key_plane	lifecycle	key_grant	is	states		After removal the member receives nothing new	
 p4	1006	4.4.3.22	family	key_plane	lifecycle	key_grant	is	applies	4.4.3.16	At self and family scope each write seals under a fresh per-write DEK, so the substrate stops wrapping new DEKs to the removed key; nothing is rotated	
-p4	1007	4.4.3.22	family	key_plane	lifecycle	key_grant	is	applies	4.4.3.4	At community and affiliation scope each minter rotates its epoch DEK before its next sealed write after a removal; the removed member gets no grant on it	
+p4	1007	4.4.3.22	family	key_plane	lifecycle	key_grant	is	applies	4.4.3.4	At community and affiliation scope each minter whose epoch key reached a departed device rotates it before its next sealed write; the removed member gets no grant on it	
 p4	1010	4.4.3.22	kernel	key_plane	lifecycle	key_grant	is	restates		Existing key_grants to a removed member stay; self/family stop new wraps; community/affiliation minters rotate epoch DEK before next write	pseudo-code restating 1004-1007
 p4	1017	4.4.3.22	kernel	withdraw	lifecycle	withdraws	is	restates	4.5.3,2.4.1	Historical state is never retroactively re-keyed: withdraws is not retroactive	
 p4	1026	4.4.3.23	family	roster_fold	projection	identity_occurrence	is	states		The self-collective is the current, unevicted, unexpired identity_occurrence rows naming identity_key_id I, plus I itself	
@@ -2780,7 +2780,7 @@ p4	1088	4.4.3.27	family	consent_fold	window	consent	is	states		Compliance is the
 p4	1095	4.4.3.27	family	moderation	window	consent,hard_case	is	states		If the deadline passes with no deletion_complete the substrate emits hard_case:deletion_window_breach against T	
 p4	1099	4.4.3.27	kernel	moderation	projection	hard_case,detection	is	restates	4.5.2	The hard_case emission is the primitive signal; derived detectors compose on top of it	
 p4	1106	4.4.3.28	family	cosign	cosign_rule	consent	is	states	3.3.5	A pair is ratified only when both grant and accept halves exist, neither withdrawn, both with stance granted	
-p4	1110	4.4.3.28	family	withdraw	lifecycle	consent	is	restates	4.4.3.30	A withdrawn half is gone from ratification	
+p4	1110	4.4.3.28	family	withdraw	lifecycle	consent	is	restates	4.4.3.30	Each signer's latest half is picked over all its rows and dropped if withdrawn; a withdrawal ends that signer's side until a new half	
 p4	1111	4.4.3.28	family	supersede	lifecycle	consent	is	states		Each signer's own latest half by asserted_at stands; the pair is ratified when a live grant and a live accept name each other; a half naming no counterpart counts for nothing	
 p4	1111	4.4.3.28	family	signer	signer_rule	consent	is	restates		The grant is signed by the user naming the agent occurrence; the accept by the agent occurrence naming the user	
 p4	1115	4.4.3.28	family	subject	subject_rule	consent	is	states		Each half names the other: grant.subject_key_id equals accept's signer and accept.subject_key_id equals grant's signer	
@@ -2800,7 +2800,7 @@ p4	1153	4.4.3.30	family	supersede	lifecycle	consent	is	states		A later grant is 
 p4	1159	4.4.3.30	family	supersede	projection	consent	is	states		Among the grants that remain, one in the causal past of another is out; concurrent grants both count and their scopes unite	
 p4	1165	4.4.3.30	family	consent_fold	projection	consent	is	states		Result: revoked if no grant stands and a revoke exists; expired if only expired rows remain	
 p4	1168	4.4.3.30	family	expiry	lifecycle	consent	is	states		A grant is expired when a consent:state:expired row names it in consent_supersedes or its valid_until passed without renewal; otherwise granted	
-p4	1173	4.4.3.30	family	consent_fold	projection	consent	MAY	states		A substrate may cache resolution per (T, s) until the earliest valid_until it read, invalidating on any new consent write from a party of s or admitted withdraws against a row it read or an expiry of a row it read	
+p4	1173	4.4.3.30	family	consent_fold	projection	consent	MAY	states		A substrate may cache resolution per (T, s) until the earliest valid_until it read, invalidating on any new consent write from a party of s, admitted withdraws against a row it read, an expiry of a row it read, or the reader's first holding of the end of a key that signed a row it read	
 p4	1179	4.4.3.31	family	expiry	window	consent	is	states		TEMPORARY is consent:state:granted with valid_until = asserted_at + 14d by default and auto-renew on interaction	table
 p4	1180	4.4.3.31	family	consent_fold	cosign_rule	consent	is	restates	4.4.3.28	PARTNERED is the bilateral pair under one bilateral_pair_id with no valid_until	table
 p4	1181	4.4.3.31	family	consent_fold	lifecycle	consent	is	restates	4.4.3.26	ANONYMOUS is revocation plus the decay protocol; the substrate emits stage milestones; the agent honors stage constraints	table
@@ -2813,7 +2813,6 @@ p4	1217	4.4.3.32	kernel	trust_fold	none	attestation	MAY	states		Consumers may re
 p4	1219	4.4.3.32	kernel	trust_fold	none	attestation	MAY	states		Different consumers may weight rungs differently or require more than one	
 p4	1221	4.4.3.32	kernel	admission_order	body	attestation	is	states	1.2	Emissions use the attestation:{mechanism} form; the attestation:l{N} form is rejected at admission	
 p4	1227	4.4.3.33	family	trust_fold	evidence_screen	agent_files	is	states		An agent_files attestation at or above the root's published threshold from a key of the root's conferring roster puts a file in default-trust	
-p4	1227	4.4.3.33	stewardship	trust_fold	formula	agent_files	is	states		The shipped default root publishes score >= 0.7 as its agent_files threshold	
 p4	1227	4.4.3.33	kernel	trust_fold	none	agent_files	is	restates	4.4.3.34	The shipped root is a default, never the root; a consumer pinning another root takes that root's published set	
 p4	1227	4.4.3.33	mechanism	endpoint	none	agent_files	is	states		The default root's install endpoint resolves default files by the Layer 1 rule	
 p4	1229	4.4.3.33	family	signer	signer_rule	agent_files	MAY	states		Any federation-key holder may emit agent_files attestations; the wire admits them, consumer policy decides whether to surface them	
@@ -2872,8 +2871,8 @@ p4	1300	4.4.3.37	kernel	trust_fold	formula	cert_validity,attestation	is	states	4
 p4	1304	4.4.3.37	kernel	conformance	none		SHOULD	states		Consumer libraries should expose Trust-Fresh as a named one-call helper; it is not a wire primitive	
 p4	1308	4.4.3.38	kernel	trust_fold	none	attestation	is	states		Under one-hop transitive trust a consumer trusts an attestation whose attesting_key_id has been vouched for by its pinned trust set	
 p4	1312	4.4.3.39	kernel	trust_fold	formula	attestation	is	states		Under weighted graph trust the consumer propagates transitive trust weighted by bootstrap distance with confidence decay per hop	
-p4	1316	4.4.4	kernel	trust_fold	none	licensure	is	states		A sovereign agent and a registry steward asserting the same score are wire-identical; consumer policy weights by attester source; the substrate is source-neutral	
-p4	1318	4.4.4	kernel	registration	none		is	states		Sovereign and registered paths both produce federation membership; neither path is a gate	
+p4	1316	4.4.4	kernel	trust_fold	none	licensure	is	states		A licensure row has one shape whoever signs it; a reader's policy weights it by its signer; the substrate admits it by the same rules whatever its source	
+p4	1318	4.4.4	kernel	registration	none		is	states		What differs between signers is the attestation surface, the kind of claim the federation can compose about a participant	
 p4	1322	4.5	stewardship	amendment	none		is	restates	4.2	Rule changes ride Contributions, are adjudicated by quorum and gated against capture; the halt is the backstop	
 p4	1326	4.5.1	stewardship	amendment	none		is	states		Rule-layer changes route through a PROPOSAL Contribution, witness diversity N=3, WA quorum, reconsideration with fresh-quorum recusal, then accord-roster sign-off	
 p4	1332	4.5.1	stewardship	amendment	none		is	states	4.2.3,4.2.6,4.2.1.1	Amendment sign-off is a strict majority of the standing accord roster counted as every accord threshold is, never a fixed count	
