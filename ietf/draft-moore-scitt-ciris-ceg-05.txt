@@ -4,8 +4,8 @@
 
 Supply Chain Integrity, Transparency, and Trust                 E. Moore
 Internet-Draft                                                 CIRIS L3C
-Intended status: Informational                           4 December 2026
-Expires: 7 June 2027
+Intended status: Informational                           7 December 2026
+Expires: 10 June 2027
 
 
     Signed Attestation Rows of the CIRIS Epistemic Grammar and Their
@@ -53,7 +53,7 @@ Status of This Memo
 
 
 
-Moore                      Expires 7 June 2027                  [Page 1]
+Moore                     Expires 10 June 2027                  [Page 1]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -63,7 +63,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 7 June 2027.
+   This Internet-Draft will expire on 10 June 2027.
 
 Copyright Notice
 
@@ -109,7 +109,7 @@ Table of Contents
 
 
 
-Moore                      Expires 7 June 2027                  [Page 2]
+Moore                     Expires 10 June 2027                  [Page 2]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -165,7 +165,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 3]
+Moore                     Expires 10 June 2027                  [Page 3]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -221,7 +221,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 4]
+Moore                     Expires 10 June 2027                  [Page 4]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -277,7 +277,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 5]
+Moore                     Expires 10 June 2027                  [Page 5]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -333,7 +333,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 6]
+Moore                     Expires 10 June 2027                  [Page 6]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -389,7 +389,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 7]
+Moore                     Expires 10 June 2027                  [Page 7]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -445,7 +445,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 8]
+Moore                     Expires 10 June 2027                  [Page 8]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -501,7 +501,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                  [Page 9]
+Moore                     Expires 10 June 2027                  [Page 9]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -557,7 +557,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 10]
+Moore                     Expires 10 June 2027                 [Page 10]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -613,7 +613,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 11]
+Moore                     Expires 10 June 2027                 [Page 11]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -669,7 +669,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 12]
+Moore                     Expires 10 June 2027                 [Page 12]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -725,7 +725,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 13]
+Moore                     Expires 10 June 2027                 [Page 13]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -781,7 +781,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 14]
+Moore                     Expires 10 June 2027                 [Page 14]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -837,7 +837,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 15]
+Moore                     Expires 10 June 2027                 [Page 15]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -893,7 +893,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 16]
+Moore                     Expires 10 June 2027                 [Page 16]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -949,7 +949,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 17]
+Moore                     Expires 10 June 2027                 [Page 17]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1005,7 +1005,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 18]
+Moore                     Expires 10 June 2027                 [Page 18]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1061,7 +1061,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 19]
+Moore                     Expires 10 June 2027                 [Page 19]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1117,7 +1117,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 20]
+Moore                     Expires 10 June 2027                 [Page 20]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1173,7 +1173,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 21]
+Moore                     Expires 10 June 2027                 [Page 21]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1229,7 +1229,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 22]
+Moore                     Expires 10 June 2027                 [Page 22]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1285,7 +1285,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 23]
+Moore                     Expires 10 June 2027                 [Page 23]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1341,7 +1341,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 24]
+Moore                     Expires 10 June 2027                 [Page 24]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1397,7 +1397,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 25]
+Moore                     Expires 10 June 2027                 [Page 25]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1453,7 +1453,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 26]
+Moore                     Expires 10 June 2027                 [Page 26]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1509,7 +1509,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 27]
+Moore                     Expires 10 June 2027                 [Page 27]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1565,7 +1565,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 28]
+Moore                     Expires 10 June 2027                 [Page 28]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1621,7 +1621,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 29]
+Moore                     Expires 10 June 2027                 [Page 29]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1677,7 +1677,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 30]
+Moore                     Expires 10 June 2027                 [Page 30]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1733,7 +1733,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 31]
+Moore                     Expires 10 June 2027                 [Page 31]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1789,7 +1789,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 32]
+Moore                     Expires 10 June 2027                 [Page 32]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1845,7 +1845,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 33]
+Moore                     Expires 10 June 2027                 [Page 33]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1901,7 +1901,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 34]
+Moore                     Expires 10 June 2027                 [Page 34]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -1957,7 +1957,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 35]
+Moore                     Expires 10 June 2027                 [Page 35]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2013,7 +2013,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 36]
+Moore                     Expires 10 June 2027                 [Page 36]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2069,7 +2069,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 37]
+Moore                     Expires 10 June 2027                 [Page 37]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2125,7 +2125,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 38]
+Moore                     Expires 10 June 2027                 [Page 38]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2181,7 +2181,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 39]
+Moore                     Expires 10 June 2027                 [Page 39]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2237,7 +2237,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 40]
+Moore                     Expires 10 June 2027                 [Page 40]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2293,7 +2293,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 41]
+Moore                     Expires 10 June 2027                 [Page 41]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2349,7 +2349,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 42]
+Moore                     Expires 10 June 2027                 [Page 42]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2405,7 +2405,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 43]
+Moore                     Expires 10 June 2027                 [Page 43]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2461,7 +2461,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 44]
+Moore                     Expires 10 June 2027                 [Page 44]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2517,7 +2517,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 45]
+Moore                     Expires 10 June 2027                 [Page 45]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2573,7 +2573,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 46]
+Moore                     Expires 10 June 2027                 [Page 46]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2629,7 +2629,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 47]
+Moore                     Expires 10 June 2027                 [Page 47]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2685,7 +2685,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 48]
+Moore                     Expires 10 June 2027                 [Page 48]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2741,7 +2741,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 49]
+Moore                     Expires 10 June 2027                 [Page 49]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2797,7 +2797,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 50]
+Moore                     Expires 10 June 2027                 [Page 50]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2853,7 +2853,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 51]
+Moore                     Expires 10 June 2027                 [Page 51]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2909,7 +2909,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 52]
+Moore                     Expires 10 June 2027                 [Page 52]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -2965,7 +2965,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 53]
+Moore                     Expires 10 June 2027                 [Page 53]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3021,7 +3021,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 54]
+Moore                     Expires 10 June 2027                 [Page 54]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3077,7 +3077,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 55]
+Moore                     Expires 10 June 2027                 [Page 55]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3133,7 +3133,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 56]
+Moore                     Expires 10 June 2027                 [Page 56]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3189,7 +3189,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 57]
+Moore                     Expires 10 June 2027                 [Page 57]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3245,7 +3245,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 58]
+Moore                     Expires 10 June 2027                 [Page 58]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3301,7 +3301,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 59]
+Moore                     Expires 10 June 2027                 [Page 59]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3357,7 +3357,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 60]
+Moore                     Expires 10 June 2027                 [Page 60]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3377,11 +3377,11 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 17.2.  Informative References
 
    [CC]       CIRIS L3C, "CIRIS Constitution, pre-release tag
-              v1.0-rc23-pre13", December 2026,
+              v1.0-rc23-pre17", December 2026,
               <https://github.com/CIRISAI/CIRISConstitution/tree/
-              v1.0-rc23-pre13>.  The tag v1.0-rc23-pre13, a pre-release
+              v1.0-rc23-pre17>.  The tag v1.0-rc23-pre17, a pre-release
               of 1.0-rc23, is commit
-              835509a21d1fed916596778384b462461477e51a.
+              844d6eddf4b0655cdc72142da786d6a012c99c7d.
 
    [CC-VECTORS]
               CIRIS L3C, "CIRISVerify v23.4.1",
@@ -3413,7 +3413,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 61]
+Moore                     Expires 10 June 2027                 [Page 61]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3469,7 +3469,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 62]
+Moore                     Expires 10 June 2027                 [Page 62]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3525,7 +3525,7 @@ Appendix A.  CDDL
 
 
 
-Moore                      Expires 7 June 2027                 [Page 63]
+Moore                     Expires 10 June 2027                 [Page 63]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3581,7 +3581,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 64]
+Moore                     Expires 10 June 2027                 [Page 64]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3637,7 +3637,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 65]
+Moore                     Expires 10 June 2027                 [Page 65]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3693,7 +3693,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 66]
+Moore                     Expires 10 June 2027                 [Page 66]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3749,7 +3749,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 67]
+Moore                     Expires 10 June 2027                 [Page 67]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3805,7 +3805,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 68]
+Moore                     Expires 10 June 2027                 [Page 68]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3861,7 +3861,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 69]
+Moore                     Expires 10 June 2027                 [Page 69]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3917,7 +3917,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 70]
+Moore                     Expires 10 June 2027                 [Page 70]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -3973,7 +3973,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 71]
+Moore                     Expires 10 June 2027                 [Page 71]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -4029,7 +4029,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 72]
+Moore                     Expires 10 June 2027                 [Page 72]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -4085,7 +4085,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 73]
+Moore                     Expires 10 June 2027                 [Page 73]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -4141,7 +4141,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 74]
+Moore                     Expires 10 June 2027                 [Page 74]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -4197,7 +4197,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 75]
+Moore                     Expires 10 June 2027                 [Page 75]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -4253,7 +4253,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 76]
+Moore                     Expires 10 June 2027                 [Page 76]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -4309,7 +4309,7 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
 
-Moore                      Expires 7 June 2027                 [Page 77]
+Moore                     Expires 10 June 2027                 [Page 77]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
@@ -4355,25 +4355,30 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 Appendix B.  Test Vectors
 
    The known-answer vectors of this form are the verifier's
-   [CC-VECTORS].  [CC] is the tag v1.0-rc23-pre13, a pre-release of
-   1.0-rc23, commit 835509a21d1fed916596778384b462461477e51a.  It
+   [CC-VECTORS].  [CC] is the tag v1.0-rc23-pre17, a pre-release of
+   1.0-rc23, commit 844d6eddf4b0655cdc72142da786d6a012c99c7d.  It
    vendors the models and proofs of its causal kernel (CC 2.7), the
    proof of the key-of-issuer check of Section 6.2.3 among them, from
    the repository CIRISKernel at the tag kernel-v0.4.0, commit
-   e53eb23587ac.
+   e53eb23587acc914cbf1655093e779526707a718.  The kernel crate that
+   implementations of v1.0-rc23-pre17 build on is kernel-v0.6.22, commit
 
 
 
-
-Moore                      Expires 7 June 2027                 [Page 78]
+Moore                     Expires 10 June 2027                 [Page 78]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 
+   69bcd6a5dc140f559352ba2de14629e2f9c7d7dc.
+
    Every vector file of this document is pinned at one tag of
    CIRISVerify, v23.4.1, which is commit
    732c44847cc8d0e3bd2779fd186b504478584623, and by the SHA-256 digest
-   of the file at that commit.
+   of the file at that commit.  Each file is the same bytes at the
+   verifier's tag v23.15.0, commit
+   0302027f1523afdb34329147f253bd58864f1d02, the tag built on kernel-
+   v0.6.22.
 
    The files for a row statement and its keys:
 
@@ -4413,18 +4418,19 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
    stream_key_binding_v2_composite_v3.json
      4f2c4dd780fc19b428a693ed01022893cc721bc1f5f82bc17878ad0c4984740f
 
+
+
+
+Moore                     Expires 10 June 2027                 [Page 79]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    The two files whose names begin mldsa65 and stream_key_binding are
    under src/ciris-crypto/tests/vectors/composite/.  The others are
    under src/ciris-verify-core/tests/vectors/.  The composite
    signature's vectors are checked against the known answer of
    [RFC10073] for id-MLDSA65-Ed25519-SHA512.
-
-
-
-Moore                      Expires 7 June 2027                 [Page 79]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    A key of the vectors is made from a seed n: its ML-DSA-65 seed is 32
    bytes of the value n, and its Ed25519 seed is 32 bytes of the value n
@@ -4469,18 +4475,18 @@ B.1.  What the Files Hold
       cases rotation_without_predecessor_statement and
       rotation_without_own_statement;
 
+
+
+Moore                     Expires 10 June 2027                 [Page 80]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  in two cases where the record that a rotation names is not held,
       rotation_genesis_not_held and rotation_two_hops_middle_missing,
       the file answers waiting:kid: and the key of that record, and the
       answer of this document is waiting:record: and that record's row
       id.
-
-
-
-Moore                      Expires 7 June 2027                 [Page 80]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    Every other answer of the file stands.  The cases of
    key_of_iss_v3.json whose names begin rotation_ give the later
@@ -4522,21 +4528,21 @@ B.2.  A Row Id Known Answer
    7465645f61741b0000019a86e8e07b6d65766964656e63655f7265667381822f5820
    0909090909090909090909090909090909090909090909090909090909090909
 
+
+
+
+
+
+Moore                     Expires 10 June 2027                 [Page 81]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    The row id input of Section 5 is the six-element array ["CEG-row/2",
    "scores", family, "subject-1", author, payload], with the payload
    entered as a byte string.  Its deterministic encoding is 382 bytes:
    the prefix below, then the byte-string head 58ec, then the payload
    above.
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 81]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    86694345472d726f772f326673636f726573782365766964656e63653a2e73756974
    653a2e6b696e643a2e63656c6c3a2e707265666978697375626a6563742d31784d75
@@ -4570,6 +4576,24 @@ B.3.  A Statement Id Known Answer
 
    7d868e399743467fd3f01b0c92ab3e10a442ad1141f68a54261dd558c111bad4
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                     Expires 10 June 2027                 [Page 82]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    The unprotected header is no part of that input.  The statement as
    the file holds it is 3864 bytes, and its unprotected header is the
    empty map, the one byte a0 at offset 249.  Replace that byte with the
@@ -4585,14 +4609,6 @@ B.3.  A Statement Id Known Answer
 
    The vector files hold no such pair of their own.  Section 12 records
    that one is proposed.
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 82]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    [CC] also builds schema samples, which are not known-answer vectors.
    The build of this document checks that the CDDL of Appendix A admits
@@ -4627,6 +4643,13 @@ Changes since draft-moore-scitt-ciris-ceg-04
       covers its instant, it is Invalid and not Waiting (Section 6.2.3,
       Section 6.5).
 
+
+
+Moore                     Expires 10 June 2027                 [Page 83]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  A statement outside every held record of its key waits, at either
       end of the record (Section 6.5).  A key not yet shown to be a key
       of iss is held and asked for again; one that the rows held show is
@@ -4639,16 +4662,6 @@ Changes since draft-moore-scitt-ciris-ceg-04
 
    *  The Waiting answer of a withdraws or a recants row read under its
       family is step 9, and Table 3 lists it (Section 6.5).
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 83]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  The list of reasons gains the detail statement_after_revocation,
       and Section 8.2 says which reasons [CC] names, the rule for
@@ -4685,6 +4698,14 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       accord invocation and an accord lifecycle row state none and are
       read at federation (Section 7.2).
 
+
+
+
+Moore                     Expires 10 June 2027                 [Page 84]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  The CWT claims of an object that is not a row are closed and
       include an optional sub.  A genesis bundle's sub equals its
       family_key_id; a revocation snapshot and a boot manifest SHOULD
@@ -4697,14 +4718,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       has no separate blob (Section 7.5).
 
    Signature, names and suites, at 1.0-rc23:
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 84]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  The composite's construction is that of [RFC10073], id-
       MLDSA65-Ed25519-SHA512, byte for byte, with that RFC's known
@@ -4740,27 +4753,25 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
    Open issues and the submission:
 
+
+
+
+
+Moore                     Expires 10 June 2027                 [Page 85]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  The open issues are restated: those above are closed, and the
       proposals for a third trust relation, a companion reference and
       the statement-references scheme are listed (Section 12).
 
-   *  [CC] is pinned at the tag v1.0-rc23-pre13, a pre-release of
-      1.0-rc23, whose kernel proofs are those of kernel-v0.4.0.  The
-      vector files stay at the verifier's tag v23.4.1, and [CC] lists
-      the row statements and key-of-issuer files this document pins
-      (Appendix B).
-
-
-
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 85]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
+   *  [CC] is pinned at the tag v1.0-rc23-pre17, a pre-release of
+      1.0-rc23, whose kernel proofs are those of kernel-v0.4.0, and
+      whose implementations build on kernel-v0.6.22.  The vector files
+      stay at the verifier's tag v23.4.1, the same bytes as at v23.15.0,
+      and [CC] lists the row statements and key-of-issuer files this
+      document pins (Appendix B).
 
    *  The CDDL of Appendix A is the schema at that tag, and carries
       further_prev on a genesis bundle, sub in an object's claims and
@@ -4797,6 +4808,16 @@ Changes since draft-moore-scitt-ciris-ceg-03
       name a key at step 6 and a row at step 8, in every section
       (Section 6.5).
 
+
+
+
+
+
+Moore                     Expires 10 June 2027                 [Page 86]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  A key's liveness at the statement's instant is read at step 6.  A
       record covers an instant up to and not including its end, each key
       signs its own record, and a statement that no held record covers
@@ -4808,15 +4829,6 @@ Changes since draft-moore-scitt-ciris-ceg-03
       reports for the same fault.  Reasons and tokens are told apart,
       and the three faults that have both are a table (Section 3,
       Section 8.2).
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 86]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  The list of reasons gains key_record_bad_identity_type,
       key_record_bad_pq_custody, key_record_bad_attestation_evidence,
@@ -4855,6 +4867,13 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       voice, and head, answers and trusted_through are stated in full
       (Section 5.3).
 
+
+
+Moore                     Expires 10 June 2027                 [Page 87]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  On a row a room key signs, iss is the voice (Section 2.3).
 
    *  A withdraws or a recants row carries the family of its target and
@@ -4865,14 +4884,6 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
    *  The composite algorithm identifier stays -70100 for a lineage's
       keys (Section 6).
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 87]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  The verification steps name the family's payload rule and its
       reason, edition2_payload_invalid, and a decimal fraction that is
@@ -4912,6 +4923,13 @@ Changes since draft-moore-scitt-ciris-ceg-02
    *  Every check has a reason or token, in one lower-case style, and
       the two tables of Section 8 are the complete list.
 
+
+
+Moore                     Expires 10 June 2027                 [Page 88]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  [CC] and each vector file are pinned by commit, each vector file
       also by SHA-256, and one row id known answer is given in full
       (Appendix B).
@@ -4920,15 +4938,6 @@ Changes since draft-moore-scitt-ciris-ceg-02
       proposed for review (Section 10.4).
 
    *  The related drafts are named (Section 11).
-
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 88]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
 Changes since draft-moore-scitt-ciris-ceg-01
 
@@ -4967,6 +4976,16 @@ Changes since draft-moore-scitt-ciris-ceg-00
       a COSE_Sign1 over a deterministically encoded payload, with one
       composite ML-DSA-65 and Ed25519 signature.
 
+
+
+
+
+
+Moore                     Expires 10 June 2027                 [Page 89]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    *  The JSON, JCS and nested-signature sections are replaced by
       Section 4, Section 5 and Section 6.  The earlier form is reduced
       to Appendix C.
@@ -4977,14 +4996,6 @@ Changes since draft-moore-scitt-ciris-ceg-00
 
    *  The SCITT roles and differences are rewritten: a statement is now
       a COSE_Sign1 with issuer and subject claims.
-
-
-
-
-Moore                      Expires 7 June 2027                 [Page 89]
-
-Internet-Draft       CEG Attestation Rows and SCITT        December 2026
-
 
    *  The admission checks, the withdrawal rules, the halt, the key's
       end and the conceded limits follow [CC] 1.0-rc20.
@@ -5023,6 +5034,14 @@ Author's Address
 
    Eric Moore
    CIRIS L3C
+
+
+
+Moore                     Expires 10 June 2027                 [Page 90]
+
+Internet-Draft       CEG Attestation Rows and SCITT        December 2026
+
+
    Email: eric@ciris.ai
 
 
@@ -5037,4 +5056,41 @@ Author's Address
 
 
 
-Moore                      Expires 7 June 2027                 [Page 90]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Moore                     Expires 10 June 2027                 [Page 91]
