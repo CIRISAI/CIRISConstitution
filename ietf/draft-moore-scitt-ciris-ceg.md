@@ -159,7 +159,7 @@ Three goals shape the format:
 - Rows exchanged between nodes have to resist forgery by an attacker
   with a quantum computer.  Every statement carries one composite
   signature, ML-DSA-65 {{FIPS204}} with Ed25519 {{RFC8032}}, and
-  neither half verifies alone ({{sig}}).
+  neither half stands as a signature over the statement ({{sig}}).
 
 - The set of row types is closed, so that every row is subject to the
   same admission rules.  New kinds of claim are new families and
@@ -725,8 +725,11 @@ M' = "CompositeAlgorithmSignatures2025"
 
 The zero byte is the empty application context.  ML-DSA-65 signs M'
 with the label bytes as its FIPS 204 context string, never the empty
-one.  Ed25519 signs M' as it is.  The representative binds both
-halves, so neither half verifies alone.
+one.  Ed25519 signs M' as it is.  Each half verifies over M' and
+over nothing else.  M' names the composite, and a verifier checks a
+statement's own signing input under the composite algorithm, so
+neither half stands as a signature over the statement under its own
+algorithm.
 
 The encoding is the ML-DSA-65 signature (3309 bytes) followed by the
 Ed25519 signature (64 bytes), 3373 bytes in all.  The algorithm
@@ -2280,7 +2283,8 @@ What the signature covers.
 
 Composite signature.
 : Both halves sign one representative that names the composite
-  label, so neither half verifies alone.  A forger must break both ML-DSA-65 and
+  label, so neither half stands as a signature over the statement
+  under its own algorithm.  A forger must break both ML-DSA-65 and
   Ed25519.  A verifier MUST NOT accept a statement on one half.  A key
   is one composite key, and a statement whose signer's key record is
   not held is Waiting, never Valid.
@@ -2627,6 +2631,19 @@ Ed25519 and an ML-DSA-65 signature.  Revision -00 of this document
 described it.  {{CC}} keeps it as an annex (CC 8.11).  No node of the
 current edition reads it, and no row of the current form names an
 object of it.
+
+# Changes since draft-moore-scitt-ciris-ceg-05
+{:numbered="false"}
+
+Note to the RFC Editor: please remove this section before publication.
+
+- Each half of the composite verifies over M', and neither stands as a
+  signature over the statement under its own algorithm.  Revision -05
+  said that neither half verifies alone, which overstated it
+  ({{sig}}).
+
+- Revision -05 added "Suites in Force" as Section 6.3, so the sections
+  -04 numbered 6.3 and 6.4 are 6.4 and 6.5 from -05 on.
 
 # Changes since draft-moore-scitt-ciris-ceg-04
 {:numbered="false"}

@@ -2,6 +2,11 @@
 
 The CIRIS Constitution is one document with one version line. Each release below is the text as it stood at the cut; the Parts state the rules as they now stand, and this file records what each edition changed.
 
+## 1.0-rc24 (open)
+
+- The edition that joins CIRISLock's link secrecy to the kernel's meaning and the CEG record.
+- Each half of the composite signature verifies over the message representative and over nothing else, so neither stands as a signature over the statement under its own algorithm (2.6.1.7); the hash-floor suite reads the same way. The text said that neither half verifies alone.
+
 ## 1.0-rc23 (released 2026-12-07, tag v1.0-rc23)
 
 - Released as guidance. The edition is the path to 1.0, and the open rows of the ledger (8.3.4) it carries are listed below. It states the payload of every row a store must decode, the MLS rows of a private room, the suites in force, the bytes plane of a file, an owner's withdrawal of its agent's rows, and a public room that is invitation-only and readable by anyone. The register holds 376 established rows, 62 normative and 173 staged; the namespace registry has 194 families; twenty-one machine-checked models carry 317 properties. The kernel's models are vendored at `kernel-v0.4.0`. Carried to the next edition, and listed as open in 8.3.4: the symbol envelope's nonce and cover fields; the path of a removal to each producer; rows a revoked key dates before its `revoked_after`; the promotion window of a subject's revocation; pacing beyond the bounded model; fork attempts off one point; a leave sent again within an epoch; a second seat row of one room key; joining with a device kept off the content; a proposal's stated end in the door model; the link by which a non-member receives a public room's live stream; a member's governance vote under an affiliation's charter; the family of an election's opening row and of a recall; the family of the re-seating row of an agent's key; rejoining by an external commit, since no family carries a GroupInfo; the withhold window of an undefended report; the order of counted changes to one body at one head by different voices; and a confirmation that depends on a served value, or a write whose answer a later item branches on, in the client's items.
