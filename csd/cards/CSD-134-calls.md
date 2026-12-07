@@ -532,10 +532,12 @@ writes:
   # Entered on the room's own surface, at the room's scope: it does not widen, so one step (L6).
   open_call:   {sends: [kind, alert], row: {family: "chat:*", verb: attest, scope: community}, entered_at: community, confirm: false}
   # DELETE …/call: no row; `{left: not_in_call}` when there is no call (src/call_routes.rs:1394-1415).
+  # Not a stop: withdrawing one's own membership of the call, one step by its cell.
   leave:       {via: {verb: DELETE, path: "/v1/chat/{community_id}/call"}, sends: [], row: null, confirm: false, observed_by: reach_recheck}
   # POST / DELETE …/call/share: a track, no row; refused while the call carries no video (src/call_routes.rs:1750-1828).
   share_start: {via: {verb: POST, path: "/v1/chat/{community_id}/call/share"}, sends: [], row: null, confirm: false, observed_by: reach_recheck}
-  share_stop:  {via: {verb: DELETE, path: "/v1/chat/{community_id}/call/share"}, sends: [], row: null, confirm: false, observed_by: reach_recheck}
+  # A late stop keeps the person's screen, and what it shows, exposed: one step wherever it is drawn (CC 4.5.13).
+  share_stop:  {via: {verb: DELETE, path: "/v1/chat/{community_id}/call/share"}, sends: [], row: null, confirm: false, observed_by: reach_recheck, delay_harms: true}
 defs:
   on_screen: "screen = call"
   ready_dev: "screen = call and access = ok and access.step = ready"

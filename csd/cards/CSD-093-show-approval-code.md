@@ -284,7 +284,7 @@ writes:
   # the other device when it confirms and on this device when the join seats (§3.2, open question C1).
   send:        {sends: [contact, name], row: null, confirm: false, in_flight: true}
   # DELETE /v1/setup/add-device: it stops this device's task and tells nobody.
-  cancel_join: {sends: [], row: null, confirm: false}
+  cancel_join: {sends: [], row: null, confirm: false, reach: navigated}
   # POST /v1/setup/add-device/session {pickup}: the node issues a session; this device puts no row.
   # The pickup is not a value the person sees or types: it is the 202's, held in memory.
   collect_session: {sends: [], row: null, confirm: false}

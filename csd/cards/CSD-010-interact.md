@@ -177,8 +177,9 @@ node and on a 0.6 node alike: the screen reads no edition (§2.3 says why it
 need not). `packaging/check_csd5.py` walks every state they allow and checks the
 thirteen laws in each (`FSD/CSD5.md`). Sending to the agent puts no row on a
 node: `POST /v1/agent/interact` is the agent's own channel, so the write is
-`row: null` and takes one step. The pause and the resume are `row: null` as well,
-and each takes one step by Eric's ruling (§2.3). The status bar's instruments
+`row: null` and takes one step. The pause and the resume are `row: null` as well.
+The pause is a stop on the screen the app opens on, so it is confirmed by CC 4.5.13's
+placement rule (§2.3); the resume is one step. The status bar's instruments
 (credits, wallet, trust shield, node switcher, the cell visualisation) are other
 cards' reads (§3, second table) and are not followed, except the billing sign-in
 banner, whose tag carries this screen's surface id.
@@ -301,8 +302,10 @@ reads:
 writes:
   # The agent's own channel, not a CEG row: no row, one step.
   send:   {sends: [input, attached], row: null, confirm: false}
-  # POST /v1/system/runtime/pause and /resume (§2.3). Neither writes a row. One step each (Eric, 2026-12-02).
-  pause:  {sends: [], row: null, confirm: false}
+  # POST /v1/system/runtime/pause and /resume (§2.3). Neither writes a row. The pause is a stop drawn on the screen the app
+  # opens on, so CC 4.5.13's placement rule confirms it (CIRISConstitution, 2026-12-06); 0.6.0 draws no confirm (gap
+  # pause-confirm-missing). The resume is not a stop and stays one step.
+  pause:  {sends: [], row: null, confirm: true, reach: landing}
   resume: {sends: [], row: null, confirm: false}
 defs:
   runtime_paused: "runtime = ok and runtime.paused"
@@ -507,18 +510,16 @@ In this section "the stop" is the button's old name for the pause. The owner's
 stop, which holds the agent until the owner clears it, is CSD-145's and is
 another act (§2.3.1).
 
-* **The stop is one step, with no ConfirmSheet** (Eric, 2026-12-02, first
-  relayed by CIRISConstitution: "no, don't wait for confirmation, stop is always
-  easy since it is reversible"; Eric confirmed it directly the same day). It is CC 4.5.13's general form: a stop narrows
-  and has a way back, so it is never confirmed. What is stopped is drawn at the
-  press (L12). CC 4.5.13 asks that the way back exists, not that this surface
-  offers it (CIRISConstitution, 2026-12-02). It was written when the stop shut
-  the agent down and the way back was the launcher; the stop now pauses, and the
-  way back is Resume on this same control, drawn at once, with the paused note
-  saying so. This does not reach the accord's halt, which is another row and keeps its cell. CC's table has no row
-  for an agent runtime shutdown (it is not a CEG row), so L6 does not decide it;
-  the card's `confirm: false` is this ruling's. It is one tap, and since
-  2026-12-02 it calls `POST /v1/system/runtime/pause` (below).
+* **The stop is confirmed, by where it is drawn.** CC 4.5.13 places a stop:
+  > A stop that can be undone is also confirmed where its control is drawn on a surface the person reaches without choosing to go to it, since a slip is expected there. That confirmation takes one more step and asks for nothing else, and the same stop reached by navigating is one step. A stop whose delay can harm a person is one step wherever it is drawn, since a late stop costs more there than a mistaken one.
+
+  Interact is the screen the app opens on, so the pause is `reach: landing`, and a
+  late pause harms no one, so it has no `delay_harms`: it is confirmed, with one more
+  step that asks for nothing else (CIRISConstitution, 2026-12-06). This supersedes the
+  earlier reading that a stop is always one step because it can be undone (2026-12-02).
+  What is stopped is drawn at the press (L12), and the way back is Resume on the same
+  control. It does not reach the accord's halt, which is another row and keeps its
+  cell. Client 0.6.0 draws no confirm: declared below as `pause-confirm-missing`.
 * **The stop is a pause, not a shutdown** (Eric, 2026-12-02, first relayed by
   CIRISConstitution: "ask agent to make it reversible, should be a halt not
   shutdown, so pause the runtime, that is a feature"; Eric confirmed it
@@ -609,6 +610,11 @@ another act (§2.3.1).
   account, read from source.
 
 ```yaml csd:code_gaps
+- id: pause-confirm-missing
+  card: 'the pause is a stop on the opening screen (reach: landing), so it is confirmed: one more step that asks for nothing else (CC 4.5.13)'
+  code: 'pauseAgent() calls runtimeAct(pause = true), which posts at once; no confirm is drawn (client 0.6.0)'
+  where: client/shared/src/commonMain/kotlin/ai/ciris/mobile/shared/viewmodels/InteractViewModel.kt
+  open_while: 'fun pauseAgent\(\) = runtimeAct\(pause = true\)'
 - id: accord-halt-unread
   card: 'the screen reads the accord halt and keys on it: a halt is drawn as held by an accord halt, with no resume, and with the invocation_id and lapses_at where present. On 0.5 the read is accord_halt on GET /v1/agent/status; on 0.6 it is unverified (CIRISAgent, provisional: the agent lists a halt in its conditions, reported only) and the node serves GET /v1/accord/halt-status in the open'
   code: 'InteractViewModel reads only POST /v1/system/runtime/state, so a halt is not drawn; a resume the agent refuses under a halt shows the agent''s refusal text and the Resume button stays'

@@ -216,11 +216,14 @@ writes:
     row: null
     confirm: false
   # DELETE /v1/self/add-device (close, :1390): closes the window now. Puts no row, takes back nothing already held.
+  # An open window is a way in for a device the owner did not mean to admit: a late stop costs more than a mistaken one,
+  # so it is one step wherever it is drawn (CC 4.5.13).
   close_window:
     via: {verb: DELETE, path: /v1/self/add-device}
     sends: []
     row: null
     confirm: false
+    delay_harms: true
   # POST /v1/self/add-device/{link}/confirm (confirm, :1406; AddDevice::confirm, :573). Keeps the person's pen for the
   # link; the seat (src/rooms/device_add.rs) puts the device's key:record issued by the person and the person's voice of
   # identity:occurrence, and the owner binding of the new node follows (REV20 §8a). The row is the occurrence. CC's cell:
