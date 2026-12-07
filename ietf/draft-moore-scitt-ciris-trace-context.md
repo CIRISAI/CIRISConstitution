@@ -62,12 +62,12 @@ informative:
   I-D.birkholz-verifiable-agent-conversations:
   I-D.cosme-audit-agent-traceability:
   CRC-V1E:
-    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit eb1e737"
+    title: "crc-v1e: the scoring projection for agent 3.0, trace schema version 4 (release/calibration/crc-v1e/README.md), RATCHET commit 2e9a679"
     author:
       - org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/RATCHET/blob/eb1e737/release/calibration/crc-v1e/README.md
-    annotation: "Sections 1, 5, 7, 8, 9 and 10 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. Commit eb1e737f5cd4c827034618d083d981cc9be88652 is on RATCHET's master branch and is not tagged."
+    target: https://github.com/CIRISAI/RATCHET/blob/2e9a679/release/calibration/crc-v1e/README.md
+    annotation: "Sections 1, 5, 7, 8, 9 and 10 state what the members of trace format 4.0.0 mean. The file is marked specification only; it ships no calibration values. Commit 2e9a679155056d99be3de2393b74110fc1350ff4 is on RATCHET's master branch and is not tagged."
   AUDIT-CHARTER:
     title: "Agent Use of Delegation and Interaction Traceability (AUDIT) Working Group Charter (draft)"
     author:
@@ -957,7 +957,9 @@ provider-capture = "not_finalized" / "captured" /
   among the calls its thought has sent, counted from 0, joined by `|`.
   Every sent call takes an ordinal, a failed attempt included, so a
   stage asked again in one thought with the same messages has its own
-  identifier ({{CRC-V1E}}, section 8).  At release 2.24.4 the ordinal
+  identifier ({{CRC-V1E}}, section 8).  Measured on 94 traces of a
+  mock-model run of the release's code ({{impl}}): no `call_id`
+  repeats among the calls of a task.  At release 2.24.4 the ordinal
   is not among the fields, and a stage called again in one thought
   with the same messages repeats its identifier.
 
@@ -975,7 +977,8 @@ provider-capture = "not_finalized" / "captured" /
   the segment; it is not `derived_from`, which lists segments of the
   same call and feeds the taint rule.  Specified in {{CRC-V1E}}
   (section 8) and emitted by the reference agent from release 3.0.0
-  ({{adds-400}}).
+  ({{adds-400}}); on the 94 traces of {{impl}}, from a mock-model run,
+  neither word occurred.
 
 `retry_index`
 : 0 on the first pass, n on the n-th retry after a veto.
@@ -1420,7 +1423,12 @@ assembled under; `policy_version` is the version that document
 states.  `messages_sha256` binds the manifest to the messages sent: a
 verifier holding those messages recomputes it (V2 of {{verify}}), and
 at `detailed` it equals the event's `prompt_hash`.  The manifest is
-inside the trace's signed canonical bytes ({{llm-call}}).  The
+inside the trace's signed canonical bytes ({{llm-call}}).  This holds
+for a trace that is shared, which is signed once, as a row.  At
+CIRISAgent 3.0.0 a trace kept on its node is a local copy with no
+signature, and there the manifest's integrity rests on the node's own
+store ({{I-D.moore-scitt-ciris-trace}}, the section "The Normative
+Signature").  The
 signature shows that the agent's key gave this account and that it is
 unchanged; it does not show that the account is true
 ({{I-D.moore-scitt-ciris-trace}}).  Check V1 of {{verify}} needs the
@@ -1742,11 +1750,13 @@ does not imply endorsement.
 CIRISAgent 3.0.0 (trace format 4.0.0):
 : {{CIRISAGENT}}, CIRIS L3C, AGPL-3.0.  The emitting implementation is
   release 3.0.0 (tag v3.0.0-stable, commit
-  f4daccd2c7ab1ee49fadad22801b99065b2f2700).  Its policy file
+  96c1416132a56ce397c178035c482f0ab7233f9c).  Its policy file
   `ciris_engine/data/context_policy.yaml` is policy version 7 (SHA-256
-  68b9e95434f4ff416000735aea8ed13c8cae59a6df3b65ed3ac3d7bca01a765c),
-  and `ciris_engine/data/context_policy_ledger.json` names the one
-  document of each version from 1 to 7.  Its assembler version is `2`.
+  68b9e95434f4ff416000735aea8ed13c8cae59a6df3b65ed3ac3d7bca01a765c,
+  last changed at commit ecc8ce7fb), and
+  `ciris_engine/data/context_policy_ledger.json` names the one
+  document of each version from 1 to 7, that digest as version 7.
+  The release pins ciris-server 0.6.2 and ciris-client 0.6.0.  Its assembler version is `2`.
   `ablated_stages` lists `voice`, and `rule_blind_judges` lists `voice`
   and `fidelity`.  The required-row rule of {{predicates}} and the
   stage roles are those of the Decision Model, where each stage's rows
@@ -1774,7 +1784,7 @@ CIRISAgent 3.0.0 (trace format 4.0.0):
   warning, because its node does not scrub full traces, except on a
   harness run (`mock`, `qa` or `battery`) with a local copy directory,
   which writes `full_traces` to that local copy only.  Its server,
-  ciris-server 0.6.1 with the storage engine 62.1.0, keeps every
+  ciris-server 0.6.2 with the storage engine 62.1.0, keeps every
   captured trace on the agent's own node, unsigned, and never sends
   that copy to a peer.  While the owner's consent to `analyze:capacity`
   stands for the agent's key, the server also seals the trace as a
@@ -1782,7 +1792,12 @@ CIRISAgent 3.0.0 (trace format 4.0.0):
   trace, scrubbed at its level (a `generic` trace is not scrubbed), is
   a blob named by the row's `trace_manifest:v1` object; the row names
   the owner binding in `refs.head`; and the agent's composite key signs
-  it ({{ceg-row}}).
+  it ({{ceg-row}}).  Measured on 94 traces from a mock-model run
+  (RATCHET CI run 47733010791) of commit aa6f6a095, whose engine,
+  trace adapter and dependency pins are those of the tag, 48 at
+  `detailed` and 46 at `full_traces`: every manifest names policy
+  version 7 and that policy digest.  Those traces are the node's
+  local copies.
 
 CIRISAgent 2.24.4 (trace format 3.3.0):
 : The release of trace format 3.3.0 is v2.24.4-stable (commit
@@ -2095,7 +2110,7 @@ Note to the RFC Editor: please remove this section before publication.
   The reference to the trace draft carries that draft's title.
 
 * {{CC}} is pinned at the tag `v1.0-rc23-pre17`, a pre-release of
-  1.0-rc23.  {{CRC-V1E}} is cited at RATCHET commit eb1e737.
+  1.0-rc23.  {{CRC-V1E}} is cited at RATCHET commit 2e9a679.
 
 * `output_of` is stated: an entry is a `call_id` or one of the words
   `engine` and `unknown`.  `call_id` carries the call's ordinal.
