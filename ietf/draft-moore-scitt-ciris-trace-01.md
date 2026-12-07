@@ -164,8 +164,9 @@ a sequence of steps: it gathers context, runs several evaluations,
 selects an action, submits the selection to checks that can veto it,
 and then acts.  Most of those steps are calls to language models.
 
-This document specifies the CIRIS reasoning trace: one signed record
-per unit of agent work (a thought), sealed when the action is taken.
+This document specifies the CIRIS reasoning trace: one record per
+unit of agent work (a thought), sealed when the action is taken and
+signed when it is shared.
 The trace lists every step and every model call in the order the
 recording component received them, with scores, outcomes, sizes,
 costs and durations, and, at higher disclosure levels, reasoning text
@@ -316,10 +317,11 @@ policy was in force, and the reasoning manifest's digest names the
 policy document, every stage prompt and every string the model could
 be shown.  A verifier that holds the published manifest checks each
 file against it, and two traces with the same three digests ran
-under the same manifest files.  Prompt text the engine holds in code is in no
-manifest: in CIRISAgent 3.0.0 the line IRIS-F is shown when a draft is an act
-is such a text, and a `detailed` trace names it per call as the
-segment `instr:act_draft` ({{I-D.moore-scitt-ciris-trace-context}}).
+under the same manifest files.  Prompt text the engine holds in its
+program code is in no manifest, so a change to such text does not
+change `reasoning_manifest_sha256`; at `detailed` each call's context
+manifest names such text as a segment with its own `sha256`
+({{I-D.moore-scitt-ciris-trace-context}}).
 
 An accord holder signs a statement of each manifest's digest
 ({{CC-RC23}}, Section 3.1.2.1), which requires the agent to verify all
@@ -397,8 +399,18 @@ development line that preceded the tag numbered itself 2.25.0.
 
 Trace format 4.0.0 changes the members below over 3.3.0.  Each is
 named in the 4.0.0 file at the level given, and CIRISAgent 3.0.0
-emits each.  Every member a score reads is at `generic`, so a scorer
-never needs a more detailed copy of a trace.
+emits each where it applies.  Read from the levels the 4.0.0 file
+gives, every member a score reads is at `generic`, so a scorer never
+needs a more detailed copy of a trace.  The 94 traces measured in
+{{sources}} are 48 at `detailed` and 46 at `full_traces`, and none
+is at `generic`.  On the 48 `detailed` traces: the three
+`iris_*_failed` members and the verdict reads are on 20 of 48
+`CONSCIENCE_RESULT` components (`iris_v_failed` on 18),
+`rule_direction` on 8, `m1_confidence` on 14 of 20
+`VERB_SECOND_PASS_RESULT` components, `evaluation_time_ms` on 42 of
+48 `ASPDMA_RESULT` components, `reasoning_manifest_sha256` in 232 of
+232 calls' context manifests, and `output_of` on 194 of 194 segments
+that hold a model's output.
 
 The two evaluators.
 : `DMA_RESULTS` carries the principled evaluator's result as flat
@@ -505,7 +517,15 @@ Thought:
   A thought belongs to at most one task.
 
 Trace:
-: The signed record of one thought (a CompleteTrace, {{envelope}}).
+: The record of one thought (a CompleteTrace, {{envelope}}), signed
+  when it is shared ({{statement-sig}}).
+
+Signed bytes:
+: The bytes of a trace that its signature covers when the trace is
+  signed ({{signing}}).  A member "in the signed bytes" is covered by
+  the signature of a shared trace; a copy kept only on the node that
+  captured it is not signed, and its integrity rests on that node's
+  store.
 
 Component:
 : One entry of a trace's `components` array: one event of the
@@ -1847,7 +1867,8 @@ call the pipeline makes is recorded, including retries.
 event that issued the call; together with the trace's
 (`agent_id_hash`, `trace_id`, `thought_id`) they identify that event
 uniquely.  Because they are in the signed bytes, nobody can move a
-call to a different parent without breaking the signature.  An
+call of a signed trace to a different parent without breaking the
+signature.  An
 emitter MUST carry both whenever the issuing step is known.
 
 The implementation names the parent from the pipeline step that is
@@ -3098,7 +3119,7 @@ Manifest verification:
 : {{CC-RC23}} (Section 3.1.2.1): the agent verifies the accord, template and reasoning manifests before it acts and does not run on one that fails.  Code: the accord manifest is verified at startup and the agent does not start on a failure; a template is checked against the template manifest when it is used; the reasoning manifest's digest is emitted and no signature over it is verified, and none ships with the release.  Verified.
 
 Coverage of the reasoning manifest:
-: {{CC-RC23}} (Section 3.1.2.1): the reasoning manifest covers the rest of the text the agent reasons from.  Code: it covers 297 files (the context policy and its ledger, the evaluator, drafter, second-pass and conscience prompts with their translations, the strings files and the crisis resources); prompt text held in the engine's code, such as the line IRIS-F is shown when a draft is an act (segment `instr:act_draft`), is in no manifest.  Verified.
+: {{CC-RC23}} (Section 3.1.2.1): the reasoning manifest covers the rest of the text the agent reasons from.  Code: it covers 297 files (the context policy and its ledger, the evaluator, drafter, second-pass and conscience prompts with their translations, the strings files and the crisis resources); prompt text held in the engine's program code is in no manifest.  Verified.
 
 Trace signature:
 : {{CC}} (Section 3.1.5) and {{statement-sig}}: one signature, the statement's composite.  Code: a kept trace carries no signature; a shared trace is a `trace:complete:v1` row signed by the agent's composite key.  A node claimed remotely, with no owner key on it, shares no trace.  Verified, from the code of server 0.6.2 and storage engine 62.1.0, and the release's own notes.  The composite row of a shared trace is not confirmed on a trace: none of the 94 was shared.

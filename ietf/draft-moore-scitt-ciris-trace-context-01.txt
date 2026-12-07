@@ -202,10 +202,10 @@ Internet-Draft              Context Manifests              December 2026
    reading, not a measurement: the evidence is one agent run with one
    model (Appendix A), and no single-call, planner-executor or multi-
    agent design has been measured.  This document makes the same facts a
-   signed record of every call, in a form any such agent can emit and
-   any verifier can check.  The CIRIS agent is the reference
-   implementation, and its trace is one carrier of the record
-   (Section 10).
+   record of every call, signed when the trace is shared, in a form any
+   such agent can emit and any verifier can check.  The CIRIS agent is
+   the reference implementation, and its trace is one carrier of the
+   record (Section 10).
 
 1.1.  What This Document Adds
 
@@ -1772,12 +1772,12 @@ Internet-Draft              Context Manifests              December 2026
    thought as a CompleteTrace: ordered pipeline components, and one
    LLM_CALL event per provider call, linked to the pipeline event that
    issued it.  The context manifest of a call is the LLM_CALL event's
-   context_manifest member.  It is inside the trace's signed canonical
-   bytes, so an aggregator cannot detach it or attach it to another call
-   without invalidating the trace signature.
+   context_manifest member.  It is inside the trace's canonical bytes,
+   which are signed when the trace is shared, so an aggregator cannot
+   detach it from a signed trace or attach it to another call without
+   invalidating the trace signature.
 
    The trace's disclosure levels apply:
-
 
 
 
@@ -1838,10 +1838,10 @@ Internet-Draft              Context Manifests              December 2026
    Trace format 4.0.0, which the reference agent emits from release
    3.0.0, adds three members to the context manifest and, in the trace's
    ACTION_RESULT, members that summarise the thought's manifests at
-   every level.  Each is in the trace's signed bytes.
+   every level.  Each is in the trace's canonical bytes, which are
+   signed when the trace is shared ([I-D.moore-scitt-ciris-trace], the
+   section "The Normative Signature").
 
-   reasoning_manifest_sha256 (in the manifest; detailed and
-   full_traces):  The SHA-256 of the reasoning manifest the agent
 
 
 
@@ -1850,6 +1850,8 @@ Moore                     Expires 10 June 2027                 [Page 33]
 Internet-Draft              Context Manifests              December 2026
 
 
+   reasoning_manifest_sha256 (in the manifest; detailed and
+   full_traces):  The SHA-256 of the reasoning manifest the agent
       loaded, carried beside policy_sha256.  The reasoning manifest
       names by SHA-256 each file of the rest of the text the agent
       reasons from, after the accord, which the accord manifest names,
@@ -1870,11 +1872,10 @@ Internet-Draft              Context Manifests              December 2026
       ciris.reasoning_manifest.v1.  The digest names a manifest; it does
       not show that the manifest was signed.  A verifier checks a
       holder's statement against the digest and does not assume one
-      exists.  Text that the agent holds in its code and not in a file
-      is outside the manifest: at release 3.0.0 the line given to the
-      fidelity judge on a draft that is an act, segment instr:act_draft,
-      is such text, and at detailed its segment's sha256 names it per
-      call.
+      exists.  Prompt text held in the agent's program code is outside
+      the manifest, so a change to such text does not change this
+      digest; at detailed the segment that carries such text names it
+      per call by its sha256.
 
    call_id (in the manifest; detailed and full_traces):  Unique per sent
       call, by the ordinal of the call among its thought's calls
@@ -1897,7 +1898,6 @@ Internet-Draft              Context Manifests              December 2026
    of that list, and on a thought that ends its task a digest over every
    thought of the task; and the digests of the accord, template and
    reasoning manifests the agent loaded.  The manifest digest is taken
-   over the manifest as sealed, less the members that differ between
 
 
 
@@ -1906,6 +1906,7 @@ Moore                     Expires 10 June 2027                 [Page 34]
 Internet-Draft              Context Manifests              December 2026
 
 
+   over the manifest as sealed, less the members that differ between
    detailed and full_traces, so a holder of either level recomputes it.
    A generic reader holds no manifest: it checks the thought's and the
    task's digests against one another and the three manifest digests
@@ -1956,7 +1957,6 @@ Internet-Draft              Context Manifests              December 2026
 
 
 
-
 Moore                     Expires 10 June 2027                 [Page 35]
 
 Internet-Draft              Context Manifests              December 2026
@@ -1997,7 +1997,9 @@ Internet-Draft              Context Manifests              December 2026
 
    In a signed trace the manifest is a member of the LLM_CALL event's
    data, so the trace's rules for data apply to it.  This is the signed
-   form; it differs from the unsigned form in four ways.
+   form; it differs from the unsigned form in four ways.  A trace that
+   the reference agent keeps on its node without signing, from release
+   3.0.0, carries the manifest in this same form.
 
    *Filtered to the schema.* Before signing, the emitter filters each
    event's data through the per-level egress schema of
@@ -2008,8 +2010,6 @@ Internet-Draft              Context Manifests              December 2026
    most 32; granted_at an ISO 8601 timestamp.  A violation's detail is
    carried only at full_traces, at most 500 characters; at detailed it
    is withheld, without a mark.  Every other text member is a token of
-   at most 64 characters, except the identifiers, which are tokens of at
-   most 128 characters: call_id, task_id, thought_id, response_model,
 
 
 
@@ -2018,6 +2018,8 @@ Moore                     Expires 10 June 2027                 [Page 36]
 Internet-Draft              Context Manifests              December 2026
 
 
+   at most 64 characters, except the identifiers, which are tokens of at
+   most 128 characters: call_id, task_id, thought_id, response_model,
    assembler_version, provider_mode, segment_id, policy_key, the items
    of derived_from, locale_fallbacks and provider_kwargs_added, and
    every member of the authn, authz and acct carriers but role,
@@ -2064,8 +2066,6 @@ Internet-Draft              Context Manifests              December 2026
       trace's own past.  A person named in a call's manifest withdraws
       consent or contests the trace by reconsideration instead ([CC],
       Section 2.4.1.1).
-
-
 
 
 

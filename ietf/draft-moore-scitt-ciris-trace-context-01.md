@@ -181,7 +181,8 @@ some of whose judges are denied untrusted text.  That is a reading, not
 a measurement: the evidence is one agent run with one model
 ({{measured}}), and no single-call, planner-executor or multi-agent
 design has been measured.  This document makes
-the same facts a signed record of every call, in a form any such agent
+the same facts a record of every call, signed when the trace is
+shared, in a form any such agent
 can emit and any verifier can check.
 The CIRIS agent is the reference implementation, and its trace is one
 carrier of the record ({{carrying}}).
@@ -1316,9 +1317,10 @@ The CIRIS agent trace {{I-D.moore-scitt-ciris-trace}} records each
 thought as a `CompleteTrace`: ordered pipeline components, and one
 LLM_CALL event per provider call, linked to the pipeline event that
 issued it.  The context manifest of a call is the LLM_CALL event's
-`context_manifest` member.  It is inside the trace's signed canonical
-bytes, so an aggregator cannot detach it or attach it to another call
-without invalidating the trace signature.
+`context_manifest` member.  It is inside the trace's canonical bytes,
+which are signed when the trace is shared, so an aggregator cannot
+detach it from a signed trace or attach it to another call without
+invalidating the trace signature.
 
 The trace's disclosure levels apply:
 
@@ -1355,7 +1357,9 @@ of {{verify}} can run from the trace alone.
 Trace format 4.0.0, which the reference agent emits from release
 3.0.0, adds three members to the context manifest and, in the trace's
 `ACTION_RESULT`, members that summarise the thought's manifests at
-every level.  Each is in the trace's signed bytes.
+every level.  Each is in the trace's canonical bytes, which are
+signed when the trace is shared ({{I-D.moore-scitt-ciris-trace}}, the
+section "The Normative Signature").
 
 `reasoning_manifest_sha256` (in the manifest; `detailed` and `full_traces`):
 : The SHA-256 of the reasoning manifest the agent loaded, carried
@@ -1377,11 +1381,11 @@ every level.  Each is in the trace's signed bytes.
   signed statement over this digest, under the pinned domain
   `ciris.reasoning_manifest.v1`.  The digest names a manifest; it does
   not show that the manifest was signed.  A verifier checks a holder's
-  statement against the digest and does not assume one exists.  Text
-  that the agent holds in its code and not in a file is outside the
-  manifest: at release 3.0.0 the line given to the `fidelity` judge on
-  a draft that is an act, segment `instr:act_draft`, is such text, and
-  at `detailed` its segment's `sha256` names it per call.
+  statement against the digest and does not assume one exists.
+  Prompt text held in the agent's program code is outside the
+  manifest, so a change to such text does not change this digest; at
+  `detailed` the segment that carries such text names it per call by
+  its `sha256`.
 
 `call_id` (in the manifest; `detailed` and `full_traces`):
 : Unique per sent call, by the ordinal of the call among its
@@ -1486,7 +1490,9 @@ the policy document, but not the policy document's own digest.
 
 In a signed trace the manifest is a member of the LLM_CALL event's
 `data`, so the trace's rules for `data` apply to it.  This is the
-signed form; it differs from the unsigned form in four ways.
+signed form; it differs from the unsigned form in four ways.  A trace
+that the reference agent keeps on its node without signing, from
+release 3.0.0, carries the manifest in this same form.
 
 **Filtered to the schema.**  Before signing, the emitter filters each
 event's `data` through the per-level egress schema of
