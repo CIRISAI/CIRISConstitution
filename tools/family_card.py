@@ -111,7 +111,7 @@ def main():
                  "The build takes a value the text states from words quoted from the text, and fails when those words change. "
                  "A value the text does not state is read from the shipped store, and a difference between the store and the text is a listed departure (`manifests/divergences.tsv`). "
                  "An `else` arm of a guard names one reason. Where a section also gives a RETRYABLE reason for that clause, that reason is the one reported while the row the clause waits for is not held.\n\n"
-                 f"A family with no card states none of these beyond the default row. Cards: {len(typed)} of {len(fm)} families.")
+                 f"For a family with no card, the rule tables state none of these beyond the default row, and its description in Part 3 states its rules. Cards: {len(typed)} of {len(fm)} families.")
         body = "\n\n".join(card(f, fm, tr, rx) for f in typed)
         path = os.path.join(ROOT, "constitution", "part_8_appendices.md")
         text = open(path, encoding="utf-8").read().rstrip("\n")
