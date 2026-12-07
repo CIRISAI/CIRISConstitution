@@ -67,7 +67,7 @@ informative:
       org: CIRIS L3C
     date: 2026-12
     target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23
-    annotation: "The tag v1.0-rc23."
+    annotation: "The tag v1.0-rc23, commit c9e0360c94a27dc1b71b18c2c97bdef8c1e09bd6."
   I-D.moore-scitt-ciris-trace:
     title: "Signed Reasoning Traces of CIRIS Agents"
     author:
@@ -2397,7 +2397,7 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23`.  It vendors
+{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23`, commit c9e0360c.  It vendors
 the models and proofs of its causal kernel (CC 2.7), the proof of the
 key-of-issuer check of {{key-of-iss}} among them, from the repository
 CIRISKernel at the tag `kernel-v0.4.0`, commit
@@ -2729,7 +2729,7 @@ Open issues and the submission:
 - The open issues are restated: those above are closed, and the
   proposals for a third trust relation, a companion reference and
   the statement-references scheme are listed ({{open}}).
-- {{CC}} is the tag `v1.0-rc23`, whose kernel proofs are those of
+- {{CC}} is the tag `v1.0-rc23`, commit c9e0360c, whose kernel proofs are those of
   `kernel-v0.4.0`, and whose implementations build on
   `kernel-v0.6.22`.  The vector files
   stay at the verifier's tag v23.4.1, the same bytes as at v23.15.0, and {{CC}} lists the row statements and
