@@ -62,12 +62,12 @@ informative:
   RFC9964:
   SD-CWT: I-D.draft-ietf-spice-sd-cwt-09
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre17"
+    title: "CIRIS Constitution, 1.0-rc23"
     author:
       org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre17
-    annotation: "The tag v1.0-rc23-pre17, a pre-release of 1.0-rc23, is commit 844d6eddf4b0655cdc72142da786d6a012c99c7d."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23
+    annotation: "The tag v1.0-rc23."
   I-D.moore-scitt-ciris-trace:
     title: "Signed Reasoning Traces of CIRIS Agents"
     author:
@@ -2397,13 +2397,12 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre17`, a pre-release of
-1.0-rc23, commit 844d6eddf4b0655cdc72142da786d6a012c99c7d.  It vendors
+{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23`.  It vendors
 the models and proofs of its causal kernel (CC 2.7), the proof of the
 key-of-issuer check of {{key-of-iss}} among them, from the repository
 CIRISKernel at the tag `kernel-v0.4.0`, commit
 e53eb23587acc914cbf1655093e779526707a718.  The kernel crate that
-implementations of `v1.0-rc23-pre17` build on is `kernel-v0.6.22`,
+implementations of this edition build on is `kernel-v0.6.22`,
 commit 69bcd6a5dc140f559352ba2de14629e2f9c7d7dc.
 
 Every vector file of this document is pinned at one tag of
@@ -2730,9 +2729,9 @@ Open issues and the submission:
 - The open issues are restated: those above are closed, and the
   proposals for a third trust relation, a companion reference and
   the statement-references scheme are listed ({{open}}).
-- {{CC}} is pinned at the tag `v1.0-rc23-pre17`, a pre-release of
-  1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`, and
-  whose implementations build on `kernel-v0.6.22`.  The vector files
+- {{CC}} is the tag `v1.0-rc23`, whose kernel proofs are those of
+  `kernel-v0.4.0`, and whose implementations build on
+  `kernel-v0.6.22`.  The vector files
   stay at the verifier's tag v23.4.1, the same bytes as at v23.15.0, and {{CC}} lists the row statements and
   key-of-issuer files this document pins ({{vectors}}).
 - The CDDL of {{cddl}} is the schema at that tag, and carries

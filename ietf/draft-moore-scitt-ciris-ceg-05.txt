@@ -3376,12 +3376,9 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
 17.2.  Informative References
 
-   [CC]       CIRIS L3C, "CIRIS Constitution, pre-release tag
-              v1.0-rc23-pre17", December 2026,
+   [CC]       CIRIS L3C, "CIRIS Constitution, 1.0-rc23", December 2026,
               <https://github.com/CIRISAI/CIRISConstitution/tree/
-              v1.0-rc23-pre17>.  The tag v1.0-rc23-pre17, a pre-release
-              of 1.0-rc23, is commit
-              844d6eddf4b0655cdc72142da786d6a012c99c7d.
+              v1.0-rc23>.  The tag v1.0-rc23.
 
    [CC-VECTORS]
               CIRIS L3C, "CIRISVerify v23.4.1",
@@ -3410,6 +3407,9 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
               trace-01, November 2026,
               <https://datatracker.ietf.org/doc/html/draft-moore-scitt-
               ciris-trace-01>.
+
+
+
 
 
 
@@ -4355,13 +4355,13 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 Appendix B.  Test Vectors
 
    The known-answer vectors of this form are the verifier's
-   [CC-VECTORS].  [CC] is the tag v1.0-rc23-pre17, a pre-release of
-   1.0-rc23, commit 844d6eddf4b0655cdc72142da786d6a012c99c7d.  It
-   vendors the models and proofs of its causal kernel (CC 2.7), the
-   proof of the key-of-issuer check of Section 6.2.3 among them, from
-   the repository CIRISKernel at the tag kernel-v0.4.0, commit
+   [CC-VECTORS].  [CC] is the tag v1.0-rc23.  It vendors the models and
+   proofs of its causal kernel (CC 2.7), the proof of the key-of-issuer
+   check of Section 6.2.3 among them, from the repository CIRISKernel at
+   the tag kernel-v0.4.0, commit
    e53eb23587acc914cbf1655093e779526707a718.  The kernel crate that
-   implementations of v1.0-rc23-pre17 build on is kernel-v0.6.22, commit
+   implementations of this edition build on is kernel-v0.6.22, commit
+   69bcd6a5dc140f559352ba2de14629e2f9c7d7dc.
 
 
 
@@ -4369,8 +4369,6 @@ Moore                     Expires 10 June 2027                 [Page 78]
 
 Internet-Draft       CEG Attestation Rows and SCITT        December 2026
 
-
-   69bcd6a5dc140f559352ba2de14629e2f9c7d7dc.
 
    Every vector file of this document is pinned at one tag of
    CIRISVerify, v23.4.1, which is commit
@@ -4417,6 +4415,8 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
      a8e88d02039c3631244ad191b482b59a601d0ac2e8470098d42883c077df3da2
    stream_key_binding_v2_composite_v3.json
      4f2c4dd780fc19b428a693ed01022893cc721bc1f5f82bc17878ad0c4984740f
+
+
 
 
 
@@ -4766,12 +4766,11 @@ Internet-Draft       CEG Attestation Rows and SCITT        December 2026
       proposals for a third trust relation, a companion reference and
       the statement-references scheme are listed (Section 12).
 
-   *  [CC] is pinned at the tag v1.0-rc23-pre17, a pre-release of
-      1.0-rc23, whose kernel proofs are those of kernel-v0.4.0, and
-      whose implementations build on kernel-v0.6.22.  The vector files
-      stay at the verifier's tag v23.4.1, the same bytes as at v23.15.0,
-      and [CC] lists the row statements and key-of-issuer files this
-      document pins (Appendix B).
+   *  [CC] is the tag v1.0-rc23, whose kernel proofs are those of
+      kernel-v0.4.0, and whose implementations build on kernel-v0.6.22.
+      The vector files stay at the verifier's tag v23.4.1, the same
+      bytes as at v23.15.0, and [CC] lists the row statements and key-
+      of-issuer files this document pins (Appendix B).
 
    *  The CDDL of Appendix A is the schema at that tag, and carries
       further_prev on a genesis bundle, sub in an object's claims and
@@ -4807,6 +4806,7 @@ Changes since draft-moore-scitt-ciris-ceg-03
       verifier that holds bare keys (Section 6.2.3).  Waiting is said to
       name a key at step 6 and a row at step 8, in every section
       (Section 6.5).
+
 
 
 

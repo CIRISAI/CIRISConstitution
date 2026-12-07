@@ -87,19 +87,12 @@ informative:
       - org: OpenTelemetry
     target: https://opentelemetry.io/docs/specs/semconv/gen-ai/
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre17"
+    title: "CIRIS Constitution, 1.0-rc23"
     author:
       org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre17
-    annotation: "The tag v1.0-rc23-pre17, a pre-release of 1.0-rc23, is commit 844d6eddf4b0655cdc72142da786d6a012c99c7d. It contains the paragraphs of Section 3.1.5 headed 'A trace names its context set by digest', 'A trace names its owner', 'A trace has one signature' and 'Every trace names whom it served, blinded', and Sections 2.4.1.1, 2.6.1.6, 2.6.1.13 and 3.1.9.1, which this document cites."
-  CC-RC23:
-    title: "CIRIS Constitution, branch rc23 at commit b5d2399"
-    author:
-      org: CIRIS L3C
-    date: 2026-12
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/b5d239912209633d0ceaa7032d82fb8d34b51e70
-    annotation: "Commit b5d239912209633d0ceaa7032d82fb8d34b51e70 of the branch rc23, after the tag v1.0-rc23-pre17. Its Section 3.1.2.1 ('Agent text manifest statement') names the accord, template and reasoning manifests an agent loads and requires the agent to verify all three before it acts, and its Section 3.1.5 paragraph 'A trace names its manifests and the profile in force' names the trace members that carry their digests. Neither text is in v1.0-rc23-pre17."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23
+    annotation: "The tag v1.0-rc23."
   CIRISAGENT:
     title: "CIRISAgent"
     author:
@@ -1374,7 +1367,7 @@ section "The Normative Signature").
   says what each stage is shown; this member names the whole set that
   document belongs to.  A verifier that holds the reasoning manifest
   and its files checks that a call's stage prompts are among the files
-  it names, and so binds each call to one reasoning set.  {{CC-RC23}}
+  it names, and so binds each call to one reasoning set.  {{CC}}
   (Section 3.1.5) requires each call's context record to carry this
   digest beside the digest of the context document, and (Section
   3.1.2.1) has an accord holder vouch for the reasoning manifest by a
@@ -1733,7 +1726,7 @@ Note to the RFC Editor: please remove this section before publication.
   identifier names its algorithm in `subject_id_form`
   (`hmac_sha256_16`), so it moves by a new value of that set.
 
-- **Verification of the three manifests.**  {{CC-RC23}} (Section
+- **Verification of the three manifests.**  {{CC}} (Section
   3.1.2.1) requires an agent to verify the accord, template and
   reasoning manifests before it acts, and not to run on one that
   fails.  The reference agent at release 3.0.0 verifies the accord
@@ -2097,10 +2090,6 @@ Note to the RFC Editor: please remove this section before publication.
   {{open}} records how the agent at that release verifies the three
   manifests.  No name in this document changes.
 
-* {{CC-RC23}} is added for the Constitution's text on the three
-  manifests and the trace members that carry their digests, which is
-  later than {{CC}}.
-
 * The document is framed as a carrier-independent specification of the
   context manifest, with the CIRIS agent trace as one binding
   ({{ciris-trace}}); the title leads with the context manifest.
@@ -2115,8 +2104,8 @@ Note to the RFC Editor: please remove this section before publication.
   draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-01.
   The reference to the trace draft carries that draft's title.
 
-* {{CC}} is pinned at the tag `v1.0-rc23-pre17`, a pre-release of
-  1.0-rc23.  {{CRC-V1E}} is cited at RATCHET commit 2e9a679.
+* {{CC}} is the tag `v1.0-rc23`.  {{CRC-V1E}} is RATCHET commit
+  2e9a679.
 
 * `output_of` is stated: an entry is a `call_id` or one of the words
   `engine` and `unknown`.  `call_id` carries the call's ordinal.
