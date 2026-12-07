@@ -92,7 +92,7 @@ informative:
       org: CIRIS L3C
     date: 2026-12
     target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23
-    annotation: "The tag v1.0-rc23."
+    annotation: "The tag v1.0-rc23, commit c9e0360c94a27dc1b71b18c2c97bdef8c1e09bd6."
   CIRISAGENT:
     title: "CIRISAgent"
     author:
@@ -2104,7 +2104,7 @@ Note to the RFC Editor: please remove this section before publication.
   draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-01.
   The reference to the trace draft carries that draft's title.
 
-* {{CC}} is the tag `v1.0-rc23`.  {{CRC-V1E}} is RATCHET commit
+* {{CC}} is the tag `v1.0-rc23`, commit c9e0360c.  {{CRC-V1E}} is RATCHET commit
   2e9a679.
 
 * `output_of` is stated: an entry is a `call_id` or one of the words

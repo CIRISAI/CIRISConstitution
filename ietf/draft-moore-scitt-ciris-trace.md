@@ -92,7 +92,7 @@ informative:
       org: CIRIS L3C
     date: 2026-12
     target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23
-    annotation: "The tag v1.0-rc23."
+    annotation: "The tag v1.0-rc23, commit c9e0360c94a27dc1b71b18c2c97bdef8c1e09bd6."
   CIRISAGENT:
     title: "CIRISAgent"
     author:
@@ -3763,7 +3763,7 @@ Note to the RFC Editor: please remove this section before publication.
   4.0.0 adds, removes or moves over 3.3.0, its level, and what it lets
   a verifier check.
 
-* {{CC}} is the tag `v1.0-rc23`, and {{CRC-V1E}} is RATCHET commit
+* {{CC}} is the tag `v1.0-rc23`, commit c9e0360c, and {{CRC-V1E}} is RATCHET commit
   2e9a679.
 
 * {{establish}} states what the three manifest digests name, what the

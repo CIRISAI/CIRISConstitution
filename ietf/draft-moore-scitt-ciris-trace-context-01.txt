@@ -2644,7 +2644,8 @@ Internet-Draft              Context Manifests              December 2026
 
    [CC]       CIRIS L3C, "CIRIS Constitution, 1.0-rc23", December 2026,
               <https://github.com/CIRISAI/CIRISConstitution/tree/
-              v1.0-rc23>.  The tag v1.0-rc23.
+              v1.0-rc23>.  The tag v1.0-rc23, commit
+              c9e0360c94a27dc1b71b18c2c97bdef8c1e09bd6.
 
    [CIRISAGENT]
               CIRIS L3C, "CIRISAgent", n.d.,
@@ -2680,7 +2681,6 @@ Internet-Draft              Context Manifests              December 2026
               draft-birkholz-verifiable-agent-conversations-01, 31
               August 2026, <https://datatracker.ietf.org/doc/html/draft-
               birkholz-verifiable-agent-conversations-01>.
-
 
 
 
@@ -3013,11 +3013,11 @@ Internet-Draft              Context Manifests              December 2026
       draft-moore-scitt-ciris-ceg-05 and draft-moore-scitt-ciris-trace-
       01.  The reference to the trace draft carries that draft's title.
 
-   *  [CC] is the tag v1.0-rc23.  [CRC-V1E] is RATCHET commit 2e9a679.
+   *  [CC] is the tag v1.0-rc23, commit c9e0360c.  [CRC-V1E] is RATCHET
+      commit 2e9a679.
 
    *  output_of is stated: an entry is a call_id or one of the words
       engine and unknown.  call_id carries the call's ordinal.
-
 
 
 
