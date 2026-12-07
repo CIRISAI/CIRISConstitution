@@ -3249,7 +3249,7 @@ Fold:
 - `key=attested_key_id; pick=union; test=count(owner)=1 ?steward_bound:steward_less` (CC 3.2)
 - `reads=own` (CC 3.2)
 
-Body: `author`, `dimension`, `delegation_purpose`, `scope`, `delegation_valid_from`, `delegation_valid_until`, `cohort_scope`, `community_id`, `family_id`, `on_behalf_of`, `for_key_id`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `delegation_purpose`, `scope`, `delegation_valid_from`, `delegation_valid_until`, `cohort_scope`, `community_id`, `family_id`, `on_behalf_of`, `for_key_id`, `contact_code`, `refs`, `asserted_at`
 
 **`preserve_response`** — Process, thing
 
