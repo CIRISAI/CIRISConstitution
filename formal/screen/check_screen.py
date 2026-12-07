@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_screen.py: the seven properties of formal/screen/screen.py over four sets of worlds, each with its breaks.
+"""check_screen.py: the eight properties of formal/screen/screen.py over five sets of worlds, each with its breaks.
 
   story   the 98 (view, standing) pairs of manifests/mesh_story_trace.json: the items drawn are the queue the story
           served, and properties 1 to 3 hold at every step.
@@ -29,6 +29,9 @@ The properties:
   5 a fact not sent is never drawn as sent
   6 waiting is shown as waiting               a held row that waits on a missing row is drawn as waiting, with the
                                               rows it waits on, never as refused and never as done
+  8 a write that signs no row, and a stop     a write that signs no row is confirmed when it cannot be undone; a stop, signed or
+                                              not, is confirmed or one step as CC 4.5.13 places it, and its
+                                              confirmation asks for nothing else
   7 a write in flight                         each start drawn in its own one outcome of `write_outcomes`; how it
                                               started and what it sends are those of the press; progress only while
                                               pending, a number only as the node answered or as this device's count
@@ -72,6 +75,8 @@ BREAKS = {  # break -> the property that must catch it
     "waiting_as_refused": 6, "waiting_as_done": 6, "waiting_unnamed": 6,
     "progress_unanswered": 7, "progress_after_end": 7, "failed_as_refused": 7, "stop_after_end": 7,
     "stop_unnamed": 7, "stop_confirmed": 7, "resend_at_answer": 7, "sent_as_received": 7,
+    "rowless_irreversible_unconfirmed": 8, "rowless_undoable_confirmed": 8, "landing_stop_unconfirmed": 8,
+    "navigated_stop_confirmed": 8, "harmful_delay_stop_confirmed": 8, "stop_confirm_asks_more": 8,
 }
 
 
@@ -300,11 +305,46 @@ def run_flights(errs):
     return n
 
 
+# ---- writes that sign no row, and stops ------------------------------------------------------------------
+ROWLESS = (("CSD-000", "act", False), ("CSD-999", "erase", True))      # (card, write, cannot be undone); not stops
+
+
+def run_rowless(errs):
+    """A write that signs no row and is not a stop is confirmed exactly when it cannot be undone. A stop, signed or not,
+    is confirmed as CC 4.5.13 places it: when it can be undone and its control is drawn where the person lands, and
+    when it cannot be undone; one step when it can be undone and is reached by navigating, and one step wherever it is
+    drawn when its delay can harm a person. A confirmation asks for nothing else."""
+    n = 0
+    for card, write, irreversible in ROWLESS:
+        n += 1
+        want = "sheet" if irreversible else "one_step"
+        if SC.rowless(card, write, irreversible) != (card, write, want, ()):
+            errs[8].append(f"{card} {write}, which signs no row and {'cannot' if irreversible else 'can'} be undone, is not {want}")
+    signed = [(f, v) for f, v in (("chat:*", "withdraw"), ("chat:*", "recant"))]
+    for reach in ("landing", "navigated"):
+        for harms in (False, True):
+            for undoable in (True, False):
+                n += 1
+                got = SC.stop("CSD-000", "stop", undoable, reach, harms)
+                want = "one_step" if harms else ("sheet" if (not undoable or reach == "landing") else "one_step")
+                if got != ("CSD-000", "stop", want, ()):
+                    errs[8].append(f"a stop that {'can' if undoable else 'cannot'} be undone, {reach}, delay_harms={harms}: drawn {got[2]} asking {got[3]}, CC 4.5.13 gives {want} asking nothing")
+    for fam, verb in signed:
+        t = next(x for x in SC.FAM[fam]["transitions"] if x["verb"] == verb)
+        assert not SC.confirm_cell(t, "self", None, "self"), (fam, verb)       # the cell says one step: the stop can be undone
+        for reach in ("landing", "navigated"):
+            n += 1
+            want = "sheet" if reach == "landing" else "one_step"
+            if SC.signed_stop(fam, verb, reach) != (fam, verb, want, ()):
+                errs[8].append(f"the stop {fam} {verb}, {reach}: drawn {SC.signed_stop(fam, verb, reach)[2]}, CC 4.5.13 places {want}")
+    return n
+
+
 def run(breaks=None, limit=None):
     """The property suites with the breaks in `breaks` switched on; returns (counts, errs)."""
     SC.MUT.clear(); SC.MUT.update(breaks or ())
-    errs = {p: [] for p in range(1, 8)}
-    counts = {"flights": run_flights(errs), "story": run_story(errs),
+    errs = {p: [] for p in range(1, 9)}
+    counts = {"rowless": run_rowless(errs), "flights": run_flights(errs), "story": run_story(errs),
               "grid": run_grid(errs, families=list(SC.FAMILIES_FOR_BREAKS) if breaks else None),
               "worlds": run_worlds(errs, limit=limit)}
     SC.MUT.clear()
@@ -317,7 +357,7 @@ def main():
     counts, errs = run()
     rows = []
     breach = sum(len(v) for v in errs.values())
-    for p in range(1, 8):
+    for p in range(1, 9):
         for e in errs[p][:5]: print(f"  property {p} breached: {e}")
     for b, p in sorted(BREAKS.items()):
         _, e = run({b}, limit=BREAK_WORLDS)
@@ -326,7 +366,7 @@ def main():
     out = ["property\tbreak\tverdict"] + [f"{p}\t{b}\t{v}" for p, b, v, _ in sorted(rows)]
     stated = sorted(f"{r['family']} {t['verb']}" for r in SC.TR["rows"] for t in r["transitions"]
                     if t["undo"].get("stated") and t["undo"]["via"] not in {u["verb"] for u in r["transitions"]})
-    out += [f"#\tstory steps\t{counts['story']}", f"#\tgrid views\t{counts['grid']}", f"#\tgenerated worlds\t{counts['worlds']}", f"#\twrites in flight\t{counts['flights']}",
+    out += [f"#\tstory steps\t{counts['story']}", f"#\tgrid views\t{counts['grid']}", f"#\tgenerated worlds\t{counts['worlds']}", f"#\twrites in flight\t{counts['flights']}", f"#\twrites that sign no row\t{counts['rowless']}",
             f"#\tbreaches\t{breach}",
             f"#\tways back the text states that no transition of the table offers (not drawable)\t{len(stated)}"]
     text = "\n".join(out) + "\n"

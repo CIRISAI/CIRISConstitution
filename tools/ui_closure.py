@@ -102,7 +102,7 @@ def main():
             short = [f"{c} {100 * m[c][0] // m[c][1]}%" for c in cells if m[c][0] < m[c][1]]
             if short: partly += 1; verdict = "open on " + ", ".join(short)
             else: closed += 1; verdict = "closed over " + ", ".join(cells)
-        print(f"  {p['basis']} {name:18} {p['status']:12} {verdict}")
+        print(f"  {name:18} {verdict}")
     print(f"\nui closure: {len(ui['primitives'])} primitives: {closed} closed over the tables, {partly} open on a cell, {free} bound to no rule cell")
     world = re.search(r"ScreenStates == \{([^}]*)\}", open(os.path.join(ROOT, "formal", "kernel_world", "KernelWorld.tla"), encoding="utf-8").read())
     alien = sorted(set(re.findall(r'"([a-z_]+)"', world.group(1))) - set(ui["states"])) if world else ["no ScreenStates in KernelWorld.tla"]
