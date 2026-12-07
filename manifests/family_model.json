@@ -55194,14 +55194,6 @@
       ]
      },
      {
-      "grammar": "guard",
-      "cell": "formal/derivation/guard_text.tsv#key_grant:{axis} (CC 3.3.2)",
-      "answers": [
-       "may",
-       "missing"
-      ]
-     },
-     {
       "grammar": "fold",
       "cell": "formal/derivation/fold_text.tsv#key_grant:{axis} (CC 3.3.2)",
       "answers": [
