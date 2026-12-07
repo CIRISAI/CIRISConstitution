@@ -351,7 +351,7 @@ group:roster	freshness	agree	CC 4.4.3.8	the resolving Consumer's own clock, whic
 group:roster	lifecycle	fills	CC 3.1.3	withdrawn only by a cosigned `withdraws`
 group:roster	lifecycle	fills	CC 3.2	A fresh epoch DEK follows a removal, and history is never re-encrypted
 group:roster	lifecycle	fills	CC 4.2.3	A seat is added or vacated only by a later genesis bundle, counted under the standing-majority rule
-group:roster	lifecycle	fills	CC 4.4.3.5	After a removal each minter **rotates its epoch DEK before its next sealed write**, so the removed member receives no new community content ([CC 4.4.3.22](#4.4.3.22)).
+group:roster	lifecycle	fills	CC 4.4.3.5	After a removal each minter whose current epoch key reached a departed device **rotates its epoch DEK before its next sealed write**, so the removed member receives no new community content ([CC 4.4.3.22](#4.4.3.22)).
 group:roster	lifecycle	fills	CC 4.4.3.10	The epoch rotates because of a removal and never because of an admission
 group:roster	projection	agree	CC 3.2	A consumer's roster fold MUST drop such a seat rather than count it
 group:roster	projection	agree	CC 4.4.3.7	roster = fold(head, membership rows effective at now)
@@ -421,7 +421,7 @@ key_grant:{axis}	lifecycle	fills	CC 2.4.1.3	`rotation_chain` is supersession lin
 key_grant:{axis}	lifecycle	fills	CC 3.1.3	a `withdraws` naming the row concludes nothing
 key_grant:{axis}	lifecycle	fills	CC 3.3.4	the removed member retains existing key_grants (cannot retroactively un-share)
 key_grant:{axis}	lifecycle	fills	CC 3.3.5.1	a revealed `key_grant` ([CC 3.3.2](#3.3.2)) is forward-only
-key_grant:{axis}	lifecycle	fills	CC 4.4.3.5	After a removal each minter **rotates its epoch DEK before its next sealed write**, so the removed member receives no new community content ([CC 4.4.3.22](#4.4.3.22)).
+key_grant:{axis}	lifecycle	fills	CC 4.4.3.5	After a removal each minter whose current epoch key reached a departed device **rotates its epoch DEK before its next sealed write**, so the removed member receives no new community content ([CC 4.4.3.22](#4.4.3.22)).
 key_grant:{axis}	lifecycle	fills	CC 4.4.3.10	epoch rolls on member removal (mandatory)
 key_grant:{axis}	lifecycle	fills	CC 4.4.3.10	removed members retain extant `key_grant`s
 key_grant:{axis}	lifecycle	fills	CC 4.4.3.10	The epoch rotates because of a removal and never because of an admission

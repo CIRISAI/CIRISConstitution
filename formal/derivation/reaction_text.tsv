@@ -19,7 +19,7 @@ accord:invoke:constitutional:{halt_id}	expiry none; clock fuse = charter.halt_fu
 key:record	on admitted(key:revocation) -> read lapsed	CC 4.2.1	Revoking the pipeline's key is a separate act, and it ends what the key signs afterwards
 config:{scope}	expiry required valid_until	CC 4.2.1.4	Both records are short-lived for one structural reason: **the TTL attaches to unilateralness** (rule (3)'s own logic). A root's relief is unilateral over its nodes,
 mesh_config:{key}	[emergency] expiry required valid_until max mesh_config_emergency_ttl_secs	CC 4.2.1.4	Both records are short-lived for one structural reason: **the TTL attaches to unilateralness** (rule (3)'s own logic). A root's relief is unilateral over its nodes,
-key_grant:{axis}	@community on sealed(self) -> emit key_grant:epoch by author	CC 4.4.3.4	wrapped to every current member occurrence at each sealed write
+key_grant:{axis}	@community on sealed(self) -> emit key_grant:epoch by author	CC 4.4.3.4	wrapped once per epoch to every current member occurrence
 key_grant:{axis}	@community on sealed(self) -> emit key_grant:epoch by author	CC 4.4.3.9	the sealer wraps the epoch DEK to Alice's occurrences (key_grant:epoch:v1, wrap v2);
 key_grant:{axis}	@self on admitted(identity:occurrence) -> emit key_grant:content by owner; @family on admitted(membership:widening) -> emit key_grant:content by owner	CC 4.4.3.16	For every at-rest blob the cohort already holds grants on, the substrate recovers each per-write DEK from its own retention, wraps it to the newcomer's
 key_grant:{axis}	@community on sealed(self) -> emit key_grant:epoch by author; @affiliations on sealed(self) -> emit key_grant:epoch by author	CC 4.4.3.16	At community and affiliations there is no walk for a new member.
