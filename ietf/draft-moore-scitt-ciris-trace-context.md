@@ -1749,7 +1749,7 @@ does not imply endorsement.
 CIRISAgent 3.0.0 (trace format 4.0.0):
 : {{CIRISAGENT}}, CIRIS L3C, AGPL-3.0.  The emitting implementation is
   release 3.0.0 (tag v3.0.0-stable, commit
-  96c1416132a56ce397c178035c482f0ab7233f9c).  Its policy file
+  5d98b3799d908b6feac5bce432e972e3d53700b3).  Its policy file
   `ciris_engine/data/context_policy.yaml` is policy version 7 (SHA-256
   68b9e95434f4ff416000735aea8ed13c8cae59a6df3b65ed3ac3d7bca01a765c,
   last changed at commit ecc8ce7fb), and

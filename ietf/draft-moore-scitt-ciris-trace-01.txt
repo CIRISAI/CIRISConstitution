@@ -346,7 +346,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
    The normative content of this document mirrors the agent's sources at
    CIRISAgent release 3.0.0 (tag v3.0.0-stable, commit
-   96c1416132a56ce397c178035c482f0ab7233f9c): its wire contract
+   5d98b3799d908b6feac5bce432e972e3d53700b3): its wire contract
    [FSD-TRACE-400], its published JSON Schema [TRACE-SCHEMA-JSON-400],
    its per-level egress schema [EGRESS-SCHEMA-400] and the producing
    code; the code of the server package that release pins, ciris-server
@@ -3405,7 +3405,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
    CIRISAgent:  [CIRISAGENT], CIRIS L3C, AGPL-3.0.  The emitter is
       release 3.0.0 (tag v3.0.0-stable, commit
-      96c1416132a56ce397c178035c482f0ab7233f9c), which emits trace
+      5d98b3799d908b6feac5bce432e972e3d53700b3), which emits trace
       format 4.0.0 [TRACE-SCHEMA-JSON-400] and pins ciris-server 0.6.2.
       The agent subscribes to its reasoning-event stream, builds each
       component's data under the configured trace level, withholds the
@@ -3961,7 +3961,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
               <https://github.com/CIRISAI/CIRISAgent/blob/v3.0.0-
               stable/ciris_adapters/ciris_accord_metrics/schemas/
               trace_format_v4_0_0.json>.  The tag v3.0.0-stable is
-              commit 96c1416132a56ce397c178035c482f0ab7233f9c.  The file
+              commit 5d98b3799d908b6feac5bce432e972e3d53700b3.  The file
               is git blob 3a8ccc32d904b2f167c65e2835f5276478e65e08; its
               SHA-256 digest is given in the Sources section.
 
@@ -4203,7 +4203,7 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
    The entries below are between the sources of release 3.0.0 (commit
-   96c14161): its wire contract [FSD-TRACE-400], its published schema
+   5d98b379): its wire contract [FSD-TRACE-400], its published schema
    [TRACE-SCHEMA-JSON-400], its egress schema [EGRESS-SCHEMA-400], its
    code and that of the server it pins, the statement of meaning
    [CRC-V1E], [CC], and the 94 mock-model traces of Section 1.2.
@@ -5019,7 +5019,7 @@ Changes since draft-moore-scitt-ciris-trace-00
    publication.
 
    *  The sources are CIRISAgent release 3.0.0 (tag v3.0.0-stable,
-      commit 96c14161) and its published schema, trace format 4.0.0,
+      commit 5d98b379) and its published schema, trace format 4.0.0,
       with the code of ciris-server 0.6.2 and storage engine 62.1.0
       (Section 1.2).  Trace format 3.3.0 is described as the format of
       release 2.24.4.  A new section, Section 1.3, lists every member
