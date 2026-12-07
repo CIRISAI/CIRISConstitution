@@ -902,6 +902,18 @@ def purge_notice():
                 cohort_scope="federation", refs={"head": _ref(9)})
 
 
+def contact_code():
+    """A `node` FedCode of CC 2.6.8 in its CIRIS-V4- text form, as a contact hands it: version 4, kind node, a
+    thumbprint, a transport identity and no hint, then CRC-16-CCITT big-endian, in RFC 4648 base32 unpadded."""
+    payload = bytes([0x04, 3]) + bytes([0x11]) * 32 + bytes([0x22]) * 64 + bytes([0])
+    crc = 0xFFFF
+    for b in payload:
+        crc ^= b << 8
+        for _ in range(8):
+            crc = ((crc << 1) ^ 0x1021) & 0xFFFF if crc & 0x8000 else (crc << 1) & 0xFFFF
+    return "CIRIS-V4-" + base64.b32encode(payload + crc.to_bytes(2, "big")).decode().rstrip("=")
+
+
 def org_binding(**change):
     """An owner-binding of a key held for an organisation (CC 3.2): an agent's, placed in a community, naming the
     organisation's affiliation and that affiliation's roster version."""
@@ -1156,6 +1168,9 @@ def family_payload_samples():
         ("owner-binding", "ownership:responsible_party:node payload addressed to one contact", W("owner-binding", for_key_id=iref(6)), [
             ("a contact named by a bare key", W("owner-binding", for_key_id=bytes(32))),
             ("two contacts", W("owner-binding", for_key_id=[iref(6), iref(7)]))]),
+        ("owner-binding", "ownership:responsible_party:node payload addressed to one contact added from a code",
+         W("owner-binding", for_key_id=iref(6), contact_code=contact_code()), [
+            ("a contact code as bytes", W("owner-binding", for_key_id=iref(6), contact_code=contact_code().encode()))]),
         ("owner-binding", "ownership:responsible_party:node payload", cde(P["owner-binding"]), [
             ("a binding with no author", D("owner-binding", "author")),
             ("a binding with no purpose", D("owner-binding", "delegation_purpose")),
@@ -1561,6 +1576,8 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # the group member the placement asks, and no other (CC 2.1)
         if ("on_behalf_of" in p) != ("refs" in p) or (refs and set(refs) != {"head"}):
             return PAYLOAD_INVALID                        # an organisation's binding names that affiliation's head, and no row else
+        if "contact_code" in p and "for_key_id" not in p:
+            return PAYLOAD_INVALID                        # a contact's code only on a row addressed to that contact (CC 2.6.8)
     if root == "trace-complete":
         if ("trace" in p) == ("manifest" in p):
             return TRACE_SHAPE                            # exactly one of an inline trace and a manifest (CC 3.1.5)
@@ -2016,6 +2033,7 @@ def family_payload_rule_checks():
         ("owner-binding", org_binding(refs={"head": _ref(24), "also": {"cites": [_ref(9)]}}), None),
         ("owner-binding", _without(org_binding(), "refs"), None),
         ("owner-binding", _without(org_binding(), "community_id"), None),
+        ("owner-binding", dict(P["owner-binding"][1], contact_code=contact_code()), None),
         ("holon-claim", dict(P["holon-claim"][1], dimension="holon:claim:v2"), None),
         ("holon-claim", dict(P["holon-claim"][1], dimension="holon:declaration:v1"), None),
         ("holon-claim", dict(P["holon-claim"][1], declaration=[-16, bytes([9]) * 32]), None),

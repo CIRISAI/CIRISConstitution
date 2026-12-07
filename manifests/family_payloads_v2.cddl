@@ -572,6 +572,7 @@ owner-binding = {
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "on_behalf_of": group-ref,              ; The organisation's affiliation, which answers alongside the owner. One that names no affiliation is refused, owner_binding_not_an_affiliation. (where the owner holds the key for an organisation)
   ? "for_key_id": identity-ref,             ; The one contact the row is addressed to. Such a row states self, and it is placed at the signer's self and at that contact (CC 2.1). (where the row is addressed to one contact)
+  ? "contact_code": tstr,                   ; The FedCode of CC 2.6.8 exactly as it was handed, in its CIRIS-V4- text form. Only on a row that carries for_key_id. Unsigned and no authority: the signature says only that this is the code the signer was handed. (where the contact was added from a code)
   ? "refs": refs,                           ; The affiliation's roster version, under head, and no other role; the affiliation's voices are further statements counted at that head. (iff the row carries on_behalf_of)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,

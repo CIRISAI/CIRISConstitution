@@ -484,14 +484,14 @@ theorem stranded_has_no_first_contact :
 
 CC 5.4.3: a shaped link is one direct hop, and a peer with no direct path gets no shaped link.
 CC 5.4.6: relay is offered by default on every owned node, and a phone offers relay while it is
-charging on an unmetered network. So the slots a newcomer can be referred to are the seats'
+charging on Wi-Fi that is not metered. So the slots a newcomer can be referred to are the seats'
 plus those of the homes that can be reached directly, plus those of the phones that are both
-reachable and charging on an unmetered network; a home behind a NAT with no punched path and no
+reachable and charging on Wi-Fi that is not metered; a home behind a NAT with no punched path and no
 IPv6 offers relay and seats nobody. The share of reachable homes is a measured input (CEWP's
 `reach_home_share`, leviculum#100), never a number this file knows. -/
 
 /-- Free slots a newcomer can be referred to: `seats` canonicals, `homes` homes of which
-    `reachable` can be dialled directly, `phones` charging on an unmetered network of which
+    `reachable` can be dialled directly, `phones` charging on Wi-Fi that is not metered, of which
     `phonesReachable` can be dialled; a phone's budget is a quarter of a home's, so it seats one. -/
 def referableReach (seats homes reachable phones phonesReachable : Nat) : Nat :=
   seats * bound + min reachable homes * (bound - 1) + min phonesReachable phones

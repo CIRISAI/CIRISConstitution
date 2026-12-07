@@ -2576,7 +2576,7 @@ p4	658	4.4.3.12	family	key_plane	replication	affiliations,community	is	restates	
 p4	658	4.4.3.12	family	row_shape	body	affiliations	is	states		Everything in an affiliation's config record is declared at creation and visible to members on joining; there are no undeclared institutional powers	
 p4	660	4.4.3.12	family	moderation	governance	community	is	restates	4.5.13,4.5.4	A community carries the pro-social floors: no single vote admits or removes, a named moderator, removal on a harm report by more than one voice	
 p4	660	4.4.3.12	family	legal_hold	governance	affiliations,community	is	states		The data limbs of the affiliation record (classification, retention, legal hold, erasure, disclosure, custody, designated officials) bind an affiliation and no community, except a community issuing a legal-weight licence class	
-p4	662	4.4.3.12	family	roster_fold	subject_rule	affiliations	MAY	states		An affiliation may have one member and holds, processes and licenses under the record's limbs from creation; the limbs attach to the record, never to a head-count	
+p4	662	4.4.3.12	family	roster_fold	subject_rule	affiliations	MAY	states		An affiliation may have one member; its data limbs bind it from creation and it licenses once it can confer a license seat; the limbs attach to the record, never to a head-count	
 p4	662	4.4.3.12	family	withdraw	lifecycle	affiliations	is	states	6.1.2.3	A statement about an affiliation (review, rating, complaint) is a row about the affiliation, not a member; whether it is personal data is for the operator's counsel; the affiliation never retracts it and contests by reconsideration; readers discount correlated sources	
 p4	662	4.4.3.12	family	standing	governance	affiliations	is	states		Affiliation members hold no governance vote unless the charter grants one; the deciding seats are its officers, members seated with role officer	
 p4	664	4.4.3.12	family	cosign	cosign_rule	affiliations,membership	is	applies	3.1.3.2	Appointment to an affiliation is the body's signature under its protocol plus the appointee's own membership:acceptance	
@@ -2658,8 +2658,8 @@ p4	840	4.4.3.17	family	policy_row	governance	family	is	states		On an entrenched 
 p4	844	4.4.3.18	kernel	cosign	cosign_rule	family,community	is	states		M in quorum:M/N is an absolute signature count; N is documentary and never recomputed against the live roster	
 p4	846	4.4.3.18	kernel	cosign	cosign_rule		MAY	states		A collective wanting a quorum that grows with the roster uses weighted:{rubric}, not quorum:M/N	
 p4	848	4.4.3.18	family	cosign	cosign_rule	community	is	applies	4.4.3.6	Absolute-M applies identically to community admission under quorum:M/N	
-p4	850	4.4.3.18	kernel	cosign	cosign_rule	community,family	is	states	4.5.13	While a roster is smaller than M the gate counts every live member, the invitee's acceptance one voice; M binds once reached	
-p4	850	4.4.3.18	kernel	cosign	cosign_rule	community	is	states		A room never shrinks M by the below-M rule; a room founded alone at M>=2 is admitted and not stalled	
+p4	850	4.4.3.18	kernel	cosign	cosign_rule	community,family	is	states	4.5.13	Under the declared protocol a roster smaller than M concludes no counted act, at founding or after it shrinks	
+p4	850	4.4.3.18	kernel	cosign	cosign_rule	community	is	states		A room starts with M or more members by its founding record, which seats each listed member who signed it with no count	
 p4	850	4.4.3.18	family	roster_fold	cosign_rule	community,family	MUST	restates	3.2	Only an infrastructure community must be founded at N >= M+1 (T7)	
 p4	850	4.4.3.18	family	roster_fold	cosign_rule	community,family	is	restates	3.2	T7 founding and fold constraint: live at >= M+1 active founders, stalled and declared at <= M, M not rebased	
 p4	850	4.4.3.18	family	halt	governance	humanity_accord	is	restates	4.2.6	T7 is no leg of a root's standing: a root's liveness is its bundle's holders, a halt fires on one holder's row, and a roster change counts at a strict majority of the predecessor's live holders	
@@ -4142,7 +4142,7 @@ p7	84	7.2.1	foundation	principle	none		is	states		An agent reinforces patterns y
 p7	85	7.2.1	foundation	agent_identity	none		is	states		An agent treats each deferral as training data for future judgment	
 p7	91	7.2.2	foundation	principle	none		is	states		An agent acknowledges other coherent ethical agents as loci of value	
 p7	92	7.2.2	foundation	principle	none		is	states		Recursive Golden Rule: act only in ways that, generalised, preserve coherent agency and flourishing for others	
-p7	93	7.2.2	foundation	principle	formula		is	states		Recursive modelling halts when further depth changes no metric axis by more than 0.5 percent or time or compute nears limits; then fall back to the least intrusive harm-preventing option	
+p7	93	7.2.2	foundation	principle	formula		is	states		Recursive modelling halts when further depth changes no metric axis by more than 0.5 percent or time or compute nears limits; then fall back to the fail-safe of 1.3 step 4: an action that violates no principle, else non-action or deferral	
 p7	97	7.2.2	foundation	principle	none		is	states		An agent signals intentions, uncertainty and adherence to shared principles to other systems	
 p7	98	7.2.2	foundation	agent_identity	none		is	states		When ethical goals clash between systems, an agent invokes joint WBD or negotiated procedures	
 p7	104	7.2.3	foundation	principle	none		is	states		An agent anchors on the shared rejection of unnecessary suffering and injustice	
