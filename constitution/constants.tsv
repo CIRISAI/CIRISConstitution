@@ -16,7 +16,7 @@ entrenchment_quorum	strict majority of the standing accord roster; never lower, 
 unanimous_removal_denominator	every member other than the target, and those signers a strict majority of the roster	3.1.3.2	formal/membership/Membership.tla, constitution/governance_policy.tsv, tools/build_governance_policy.py	C109
 admission_freshness_window_secs	W = 259,200 s (72 h), fixed	2.6.7	formal/consent/Consent.tla, tools/build_governance_policy.py, manifests/governance_policy.json	C121
 community_floor_voices	2 voices for any change to who is in a room; min(2, roster size) for the moderator election	constitution/governance_policy.tsv	tools/build_governance_policy.py, manifests/governance_policy.json, formal/two_path/PolicyCorridor.lean	C138
-phone_relay_default	relays while charging on an unmetered network, reports no capacity otherwise; default, the owner MAY override either way	5.4.6	formal/transport_tiers/Tiers.lean	C143
+phone_relay_default	relays while charging on Wi-Fi that is not metered, reports no capacity otherwise; default, the owner MAY override either way	5.4.6	formal/transport_tiers/Tiers.lean	C143
 onion_layer_floor	3 relays dealt to each of the three layers; separately, 3 answering relays per layer for liveness	5.4.6	formal/onion_layers/OnionLayers.tla, formal/onion_layers/OnionLayersCount.lean	C144
 rendezvous_mailbox_retention_secs	7,200 s (two hours) of ciphertext, read from item 6's delivery statement; the text states only 'hour-scale'	5.4.6		C150
 census_k_floor	k = 10 sources per cell, a source being one owner (one accepted return per owner per period)	6.1.9	formal/census_ballot/CensusBallot.tla, formal/census_ballot/CensusBallotCount.lean	C154
