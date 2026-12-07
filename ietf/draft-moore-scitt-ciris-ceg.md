@@ -5,7 +5,7 @@ category: info
 submissiontype: IETF
 docname: draft-moore-scitt-ciris-ceg-latest
 number:
-date: 2026-12-04
+date: 2026-12-07
 v: 3
 area: "Security"
 workgroup: "Supply Chain Integrity, Transparency, and Trust"
@@ -62,12 +62,12 @@ informative:
   RFC9964:
   SD-CWT: I-D.draft-ietf-spice-sd-cwt-09
   CC:
-    title: "CIRIS Constitution, pre-release tag v1.0-rc23-pre13"
+    title: "CIRIS Constitution, 1.0-rc23"
     author:
       org: CIRIS L3C
     date: 2026-12
-    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23-pre13
-    annotation: "The tag v1.0-rc23-pre13, a pre-release of 1.0-rc23, is commit 835509a21d1fed916596778384b462461477e51a."
+    target: https://github.com/CIRISAI/CIRISConstitution/tree/v1.0-rc23
+    annotation: "The tag v1.0-rc23."
   I-D.moore-scitt-ciris-trace:
     title: "Signed Reasoning Traces of CIRIS Agents"
     author:
@@ -2397,16 +2397,21 @@ operator of {{RFC9165}}.
 # Test Vectors {#vectors}
 
 The known-answer vectors of this form are the verifier's
-{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23-pre13`, a pre-release of
-1.0-rc23, commit 835509a21d1fed916596778384b462461477e51a.  It vendors
+{{CC-VECTORS}}.  {{CC}} is the tag `v1.0-rc23`.  It vendors
 the models and proofs of its causal kernel (CC 2.7), the proof of the
 key-of-issuer check of {{key-of-iss}} among them, from the repository
-CIRISKernel at the tag `kernel-v0.4.0`, commit e53eb23587ac.
+CIRISKernel at the tag `kernel-v0.4.0`, commit
+e53eb23587acc914cbf1655093e779526707a718.  The kernel crate that
+implementations of this edition build on is `kernel-v0.6.22`,
+commit 69bcd6a5dc140f559352ba2de14629e2f9c7d7dc.
 
 Every vector file of this document is pinned at one tag of
 CIRISVerify, v23.4.1, which is commit
 732c44847cc8d0e3bd2779fd186b504478584623, and by the SHA-256 digest
-of the file at that commit.
+of the file at that commit.  Each file is the same bytes at the
+verifier's tag v23.15.0, commit
+0302027f1523afdb34329147f253bd58864f1d02, the tag built on
+`kernel-v0.6.22`.
 
 The files for a row statement and its keys:
 
@@ -2724,9 +2729,10 @@ Open issues and the submission:
 - The open issues are restated: those above are closed, and the
   proposals for a third trust relation, a companion reference and
   the statement-references scheme are listed ({{open}}).
-- {{CC}} is pinned at the tag `v1.0-rc23-pre13`, a pre-release of
-  1.0-rc23, whose kernel proofs are those of `kernel-v0.4.0`.  The vector files stay at the
-  verifier's tag v23.4.1, and {{CC}} lists the row statements and
+- {{CC}} is the tag `v1.0-rc23`, whose kernel proofs are those of
+  `kernel-v0.4.0`, and whose implementations build on
+  `kernel-v0.6.22`.  The vector files
+  stay at the verifier's tag v23.4.1, the same bytes as at v23.15.0, and {{CC}} lists the row statements and
   key-of-issuer files this document pins ({{vectors}}).
 - The CDDL of {{cddl}} is the schema at that tag, and carries
   `further_prev` on a genesis bundle, `sub` in an object's claims and
