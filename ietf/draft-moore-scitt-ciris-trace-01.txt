@@ -89,9 +89,9 @@ Table of Contents
    1.  Introduction  . . . . . . . . . . . . . . . . . . . . . . . .   3
      1.1.  What a Trace and Its Manifests Establish  . . . . . . . .   5
      1.2.  Sources and Their Status  . . . . . . . . . . . . . . . .   6
-     1.3.  Scope . . . . . . . . . . . . . . . . . . . . . . . . . .   7
+     1.3.  Scope . . . . . . . . . . . . . . . . . . . . . . . . . .   8
    2.  Conventions and Definitions . . . . . . . . . . . . . . . . .   8
-   3.  The CompleteTrace Envelope  . . . . . . . . . . . . . . . . .   8
+   3.  The CompleteTrace Envelope  . . . . . . . . . . . . . . . . .   9
      3.1.  The Agent Identifier  . . . . . . . . . . . . . . . . . .  12
      3.2.  The Trace Identifier  . . . . . . . . . . . . . . . . . .  12
      3.3.  The Deployment Profile  . . . . . . . . . . . . . . . . .  12
@@ -187,14 +187,15 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    is the payload of a CEG statement signed by the agent's own key
    (Section 8), so any change after signing is detectable, including the
    disclosure level and the link from each model call to the step that
-   made it.  Second, the identifier of the agent in every trace is
-   derived from that key (Section 3.1), so a verifier can bind the trace
-   to the key without trusting a directory's label.  Third, the trace is
-   carried as a signed row of the CIRIS Epistemic Grammar
-   [I-D.moore-scitt-ciris-ceg], whose admission rules refuse a trace
-   signed by any key but the agent's, a trace whose fields break its
-   pinned schema, and, at federation-tier admission, a trace from a run
-   on a mock model (Section 9).
+   made it.  A trace that is kept only on the node that captured it is
+   not signed (Section 8.1).  Second, the identifier of the agent in
+   every trace is derived from that key (Section 3.1), so a verifier can
+   bind the trace to the key without trusting a directory's label.
+   Third, the trace is carried as a signed row of the CIRIS Epistemic
+   Grammar [I-D.moore-scitt-ciris-ceg], whose admission rules refuse a
+   trace signed by any key but the agent's, a trace whose fields break
+   its pinned schema, and, at federation-tier admission, a trace from a
+   run on a mock model (Section 9).
 
    A trace is the agent's own account.  The signature proves who gave
    the account and that it is unchanged, not that it is true.  Checking
@@ -220,7 +221,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
 
-
 Moore                      Expires 9 June 2027                  [Page 4]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
@@ -238,13 +238,17 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    sent; at detailed that digest equals the LLM_CALL event's prompt_hash
    (Section 5.10).  The manifest is inside the trace's signed canonical
    bytes (Section 8), so the agent's key vouches for it as for the rest
-   of its account.  [CC] (Section 3.1.5) defines a context set as the
-   instructions and rules an agent's calls are assembled from, and has
-   the trace name the set a call was assembled under by its digest.  The
-   digest the reference agent's manifest carries is policy_sha256, the
-   digest of the policy document that says which segments each stage is
-   given.  The instructions and rules a call was given are digested
-   segment by segment (a segment's sha256) and as the assembled call
+   of its account.  This holds for a trace that is signed: at CIRISAgent
+   v3.0.0-stable, a shared trace, signed once as a row.  A trace that
+   release keeps on its node is a local copy with no signature, and its
+   integrity rests on the node's own store (Section 8.1).  [CC]
+   (Section 3.1.5) defines a context set as the instructions and rules
+   an agent's calls are assembled from, and has the trace name the set a
+   call was assembled under by its digest.  The digest the reference
+   agent's manifest carries is policy_sha256, the digest of the policy
+   document that says which segments each stage is given.  The
+   instructions and rules a call was given are digested segment by
+   segment (a segment's sha256) and as the assembled call
    (messages_sha256); no member is a digest over the whole set.  Anyone
    may publish a context set, as a file row of [CC] (Section 3.1.9.1) of
    kind config, signed like every row.  Publishing one is no approval,
@@ -268,12 +272,8 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    library's version.  This document does not specify that component,
    and the members are the agent's report of its result.
 
-   *A limit.* In trace format 3.3.0, context_manifest, and with it
-   policy_sha256 and policy_version, is carried at detailed and
-   full_traces, and so is agent_version (Section 7): a generic 3.3.0
-   trace carries the attestation summary but names neither the policy
-   nor the engine, so at generic the first two links cannot be checked
-   from the trace alone.  In trace format 4.0.0
+
+
 
 
 
@@ -282,6 +282,12 @@ Moore                      Expires 9 June 2027                  [Page 5]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
+   *A limit.* In trace format 3.3.0, context_manifest, and with it
+   policy_sha256 and policy_version, is carried at detailed and
+   full_traces, and so is agent_version (Section 7): a generic 3.3.0
+   trace carries the attestation summary but names neither the policy
+   nor the engine, so at generic the first two links cannot be checked
+   from the trace alone.  In trace format 4.0.0
    ([TRACE-SCHEMA-JSON-400]) a generic trace carries the engine version
    (agent_version) and, for each thought, the greatest policy version
    and the four facts of its calls' manifests (Section 5.9), and its
@@ -324,12 +330,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    definitions are generated from the egress schema, and each event's
    data definition names the members of the egress schema and
    attempt_index.  Over 3.1.1, trace format 3.2.0 adds the action chain
-   (stage digests, effect references, parameter sources and the boot
-   record) and the amendment commitment in the context manifest's authz;
-   3.3.0 adds the three conscience shards' members of CONSCIENCE_RESULT
-   (Section 5.8) and moves to full_traces the reasons, the lists of
-   model-written labels and the provider endpoints that 3.2.0 carries at
-   detailed.  Its SHA-256 digest is
 
 
 
@@ -338,6 +338,12 @@ Moore                      Expires 9 June 2027                  [Page 6]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
+   (stage digests, effect references, parameter sources and the boot
+   record) and the amendment commitment in the context manifest's authz;
+   3.3.0 adds the three conscience shards' members of CONSCIENCE_RESULT
+   (Section 5.8) and moves to full_traces the reasons, the lists of
+   model-written labels and the provider endpoints that 3.2.0 carries at
+   detailed.  Its SHA-256 digest is
    dadd8b279147fd44e4328fb9d7527d4b3ee97ff92f208c87c4c42aa02ea4c3ed.
    The 3.1.1 and 3.2.0 files are frozen beside it.  Appendix A records
    where these sources disagreed at the earlier commit 59b7e5d, what
@@ -379,12 +385,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    about v3.0.0-stable is read from its code or from the code of the
    server it pins.
 
-1.3.  Scope
-
-   In scope: the CompleteTrace object, its components and event shapes,
-   the disclosure levels, the signed bytes, carriage as a CEG row, the
-   lifecycle rule that decides when a trace exists, and validation by a
-   consumer.
 
 
 
@@ -393,6 +393,13 @@ Moore                      Expires 9 June 2027                  [Page 7]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
+
+1.3.  Scope
+
+   In scope: the CompleteTrace object, its components and event shapes,
+   the disclosure levels, the signed bytes, carriage as a CEG row, the
+   lifecycle rule that decides when a trace exists, and validation by a
+   consumer.
 
    Out of scope: how the agent transports traces to a collector (the
    batch envelope and its correlation metadata), how a collector stores
@@ -434,13 +441,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    Seal:  The act of closing a trace when its terminal event arrives,
       then computing its signature.
 
-3.  The CompleteTrace Envelope
-
-   A trace is a JSON object.  Its members are:
-
-
-
-
 
 
 
@@ -449,6 +449,10 @@ Moore                      Expires 9 June 2027                  [Page 8]
 
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
+
+3.  The CompleteTrace Envelope
+
+   A trace is a JSON object.  Its members are:
 
    +======================+===========+==========+====================+
    | Member               | Type      | Required | Meaning            |
@@ -494,10 +498,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    |                      |           |          | (Section 4)        |
    +----------------------+-----------+----------+--------------------+
    | signature            | text      | yes      | Base64 Ed25519     |
-   |                      |           |          | signature, current |
-   |                      |           |          | form (Section 8.2) |
-   +----------------------+-----------+----------+--------------------+
-   | signature_key_id     | text      | yes      | Identifier of the  |
 
 
 
@@ -506,6 +506,10 @@ Moore                      Expires 9 June 2027                  [Page 9]
 Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
 
 
+   |                      |           |          | signature, current |
+   |                      |           |          | form (Section 8.2) |
+   +----------------------+-----------+----------+--------------------+
+   | signature_key_id     | text      | yes      | Identifier of the  |
    |                      |           |          | signing key        |
    +----------------------+-----------+----------+--------------------+
 
@@ -532,10 +536,6 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    author (Section 13).  A consumer MUST NOT treat these members as part
    of the Ed25519 signed bytes and MUST NOT rely on them until they are
    specified.
-
-
-
-
 
 
 
@@ -661,9 +661,9 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    deployment_profile carries six labels the operator declares about the
    deployment, and may carry the trace format the trace follows.  The
    six labels are inside the signed bytes, so an intermediary cannot
-   relabel a trace.  The statement signature covers trace_format_version
-   with the rest of the payload; whether the current form covers it is
-   open (Section 13).
+   relabel a signed trace (Section 8.1).  The statement signature covers
+   trace_format_version with the rest of the payload; whether the
+   current form covers it is open (Section 13).
 
    agent_role:  A free-form lowercase role name.
 
@@ -2225,9 +2225,9 @@ Internet-Draft         CIRIS Agent Reasoning Trace         December 2026
    The trace level is chosen by the operator for each emitter and is the
    same for every component of a trace.  It is in the signed bytes, so a
    trace re-signed at another level has another signature, and a
-   consumer cannot be misled about which profile it holds.
-
-
+   consumer of a signed trace cannot be misled about which profile it
+   holds; a local copy that is not signed (Section 8.1) carries no such
+   assurance.
 
 
 

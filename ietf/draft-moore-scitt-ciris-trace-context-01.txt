@@ -1724,12 +1724,12 @@ Internet-Draft              Context Manifests              December 2026
    This section gives the binding of the context manifest to the CIRIS
    agent trace [I-D.moore-scitt-ciris-trace], the carrier of the
    reference implementation.  The manifest rides in the trace's LLM_CALL
-   events, the trace is signed in the form of Section 10.2.3, and the
-   signed trace is carried as a CEG trace row
+   events, a shared trace is signed in the form of Section 10.2.3, and
+   the signed trace is carried as a CEG trace row
    [I-D.moore-scitt-ciris-ceg] (Section 10.2.4).  A context manifest is
    unrelated to the trace_manifest:v1 object of [CC], which carries a
-   trace too large to inline.
-
+   trace too large to inline.  At CIRISAgent v3.0.0-stable a trace kept
+   only on its node is not signed ([I-D.moore-scitt-ciris-trace], the
 
 
 
@@ -1737,6 +1737,8 @@ Moore                      Expires 9 June 2027                 [Page 31]
 
 Internet-Draft              Context Manifests              December 2026
 
+
+   section "The Normative Signature").
 
 10.2.1.  The LLM_CALL Member
 
@@ -1784,8 +1786,6 @@ Internet-Draft              Context Manifests              December 2026
    the policy document and its ledger, the stage prompt files, the
    strings files and the response schemas.  Prompt text that the agent
    holds in its program code is in none of them, so a change to such
-   text does not change reasoning_manifest_sha256.  Such text still
-   reaches the model as a segment of the call, and at detailed each
 
 
 
@@ -1794,6 +1794,8 @@ Moore                      Expires 9 June 2027                 [Page 32]
 Internet-Draft              Context Manifests              December 2026
 
 
+   text does not change reasoning_manifest_sha256.  Such text still
+   reaches the model as a segment of the call, and at detailed each
    call's manifest shows it as that segment, with its sha256
    (Section 6).  A reader therefore tells two runs apart that differ
    only in such text by the agent's version, or per call by the segment,
@@ -1828,20 +1830,18 @@ Internet-Draft              Context Manifests              December 2026
    messages_sha256 binds the manifest to the messages sent: a verifier
    holding those messages recomputes it (V2 of Section 8), and at
    detailed it equals the event's prompt_hash.  The manifest is inside
-   the trace's signed canonical bytes (Section 10.2.1).  The signature
-   shows that the agent's key gave this account and that it is
-   unchanged; it does not show that the account is true
-   ([I-D.moore-scitt-ciris-trace]).  Check V1 of Section 8 needs the
-   policy document itself.  [CC] (Section 3.1.5) defines a context set
-   as the instructions and rules an agent's calls are assembled from,
-   and has the trace name the set a call was assembled under by its
-   digest.  The digest the reference agent's manifest carries is
-   policy_sha256, the digest of the policy document that says which
-   segments each stage is given.  The instructions and rules a call was
-   given are digested segment by segment (a segment's sha256) and as the
-   assembled call (messages_sha256); no member is a digest over the
-   whole set.  Anyone may publish a context set, as a file row of [CC]
-   (Section 3.1.9.1) of kind config, signed like every row.  Publishing
+   the trace's signed canonical bytes (Section 10.2.1).  This holds for
+   a trace that is shared, which is signed once, as a row.  At
+   CIRISAgent v3.0.0-stable a trace kept on its node is a local copy
+   with no signature, and there the manifest's integrity rests on the
+   node's own store ([I-D.moore-scitt-ciris-trace], the section "The
+   Normative Signature").  The signature shows that the agent's key gave
+   this account and that it is unchanged; it does not show that the
+   account is true ([I-D.moore-scitt-ciris-trace]).  Check V1 of
+   Section 8 needs the policy document itself.  [CC] (Section 3.1.5)
+   defines a context set as the instructions and rules an agent's calls
+   are assembled from, and has the trace name the set a call was
+   assembled under by its digest.  The digest the reference agent's
 
 
 
@@ -1850,12 +1850,18 @@ Moore                      Expires 9 June 2027                 [Page 33]
 Internet-Draft              Context Manifests              December 2026
 
 
-   one is no approval, and no row approves one.  A reader checks a
-   published set by recomputing its digest; a party that keeps its set
-   unpublished may later present the original bytes, which are checked
-   the same way ([CC], Section 3.1.5).  This document asks, as a SHOULD,
-   that the policy document be published as a signed row so that a
-   verifier can obtain it (Section 10.2.4).
+   manifest carries is policy_sha256, the digest of the policy document
+   that says which segments each stage is given.  The instructions and
+   rules a call was given are digested segment by segment (a segment's
+   sha256) and as the assembled call (messages_sha256); no member is a
+   digest over the whole set.  Anyone may publish a context set, as a
+   file row of [CC] (Section 3.1.9.1) of kind config, signed like every
+   row.  Publishing one is no approval, and no row approves one.  A
+   reader checks a published set by recomputing its digest; a party that
+   keeps its set unpublished may later present the original bytes, which
+   are checked the same way ([CC], Section 3.1.5).  This document asks,
+   as a SHOULD, that the policy document be published as a signed row so
+   that a verifier can obtain it (Section 10.2.4).
 
    *The steps.* The trace records the steps taken with that context: its
    ordered pipeline components, and one LLM_CALL event per provider
@@ -1892,12 +1898,6 @@ Internet-Draft              Context Manifests              December 2026
    data, so the trace's rules for data apply to it.  This is the signed
    form; it differs from the unsigned form in four ways.
 
-   *Filtered to the schema.* Before signing, the emitter filters each
-   event's data through the per-level egress schema of
-   [I-D.moore-scitt-ciris-trace], and marks each alteration in the
-   event's egress_alterations.  For the manifest the bounds are:
-   segments and locale_fallbacks at most 512 items, guard_violations at
-   most 64, an authz's text_span at most 2 integers, every other list at
 
 
 
@@ -1906,6 +1906,12 @@ Moore                      Expires 9 June 2027                 [Page 34]
 Internet-Draft              Context Manifests              December 2026
 
 
+   *Filtered to the schema.* Before signing, the emitter filters each
+   event's data through the per-level egress schema of
+   [I-D.moore-scitt-ciris-trace], and marks each alteration in the
+   event's egress_alterations.  For the manifest the bounds are:
+   segments and locale_fallbacks at most 512 items, guard_violations at
+   most 64, an authz's text_span at most 2 integers, every other list at
    most 32; granted_at an ISO 8601 timestamp.  A violation's detail is
    carried only at full_traces, at most 500 characters; at detailed it
    is withheld, without a mark.  Every other text member is a token of
@@ -1947,13 +1953,7 @@ Internet-Draft              Context Manifests              December 2026
    [I-D.moore-scitt-ciris-trace] specifies its trace:complete:v1 form.
    For context manifests the following rules of that form matter:
 
-   *  The row is signed only by the agent's own key.  [CC]
-      (Section 3.1.5) assigns the trace family's attest and withdraw
-      uses to the agent signer kind; a node, host or person key MUST NOT
-      sign it.  The machine-checkable form is the key-role contract of
-      [CC] (manifests/key_roles.json, family trace:{form}:{version},
-      signer kind agent).  The key that signed a trace withdraws it, and
-      so does the agent's one live owner by a binding in force in the
+
 
 
 
@@ -1962,6 +1962,13 @@ Moore                      Expires 9 June 2027                 [Page 35]
 Internet-Draft              Context Manifests              December 2026
 
 
+   *  The row is signed only by the agent's own key.  [CC]
+      (Section 3.1.5) assigns the trace family's attest and withdraw
+      uses to the agent signer kind; a node, host or person key MUST NOT
+      sign it.  The machine-checkable form is the key-role contract of
+      [CC] (manifests/key_roles.json, family trace:{form}:{version},
+      signer kind agent).  The key that signed a trace withdraws it, and
+      so does the agent's one live owner by a binding in force in the
       trace's own past.  A person named in a call's manifest withdraws
       consent or contests the trace by reconsideration instead ([CC],
       Section 2.4.1.1).
@@ -2003,13 +2010,6 @@ Internet-Draft              Context Manifests              December 2026
       content is withheld; it has no notion of a stage denied some
       context.
 
-   *  [I-D.durga-wimse-ctx-isolation] attests a taint level for a
-      context window per tool call, and refuses a call rather than
-      withholding content.  This document's taint rule is per segment
-      and its stubs record withholding.
-
-
-
 
 
 
@@ -2017,6 +2017,11 @@ Moore                      Expires 9 June 2027                 [Page 36]
 
 Internet-Draft              Context Manifests              December 2026
 
+
+   *  [I-D.durga-wimse-ctx-isolation] attests a taint level for a
+      context window per tool call, and refuses a call rather than
+      withholding content.  This document's taint rule is per segment
+      and its stubs record withholding.
 
    *  [I-D.sharif-agent-audit-trail],
       [I-D.emirdag-scitt-ai-agent-execution],
@@ -2058,14 +2063,9 @@ Internet-Draft              Context Manifests              December 2026
    deployment of [I-D.moore-scitt-ciris-ceg], as an example of a
    carrier.
 
-      +====================+========================================+
-      | AUDIT signal       | Carried by                             |
-      +====================+========================================+
-      | Attribution to a   | the trace row is signed by the agent's |
-      | user, agent        | own key; the authn carrier names the   |
-      | instance or        | verified sender; delegation is a CEG   |
-      | delegation context | delegates_to row                       |
-      +--------------------+----------------------------------------+
+
+
+
 
 
 
@@ -2074,6 +2074,14 @@ Moore                      Expires 9 June 2027                 [Page 37]
 Internet-Draft              Context Manifests              December 2026
 
 
+      +====================+========================================+
+      | AUDIT signal       | Carried by                             |
+      +====================+========================================+
+      | Attribution to a   | the trace row is signed by the agent's |
+      | user, agent        | own key; the authn carrier names the   |
+      | instance or        | verified sender; delegation is a CEG   |
+      | delegation context | delegates_to row                       |
+      +--------------------+----------------------------------------+
       | Delegation chains  | delegates_to rows and their references |
       |                    | ([I-D.moore-scitt-ciris-ceg])          |
       +--------------------+----------------------------------------+
@@ -2114,6 +2122,14 @@ Internet-Draft              Context Manifests              December 2026
       |                    | and V7 run without the prompts         |
       +--------------------+----------------------------------------+
 
+
+
+
+Moore                      Expires 9 June 2027                 [Page 38]
+
+Internet-Draft              Context Manifests              December 2026
+
+
           Table 10: AUDIT draft-charter signals and where they are
                                   carried
 
@@ -2122,13 +2138,6 @@ Internet-Draft              Context Manifests              December 2026
    with a record, locale, and machine-checked policy invariants.
 
    Two charter items are not covered here, and are not claimed:
-
-
-
-Moore                      Expires 9 June 2027                 [Page 38]
-
-Internet-Draft              Context Manifests              December 2026
-
 
    *  *Cross-domain correlation in protocols.* CEG rows reference one
       another by name, and a manifest names its task and thought, but
@@ -2168,15 +2177,6 @@ Internet-Draft              Context Manifests              December 2026
    *  There is no kind for retrieved content, for a tool definition
       given to the model, or for another agent's message, and no
       stage_role beyond the four of Section 2.
-
-
-
-
-
-
-
-
-
 
 
 

@@ -1260,11 +1260,13 @@ transparency service).  The checks of {{verify}} are unchanged.  Two guarantees 
 This section gives the binding of the context manifest to the CIRIS
 agent trace {{I-D.moore-scitt-ciris-trace}}, the carrier of the
 reference implementation.  The manifest rides in the trace's LLM_CALL
-events, the trace is signed in the form of {{signed-form}}, and the
-signed trace is carried as a CEG trace row {{I-D.moore-scitt-ciris-ceg}}
+events, a shared trace is signed in the form of {{signed-form}}, and
+the signed trace is carried as a CEG trace row {{I-D.moore-scitt-ciris-ceg}}
 ({{ceg-row}}).  A context manifest is unrelated to the
 `trace_manifest:v1` object of {{CC}}, which carries a trace too large to
-inline.
+inline.  At CIRISAgent v3.0.0-stable a trace kept only on its node is
+not signed ({{I-D.moore-scitt-ciris-trace}}, the section "The
+Normative Signature").
 
 ### The LLM_CALL Member {#llm-call}
 
@@ -1337,7 +1339,12 @@ assembled under; `policy_version` is the version that document
 states.  `messages_sha256` binds the manifest to the messages sent: a
 verifier holding those messages recomputes it (V2 of {{verify}}), and
 at `detailed` it equals the event's `prompt_hash`.  The manifest is
-inside the trace's signed canonical bytes ({{llm-call}}).  The
+inside the trace's signed canonical bytes ({{llm-call}}). This holds for a trace
+that is shared, which is signed once, as a row.  At CIRISAgent
+v3.0.0-stable a trace kept on its node is a local copy with no
+signature, and there the manifest's integrity rests on the node's own
+store ({{I-D.moore-scitt-ciris-trace}}, the section "The Normative
+Signature").  The
 signature shows that the agent's key gave this account and that it is
 unchanged; it does not show that the account is true
 ({{I-D.moore-scitt-ciris-trace}}).  Check V1 of {{verify}} needs the

@@ -190,7 +190,8 @@ A third party can check a trace for three reasons.  First, the trace
 is the payload of a CEG statement signed by the agent's own key
 ({{signing}}), so any change after signing is detectable, including
 the disclosure level and the link from each model call to the step
-that made it.  Second, the identifier of the
+that made it.  A trace that is kept only on the node that captured
+it is not signed ({{statement-sig}}).  Second, the identifier of the
 agent in every trace is derived from that key ({{agent-id-hash}}), so a
 verifier can bind the trace to the key without trusting a directory's
 label.  Third, the trace is carried as a signed row of the CIRIS
@@ -229,7 +230,10 @@ assembled under, and its `messages_sha256` binds it to the messages
 sent; at `detailed` that digest equals the `LLM_CALL` event's
 `prompt_hash` ({{llm-call}}).  The manifest is inside the trace's
 signed canonical bytes ({{signing}}), so the agent's key vouches for
-it as for the rest of its account.  {{CC}} (Section 3.1.5) defines a context set as the instructions
+it as for the rest of its account. This holds for a trace that is signed: at CIRISAgent
+v3.0.0-stable, a shared trace, signed once as a row.  A trace that
+release keeps on its node is a local copy with no signature, and its
+integrity rests on the node's own store ({{statement-sig}}).  {{CC}} (Section 3.1.5) defines a context set as the instructions
 and rules an agent's calls are assembled from, and has the trace name
 the set a call was assembled under by its digest.  The digest the
 reference agent's manifest carries is `policy_sha256`, the digest of
@@ -539,7 +543,7 @@ gave the format `trace-<thought_id>-<YYYYMMDDHHMMSS>`.  A consumer MUST NOT pars
 `deployment_profile` carries six labels the operator declares about
 the deployment, and may carry the trace format the trace follows.
 The six labels are inside the signed bytes, so an intermediary cannot
-relabel a trace.  The statement signature covers
+relabel a signed trace ({{statement-sig}}).  The statement signature covers
 `trace_format_version` with the rest of the payload; whether the
 current form covers it is open ({{open}}).
 
@@ -1858,7 +1862,9 @@ another agent's trace will need.
 The trace level is chosen by the operator for each emitter and is the
 same for every component of a trace.  It is in the signed bytes, so a
 trace re-signed at another level has another signature, and a
-consumer cannot be misled about which profile it holds.
+consumer of a signed trace cannot be misled about which profile it
+holds; a local copy that is not signed ({{statement-sig}}) carries
+no such assurance.
 
 | Level | Carries | Does not carry |
 |---|---|---|
