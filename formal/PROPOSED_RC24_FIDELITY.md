@@ -124,25 +124,50 @@ pass keeps its seat after a later pass seats a member of its heads who did not v
 
 The lead may prefer a rule change: count each candidate over the members of its heads seated before it.
 
-## E8. The kernel's finality: what the proofs assume (CF07, finding F7)
+## E8. The kernel's finality (README.md:61; CF04, CF05, CF06, CF07, CF08, findings F4 to F7)
 
-README.md:61's four results are now Lean as worded: every answer is classified final by form, final by
-acknowledgement, or provisional (`Settled.every_answer_three_ways`); the threshold n - t + 1 is exact at the act level
-in both directions (`Settled.countsAt_final_iff`, `Settled.below_quorum_defeated`); dropping the rows no served answer
-reads changes no served answer (`Settled.drop_unread_answers`); symmetry forces no say for a voice that said both in
-rows neither of which names the other, and only there (`Settled.symmetric_say_forced`,
-`Settled.ordered_symmetry_keeps_earlier`), and with closure the rule is unique (`Settled.say4_unique`) and is the row
-rule (`Settled.yesAt_say4`). The assumption sentence lists two of the four things these proofs take.
+Settled.lean Parts 13 to 18 prove README.md:61's results as follows.
 
-- README.md:61. Old: "The proofs assume unforgeable signatures and parents named by digest." New: "The proofs assume
-  unforgeable signatures, parents named by digest so that no row names a row that names it back, and a per-row rule
-  that reads no row concurrent with the one it judges; the members an act counts are read from the roster at its head
-  (`countsAt_final_roster`)."
+- The threshold is exact at the act level, in both directions, for every n and t, without assuming the cut votes
+  are held (`Settled.countsAt_final_iff`, `Settled.below_quorum_defeated`). No edit.
+- Every answer is classified exactly one of final by form, final by acknowledgement, or provisional, the first two
+  final and the third not (`Settled.every_answer_three_ways`, `Settled.final_iff_not_provisional`), for a
+  conclusion rule that reads no concurrent row (hC0).
+- Dropping the rows no served answer reads changes no served answer (`Settled.drop_unread_answers`), under hC0. The
+  model drops rows; fields inside rows are not modelled.
+- Symmetry forces no say for a voice that has both acknowledged and cut an act in rows neither of which names the
+  other, and only there (`Settled.symmetric_say_forced`, `Settled.ordered_symmetry_keeps_earlier`); with closure and
+  what one fact alone says the rule is unique (`Settled.say4_unique`), and Part 12's row rule is it
+  (`Settled.yesAt_say4`).
+- The finality theorems take more than the two listed assumptions: hC0 for conclusions (`concl_ext`,
+  `checkpoint_conclusions`, `three_ways_final`), parents as one fixed well-founded relation, the members at a head
+  (now read from the roster, `Settled.countsAt_final_roster`) and the cut count t as parameters, and the forked
+  signature rule of Part 9 written into `voids`, not derived (`fork_stands_on_row_count`).
 
-One reading for the lead: the row rule `yesAt` also gives no say where one of the two rows names the other
-(`Settled.Rows2.say_order_split`), where symmetry with "rows in its past stand" keeps the earlier row
-(`ordered_symmetry_keeps_earlier`). README.md:61 speaks only of rows neither of which names the other, so it stands;
-`formal/causal_order/README.md` records the split between Part 9 and Part 12 (CF35).
+Edits to README.md:61:
+
+- Old: "every answer is final by form, final by acknowledgement, or provisional". New: "every answer (a row kept, a
+  row concluded, an act counting at a head) is final by form, final by acknowledgement, or provisional, for a
+  conclusion rule that reads no concurrent row".
+- Old: "a node may cache, checkpoint and drop the bytes no answer reads". New: "a node may cache, checkpoint and drop
+  the rows no answer reads (for conclusions, under a rule that reads no concurrent row)".
+- Old: "One rule is forced by symmetry and closure: a voice that has both acknowledged and cut an act, in rows
+  neither of which names the other, has no say there." New: the same, followed by "Where its acknowledgement names
+  its cut, symmetry keeps the cut; the count at a head (Part 12) gives no say there too, by a stated rule, and the
+  row-by-row count (Part 9) keeps the cut."
+- Old: "The proofs assume unforgeable signatures and parents named by digest." New: "The proofs assume unforgeable
+  signatures and parents named by digest: signatures are taken as given and parents as one fixed, well-founded
+  relation. The members at a head are read from the roster and the cut count is a parameter; that a concluded row
+  stays concluded assumes a conclusion rule that reads no concurrent row; the rule that a forked signature is not
+  counted (Part 9) is stated, not derived."
+
+**For the lead: Part 9 and Part 12 disagree on the same rows** (`Settled.Rows2.say_order_split`). A key signs a cut,
+then an acknowledgement that names the cut. Part 12's `yesAt` gives that key no say and the act counts at its head;
+Part 9 counts the cut, and the act is void. The prose case (rows neither of which names the other) is not this case.
+In this ordered case, symmetry with "rows in its past stand" keeps the cut (`ordered_symmetry_keeps_earlier`), which
+is Part 9's reading; Part 12's no say there is a stated rule, not a forced one. The ruling owed: which reading the
+kernel runs for ordered rows. If Part 9's, `yesAt` changes and `say4` applies to the apart case only; if Part 12's,
+the text states the ordered case as a rule. KERNEL.md §6.6 and formal/causal_order/README.md (CF35) carry the split.
 
 ## Rows that needed no text edit
 
@@ -172,6 +197,8 @@ One reading for the lead: the row rule `yesAt` also gives no say where one of th
   (`bound_voice_ends`, `bound_voice_ends_alone`); the recount (`quorum_closed_final'`, `quorum_closed_final_say`,
   `say_drops_forker`); the founders' rule over `Terms.entK` with the two-voice floor (`entK_twoVoices`,
   `LoneFounder.breaks_twoVoices`); content holders with carriage (`content_holders_with_carriage`).
+- formal/KERNEL.md §4 (CF55): takedown, moderation and the halt act forward, cited to `halt_forward` and
+  `takedown_moderation_halt_forward` for every kind of stopping row.
 - formal/vendor/README.md: `KeyOfIssuer.lean` is dated to the rc21 text and points to
   `formal/kernel_lib/KeyOfIssuerEvict.lean` for this edition's eviction arm.
 - formal/audience_view/README.md: the list view and `Seen` agree on every ordered mesh (`seen_iff_view`,

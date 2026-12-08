@@ -382,7 +382,7 @@ own parameters are; most door rows still rest on parameters the tables do not st
    they name. A removal is a cut on a key and a deciding row is a cut on a contest. **run**: 4,898 sets in
    440,291 orders. A cut by a voice seated at a later head acts forward and never changes what counted at an
    earlier head; takedown, moderation and the halt act forward too (**proved**: `later_head_changes_nothing`,
-   `Rows.later_seat_is_forward`).
+   `halt_forward`, `takedown_moderation_halt_forward`; instance `Rows.later_seat_is_forward`).
 5. **Equal standing.** Two cuts by keys of equal standing that undo each other stay contested. What settles it
    is a voice the other cannot remove. **run**. So no slot that matters may be held on one signature: that is a
    requirement on the tables, and nothing yet checks them for it. **open**.
