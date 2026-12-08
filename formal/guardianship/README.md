@@ -42,3 +42,10 @@ question stands and is not settled; whether a community goes on recognising a gu
 community's own decision.
 
 Run: `python3 formal/guardianship/guardianship_model.py --check`
+
+**Lean (`GuardianSeat.lean`).** The owner-binding (CC 3.2), the guardian of a minor (`admit_user_steward_binding`) and
+the steward of an adult under incapacity (CC 3.4.12) as the text states them: no row by another key seats a guardian
+or a steward (`others_binding_counts_nothing`, `no_seat_by_others_alone`); each seat needs a row of the seated key
+(`guardian_needs_own_row`, `steward_needs_own_row`, `incap_steward_needs_own_row`). Under CC 3.4.12 the binding row is
+the petitioner's and the steward's own act is its attestation of the order (`incap_binding_row_by_petitioner`,
+`incap_without_steward_attestation`).
