@@ -375,3 +375,18 @@ theorem example_clear :
 /-- The winner declines; the next in runoff order who accepts is seated. -/
 theorem example_decline_passes :
     seat [2, 1, 3] (fun n => n != 2) = some 1 := by decide
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms free_perm
+#print axioms free_agrees
+#print axioms free_tie_seats_nobody
+#print axioms fold_unique
+#print axioms fold_disagree_none
+#print axioms below_floor
+#print axioms no_ballots_no_winner
+#print axioms winner_in_roster
+#print axioms free_in_roster
+#print axioms votesFor_perm
+#print axioms seated_accepted
+#print axioms seated_in_order
+#print axioms decliner_never_seated

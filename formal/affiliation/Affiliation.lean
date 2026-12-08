@@ -200,3 +200,15 @@ def partnerRemovesPartner : Act := ⟨.remove, 3, [1, 3], none, false⟩
 theorem the_partner_removed_is_not_a_voice : admitted partnership partnerRemovesPartner = false := by decide
 
 end Affiliation
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms Affiliation.a1_data_regime_at_any_size
+#print axioms Affiliation.a2_one_voice_appoints_with_acceptance
+#print axioms Affiliation.a2_no_appointment_without_acceptance
+#print axioms Affiliation.a3_one_voice_removes_nobody_alone
+#print axioms Affiliation.a3_seat_cannot_countersign_itself
+#print axioms Affiliation.a3_outside_countersign_admits
+#print axioms Affiliation.a4_no_power_act_on_one_voice
+#print axioms Affiliation.a5_two_voices_decide_as_a_community
+#print axioms Affiliation.a5_one_seat_of_many_removes_nobody
+#print axioms Affiliation.commitments_mapped

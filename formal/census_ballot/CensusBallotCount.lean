@@ -370,3 +370,25 @@ theorem n_eff_unit (n : Nat) (hn : 0 < n) : nEff (List.replicate n 1) = n := by
   exact Nat.mul_div_cancel n hn
 
 end CensusBallot
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms CensusBallot.split_sum
+#print axioms CensusBallot.tally_exact_mod
+#print axioms CensusBallot.tally_exact
+#print axioms CensusBallot.secrecy_one_share
+#print axioms CensusBallot.secrecy_one_share_unique
+#print axioms CensusBallot.sum_vadd
+#print axioms CensusBallot.length_histogram
+#print axioms CensusBallot.onehot_histogram
+#print axioms CensusBallot.step_ge_floor
+#print axioms CensusBallot.step_ratchet
+#print axioms CensusBallot.step_mono
+#print axioms CensusBallot.ratchet_floor_step
+#print axioms CensusBallot.ratchet_floor
+#print axioms CensusBallot.run_ge_last_floor
+#print axioms CensusBallot.freeze_holds
+#print axioms CensusBallot.frozenStep_ratchet
+#print axioms CensusBallot.two_sumsq_le
+#print axioms CensusBallot.dominance_bound
+#print axioms CensusBallot.dominance_needs_two
+#print axioms CensusBallot.n_eff_unit

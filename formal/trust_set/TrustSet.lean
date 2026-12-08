@@ -326,3 +326,17 @@ theorem licensor_of_licensor_at_depth_one : honours deep collegeMed = true := by
 theorem licensor_of_licensor_cut_at_depth_zero : honours shallow collegeMed = false := by decide
 
 end TrustSet
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms TrustSet.reaches_mono
+#print axioms TrustSet.reaches_mono_budget
+#print axioms TrustSet.reaches_same_edges
+#print axioms TrustSet.no_trust_without_my_edge
+#print axioms TrustSet.empty_set_honours_nothing
+#print axioms TrustSet.licence_confers_no_trust
+#print axioms TrustSet.removal_only_removes
+#print axioms TrustSet.class_edge_admits_listed
+#print axioms TrustSet.class_edge_refuses_unlisted
+#print axioms TrustSet.undeclared_class_never_honoured
+#print axioms TrustSet.verdict_is_the_capped_walk
+#print axioms TrustSet.root_removed_board_stands
