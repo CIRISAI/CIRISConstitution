@@ -361,6 +361,24 @@ theorem answer_overstates_counted :
         (fun p => (p.view.state, p.missing)) = some ("withheld", 1) := by
   decide
 
+#print axioms queue_sound
+#print axioms queue_complete
+#print axioms door_is_queue
+#print axioms stranger_sees_nothing
+#print axioms answered_item_leaves_queue
+#print axioms confirm_is_lookup
+#print axioms widening_is_confirmed
+#print axioms no_way_back_is_confirmed
+#print axioms exit_is_one_step
+#print axioms preview_is_execution
+#print axioms refused_previews_nothing
+#print axioms author_queue
+#print axioms member_queue
+#print axioms moderator_queue
+#print axioms stranger_queue
+#print axioms after_withdraw
+#print axioms author_exits_one_step
+#print axioms removal_is_confirmed
 #print axioms door_is_queue'
 #print axioms door_admits_unoffered
 #print axioms one_function

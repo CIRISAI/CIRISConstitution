@@ -412,5 +412,7 @@ end Consent
 #print axioms Consent.only_holder_or_cut_ends
 #print axioms Consent.holder_still_ends_its_own
 #print axioms Consent.count_of_one_is_one_row
+#print axioms Consent.withdrawal_ends
+#print axioms Consent.root_withdrawal_ends
 
 end Kernel
