@@ -10,7 +10,8 @@
 # formal/; with none, the default list below). Run from anywhere.
 #
 # A file that imports a module compiles that module first, into a temporary directory on LEAN_PATH; the module is
-# looked for beside the importing file, then in formal/causal_order (vendor/kernel/Admission.lean imports Consent).
+# looked for beside the importing file, then in formal/causal_order (vendor/kernel/Admission.lean imports Consent),
+# then in formal/vendor/kernel (kernel_lib/KeyOfIssuerEvict.lean and TipsFoldBounds.lean import the vendored files).
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(cd "$here/.." && pwd)"
@@ -25,8 +26,10 @@ defaults=(
   reciprocity/Cascade.lean family_model/FamilyModel.lean trust_set/TrustSet.lean standing/Standing.lean
   moderator_election/Election.lean anonymous/Anonymous.lean census_ballot/CensusBallotCount.lean
   event_lifecycle/EventLifecycle.lean accord_roster/AccordRoster.lean reciprocity/Reciprocity.lean
+  audience_view/AudienceView.lean guardianship/GuardianSeat.lean kernel_lib/KeyOfIssuerEvict.lean
+  kernel_lib/TipsFoldBounds.lean
 )
-search=("$here/causal_order")
+search=("$here/causal_order" "$here/vendor/kernel")
 
 # build_deps <file>: compiles every module the file imports (found beside it or in $search) into $out
 build_deps() {

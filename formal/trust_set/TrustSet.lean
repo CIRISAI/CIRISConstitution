@@ -325,6 +325,186 @@ def shallow : World := ⟨[⟨reader, board, [medical], 0⟩, boardTrustsCollege
 theorem licensor_of_licensor_at_depth_one : honours deep collegeMed = true := by decide
 theorem licensor_of_licensor_cut_at_depth_zero : honours shallow collegeMed = false := by decide
 
+/-! ## T7. Removal is exact: what came through the removed edge goes, and nothing else
+
+  A *path* is the list of edges the walk takes: each leaves the key the walk stands on, admits the
+  class, and spends one hop; past it the budget is the lesser of what is left and the edge's own
+  `depth`; the last edge lands on the target. `reaches` is true exactly when such a path exists
+  (`reaches_iff_path`). A licence *came through* an edge `x` when it is honoured and every path the
+  reader's walk can take to its authority uses `x`. Removing `x` takes away exactly the licences
+  that came through it (`removal_removes_exactly`), keeps every licence some path reaches without
+  `x` (`removal_keeps_what_avoids`), and the same holds for every authority the walk reaches
+  (`reach_removal_exact`), for every world and every edge. -/
+
+/-- `PathOk es k c b a p`: `p` is a walk over the edges `es` from `k` to `a` for class `c` within
+    budget `b` -/
+def PathOk (es : List Accepts) : Key → Class → Nat → Key → List Accepts → Prop
+  | _, _, _, _, [] => False
+  | k, c, b, a, e :: p => ∃ b', b = b' + 1 ∧ e ∈ es ∧ e.src = k ∧ e.admits c = true ∧
+      ((e.dst = a ∧ p = []) ∨ PathOk es e.dst c (min b' e.depth) a p)
+
+theorem walk_to_path (w : World) (c : Class) (a : Key) :
+    ∀ f b k, walk w f k c b a = true → ∃ p, PathOk w.edges k c b a p := by
+  intro f
+  induction f with
+  | zero => intro b k h; simp [walk] at h
+  | succ f ih =>
+    intro b k h
+    cases b with
+    | zero => simp [walk] at h
+    | succ b =>
+      simp only [walk] at h
+      rw [List.any_eq_true] at h
+      obtain ⟨e, he, hp⟩ := h
+      have h12 := bool_and_left hp
+      have h3 := bool_and_right hp
+      have h1 := beq_iff_eq.mp (bool_and_left h12)
+      have h2 := bool_and_right h12
+      cases hd : (e.dst == a) with
+      | true =>
+        exact ⟨[e], b, rfl, he, h1, h2, Or.inl ⟨beq_iff_eq.mp hd, rfl⟩⟩
+      | false =>
+        rw [hd] at h3
+        simp only [Bool.false_or] at h3
+        obtain ⟨p, hp'⟩ := ih (min b e.depth) e.dst h3
+        exact ⟨e :: p, b, rfl, he, h1, h2, Or.inr hp'⟩
+
+theorem path_to_walk (w : World) (c : Class) (a : Key) :
+    ∀ f b k p, b ≤ f → PathOk w.edges k c b a p → walk w f k c b a = true := by
+  intro f
+  induction f with
+  | zero =>
+    intro b k p hb hp
+    have hb0 : b = 0 := Nat.le_zero.mp hb
+    subst hb0
+    cases p with
+    | nil => exact absurd hp id
+    | cons e p =>
+      obtain ⟨b', hb', _⟩ := hp
+      exact absurd hb' (by omega)
+  | succ f ih =>
+    intro b k p hb hp
+    cases p with
+    | nil => exact absurd hp id
+    | cons e p =>
+      obtain ⟨b', hb', he, hs, hadm, hrest⟩ := hp
+      subst hb'
+      simp only [walk]
+      rw [List.any_eq_true]
+      refine ⟨e, he, ?_⟩
+      have hs' : (e.src == k) = true := beq_iff_eq.mpr hs
+      rw [hs', hadm]
+      simp only [Bool.true_and]
+      cases hrest with
+      | inl hl => simp [hl.1]
+      | inr hr =>
+        have hle : min b' e.depth ≤ f := Nat.le_trans (Nat.min_le_left _ _) (by omega)
+        simp [ih (min b' e.depth) e.dst p hle hr]
+
+/-- the walk reaches `a` exactly when a path does -/
+theorem reaches_iff_path (w : World) (k : Key) (c : Class) (n : Nat) (a : Key) :
+    reaches w k c n a = true ↔ ∃ p, PathOk w.edges k c n a p := by
+  constructor
+  · intro h; exact walk_to_path w c a n n k h
+  · intro ⟨p, hp⟩; exact path_to_walk w c a n n k p (Nat.le_refl n) hp
+
+/-- a path over the edges less `x` is a path over all the edges that does not use `x` -/
+theorem path_without_iff (es : List Accepts) (x : Accepts) :
+    ∀ p k c b a, PathOk (es.filter (fun e => e != x)) k c b a p ↔ (PathOk es k c b a p ∧ x ∉ p) := by
+  intro p
+  induction p with
+  | nil => intro k c b a; simp [PathOk]
+  | cons e p ih =>
+    intro k c b a
+    simp only [PathOk, List.mem_filter, List.mem_cons, not_or]
+    constructor
+    · intro ⟨b', hb', ⟨he, hne⟩, hs, hadm, hrest⟩
+      have hex : e ≠ x := by simpa using hne
+      cases hrest with
+      | inl hl =>
+        exact ⟨⟨b', hb', he, hs, hadm, Or.inl hl⟩, fun h => hex h.symm, by rw [hl.2]; simp⟩
+      | inr hr =>
+        have := (ih e.dst c (min b' e.depth) a).mp hr
+        exact ⟨⟨b', hb', he, hs, hadm, Or.inr this.1⟩, fun h => hex h.symm, this.2⟩
+    · intro ⟨⟨b', hb', he, hs, hadm, hrest⟩, hxe, hxp⟩
+      have hne : (e != x) = true := by simpa using (fun h : e = x => hxe h.symm)
+      cases hrest with
+      | inl hl => exact ⟨b', hb', ⟨he, hne⟩, hs, hadm, Or.inl hl⟩
+      | inr hr => exact ⟨b', hb', ⟨he, hne⟩, hs, hadm, Or.inr ((ih e.dst c (min b' e.depth) a).mpr ⟨hr, hxp⟩)⟩
+
+/-- after removing `x`, an authority is reached exactly when some path reached it without `x` -/
+theorem reach_removal_exact (w : World) (x : Accepts) (k : Key) (c : Class) (n : Nat) (a : Key) :
+    reaches (without w x) k c n a = true ↔ ∃ p, PathOk w.edges k c n a p ∧ x ∉ p := by
+  rw [reaches_iff_path]
+  simp only [without]
+  constructor
+  · intro ⟨p, hp⟩; exact ⟨p, (path_without_iff w.edges x p k c n a).mp hp⟩
+  · intro ⟨p, hp⟩; exact ⟨p, (path_without_iff w.edges x p k c n a).mpr hp⟩
+
+/-- the reader's verdict after removing `x`: honoured before, by a path that avoids `x` -/
+theorem removal_exact (w : World) (x : Accepts) (l : Licence) :
+    honours (without w x) l = true ↔
+      (honours w l = true ∧ ∃ p, PathOk w.edges reader l.cls hopCap l.auth p ∧ x ∉ p) := by
+  unfold honours
+  have hch : (without w x).charter = w.charter := rfl
+  rw [hch]
+  cases hc : (w.charter l.auth).contains l.cls with
+  | false => simp
+  | true =>
+    simp only [Bool.true_and]
+    rw [reach_removal_exact, reaches_iff_path]
+    constructor
+    · intro ⟨p, hp, hx⟩; exact ⟨⟨p, hp⟩, p, hp, hx⟩
+    · intro ⟨_, p, hp, hx⟩; exact ⟨p, hp, hx⟩
+
+/-- what a path reaches without `x` stays honoured when `x` is removed -/
+theorem removal_keeps_what_avoids (w : World) (x : Accepts) (l : Licence) (h : honours w l = true)
+    (p : List Accepts) (hp : PathOk w.edges reader l.cls hopCap l.auth p) (hx : x ∉ p) :
+    honours (without w x) l = true :=
+  (removal_exact w x l).mpr ⟨h, p, hp, hx⟩
+
+/-- a licence came through `x`: it is honoured, and every path to its authority uses `x` -/
+def CameThrough (w : World) (x : Accepts) (l : Licence) : Prop :=
+  honours w l = true ∧ ∀ p, PathOk w.edges reader l.cls hopCap l.auth p → x ∈ p
+
+/-- removing `x` takes away exactly the licences that came through it, and nothing else -/
+theorem removal_removes_exactly (w : World) (x : Accepts) (l : Licence) :
+    (honours w l = true ∧ honours (without w x) l = false) ↔ CameThrough w x l := by
+  constructor
+  · intro ⟨h, hn⟩
+    refine ⟨h, fun p hp => ?_⟩
+    apply Classical.byContradiction
+    intro hx
+    have := removal_keeps_what_avoids w x l h p hp hx
+    rw [hn] at this; exact Bool.false_ne_true this
+  · intro ⟨h, hall⟩
+    refine ⟨h, ?_⟩
+    cases hn : honours (without w x) l with
+    | false => rfl
+    | true =>
+      obtain ⟨_, p, hp, hx⟩ := (removal_exact w x l).mp hn
+      exact absurd (hall p hp) hx
+
+/-- and what did not come through it is untouched: honoured after exactly when honoured before -/
+theorem removal_nothing_else (w : World) (x : Accepts) (l : Licence) (hn : ¬ CameThrough w x l) :
+    honours (without w x) l = honours w l := by
+  cases hb : honours w l with
+  | false =>
+    cases ha : honours (without w x) l with
+    | false => rfl
+    | true => rw [removal_only_removes w x l ha] at hb; exact absurd hb (by decide)
+  | true =>
+    cases ha : honours (without w x) l with
+    | true => rfl
+    | false => exact absurd ((removal_removes_exactly w x l).mp ⟨hb, ha⟩) hn
+
+/-- the worked world: the clinician's licence did not come through the CIRIS root edge -/
+theorem clinician_not_through_root : ¬ CameThrough withBoard rootEdge clinician := by
+  intro ⟨_, hall⟩
+  have hp : PathOk withBoard.edges reader clinician.cls hopCap clinician.auth [boardEdge] :=
+    ⟨4, rfl, by decide, rfl, by decide, Or.inl ⟨rfl, rfl⟩⟩
+  exact absurd (hall _ hp) (by decide)
+
 end TrustSet
 
 -- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
@@ -340,3 +520,11 @@ end TrustSet
 #print axioms TrustSet.undeclared_class_never_honoured
 #print axioms TrustSet.verdict_is_the_capped_walk
 #print axioms TrustSet.root_removed_board_stands
+#print axioms TrustSet.reaches_iff_path
+#print axioms TrustSet.path_without_iff
+#print axioms TrustSet.reach_removal_exact
+#print axioms TrustSet.removal_exact
+#print axioms TrustSet.removal_keeps_what_avoids
+#print axioms TrustSet.removal_removes_exactly
+#print axioms TrustSet.removal_nothing_else
+#print axioms TrustSet.clinician_not_through_root
