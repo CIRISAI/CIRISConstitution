@@ -377,6 +377,9 @@ provenance:build_manifest:{target}	withdraw	admitted	withdrawn	author,subject	se
 provenance:build_manifest:{target}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
 provenance:build_manifest:{target}:locale:{lang_code}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 provenance:build_manifest:{target}:locale:{lang_code}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
+provenance:file_manifest:{target}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	cc-table
+provenance:file_manifest:{target}	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
+provenance:file_manifest:{target}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	cc-table
 provenance:skill_import:{source}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 provenance:skill_import:{source}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 provenance:slsa:{level}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived

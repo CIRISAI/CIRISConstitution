@@ -93,6 +93,7 @@ OBJECTS = [
     ("delivery_ack", "A delivery ack: the payload of a `delivery_ack:{stream_id}` row"),
     ("trust_accepts", "An acceptance edge: the members this form names of a `trust:accepts` row"),
     ("build_manifest", "A build manifest: the payload of a `provenance:build_manifest:{target}` row"),
+    ("file_manifest", "A file-tree manifest: the payload of a `provenance:file_manifest:{target}` row"),
     ("grant", "A grant: the members this form names of a `trust:confers` row"),
     ("grant_withdrawal", "The holders' withdrawal of a grant: the payload of a counted `withdraws` row"),
     ("receipt", "A receipt: the payload of an `act:ack` row"),
@@ -823,6 +824,10 @@ def family_payloads():
             "author": iref(4), "dimension": "provenance:build_manifest:x86_64-unknown-linux-gnu:v1",
             "build": {"project": "ciris-verify", "version": "1.2.3", "manifest_hash": dig, "manifest_size": 2048},
             "evidence_refs": [dig], "refs": {"head": _ref(9), "also": {"stands_on": [_ref(15)]}}, "asserted_at": t}),
+        "file-manifest-row": ("provenance:file_manifest:.target", {
+            "author": iref(4), "dimension": "provenance:file_manifest:python-any:v1",
+            "tree": {"project": "ciris-agent", "version": "1.2.3", "manifest_hash": dig, "manifest_size": 4096},
+            "evidence_refs": [dig], "refs": {"head": _ref(9), "also": {"stands_on": [_ref(15)], "cites": [_ref(16)]}}, "asserted_at": t}),
         "trust-confers": ("trust:.job:.version", {
             "dimension": "trust:confers:v1", "scope": [PIPELINE_SCOPE],
             "projects": sorted(["ciris-agent", "ciris-verify"], key=cde), "cohort_scope": "federation", "refs": {"head": _ref(9)},
@@ -1145,6 +1150,12 @@ def family_payload_samples():
             ("a descriptor with a fifth member", W("build-manifest-row", build=dict(P["build-manifest-row"]["build"], generated_at=1763078400000))),
             ("a build manifest citing no blob", D("build-manifest-row", "evidence_refs")),
             ("a build manifest naming no bundle", D("build-manifest-row", "refs"))]),
+        ("file-manifest-row", "provenance:file_manifest:{target} payload", cde(P["file-manifest-row"]), [
+            ("a file-tree manifest with no tree descriptor", D("file-manifest-row", "tree")),
+            ("a tree descriptor with no project", W("file-manifest-row", tree=_without(P["file-manifest-row"]["tree"], "project"))),
+            ("a tree descriptor with a fifth member", W("file-manifest-row", tree=dict(P["file-manifest-row"]["tree"], file_count=12))),
+            ("a file-tree manifest citing no blob", D("file-manifest-row", "evidence_refs")),
+            ("a file-tree manifest naming no bundle", D("file-manifest-row", "refs"))]),
         ("trust-confers", "trust:confers payload of a build pipeline's grant", cde(P["trust-confers"]), [
             ("a grant with no scope", D("trust-confers", "scope")),
             ("a scope as a bare token", W("trust-confers", scope=PIPELINE_SCOPE)),
@@ -1543,12 +1554,13 @@ def family_payload_rule(root, p, family=None):
         also = {k: v for k, v in refs["also"].items() if k != "voice"}
         refs = dict({k: v for k, v in refs.items() if k != "also"}, **({"also": also} if also else {}))
         p = dict(p, refs=refs) if refs else _without(p, "refs")   # each family's own rule is read with that head set aside
-    if root == "build-manifest-row":
-        if dim.split(":")[:2] != ["provenance", "build_manifest"] or "head" not in refs:
+    if root in ("build-manifest-row", "file-manifest-row"):
+        stem, desc = ("build_manifest", "build") if root == "build-manifest-row" else ("file_manifest", "tree")
+        if dim.split(":")[:2] != ["provenance", stem] or "head" not in refs:
             return PAYLOAD_INVALID                        # the bundle in force when the row is signed, in refs.head
         if len(refs.get("also", {}).get("stands_on", [])) != 1:
             return PAYLOAD_INVALID                        # the one acceptance of the grant the row stands on (CC 2.4.1.1)
-        if p.get("build", {}).get("manifest_hash") not in p.get("evidence_refs", []):
+        if p.get(desc, {}).get("manifest_hash") not in p.get("evidence_refs", []):
             return PAYLOAD_INVALID                        # the blob the descriptor names is the blob the row cites
     if root == "trust-confers":
         if dim != "trust:confers:v1" or "head" not in refs or "author" in p:
@@ -2013,6 +2025,9 @@ def family_payload_rule_checks():
         ("build-manifest-row", dict(P["build-manifest-row"][1], refs={"also": {"cites": [_ref(9)]}}), None),
         ("build-manifest-row", dict(P["build-manifest-row"][1], evidence_refs=[[-16, bytes([8]) * 32]]), None),
         ("build-manifest-row", dict(P["build-manifest-row"][1], dimension="provenance:slsa:3:v1"), None),
+        ("file-manifest-row", dict(P["file-manifest-row"][1], refs={"also": {"cites": [_ref(9)]}}), None),
+        ("file-manifest-row", dict(P["file-manifest-row"][1], evidence_refs=[[-16, bytes([8]) * 32]]), None),
+        ("file-manifest-row", dict(P["file-manifest-row"][1], dimension="provenance:build_manifest:python-any:v1"), None),
         ("trust-confers", dict(P["trust-confers"][1], refs={"also": {"cites": [_ref(9)]}}), None),
         ("trust-confers", dict(P["trust-confers"][1], author=iref(0)), None),
         ("trust-confers", dict(P["trust-confers"][1], projects=["ciris-verify", "ciris-verify"]), None),
@@ -2231,7 +2246,7 @@ def family_cddl_checks(text, ftext):
 # ---------------------------------------------------------------- the family payload schema, emitted from the table
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
-                  "build_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "trace", "leaf_vouch", "window_step", "mesh_config",
+                  "build_manifest", "file_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "trace", "leaf_vouch", "window_step", "mesh_config",
                   "consent_replication", "consent", "config", "capacity_factor", "capacity_composite", "capacity_relay", "mls_key_package", "mls_commit", "mls_welcome",
                   "reconsideration", "quarantine", "slashing", "content_class", "content_body", "location_proof", "view_consent")
 FAMILY_RULE_HEAD = {
@@ -2265,6 +2280,7 @@ FAMILY_RULE_HEAD = {
     "delivery-ack": "delivery_ack:{stream_id}: authored by the subscriber; author, iss and sub are the subscriber.",
     "trust-accepts": "trust:accepts (CC 3.2 T3, CC 4.4.3.34, CC 2.7.11): the owner's edge, signed by any live key of the owner's roster; a node's own edge is read only while its owner has signed none. sub is what the edge accepts: a lineage's name where it attaches a root, a Transparency Service's key thumbprint or identity, or on the admission walk an author's identity or a group's id. The edge names no refs.head and carries no scope. The members this form names; its further members are the store's.",
     "build-manifest-row": "provenance:build_manifest:{target} (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores; the manifest blob is unsigned and cited by its digest.",
+    "file-manifest-row": "provenance:file_manifest:{target} (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores; the tree blob is unsigned and cited by its digest. It names the manifest row of each build it bundles under the also role cites.",
     "build-descriptor": "The descriptor of a manifest blob (CC 3.1.2.1, CC 5.3.2.11): a closed map of exactly four members.",
     "trust-confers": "trust:confers (CC 3.1.2.1, CC 4.2.1): a delegates_to row counted over the holders of the bundle in force, with no author; sub is the key the grant names.",
     "membership-reply": "membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): a reply answers one row, a membership proposal, a duty conferral or a root's grant, and is placed as the row it answers. On a reply to a proposal or a conferral, author and sub are the one replying. On a reply to a root's grant (trust:confers) the author is the owner of the key the grant names, the sub is the grantee, and the row is placed at federation. Which of the three it is, is read with the answered row held, never from the absence of group. It names the one row it answers in refs.answers, and no head and no target.",
@@ -2493,6 +2509,7 @@ def second_row_checks():
 
 # ---------------------------------------------------------------- a build pipeline's standing (CC 3.1.2.1, CC 4.2.1)
 ATTEST, PIPELINE_SCOPE = "infra:attest", "infra:attest:provenance:build_manifest"
+FILE_SCOPE, APPROVAL_SCOPE = "infra:attest:provenance:file_manifest", "infra:attest:agent_files:build"
 GRANT_OUT_OF_ROLE = "pipeline_grant_out_of_role"
 PROJECT_NOT_GRANTED = "build_manifest_project_not_granted"
 MANIFEST_EQUIVOCATION = "build_manifest_equivocation"
@@ -2503,11 +2520,12 @@ BLOB_FORMAT = "ciris-binary-manifest/1"
 def pipeline_grant_rule(p, sub_roles=()):
     """CC 4.2.1 bound (1), decided by the grant's payload alone: None, or its token. A grant is a pipeline's where it
     carries `projects` (no key record states a pipeline role); its scope holds the attest capability, whole or
-    sub-scoped to the build-manifest family, and no other token. An unrecognised sub-scope is not widened to its
+    sub-scoped to a family a pipeline signs (the build manifest, the file-tree manifest, the approval of an agent's build),
+    and no other token. An unrecognised sub-scope is not widened to its
     parent (CC 4.5.5). `sub_roles` is the kind of the key named, which decides nothing."""
     if "projects" not in p:
         return None
-    return None if set(p.get("scope", [])) <= {ATTEST, PIPELINE_SCOPE} else GRANT_OUT_OF_ROLE
+    return None if set(p.get("scope", [])) <= {ATTEST, PIPELINE_SCOPE, FILE_SCOPE, APPROVAL_SCOPE} else GRANT_OUT_OF_ROLE
 
 
 def build_manifest_rule(row, grant):
@@ -2578,6 +2596,8 @@ def build_manifest_checks():
     plain = _without(grant, "projects")
     gcases = [("a pipeline's grant under the sub-scope", grant, (), None),
               ("a pipeline's grant under the bare capability", dict(grant, scope=[ATTEST]), (), None),
+              ("a pipeline's grant under all three sub-scopes", dict(grant, scope=sorted([PIPELINE_SCOPE, FILE_SCOPE, APPROVAL_SCOPE], key=cde)), (), None),
+              ("a pipeline's grant under every kind of agent_files", dict(grant, scope=["infra:attest:agent_files"]), (), GRANT_OUT_OF_ROLE),
               ("a pipeline's grant that also carries infra:serve", dict(grant, scope=sorted([PIPELINE_SCOPE, "infra:serve"], key=cde)), (), GRANT_OUT_OF_ROLE),
               ("a pipeline's grant under another family's sub-scope", dict(grant, scope=["infra:attest:licensure:X"]), (), GRANT_OUT_OF_ROLE),
               ("a pipeline's grant under a narrower sub-scope nobody registered", dict(grant, scope=[PIPELINE_SCOPE + ":x86"]), (), GRANT_OUT_OF_ROLE),

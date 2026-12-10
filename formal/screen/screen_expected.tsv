@@ -27,8 +27,8 @@ property	break	verdict
 8	rowless_irreversible_unconfirmed	caught
 8	rowless_undoable_confirmed	caught
 8	stop_confirm_asks_more	caught
-#	story steps	143
-#	grid views	108480
+#	story steps	144
+#	grid views	108960
 #	generated worlds	720
 #	writes in flight	384
 #	writes that sign no row	14

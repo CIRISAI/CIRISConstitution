@@ -257,11 +257,11 @@
     "generator": "tools/build_cc_namespace.py",
     "n_components": 10,
     "n_components_normative": 8,
-    "n_families": 194,
+    "n_families": 195,
     "per_component": {
       "accord-agent": 36,
       "anti-sybil": 6,
-      "attestation": 18,
+      "attestation": 19,
       "cirisbench": 1,
       "holon": 2,
       "lens": 9,
@@ -328,7 +328,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "0feab08ca3ce4e907fbbcb812b0686b730ca653a7d515ebfa0cf4459af004b04",
+    "registry_sha256": "462942f4c48584e0a5f9e73195a1fbee93c05bb3b0da7f93c71c69b86113b4a0",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -343,7 +343,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "d359e487b4452a3c57fa5b4350f708bd9d567a4db317aa16633cbd554c3d1b69"
+    "source_sha256": "4fe5d5c164ea41ff27f36ba1cdc6a18c6e7678b7388064a170989fe05cc73efe"
   },
   "families": [
     {
@@ -766,7 +766,7 @@
     },
     {
       "cc_section": "3.1.2",
-      "description": "Agent source-tree byte-equal against registered manifest.",
+      "description": "Agent source tree byte-equal against the ciris-file-manifest/1 blob the row cites by its digest (CC 3.1.2.1).",
       "owning_component": "attestation",
       "owning_repo": "CIRISVerify",
       "polarity": "boolean-via-score",
@@ -4099,6 +4099,29 @@
           "pattern": "^(?:[a-z]{2,3}(-[A-Z][a-z]{3})?(-(?:[A-Z]{2}|[0-9]{3}))?(-(?:[a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*(-[a-wy-z0-9](-[a-z0-9]{2,8})+)*(-x(-[a-z0-9]{1,8})+)?|x(-[a-z0-9]{1,8})+|i-default|i-enochian|i-mingo|cel-gaulish|zh-min)$",
           "segment": "{lang_code}",
           "standard": "BCP 47 language tag \u2014 RFC 5646 langtag without extlang, or privateuse, canonical casing; extlang and grandfathered forms with a \u00a74.5 preferred value are written as that value; the five grandfathered tags without one (i-default, i-enochian, i-mingo, cel-gaulish, zh-min) are admitted literally"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.2",
+      "description": "Per-target file-tree manifest: each file of the tree by its path, size and SHA-256.",
+      "owning_component": "attestation",
+      "owning_repo": "CIRISVerify",
+      "polarity": "boolean-via-score",
+      "prefix": "provenance:file_manifest:{target}",
+      "reserved": false,
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "provenance"
+        },
+        {
+          "class": "literal",
+          "segment": "file_manifest"
+        },
+        {
+          "class": "value",
+          "segment": "{target}"
         }
       ]
     },

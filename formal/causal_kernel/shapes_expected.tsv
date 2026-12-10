@@ -144,6 +144,7 @@ preserve_response	consent binds=signer+holder	sourced | runs
 progress_measure:{method_id}	claim	sourced | runs
 prohibited:{category}	claim	sourced | runs
 provenance:build_manifest:{target}	claim	sourced | runs
+provenance:file_manifest:{target}	claim	sourced | runs
 provenance:build_manifest:{target}:locale:{lang_code}	claim	sourced | runs
 provenance:skill_import:{source}	claim	sourced | runs
 provenance:slsa:{level}	claim	sourced | runs
@@ -270,8 +271,8 @@ mechanism claim	keeps the characteristic property of door	no
 mechanism consent	keeps the characteristic property of door	no
 mechanism content	keeps the characteristic property of door	no
 mechanism door	keeps the characteristic property of door	yes
-removal	order content > claim > door > consent	surviving consent,door | content removed ; claim removed ; door kept (loses 27, e.g. accord:invoke:constitutional:{halt_id}) ; consent kept (loses 163, e.g. accord:*)
-removal	order claim > content > consent > door	surviving consent,door | claim removed ; content removed ; consent kept (loses 163, e.g. accord:*) ; door kept (loses 27, e.g. accord:invoke:constitutional:{halt_id})
+removal	order content > claim > door > consent	surviving consent,door | content removed ; claim removed ; door kept (loses 27, e.g. accord:invoke:constitutional:{halt_id}) ; consent kept (loses 164, e.g. accord:*)
+removal	order claim > content > consent > door	surviving consent,door | claim removed ; content removed ; consent kept (loses 164, e.g. accord:*) ; door kept (loses 27, e.g. accord:invoke:constitutional:{halt_id})
 removal	order door > consent > content > claim	surviving consent,door | door kept (loses 27, e.g. accord:invoke:constitutional:{halt_id}) ; consent kept (loses 19, e.g. ballot:moderator_acceptance) ; content removed ; claim removed
-counts	families per shape	claim 120, consent 15, consent+door 7, content 24, door 25, none fits 3
-counts	status	cannot run 2, no shape, stated 9, sourced 183
+counts	families per shape	claim 121, consent 15, consent+door 7, content 24, door 25, none fits 3
+counts	status	cannot run 2, no shape, stated 9, sourced 184

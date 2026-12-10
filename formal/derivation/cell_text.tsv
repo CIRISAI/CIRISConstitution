@@ -18,6 +18,9 @@ census:expected_active	placement	targeted_room	CC 6.1.9	A community's expected-a
 ballot:moderator	governance	policy_row: moderator_election	CC 4.5.4	the community **locks and elects** ([CC 4.5.13](#4.5.13), the moderator election): read-only until a 24 h ranked-choice vote over its own roster seats one.
 ballot:moderator	cosign_rule	none	CC 4.5.13	**The voters' ballots are the appointment's signatures**: the seated moderator is appointed by the body under its protocol, with no node signing anything.
 provenance:build_manifest:{target}	placement	commons	CC 3.1.2.1	Its `cohort_scope` is `federation`.
+provenance:file_manifest:{target}	placement	commons	CC 3.1.2.1	Its `cohort_scope` is `federation`.
+provenance:file_manifest:{target}	cosign_rule	none	CC 3.1.2.1	A file tree a pipeline built is published as one claim: a `scores` Contribution on `provenance:file_manifest:{target}`, signed by the key of the pipeline that built it.
+provenance:file_manifest:{target}	lifecycle	withdraws_by: {attester} | retraction_class: peer | supersedes: same_attester | expires: expires_at honoured | rotation_on_removal: no	CC 3.1.2.1	a bad build is withdrawn by the pipeline that signed it.
 testimonial_witness:{kind}	placement	self_collective	CC 3.1.9.3	the four load-bearing wire-level disciplines (`witness_relation: self`, `cohort_scope: self`, never aggregated, never sole evidence for `slashing:*`)
 need:{domain}:{kind}	placement	commons	CC 3.1.9.3	Federation-scope open-call surface
 watchlist:{id}	placement	targeted_room	CC 3.1.9.4	**Per-group, NEVER global**

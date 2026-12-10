@@ -364,6 +364,9 @@ prohibited:{category}	withdraw	admitted	withdrawn	*	any-of(agent,person)	actor_c
 provenance:build_manifest:{target}	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:56	
 provenance:build_manifest:{target}	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:56	
 provenance:build_manifest:{target}	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:56	
+provenance:file_manifest:{target}	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:58	
+provenance:file_manifest:{target}	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:58	
+provenance:file_manifest:{target}	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:58	
 provenance:build_manifest:{target}:locale:{lang_code}	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:57	
 provenance:build_manifest:{target}:locale:{lang_code}	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:57	
 provenance:skill_import:{source}	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:58	

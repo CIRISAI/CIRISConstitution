@@ -1074,12 +1074,23 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | — | `"manifest_hash"` | payload | `hash-digest` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [5.3.2.11](part_5_transport_substrate.md#5.3.2.11) | The digest of the manifest blob. |
 | — | `"manifest_size"` | payload | `uint .ge 1` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [5.3.2.11](part_5_transport_substrate.md#5.3.2.11) | The blob's length in bytes, checked before the digest. |
 
+**A file-tree manifest: the payload of a `provenance:file_manifest:{target}` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | The pipeline's key, equal to iss. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | provenance:file_manifest:{target} with its version. |
+| — | `"tree"` | payload | `build-descriptor` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [5.3.2.11](part_5_transport_substrate.md#5.3.2.11) | The descriptor of the tree blob the row cites: the four members of a build manifest's build. |
+| `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.6](#2.6.1.6) | The tree blob, by its digest: the digest of tree.manifest_hash is among them. |
+| — | `"refs"` | payload | `refs` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.4.1.1](#2.4.1.1) | The bundle in force when the row is signed, in refs.head, and the acceptance the row stands on, as a build manifest's. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds: the signed instant of the manifest, which the blob does not state. |
+
 **A grant: the members this form names of a `trust:confers` row**
 
 | Logical name | CBOR member | Placement | Type | Required when | CC | Note |
 |---|---|---|---|---|---|---|
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.1](part_3_the_namespace.md#3.1.1) | trust:confers:v1. |
-| `scope` | `"scope"` | payload | `[+ tstr]` | always | [2.1](#2.1) [4.5.5](part_4_composition_governance.md#4.5.5) | A set of scope tokens; a pipeline's holds infra:attest:provenance:build_manifest or infra:attest and no other. |
+| `scope` | `"scope"` | payload | `[+ tstr]` | always | [2.1](#2.1) [4.5.5](part_4_composition_governance.md#4.5.5) | A set of scope tokens; a pipeline's holds infra:attest, or any of infra:attest:provenance:build_manifest, infra:attest:provenance:file_manifest and infra:attest:agent_files:build, and no other. |
 | — | `"projects"` | payload | `[+ tstr]` | on a build pipeline's grant | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.2](#2.6.1.2) | A set of project names; absent, the grant confers a build manifest for no project. |
 | `cohort_scope` | `"cohort_scope"` | payload | `"federation"` | always | [2.1](#2.1) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | Where the row is placed: a root's grant is placed at federation. |
 | — | `"refs"` | payload | `refs` | always | [4.2.1](part_4_composition_governance.md#4.2.1) [2.6.1.9](#2.6.1.9) | The bundle in force the grant is counted over, in refs.head. |

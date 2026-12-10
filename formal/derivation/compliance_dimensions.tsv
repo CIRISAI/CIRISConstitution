@@ -25,4 +25,4 @@ D23	accountability:*	STRONG-3	0	6	3	19	audit_chain:hash_continuity	3.1.3
 D24	reconsideration:*	STRONG-3	3	2	1	0	reconsideration:{grounds}	3.1.9.2
 D25	credits:*	STRONG-3	4	1	4	0	credits:{domain}:{language}:{subject}	3.1.9.6
 D26	key_boundary:*	STRONG-3	0	2	7	2	key_boundary:{scope}	3.1.4
-D27	provenance:*	STRONG-3	0	1	1	1	provenance:build_manifest:{target} provenance:build_manifest:{target}:locale:{lang_code} provenance:skill_import:{source} provenance:slsa:{level}	3.1.2
+D27	provenance:*	STRONG-3	0	1	1	1	provenance:build_manifest:{target} provenance:build_manifest:{target}:locale:{lang_code} provenance:file_manifest:{target} provenance:skill_import:{source} provenance:slsa:{level}	3.1.2

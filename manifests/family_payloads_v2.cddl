@@ -517,10 +517,21 @@ build-descriptor = {
   "manifest_size": uint .ge 1,              ; The blob's length in bytes, checked before the digest.
 }
 
+; provenance:file_manifest:{target} (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores; the tree blob is unsigned and cited by its digest. It names the manifest row of each build it bundles under the also role cites.
+file-manifest-row = {
+  "author": identity-ref,                   ; The pipeline's key, equal to iss.
+  "dimension": tstr,                        ; provenance:file_manifest:{target} with its version.
+  "tree": build-descriptor,                 ; The descriptor of the tree blob the row cites: the four members of a build manifest's build.
+  "evidence_refs": [+ hash-digest],         ; The tree blob, by its digest: the digest of tree.manifest_hash is among them.
+  "refs": refs,                             ; The bundle in force when the row is signed, in refs.head, and the acceptance the row stands on, as a build manifest's.
+  "asserted_at": ms-time,                   ; POSIX milliseconds: the signed instant of the manifest, which the blob does not state.
+  * tstr => ceg-value,
+}
+
 ; trust:confers (CC 3.1.2.1, CC 4.2.1): a delegates_to row counted over the holders of the bundle in force, with no author; sub is the key the grant names.
 trust-confers = {
   "dimension": tstr,                        ; trust:confers:v1.
-  "scope": [+ tstr],                        ; A set of scope tokens; a pipeline's holds infra:attest:provenance:build_manifest or infra:attest and no other.
+  "scope": [+ tstr],                        ; A set of scope tokens; a pipeline's holds infra:attest, or any of infra:attest:provenance:build_manifest, infra:attest:provenance:file_manifest and infra:attest:agent_files:build, and no other.
   ? "projects": [+ tstr],                   ; A set of project names; absent, the grant confers a build manifest for no project. (on a build pipeline's grant)
   "cohort_scope": "federation",             ; Where the row is placed: a root's grant is placed at federation.
   "refs": refs,                             ; The bundle in force the grant is counted over, in refs.head.

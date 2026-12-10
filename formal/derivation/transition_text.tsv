@@ -117,3 +117,5 @@ mls:leaf_vouch	attest	widens		by_scope	CC 5.1	It is placed at that room's scope 
 mls:key_package	attest	widens		by_scope	CC 5.1	A seated member's KeyPackage row is placed at the room's scope.
 mls:commit	attest	widens		by_scope	CC 5.1	It is placed at the room's scope.
 mls:welcome	attest	widens		false	CC 5.1	It is placed at `self` with the joiner named, and is held by the committer's own nodes and the joiner alone.
+provenance:file_manifest:{target}	attest	widens		true	CC 3.1.2.1	Its `cohort_scope` is `federation`.
+provenance:file_manifest:{target}	supersede	widens		true	CC 3.1.2.1	Its `cohort_scope` is `federation`.
