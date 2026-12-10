@@ -2277,6 +2277,10 @@ receipts and admission are those of {{I-D.moore-scitt-ciris-ceg}}.  The sealed s
 `refs.head` ({{CC}}, Section 3.1.5): the trace counts for the owner that
 binding names, and a trace that names none counts for no one.  The store
 adds `refs.head` when it seals; no trace format version moves.
+The sealed statement also names the signer's occurrence row under the
+also role `cites` ({{CC}}, Section 3.3.6), so the build the agent ran
+is in the trace's causal past.  A trace that names no occurrence names
+no build.
 The statement's signature is the trace's signature ({{signing}}).
 
 {{CC}} (Section 3.1.5) states these rules for the row:
