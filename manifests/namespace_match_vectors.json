@@ -1,7 +1,7 @@
 {
   "_meta": {
     "cc_version": "1.0-rc24",
-    "registry_sha256": "0feab08ca3ce4e907fbbcb812b0686b730ca653a7d515ebfa0cf4459af004b04",
+    "registry_sha256": "462942f4c48584e0a5f9e73195a1fbee93c05bb3b0da7f93c71c69b86113b4a0",
     "generator": "tools/cc_namespace_match.py",
     "contract": "every consumer replays these against its own matcher; expected (family, refusal) per dimension, exactly as the reference answers them \u2014 a malformed form is attributed to the registered leaf it mutates where one exists, else to its wildcard parent. Patterns are applied whole-segment (full-match): a `$` anchor never admits a trailing newline"
   },
@@ -6245,6 +6245,42 @@
       "family": "provenance:build_manifest:{target}:locale:{lang_code}",
       "refusal": "namespace_dimension_case_malformed",
       "why": "an external token outside its standard's canonical syntax is malformed (USD, not usd)"
+    },
+    {
+      "dimension": "provenance:file_manifest:id1:v1",
+      "family": "provenance:file_manifest:{target}",
+      "refusal": null,
+      "why": "instantiated sample resolves to its row"
+    },
+    {
+      "dimension": "provenance:file_manifest:id1:V1",
+      "family": "provenance:file_manifest:{target}",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "an uppercase version tail is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "provenance:file_manifest:id1:v1:v2",
+      "family": "provenance:file_manifest:{target}",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a duplicated version tail is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "provenance:file_manifest:id1:v1beta",
+      "family": "provenance:file_manifest:{target}",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a version-shaped tail that fails the version pattern is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "Provenance:file_manifest:id1:v1",
+      "family": "provenance:file_manifest:{target}",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a case-mutated registered stem is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "provenance:file_manifest:id1",
+      "family": "provenance:file_manifest:{target}",
+      "refusal": "missing_version_segment",
+      "why": "the trailing version segment is mandatory (R3 version_segment)"
     },
     {
       "dimension": "provenance:skill_import:id1:id2:v1",

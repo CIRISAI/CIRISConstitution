@@ -48,6 +48,7 @@ preserve_request	self x none x {} ; the agent	CC 3.1.5	until_retired
 preserve_request	seat_role(custodian) x none x {} ; the custodian the retired row lists	CC 3.1.5	after_retired
 preserve_response	seat_role(operator) x none x {} ; the key the request names	CC 3.1.5	
 provenance:build_manifest:{target}	any_registered x none x {} ; the pipeline that built it, whose standing the reader judges	CC 3.1.2.1	
+provenance:file_manifest:{target}	any_registered x none x {} ; the pipeline that built it, whose standing the reader judges	CC 3.1.2.1	
 provenance:build_manifest:{target}:locale:{lang_code}	any_registered x none x {} ; the pipeline that built it, whose standing the reader judges	CC 3.1.2.1	
 rendezvous:route	self x none x {} ; attester and subject are the period's rendezvous key	CC 3.1.4	
 retirement:{state}	self x none x {} ; the agent key	CC 3.1.5	until_retired

@@ -152,44 +152,45 @@ progress_measure:{method_id}	read by a rule	1	0	fold	-	B115	1	evidence:{suite}:{
 prohibited:{category}	nothing shown	0	0	-	-	B116	1	-
 provenance:build_manifest:{target}	acts of its own	0	0	fold	-	B117	1	-
 provenance:build_manifest:{target}:locale:{lang_code}	acts of its own	0	0	fold	-	B016	2	-
-provenance:skill_import:{source}	acts of its own	0	0	fold	-	B118	1	-
+provenance:file_manifest:{target}	acts of its own	0	0	fold	-	B118	1	-
+provenance:skill_import:{source}	acts of its own	0	0	fold	-	B119	1	-
 provenance:slsa:{level}	acts of its own	0	0	fold	-	B016	2	-
-quarantine:{state}	acts of its own	0	0	fold count	reference	B119	1	-
-ratchet:flag:coordinated_voting_cluster	acts of its own	0	0	fold	-	B120	1	-
+quarantine:{state}	acts of its own	0	0	fold count	reference	B120	1	-
+ratchet:flag:coordinated_voting_cluster	acts of its own	0	0	fold	-	B121	1	-
 ratchet:flag:counter_rii:{layer}	read by a rule	1	0	fold	-	B004	5	slashing:{outcome}.guard
 ratchet:flag:density_anomaly	acts of its own	0	0	fold	-	B004	5	-
 ratchet:flag:expertise_attestation_anomaly	acts of its own	0	0	fold	-	B004	5	-
 ratchet:flag:harassment_pattern	acts of its own	0	0	fold	-	B004	5	-
 ratchet:flag:out_of_distribution_voting	acts of its own	0	0	fold	-	B004	5	-
-reconsideration:{grounds}	nothing shown	0	0	-	reference	B121	1	-
-regard:{subject_kind}	nothing shown	0	0	-	-	B122	1	-
+reconsideration:{grounds}	nothing shown	0	0	-	reference	B122	1	-
+regard:{subject_kind}	nothing shown	0	0	-	-	B123	1	-
 regime:{artifact}:{version}	nothing shown	0	0	-	-	B017	2	-
-rendezvous:route	acts of its own	0	0	guard expiry react	-	B123	1	-
-retirement:{state}	read by a rule	1	1	count change guard clock land	custody:{kind} reference	B124	1	key_grant:{axis}.guard
-revocation:{entity_type}:{reason}	read by a rule	1	0	fold change	bond_posted:{currency}	B125	1	bond_posted:{currency}.reaction
-rollback_detected:{revision_field}	nothing shown	0	0	-	-	B126	1	-
+rendezvous:route	acts of its own	0	0	guard expiry react	-	B124	1	-
+retirement:{state}	read by a rule	1	1	count change guard clock land	custody:{kind} reference	B125	1	key_grant:{axis}.guard
+revocation:{entity_type}:{reason}	read by a rule	1	0	fold change	bond_posted:{currency}	B126	1	bond_posted:{currency}.reaction
+rollback_detected:{revision_field}	nothing shown	0	0	-	-	B127	1	-
 seed_holder_voting_alignment:{cell}	read by a rule	1	0	-	-	B017	2	slashing:{outcome}.guard
-self:delegates_to	acts of its own	0	0	fold count	-	B127	1	-
-self:delegates_to:agent_occurrence	acts of its own	0	0	fold	-	B128	1	-
-session:{kind}	acts of its own	0	0	fold change expiry react	-	B129	1	-
-settlement:*	acts of its own	0	0	fold	-	B130	1	-
-slashing:{outcome}	acts of its own	0	0	count guard	moderation:{allegation_type} ratchet:flag:counter_rii:{layer} seed_holder_voting_alignment:{cell} testimonial_witness:{kind}	B131	1	-
-stream:head	read by a rule	1	0	-	-	B132	1	delivery_ack:{stream_id}.guard
-system:*	nothing shown	0	0	-	-	B133	1	-
-takedown_notice:{basis}	acts of its own	0	0	count guard react clock land while	-	B134	1	-
-testimonial_witness:{kind}	read by a rule	1	0	-	-	B135	1	slashing:{outcome}.guard
-topical_relation:{kind}	acts of its own	0	0	fold	-	B136	1	-
-trace:{form}:{version}	read by a rule	1	0	-	-	B137	1	consent:community_trust.change
-trace_summary:{kind}	nothing shown	0	0	-	-	B138	1	-
-transport:canonical_rebind	read by a rule	2	0	count change	-	B139	1	identity:occurrence.change transport:{kind}.guard
-transport:{kind}	acts of its own	0	0	guard	transport:canonical_rebind	B140	1	-
-trust:{job}:{version}	read by a rule	3	1	fold change guard react expiry	-	B141	1	accord:*.fold group:roster.change mesh_config:{key}.signer_rule
+self:delegates_to	acts of its own	0	0	fold count	-	B128	1	-
+self:delegates_to:agent_occurrence	acts of its own	0	0	fold	-	B129	1	-
+session:{kind}	acts of its own	0	0	fold change expiry react	-	B130	1	-
+settlement:*	acts of its own	0	0	fold	-	B131	1	-
+slashing:{outcome}	acts of its own	0	0	count guard	moderation:{allegation_type} ratchet:flag:counter_rii:{layer} seed_holder_voting_alignment:{cell} testimonial_witness:{kind}	B132	1	-
+stream:head	read by a rule	1	0	-	-	B133	1	delivery_ack:{stream_id}.guard
+system:*	nothing shown	0	0	-	-	B134	1	-
+takedown_notice:{basis}	acts of its own	0	0	count guard react clock land while	-	B135	1	-
+testimonial_witness:{kind}	read by a rule	1	0	-	-	B136	1	slashing:{outcome}.guard
+topical_relation:{kind}	acts of its own	0	0	fold	-	B137	1	-
+trace:{form}:{version}	read by a rule	1	0	-	-	B138	1	consent:community_trust.change
+trace_summary:{kind}	nothing shown	0	0	-	-	B139	1	-
+transport:canonical_rebind	read by a rule	2	0	count change	-	B140	1	identity:occurrence.change transport:{kind}.guard
+transport:{kind}	acts of its own	0	0	guard	transport:canonical_rebind	B141	1	-
+trust:{job}:{version}	read by a rule	3	1	fold change guard react expiry	-	B142	1	accord:*.fold group:roster.change mesh_config:{key}.signer_rule
 truth_grounding:{subject}	read by a rule	1	0	-	-	B001	17	moderation_track_record:{community_key_id}.fold
 video:*	nothing shown	0	0	-	-	B002	10	-
-view_consent:{class}	nothing shown	0	0	-	-	B142	1	-
-vote:{contribution_id}	read by a rule	1	0	fold	-	B143	1	weighted_aggregate:{contribution_id}.fold
-wa_adjudication:{state}	read by a rule	1	0	fold	-	B144	1	ownership:{relation}:{target_kind}:{version}.guard
-watchlist:{id}	acts of its own	0	0	react	-	B145	1	-
-weighted_aggregate:{contribution_id}	acts of its own	0	0	fold	-	B146	1	-
-window:{state}	read by a rule	2	0	-	-	B147	1	content_class:{class}.reaction identity:occurrence.reaction
-witness_diversity:{contribution_id}	read by a rule	1	0	-	-	B148	1	moderation_track_record:{community_key_id}.fold
+view_consent:{class}	nothing shown	0	0	-	-	B143	1	-
+vote:{contribution_id}	read by a rule	1	0	fold	-	B144	1	weighted_aggregate:{contribution_id}.fold
+wa_adjudication:{state}	read by a rule	1	0	fold	-	B145	1	ownership:{relation}:{target_kind}:{version}.guard
+watchlist:{id}	acts of its own	0	0	react	-	B146	1	-
+weighted_aggregate:{contribution_id}	acts of its own	0	0	fold	-	B147	1	-
+window:{state}	read by a rule	2	0	-	-	B148	1	content_class:{class}.reaction identity:occurrence.reaction
+witness_diversity:{contribution_id}	read by a rule	1	0	-	-	B149	1	moderation_track_record:{community_key_id}.fold

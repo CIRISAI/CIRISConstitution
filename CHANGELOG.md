@@ -6,6 +6,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 
 - The edition that joins CIRISLock's link secrecy to the kernel's meaning and the CEG record.
 - Each half of the composite signature verifies over the message representative and over nothing else, so neither stands as a signature over the statement under its own algorithm (2.6.1.7); the hash-floor suite reads the same way. The text said that neither half verifies alone.
+- A file tree a pipeline built is published as one row on `provenance:file_manifest:{target}`, whose `ciris-file-manifest/1` blob lists each file by path, size and SHA-256 (3.1.2.1). The pipeline's file-tree manifest, an `agent_files:build:{target}` approval and a node's `attestation:agent_integrity` cite that one blob by its digest. A pipeline whose grant reaches both families may sign both the manifest and the approval, two claims under the scope tokens `infra:attest:provenance:file_manifest` and `infra:attest:agent_files:build` (4.2.1, 4.4.3.33). A manifest row names under `refs.also.cites` the manifest rows of the builds it bundles, and an approval names there the build the agent runs on.
 
 ## 1.0-rc23 (released 2026-12-07, tag v1.0-rc23)
 

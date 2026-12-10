@@ -323,6 +323,20 @@ federation_trace_dimension_invalid	refusal		the text says refused
 federation_withdraws_not_admitted	refusal		the text says refused
 field_processor_matrix	not_a_token		constant or parameter name
 file_head_not_the_producers	refusal	3.1.3.4	a head of a chunked file's stream whose author is not the stream's producer
+file_manifest	not_a_token		family or row-type name
+file_manifest_duplicate_path	refusal		the table of the tree blob's refusals
+file_manifest_empty_files	refusal		the table of the tree blob's refusals
+file_manifest_float	refusal		the table of the tree blob's refusals
+file_manifest_malformed	refusal		the table of the tree blob's refusals
+file_manifest_max_bytes	not_a_token		a constant: the tree blob's greatest length
+file_manifest_missing_member	refusal		the table of the tree blob's refusals
+file_manifest_not_a_map	refusal		the table of the tree blob's refusals
+file_manifest_not_deterministic	refusal		the table of the tree blob's refusals
+file_manifest_oversize	refusal		the table of the tree blob's refusals
+file_manifest_path_not_relative	refusal		the table of the tree blob's refusals
+file_manifest_unknown_member	refusal		the table of the tree blob's refusals
+file_manifest_unsorted	refusal		the table of the tree blob's refusals
+file_manifest_wrong_format	refusal		the table of the tree blob's refusals
 file_manifest_not_bound_to_head	refusal	3.1.3.4	a chunked file's manifest whose chunk digests do not recompute the root of the head that seals its stream
 final_seq	not_a_token		payload or envelope member
 fold_source_count_exceeded	refusal		the text says refused

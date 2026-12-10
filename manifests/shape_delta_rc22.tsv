@@ -139,6 +139,12 @@ disclosure (leaf-vouch-entry)	suite	77 / 61517	always	5.1	changed:type
 mls_group (mls-group-id-input)	gen	uint	always	2.6.1.11 5.1	added
 mls_group (mls-call-group-id-input)	call	bstr .size 32	always	2.6.1.11 2.6.1.12	changed:type
 mls_group (mls-call-group-id-input)	gen	uint	always	2.6.1.11 5.1	added
+file_manifest (file-manifest-row)	"author"	identity-ref	always	3.1.2.1	added
+file_manifest (file-manifest-row)	"dimension"	tstr	always	3.1.2.1	added
+file_manifest (file-manifest-row)	"tree"	build-descriptor	always	3.1.2.1 5.3.2.11	added
+file_manifest (file-manifest-row)	"evidence_refs"	[+ hash-digest]	always	3.1.2.1 2.6.1.6	added
+file_manifest (file-manifest-row)	"refs"	refs	always	3.1.2.1 2.4.1.1	added
+file_manifest (file-manifest-row)	"asserted_at"	ms-time	always	2.6.2	added
 grant (trust-confers)	"cohort_scope"	"federation"	always	2.1 3.1.2.1	added
 objection (objection-vote)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.9.2 3.3.6.4	added
 objection (objection-vote)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added

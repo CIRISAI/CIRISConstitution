@@ -152,6 +152,7 @@ progress_measure:{method_id}	self_collective|targeted_family|targeted_room|commo
 prohibited:{category}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no		CC 3.4.5.1
 provenance:build_manifest:{target}	commons		attest|replace|withdraw	no	reads=own&cap(infra:attest); by=reader	CC 3.1.2.1
 provenance:build_manifest:{target}:locale:{lang_code}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no	reads=own&cap(infra:attest); by=reader	CC 3.4.5.1
+provenance:file_manifest:{target}	commons		attest|replace|withdraw	no	reads=own&cap(infra:attest); by=reader	CC 3.1.2.1
 provenance:skill_import:{source}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no	reads=own&cap(infra:attest); by=reader	CC 3.4.5.1
 provenance:slsa:{level}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no	reads=own&cap(infra:attest); by=reader	CC 3.4.5.1
 quarantine:{state}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	yes	key=attested_key_id; pick=rank(withhold>release)	CC 3.4.5.1

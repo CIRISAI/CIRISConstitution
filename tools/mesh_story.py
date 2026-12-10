@@ -135,6 +135,7 @@ def more(s):
     one("probe:2", "observation:access_assumption", "monitor", ["self"], "The monitoring node records what its probe assumes about access")
     one("build:1", "provenance:build_manifest:{target}", "pipeline", ["registered"], "A build pipeline signs the manifest of what it built; the reader judges its standing")
     one("build:2", "provenance:build_manifest:{target}:locale:{lang_code}", "pipeline", ["registered"], "The pipeline signs the manifest of one language's build")
+    one("build:3", "provenance:file_manifest:{target}", "pipeline", ["registered"], "The pipeline signs the file-tree manifest of a tree it built; the reader judges its standing")
     one("vouch:dave", "mls:leaf_vouch", "dave", ["self"], "Dave's phone vouches for the MLS leaf key it holds for the room: the member's own row, under his own key on that device")
     one("view:dave", "view_consent:{class}", "dave", ["self"], "Dave chooses to view a reported item behind the interstitial: his own row naming it")
     one("kp:dave", "mls:key_package", "dave", ["self"], "Dave's phone publishes a KeyPackage for its vouched leaf at the room's scope: the member's own row")

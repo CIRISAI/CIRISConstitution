@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "a333dce70fd73f42c4d6eb8fbec4c753c283d921f43debee2fccd7cada77841a",
-   "formal/derivation/signer_kind.tsv": "25df3579248454ff3ecc9a22c92cc8c1e74dc14ee408f80d303d1dd752bbacd4"
+   "manifests/transitions.json": "19207a9afca14863d985a4a6ef6d02d3b234b9a3a4e6d71fc9b9b48e8a7a8f8a",
+   "formal/derivation/signer_kind.tsv": "9ecc1e947e9f24b83c609948b23eb1b37e27a06d9619a18647234d3721176358"
   },
   "kinds": [
    "person",
@@ -63,8 +63,8 @@
    ]
   },
   "counts": {
-   "uses": 512,
-   "transitions": 473,
+   "uses": 515,
+   "transitions": 476,
    "open_uses": 0,
    "open_questions": 0
   },
@@ -7648,6 +7648,63 @@
    "at": "P3:57"
   },
   {
+   "use": "provenance:file_manifest:{target}#attest:none>admitted",
+   "family": "provenance:file_manifest:{target}",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "registered"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.2 (registry); the family's row: a claim a machine may make",
+   "at": "P3:58"
+  },
+  {
+   "use": "provenance:file_manifest:{target}#supersede:admitted>superseded",
+   "family": "provenance:file_manifest:{target}",
+   "verb": "supersede",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.2 (registry); the family's row: a claim a machine may make",
+   "at": "P3:58"
+  },
+  {
+   "use": "provenance:file_manifest:{target}#withdraw:admitted>withdrawn",
+   "family": "provenance:file_manifest:{target}",
+   "verb": "withdraw",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.2 (registry); the family's row: a claim a machine may make",
+   "at": "P3:58"
+  },
+  {
    "use": "provenance:skill_import:{source}#attest:none>admitted",
    "family": "provenance:skill_import:{source}",
    "verb": "attest",
@@ -9726,6 +9783,9 @@
    "provenance:build_manifest:{target}#withdraw:admitted>withdrawn",
    "provenance:build_manifest:{target}:locale:{lang_code}#attest:none>admitted",
    "provenance:build_manifest:{target}:locale:{lang_code}#withdraw:admitted>withdrawn",
+   "provenance:file_manifest:{target}#attest:none>admitted",
+   "provenance:file_manifest:{target}#supersede:admitted>superseded",
+   "provenance:file_manifest:{target}#withdraw:admitted>withdrawn",
    "provenance:skill_import:{source}#attest:none>admitted",
    "provenance:skill_import:{source}#withdraw:admitted>withdrawn",
    "provenance:slsa:{level}#attest:none>admitted",
@@ -10102,6 +10162,9 @@
    "provenance:build_manifest:{target}#withdraw:admitted>withdrawn",
    "provenance:build_manifest:{target}:locale:{lang_code}#attest:none>admitted",
    "provenance:build_manifest:{target}:locale:{lang_code}#withdraw:admitted>withdrawn",
+   "provenance:file_manifest:{target}#attest:none>admitted",
+   "provenance:file_manifest:{target}#supersede:admitted>superseded",
+   "provenance:file_manifest:{target}#withdraw:admitted>withdrawn",
    "provenance:skill_import:{source}#attest:none>admitted",
    "provenance:skill_import:{source}#withdraw:admitted>withdrawn",
    "provenance:slsa:{level}#attest:none>admitted",
@@ -10317,6 +10380,9 @@
    "provenance:build_manifest:{target}#withdraw:admitted>withdrawn",
    "provenance:build_manifest:{target}:locale:{lang_code}#attest:none>admitted",
    "provenance:build_manifest:{target}:locale:{lang_code}#withdraw:admitted>withdrawn",
+   "provenance:file_manifest:{target}#attest:none>admitted",
+   "provenance:file_manifest:{target}#supersede:admitted>superseded",
+   "provenance:file_manifest:{target}#withdraw:admitted>withdrawn",
    "provenance:skill_import:{source}#attest:none>admitted",
    "provenance:skill_import:{source}#withdraw:admitted>withdrawn",
    "provenance:slsa:{level}#attest:none>admitted",
