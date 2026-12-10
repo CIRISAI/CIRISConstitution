@@ -324,7 +324,7 @@ holon_stake (holon-stake)	"asserted_at"	ms-time	always	2.6.2	added
 trace (trace-complete)	"trace"	{ * tstr => any }	iff the row carries no manifest	3.1.5 2.6.1.6	added
 trace (trace-complete)	"manifest"	trace-manifest	iff the row carries no trace	3.1.5	added
 trace (trace-complete)	"run_kind"	"production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock"	always	3.1.5	added
-trace (trace-complete)	"refs"	refs	where the agent has an owner	3.1.5 2.4.1.1 2.6.1.3	added
+trace (trace-complete)	"refs"	refs	where the agent has an owner or an occurrence row	3.1.5 2.4.1.1 2.6.1.3 3.3.6	added
 trace (trace-manifest)	"schema"	"trace_manifest:v1"	always	3.1.5	added
 trace (trace-manifest)	"content_hash"	tstr .regexp "sha256:[0-9a-f]{64}"	always	3.1.5 2.6.3	added
 trace (trace-manifest)	"byte_len"	uint .ge 1	always	3.1.5	added
