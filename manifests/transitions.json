@@ -1,7 +1,7 @@
 {
  "_meta": {
   "source": "manifests/family_model.json",
-  "source_sha256": "5038bed3b7a2c6ad867dd4f6eea0fe89faa2fcb895945e5f89655fd17b41a27a",
+  "source_sha256": "a0765b72595a67317b43cdbcbd1cc1583016706a913032b78838cfbd44aa0cd2",
   "cc_section": "4.5.13",
   "model": "formal/event_lifecycle",
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",

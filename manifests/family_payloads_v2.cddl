@@ -831,7 +831,7 @@ trace-complete = {
   ? "trace": { * tstr => any },             ; The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest. (iff the row carries no manifest)
   ? "manifest": trace-manifest,             ; The oversize form, a trace_manifest:v1 object, where the trace exceeds the envelope cap. Exactly one of trace and manifest. (iff the row carries no trace)
   "run_kind": "production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock", ; The run the trace is of, closed. A mock trace is refused at federation-tier admission, trace_run_kind_mock.
-  ? "refs": refs,                           ; The agent's owner-binding it signs under, under head; a trace of an agent with no owner names none. (where the agent has an owner)
+  ? "refs": refs,                           ; The agent's owner-binding it signs under, under head; the signer's occurrence row, under the also role cites; a trace of an agent with neither names none. (where the agent has an owner or an occurrence row)
   * tstr => ceg-value,
 }
 
