@@ -41,3 +41,10 @@ With `--ablate` each function is removed in turn and the models that break are l
 the same 150 decision sites written as expressions over it.
 
 Run: `python3 -I formal/kernel_lib/kernel_lib_check.py --check`
+
+**Lean over the vendored kernel proofs.** `KeyOfIssuerEvict.lean` states the eviction arm at this edition's text over
+`formal/vendor/kernel/KeyOfIssuer.lean` (rc21): `Evicted'` asks a concluded eviction of the occurrence's own issuer,
+reaching only statements after it (`evicted'_imp_evicted`, `unconcluded_evicts_nothing`, `before_evicts_nothing`,
+`concluded_before_not_keyOf'`, `keyOf'_of_keyOf`). `TipsFoldBounds.lean` proves the tips fold's bounds for every fold
+(`pass_mono`, `pass_stops`), that it is the least set where the count is monotone (`pass_least`,
+`fold_least_fixpoint`), and that the text's count over the seated members is not monotone (`count_unmet_in_fold`).

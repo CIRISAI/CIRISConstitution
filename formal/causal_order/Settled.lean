@@ -64,11 +64,27 @@
             n - t + 1 members at the head then block every cut there in every extension
             (`say_settled_final`); a sole cutter that forks has no say (`Rows.fork_has_no_say`),
             and a deciding row with the act in its past is no vote (`Rows.overrule_is_no_vote`).
+    Part 13 The threshold is exact at the act level: where each member that has not acknowledged
+            can sign a cut, an act counts at a head in every extension exactly when n - t + 1 of
+            the n members there have acknowledged it (`countsAt_final_iff`).
+    Part 14 One rule. Symmetry and closure, with what one fact alone says, determine the say rule
+            (`say4_unique`), and `yesAt` is it (`yesAt_say4`). With an order between the two
+            rows, symmetry keeps the cut where the acknowledgement names it
+            (`ordered_symmetry_keeps_earlier`), where Part 12 gives no say and Part 9 counts the
+            cut (`Rows2.say_order_split`).
+    Part 15 Every answer (kept, concluded, counts) is final by form, final by acknowledgement,
+            or provisional, exactly one, and the provisional ones fail in some extension
+            (`every_answer_three_ways`).
+    Part 16 What an answer reads; dropping the rows no answer reads changes no answer
+            (`drop_unread`, `drop_unread_answers`).
+    Part 17 The members read from the roster (`countsAt_final_roster`).
+    Part 18 Takedown, moderation and the halt act forward (`halt_forward`).
 
-  Core Lean 4.14, no Mathlib, no `sorry`, no axioms beyond core. Imports Recount.lean.
+  Core Lean 4.14, no Mathlib, no `sorry`, no axioms beyond core. Imports Recount.lean and RosterHead.lean.
 -/
 
 import Recount
+import RosterHead
 
 namespace Kernel
 
@@ -1556,6 +1572,592 @@ theorem overrule_is_no_vote : CountsAt So R.h := by
 
 end Rows
 
+/-! ## Part 13. The threshold is exact at the act level
+
+  `countsAt_final` gives sufficiency. Necessity, without assuming that any cut vote is held:
+  where every member at the head that has not acknowledged the act there can sign one row, a cut
+  on the act's slot naming the head, concurrent with the act and not itself an acknowledgement,
+  the act counts at the head in every extension exactly when n - t + 1 of the n members there
+  have acknowledged it. -/
+
+section Exact
+
+variable {Row K : Type} [DecidableEq K] (parent : Row → Row → Prop) (headOf : Row → Row)
+variable (sig : Row → K → Prop) (isCutOf isAck : Row → Prop) (E : Row)
+variable (mem : Row → List K) (t : Nat)
+
+/-- Every member at `x` that has not acknowledged `E` there can sign a cut on `E`'s slot naming
+    `x`, concurrent with `E`, that is not an acknowledgement. This is a statement about what keys
+    can sign; that such a row is held is not assumed. -/
+def CanCut (S : Row → Prop) (x : Row) : Prop :=
+  ∀ k, k ∈ mem x → ¬ ackedAt headOf sig isAck S x k →
+    ∃ c, isCutOf c ∧ ¬ isAck c ∧ sig c k ∧ headOf c = x ∧ conc parent c E
+
+/-- The threshold at `x`: `n - t + 1` of the `n` members at `x` have acknowledged `E` there
+    (`n < t + |Bl|`). -/
+def AckQuorum (S : Row → Prop) (x : Row) : Prop :=
+  ∃ Bl : List K, Bl.Nodup ∧ (∀ k, k ∈ Bl → k ∈ mem x ∧ ackedAt headOf sig isAck S x k) ∧
+    (mem x).length < t + Bl.length
+
+/-- `S` with every cut the members at `x` that have not acknowledged `E` can sign. -/
+def withCuts (S : Row → Prop) (x : Row) : Row → Prop := fun r =>
+  S r ∨ ∃ k, k ∈ mem x ∧ ¬ ackedAt headOf sig isAck S x k ∧
+    isCutOf r ∧ ¬ isAck r ∧ sig r k ∧ headOf r = x ∧ conc parent r E
+
+/-- CF05. The threshold is exact, for every head, every list of members and every count `t`.
+    With the members at `x` distinct and each member that has not acknowledged able to sign a
+    cut (`CanCut`), `E` counts at `x` in every extension exactly when `n - t + 1` of the `n`
+    members at `x` have acknowledged it there. No cut vote is assumed held. -/
+theorem countsAt_final_iff (S : Row → Prop) (x : Row) (hE : S E) (hM : (mem x).Nodup)
+    (hcan : CanCut parent headOf sig isCutOf isAck E mem S x) :
+    (∀ S', Extends S S' → countsAt parent headOf sig isCutOf isAck E mem t S' x) ↔
+      AckQuorum headOf sig isAck mem t S x := by
+  classical
+  constructor
+  · intro hfin
+    apply Classical.byContradiction
+    intro hno
+    obtain ⟨p, hp⟩ : ∃ p : K → Bool, ∀ k, p k = true ↔ ackedAt headOf sig isAck S x k :=
+      ⟨fun k => decide (ackedAt headOf sig isAck S x k), fun _ => ⟨of_decide_eq_true, decide_eq_true⟩⟩
+    have hsplit := filter_split p (mem x)
+    have hA : ((mem x).filter p).Nodup := List.Pairwise.filter _ hM
+    have hAm : ∀ k, k ∈ (mem x).filter p → k ∈ mem x ∧ ackedAt headOf sig isAck S x k :=
+      fun k hk => ⟨(List.mem_filter.1 hk).1, (hp k).1 (List.mem_filter.1 hk).2⟩
+    have hlt : ¬ (mem x).length < t + ((mem x).filter p).length := fun h => hno ⟨_, hA, hAm, h⟩
+    have hN : ∀ k, k ∈ (mem x).filter (fun k => !p k) →
+        k ∈ mem x ∧ ¬ ackedAt headOf sig isAck S x k := by
+      intro k hk
+      have h2 := (List.mem_filter.1 hk).2
+      refine ⟨(List.mem_filter.1 hk).1, fun ha => ?_⟩
+      rw [(hp k).2 ha] at h2
+      exact absurd h2 (by decide)
+    have hack' : ∀ k, ackedAt headOf sig isAck (withCuts parent headOf sig isCutOf isAck E mem S x)
+        x k → ackedAt headOf sig isAck S x k := by
+      intro k ⟨B, hB, hBa, hBs, hBh⟩
+      rcases hB with hB | ⟨_, _, _, _, hna, _⟩
+      · exact ⟨B, hB, hBa, hBs, hBh⟩
+      · exact absurd hBa hna
+    have hmet : cutMetAt parent headOf sig isCutOf isAck E mem t
+        (withCuts parent headOf sig isCutOf isAck E mem S x) x := by
+      refine ⟨(mem x).filter (fun k => !p k), List.Pairwise.filter _ hM, fun k hk => ?_, by omega⟩
+      obtain ⟨hkm, hkn⟩ := hN k hk
+      obtain ⟨c, h1, h2, h3, h4, h5⟩ := hcan k hkm hkn
+      exact ⟨hkm, ⟨c, Or.inr ⟨k, hkm, hkn, h1, h2, h3, h4, h5⟩, h1, h3, h4, h5⟩,
+        fun h => hkn (hack' k h)⟩
+    exact (hfin _ (fun r h => Or.inl h)).2 hmet
+  · intro ⟨Bl, hB, hBl, hq⟩
+    exact countsAt_final parent headOf sig isCutOf isAck E mem t S x hE Bl hB hBl hq
+
+/-- Below the threshold one row per member that has not acknowledged defeats the act at `x`:
+    the extension `withCuts` holds no count of `E` at `x`. -/
+theorem below_quorum_defeated (S : Row → Prop) (x : Row) (hE : S E) (hM : (mem x).Nodup)
+    (hcan : CanCut parent headOf sig isCutOf isAck E mem S x)
+    (hno : ¬ AckQuorum headOf sig isAck mem t S x) :
+    ∃ S', Extends S S' ∧ ¬ countsAt parent headOf sig isCutOf isAck E mem t S' x :=
+  Classical.byContradiction fun h => hno ((countsAt_final_iff parent headOf sig isCutOf isAck E
+    mem t S x hE hM hcan).1
+    (fun S' hS => Classical.byContradiction fun hc => h ⟨S', hS, hc⟩))
+
+end Exact
+
+/-! ## Part 14. One rule: unique, and the row rule is it
+
+  `symmetric_say_forced` takes symmetry as a hypothesis and gives that a voice that has said
+  both has neither a cut vote nor an acknowledgement; closure keeps "both" apart from "nothing".
+  Here the two together, with what one fact alone says, determine the whole rule
+  (`say4_unique`), and the row rule `yesAt` of Part 12 is that rule (`yesAt_say4`). The single
+  facts are needed for uniqueness and not for "no say" (`sayR_symmetric_closed`). With an order
+  between the two rows the symmetry reads differently (`ordered_symmetry_keeps_earlier`,
+  `Rows2.say_order_split`). -/
+
+section SayUnique
+
+/-- CF06. Symmetry and closure force the say rule. Fix what one fact alone says: nothing said is
+    silent, a lone cut vote is a cut vote (symmetry then makes a lone acknowledgement an
+    acknowledgement). Every reading that treats a voice's two opposite rows alike and whose next
+    say is a function of its say is `say4`. -/
+theorem say4_unique (f : Bool × Bool → Say) (h0 : f (false, false) = .silent)
+    (h1 : f (false, true) = .yes) (hf : ∀ s, f (swap s) = swapSay (f s))
+    (hcl : Closed f step) : f = say4 := by
+  have h2 : f (true, false) = .no := by
+    have h : f (true, false) = swapSay (f (false, true)) := hf (false, true)
+    rw [h1] at h
+    exact h
+  have h3 : f (true, true) = .both := by
+    have ⟨hy, hn⟩ := symmetric_say_forced f hf
+    cases hc : f (true, true) with
+    | both => rfl
+    | yes => exact absurd hc hy
+    | no => exact absurd hc hn
+    | silent =>
+      exfalso
+      have e : f = say3 := by
+        funext s
+        rcases s with ⟨a, c⟩
+        cases a <;> cases c
+        · exact h0
+        · exact h1
+        · exact h2
+        · exact hc
+      rw [e] at hcl
+      exact say3_not_closed hcl
+  funext s
+  rcases s with ⟨a, c⟩
+  cases a <;> cases c
+  · exact h0
+  · exact h1
+  · exact h2
+  · exact h3
+
+/-- "Said nothing" and "said both" exchanged. -/
+def swapSB : Say → Say
+  | .silent => .both | .both => .silent | .yes => .yes | .no => .no
+
+/-- `say4` with "said nothing" and "said both" exchanged. -/
+def sayR (s : Bool × Bool) : Say := swapSB (say4 s)
+
+/-- Symmetry and closure alone do not fix the labels: `sayR` is symmetric and closed and is not
+    `say4`. It too gives a voice that has said both neither a cut vote nor an acknowledgement. -/
+theorem sayR_symmetric_closed :
+    (∀ s, sayR (swap s) = swapSay (sayR s)) ∧ Closed sayR step ∧ sayR ≠ say4 ∧
+      sayR (true, true) ≠ .yes ∧ sayR (true, true) ≠ .no := by
+  refine ⟨?_, ⟨fun i y => sayR (step i (decode (swapSB y))), ?_⟩, fun h => ?_, by decide, by decide⟩
+  · intro s; rcases s with ⟨a, c⟩; cases a <;> cases c <;> rfl
+  · intro i s; rcases s with ⟨a, c⟩; cases i <;> cases a <;> cases c <;> rfl
+  · have h00 := congrFun h (false, false)
+    exact absurd h00 (by decide)
+
+/-- Two rows of one voice on one slot at one head: neither names the other (`apart`), the cut
+    names the acknowledgement (`ackThenCut`), or the acknowledgement names the cut
+    (`cutThenAck`). Exchanging the two kinds of row exchanges the two orders. -/
+inductive Two | apart | ackThenCut | cutThenAck
+  deriving DecidableEq, Repr
+
+def swapTwo : Two → Two
+  | .apart => .apart | .ackThenCut => .cutThenAck | .cutThenAck => .ackThenCut
+
+/-- With an order, symmetry and "rows in its past stand" (a cut naming the acknowledgement is no
+    vote against the act, `Rows.overrule_is_no_vote`) force the cut vote to stand where the
+    acknowledgement names the cut. Symmetry forces "no say" for rows neither of which names the
+    other, and only there. -/
+theorem ordered_symmetry_keeps_earlier (f : Two → Say)
+    (hf : ∀ o, f (swapTwo o) = swapSay (f o)) (hpast : f .ackThenCut = .no) :
+    f .cutThenAck = .yes ∧ f .apart ≠ .yes ∧ f .apart ≠ .no := by
+  refine ⟨?_, fun hy => ?_, fun hn => ?_⟩
+  · have h : f .cutThenAck = swapSay (f .ackThenCut) := hf .ackThenCut
+    rw [hpast] at h
+    exact h
+  · have h : f .apart = swapSay (f .apart) := hf .apart
+    rw [hy] at h
+    exact absurd h (by decide)
+  · have h : f .apart = swapSay (f .apart) := hf .apart
+    rw [hn] at h
+    exact absurd h (by decide)
+
+end SayUnique
+
+section SayRows
+
+variable {Row K : Type} (parent : Row → Row → Prop) (headOf : Row → Row)
+variable (sig : Row → K → Prop) (isCutOf isAck : Row → Prop) (E : Row)
+
+/-- CF06. The row rule of Part 12 is `say4`: a voice says cut at `x` under `yesAt` exactly when
+    `say4` of its two facts at `x` (acknowledged, voted to cut) is a cut vote. -/
+theorem yesAt_say4 (S : Row → Prop) (x : Row) (k : K) (a c : Bool)
+    (ha : a = true ↔ ackedAt headOf sig isAck S x k)
+    (hc : c = true ↔ cutVotedAt parent headOf sig isCutOf E S x k) :
+    yesAt parent headOf sig isCutOf isAck E S x k ↔ say4 (a, c) = .yes := by
+  unfold yesAt
+  cases a <;> cases c
+  · exact ⟨fun h => absurd (hc.2 h.1) (by decide), fun h => absurd h (by decide)⟩
+  · exact ⟨fun _ => rfl, fun _ => ⟨hc.1 rfl, fun h => absurd (ha.2 h) (by decide)⟩⟩
+  · exact ⟨fun h => absurd (hc.2 h.1) (by decide), fun h => absurd h (by decide)⟩
+  · exact ⟨fun h => absurd (ha.1 rfl) h.2, fun h => absurd h (by decide)⟩
+
+end SayRows
+
+namespace Rows2
+
+open R Key
+
+/-- Every row of `Rows2` other than `g` names the head `g`; `g` is its own. -/
+def headOf2 : R → R := fun _ => g
+
+/-- CF06, the row order. k1 signs the cut `c`, then the acknowledgement `U` naming it. Part 12
+    reads k1 as having said both: no say, and `a` counts at `g`. Part 9 counts k1's signature,
+    and `c` voids `a`. On the same rows the two parts differ exactly where the acknowledgement
+    names the cut. -/
+theorem say_order_split :
+    TransGen parent c U ∧ ackedAt headOf2 sig isAck H3 g k1 ∧
+      cutVotedAt parent headOf2 sig isCutOf a H3 g k1 ∧
+      countsAt parent headOf2 sig isCutOf isAck a (fun _ => M) 3 H3 g ∧ ¬ CountsA H3 := by
+  refine ⟨TransGen.single rfl, ⟨U, rfl, Or.inr (Or.inl rfl), rfl, rfl⟩,
+    ⟨c, rfl, rfl, rfl, rfl, conc_ca⟩, ⟨rfl, fun ⟨V, hV, hVs, ht⟩ => ?_⟩,
+    fun h => h.2 ⟨c, rfl, unclean_ack_does_not_block.2.2.2⟩⟩
+  have hsub : ∀ k, k ∈ V → k ∈ [k4, k5] := by
+    intro k hk
+    have ⟨_, ⟨r, _, hcut, hs, _, _⟩, hna⟩ := hVs k hk
+    have e : r = c := hcut
+    subst e
+    cases k with
+    | k1 => exact absurd ⟨U, rfl, Or.inr (Or.inl rfl), rfl, rfl⟩ hna
+    | k2 => simp [sig, sigB] at hs
+    | k3 => simp [sig, sigB] at hs
+    | k4 => simp
+    | k5 => simp
+  have := nodup_subset_length V [k4, k5] hV hsub
+  simp at this
+  omega
+
+end Rows2
+
+/-! ## Part 15. Every answer, classified
+
+  The kernel's answers about rows: a row is kept, a row is concluded, an act counts at a head.
+  Each is classified by the rows held: final by form (kept or concluded), final by
+  acknowledgement (counts, with the threshold of Part 13 met), or provisional. Form and
+  acknowledgement answers hold in every extension; a provisional answer fails in some
+  extension. -/
+
+/-- The kernel's answers about rows. -/
+inductive Ans (Row : Type) | kept (r : Row) | concl (r : Row) | counts (e x : Row)
+
+/-- The three ways an answer stands. -/
+inductive Way | form | ack | provisional
+  deriving DecidableEq, Repr
+
+section Answers
+
+variable {Row K : Type} [DecidableEq K] (parent : Row → Row → Prop) (wf : WellFounded parent)
+variable (wellFormed : Row → Prop) (judge : Row → (Row → Prop) → (Row → Prop) → Prop)
+variable (root : Row → Prop) (headOf : Row → Row) (sig : Row → K → Prop)
+/- `cutOf e r`: `r` is a cut on `e`'s slot. `ackOf e r`: `r` acknowledges `e`. -/
+variable (cutOf ackOf : Row → Row → Prop) (mem : Row → List K) (t : Nat)
+
+/-- The answer `a` at the set `S`. -/
+def holds (S : Row → Prop) : Ans Row → Prop
+  | .kept r => kept parent wf wellFormed S r
+  | .concl r => concl parent wf judge wellFormed root S r
+  | .counts e x => countsAt parent headOf sig (cutOf e) (ackOf e) e mem t S x
+
+/-- Final at `S`: the answer holds in every admissible extension of `S`. -/
+def Final (S : Row → Prop) (a : Ans Row) : Prop :=
+  ∀ S', Extends S S' → holds parent wf wellFormed judge root headOf sig cutOf ackOf mem t S' a
+
+open Classical in
+/-- The classification, read off the rows held. -/
+noncomputable def classify (S : Row → Prop) : Ans Row → Way
+  | .kept r => if kept parent wf wellFormed S r then .form else .provisional
+  | .concl r => if concl parent wf judge wellFormed root S r then .form else .provisional
+  | .counts e x => if countsAt parent headOf sig (cutOf e) (ackOf e) e mem t S x ∧
+      AckQuorum headOf sig (ackOf e) mem t S x then .ack else .provisional
+
+/-- Where the answer is a count at `x`: the members at `x` are distinct and each that has not
+    acknowledged can sign a cut (`CanCut`). Nothing for kept and concluded. -/
+def Cuttable (S : Row → Prop) : Ans Row → Prop
+  | .counts e x => (mem x).Nodup ∧ CanCut parent headOf sig (cutOf e) (ackOf e) e mem S x
+  | _ => True
+
+/-- CF04. Every answer is final by form, final by acknowledgement, or provisional, and exactly
+    one: the class is a function of the rows held. Form and acknowledgement answers hold in
+    every extension; provisional ones fail in some extension. Hypotheses: the conclusion rule
+    reads no concurrent row (`hC0`), and for a count, `Cuttable`. -/
+theorem every_answer_three_ways
+    (hC0 : ∀ r P (C C' : Row → Prop), judge r P C ↔ judge r P C')
+    (S : Row → Prop) (a : Ans Row)
+    (hcut : Cuttable parent headOf sig cutOf ackOf mem S a) :
+    (classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a = .form ∨
+      classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a = .ack ∨
+      classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a = .provisional) ∧
+    (classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a = .form →
+      Final parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a) ∧
+    (classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a = .ack →
+      Final parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a) ∧
+    (classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a = .provisional →
+      ¬ Final parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a) := by
+  have hway : ∀ w : Way, w = .form ∨ w = .ack ∨ w = .provisional := by
+    intro w; cases w
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr rfl)
+  refine ⟨hway _, ?_⟩
+  cases a with
+  | kept r =>
+    by_cases hk : kept parent wf wellFormed S r
+    · have e : classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S
+          (.kept r) = .form := by
+        simp only [classify]; split <;> first | rfl | (exfalso; contradiction)
+      rw [e]
+      exact ⟨fun _ S' h => kept_ext parent wf wellFormed S S' h r hk,
+        fun h => absurd h (by decide), fun h => absurd h (by decide)⟩
+    · have e : classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S
+          (.kept r) = .provisional := by
+        simp only [classify]; split <;> first | rfl | (exfalso; contradiction)
+      rw [e]
+      exact ⟨fun h => absurd h (by decide), fun h => absurd h (by decide),
+        fun _ hf => hk (hf S (extends_refl S))⟩
+  | concl r =>
+    by_cases hc : concl parent wf judge wellFormed root S r
+    · have e : classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S
+          (.concl r) = .form := by
+        simp only [classify]; split <;> first | rfl | (exfalso; contradiction)
+      rw [e]
+      exact ⟨fun _ S' h => concl_grows_ext parent wf wellFormed judge hC0 root S S' h r hc,
+        fun h => absurd h (by decide), fun h => absurd h (by decide)⟩
+    · have e : classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S
+          (.concl r) = .provisional := by
+        simp only [classify]; split <;> first | rfl | (exfalso; contradiction)
+      rw [e]
+      exact ⟨fun h => absurd h (by decide), fun h => absurd h (by decide),
+        fun _ hf => hc (hf S (extends_refl S))⟩
+  | counts e x =>
+    obtain ⟨hM, hcan⟩ := hcut
+    by_cases hq : countsAt parent headOf sig (cutOf e) (ackOf e) e mem t S x ∧
+        AckQuorum headOf sig (ackOf e) mem t S x
+    · have e1 : classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S
+          (.counts e x) = .ack := by
+        simp only [classify]; split <;> first | rfl | (exfalso; contradiction)
+      rw [e1]
+      exact ⟨fun h => absurd h (by decide),
+        fun _ => (countsAt_final_iff parent headOf sig (cutOf e) (ackOf e) e mem t S x hq.1.1 hM
+          hcan).2 hq.2,
+        fun h => absurd h (by decide)⟩
+    · have e1 : classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S
+          (.counts e x) = .provisional := by
+        simp only [classify]; split <;> first | rfl | (exfalso; contradiction)
+      rw [e1]
+      refine ⟨fun h => absurd h (by decide), fun h => absurd h (by decide), fun _ hf => ?_⟩
+      have h0 : countsAt parent headOf sig (cutOf e) (ackOf e) e mem t S x := hf S (extends_refl S)
+      exact hq ⟨h0, (countsAt_final_iff parent headOf sig (cutOf e) (ackOf e) e mem t S x h0.1 hM
+        hcan).1 hf⟩
+
+/-- The same, as one equivalence: an answer is final exactly when it is not provisional. -/
+theorem final_iff_not_provisional
+    (hC0 : ∀ r P (C C' : Row → Prop), judge r P C ↔ judge r P C')
+    (S : Row → Prop) (a : Ans Row)
+    (hcut : Cuttable parent headOf sig cutOf ackOf mem S a) :
+    Final parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a ↔
+      classify parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a ≠ .provisional := by
+  have ⟨h0, h1, h2, h3⟩ := every_answer_three_ways parent wf wellFormed judge root headOf sig
+    cutOf ackOf mem t hC0 S a hcut
+  refine ⟨fun hf hp => h3 hp hf, fun hn => ?_⟩
+  rcases h0 with h | h | h
+  · exact h1 h
+  · exact h2 h
+  · exact absurd h hn
+
+end Answers
+
+/-! ## Part 16. What an answer reads, and dropping the rest
+
+  An answer reads a set of rows when any two held sets that agree on it give it the same value.
+  A node that keeps only the rows its answers read, and is then given any further rows, gives
+  every answer it serves as a node that kept everything. A row's kept answer reads the row and
+  its past; its concluded answer does too, for a conclusion rule that reads no concurrent row
+  (`hC0`); a count at a head reads the rows naming that head and the act. -/
+
+section Reads
+
+variable {Row : Type}
+
+/-- `F` reads only the rows `R`. -/
+def reads {β : Type} (F : (Row → Prop) → β) (R : Row → Prop) : Prop :=
+  ∀ S S', (∀ r, R r → (S r ↔ S' r)) → F S = F S'
+
+theorem reads_mono {β : Type} (F : (Row → Prop) → β) (R R' : Row → Prop) (h : reads F R)
+    (hR : ∀ r, R r → R' r) : reads F R' :=
+  fun S S' hS => h S S' (fun r hr => hS r (hR r hr))
+
+/-- CF08. Dropping the rows no answer reads changes no answer. Every answer `F i` reads only
+    `R`; a node holding only the rows of `S` in `R`, given any further rows `X`, gives every
+    answer exactly as a node holding all of `S` and `X`. -/
+theorem drop_unread {ι β : Type} (F : ι → (Row → Prop) → β) (R : Row → Prop)
+    (hR : ∀ i, reads (F i) R) (S X : Row → Prop) (i : ι) :
+    F i (addRows X (fun r => S r ∧ R r)) = F i (addRows X S) :=
+  hR i _ _ (fun _ hr => ⟨fun h => h.elim (fun h => Or.inl h.1) Or.inr,
+    fun h => h.elim (fun h => Or.inl ⟨h, hr⟩) Or.inr⟩)
+
+end Reads
+
+section ReadSets
+
+variable {Row : Type} (parent : Row → Row → Prop) (wf : WellFounded parent)
+variable (wellFormed : Row → Prop) (judge : Row → (Row → Prop) → (Row → Prop) → Prop)
+variable (root : Row → Prop)
+
+/-- Two sets that agree on a row and its past agree on whether it is kept. -/
+theorem kept_agree (S S' : Row → Prop) (r : Row)
+    (hS : ∀ q, beneath parent r q → (S q ↔ S' q)) (hk : kept parent wf wellFormed S r) :
+    kept parent wf wellFormed S' r :=
+  kept_sub parent wf wellFormed S S' r hk (fun q hq => (hS q hq).1
+    (hq.elim (fun e => e ▸ kept_offered parent wf wellFormed S r hk)
+      (fun ht => past_fixed parent wf wellFormed S q r hk ht)))
+
+/-- A row's kept answer reads the row and its past. -/
+theorem kept_reads (r : Row) :
+    reads (fun S => kept parent wf wellFormed S r) (beneath parent r) := by
+  intro S S' hS
+  show kept parent wf wellFormed S r = kept parent wf wellFormed S' r
+  exact propext ⟨kept_agree parent wf wellFormed S S' r hS,
+    kept_agree parent wf wellFormed S' S r (fun q hq => (hS q hq).symm)⟩
+
+/-- A row's concluded answer reads the row and its past, for a conclusion rule that reads no
+    concurrent row (`hC0`). -/
+theorem concl_reads (hC0 : ∀ r P (C C' : Row → Prop), judge r P C ↔ judge r P C') (r : Row) :
+    reads (fun S => concl parent wf judge wellFormed root S r) (beneath parent r) := by
+  intro S S' hS
+  show concl parent wf judge wellFormed root S r = concl parent wf judge wellFormed root S' r
+  apply propext
+  have hr : beneath parent r r := Or.inl rfl
+  by_cases hk : kept parent wf wellFormed S r
+  · have hk' := kept_agree parent wf wellFormed S S' r hS hk
+    exact (checkpoint_conclusions parent wf wellFormed judge hC0 root S r hk r hr).symm.trans
+      (checkpoint_conclusions parent wf wellFormed judge hC0 root S' r hk' r hr)
+  · have hk' : ¬ kept parent wf wellFormed S' r :=
+      fun h => hk (kept_agree parent wf wellFormed S' S r (fun q hq => (hS q hq).symm) h)
+    exact ⟨fun h => absurd (concl_live parent wf judge wellFormed root S r h).1 hk,
+      fun h => absurd (concl_live parent wf judge wellFormed root S' r h).1 hk'⟩
+
+end ReadSets
+
+section CountReads
+
+variable {Row K : Type} [DecidableEq K] (parent : Row → Row → Prop) (headOf : Row → Row)
+variable (sig : Row → K → Prop) (isCutOf isAck : Row → Prop) (E : Row)
+variable (mem : Row → List K) (t : Nat)
+
+omit [DecidableEq K] in
+/-- A count at a head reads the rows naming that head and the act. -/
+theorem countsAt_reads (x : Row) :
+    reads (fun S => countsAt parent headOf sig isCutOf isAck E mem t S x)
+      (fun r => headOf r = x ∨ r = E) := by
+  intro S S' hS
+  show countsAt parent headOf sig isCutOf isAck E mem t S x =
+    countsAt parent headOf sig isCutOf isAck E mem t S' x
+  exact propext (countsAt_local parent headOf sig isCutOf isAck E mem t S S' x
+    (fun r hr => hS r (Or.inl hr)) (hS E (Or.inr rfl)))
+
+end CountReads
+
+section AnswerReads
+
+variable {Row K : Type} [DecidableEq K] (parent : Row → Row → Prop) (wf : WellFounded parent)
+variable (wellFormed : Row → Prop) (judge : Row → (Row → Prop) → (Row → Prop) → Prop)
+variable (root : Row → Prop) (headOf : Row → Row) (sig : Row → K → Prop)
+variable (cutOf ackOf : Row → Row → Prop) (mem : Row → List K) (t : Nat)
+
+/-- The rows each answer reads. -/
+def readSet : Ans Row → Row → Prop
+  | .kept r => beneath parent r
+  | .concl r => beneath parent r
+  | .counts e x => fun r => headOf r = x ∨ r = e
+
+/-- Every answer of `Ans` reads its `readSet` (conclusions under `hC0`). -/
+theorem answer_reads (hC0 : ∀ r P (C C' : Row → Prop), judge r P C ↔ judge r P C')
+    (a : Ans Row) :
+    reads (fun S => holds parent wf wellFormed judge root headOf sig cutOf ackOf mem t S a)
+      (readSet parent headOf a) := by
+  cases a with
+  | kept r => exact kept_reads parent wf wellFormed r
+  | concl r => exact concl_reads parent wf wellFormed judge root hC0 r
+  | counts e x => exact countsAt_reads parent headOf sig (cutOf e) (ackOf e) e mem t x
+
+/-- CF08 for the kernel's answers. A node serves the answers `serve` and keeps the rows `R`,
+    which hold every row each served answer reads. Given any further rows `X`, every served
+    answer over what it kept is the answer over everything (conclusions under `hC0`). -/
+theorem drop_unread_answers (hC0 : ∀ r P (C C' : Row → Prop), judge r P C ↔ judge r P C')
+    (serve : Ans Row → Prop) (R : Row → Prop)
+    (hR : ∀ a, serve a → ∀ r, readSet parent headOf a r → R r)
+    (S X : Row → Prop) (a : Ans Row) (ha : serve a) :
+    holds parent wf wellFormed judge root headOf sig cutOf ackOf mem t
+        (addRows X (fun r => S r ∧ R r)) a ↔
+      holds parent wf wellFormed judge root headOf sig cutOf ackOf mem t (addRows X S) a := by
+  have h := reads_mono _ _ _ (answer_reads parent wf wellFormed judge root headOf sig cutOf ackOf
+    mem t hC0 a) (hR a ha)
+  exact Iff.of_eq (h _ _ (fun _ hr => ⟨fun h => h.elim (fun h => Or.inl h.1) Or.inr,
+    fun h => h.elim (fun h => Or.inl ⟨h, hr⟩) Or.inr⟩))
+
+end AnswerReads
+
+/-! ## Part 17. The members read from the roster
+
+  Part 12 takes the members at a head as a parameter `mem`. Here they are read from the roster
+  (`RosterHead.mem`): the members at a held head `x`, with the held set closed under parents,
+  are the same in every extension (`RosterHead.standing_final`), so the count at `x` is final
+  over the roster's own members. The count `t` stays a parameter. -/
+
+section Roster
+
+variable {Row K : Type} [DecidableEq K] (L : RosterHead.Lineage Row K) (headOf : Row → Row)
+variable (sig : Row → K → Prop) (isCutOf isAck : Row → Prop) (E : Row) (t : Nat)
+
+/-- CF07. With the members at `x` read from the roster in `S` and in each extension,
+    acknowledgements at `x` by `n - t + 1` of them make `E` count at `x` in every extension. -/
+theorem countsAt_final_roster (S : Row → Prop) (x : Row) (hE : S E) (hx : S x)
+    (hcl : ∀ p r, L.parent p r → S r → S p)
+    (Mx : List K) (hMx : Mx.Nodup) (hmem : ∀ k, k ∈ Mx ↔ RosterHead.mem L S x k)
+    (Bl : List K) (hB : Bl.Nodup)
+    (hBl : ∀ k, k ∈ Bl → k ∈ Mx ∧ ackedAt headOf sig isAck S x k)
+    (hq : Mx.length < t + Bl.length) :
+    ∀ S', Extends S S' → ∀ Mx' : List K, Mx'.Nodup → (∀ k, k ∈ Mx' ↔ RosterHead.mem L S' x k) →
+      countsAt L.parent headOf sig isCutOf isAck E (fun _ => Mx') t S' x := by
+  intro S' hS Mx' hMx' hmem'
+  have hsame : ∀ k, k ∈ Mx ↔ k ∈ Mx' := fun k =>
+    (hmem k).trans (((RosterHead.standing_final L S S' x hcl hS hx).2 k).trans (hmem' k).symm)
+  have hlen : Mx.length = Mx'.length := Nat.le_antisymm
+    (nodup_subset_length Mx Mx' hMx (fun k hk => (hsame k).1 hk))
+    (nodup_subset_length Mx' Mx hMx' (fun k hk => (hsame k).2 hk))
+  exact countsAt_final L.parent headOf sig isCutOf isAck E (fun _ => Mx') t S x hE Bl hB
+    (fun k hk => ⟨(hsame k).1 (hBl k hk).1, (hBl k hk).2⟩)
+    (by show Mx'.length < t + Bl.length; omega) S' hS
+
+end Roster
+
+/-! ## Part 18. Takedown, moderation and the halt act forward
+
+  A row that stops an act from counting, of any kind, is read at the head it names. Rows of any
+  kinds naming heads other than the act's own leave whether the act counts at its own head as it
+  was; where their count is met at a later head, the act is not carried to that head. -/
+
+/-- Kinds of row that stop an act from counting. -/
+inductive Stop | takedown | moderation | halt | cut
+  deriving DecidableEq, Repr
+
+section Forward
+
+variable {Row K : Type} [DecidableEq K] (parent : Row → Row → Prop) (headOf : Row → Row)
+variable (sig : Row → K → Prop) (isAck : Row → Prop) (E : Row)
+variable (mem : Row → List K) (t : Nat)
+
+omit [DecidableEq K] in
+/-- CF55. For any kinds `Kind` and any reading `stops s r` (`r` is a row of kind `s` on `E`'s
+    slot): rows `X` naming heads other than `E`'s own change nothing in whether `E` counts at its
+    own head, and a stop count met at a later head `x1` ends `E`'s carry to `x1`. -/
+theorem halt_forward {Kind : Type} (stops : Kind → Row → Prop) (S X : Row → Prop) (x1 : Row)
+    (hX : ∀ r, X r → headOf r ≠ headOf E) (hE : ¬ X E ∨ S E)
+    (hle : TransGen parent (headOf E) x1) :
+    (countsAt parent headOf sig (fun r => ∃ s, stops s r) isAck E mem t S (headOf E) ↔
+      countsAt parent headOf sig (fun r => ∃ s, stops s r) isAck E mem t (addRows X S)
+        (headOf E)) ∧
+    (cutMetAt parent headOf sig (fun r => ∃ s, stops s r) isAck E mem t (addRows X S) x1 →
+      ¬ carriedTo parent headOf sig (fun r => ∃ s, stops s r) isAck E mem t (addRows X S) x1) :=
+  ⟨later_head_changes_nothing parent headOf sig _ isAck E mem t S X (headOf E) hX hE,
+   fun hm hc => hc.2 x1 (Or.inl rfl) (Or.inr hle) hm⟩
+
+omit [DecidableEq K] in
+/-- The same for takedown, moderation, the halt and the cut. -/
+theorem takedown_moderation_halt_forward (stops : Stop → Row → Prop) (S X : Row → Prop)
+    (x1 : Row) (hX : ∀ r, X r → headOf r ≠ headOf E) (hE : ¬ X E ∨ S E)
+    (hle : TransGen parent (headOf E) x1) :
+    (countsAt parent headOf sig (fun r => ∃ s, stops s r) isAck E mem t S (headOf E) ↔
+      countsAt parent headOf sig (fun r => ∃ s, stops s r) isAck E mem t (addRows X S)
+        (headOf E)) ∧
+    (cutMetAt parent headOf sig (fun r => ∃ s, stops s r) isAck E mem t (addRows X S) x1 →
+      ¬ carriedTo parent headOf sig (fun r => ∃ s, stops s r) isAck E mem t (addRows X S) x1) :=
+  halt_forward parent headOf sig isAck E mem t stops S X x1 hX hE hle
+
+end Forward
+
 /-! ## Axioms used -/
 
 #print axioms extends_trans
@@ -1628,6 +2230,26 @@ end Rows
 #print axioms Rows.later_seat_is_forward
 #print axioms Rows.fork_has_no_say
 #print axioms Rows.overrule_is_no_vote
+#print axioms countsAt_final_iff
+#print axioms below_quorum_defeated
+#print axioms say4_unique
+#print axioms sayR_symmetric_closed
+#print axioms ordered_symmetry_keeps_earlier
+#print axioms yesAt_say4
+#print axioms Rows2.say_order_split
+#print axioms every_answer_three_ways
+#print axioms final_iff_not_provisional
+#print axioms reads_mono
+#print axioms drop_unread
+#print axioms kept_agree
+#print axioms kept_reads
+#print axioms concl_reads
+#print axioms countsAt_reads
+#print axioms answer_reads
+#print axioms drop_unread_answers
+#print axioms countsAt_final_roster
+#print axioms halt_forward
+#print axioms takedown_moderation_halt_forward
 
 end Settled
 

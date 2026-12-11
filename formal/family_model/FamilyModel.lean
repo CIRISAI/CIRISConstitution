@@ -737,3 +737,15 @@ theorem registry_fits : families.length = 195 := by rfl
 
 /-- The one cell the registry fills that the first grid called a gap: Facts that carry. -/
 theorem facts_may_carry : allowed .facts .carries = true := rfl
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms fits_factors
+#print axioms authorize_only_rules_identity_process
+#print axioms identity_never_recanted
+#print axioms identity_never_carried
+#print axioms precondition_into_identity_is_not_a_carry
+#print axioms record_fixes_reach
+#print axioms side_of_kind
+#print axioms fit0
+#print axioms fit186
+#print axioms registry_fits

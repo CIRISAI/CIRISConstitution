@@ -19,6 +19,8 @@
       `content_holders_are_consents`: where no author carries its own row out of its room,
       everyone who may hold a row is, for some row of its room, a member at the roster head it
       names, or the row is for everyone, or the key is the one it names.
+      `content_holders_with_carriage`: with no hypothesis on the authors, the same holds or some
+      author has carried a row of that room out (`Carry.leaves_only_by_some_author`).
       `content_audience_function`: the audience is decided by the pasts of the roster heads the
       scopes name and the concluded naming rows.
       `content_audience_final`: holding more rows, with no holes, takes nobody out of an
@@ -173,6 +175,20 @@ theorem content_holders_are_consents (P : Row → Prop) (A : Row → Prop)
         scope r' = .everyone ∨ scope r' = .key k) :=
   let ⟨r', e, ho⟩ := Carry.nothing_leaves L.parent L.signer _ room A hauthor r k h
   ⟨r', e, (ownOf_iff _ scope r' k).1 ho⟩
+
+/-- CONTENT HOLDERS, WITH CARRIAGE, for every audience. A key in a row's audience is in the own
+    audience of some row of that room (by its roster head, everyone, or its own key), or some author
+    has carried a row of that room out: a row of the room names, as parent, a concluded row of its
+    own signer in another room. No hypothesis on the authors. -/
+theorem content_holders_with_carriage (P : Row → Prop) (A : Row → Prop)
+    (r : Row) (k : Key) (h : aud L scope room P A r k) :
+    (∃ r', room r' = room r ∧
+      ((∃ hh, scope r' = .roster hh ∧ RosterHead.mem L P hh k) ∨
+        scope r' = .everyone ∨ scope r' = .key k)) ∨
+    ∃ r' d, room r' = room r ∧ L.parent r' d ∧ A d ∧ L.signer d = L.signer r' ∧ room d ≠ room r' :=
+  match Carry.leaves_only_by_some_author L.parent L.signer _ room A r k h with
+  | .inl ⟨r', e, ho⟩ => .inl ⟨r', e, (ownOf_iff _ scope r' k).1 ho⟩
+  | .inr x => .inr x
 
 theorem ownOf_congr (P P' : Row → Prop)
     (hm : ∀ h, (∃ r, scope r = .roster h) → ∀ k, RosterHead.mem L P h k ↔ RosterHead.mem L P' h k)
@@ -355,6 +371,7 @@ end TwoMechanisms
 #print axioms TwoMechanisms.edge_is_one_voice_consent
 #print axioms TwoMechanisms.claim_is_one_voice_consent
 #print axioms TwoMechanisms.claim_lost_only_by_walk_voice
+#print axioms TwoMechanisms.content_holders_with_carriage
 #print axioms TwoMechanisms.ownOf_iff
 #print axioms TwoMechanisms.AudR_mono
 #print axioms TwoMechanisms.content_holders_are_consents

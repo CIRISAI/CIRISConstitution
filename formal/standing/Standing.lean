@@ -461,3 +461,33 @@ theorem ex_owner_and_later_owner_withdraw_nothing :
     mayWithdraw handedOn traceAbout2 10 = true := by decide
 
 end Standing
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms Standing.standing_reaches
+#print axioms Standing.contest_always_open
+#print axioms Standing.duty_record_is_contest_only
+#print axioms Standing.authority_act_is_contest_only
+#print axioms Standing.affiliation_never_retracts
+#print axioms Standing.person_retracts_peer_speech
+#print axioms Standing.named_person_sees_existence
+#print axioms Standing.content_withheld_only_by_a_shielded_duty_record
+#print axioms Standing.warning_channel_not_closable
+#print axioms Standing.warning_channel_contestable
+#print axioms Standing.report_reaches_where_the_warning_did
+#print axioms Standing.cosigned_undone_only_cosigned
+#print axioms Standing.owner_withdraws_agent_row
+#print axioms Standing.owner_needs_a_binding_in_force_in_the_rows_past
+#print axioms Standing.two_owners_withdraw_nothing
+#print axioms Standing.agent_withdraws_its_own_row
+#print axioms Standing.agent_own_withdrawal_unaffected
+#print axioms Standing.shown_retraction_removes_nothing
+#print axioms Standing.kept_by_nobody_takes_the_speakers_words
+#print axioms Standing.retraction_clears_the_audience
+#print axioms Standing.speaker_keeps_own_words
+#print axioms Standing.kept_copy_is_fileable
+#print axioms Standing.audience_admits_a_score_about_a_member
+#print axioms Standing.strict_refuses_a_score_about_a_member
+#print axioms Standing.loose_gives_standing_without_reach
+#print axioms Standing.invitee_is_reached
+#print axioms Standing.removed_before_the_instant_is_outside
+#print axioms Standing.retracted_warning_is_kept_and_fileable

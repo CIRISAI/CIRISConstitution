@@ -34,6 +34,17 @@ the base of the rejected `live` and `present` rules, and is not the text's `L`. 
 already carries it. A holder taken out of `N_standing` by its own revocation with no bound is not
 modelled; `formal/trust_root` checks that count.
 
+## The halt's fuse, for every roster (`AccordRoster.lean` section 6, CC 4.2.1.1)
+
+The latch at a node is a function of the standing roster, the halt row's signer, the confirmations and resumptions it
+holds, the instant it first held the halt row, the fuse and now. For every roster and every fuse: one holder's row
+latches on receipt (`fires_alone`); a pause short of a strict majority's confirmation is not latched once the fuse has
+run (`lone_lapses`); a confirmed pause stays until a majority resumes (`confirmed_persists`); a majority ends any pause
+(`majority_lifts`); keys short of a strict majority, coerced or not, neither confirm nor resume
+(`coerced_minority_cannot_confirm`, `coerced_minority_cannot_resume`, `coerced_confirmation_lapses`,
+`coerced_minority_cannot_lift`). `formal/accord_halt/AccordHaltFuse.tla` checks the same machine against its adversary
+at three holders and Fuse = 2.
+
 ## The roster as a lineage of bundles (`AccordBundle.tla`, CC 2.6.1.11, CC 4.2.6)
 
 The counting above fixes the rule; `AccordBundle.tla` checks its form. A roster change is a later genesis bundle,

@@ -449,3 +449,26 @@ theorem gap_only_without_candidate (w : World) (s : State) (room lost : Nat)
   have heq := hno hd this.1
   subst heq
   simp at this
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms inv_holds
+#print axioms anon_never_announced
+#print axioms anon_route_never_held
+#print axioms anon_never_direct
+#print axioms anon_in_no_room_until_then
+#print axioms anon_room_always_via_tier
+#print axioms link_only_by_proof
+#print axioms forged_link_is_one_signature
+#print axioms pseud_holds_nothing
+#print axioms seat_never_anonymous
+#print axioms gate_blind_to_signer
+#print axioms block_hides_pseudonym
+#print axioms tombstone_hides_item
+#print axioms no_hop_sees_both_ends
+#print axioms all_anonymous_room_needs_anonymous_moderator
+#print axioms anonymous_room_operates
+#print axioms anonymous_moderator_is_an_identity
+#print axioms public_room_needs_announce
+#print axioms lapse_never_leaves_a_gap
+#print axioms pick_is_candidate
+#print axioms gap_only_without_candidate

@@ -35,10 +35,12 @@
     (4) The iteration `iter` of Seat.lean reaches `sure` within as many steps as there are
         cuts (`iter_bound`, `cut_iter_bound`).
 
-  Core Lean 4.14, no Mathlib, no `sorry`, no axioms beyond core. Imports Seat.lean.
+  Core Lean 4.14, no Mathlib, no `sorry`, no axioms beyond core. Imports Seat.lean, and
+  Harden2.lean for the founders' floor `Harden.F5.TwoVoices` (section (5)).
 -/
 
 import Seat
+import Harden2
 
 namespace Kernel
 
@@ -666,6 +668,123 @@ theorem two_deciders_contested (hconf : ConfMono conf) (A : Row → Prop) (a b :
 
 end Instances
 
+/-! ## (5) The founders' floor over the kernel's entitlement
+
+  `Harden.F5` takes the rule "a cut on a founding seat is entitled only with two concluded
+  voices by distinct keys" as the hypothesis `TwoVoices` on an entitlement `ent`. Here `ent` is
+  `entK`, the entitlement of cut.py, and the voices are `voiceOf`. `entK` meets `TwoVoices`
+  exactly where every cut on a founding seat asks `need c ≥ 2` (the protocol's floor of two
+  voices, CC 3.3.4, CC 4.5.13): `entK_twoVoices`. With cut.py's default `need c = 1` it does not:
+  a founding cut whose only voice is itself, concluded, live and seated, is entitled alone
+  (`entK_need_one_not_twoVoices`, realised on two rows by `LoneFounder.breaks_twoVoices`). F5's
+  founder theorem then holds over `entK` with the floor as its one hypothesis
+  (`entK_no_single_founder_removes`). -/
+
+section FounderFloor
+
+variable {Row Key Sl Val T : Type}
+variable (parent : Row → Row → Prop) (signer : Row → Key) (D : SlotData Row Key Sl Val)
+variable (isWd : Row → Prop) (offer : Row → T → Prop) (isAcc : Row → Prop) (holder : T → Key)
+variable (conf : (T → Prop) → (Row → Prop) → Row → T → Prop)
+variable (cutsSeat : Row → T → Prop) (entitles : T → Row → Prop)
+variable (cosignOf : Row → Row → Prop) (need : Row → Nat) (n : Nat)
+
+/-- (5) `entK` meets the founders' floor wherever a cut on a founding seat asks two voices:
+    every entitled founding cut has `need c` voices by distinct keys, each concluded. -/
+theorem entK_twoVoices (onF : Row → Prop) (hneed : ∀ c, onF c → 2 ≤ need c) :
+    Harden.F5.TwoVoices signer
+      (entK parent signer D isWd offer isAcc holder conf cutsSeat entitles cosignOf need n)
+      (fun v c => voiceOf parent cosignOf c v) onF :=
+  fun _ _ c hc ⟨_, l, hp, hn, hv⟩ =>
+    ⟨l, hp, Nat.le_trans (hneed c hc) hn, fun v hm => ⟨(hv v hm).1, (hv v hm).2.1⟩⟩
+
+/-- (5) With need one, `entK` does not meet the founders' floor: a founding cut whose only
+    voice is itself, concluded, live and seated at the head it names, is entitled alone. -/
+theorem entK_need_one_not_twoVoices (onF : Row → Prop) (A X : Row → Prop) (c : Row)
+    (hc : onF c) (hone : ∀ v, voiceOf parent cosignOf c v → v = c) (hneed : need c = 1)
+    (hA : A c) (hl : liveVoice parent signer D X c)
+    (hs : entSeat parent signer isWd offer isAcc holder conf cutsSeat entitles n A X c) :
+    ¬ Harden.F5.TwoVoices signer
+      (entK parent signer D isWd offer isAcc holder conf cutsSeat entitles cosignOf need n)
+      (fun v c => voiceOf parent cosignOf c v) onF := by
+  intro h2
+  have he := (entK_single parent signer D isWd offer isAcc holder conf cutsSeat entitles
+    cosignOf need n A X c hone hneed).2 ⟨hA, hl, hs⟩
+  obtain ⟨l, hp, hn, hv⟩ := h2 A X c hc he
+  match l, hp, hn, hv with
+  | [], _, hn, _ => simp at hn
+  | [_], _, hn, _ => simp at hn
+  | u :: w :: _, hp, _, hv =>
+    have eu := hone u (hv u (List.mem_cons_self _ _)).2
+    have ew := hone w (hv w (List.mem_cons_of_mem _ (List.mem_cons_self _ _))).2
+    exact (List.pairwise_cons.1 hp).1 w (List.mem_cons_self _ _) (by rw [eu, ew])
+
+/-- (5) F5 over the kernel's entitlement. With the floor of two voices on every cut of a
+    founding seat, a founding pair whose holder has withdrawn neither row, and every
+    concluded voice for a cut on the seat signed by one key `k`, is live against every cut
+    that counts or is contested under `entK`. -/
+theorem entK_no_single_founder_removes (onF : Row → Prop) (hneed : ∀ c, onF c → 2 ≤ need c)
+    (shared : Row → Prop) (A X : Row → Prop)
+    (hX : ∀ c, X c → cutPoss parent (isCutK D) (clashesK signer D) (overrulesK signer D)
+      (entK parent signer D isWd offer isAcc holder conf cutsSeat entitles cosignOf need n) A c)
+    (V : Row → T → Prop) (t : T) (o a : Row) (k : Key)
+    (hpos : A o ∧ offer o t ∧ V o t ∧ A a ∧ accLink parent isAcc o a ∧ signer a = holder t)
+    (hsh : shared o)
+    (hstay : ¬ ∃ w, A w ∧ isWd w ∧ (parent o w ∨ parent a w) ∧ signer w = holder t)
+    (honF : ∀ c, cutsSeat c t → onF c)
+    (hone : ∀ c v, cutsSeat c t → A v → voiceOf parent cosignOf c v → signer v = k) :
+    Harden.F4.seatByG parent signer isWd offer isAcc holder shared A A V
+      (cutOut parent cutsSeat X) t o a :=
+  Harden.F5.no_single_founder_removes parent signer (isCutK D) (clashesK signer D)
+    (overrulesK signer D)
+    (entK parent signer D isWd offer isAcc holder conf cutsSeat entitles cosignOf need n)
+    (fun v c => voiceOf parent cosignOf c v) onF isWd offer isAcc holder shared cutsSeat
+    (entK_twoVoices parent signer D isWd offer isAcc holder conf cutsSeat entitles cosignOf
+      need n onF hneed)
+    A X hX V t o a k hpos hsh hstay honF hone
+
+end FounderFloor
+
+/-! (5) The counter-model on two rows. Row `false` is a founding row, row `true` a cut that
+    names it and cuts the key slot of key `false`, the other founder. Both rows are signed by
+    key `true`, which holds a seat entitling the cut. Need one, no cosignature, no voiding. -/
+namespace LoneFounder
+
+def par (r r' : Bool) : Prop := r = false ∧ r' = true
+def sg (_ : Bool) : Bool := true
+def D1 : SlotData Bool Bool Bool Unit :=
+  ⟨fun k => k, fun _ _ => False, fun c s => c = true ∧ s = false, fun _ => (), fun _ _ => False⟩
+
+abbrev entL : (Bool → Prop) → (Bool → Prop) → Bool → Prop :=
+  entK par sg D1 (fun _ => False) (fun o (_ : Unit) => o = false) (fun _ => False)
+    (fun _ => true) (fun _ _ _ _ => True) (fun _ _ => False) (fun _ c => c = true)
+    (fun _ _ => False) (fun _ => 1) 0
+
+/-- One key's cut on a founding seat is entitled under `entK` with need one. -/
+theorem lone_cut_entitled : entL (fun _ => True) (fun _ => False) true := by
+  refine ⟨trivial, [true], List.pairwise_singleton _ _, Nat.le_refl 1, fun v hv => ?_⟩
+  have e : v = true := List.mem_singleton.1 hv
+  subst e
+  refine ⟨trivial, Or.inl rfl, fun h => h.elim (fun ⟨_, hx, _⟩ => hx) (fun ⟨_, hx, _⟩ => hx),
+    (), rfl, rfl, ?_⟩
+  rw [stands]
+  exact ⟨false, false, ⟨trivial, TransGen.single ⟨rfl, rfl⟩⟩, rfl, trivial,
+    ⟨trivial, TransGen.single ⟨rfl, rfl⟩⟩, Or.inr rfl, rfl,
+    fun ⟨_, hw, _⟩ => hw.1, fun ⟨_, hw, _⟩ => hw.1, fun ⟨_, _, hc, _⟩ => hc⟩
+
+/-- So `entK` with need one breaks `TwoVoices`: the founders' floor is not a property of the
+    kernel's entitlement for every table; it is the table's `need ≥ 2` on founding cuts. -/
+theorem breaks_twoVoices :
+    ¬ Harden.F5.TwoVoices sg entL (fun v c => voiceOf par (fun _ _ => False) c v) (fun c => c = true) :=
+  fun h2 =>
+    let ⟨l, hp, hn, hv⟩ := h2 (fun _ => True) (fun _ => False) true rfl lone_cut_entitled
+    match l, hp, hn, hv with
+    | [], _, hn, _ => by simp at hn
+    | [_], _, hn, _ => by simp at hn
+    | _ :: _ :: _, hp, _, _ => (List.pairwise_cons.1 hp).1 _ (List.mem_cons_self _ _) rfl
+
+end LoneFounder
+
 /-! ## (4) for the cut -/
 
 section CutBound
@@ -709,5 +828,10 @@ end Terms
 #print axioms Terms.decider_voids_named
 #print axioms Terms.decider_voids_concurrent
 #print axioms Terms.two_deciders_contested
+#print axioms Terms.entK_twoVoices
+#print axioms Terms.entK_need_one_not_twoVoices
+#print axioms Terms.entK_no_single_founder_removes
+#print axioms Terms.LoneFounder.lone_cut_entitled
+#print axioms Terms.LoneFounder.breaks_twoVoices
 
 end Kernel

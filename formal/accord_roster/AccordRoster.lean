@@ -23,7 +23,14 @@
                (the backstop's second trigger, without a backstop body: refused instead)
     standing — yes-votes a strict majority of the standing roster N
 
-  No `sorry`, no axioms beyond core; every theorem is closed by `simp`/`omega`.
+  Section 6 is the halt's fuse (CC 4.2.1.1) for every roster and every fuse: one holder's row
+  latches on receipt; a lone pause lapses at the fuse; a pause a strict majority of the standing
+  roster confirmed stays until a majority resumes; a majority ends any pause; keys short of a
+  strict majority, coerced or not, neither confirm nor resume. `formal/accord_halt/AccordHaltFuse.tla`
+  checks the same machine with its adversary at three holders and Fuse = 2.
+
+  No `sorry`, no axioms beyond core; sections 1 to 5 are closed by `simp`/`omega`, section 6 by
+  `omega`, `rw` and `decide_eq_true`/`decide_eq_false`.
 -/
 
 structure Cfg where
@@ -167,3 +174,164 @@ example : (∃ x : Cfg, x.N = 21 ∧ x.c = 10 ∧ seizes .standing x) = False :=
   apply propext; constructor
   · intro h; have := (standing_min_coercion 21 10).mp h; omega
   · intro h; exact h.elim
+
+/-! ## 6. The halt's fuse, for every roster (CC 4.2.1.1)
+
+  A halt is one row by one holder. The latch at a node is a function of the standing roster, the
+  halt row's signer, the confirmation and resumption statements the node holds that name the
+  halt, the instant the node first held the halt row (`t0`), the fuse, and now. A statement
+  counts by the roster's keys that signed one: a key off the roster counts for nothing, and a
+  key's second statement adds nothing. -/
+
+namespace Halt
+
+variable {K : Type} [DecidableEq K]
+
+/-- the strict majority of the standing roster -/
+def majority (holders : List K) : Nat := holders.length / 2 + 1
+
+/-- how many of the roster's keys are among the signers -/
+def count (sigs : List K) : List K → Nat
+  | [] => 0
+  | h :: t => (if h ∈ sigs then 1 else 0) + count sigs t
+
+def confirmed (holders confirms : List K) : Bool := decide (majority holders ≤ count confirms holders)
+def resumed (holders resumes : List K) : Bool := decide (majority holders ≤ count resumes holders)
+
+/-- THE LATCH. The halt row is a holder's; no majority has resumed it; and a majority has
+    confirmed it, or the fuse has not run since the node first held the row. -/
+def latched (holders : List K) (firer : K) (fuse t0 now : Nat) (confirms resumes : List K) : Bool :=
+  decide (firer ∈ holders) && !resumed holders resumes &&
+    (confirmed holders confirms || decide (now < t0 + fuse))
+
+theorem count_nil (holders : List K) : count [] holders = 0 := by
+  induction holders with
+  | nil => rfl
+  | cons h t ih =>
+    simp only [count]
+    rw [if_neg (List.not_mem_nil h), ih] <;> rfl
+
+/-- signers counted under `sigs` are counted under `sigs'`: the count does not fall -/
+theorem count_mono (sigs sigs' : List K) :
+    ∀ holders : List K, (∀ h ∈ holders, h ∈ sigs → h ∈ sigs') →
+      count sigs holders ≤ count sigs' holders
+  | [], _ => Nat.le_refl 0
+  | h :: t, hs => by
+    have ih := count_mono sigs sigs' t (fun x hx => hs x (List.mem_cons_of_mem h hx))
+    simp only [count]
+    by_cases h1 : h ∈ sigs
+    · have h2 : h ∈ sigs' := hs h (List.mem_cons_self h t) h1
+      rw [if_pos h1, if_pos h2]
+      omega
+    · rw [if_neg h1]
+      split <;> omega
+
+/-- ONE ROW STOPS. A holder's halt row latches at the instant the node first holds it, whatever
+    else is held, for every roster and every fuse longer than zero: no other holder, no server,
+    no vote. -/
+theorem fires_alone (holders : List K) (firer : K) (fuse t0 : Nat) (confirms : List K)
+    (hf : firer ∈ holders) (hfuse : 0 < fuse) :
+    latched holders firer fuse t0 t0 confirms [] = true := by
+  have h0 : decide (firer ∈ holders) = true := decide_eq_true hf
+  have h2 : resumed holders ([] : List K) = false :=
+    decide_eq_false (by rw [count_nil]; unfold majority; omega)
+  have h3 : decide (t0 < t0 + fuse) = true := decide_eq_true (by omega)
+  unfold latched
+  rw [h0, h2, h3] <;> simp
+
+/-- A LONE PAUSE LAPSES. A pause short of a majority's confirmation is not latched once the
+    fuse has run, for every roster and every fuse. -/
+theorem lone_lapses (holders : List K) (firer : K) (fuse t0 now : Nat) (confirms resumes : List K)
+    (hc : count confirms holders < majority holders) (ht : t0 + fuse ≤ now) :
+    latched holders firer fuse t0 now confirms resumes = false := by
+  have h1 : confirmed holders confirms = false := decide_eq_false (by omega)
+  have h2 : decide (now < t0 + fuse) = false := decide_eq_false (by omega)
+  unfold latched
+  rw [h1, h2] <;> simp
+
+/-- A CONFIRMED PAUSE STAYS. A holder's pause a majority confirmed is latched at every instant
+    until a majority resumes it. -/
+theorem confirmed_persists (holders : List K) (firer : K) (fuse t0 : Nat) (confirms resumes : List K)
+    (hf : firer ∈ holders) (hc : majority holders ≤ count confirms holders)
+    (hr : count resumes holders < majority holders) :
+    ∀ now, latched holders firer fuse t0 now confirms resumes = true := by
+  intro now
+  have h0 : decide (firer ∈ holders) = true := decide_eq_true hf
+  have h1 : confirmed holders confirms = true := decide_eq_true hc
+  have h2 : resumed holders resumes = false := decide_eq_false (by omega)
+  unfold latched
+  rw [h0, h1, h2] <;> rfl
+
+/-- A MAJORITY LIFTS. A majority's resumption ends any pause, confirmed or not, at every instant. -/
+theorem majority_lifts (holders : List K) (firer : K) (fuse t0 now : Nat) (confirms resumes : List K)
+    (hr : majority holders ≤ count resumes holders) :
+    latched holders firer fuse t0 now confirms resumes = false := by
+  have h2 : resumed holders resumes = true := decide_eq_true hr
+  unfold latched
+  rw [h2] <;> simp
+
+/-- A COERCED MINORITY NEITHER CONFIRMS NOR RESUMES. Where every roster key among the signers is
+    coerced, and the coerced are short of a strict majority of the roster, the signers are short
+    of it too. -/
+theorem coerced_minority_cannot_confirm (holders coerced confirms : List K)
+    (hall : ∀ h ∈ holders, h ∈ confirms → h ∈ coerced)
+    (hmin : count coerced holders < majority holders) : confirmed holders confirms = false :=
+  decide_eq_false (by have := count_mono confirms coerced holders hall; omega)
+
+theorem coerced_minority_cannot_resume (holders coerced resumes : List K)
+    (hall : ∀ h ∈ holders, h ∈ resumes → h ∈ coerced)
+    (hmin : count coerced holders < majority holders) : resumed holders resumes = false :=
+  decide_eq_false (by have := count_mono resumes coerced holders hall; omega)
+
+/-- So a pause a coerced minority confirms lapses at the fuse, and a confirmed pause a coerced
+    minority tries to lift stays. -/
+theorem coerced_confirmation_lapses (holders coerced : List K) (firer : K) (fuse t0 now : Nat)
+    (confirms resumes : List K) (hall : ∀ h ∈ holders, h ∈ confirms → h ∈ coerced)
+    (hmin : count coerced holders < majority holders) (ht : t0 + fuse ≤ now) :
+    latched holders firer fuse t0 now confirms resumes = false :=
+  lone_lapses holders firer fuse t0 now confirms resumes
+    (by have := count_mono confirms coerced holders hall; omega) ht
+
+theorem coerced_minority_cannot_lift (holders coerced : List K) (firer : K) (fuse t0 : Nat)
+    (confirms resumes : List K) (hf : firer ∈ holders)
+    (hc : majority holders ≤ count confirms holders)
+    (hall : ∀ h ∈ holders, h ∈ resumes → h ∈ coerced)
+    (hmin : count coerced holders < majority holders) :
+    ∀ now, latched holders firer fuse t0 now confirms resumes = true :=
+  confirmed_persists holders firer fuse t0 confirms resumes hf hc
+    (by have := count_mono resumes coerced holders hall; omega)
+
+/-- a minority of section 1's counting model is short of the strict majority -/
+theorem minority_short_of_majority (N c : Nat) (h : 2 * c ≤ N) : c < N / 2 + 1 := by omega
+
+end Halt
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms live_one_coerced_seizes
+#print axioms live_seizure_independent_of_size
+#print axioms present_quarter_seizes
+#print axioms present_needs_only_quarter
+#print axioms standing_seize_iff
+#print axioms standing_censorship_irrelevant
+#print axioms standing_min_coercion
+#print axioms standing_strongest
+#print axioms standing_heal_iff
+#print axioms live_heal_iff
+#print axioms standing_frozen_after_decimation
+#print axioms standing_survivors_keep_fire
+#print axioms first_strike_no_coercion
+#print axioms minority_capture_resisted
+#print axioms majority_capture_unstoppable
+#print axioms recovery_keys_help_heal
+#print axioms recovery_keys_never_help_seizure
+#print axioms Halt.count_nil
+#print axioms Halt.count_mono
+#print axioms Halt.fires_alone
+#print axioms Halt.lone_lapses
+#print axioms Halt.confirmed_persists
+#print axioms Halt.majority_lifts
+#print axioms Halt.coerced_minority_cannot_confirm
+#print axioms Halt.coerced_minority_cannot_resume
+#print axioms Halt.coerced_confirmation_lapses
+#print axioms Halt.coerced_minority_cannot_lift
+#print axioms Halt.minority_short_of_majority

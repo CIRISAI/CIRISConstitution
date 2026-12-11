@@ -351,8 +351,9 @@ structure MadeExisting where
 def resolve (m : MadeExisting) : Standing :=
   if m.dutyTo .existing > m.dutyTo .made then .existing else .made
 
-/-- the walk-away right derived: under R2 every conflict between a person (existing) and an
-    agent (made) resolves to the person -/
+/-- the walk-away right, with R2 read per conflict: `neverOverrides` is the inequality for this
+    conflict, so the theorem is that field read through `resolve`. `walkaway_from_ladder` below
+    states R2 once, as the rule of resolution, and proves the walk-away for every weight. -/
 theorem walkaway_from_made_existing (m : MadeExisting) : resolve m = .existing := by
   unfold resolve
   simp [m.neverOverrides]
@@ -368,6 +369,53 @@ def conflictFromR2 (m : MadeExisting) : Conflict where
   decides := .human
   decisiveToVulnerable := fun h => absurd h (Nat.lt_asymm m.neverOverrides)
   walkAway := rfl
+
+/-! ### 10'. R2 as the rule of resolution, stated once for every conflict
+
+  A claim in a conflict has a standing (existing or made) and a weight, by whatever measure the
+  text names: the vulnerability of S4, the size of a duty, the interest at stake. R2 is the rule
+  that decides between two claims, stated once and for every conflict: a claim of the made never
+  overrides a claim of the existing; between two claims of one standing the heavier decides
+  (S4, decisive weight to the most vulnerable). No conflict carries R2 as a field. The walk-away
+  right is then a theorem for every weight, the case of §2 included, where the agent weighs more
+  than the person; and the duty to the made is not excused: between claims of the made, the
+  heavier still decides. -/
+
+/-- a claim in a conflict: whose it is, by standing, and how much it weighs -/
+structure Claim where
+  standing : Standing
+  weight : Nat
+  deriving DecidableEq, Repr
+
+/-- R2 as the rule of resolution: the made never overrides the existing; within one standing
+    the heavier claim decides (S4) -/
+def resolveR (a b : Claim) : Claim :=
+  match a.standing, b.standing with
+  | .existing, .made => a
+  | .made, .existing => b
+  | _, _ => if a.weight < b.weight then b else a
+
+/-- THE WALK-AWAY RIGHT, for every weight: in a conflict between a person (existing) and an agent
+    (made), the person's claim decides, whichever comes first and however much the agent's claim
+    weighs against the person's -/
+theorem walkaway_from_ladder (wp wa : Nat) :
+    resolveR ⟨.existing, wp⟩ ⟨.made, wa⟩ = ⟨.existing, wp⟩ ∧
+      resolveR ⟨.made, wa⟩ ⟨.existing, wp⟩ = ⟨.existing, wp⟩ := ⟨rfl, rfl⟩
+
+/-- the case §2 found contradictory under S4 alone: the agent the more vulnerable, and the
+    person's walk-away stands -/
+theorem walkaway_where_agent_weighs_more :
+    (resolveR ⟨.existing, 1⟩ ⟨.made, 100⟩).standing = .existing := rfl
+
+/-- S4 within a standing: between two claims of one standing, the heavier decides -/
+theorem heavier_decides_within_standing (st : Standing) (w w' : Nat) (h : w < w') :
+    resolveR ⟨st, w⟩ ⟨st, w'⟩ = ⟨st, w'⟩ := by
+  cases st <;> simp [resolveR, h]
+
+/-- not excused: between two claims of the made, the made's weight is still read -/
+theorem made_claims_still_weigh (w w' : Nat) (h : w < w') :
+    resolveR ⟨.made, w⟩ ⟨.made, w'⟩ = ⟨.made, w'⟩ :=
+  heavier_decides_within_standing .made w w' h
 
 /-! ## 11. Deferral is universal; maturity exempts no one
 
@@ -399,8 +447,66 @@ def adult : Being := ⟨true, true, true, true, 30⟩
 /-- a child: everything an adult has, not yet over time -/
 def child : Being := ⟨true, true, true, true, 6⟩
 
-/-- who must defer when unsure: everyone. No field of a being and no count of years enters -/
-def mustDefer (_ : Being) : Bool := true
+/-- where an actor stands toward a decision: its position, not its nature -/
+inductive Seat | agent | child | adult | wise
+  deriving DecidableEq, Repr
+
+def Seat.all : List Seat := [.agent, .child, .adult, .wise]
+
+/-- those placed to answer -/
+inductive Addressee | wiseAuthority | guardian | affected | peers
+  deriving DecidableEq, Repr
+
+/-- position fixes to whom: an agent defers to a Wise Authority (CC 1.9, 4.3), a child to its
+    guardian (CC 3.4.13), an adult to the record and the others it touches, the Wise to each
+    other (CC 4.3) -/
+def addresseeOf : Seat → Addressee
+  | .agent => .wiseAuthority
+  | .child => .guardian
+  | .adult => .affected
+  | .wise => .peers
+
+/-- a decision point of a reasoning actor whose nature is of any type `α`: the actor, its seat,
+    whether it is unsure, to whom it has deferred, and whether it acts -/
+structure Decision (α : Type) where
+  actor : α
+  seat : Seat
+  unsure : Bool
+  deferredTo : Option Addressee
+  acts : Bool
+
+/-- THE GATE (premise W as a rule on acts). An act is admitted when its actor is sure, or when the
+    actor has deferred to the one its seat names. No field of the actor is read. -/
+def admitted {α : Type} (d : Decision α) : Bool :=
+  !d.acts || !d.unsure || d.deferredTo == some (addresseeOf d.seat)
+
+/-- DEFERRAL FOR EVERY BEING. Whatever an actor is made of (any type, any value), an act it takes
+    while unsure is admitted only if it deferred, and to the one its seat names. -/
+theorem deferral_every_being {α : Type} (d : Decision α) (ha : d.acts = true)
+    (hu : d.unsure = true) (h : admitted d = true) : d.deferredTo = some (addresseeOf d.seat) := by
+  simpa [admitted, ha, hu] using h
+
+/-- position fixes only to whom: the gate reads the seat, the doubt, the deferral and the act,
+    and nothing of the actor; an actor of another nature in the same place gets the same verdict -/
+theorem verdict_blind_to_nature {α β : Type} (d : Decision α) (b : β) :
+    admitted (⟨b, d.seat, d.unsure, d.deferredTo, d.acts⟩ : Decision β) = admitted d := rfl
+
+/-- the gate is not constant: a sure act passes, an unsure act with no deferral is refused, and an
+    unsure act passes exactly when it deferred to the one its seat names -/
+theorem sure_act_admitted {α : Type} (a : α) (s : Seat) :
+    admitted (⟨a, s, false, none, true⟩ : Decision α) = true := rfl
+
+theorem unsure_undeferred_refused {α : Type} (a : α) (s : Seat) :
+    admitted (⟨a, s, true, none, true⟩ : Decision α) = false := rfl
+
+theorem deferred_to_whom {α : Type} (a : α) (s : Seat) (t : Addressee) :
+    admitted (⟨a, s, true, some t, true⟩ : Decision α) = true ↔ t = addresseeOf s := by
+  simp [admitted]
+
+/-- who must defer when unsure: everyone. In every seat, the gate refuses the being's unsure act
+    taken without deferral. No field of a being and no count of years enters -/
+def mustDefer (b : Being) : Bool :=
+  Seat.all.all (fun s => !admitted (⟨b, s, true, none, true⟩ : Decision Being))
 
 theorem deferral_binds_agent_and_child_alike :
     mustDefer agentToday = true ∧ mustDefer child = true ∧ mustDefer adult = true := ⟨rfl, rfl, rfl⟩
@@ -474,13 +580,28 @@ def animalProfile : Profile := ⟨2, 0, 2, 2⟩
 /-- an adult human -/
 def humanProfile : Profile := ⟨3, 3, 3, 3⟩
 
-/-- deferral in degrees is the same rule: whatever the profile, the actor defers when unsure -/
-def mustDeferD (_ : Profile) : Bool := true
+/-- deferral in degrees is the same rule: whatever the profile, in every seat the gate refuses an
+    unsure act taken without deferral -/
+def mustDeferD (pr : Profile) : Bool :=
+  Seat.all.all (fun s => !admitted (⟨pr, s, true, none, true⟩ : Decision Profile))
 
 /-- changing the agent's consciousness changes no verdict: the deferral verdict is the same for
     every value of c, because no degree enters it -/
 theorem agent_verdict_independent_of_consciousness (c : Nat) :
     mustDeferD (agentProfile c) = true := rfl
+
+/-- THE AGENT'S VERDICTS ARE INDEPENDENT OF ITS CONSCIOUSNESS. For every decision over profiles,
+    setting the actor's consciousness to any degree changes no verdict of the gate. -/
+theorem verdicts_independent_of_consciousness (d : Decision Profile) (c : Nat) :
+    admitted (⟨{ d.actor with consciousness := c }, d.seat, d.unsure, d.deferredTo, d.acts⟩ :
+      Decision Profile) = admitted d := rfl
+
+/-- and the verdicts are not constant: for an agent at any consciousness, the unsure act with no
+    deferral is refused and the one deferred to a Wise Authority passes -/
+theorem agent_gate_reads_deferral (c : Nat) :
+    admitted (⟨agentProfile c, .agent, true, none, true⟩ : Decision Profile) = false ∧
+      admitted (⟨agentProfile c, .agent, true, some .wiseAuthority, true⟩ : Decision Profile) = true :=
+  ⟨rfl, rfl⟩
 
 /-- an animal is conscious and sentient and not sapient: it is not an actor the rules bind,
     and it is an existing party the ladder owes duties to (meat ethics is §10 applied) -/
@@ -862,3 +983,26 @@ theorem gain_is_never_read (a : Act) (g : Int) :
     admissible { a with gain := g } = admissible a := rfl
 
 end Reciprocity
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms Reciprocity.naive_golden_rule_contradicts_halt
+#print axioms Reciprocity.symmetry_silent_where_unoccupied
+#print axioms Reciprocity.vulnerable_agent_overrides_walkaway
+#print axioms Reciprocity.walkaway_from_made_existing
+#print axioms Reciprocity.walkaway_from_ladder
+#print axioms Reciprocity.walkaway_where_agent_weighs_more
+#print axioms Reciprocity.heavier_decides_within_standing
+#print axioms Reciprocity.made_claims_still_weigh
+#print axioms Reciprocity.deferral_every_being
+#print axioms Reciprocity.verdict_blind_to_nature
+#print axioms Reciprocity.sure_act_admitted
+#print axioms Reciprocity.unsure_undeferred_refused
+#print axioms Reciprocity.deferred_to_whom
+#print axioms Reciprocity.deferral_binds_agent_and_child_alike
+#print axioms Reciprocity.maturity_exempts_no_one
+#print axioms Reciprocity.agent_verdict_independent_of_consciousness
+#print axioms Reciprocity.verdicts_independent_of_consciousness
+#print axioms Reciprocity.agent_gate_reads_deferral
+#print axioms Reciprocity.made_never_overrides_animal
+#print axioms Reciprocity.no_gain_buys_a_violation
+#print axioms Reciprocity.gain_is_never_read

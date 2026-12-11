@@ -323,3 +323,18 @@ theorem no_consent_no_route :
       ∧ (run .ownerHanded world unanswered).holds = [(2, 1)]
       ∧ (run .relayGated world unanswered).addr = []
       ∧ (run .ownerHanded world unanswered).addr = [] := by decide
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms inv_run
+#print axioms route_only_from_its_owner
+#print axioms anonymous_route_never_held
+#print axioms direct_only_mutual_and_announced
+#print axioms anonymous_address_never_held
+#print axioms owner_handed_relay_holds_no_pair
+#print axioms relay_gated_holds_the_pair
+#print axioms relay_gated_learns_the_pseudonym_graph
+#print axioms owner_handed_two_announced
+#print axioms owner_handed_one_anonymous
+#print axioms both_complete_two_announced
+#print axioms both_complete_one_anonymous
+#print axioms no_consent_no_route
