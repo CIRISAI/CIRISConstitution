@@ -103,3 +103,14 @@ theorem dealt_mono_seats (S O c : Nat) : dealtMax S O c ≤ dealtMax (S + 1) O c
   omega
 
 end OnionLayers
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms OnionLayers.hostile_share_bound
+#print axioms OnionLayers.size_le
+#print axioms OnionLayers.no_seat_no_layer
+#print axioms OnionLayers.floor_needs_a_seat
+#print axioms OnionLayers.floor_needs_three_seats
+#print axioms OnionLayers.dealt_le
+#print axioms OnionLayers.dealt_le_all
+#print axioms OnionLayers.dealt_mono_c
+#print axioms OnionLayers.dealt_mono_seats

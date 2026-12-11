@@ -46,6 +46,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}   # the ticket-state gates query issue state; unauthenticated gh only NOTEs
         run: python3 tools/check_claims.py
+      - name: Claims ledger (every formal claim has a row; PROVED rows cite theorems that print their axioms)
+        run: python3 tools/claims_audit.py --self-test && python3 tools/claims_audit.py
       - name: Relative links resolve (no dangling paths)
         run: python3 tools/check_links.py
       - name: Every vendored model is the bytes its manifest records (formal/vendor/VENDOR.tsv)

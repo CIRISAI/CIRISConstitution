@@ -190,7 +190,7 @@ places it and the one who carries it, so it takes two consents. That pair is the
 and not a second object, and it stands the same whichever of the two signed first. Nobody is bound by the rows
 of others, any bound voice ends it alone, and no third key ends it without a cut. **proved**
 (`Consent.lean`): `silent_voice_not_bound`, `unbound_rows_change_nothing`, `only_bound_voices_end`,
-`one_voice_one_row`, `two_voices_two_rows`, `seat_is_two_consents`, `holder_first_stands`. Where a body places the duty,
+`one_voice_one_row`, `two_voices_two_rows`, `seat_is_two_consents`, `holder_first_stands`, `bound_voice_ends`, `bound_voice_ends_alone`. Where a body places the duty,
 the body is one party and its consent is a count of its members' signatures on the row. **proved**:
 `count_needs_holder`, `one_voice_is_not_a_count`, `count_of_one_is_one_row`. A signature is part of the row, so
 a count once met is final: no member's later row lowers it, and only the holder's own withdrawal or a cut ends
@@ -248,8 +248,13 @@ nothing. That holds only with one rule added: a row carries its audience to the 
 concluded, sits in the same room and its signer is already in the named row's audience. Without it a joiner can
 never keep its own admission. With it, a reply carries the message it answers to a later joiner. A row leaves
 its room only by its own signer's act: a row that names it from another room carries it only when the same key
-signed both (CC 5.2). No member carries another member's signed row out. **proved** (`Carry.lean`):
-`nothing_leaves`, `others_elsewhere_change_nothing`, `author_carries`, `same_room_unchanged`. The cost: a cut
+signed both (CC 5.2). **proved** (`Carry.lean`): `leaves_only_by_some_author`, for every audience: a row
+reaches a key outside its room only where some author carried a row of that room out by naming it, from another
+room, in a row of their own; `nothing_leaves`, where no author carries, no row leaves its room;
+`others_elsewhere_change_nothing`, `author_carries`, `same_room_unchanged`. Under this rule a member who carries
+their own reply out carries the row it answers with it (`reply_carries_other`, three rows), so CC 5.2's sentence
+that no member carries another member's signed row out of a room states more than the rule gives; the proposed
+text is E1 of `formal/PROPOSED_RC24_FIDELITY.md`. The cost: a cut
 that names a row of another room waits until that row's signer carries it. What must not travel is proof of
 who said it or of who is in the room, which is section 7b. **measured** (`formal/derivation/placement_text.tsv`): one placement cell
 is empty, `stream:head`'s. Of 193 families, 143 take the one default, the scope each row carries with the audience CC 5.2 gives
@@ -274,9 +279,10 @@ of the text, twenty checks of what each exists to prevent. Recount breaks none. 
 not evict alone holds against an owner who signs anything inside the window; an owner who signs nothing
 looks lost. A landing that voids concurrent
 answers breaks seven, a thief evicting alone among them. An answer that contests any landing breaks two.
-**proved**: `Recount.dishonest_never_stands`, `stands_is_table_over_all_not_late`, and `quorum_closed_final` (a
-landing with a strict majority behind it is final where no key of that majority answers both ways; under rule 6
-of section 6 such a key has no say there), and
+**proved**: `Recount.dishonest_never_stands`, `stands_is_table_over_all_not_late`, and `quorum_closed_final'` (a
+landing with a strict majority behind it is final where no key of that majority answers both ways) and
+`quorum_closed_final_say` (under rule 6 of section 6 such a key has no say there, `say_drops_forker`, and the
+landing is final with no condition on who answers both ways), and
 for the two rejected rules `ruleI_concluder_decides`, `ruleII_never_final`. What recount costs: a lone landing is never final against a key that can still sign, and the
 window's length is the concluder's own word.
 
@@ -345,7 +351,7 @@ The four are labels over two mechanisms. Removing the shapes in order, three ord
 consent and the door. Content is carried by consent, since its audience is the holders of a roster and its
 life is the **state** answer. A claim is carried by consent, since what it means to a reader is the reader's
 own one-voice consent, walked from the reader's key. Nothing else reads now, so the door stays. Nothing else
-makes an offer stand, so consent stays. **proved** (`TwoMechanisms.lean`): a claim is the reader's one-voice consents walked, in full; content's
+makes an offer stand, so consent stays. **proved** (`TwoMechanisms.lean`): a claim is the reader's one-voice consents walked, in full; a content holder is in the own audience of a row of its room or some author carried a row of that room out (`content_holders_with_carriage`); content's
 audience is read off roster heads and naming rows, for the three audiences of section 7. That the door reads
 now, and that consent is no window's outcome, are proved on stated models. The sorting of the families into
 shapes is **measured**.
@@ -376,7 +382,7 @@ own parameters are; most door rows still rest on parameters the tables do not st
    they name. A removal is a cut on a key and a deciding row is a cut on a contest. **run**: 4,898 sets in
    440,291 orders. A cut by a voice seated at a later head acts forward and never changes what counted at an
    earlier head; takedown, moderation and the halt act forward too (**proved**: `later_head_changes_nothing`,
-   `Rows.later_seat_is_forward`).
+   `halt_forward`, `takedown_moderation_halt_forward`; instance `Rows.later_seat_is_forward`).
 5. **Equal standing.** Two cuts by keys of equal standing that undo each other stay contested. What settles it
    is a voice the other cannot remove. **run**. So no slot that matters may be held on one signature: that is a
    requirement on the tables, and nothing yet checks them for it. **open**.
@@ -545,7 +551,10 @@ Eight attacks did gain something before these rules were added. Each rule is par
 Each is **proved** over the definitions of the earlier proof files (`formal/causal_order/Harden.lean`,
 `Harden2.lean`, `Harden3.lean`, `Duty.lean` for a community's duty seats, and `Reader.lean` for a reader's own
 line as the kernel runs it), within the
-limits that folder's README lists.
+limits that folder's README lists. The founders' rule is proved over the kernel's entitlement `Terms.entK` where
+every cut on a founding seat asks two voices, the protocol's floor (`Terms.entK_twoVoices`,
+`Terms.entK_no_single_founder_removes`); at a need of one voice a lone founder's cut is entitled
+(`Terms.LoneFounder.breaks_twoVoices`).
 
 - a row of a key whose seat was ended counts in a window only if the ending row has it in its past;
 - a landing that does not stand says nothing against one that does;

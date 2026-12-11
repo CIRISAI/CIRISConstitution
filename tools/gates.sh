@@ -22,6 +22,8 @@ run python3 build_pdf.py --write-toc-volumes
 run python3 tools/build_family_model.py
 run python3 tools/build_ietf_draft.py --check
 run python3 tools/check_claims.py
+run python3 tools/claims_audit.py --self-test
+run python3 tools/claims_audit.py
 cp "$S/gate.out" "$S/check_claims.out"
 run python3 tools/check_links.py
 run python3 tools/check_stale_refs.py

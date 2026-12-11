@@ -657,3 +657,17 @@ jobs:
         run: |
           lean CensusBallotCount.lean
           ! grep -nE '(:=|by)[[:space:]]*sorry' CensusBallotCount.lean
+
+  lean-axioms:
+    name: Lean — the headline theorems rest on core axioms only (formal/lean_axioms.sh)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4.14.0 (elan)
+        run: |
+          curl -sSfL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain leanprover/lean4:v4.14.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Every listed file compiles, no sorry, every axiom report core only; both planted breaks caught
+        run: bash formal/lean_axioms.sh

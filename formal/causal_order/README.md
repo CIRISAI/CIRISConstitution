@@ -128,6 +128,23 @@ and the roster's tips), `Recount.lean` (the window's rule as taken) and `Harden.
 | `Causal.counts_function`, `only_removals_stop_counting` | a row of a removed signer counts when it lies in the past of the removal; that is a function of the offered set, and only a removal of its signer can stop a row counting |
 | `Causal.sign_after_removal_never_counts`, `Removal.acknowledged_counts`, `Removal.honest_but_unnamed` | a row first held after the removal is kept never counts; a row the removal's past had named counts, and one it had not named does not |
 
+**Arrival, membership and carriage, proved on 2026-12-08.** `Causal.lean`, section Arrival: a node's held rows are the
+fold of `hold` over the arrival list, one step appending one row (`foldK_hold`); every fold whose step commutes is
+the same in any arrival order (`foldK_perm`, and `foldK_perm_iff` for the converse), and so is every reading of the
+held rows (`held_perm`, `reading_perm`, `keyed_reading_perm`, `kept_arrival`, `concl_arrival`). A reading that turns on
+the node's own key differs between two nodes holding the same rows (`Trust.own_key_reading_differs`).
+`RosterHead.lean`: a version's standing asks each listed key's own acceptance or cosignature (CC 3.1.3.2), so a member
+is seated only by its own act (`member_by_own_act`, `member_traces_to_own_act`, `unsigned_founder_not_member`).
+`Carry.lean`: for every audience, a row reaches a key outside its room only where some author carried a row of that
+room out (`leaves_only_by_some_author`), and under CC 5.2's rule a reply carried out takes the row it answers with it
+(`Reply.reply_carries_other`, three rows). `TwoMechanisms.lean`: the content holders with carriage
+(`content_holders_with_carriage`). `Consent.lean`: a bound voice's withdrawals of its own consents end the relation
+(`bound_voice_ends`, `bound_voice_ends_alone`, `every_bound_voice_ends`). `Recount.lean`: the hypothesis on the
+majority's keys only (`quorum_closed_final'`) and rule 6 as one say per key (`sayOf`, `say_drops_forker`,
+`forker_never_counts`, `quorum_closed_say`, `quorum_closed_final_say`). `Terms.lean`: the founders' rule over the
+kernel's entitlement `entK` where every cut on a founding seat asks two voices (`entK_twoVoices`,
+`entK_no_single_founder_removes`), and a lone founder's cut entitled at need one (`LoneFounder.breaks_twoVoices`).
+
 **What it assumes.** The naming relation is well-founded: a digest cannot name a row that names it back.
 An edge is withdrawn only by its own signer.
 

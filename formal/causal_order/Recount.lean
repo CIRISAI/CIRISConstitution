@@ -583,6 +583,138 @@ theorem quorum_closed_final (landed : Out)
 
 end Doors
 
+/-! ## Part 6a. The majority's own keys, and rule 6's one say
+
+  `quorum_closed_final` asks that no key of `l` answers both ways. The keys that matter are
+  only those of the assenting majority: `quorum_closed_final'` names that majority and asks
+  the hypothesis of its keys alone. Rule 6 of KERNEL.md section 6 (one say) gives a key that
+  answered both ways no say: `say_drops_forker`. A table that reads objections through that
+  rule makes the landing final with no hypothesis on who answers both ways
+  (`quorum_closed_say`, `quorum_closed_final_say`). -/
+
+section Say
+
+variable {Row K : Type}
+variable (signer : Row → K) (yes no : Row → Prop)
+
+/-- Key `k` answered both ways among the answers `X`: an assent and an objection, both its. -/
+def forks (X : Row → Prop) (k : K) : Prop :=
+  ∃ x y, X x ∧ X y ∧ signer x = k ∧ signer y = k ∧ yes x ∧ no y
+
+/-- RULE 6, ONE SAY, on the answers `X`: an answer keeps its say when its signer did not
+    answer both ways among `X`. -/
+def sayOf (X : Row → Prop) (x : Row) : Prop := X x ∧ ¬ forks signer yes no X (signer x)
+
+/-- A key that answers both ways has no say: no answer it signed is kept by the say rule. -/
+theorem say_drops_forker (X : Row → Prop) (k : K) (hf : forks signer yes no X k) (x : Row)
+    (hx : signer x = k) : ¬ sayOf signer yes no X x :=
+  fun h => h.2 (by rw [hx]; exact hf)
+
+/-- So a key that answers both ways is in no count read through the say rule. -/
+theorem forker_never_counts (l : List K) (says : Row → Prop) (X : Row → Prop) (k : K)
+    (hf : forks signer yes no X k) (a : List K)
+    (has : ∀ k', k' ∈ a → k' ∈ l ∧ ∃ x, sayOf signer yes no X x ∧ signer x = k' ∧ says x) :
+    k ∉ a :=
+  fun hk =>
+    let ⟨_, x, hx, ex, _⟩ := has k hk
+    say_drops_forker signer yes no X k hf x ex hx
+
+end Say
+
+section DoorsSay
+
+variable {Row K Out : Type} [DecidableEq K]
+variable (parent : Row → Row → Prop) (signer : Row → K)
+variable (answers : Row → Row → Prop)
+variable (outcome : (Row → Prop) → Out) (states : Row → Out)
+variable (l : List K) (yes no : Row → Prop)
+
+/-- (5c), the majority named. A strict majority `a` of `l` has assented in the landing's past
+    and the landing states "landed". If it does not stand, some key OF `a` has both an assent
+    and an objection among the counted answers. -/
+theorem quorum_closed_needs_majority_key (landed : Out)
+    (hT : ∀ X, ¬ majority signer l no X → outcome X = landed)
+    (A : Row → Prop) (p lam : Row) (hl : A lam) (hs : states lam = landed)
+    (a : List K) (ha : a.Nodup)
+    (has : ∀ k, k ∈ a → k ∈ l ∧ ∃ x, pastAns parent answers A p lam x ∧ signer x = k ∧ yes x)
+    (hqa : l.length < 2 * a.length)
+    (hn : ¬ stands parent answers outcome states A p lam) :
+    ∃ k, k ∈ a ∧ forks signer yes no (recounted parent answers A p lam) k := by
+  have hmaj : majority signer l no (recounted parent answers A p lam) :=
+    Classical.byContradiction fun hno =>
+      hn ⟨⟨hl, (hT _ (fun h => hno (majority_mono signer l no _ _ (fun _ h => Or.inl h) h))).trans
+            hs.symm⟩,
+          (hT _ hno).trans hs.symm⟩
+  have ⟨b, hb, hbs, hqb⟩ := hmaj
+  have ⟨k, hka, hkb⟩ := quorum_intersection a b l ha hb
+    (fun k hk => (has k hk).1) (fun k hk => (hbs k hk).1) hqa hqb
+  have ⟨_, x, hx, ex, sx⟩ := has k hka
+  have ⟨_, y, hy, ey, sy⟩ := hbs k hkb
+  exact ⟨k, hka, x, y, Or.inl hx, hy, ex, ey, sx, sy⟩
+
+/-- (5c) under rule 6. The table reads objections through the say rule: it lands unless a
+    strict majority of `l` objects with its say. With a strict majority of assents in its past,
+    a "landed" landing stands, whatever else is counted: a key of the assenting majority that
+    also objects has no say, so the objectors with a say are outside that majority. -/
+theorem quorum_closed_say (landed : Out)
+    (hT : ∀ X, ¬ majority signer l no (sayOf signer yes no X) → outcome X = landed)
+    (A : Row → Prop) (p lam : Row) (hl : A lam) (hs : states lam = landed)
+    (hq : majority signer l yes (pastAns parent answers A p lam)) :
+    stands parent answers outcome states A p lam := by
+  have key : ∀ X : Row → Prop, (∀ x, pastAns parent answers A p lam x → X x) →
+      ¬ majority signer l no (sayOf signer yes no X) := by
+    intro X hX ⟨b, hb, hbs, hqb⟩
+    have ⟨a, ha, has, hqa⟩ := hq
+    have ⟨k, hka, hkb⟩ := quorum_intersection a b l ha hb
+      (fun k hk => (has k hk).1) (fun k hk => (hbs k hk).1) hqa hqb
+    have ⟨_, x, hx, ex, sx⟩ := has k hka
+    have ⟨_, y, hy, ey, sy⟩ := hbs k hkb
+    exact hy.2 ⟨x, y, hX x hx, hy.1, ex.trans ey.symm, rfl, sx, sy⟩
+  exact ⟨⟨hl, (hT _ (key _ (fun _ h => h))).trans hs.symm⟩,
+    (hT _ (key _ (fun _ h => Or.inl h))).trans hs.symm⟩
+
+variable (wf : WellFounded parent) (wellFormed : Row → Prop)
+variable (C : (Row → Prop) → Row → Prop)
+variable (hfin : ∀ S x r, kept parent wf wellFormed S r → ¬ S x →
+    (C S r ↔ C (fun q => S q ∨ q = x) r))
+include hfin
+
+/-- (5c), for ever, the majority named: with a strict majority `a` of assents in its past, a
+    "landed" landing stands at every later set in which no key OF `a` answers both ways. Keys
+    outside the majority may answer as they like. -/
+theorem quorum_closed_final' (landed : Out)
+    (hT : ∀ X, ¬ majority signer l no X → outcome X = landed)
+    (S : Row → Prop) (p lam : Row) (hk : kept parent wf wellFormed S lam) (hl : C S lam)
+    (hs : states lam = landed)
+    (a : List K) (ha : a.Nodup)
+    (has : ∀ k, k ∈ a → k ∈ l ∧ ∃ x, pastAns parent answers (C S) p lam x ∧ signer x = k ∧ yes x)
+    (hqa : l.length < 2 * a.length)
+    (T : Row → Prop) (hg : Grows S T)
+    (hone : ∀ k, k ∈ a → ¬ forks signer yes no (recounted parent answers (C T) p lam) k) :
+    stands parent answers outcome states (C T) p lam :=
+  Classical.byContradiction fun hn =>
+    let ⟨k, hka, hf⟩ :=
+      quorum_closed_needs_majority_key parent signer answers outcome states l yes no landed hT
+        (C T) p lam ((concl_grows parent wf wellFormed C hfin S T lam hg hk).1 hl) hs a ha
+        (by rw [past_grows parent answers wf wellFormed C hfin S T p lam hg hk]; exact has)
+        hqa hn
+    hone k hka hf
+
+/-- (5c) under rule 6, for ever: with a strict majority of assents in its past, a "landed"
+    landing stands at every later set, with no hypothesis on who answers both ways. -/
+theorem quorum_closed_final_say (landed : Out)
+    (hT : ∀ X, ¬ majority signer l no (sayOf signer yes no X) → outcome X = landed)
+    (S : Row → Prop) (p lam : Row) (hk : kept parent wf wellFormed S lam) (hl : C S lam)
+    (hs : states lam = landed)
+    (hq : majority signer l yes (pastAns parent answers (C S) p lam))
+    (T : Row → Prop) (hg : Grows S T) :
+    stands parent answers outcome states (C T) p lam :=
+  quorum_closed_say parent signer answers outcome states l yes no landed hT (C T) p lam
+    ((concl_grows parent wf wellFormed C hfin S T lam hg hk).1 hl) hs
+    (by rw [past_grows parent answers wf wellFormed C hfin S T p lam hg hk]; exact hq)
+
+end DoorsSay
+
 /-! ## Part 7. Three instances on six rows
 
   `p` opens the window. `rc` is the concluder's receipt of `p`. `a1` and `a2` are answers
@@ -780,6 +912,12 @@ end RecountRows
 #print axioms quorum_closed_needs_two_voices
 #print axioms count_door_final
 #print axioms quorum_closed_final
+#print axioms say_drops_forker
+#print axioms forker_never_counts
+#print axioms quorum_closed_needs_majority_key
+#print axioms quorum_closed_say
+#print axioms quorum_closed_final'
+#print axioms quorum_closed_final_say
 #print axioms RecountRows.thief_honest
 #print axioms RecountRows.thief_does_not_stand
 #print axioms RecountRows.thief_stands_until_unnamed_objection
