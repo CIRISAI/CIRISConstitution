@@ -1,9 +1,22 @@
 # Proposed rc24 text edits: every formal claim says what Lean proves
 
 The Covenant's text is the research lead's. This file proposes edits to it, each as the old text, the new text and
-the theorem that backs the new text. Nothing here is applied. The claims ledger (`formal/CLAIMS.tsv`) carries an
+the theorem that backs the new text. The claims ledger (`formal/CLAIMS.tsv`) carries an
 `allow` entry for each row that waits on one of these edits, and the gate (`tools/claims_audit.py`) fails on a stale
 entry, so the ledger and this file move together: when an edit lands, its row turns PROVED and its entry goes.
+
+**Status.** E2 to E8 are applied to the text. Two items remain, each waiting on a ruling of the lead:
+
+- E1 (content leaving a room, #267): neither option is applied, and CF12 keeps its allow entry.
+- The Part 9 / Part 12 disagreement under E8 (`Settled.Rows2.say_order_split`): README.md:61 states both readings and
+  rules between neither.
+
+As applied: E4 makes CF02 a RUN row on `formal/mesh_life` (the sentence claims bounded runs, not decidability; CR02
+stays ABSENT). E5 counts 1,861 theorems in `formal/` and 863 in `formal/causal_order` (the `theorem` declarations of
+every .lean file, build directories excluded), and `tools/check_formal_counts.py` carries both figures, so CF25 is a
+RUN row on that tool. E7 is written to the Parts' rules: no file path, sentences of at most 40 words, the new proofs
+named by theorem (`pass_stops`, `pass_mono`, `fold_least_fixpoint`, `count_unmet_in_fold`); the count rule is
+unchanged. E8 names the Parts it cites as `Settled.lean`'s, since the Covenant's own Parts stop at 8.
 
 Edits inside `formal/` (KERNEL.md, the model READMEs, formal/README.md, vendor/README.md) are made on this branch
 already, since those files describe the Lean; they are listed at the end.
