@@ -139,7 +139,7 @@ Consent is incomplete if only the producer of data has authority over it. `attes
 
 ### 2.3.1 `subject_kind-subject-2` — Subject-bearing dimensions (governance requirement)
 
-Per [CC 4.5.2](part_4_composition_governance.md#4.5.2), dimensions whose namespace pattern names a subject (e.g., `observed:user:{key_id}:*`, `epistemic:about:{key_id}:*`, `agent_files:*:{subject_target}`) MUST carry `subject_key_ids` containing that subject. The substrate MAY reject admission of subject-naming dimensions that omit `subject_key_ids`. This closes the default-leak failure mode where subject-bearing content publishes without wire-level subject authority.
+Per [CC 4.5.2](part_4_composition_governance.md#4.5.2), dimensions whose namespace pattern names a subject (e.g., `observed:user:{key_id}:*`, `epistemic:about:{key_id}:*`, `agent_files:*:{subject_target}` where the target names a person) MUST carry `subject_key_ids` containing that subject. The substrate MAY reject admission of subject-naming dimensions that omit `subject_key_ids`. This closes the default-leak failure mode where subject-bearing content publishes without wire-level subject authority.
 
 ### 2.3.2 `federation-key` — Federation-key vs canonical-hash identifier
 
@@ -1067,6 +1067,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | provenance:build_manifest:{target} with its version. |
 | — | `"build"` | payload | `build-descriptor` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [5.3.2.11](part_5_transport_substrate.md#5.3.2.11) | The descriptor of the manifest blob the row cites. |
 | `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.6](#2.6.1.6) | The manifest blob, by its digest: the digest of build.manifest_hash is among them. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"federation"` | always | [2.1](#2.1) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | Where the row is placed: a pipeline's manifest is placed at federation. |
 | — | `"refs"` | payload | `refs` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.4.1.1](#2.4.1.1) | The bundle in force when the row is signed, in refs.head: the one the pipeline's grant names or a later bundle of the same lineage. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds: the signed instant of the manifest, which the blob does not state. |
 | — | `"project"` | payload | `tstr` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | The project, equal to the blob's project and listed by the pipeline's grant. |
@@ -1082,8 +1083,20 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | provenance:file_manifest:{target} with its version. |
 | — | `"tree"` | payload | `build-descriptor` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [5.3.2.11](part_5_transport_substrate.md#5.3.2.11) | The descriptor of the tree blob the row cites: the four members of a build manifest's build. |
 | `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.6](#2.6.1.6) | The tree blob, by its digest: the digest of tree.manifest_hash is among them. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"federation"` | always | [2.1](#2.1) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | Where the row is placed: a pipeline's manifest is placed at federation. |
 | — | `"refs"` | payload | `refs` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.4.1.1](#2.4.1.1) | The bundle in force when the row is signed, in refs.head, and the acceptance the row stands on, as a build manifest's. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds: the signed instant of the manifest, which the blob does not state. |
+
+**A pipeline's approval of an agent's build: the payload of an `agent_files:build:{target}` row a pipeline signs**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | The pipeline's key, equal to iss. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | agent_files:build:{target} with its version; the target is the target the tree blob states. |
+| `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.6](#2.6.1.6) | The tree blob, by its digest; the row states no descriptor, and its project and version are the blob's. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"federation"` | always | [2.1](#2.1) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | Where the row is placed: a pipeline's approval is placed at federation. |
+| — | `"refs"` | payload | `refs` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.4.1.1](#2.4.1.1) | The bundle in force when the row is signed, in refs.head; the acceptance the row stands on; and under the also role cites, the manifest row of the build the agent runs on. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **A grant: the members this form names of a `trust:confers` row**
 
@@ -1376,7 +1389,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | — | `"trace"` | payload | `{ * tstr => any }` | iff the row carries no manifest | [3.1.5](part_3_the_namespace.md#3.1.5) [2.6.1.6](#2.6.1.6) | The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest. |
 | — | `"manifest"` | payload | `trace-manifest` | iff the row carries no trace | [3.1.5](part_3_the_namespace.md#3.1.5) | The oversize form, a trace_manifest:v1 object, where the trace exceeds the envelope cap. Exactly one of trace and manifest. |
 | — | `"run_kind"` | payload | `"production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock"` | always | [3.1.5](part_3_the_namespace.md#3.1.5) | The run the trace is of, closed. A mock trace is refused at federation-tier admission, trace_run_kind_mock. |
-| — | `"refs"` | payload | `refs` | where the agent has an owner or an occurrence row | [3.1.5](part_3_the_namespace.md#3.1.5) [2.4.1.1](#2.4.1.1) [2.6.1.3](#2.6.1.3) [3.3.6](part_3_the_namespace.md#3.3.6) | The agent's owner-binding it signs under, under head; the signer's occurrence row, under the also role cites; a trace of an agent with neither names none. |
+| — | `"refs"` | payload | `refs` | where the agent has an owner or an occurrence row | [3.1.5](part_3_the_namespace.md#3.1.5) [2.4.1.1](#2.4.1.1) [2.6.1.3](#2.6.1.3) [3.3.6](part_3_the_namespace.md#3.3.6) | The agent's owner-binding it signs under, under head; the signer's occurrence row addressed to no contact, under the also role cites; a trace of an agent with neither names none. |
 | — | `"schema"` | payload | `"trace_manifest:v1"` | always | [3.1.5](part_3_the_namespace.md#3.1.5) | The pinned literal. |
 | — | `"content_hash"` | payload | `tstr .regexp "sha256:[0-9a-f]{64}"` | always | [3.1.5](part_3_the_namespace.md#3.1.5) [2.6.3](#2.6.3) | The SHA-256 of the referenced trace, sha256:-prefixed, in hex. |
 | — | `"byte_len"` | payload | `uint .ge 1` | always | [3.1.5](part_3_the_namespace.md#3.1.5) | The canonical byte length of the referenced trace, a positive integer. |

@@ -94,6 +94,7 @@ OBJECTS = [
     ("trust_accepts", "An acceptance edge: the members this form names of a `trust:accepts` row"),
     ("build_manifest", "A build manifest: the payload of a `provenance:build_manifest:{target}` row"),
     ("file_manifest", "A file-tree manifest: the payload of a `provenance:file_manifest:{target}` row"),
+    ("build_approval", "A pipeline's approval of an agent's build: the payload of an `agent_files:build:{target}` row a pipeline signs"),
     ("grant", "A grant: the members this form names of a `trust:confers` row"),
     ("grant_withdrawal", "The holders' withdrawal of a grant: the payload of a counted `withdraws` row"),
     ("receipt", "A receipt: the payload of an `act:ack` row"),
@@ -823,11 +824,15 @@ def family_payloads():
         "build-manifest-row": ("provenance:build_manifest:.target", {
             "author": iref(4), "dimension": "provenance:build_manifest:x86_64-unknown-linux-gnu:v1",
             "build": {"project": "ciris-verify", "version": "1.2.3", "manifest_hash": dig, "manifest_size": 2048},
-            "evidence_refs": [dig], "refs": {"head": _ref(9), "also": {"stands_on": [_ref(15)]}}, "asserted_at": t}),
+            "evidence_refs": [dig], "cohort_scope": "federation", "refs": {"head": _ref(9), "also": {"stands_on": [_ref(15)]}}, "asserted_at": t}),
         "file-manifest-row": ("provenance:file_manifest:.target", {
             "author": iref(4), "dimension": "provenance:file_manifest:python-any:v1",
             "tree": {"project": "ciris-agent", "version": "1.2.3", "manifest_hash": dig, "manifest_size": 4096},
-            "evidence_refs": [dig], "refs": {"head": _ref(9), "also": {"stands_on": [_ref(15)], "cites": [_ref(16)]}}, "asserted_at": t}),
+            "evidence_refs": [dig], "cohort_scope": "federation",
+            "refs": {"head": _ref(9), "also": {"stands_on": [_ref(15)], "cites": [_ref(16)]}}, "asserted_at": t}),
+        "build-approval-row": ("agent_files:build:.target", {
+            "author": iref(4), "dimension": "agent_files:build:python-any:v1", "evidence_refs": [dig], "cohort_scope": "federation",
+            "refs": {"head": _ref(9), "also": {"stands_on": [_ref(15)], "cites": [_ref(17)]}}, "asserted_at": t}),
         "trust-confers": ("trust:.job:.version", {
             "dimension": "trust:confers:v1", "scope": [PIPELINE_SCOPE],
             "projects": sorted(["ciris-agent", "ciris-verify"], key=cde), "cohort_scope": "federation", "refs": {"head": _ref(9)},
@@ -879,7 +884,8 @@ def family_payloads():
             "evidence_refs": [dig, [-16, bytes([6]) * 32], [-16, bytes([8]) * 32]], "score": 1000000, "confidence": 900000,
             "body": {"bound": Tag(4, [-2, 5]), "unit": "ratio", "basis": "price"}, "asserted_at": t}),
         "trace-complete": ("trace:.form:.version", {
-            "trace": {"trace_level": "generic", "components": []}, "run_kind": "production", "refs": {"head": _ref(24)}}),
+            "trace": {"trace_level": "generic", "components": []}, "run_kind": "production",
+            "refs": {"head": _ref(24), "also": {"cites": [_ref(25)]}}}),
         "holon-stake": ("holon:stake", {
             "author": iref(1), "dimension": "holon:stake:v1", "cohort_scope": "federation", "spec": "ciris/hsl/0", "stake": "sample.stake",
             "evidence_refs": [[-16, bytes([5]) * 32], [-16, bytes([4]) * 32]], "score": 1000000, "asserted_at": t}),
@@ -1149,13 +1155,21 @@ def family_payload_samples():
             ("a manifest size as text", W("build-manifest-row", build=dict(P["build-manifest-row"]["build"], manifest_size="2048"))),
             ("a descriptor with a fifth member", W("build-manifest-row", build=dict(P["build-manifest-row"]["build"], generated_at=1763078400000))),
             ("a build manifest citing no blob", D("build-manifest-row", "evidence_refs")),
-            ("a build manifest naming no bundle", D("build-manifest-row", "refs"))]),
+            ("a build manifest naming no bundle", D("build-manifest-row", "refs")),
+            ("a build manifest placed at no scope", D("build-manifest-row", "cohort_scope"))]),
         ("file-manifest-row", "provenance:file_manifest:{target} payload", cde(P["file-manifest-row"]), [
             ("a file-tree manifest with no tree descriptor", D("file-manifest-row", "tree")),
             ("a tree descriptor with no project", W("file-manifest-row", tree=_without(P["file-manifest-row"]["tree"], "project"))),
             ("a tree descriptor with a fifth member", W("file-manifest-row", tree=dict(P["file-manifest-row"]["tree"], file_count=12))),
             ("a file-tree manifest citing no blob", D("file-manifest-row", "evidence_refs")),
-            ("a file-tree manifest naming no bundle", D("file-manifest-row", "refs"))]),
+            ("a file-tree manifest naming no bundle", D("file-manifest-row", "refs")),
+            ("a file-tree manifest placed at no scope", D("file-manifest-row", "cohort_scope"))]),
+        ("build-approval-row", "agent_files:build:{target} payload, a pipeline's", cde(P["build-approval-row"]), [
+            ("an approval citing no blob", D("build-approval-row", "evidence_refs")),
+            ("an approval naming no bundle", D("build-approval-row", "refs")),
+            ("an approval placed at no scope", D("build-approval-row", "cohort_scope")),
+            ("an approval placed in a room", W("build-approval-row", cohort_scope="community")),
+            ("an approval with no author", D("build-approval-row", "author"))]),
         ("trust-confers", "trust:confers payload of a build pipeline's grant", cde(P["trust-confers"]), [
             ("a grant with no scope", D("trust-confers", "scope")),
             ("a scope as a bare token", W("trust-confers", scope=PIPELINE_SCOPE)),
@@ -1562,6 +1576,13 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # the one acceptance of the grant the row stands on (CC 2.4.1.1)
         if p.get(desc, {}).get("manifest_hash") not in p.get("evidence_refs", []):
             return PAYLOAD_INVALID                        # the blob the descriptor names is the blob the row cites
+    if root == "build-approval-row":
+        if dim.split(":")[:2] != ["agent_files", "build"] or "head" not in refs:
+            return PAYLOAD_INVALID                        # the bundle in force when the row is signed, in refs.head
+        if len(refs.get("also", {}).get("stands_on", [])) != 1:
+            return PAYLOAD_INVALID                        # the one acceptance of the grant the row stands on, as its manifest row
+        if not refs.get("also", {}).get("cites"):
+            return PAYLOAD_INVALID                        # the manifest row of the build the agent runs on (CC 3.1.2.1)
     if root == "trust-confers":
         if dim != "trust:confers:v1" or "head" not in refs or "author" in p:
             return PAYLOAD_INVALID                        # counted over the bundle in force, with no author
@@ -1597,8 +1618,8 @@ def family_payload_rule(root, p, family=None):
     if root == "trace-complete":
         if ("trace" in p) == ("manifest" in p):
             return TRACE_SHAPE                            # exactly one of an inline trace and a manifest (CC 3.1.5)
-        if "refs" in p and "head" not in p["refs"]:
-            return TRACE_SHAPE                            # a trace names its agent's owner-binding under head, or no refs (CC 3.1.5)
+        if "refs" in p and "head" not in p["refs"] and not p["refs"].get("also", {}).get("cites"):
+            return TRACE_SHAPE                            # its owner-binding under head, its signer's occurrence row under cites, or no refs (CC 3.1.5)
     if root in ("holon-claim", "holon-stake"):
         if dim != ("holon:claim:v1" if root == "holon-claim" else "holon:stake:v1"):
             return PAYLOAD_INVALID                        # the one leaf of each family (CC 3.1.11)
@@ -1958,6 +1979,10 @@ def family_payload_rule_checks():
         bad.append("a landing that counted no row breaks its prose rule")
     if family_payload_rule("window-step", dict(P["window-step"][1], refs={"target": _ref(27), "also": {"cites": [_ref(29)]}})) is not None:
         bad.append("a held row that names other rows breaks its prose rule")
+    if family_payload_rule("trace-complete", dict(P["trace-complete"][1], refs={"also": {"cites": [_ref(25)]}})) is not None:
+        bad.append("a trace of an agent with an occurrence row and no owner breaks its prose rule")
+    if family_payload_rule("trace-complete", dict(P["trace-complete"][1], refs={"head": _ref(24)})) is not None:
+        bad.append("a trace of an agent with an owner and no occurrence row breaks its prose rule")
     breaks = [
         ("membership-change", dict(P["membership-change"][1], dimension="membership:proposal:v1"), None),
         ("membership-change", _without(P["membership-change"][1], "joined_at"), None),
@@ -2028,6 +2053,9 @@ def family_payload_rule_checks():
         ("file-manifest-row", dict(P["file-manifest-row"][1], refs={"also": {"cites": [_ref(9)]}}), None),
         ("file-manifest-row", dict(P["file-manifest-row"][1], evidence_refs=[[-16, bytes([8]) * 32]]), None),
         ("file-manifest-row", dict(P["file-manifest-row"][1], dimension="provenance:build_manifest:python-any:v1"), None),
+        ("build-approval-row", dict(P["build-approval-row"][1], refs={"head": _ref(9), "also": {"stands_on": [_ref(15)]}}), None),
+        ("build-approval-row", dict(P["build-approval-row"][1], refs={"also": {"stands_on": [_ref(15)], "cites": [_ref(17)]}}), None),
+        ("build-approval-row", dict(P["build-approval-row"][1], dimension="agent_files:installer:python-any:v1"), None),
         ("trust-confers", dict(P["trust-confers"][1], refs={"also": {"cites": [_ref(9)]}}), None),
         ("trust-confers", dict(P["trust-confers"][1], author=iref(0)), None),
         ("trust-confers", dict(P["trust-confers"][1], projects=["ciris-verify", "ciris-verify"]), None),
@@ -2078,7 +2106,7 @@ def family_payload_rule_checks():
         ("holon-claim", holon_staked(refs={"also": {"cites": [_ref(36)], "ack": [_ref(37)]}}), None),
         ("trace-complete", dict(P["trace-complete"][1], manifest={"schema": "trace_manifest:v1", "content_hash": "sha256:" + "ab" * 32, "byte_len": 70000, "component_count": 12}), None),
         ("trace-complete", _without(P["trace-complete"][1], "trace"), None),
-        ("trace-complete", dict(P["trace-complete"][1], refs={"also": {"cites": [_ref(24)]}}), None),
+        ("trace-complete", dict(P["trace-complete"][1], refs={"target": _ref(24)}), None),
         ("holon-stake", dict(P["holon-stake"][1], dimension="holon:claim:v1"), None),
         ("holon-stake", dict(P["holon-stake"][1], dimension="holon:stake:v2"), None),
         ("holon-stake", dict(P["holon-stake"][1], score=0), None),
@@ -2246,7 +2274,7 @@ def family_cddl_checks(text, ftext):
 # ---------------------------------------------------------------- the family payload schema, emitted from the table
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
-                  "build_manifest", "file_manifest", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "trace", "leaf_vouch", "window_step", "mesh_config",
+                  "build_manifest", "file_manifest", "build_approval", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "trace", "leaf_vouch", "window_step", "mesh_config",
                   "consent_replication", "consent", "config", "capacity_factor", "capacity_composite", "capacity_relay", "mls_key_package", "mls_commit", "mls_welcome",
                   "reconsideration", "quarantine", "slashing", "content_class", "content_body", "location_proof", "view_consent")
 FAMILY_RULE_HEAD = {
@@ -2266,7 +2294,7 @@ FAMILY_RULE_HEAD = {
     "occurrence-revocation": "identity:occurrence_revocation: authored by the revoker, or counted over a user self's roster at the head refs names.",
     "self-roster-refs": "The refs of a self-roster row (CC 3.3.6.4): the head it stands on, required; a closed map.",
     "eviction-refs": "The refs of an eviction (CC 2.6.1.7, CC 3.3.6.4): the head, and the proof of its signers, both required; the evicted key's rows held good, at most 64 (CC 4.4.3.30); a closed map.",
-    "trace-complete": "trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head, and no refs where the agent has no owner. The members whose types the text does not state are not named here.",
+    "trace-complete": "trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head and its signer's occurrence row under the also role cites, and no refs where the agent has neither. The members whose types the text does not state are not named here.",
     "trace-manifest": "trace_manifest:v1 (CC 3.1.5): the oversize form of a trace, a payload schema and not a family.",
     "eviction-proof": "The proof an eviction carries (CC 2.6.1.7): the rows that resolve its voices; a closed map.",
     "entity-revocation": "revocation:{entity_type}:{reason}: authored by the revoker; sub is the revoked entity.",
@@ -2281,6 +2309,7 @@ FAMILY_RULE_HEAD = {
     "trust-accepts": "trust:accepts (CC 3.2 T3, CC 4.4.3.34, CC 2.7.11): the owner's edge, signed by any live key of the owner's roster; a node's own edge is read only while its owner has signed none. sub is what the edge accepts: a lineage's name where it attaches a root, a Transparency Service's key thumbprint or identity, or on the admission walk an author's identity or a group's id. The edge names no refs.head and carries no scope. The members this form names; its further members are the store's.",
     "build-manifest-row": "provenance:build_manifest:{target} (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores; the manifest blob is unsigned and cited by its digest.",
     "file-manifest-row": "provenance:file_manifest:{target} (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores; the tree blob is unsigned and cited by its digest. It names the manifest row of each build it bundles under the also role cites.",
+    "build-approval-row": "agent_files:build:{target} where a pipeline signs it (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores, with no score, no subject_key_ids and no descriptor. It cites the tree blob by its digest and names under the also role cites the manifest row of the build the agent runs on.",
     "build-descriptor": "The descriptor of a manifest blob (CC 3.1.2.1, CC 5.3.2.11): a closed map of exactly four members.",
     "trust-confers": "trust:confers (CC 3.1.2.1, CC 4.2.1): a delegates_to row counted over the holders of the bundle in force, with no author; sub is the key the grant names.",
     "membership-reply": "membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): a reply answers one row, a membership proposal, a duty conferral or a root's grant, and is placed as the row it answers. On a reply to a proposal or a conferral, author and sub are the one replying. On a reply to a root's grant (trust:confers) the author is the owner of the key the grant names, the sub is the grantee, and the row is placed at federation. Which of the three it is, is read with the answered row held, never from the absence of group. It names the one row it answers in refs.answers, and no head and no target.",

@@ -504,6 +504,7 @@ build-manifest-row = {
   "dimension": tstr,                        ; provenance:build_manifest:{target} with its version.
   "build": build-descriptor,                ; The descriptor of the manifest blob the row cites.
   "evidence_refs": [+ hash-digest],         ; The manifest blob, by its digest: the digest of build.manifest_hash is among them.
+  "cohort_scope": "federation",             ; Where the row is placed: a pipeline's manifest is placed at federation.
   "refs": refs,                             ; The bundle in force when the row is signed, in refs.head: the one the pipeline's grant names or a later bundle of the same lineage.
   "asserted_at": ms-time,                   ; POSIX milliseconds: the signed instant of the manifest, which the blob does not state.
   * tstr => ceg-value,
@@ -523,8 +524,20 @@ file-manifest-row = {
   "dimension": tstr,                        ; provenance:file_manifest:{target} with its version.
   "tree": build-descriptor,                 ; The descriptor of the tree blob the row cites: the four members of a build manifest's build.
   "evidence_refs": [+ hash-digest],         ; The tree blob, by its digest: the digest of tree.manifest_hash is among them.
+  "cohort_scope": "federation",             ; Where the row is placed: a pipeline's manifest is placed at federation.
   "refs": refs,                             ; The bundle in force when the row is signed, in refs.head, and the acceptance the row stands on, as a build manifest's.
   "asserted_at": ms-time,                   ; POSIX milliseconds: the signed instant of the manifest, which the blob does not state.
+  * tstr => ceg-value,
+}
+
+; agent_files:build:{target} where a pipeline signs it (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores, with no score, no subject_key_ids and no descriptor. It cites the tree blob by its digest and names under the also role cites the manifest row of the build the agent runs on.
+build-approval-row = {
+  "author": identity-ref,                   ; The pipeline's key, equal to iss.
+  "dimension": tstr,                        ; agent_files:build:{target} with its version; the target is the target the tree blob states.
+  "evidence_refs": [+ hash-digest],         ; The tree blob, by its digest; the row states no descriptor, and its project and version are the blob's.
+  "cohort_scope": "federation",             ; Where the row is placed: a pipeline's approval is placed at federation.
+  "refs": refs,                             ; The bundle in force when the row is signed, in refs.head; the acceptance the row stands on; and under the also role cites, the manifest row of the build the agent runs on.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
 
@@ -826,12 +839,12 @@ holon-stake = {
   * tstr => ceg-value,
 }
 
-; trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head, and no refs where the agent has no owner. The members whose types the text does not state are not named here.
+; trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head and its signer's occurrence row under the also role cites, and no refs where the agent has neither. The members whose types the text does not state are not named here.
 trace-complete = {
   ? "trace": { * tstr => any },             ; The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest. (iff the row carries no manifest)
   ? "manifest": trace-manifest,             ; The oversize form, a trace_manifest:v1 object, where the trace exceeds the envelope cap. Exactly one of trace and manifest. (iff the row carries no trace)
   "run_kind": "production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock", ; The run the trace is of, closed. A mock trace is refused at federation-tier admission, trace_run_kind_mock.
-  ? "refs": refs,                           ; The agent's owner-binding it signs under, under head; the signer's occurrence row, under the also role cites; a trace of an agent with neither names none. (where the agent has an owner or an occurrence row)
+  ? "refs": refs,                           ; The agent's owner-binding it signs under, under head; the signer's occurrence row addressed to no contact, under the also role cites; a trace of an agent with neither names none. (where the agent has an owner or an occurrence row)
   * tstr => ceg-value,
 }
 

@@ -838,3 +838,4 @@ acceptance_other_scope	concludes_nothing		the text says a manifest whose standin
 refused_peers	not_a_token		a body member of a config:admission row
 community_invite	not_a_token		a governance policy table row name
 contact_code	not_a_token		payload or envelope member
+count_unmet_in_fold	not_a_token		name of a Lean theorem
