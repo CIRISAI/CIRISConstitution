@@ -1033,6 +1033,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `minter_key_id` | `"minter"` | payload | `identity-ref` | on the epoch axis | [3.3.2](part_3_the_namespace.md#3.3.2) | The epoch's minter. |
 | `epoch` | `"epoch"` | payload | `uint` | on the epoch and stream axes | [3.3.2](part_3_the_namespace.md#3.3.2) | The epoch index. |
 | `stream_id` | `"stream_id"` | payload | `tstr` | on the stream axis | [3.3.2](part_3_the_namespace.md#3.3.2) | The stream. |
+| — | `"refs"` | payload | `refs` | where the row names a roster head or an entitling grant | [3.3.2](part_3_the_namespace.md#3.3.2) [2.6.1.3](#2.6.1.3) [2.7.3](#2.7.3) | The roster head the signer held, under head. Under the also role cites: the heads of the voice roster of the recipient key and, on a forward, the entitling grant. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **A delivery ack: the payload of a `delivery_ack:{stream_id}` row**

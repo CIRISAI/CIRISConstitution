@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "3ebcb435ea52634225240aafdb7e8040e4b820cc0cd10ee23ccda6b503718685",
+  "registry_sha256": "9f5cd8a779b8ad65194c9653e77b732284eade41b50839a3bd19be69f802f005",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -54948,6 +54948,14 @@
        "type": "tstr",
        "presence": "optional",
        "when": "on the stream axis",
+       "in_cddl": true,
+       "cc_ref": "CC 3.3.2"
+      },
+      {
+       "member": "refs",
+       "type": "refs",
+       "presence": "optional",
+       "when": "where the row names a roster head or an entitling grant",
        "in_cddl": true,
        "cc_ref": "CC 3.3.2"
       },

@@ -63,6 +63,7 @@ content_class (content-class-label)	"family_id"	group-ref	iff cohort_scope is fa
 content_class (content-class-label)	"refs"	refs	on reported, and where the label is about a row	3.3.12 4.5.13 2.6.1.3	added
 content_class (content-class-label)	"asserted_at"	ms-time	always	2.6.2	added
 key_grant (key-grant)	"recipient_key"	identity-ref	always	3.3.2 2.6.1.11	added
+key_grant (key-grant)	"refs"	refs	where the row names a roster head or an entitling grant	3.3.2 2.6.1.3 2.7.3	added
 leaf_vouch (leaf-vouch)	"suite"	77 / 61517	always	5.1	changed:type
 leaf_vouch (leaf-vouch)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	added
 leaf_vouch (leaf-vouch)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added

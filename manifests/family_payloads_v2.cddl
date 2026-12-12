@@ -258,6 +258,7 @@ key-grant = {
   ? "minter": identity-ref,                 ; The epoch's minter. (on the epoch axis)
   ? "epoch": uint,                          ; The epoch index. (on the epoch and stream axes)
   ? "stream_id": tstr,                      ; The stream. (on the stream axis)
+  ? "refs": refs,                           ; The roster head the signer held, under head. Under the also role cites: the heads of the voice roster of the recipient key and, on a forward, the entitling grant. (where the row names a roster head or an entitling grant)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }

@@ -2929,7 +2929,7 @@ In time:
 - on fold(no_wrap_target): emit `hard_case:recipient_excluded` by infra:attest (CC 4.4.3.16)
 - @community on admitted(membership:{stage}): emit `key_grant:epoch` by author (CC 4.4.3.16)
 
-Body: `author`, `dimension`, `axis`, `recipient_key`, `wrap_algorithm`, `wrapped_dek`, `at_rest_sha256`, `owner`, `community`, `minter`, `epoch`, `stream_id`, `asserted_at`
+Body: `author`, `dimension`, `axis`, `recipient_key`, `wrap_algorithm`, `wrapped_dek`, `at_rest_sha256`, `owner`, `community`, `minter`, `epoch`, `stream_id`, `refs`, `asserted_at`
 
 **`lawful_order:release`** — Rules, thing
 

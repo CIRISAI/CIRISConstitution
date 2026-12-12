@@ -3,3 +3,4 @@ added	CLM-agent-signed-manifests-check	3.1.2	staged
 added	CLM-trace-signed-set-digests	3.1.5	staged
 added	CLM-later-bundle-floor	2.6.1.11	staged
 added	CLM-file-manifest	3.1.2.1	staged
+added	CLM-key-grant-sealer-forward	3.3.2	normative
