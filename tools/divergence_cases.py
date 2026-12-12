@@ -405,7 +405,7 @@ def cases():
          R("tr", "trust", "Rd", (), to="B", scope="any")],
         {"reader": "Rd", "subject": "S", "dim": "d"}, src="constitution/claims.tsv CLM-nsproc-aggregation-policy (staged:CIRISPersist#803)"))
     E.append(fold_entry("tooling", "age_assurance:{level}:{band}:{version}", ["C548"], "CC 3.4.11",
-        "A subject's declaration of a lower band lowers the reading and never raises it",
+        "A subject's declaration of a lower band lowers the reading, and a declaration never raises a witness's band",
         "age_band", "witness_then_self_lowers", "rank", "pick=rank(government>provider>self)",
         [fam("aw", "W", "age_assurance:{level}:{band}:{version}", (), leaf="witness", level="provider", band="adult", subject="S"),
          fam("as", "S", "age_self_declared:band:{band}:{version}", (), leaf="self", level="self", band="minor", subject="S")],
