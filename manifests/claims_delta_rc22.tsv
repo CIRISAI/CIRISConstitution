@@ -4,3 +4,8 @@ added	CLM-trace-signed-set-digests	3.1.5	staged
 added	CLM-later-bundle-floor	2.6.1.11	staged
 added	CLM-file-manifest	3.1.2.1	staged
 added	CLM-key-grant-sealer-forward	3.3.2	normative
+added	CLM-seat-not-full-replica	5.2	staged
+added	CLM-custody-order	5.2	staged
+added	CLM-unheld-row-fetch-order	5.2	staged
+added	CLM-revocation-two-sources	5.2	staged
+added	CLM-referral-order-not-self-report	5.4.3	staged
