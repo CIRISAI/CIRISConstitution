@@ -374,10 +374,11 @@ This entry says which signed rows seat a key on the roster of a `family` or `com
 - terminal `membership_proposal_expired` (a withdrawn proposal counts as expired);
 - terminal `membership_acceptance_mismatch` (group or role);
 - terminal `membership_reply_conflict` (both an acceptance and a decline by K to one proposal);
+- terminal `membership_acceptance_withdrawn` (the acceptance the widening names is withdrawn by K in the widening's causal past, and no decline stands there);
 - terminal `membership_founding_member_unsigned`;
 - terminal `membership_supersede_cannot_add`.
 
-A widening is judged over its own causal past. A decline by K in that past gives `membership_declined`, and both replies in that past give `membership_reply_conflict`. A cosigner MUST NOT cosign a widening while it holds K's opposite reply to the same proposal. K's withdrawal of one reply ends the difference.
+A widening is judged over its own causal past. A decline by K in that past gives `membership_declined`, and both replies in that past give `membership_reply_conflict`. A cosigner MUST NOT cosign a widening while it holds K's opposite reply to the same proposal. K's withdrawal of one reply ends the difference. A proposal whose every reply by K is withdrawn is again unanswered, and K MAY answer it again.
 
 **Decline, withdrawal, expiry.** `expires_at` is REQUIRED on a proposal, after its `asserted_at` and at most 30 days later. A decline is terminal for its proposal. Two opposite replies by the same K to the same proposal are contested, and neither counts while they differ ([CC 2.7.7](part_2_the_grammar.md#2.7.7) rule 6). Asking again is a **new** proposal. The inviter withdraws a proposal with the ordinary `withdraws`. A growth already admitted is never re-judged. Leaving is the member's own `membership:resignation`, which reaches forward only.
 

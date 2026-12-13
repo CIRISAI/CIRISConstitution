@@ -484,6 +484,7 @@ member_commitment	not_a_token		payload or envelope member
 member_commitment_hex	not_a_token		payload or envelope member
 member_id	not_a_token		payload or envelope member
 membership_acceptance_mismatch	concludes_nothing		terminal reason of a membership widening that seats no one
+membership_acceptance_withdrawn	concludes_nothing		the text says terminal in a list that concludes nothing for the widening
 membership_acceptance_unresolved	hold		waits for the row it names
 membership_basis	not_a_token		payload or envelope member
 membership_declined	concludes_nothing		terminal reason of a membership widening that seats no one
