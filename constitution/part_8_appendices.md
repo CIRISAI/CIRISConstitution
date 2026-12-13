@@ -4085,6 +4085,7 @@ What this rule does NOT do:
 | `family_id` | signed:envelope-extra | `key-id` | — | REQUIRED iff cohort_scope is family | — | [2.1](part_2_the_grammar.md#2.1) [2.3.3](part_2_the_grammar.md#2.3.3) [3.3.4](part_3_the_namespace.md#3.3.4) |  |
 | `session_id` | signed:envelope-extra | `tstr` | — | REQUIRED on session:* | — | [2.1](part_2_the_grammar.md#2.1) [3.1.3.1](part_3_the_namespace.md#3.1.3.1) | Verbatim, case-preserved. |
 | `claimed_at` | signed:envelope-extra | `rfc3339-ms` | — | REQUIRED on session:* | — | [2.1](part_2_the_grammar.md#2.1) [3.1.3.1](part_3_the_namespace.md#3.1.3.1) |  |
+| `held_since` | signed:envelope-extra | `rfc3339-ms` | — | REQUIRED on a session:* renewal, otherwise absent | — | [2.1](part_2_the_grammar.md#2.1) [3.1.3.1](part_3_the_namespace.md#3.1.3.1) | The place of the claim a renewal supersedes. |
 | `custody_state` | signed:envelope-extra | `"here" / "none"` | — | REQUIRED on custody:ack | — | [2.1](part_2_the_grammar.md#2.1) [3.1.3.3](part_3_the_namespace.md#3.1.3.3) | Refused custody_ack_malformed otherwise. |
 | `group_kind` | signed:envelope-extra | `"family" / "community"` | — | REQUIRED on membership:proposal | — | [2.1](part_2_the_grammar.md#2.1) [3.1.3.2](part_3_the_namespace.md#3.1.3.2) |  |
 | `role` | signed:envelope-extra | `tstr` | — | OPTIONAL on membership:proposal, restated on membership:acceptance | absent | [2.1](part_2_the_grammar.md#2.1) [3.1.3.2](part_3_the_namespace.md#3.1.3.2) |  |

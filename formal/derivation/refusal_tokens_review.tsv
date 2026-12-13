@@ -670,6 +670,8 @@ serve_seat_owner_unannounced	refusal		the text says refused
 serve_transit_pair_rotation_before_rebind	concludes_nothing		not counted
 service_key	not_a_token		key, suite or member name
 session_claim_out_of_window	refusal		the text says refused
+held_since	not_a_token		an envelope member of session:* (CC 3.1.3.1)
+session_renewal_mismatch	concludes_nothing		the text says concludes nothing
 set_order	not_a_token		prefix of a verifier reason that names a member (set_order:<member>); the substrate's token is federation_set_semantics_unsorted
 share_count	not_a_token		payload or envelope member
 share_index	not_a_token		payload or envelope member

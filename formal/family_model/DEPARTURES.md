@@ -374,9 +374,9 @@ Unless a reason below applies, a family's rows are placed by their signer at any
 
 **When.** Two devices of one identity claim the same session.
 
-**Why.** No device can lock a session across a mesh, so two claims are expected. Every reader must pick the same holder with no further message: the earliest claim stands, and a tie goes to the lowest key.
+**Why.** No device can lock a session across a mesh, so two claims are expected. Every reader must pick the same holder with no further message: the earliest place stands (a renewal keeps its claim's place), and a tie goes to the lowest key.
 
-**Text.** CC 3.1.3.1: "MUST settle on **earliest `claimed_at`, ties broken on the lowest occurrence `key_id`**"
+**Text.** CC 3.1.3.1: "MUST settle on **the earliest place, ties broken on the lowest occurrence `key_id`**"
 
 | column | families |
 |---|---|

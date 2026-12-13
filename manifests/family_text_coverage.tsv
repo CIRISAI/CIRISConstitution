@@ -2203,7 +2203,7 @@ key:record	may_carry_under	text	derived
 key:record	standing_act	text	derived
 key:record	room_content	text	derived
 key:record	names_stands_on	text	derived
-key:revocation	signer_rule	text	prose
+key:revocation	signer_rule	text	cc-table
 key:revocation	cosign_rule	cited	code-v61
 key:revocation	subject_rule	unstated	code-v61
 key:revocation	polarity	text	code-v61
