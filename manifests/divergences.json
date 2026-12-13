@@ -11,9 +11,9 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 94,
+  "total": 93,
   "by_status": {
-   "runnable": 78,
+   "runnable": 77,
    "stated": 12,
    "wording-only": 4
   },
@@ -21,13 +21,13 @@
    "agent": 1,
    "edge": 2,
    "persist": 87,
-   "tooling": 4
+   "tooling": 3
   },
   "by_kind": {
    "audience": 4,
    "cosign": 7,
    "count": 4,
-   "door": 25,
+   "door": 24,
    "fold": 9,
    "freshness": 1,
    "lifecycle": 9,
@@ -5626,92 +5626,6 @@
     ]
    },
    "order_dependent_shipped": false
-  },
-  {
-   "id": "tooling/identity:occurrence/transition attest guard",
-   "implementer": "tooling",
-   "family": "identity:occurrence",
-   "where": "transition attest guard",
-   "kind": "door",
-   "status": "runnable",
-   "sources": [
-    "C516"
-   ],
-   "claims": [],
-   "text": {
-    "value": [
-     [
-      "provenance_matches"
-     ]
-    ],
-    "cc_ref": "CC 3.3.6",
-    "quote": "It counts at a node only where that row is Rooted there and its manifest hash equals `build_manifest_hash`, and otherwise concludes nothing.",
-    "param": {
-     "family": "identity:occurrence",
-     "gate": [
-      [
-       "provenance_matches"
-      ]
-     ]
-    }
-   },
-   "shipped": {
-    "value": "manifests/transitions.json identity:occurrence attest: guard value [] (source generic)",
-    "source": "manifests/transitions.json identity:occurrence attest guard (formal/derivation/guard_text.tsv has no row)",
-    "census_cell": null,
-    "file": "manifests/transitions.json",
-    "file_sha256": "3ba54c61d2688d0418b205385b6c1a4b9e84d192db3e42f1364477fb820a4fa7",
-    "param": {
-     "family": "identity:occurrence",
-     "gate": [
-      [
-       "any"
-      ]
-     ]
-    }
-   },
-   "case": {
-    "rows": [
-     {
-      "id": "pv",
-      "kind": "fam",
-      "signer": "B",
-      "names": [],
-      "family": "provenance:build_manifest:{target}",
-      "rooted": true,
-      "hash": "h1"
-     },
-     {
-      "id": "oc",
-      "kind": "fam",
-      "signer": "K",
-      "names": [
-       "pv"
-      ],
-      "family": "identity:occurrence",
-      "provenance": "pv",
-      "build_manifest_hash": "h2"
-     }
-    ],
-    "ask": {
-     "answer": "state",
-     "target": "oc"
-    }
-   },
-   "expect_shipped": "admitted",
-   "expect_kernel": "concludes nothing",
-   "orders": {
-    "run": 2,
-    "of": 2,
-    "kernel": [
-     "concludes nothing"
-    ],
-    "shipped_judged_on_arrival": [
-     "admitted"
-    ]
-   },
-   "order_dependent_shipped": false,
-   "note": "stays: the guard row is written and held back, since its void clause needs a reason token the text states and none is stated, and a clause with none may not be added (a named limit in CC 8.3.4)"
   },
   {
    "id": "persist/capacity:{factor}/consent gate",

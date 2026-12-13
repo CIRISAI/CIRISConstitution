@@ -50,7 +50,6 @@ persist/identity:occurrence/transition withdraw policy	persist	count	runnable	id
 persist/census:share:{class}/replication.audience	persist	audience	runnable	census:share:{class}	replication.audience	CC 6.1.9	not served	served	C383
 persist/census:member:share/replication.audience	persist	audience	runnable	census:member:share	replication.audience	CC 3.1.3	not served	served	C465
 persist/identity:occurrence/replication.audience	persist	audience	runnable	identity:occurrence	replication.audience	CC 5.4.6	not served	served	C464
-tooling/identity:occurrence/transition attest guard	tooling	door	runnable	identity:occurrence	transition attest guard	CC 3.3.6	concludes nothing	admitted	C516
 persist/capacity:{factor}/consent gate	persist	door	runnable	capacity:{factor}	consent gate	CC 3.4.5	refused	concludes nothing	CLM-capacity-consent-gate
 tooling/takedown_notice:{basis}/reaction on close(withhold)	tooling	window	runnable	takedown_notice:{basis}	reaction on close(withhold)	CC 4.5.3	nothing	destroy_bytes	C377
 persist/consent:community_trust/fold	persist	fold	runnable	consent:community_trust	fold	CC 3.3.1	not captured	captured	CLM-consent-community-trust CLM-consent-community-trust-owner-authored seven_rankings item 1

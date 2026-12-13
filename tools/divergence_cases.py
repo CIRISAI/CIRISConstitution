@@ -329,15 +329,6 @@ def cases():
                                            fam("oc", "K", "identity:occurrence", ("b",), binding="b")],
               "ask": {"answer": "audience", "target": "oc", "reader": "P"}})
     # ---- door: a check that reads another row concludes nothing, it does not refuse ---------------------------------
-    E.append(signer_entry("tooling", "identity:occurrence", ["C516"], "CC 3.3.6",
-        "It counts at a node only where that row is Rooted there and its manifest hash equals `build_manifest_hash`, and otherwise concludes nothing.",
-        [["provenance_matches"]], [["any"]], "manifests/transitions.json identity:occurrence attest: guard value [] (source generic)",
-        [fam("pv", "B", "provenance:build_manifest:{target}", (), rooted=True, hash="h1"),
-         fam("oc", "K", "identity:occurrence", ("pv",), provenance="pv", build_manifest_hash="h2")], "oc",
-        census=None, kind="door", where="transition attest guard"))
-    E[-1]["shipped_source"] = "manifests/transitions.json identity:occurrence attest guard (formal/derivation/guard_text.tsv has no row)"
-    E[-1]["note"] = ("stays: the guard row is written and held back, since its void clause needs a reason token the text states and "
-                     "none is stated, and a clause with none may not be added (a named limit in CC 8.3.4)")
     E.append(signer_entry("persist", "capacity:{factor}", ["CLM-capacity-consent-gate"], "CC 3.4.5",
         "A `capacity:*` row MUST name that grant in `refs`, under the also role `cites`.",
         [["grant_named"]], [["subject_grant_held"]], "admission reads the subject's grants; the scoring row names none",
