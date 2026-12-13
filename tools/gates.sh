@@ -20,6 +20,7 @@ run python3 tools/topology_to_cfg.py --all
 run python3 tools/build_promise_status.py
 run python3 build_pdf.py --write-toc-volumes
 run python3 tools/build_family_model.py
+run python3 tools/build_refusal_tokens.py
 run python3 tools/build_ietf_draft.py --check
 run python3 tools/check_claims.py
 run python3 tools/claims_audit.py --self-test
@@ -27,6 +28,20 @@ run python3 tools/claims_audit.py
 cp "$S/gate.out" "$S/check_claims.out"
 run python3 tools/check_links.py
 run python3 tools/check_stale_refs.py
+# The checks CI's consistency job runs beside the ones above. The two companion-draft checks
+# (tools/build_ietf_companion.py ... --check) stay in CI only: the text render differs by tool version.
+run python3 tools/build_refusal_tokens.py --check
+run python3 tools/build_refusal_tokens.py --self-test
+run python3 tools/vendor_models.py --check
+run python3 tools/check_ietf_suite.py
+run python3 tools/check_scitt_names.py
+run python3 tools/check_binary_manifest_vectors.py --self-test
+run python3 -I formal/ceremony/check_trace.py genesis/humanity-accord-v1/package/trace.json
+run python3 tools/family_text_coverage.py --check
+run python3 tools/cc_namespace_match.py --self-test
+run python3 tools/build_cc_signed_object.py --self-test
+run python3 tools/build_governance_policy.py --self-test
+run python3 tools/catalogue_coverage.py
 run python3 tools/check_formal_counts.py
 run python3 tools/recut_sections.py --evidence-rows --check
 run python3 tools/check_formal_tables.py
