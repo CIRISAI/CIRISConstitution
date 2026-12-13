@@ -892,13 +892,13 @@ All error responses MUST conform to:
 | 422 | `CLOCK_SKEW_VIOLATION` | `asserted_at` or `signed_at` exceeds [CC 2.6.7](part_2_the_grammar.md#2.6.7) ±5 minute tolerance |
 | 422 | `RECEIPT_QUORUM_NOT_MET` | Fewer counted Receipts are held for the head than its `receipt_quorum` ([CC 5.3.1](#5.3.1)) |
 | 413 | `ENVELOPE_TOO_LARGE` | A payload's deterministic encoding exceeds the [CC 2.6.1.6](part_2_the_grammar.md#2.6.1.6) 1 MiB bound, or the octets buffered reach the write path's intake ceiling before the parse completes. Raised at **every** write path (HTTP body, capsule, FFI, tier-ingest), not only at an HTTP gate — the CC 2.6.1.6 rule is an admission bound, not a transport limit. The reason of the refusal is `envelope_too_large` on every write path ([CC 2.6.1.6](part_2_the_grammar.md#2.6.1.6)), and this code is how the HTTP surface carries it. |
-| 429 | `RATE_LIMITED` | `X-RateLimit-*` headers set; `Retry-After` honored |
+| 429 | `RATE_LIMITED` | `Retry-After` a constant, never read from the limited key's state; a refusal under load carries referrals ([CC 5.4.3](#5.4.3)) |
 | 500 | `INTERNAL_ERROR` | Server-side fault; request_id usable for support |
 | 503 | `SUBSTRATE_LAGGING` | Substrate replication lag exceeds liveness bound |
 
 Admission refusal tokens are refusal reasons carried in the row's refusal, not HTTP statuses, and this table does not map them. That covers every refusal token, for example `attestation_type_unregistered`, `federation_malformed_row` with its closed reason set, `federation_set_semantics_unsorted` ([CC 2.6.1.2](part_2_the_grammar.md#2.6.1.2)), `asserted_at_stale` ([CC 2.6.7](part_2_the_grammar.md#2.6.7)), `trust_root_head_unreceipted` and `trust_root_head_stale` ([CC 5.3.4](#5.3.4)), and the census tokens of [CC 2.1](part_2_the_grammar.md#2.1).
 
-Rate-limit headers on every response: `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset` (seconds-until-reset epoch).
+A response MUST NOT carry a limit's remaining count or its reset time, since either tells a sender the rate it can keep up.
 
 ## 5.4 `scope-privacy-wire` — Scope-Native Privacy wire profile
 

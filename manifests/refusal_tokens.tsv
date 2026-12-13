@@ -6,7 +6,7 @@ IDEMPOTENT_CONFLICT	http_code	5.3.6.1	p5:890	409 | `IDEMPOTENT_CONFLICT` | Repla
 INTERNAL_ERROR	http_code	5.3.6.1	p5:896	500 | `INTERNAL_ERROR` | Server-side fault; request_id usable for support
 MALFORMED_REQUEST	http_code	5.3.6.1	p5:885	400 | `MALFORMED_REQUEST` | Invalid JSON, missing required field, bad field type
 NOT_FOUND	http_code	5.3.6.1	p5:889	404 | `NOT_FOUND` | Generic resource not found (build, partner, key)
-RATE_LIMITED	http_code	5.3.6.1	p5:895	429 | `RATE_LIMITED` | `X-RateLimit-*` headers set; `Retry-After` honored
+RATE_LIMITED	http_code	5.3.6.1	p5:895	429 | `RATE_LIMITED` | `Retry-After` a constant, never read from the limited key's state; a refusal under load carries referrals ([CC 5.4.3](#5.4.3))
 RECEIPT_QUORUM_NOT_MET	http_code	5.3.6.1	p5:893	422 | `RECEIPT_QUORUM_NOT_MET` | Fewer counted Receipts are held for the head than its `receipt_quorum` ([CC 5.3.1](#5.3.1))
 RESERVED_PREFIX_VIOLATION	http_code	5.3.6.1	p5:888	403 | `RESERVED_PREFIX_VIOLATION` | Producer attempted to emit under a reserved prefix without authority per [CC 3.4](part_3_the_namespace.md#3.4)
 SIGNATURE_VERIFICATION_FAILED	http_code	5.3.6.1	p5:891	422 | `SIGNATURE_VERIFICATION_FAILED` | The composite signature failed to verify; it is one signature ([CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7))

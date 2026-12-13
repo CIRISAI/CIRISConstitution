@@ -3661,11 +3661,11 @@ p5	636	5.3.6.1	mechanism	signature	none		is	states		422 SIGNATURE_VERIFICATION_F
 p5	637	5.3.6.1	mechanism	freshness	none		is	applies	2.6.7	422 CLOCK_SKEW_VIOLATION: asserted_at or signed_at exceeds the ±5 minute tolerance.	table
 p5	638	5.3.6.1	mechanism	transparency_log	none		is	states		422 RECEIPT_QUORUM_NOT_MET: fewer counted Receipts are held for the head than its receipt_quorum.	table
 p5	641	5.3.6.1	kernel	row_shape	body	*	is	applies	8.11.5	413 ENVELOPE_TOO_LARGE: a payload's deterministic encoding exceeds 1 MiB; raised at every write path (HTTP, capsule, FFI, tier-ingest) as an admission bound; the reason of the refusal is envelope_too_large and this code is how the HTTP surface carries it.	table
-p5	642	5.3.6.1	mechanism	endpoint	none		is	states		429 RATE_LIMITED: X-RateLimit-* headers set; Retry-After honored.	table
+p5	642	5.3.6.1	mechanism	endpoint	none		is	states		429 RATE_LIMITED: Retry-After is a constant, never read from the limited key's state; a refusal under load carries referrals.	table
 p5	643	5.3.6.1	mechanism	endpoint	none		is	states		500 INTERNAL_ERROR: server-side fault; request_id usable for support.	table
 p5	644	5.3.6.1	mechanism	endpoint	none		is	states		503 SUBSTRATE_LAGGING: substrate replication lag exceeds liveness bound.	table
 p5	646	5.3.6.1	kernel	admission_order	none	*	is	states	8.11.4,2.6.7,5.3.4,2.1	Admission refusal tokens (attestation_type_unregistered, federation_malformed_row, federation_set_semantics_unsorted, asserted_at_stale, trust_root_head_unwitnessed, trust_root_head_stale, census tokens) are refusal reasons in the row's refusal, not HTTP statuses.	
-p5	648	5.3.6.1	mechanism	endpoint	none		is	states		Every response carries X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset.	
+p5	648	5.3.6.1	mechanism	endpoint	none		is	states		A response carries no limit's remaining count or reset time.	
 p5	652	5.4	mechanism	wire	none		is	states		The scope-privacy primitives are additive to the wire layer; the 1+4 surface is unchanged.	
 p5	656	5.4.1	mechanism	wire	none		is	states	4.4.3.4	record_id is a deterministic group-keyed HMAC commitment: every MLS group member derives the identical 32-byte tag, non-members see an unlinkable tag; it is a pure function, never a queryable authority.	
 p5	658	5.4.1	mechanism	wire	none		MUST	states	5.3.3.1	record_id_input (CBOR dCE four-entry map), the K_record_id derivation and the resulting HMAC tag are byte-identical across producer, substrate and every consumer.	
