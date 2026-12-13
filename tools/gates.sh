@@ -29,7 +29,8 @@ cp "$S/gate.out" "$S/check_claims.out"
 run python3 tools/check_links.py
 run python3 tools/check_stale_refs.py
 # The checks CI's consistency job runs beside the ones above. The two companion-draft checks
-# (tools/build_ietf_companion.py ... --check) stay in CI only: the text render differs by tool version.
+# (tools/build_ietf_companion.py ... --check) stay in CI only. They rebuild a submitted draft, and once another
+# author's draft it cites is revised, the text comparison fails where that reference entry crosses a page break.
 run python3 tools/build_refusal_tokens.py --check
 run python3 tools/build_refusal_tokens.py --self-test
 run python3 tools/vendor_models.py --check
