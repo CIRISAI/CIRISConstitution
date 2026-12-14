@@ -17,6 +17,7 @@ viewer the screen draws:
 | facts | `wire` and `by_rule` facts with their value, a `not_sent` fact as not sent | `manifests/choice_item.cddl` |
 | waiting | every held row the viewer may see that is not kept, with the rows it waits on | `causal_kernel.kept`, `route.needs` |
 | inert | every kept object or act that concludes nothing, as counting for nothing | the conclusion layer |
+| entries | for a write, the scope it is entered at: the scope of the ItemRow its act is drawn on, where a ScopePill on that row draws its scope, the write sends nothing chosen or entered off it and no DestinationPicker places it; for a share or a forward, the scope where the thing it sends was chosen, which is such a row's scope or else the surface of the card it was chosen on, whatever was picked or opened afterwards; otherwise the scope of the surface of its card, which is the scope the card is opened in, or `self` for a surface opened in no one circle, as a list of items of several circles is. A scope is a circle and its group. A DestinationPicker chooses where a row is placed, and a pick never decides where a write is entered | `manifests/ui_primitives.json` law L6; CC 4.5.13 |
 | flights | every start of a write in flight the viewer made, each in its own one outcome (`pending`, `failed`, `done`), with how it started and what it sends as the press fixed them, its progress as the node answered it or as this device's count drawn as sent, its Stop while pending, and the node's answer | `manifests/ui_primitives.json` `write_outcomes`, laws L3, L6, L12, L13 |
 
 Standing over an object is read from the rows: `author` and `subject` off the row, `member` and the four duty
@@ -36,6 +37,7 @@ key. `now` is read only against a row's own stated end, which draws an admitted 
 | 6 | waiting is drawn as waiting, with what it waits on, never as refused and never as done | `waiting_as_refused`, `waiting_as_done`, `waiting_unnamed` |
 | 7 | each start of a write in flight is drawn in its own one outcome; how it started and what it sends are the press's; progress only while pending, a number only as the node answered or as this device's count drawn as sent; a Stop only while pending, one step, naming the withdraw that follows or that the rows remain; failed is no answer and never a refusal; a refusal ends in done and is drawn | `progress_unanswered`, `sent_as_received`, `progress_after_end`, `failed_as_refused`, `stop_after_end`, `stop_unnamed`, `stop_confirmed`, `resend_at_answer` |
 | 8 | a write that signs no row is confirmed exactly when it cannot be undone; a stop, signed or not, is confirmed or one step as CC 4.5.13 places it (confirmed when it can be undone and its control is drawn where the person lands, one step when it is reached by navigating, one step wherever it is drawn when its delay can harm a person), and its confirmation asks for nothing else | `rowless_irreversible_unconfirmed`, `rowless_undoable_confirmed`, `landing_stop_unconfirmed`, `navigated_stop_confirmed`, `harmful_delay_stop_confirmed`, `stop_confirm_asks_more` |
+| 9 | a write is entered at the scope of the ItemRow its act is drawn on, where a ScopePill on that row draws its scope, the write sends nothing chosen or entered off it and no DestinationPicker places it; a share or a forward is entered where the thing it sends was chosen (at such a row's scope, else at the surface of the card it was chosen on), whatever was picked or opened afterwards; any other write is entered at the surface of its card, which is `self` for a surface opened in no one circle; a pick never decides where a write is entered; two scopes are the same only when their circle and their group are, so a row placed in another room widens. A break is caught only by a write drawn wrong | `row_entry_undrawn`, `carried_as_row_entry`, `pick_as_entry`, `opened_as_entry`, `list_as_undeclared`, `group_ignored` |
 
 Properties 1 to 6 run over three sets of worlds. **story**: the (view, standing) pairs of `manifests/mesh_story_trace.json`,
 where the items drawn must equal the queue the story served. **grid**: every family, lifecycle state, standing
@@ -48,7 +50,16 @@ subset of acts on it, and a row that waits or not, seen by the two holders, the 
 Property 8 runs over writes that sign no row and over stops, each at both places a control can be drawn. Property 7 runs over **flights**: a write in flight entered on its own scope, on a narrower surface and with no
 `entered_at`, in each outcome, with and without a progress answer, with and without this device's count of what it sent, with and without rows already admitted, with each thing a Stop may
 leave, with and without a refusal, and with the person's input unchanged or changed since the press; and two starts of one write, each drawn in its own
-outcome. `manifests/ui_primitives.json` `model.breaks` lists the breaks a card author reads, and
+outcome. Property 9 runs over **entries**: a card opened in the person's own space, in one of two rooms of a circle or
+in a household, and a surface opened in no one circle; an act off every row, and on a row of each scope whose pill
+draws its scope or does not; a write that sends something chosen or entered off the row or does not; a share or a
+forward of a thing chosen on a card at each scope or on a surface opened in no one circle, off every row or on a row of
+each scope that draws its scope or does not; a picker that chose each scope, or none; and five writes. Two of them, a
+message and a consent, are read by where they are entered. The other three are controls: a membership offer is always
+confirmed, and its decline and a withdrawal are always one step. The scope of a row's item is given to each world, and
+so is the group of a card opened in one circle: that a pill draws the scope of the surface its row opens, and that a
+card's group is the one its rows land in, are the card's claims (`csd/CSD.md`, Section 11).
+`manifests/ui_primitives.json` `model.breaks` lists the breaks a card author reads, and
 `tools/check_ui_primitives.py` holds that list to the breaks planted here.
 `screen_expected.tsv` records the verdict of every break and the counts.
 

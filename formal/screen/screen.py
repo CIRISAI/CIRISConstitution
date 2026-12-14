@@ -36,6 +36,17 @@ Standing over an object is read from the rows (seat.py and the row itself, forma
 
   rowless   a write that signs no row (`rowless`), and a stop (`stop`, `signed_stop`): a ConfirmSheet as CC 4.5.13 places it.
 
+  entries   where a write is entered (`surface_of`, `chosen`, `entered`, `entry_item`; CSD/5 L6). A scope is a circle,
+            and its group where the circle has more than one, so a row placed in another room widens. A write whose
+            act is drawn on an ItemRow is entered at the scope of that row's item where a ScopePill on the row draws
+            that scope, the write sends nothing chosen or entered off the row and no DestinationPicker places it. A
+            share or a forward sends a thing chosen before its destination and is entered where that thing was
+            chosen: at the scope of an ItemRow whose pill draws it, and otherwise at the surface of the card it was
+            chosen on. A destination picked or opened afterwards does not move it. Any other write is entered at the
+            surface of its card: the scope the card is opened in, and `self` for a surface opened in no one circle,
+            as a list of items of several circles is. A DestinationPicker chooses where a row is placed. Its entry is
+            no ItemRow, and a pick never decides where a write is entered.
+
 MUT names deliberate breaks; formal/screen/check_screen.py switches each on and must see it caught.
 """
 import json
@@ -86,13 +97,23 @@ def may(family, state, standing, atoms=None):
     return out
 
 
+def circle_of(scope):
+    """A scope is a circle, and its group where the circle has more than one, written `(circle, group)`. `self` is
+    written by its name alone. The story, the grid and the generated worlds write every scope by its circle alone; the
+    entry worlds write every scope but `self` with its group. The two forms are never compared with each other."""
+    return scope[0] if isinstance(scope, tuple) else scope
+
+
 def widens_at(t, scope, prior=None, entered_at=None, atoms=None):
     """Does the row this transition signs widen, placed at `scope` from a surface at `entered_at` and replacing a row
-    at `prior`? CC 4.5.13: widening is read from where a row is entered; with no `entered_at` the boolean is read."""
+    at `prior`? CC 4.5.13: widening is read from where a row is entered; with no `entered_at` the boolean is read. Two
+    scopes are the same when their circle and their group are, so a row placed in another room of one circle widens.
+    `by_scope_change` compares circles alone, as the manifest's `_meta.widens_when` reads it: wider than the row it
+    replaces."""
     w = t["widens"]
     if not stage_of(w, atoms): return False
-    if w.get("when") == "by_scope": return entered_at is None or scope not in ("self", entered_at)
-    if w.get("when") == "by_scope_change": return prior is not None and SCOPES.index(scope) > SCOPES.index(prior)
+    if w.get("when") == "by_scope": return entered_at is None or not (circle_of(scope) == "self" or scope == entered_at)
+    if w.get("when") == "by_scope_change": return prior is not None and SCOPES.index(circle_of(scope)) > SCOPES.index(circle_of(prior))
     return True
 
 
@@ -102,6 +123,7 @@ def confirm_cell(t, scope, prior=None, entered_at=None, atoms=None):
     if not (c["value"] if "confirm_ignores_stage" in MUT else stage_of(c, atoms)): return False
     if "widens_from_self" in MUT: entered_at = "self"
     if "undeclared_as_own" in MUT and entered_at is None: entered_at = scope
+    if "group_ignored" in MUT: scope, entered_at = circle_of(scope), (None if entered_at is None else circle_of(entered_at))
     if c.get("when") == "if_widens" and "confirm_ignores_when" not in MUT: return widens_at(t, scope, prior, entered_at, atoms)
     return True
 
@@ -298,6 +320,51 @@ def signed_stop(family, verb, reach, delay_harms=False, scope="self", entered_at
     """A stop that signs a row: the cell says whether the row alone is confirmed, and `stop` adds the placement."""
     t = next(x for x in FAM[family]["transitions"] if x["verb"] == verb)
     return stop(family, verb, not confirm_cell(t, scope, None, entered_at), reach, delay_harms)
+
+
+# ---- where a write is entered (CC 4.5.13, CSD/5 L6) -------------------------------------------------------
+def surface_of(opened_in=None):
+    """The scope a write is entered at on a card's surface. A card opened in one scope (a room, a household, the
+    person's own circle) is a surface at that scope. A surface opened in no one circle, as a list of items of several
+    circles is, has none of its own, and a write entered on it says `entered_at: self`: a row placed from it widens
+    unless it is placed at `self` (CC 4.5.13: "A row placed at any other scope but `self` widens")."""
+    if opened_in is not None: return opened_in
+    return None if "list_as_undeclared" in MUT else "self"
+
+
+def chosen(surface, on_row=None):
+    """The scope a thing is chosen at, for a share or a forward. `surface` is the scope of the surface of the card it
+    is chosen on, and `on_row` the ItemRow it is chosen on, as (the scope of that row's item, whether a ScopePill on
+    the row draws that scope), or None for a thing chosen off every row. A thing chosen on a row whose pill draws its
+    scope is chosen at that scope, and any other thing at the surface of its card."""
+    if on_row is not None:
+        scope, drawn = on_row
+        if drawn or "row_entry_undrawn" in MUT: return scope
+    return surface
+
+
+def entered(surface, on_row=None, carried=False, picked=None, thing=None):
+    """The scope a write is entered at. `surface` is the scope of the surface of the card the write is drawn on.
+    `on_row` is the ItemRow its act is drawn on, as (the scope of that row's item, whether a ScopePill on the row
+    draws that scope), or None for an act off every row. `carried` says that the write sends something chosen or
+    entered off that row. `picked` is the scope a DestinationPicker chose: it is where the row is placed, it never
+    decides where the write is entered, and a write that a picker places is not entered on a row. `thing` is None
+    when the write is no share and no forward; else it is where the thing it sends was chosen before its destination
+    was picked or opened, as the two arguments of `chosen`."""
+    if picked is not None and "pick_as_entry" in MUT: return picked
+    if thing is not None and "opened_as_entry" not in MUT: return chosen(*thing)
+    if on_row is not None:
+        scope, drawn = on_row
+        off_row = carried or picked is not None
+        if (drawn or "row_entry_undrawn" in MUT) and (not off_row or "carried_as_row_entry" in MUT): return scope
+    return surface
+
+
+def entry_item(family, verb, placed, surface, on_row=None, carried=False, picked=None, thing=None, atoms=None):
+    """One write as drawn, a ConfirmSheet or one step: its row is placed at `placed` (the scope a picker chose, where
+    one did) and entered where `entered` reads."""
+    t = next(x for x in FAM[family]["transitions"] if x["verb"] == verb)
+    return item(t, placed, atoms, None, entered(surface, on_row, carried, picked, thing))[2]
 
 
 def waits_on(r, offered, kept):

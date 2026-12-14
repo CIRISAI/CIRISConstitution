@@ -1,7 +1,7 @@
 {
  "_meta": {
   "standard": "CSD/5",
-  "draft": 5,
+  "draft": 6,
   "status": "draft. Hand-written, and the standard's one copy: a client vendors this file at a pinned commit of this repository and checks its screens against it.",
   "says": "A screen is a function of the node's answers, the person's input and the context it is opened in. This file names the parts a screen is built from, the states a part bound to a read may be in, and the laws every screen keeps.",
   "builds_on": {
@@ -27,9 +27,10 @@
   "derived": "A tag is written by nobody. It is derived from (primitive, surface, instance, slot, key); in the client's source only ui/primitives builds one."
  },
  "shell_prefixes": {
-  "circle": "a circle in the shell",
-  "tab": "a tab of a circle",
-  "nav": "a row under a tab",
+  "circle": "a circle drawn as a top-level place of the shell",
+  "destination": "a top-level place of the shell that is not a circle",
+  "tab": "a tab of a top-level place",
+  "nav": "a row under a tab or a top-level place",
   "screen": "a screen root"
  },
  "context": {
@@ -154,7 +155,7 @@
   "L3": "An honest zero. A StateBlock's state belongs to the outcome of the read it is bound to: `error` only when the read failed, `loading` only while it is pending, and never `empty` or `populated` unless the node answered. Anything else drawn from a read is present only when that read was answered, and anything drawn from a preview only while the preview is held. Anything drawn from the progress of a write in flight is present only while that write is `pending`. A number in it is what the node answered, or this device's count of what it sent, drawn as sent, never as received, stored or delivered.",
   "L4": "An honest number. A Metric shows a value only when its read was answered and the value was sent.",
   "L5": "A reasoned refusal. An Action that is present and disabled names the reason it shows. An act that is not the reader's to know is absent. A card writes `reason: null` for a disabled Action that draws no reason today; each is counted in the baseline and the count may only fall.",
-  "L6": "Confirmed when it widens or has no way back, and only then. A write is `confirm: true` when CIRISConstitution manifests/transitions.json says so for its family and verb, at its stage where the cell answers one: the row widens, or the table offers no way back (CC 4.5.13). Where the cell's `when` is `if_widens`, the row widens exactly when the scope it is placed at is neither `self` nor the scope of the surface it is entered on (its `entered_at`): the circle the card is opened in, and its group where the circle has more than one. Such a write is sent only from the confirm of a ConfirmSheet. Every other write takes one step: an Action sends it and no sheet stands in front of it, so withdrawing a consent or leaving a membership is never slowed by a confirm. A write in flight is confirmed or not once, at the press that starts it, and never asked again while it runs; a confirmed one starts only from its ConfirmSheet. The same write MAY be started again while an earlier start is pending: each start is its own press, with its own confirm and its own outcome. Every write says which it is. (CC formal/event_lifecycle: confirm_is_lookup, exit_is_one_step.) A write that signs no row is confirmed when it cannot be undone, as an erasure of the person's own data cannot. A stop is confirmed or one step as CC 4.5.13 places it. No other write without a row is confirmed.",
+  "L6": "Confirmed when it widens or has no way back, and only then. A write is `confirm: true` when CIRISConstitution manifests/transitions.json says so for its family and verb, at its stage where the cell answers one: the row widens, or the table offers no way back (CC 4.5.13). Where the cell's `when` is `if_widens`, the row widens exactly when the scope it is placed at is neither `self` nor the scope of the surface it is entered on (its `entered_at`). A scope is a circle, and its group where the circle has more than one, so a row placed in another group of the same circle widens. A write is entered at the scope of an ItemRow's item where each of its acts is drawn on that row, a ScopePill on the row draws that scope, and it sends nothing chosen or entered off the row. A local belongs to the card and not to a row, so the `sends:` of such a write is empty, and no DestinationPicker places it. The scope of a row's item is the scope of the surface that the row opens, and a row that opens no surface in one scope has none. A share or a forward sends a thing chosen before its destination, and is entered where that thing was chosen: a destination picked or opened afterwards does not move it. A thing chosen on an ItemRow whose ScopePill draws its scope is chosen at that scope, and any other thing at the surface of the card it is chosen on. Any other write is entered at the surface of the card it is drawn on: the circle the card is opened in, and its group where the circle has more than one. A surface opened in no one circle, as a list of items of several circles is, has no scope of its own, and a write entered on it says `entered_at: self`. A card opened in no one circle reads no `circle` from the context, and a filter over its list is not one. A DestinationPicker chooses the scope a row is placed at. An entry of a DestinationPicker is not an ItemRow, and a pick never decides where a write is entered and is never the confirm. A write that is `confirm: true` is sent only from the confirm of a ConfirmSheet. Every other write takes one step: an Action sends it and no sheet stands in front of it, so withdrawing a consent or leaving a membership is never slowed by a confirm. A write in flight is confirmed or not once, at the press that starts it, and never asked again while it runs; a confirmed one starts only from its ConfirmSheet. The same write MAY be started again while an earlier start is pending: each start is its own press, with its own confirm and its own outcome. Every write says which it is. (CC formal/event_lifecycle: confirm_is_lookup, exit_is_one_step.) A write that signs no row is confirmed when it cannot be undone, as an erasure of the person's own data cannot. A stop is confirmed or one step as CC 4.5.13 places it. No other write without a row is confirmed.",
   "L7": "The preview is the execution. A write that has a preview is sent only while that preview is held, and sends only values the preview covered (CC formal/event_lifecycle preview_is_execution).",
   "L8": "A function of its inputs. What is drawn is decided by the card's context, local state and read outcomes and by nothing else; a guard names only what the card declares.",
   "L9": "Nothing declared is unreachable. Every instance is present in some reachable state and every declared state of a StateBlock is reached.",
@@ -192,7 +193,11 @@
     "flag",
     "act"
    ],
-   "keyed": true
+   "keyed": true,
+   "laws": [
+    "L6"
+   ],
+   "note": "A row stands for one item. A write whose every act is drawn on the row is entered at the scope of that item only where a ScopePill on the row draws it, the write's `sends:` is empty and no DestinationPicker places it (L6)."
   },
   "ScopePill": {
    "prefixes": [
@@ -202,7 +207,10 @@
     "group"
    ],
    "keyed": false,
-   "note": "One pill; the group name is a slot, present when the circle has more than one group."
+   "laws": [
+    "L6"
+   ],
+   "note": "One pill; the group name is a slot, present when the circle has more than one group. It draws a scope that a read serves, named by one of the circles of `context`, and never a grouping of the client's own. On an ItemRow it draws the scope of that row's item, and no other scope that the item reports, and it declares the row's `per:` (L6)."
   },
   "Chip": {
    "prefixes": [
@@ -320,7 +328,11 @@
    "slots": [
     "group"
    ],
-   "keyed": true
+   "keyed": true,
+   "laws": [
+    "L6"
+   ],
+   "note": "A list of places a person chooses among, to say where a row goes. A pick chooses the scope a row is placed at, with its group. An entry is not an ItemRow: a pick never decides where a write is entered, and it is never the confirm (L6)."
   },
   "Field": {
    "prefixes": [
@@ -505,8 +517,14 @@
    "landing_stop_unconfirmed": "take a stop that can be undone in one step where its control is drawn on a surface the person reaches without choosing to go to it",
    "navigated_stop_confirmed": "put a ConfirmSheet in front of a stop that can be undone when its control is reached by navigating",
    "harmful_delay_stop_confirmed": "put a ConfirmSheet in front of a stop whose delay can harm a person",
-   "stop_confirm_asks_more": "ask for more than the one step in the confirmation of a stop: a reason, a typed word or a wait"
+   "stop_confirm_asks_more": "ask for more than the one step in the confirmation of a stop: a reason, a typed word or a wait",
+   "row_entry_undrawn": "read a row that does not draw its scope as a surface at that scope, for a write drawn on it or for a thing chosen on it",
+   "carried_as_row_entry": "read a write that sends something chosen or entered off a row, or that a DestinationPicker places, as entered at that row's scope",
+   "pick_as_entry": "read a write as entered at the scope a DestinationPicker chose",
+   "opened_as_entry": "read a share or a forward as entered at a destination opened after the thing was chosen",
+   "list_as_undeclared": "read a write on a surface opened in no one circle as one that declares no `entered_at`, so that a row placed at `self` is confirmed",
+   "group_ignored": "read a scope by its circle alone, so that a row placed in another group of the same circle does not widen"
   },
-  "writes": "A write declares `sends:` (and `adds:`) the local values it carries, `confirm:` true or false, `row:` the family and verb of the row it signs, or null when it signs none, with the scope that row is placed at wherever the card's format keeps it, and `entered_at:` the scope of the surface it is entered on; a write that declares no `entered_at:` is read by the cell's boolean, which never under-states. A write that runs past its press (an upload, a call join) declares `in_flight: true` and has the outcomes of `write_outcomes`; a write that declares nothing is instantaneous and has none. A write is in flight only until its answer: a session that goes on after the answer (a call after its join is answered) is not a write in flight, and leaving it is an exit of the card, not a Stop. The family is a family of manifests/namespace_registry.json; `confirm` is the cell of manifests/transitions.json for that family and verb, at the write's stage where the cell answers one and narrowed by its `when` (L6), which is one value for each, so a card's copy is checked by lookup. A write with `row: null` declares `way_back: none` when it cannot be undone, as an erasure of the person's own data cannot. A write is a stop when it declares `reach:`. `reach: landing` says that its control is drawn on a surface the person reaches without choosing to go to it: the opening surface, or anything that persists across surfaces (a bar, a widget, a notification action, a lock-screen control). `reach: navigated` says otherwise. A stop declares `delay_harms: true` when a delay in it can harm a person. The cell of manifests/transitions.json does not change for a stop, and the law reads the cell and the placement. A stop that can be undone is confirmed when it is `landing` and takes one step when it is `navigated`. A stop that declares `delay_harms: true` takes one step wherever it is drawn. A stop that cannot be undone and does not declare `delay_harms` is confirmed. The confirmation of a stop is a ConfirmSheet that asks for nothing else: no reason, no typed word, no wait. A write that is not a stop, has `row: null` and `way_back: none` MUST have `confirm: true`. A write that is not a stop, has `row: null` and no `way_back: none` MUST NOT be confirmed in any mode (`true`, `step` or `held`). A `way_back` on a write that signs a row MUST fail, because the cell decides there. No verb of manifests/transitions.json is a stop verb, so a checker cannot know that a write is a stop unless the card says so, and a stop that declares no `reach` is not checked. The Stop of a write in flight is one step as L13 says, and `reach` does not govern it."
+  "writes": "A write declares `sends:` (and `adds:`) the local values it carries, `confirm:` true or false, `row:` the family and verb of the row it signs, or null when it signs none, with the scope that row is placed at wherever the card's format keeps it, and `entered_at:` the scope of the surface it is entered on: one circle, the context `circle`, or `item`. `item` is the scope of the item of the ItemRow the write is drawn on, and a row MAY be placed there too. A write entered at that scope says `entered_at: item`, its `sends:` is empty and every act that issues it declares the row's `per:`. No other write says `entered_at: item` (L6). A write that declares no `entered_at:` is read by the cell's boolean, which never under-states. A write that runs past its press (an upload, a call join) declares `in_flight: true` and has the outcomes of `write_outcomes`; a write that declares nothing is instantaneous and has none. A write is in flight only until its answer: a session that goes on after the answer (a call after its join is answered) is not a write in flight, and leaving it is an exit of the card, not a Stop. The family is a family of manifests/namespace_registry.json; `confirm` is the cell of manifests/transitions.json for that family and verb, at the write's stage where the cell answers one and narrowed by its `when` (L6), which is one value for each, so a card's copy is checked by lookup. A write with `row: null` declares `way_back: none` when it cannot be undone, as an erasure of the person's own data cannot. A write is a stop when it declares `reach:`. `reach: landing` says that its control is drawn on a surface the person reaches without choosing to go to it: the opening surface, or anything that persists across surfaces (a bar, a widget, a notification action, a lock-screen control). `reach: navigated` says otherwise. A stop declares `delay_harms: true` when a delay in it can harm a person. The cell of manifests/transitions.json does not change for a stop, and the law reads the cell and the placement. A stop that can be undone is confirmed when it is `landing` and takes one step when it is `navigated`. A stop that declares `delay_harms: true` takes one step wherever it is drawn. A stop that cannot be undone and does not declare `delay_harms` is confirmed. The confirmation of a stop is a ConfirmSheet that asks for nothing else: no reason, no typed word, no wait. A write that is not a stop, has `row: null` and `way_back: none` MUST have `confirm: true`. A write that is not a stop, has `row: null` and no `way_back: none` MUST NOT be confirmed in any mode (`true`, `step` or `held`). A `way_back` on a write that signs a row MUST fail, because the cell decides there. No verb of manifests/transitions.json is a stop verb, so a checker cannot know that a write is a stop unless the card says so, and a stop that declares no `reach` is not checked. The Stop of a write in flight is one step as L13 says, and `reach` does not govern it."
  }
 }

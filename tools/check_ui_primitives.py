@@ -17,7 +17,8 @@ of those is either closed inside the file or is another manifest's vocabulary. T
   8. `write_outcomes` is not `pending`, `failed` and `done`, its `pending` and `failed` are not
      outcomes a read has too, or no primitive carries the law of a write in flight's Stop;
   9. `model.breaks` names a break formal/screen does not plant and catch (formal/screen/screen_expected.tsv),
-     or leaves out a break of a write in flight or of a write that signs no row (properties 7 and 8 there);
+     or leaves out a break of a write in flight, of a write that signs no row or of where a write is entered
+     (properties 7, 8 and 9 there);
  10. `model.breaks` leaves out a break of a write that signs no row or of a stop (`rowless_irreversible_unconfirmed`,
      `rowless_undoable_confirmed`, `landing_stop_unconfirmed`, `navigated_stop_confirmed`,
      `harmful_delay_stop_confirmed`, `stop_confirm_asks_more`), or the registry still names a ruled write.
@@ -102,8 +103,8 @@ def main():
     listed = set(ui["model"].get("breaks", {}))
     for b in sorted(listed - {b for _, b, v in planted if v == "caught"}):
         errs.append(f"model.breaks: {b} is not a break formal/screen plants and catches")
-    for b in sorted({b for p, b, _ in planted if p in ("7", "8")} - listed):
-        errs.append(f"model.breaks: the break {b} of formal/screen (a write in flight, or a write that signs no row) is not listed")
+    for b in sorted({b for p, b, _ in planted if p in ("7", "8", "9")} - listed):
+        errs.append(f"model.breaks: the break {b} of formal/screen (a write in flight, a write that signs no row, or where a write is entered) is not listed")
 
     headings = set()
     for part in (ROOT / "constitution").glob("part_*.md"):

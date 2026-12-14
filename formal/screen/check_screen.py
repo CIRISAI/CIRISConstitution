@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_screen.py: the eight properties of formal/screen/screen.py over five sets of worlds, each with its breaks.
+"""check_screen.py: the nine properties of formal/screen/screen.py over six sets of worlds, each with its breaks.
 
   story   the 98 (view, standing) pairs of manifests/mesh_story_trace.json: the items drawn are the queue the story
           served, and properties 1 to 3 hold at every step.
@@ -14,6 +14,16 @@
   flights every write in flight at a small bound (three places, each outcome, the node's progress answer or none,
           this device's count of what it sent or none, rows already admitted or none, what a Stop leaves, a refusal
           or none, the input since the press), and two starts of one write: property 7.
+  rowless every write that signs no row, undoable or not, and every stop: undoable or not, drawn where the person
+          lands or reached by navigating, with a delay that harms or not, signing a row or none: property 8.
+  entries every write at a small bound by where it is entered: a card opened in one scope (the person's own, one of
+          two rooms of a circle, a household) or a surface opened in no one circle; the act off every row, or on a row
+          of each scope whose pill draws its scope or does not; sending something chosen or entered off the row or
+          not; a share or a forward of a thing chosen on a card at each scope or on a surface opened in no one
+          circle, off every row or on a row of each scope that draws its scope or does not; a picker that chose each
+          scope, or none; the row placed where the picker chose, else at each scope: property 9. Two of the five
+          writes are read by where they are entered. The other three are controls: one is always confirmed and two
+          are always one step.
 
 The properties:
   1 nothing drawn that the door refuses       every item drawn is a transition the viewer's standing admits
@@ -29,17 +39,28 @@ The properties:
   5 a fact not sent is never drawn as sent
   6 waiting is shown as waiting               a held row that waits on a missing row is drawn as waiting, with the
                                               rows it waits on, never as refused and never as done
-  8 a write that signs no row, and a stop     a write that signs no row is confirmed when it cannot be undone; a stop, signed or
-                                              not, is confirmed or one step as CC 4.5.13 places it, and its
-                                              confirmation asks for nothing else
   7 a write in flight                         each start drawn in its own one outcome of `write_outcomes`; how it
                                               started and what it sends are those of the press; progress only while
                                               pending, a number only as the node answered or as this device's count
                                               drawn as sent; a Stop only while pending, one step, naming the
                                               withdraw that follows or that the rows remain; failed is no answer and
                                               never a refusal; a refusal ends in done and is drawn
+  8 a write that signs no row, and a stop     a write that signs no row is confirmed when it cannot be undone; a stop, signed or
+                                              not, is confirmed or one step as CC 4.5.13 places it, and its
+                                              confirmation asks for nothing else
+  9 where a write is entered                  a write on an ItemRow whose pill draws its scope, sending nothing
+                                              chosen or entered off the row and placed by no picker, is entered at
+                                              that row's scope; a share or a forward is entered where the thing it
+                                              sends was chosen (at such a row's scope, else at the surface of the
+                                              card it was chosen on), whatever was picked or opened afterwards; any
+                                              other write is entered at the surface of its card, which is `self` for
+                                              a surface opened in no one circle; a pick never decides where a write
+                                              is entered; two scopes are the same only when circle and group are
+                                              (CC 4.5.13, L6)
 
-Every break of screen.MUT is run against the set its property reads and must be caught. Writes or checks
+Every break of screen.MUT is run against the set its property reads and must be caught. A break of property 9 is
+caught only by a write drawn wrong, a ConfirmSheet for one step or one step for a ConfirmSheet; a scope read wrong
+that draws nothing wrong is counted apart. Writes or checks
 formal/screen/screen_expected.tsv. No output line carries the word the gate reads as failure.
 
   python3 formal/screen/check_screen.py            # exit 1 on a breach, a break not caught or a changed verdict
@@ -77,6 +98,8 @@ BREAKS = {  # break -> the property that must catch it
     "stop_unnamed": 7, "stop_confirmed": 7, "resend_at_answer": 7, "sent_as_received": 7,
     "rowless_irreversible_unconfirmed": 8, "rowless_undoable_confirmed": 8, "landing_stop_unconfirmed": 8,
     "navigated_stop_confirmed": 8, "harmful_delay_stop_confirmed": 8, "stop_confirm_asks_more": 8,
+    "row_entry_undrawn": 9, "carried_as_row_entry": 9, "pick_as_entry": 9, "opened_as_entry": 9, "list_as_undeclared": 9,
+    "group_ignored": 9,
 }
 
 
@@ -340,11 +363,86 @@ def run_rowless(errs):
     return n
 
 
+# ---- where a write is entered ---------------------------------------------------------------------------
+ROOM_A, ROOM_B, HOUSE = ("community", "a"), ("community", "b"), ("family", "h")
+ENTRY_SCOPES = ("self", ROOM_A, ROOM_B, HOUSE)
+ENTRY_WRITES = (("chat:*", "attest", {}), ("consent:{kind}", "attest", {}), ("membership:{stage}", "attest", {}),
+                ("membership:{stage}", "attest", {"stage": "decline"}), ("chat:*", "withdraw", {}))
+
+
+def chosen_truth(thing):
+    """The reading, written apart from the model: where the thing a share or a forward sends was chosen. `thing` is
+    (the scope the card it is chosen on is opened in, or None for a surface opened in no one circle; the row it is
+    chosen on, or None). A thing chosen on a row whose pill draws its scope is chosen at that scope. Any other thing is
+    chosen at the surface of its card, which is `self` for a surface opened in no one circle."""
+    opened_in, row = thing
+    if row is not None and row[1]: return row[0]
+    return "self" if opened_in is None else opened_in
+
+
+def entered_truth(surface, on_row, carried, thing, picked):
+    """The reading, written apart from the model. A share or a forward is entered where the thing it sends was chosen,
+    whatever surface was opened afterwards. A write on a row that draws its scope, sending nothing chosen or entered
+    off the row and placed by no picker, is entered at the row's scope. Any other write is entered at the surface of
+    its card. A pick never decides it."""
+    if thing is not None: return chosen_truth(thing)
+    row_entry = on_row is not None and on_row[1] and not carried and picked is None
+    return on_row[0] if row_entry else surface
+
+
+def widens_truth(placed, entered_at):
+    """CC 4.5.13: a row placed at `self`, or at the scope of the surface it is entered on, does not widen, and a row
+    placed at any other scope does. A scope is the circle and its group."""
+    return not (placed == "self" or placed == entered_at)
+
+
+def entries():
+    """Every write at a small bound, by where it is entered (see the module's head). `thing` is None for a write that
+    is no share and no forward; else it is where the thing it sends was chosen, before the destination: (the scope the
+    card it is chosen on is opened in, or None for a surface opened in no one circle; the row it is chosen on, or
+    None)."""
+    rows = (None,) + tuple((s, drawn) for s in ENTRY_SCOPES for drawn in (True, False))
+    things = (None,) + tuple((o, r) for o in (None,) + ENTRY_SCOPES for r in rows)
+    for opened_in in (None,) + ENTRY_SCOPES:                  # None: a surface opened in no one circle
+        for on_row in rows:
+            for thing in things:
+                for carried in ((True,) if thing and on_row else (False, True) if on_row else (False,)):
+                    for picked in (None,) + ENTRY_SCOPES:
+                        for placed in ((picked,) if picked else ENTRY_SCOPES):
+                            yield opened_in, on_row, carried, picked, thing, placed
+
+
+def run_entries(errs):
+    """Returns (the writes visited, those of them read by where they are entered). A write drawn wrong goes to
+    property 9. A scope read wrong goes to `entered`, apart, so that a break counts as caught only at the draw."""
+    n = by_entry = 0
+    for opened_in, on_row, carried, picked, thing, placed in entries():
+        surface = "self" if opened_in is None else opened_in
+        at = entered_truth(surface, on_row, carried, thing, picked)
+        where = (f"a write on {'a surface opened in no one circle' if opened_in is None else opened_in}, row {on_row}, "
+                 f"carried={carried}, thing chosen on {thing}, picked={picked}, placed at {placed}")
+        seen = None if thing is None else (SC.surface_of(thing[0]), thing[1])       # the thing, as the model is given it
+        got_at = SC.entered(SC.surface_of(opened_in), on_row, carried, picked, seen)
+        if got_at != at: errs["entered"].append(f"{where}: entered at {got_at}, the reading gives {at}")
+        for fam, verb, atoms in ENTRY_WRITES:
+            n += 1
+            t = next(x for x in SC.FAM[fam]["transitions"] if x["verb"] == verb)
+            w = t["widens"]
+            by_entry += bool(SC.stage_of(w, atoms)) and w.get("when") == "by_scope"
+            widens = bool(SC.stage_of(w, atoms)) and (w.get("when") != "by_scope" or widens_truth(placed, at))
+            want = "sheet" if widens or not t["undo"]["value"] else "one_step"
+            got = SC.entry_item(fam, verb, placed, SC.surface_of(opened_in), on_row, carried, picked, seen, atoms)
+            if verb in SC.EXITS and got != "one_step": errs[9].append(f"{where}: the exit {fam} {verb} is not one step")
+            elif got != want: errs[9].append(f"{where}: {fam} {verb} {atoms} drawn {got}, CC 4.5.13 gives {want}")
+    return n, by_entry
+
+
 def run(breaks=None, limit=None):
     """The property suites with the breaks in `breaks` switched on; returns (counts, errs)."""
     SC.MUT.clear(); SC.MUT.update(breaks or ())
-    errs = {p: [] for p in range(1, 9)}
-    counts = {"rowless": run_rowless(errs), "flights": run_flights(errs), "story": run_story(errs),
+    errs = {**{p: [] for p in range(1, 10)}, "entered": []}
+    entries_n, by_entry = run_entries(errs)
+    counts = {"rowless": run_rowless(errs), "flights": run_flights(errs), "entries": entries_n, "by_entry": by_entry, "story": run_story(errs),
               "grid": run_grid(errs, families=list(SC.FAMILIES_FOR_BREAKS) if breaks else None),
               "worlds": run_worlds(errs, limit=limit)}
     SC.MUT.clear()
@@ -357,8 +455,9 @@ def main():
     counts, errs = run()
     rows = []
     breach = sum(len(v) for v in errs.values())
-    for p in range(1, 9):
+    for p in range(1, 10):
         for e in errs[p][:5]: print(f"  property {p} breached: {e}")
+    for e in errs["entered"][:5]: print(f"  property 9 breached, a scope read wrong: {e}")
     for b, p in sorted(BREAKS.items()):
         _, e = run({b}, limit=BREAK_WORLDS)
         caught = len(e[p])
@@ -367,11 +466,13 @@ def main():
     stated = sorted(f"{r['family']} {t['verb']}" for r in SC.TR["rows"] for t in r["transitions"]
                     if t["undo"].get("stated") and t["undo"]["via"] not in {u["verb"] for u in r["transitions"]})
     out += [f"#\tstory steps\t{counts['story']}", f"#\tgrid views\t{counts['grid']}", f"#\tgenerated worlds\t{counts['worlds']}", f"#\twrites in flight\t{counts['flights']}", f"#\twrites that sign no row\t{counts['rowless']}",
+            f"#\twrites by where they are entered\t{counts['entries']}",
+            f"#\tof them, writes read by where they are entered (the others are controls)\t{counts['by_entry']}",
             f"#\tbreaches\t{breach}",
             f"#\tways back the text states that no transition of the table offers (not drawable)\t{len(stated)}"]
     text = "\n".join(out) + "\n"
     print(f"screen: {counts['story']} story steps, {counts['grid']} grid views, {counts['worlds']} generated worlds x "
-          f"{len(VIEWERS)} viewers, {counts['flights']} writes in flight; breaches {breach}")
+          f"{len(VIEWERS)} viewers, {counts['flights']} writes in flight, {counts['entries']} writes by where they are entered; breaches {breach}")
     for p, b, v, n in sorted(rows):
         print(f"  property {p}: break {b:22s} {v} ({n} views)")
     print(f"  measured: {len(stated)} transitions have a way back the text states (CC 2.4.1.1) and no transition of the "

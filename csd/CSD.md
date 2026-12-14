@@ -445,11 +445,41 @@ Where the cell's `when` is `if_widens`, the card MUST decide widening by the res
 > (CC 4.5.13)
 
 A write therefore states two scopes. `row.scope` is where the row is placed. `entered_at` is the scope of the surface it
-is entered on: the circle the card is opened in, and its group where the circle has more than one. The meaning of each
-`when` value is the manifest's `_meta.widens_when`, which this standard does not restate.
+is entered on, as the paragraphs below place it. The meaning of each `when` value is the manifest's `_meta.widens_when`,
+which this standard does not restate.
 
 On a card that reads `circle`, a write that names one circle as its surface MUST be sent only while the card is opened
 in that circle. A checker MUST walk the card's states and hold it.
+
+A scope is a circle, and its group where the circle has more than one. A row placed in another group of the same circle
+therefore widens.
+
+A write is drawn on a row where every act that issues it declares one `per:`, and an ItemRow that declares the same
+`per:` is present wherever such an act is. It is entered at the scope of that row's item where both of these hold.
+
+- A ScopePill that declares the same `per:` is present wherever such an act is, and draws that scope.
+- The write sends nothing chosen or entered off that row, and no DestinationPicker places it. A local belongs to the
+  card and not to a row, so the write's `sends:` is empty.
+
+Such a write MUST say `entered_at: item`, and no other write MAY say it. An entry of a DestinationPicker is not an
+ItemRow. The scope of a row's item is the scope of the surface that the row opens. A row that opens no surface in one
+scope has no such scope. A ScopePill MUST draw a scope that a read serves, and MUST NOT draw a grouping of the client's
+own. On an ItemRow it MUST draw the scope of that row's item, and no other scope that the item reports.
+
+A share or a forward sends a thing that was chosen before its destination. It is entered where that thing was chosen. A
+thing chosen on an ItemRow whose ScopePill draws its scope is chosen at that scope. Any other thing is chosen at the
+surface of the card it is chosen on. A destination picked or opened afterwards MUST NOT change `entered_at`. A card that
+takes the thing by hand-off (Section 7.1) MUST read it so. A taken local that only names the destination does not make a
+write a share or a forward. Where a card cannot name the scope the thing was chosen at, the write MUST name no
+`entered_at`. A DestinationPicker chooses `row.scope`. A pick MUST NOT decide `entered_at`, and MUST NOT stand for the
+confirm of a write that the quoted rule confirms.
+
+Any other write is entered at the surface of the card it is drawn on: the circle the card is opened in, and its group
+where the circle has more than one. On a card that reads `circle`, or that names one circle as its surface, that group
+stays the card's claim (Section 11). A surface opened in no one circle, as a list of items of several circles is, has no
+scope of its own, and a write entered on it MUST say `entered_at: self`. Where the cell's `when` is `if_widens`, that
+write is confirmed exactly when its row is placed at any scope but `self`. A card opened in no one circle MUST NOT read
+`circle`, and a filter over its list MUST NOT stand for one.
 
 A write that names no `entered_at` has two readings in use, and each confirms at least what the quoted rule confirms.
 The registry's `model.writes` reads it by the cell's boolean. A checker reads it by the row's scope alone. Which reading
@@ -582,6 +612,19 @@ Six of them are breaks of a write that signs no row, or of a stop (L6).
 - `stop_confirm_asks_more`: ask for more than the one step in the confirmation of a stop, such as a reason, a typed word
   or a wait.
 
+Six of them are breaks of where a write is entered (L6).
+
+- `row_entry_undrawn`: read a row that does not draw its scope as a surface at that scope, for a write drawn on it or
+  for a thing chosen on it.
+- `carried_as_row_entry`: read a write that sends something chosen or entered off a row, or that a DestinationPicker
+  places, as entered at that row's scope.
+- `pick_as_entry`: read a write as entered at the scope a DestinationPicker chose.
+- `opened_as_entry`: read a share or a forward as entered at a destination opened after the thing was chosen.
+- `list_as_undeclared`: read a write on a surface opened in no one circle as one that declares no `entered_at`, so that
+  a row placed at `self` is confirmed.
+- `group_ignored`: read a scope by its circle alone, so that a row placed in another group of the same circle does not
+  widen.
+
 ## 7. The blocks
 
 ### 7.1 `csd:inputs`
@@ -629,8 +672,10 @@ and compare it with `idle`, `pending`, `failed` or `done`. `observed_by:` is exp
 
 **Rows.** Every write MUST declare `confirm:` and `row:`. A row names its family, its verb, and its `scope:`. The family
 MUST resolve in the pinned namespace registry. The verb MUST be one of the registry's write verbs. The scope MUST be one
-circle, the context `circle`, or an enum local whose values are all circles. The door judges a row at one scope. `row:
-null` is for a write that puts no row on the node, and it MUST say so.
+circle, the context `circle`, an enum local whose values are all circles, or `item`. `item` is the scope of the item of
+the row the write is drawn on (L6), and only a write drawn on a row MAY place its row there. An `entered_at`
+MUST be one circle, the context `circle`, or `item` where L6 allows it. A checker MUST read `item` as equal to `item`
+alone. The door judges a row at one scope. `row: null` is for a write that puts no row on the node, and it MUST say so.
 
 **Confirmed by a step, or by a held answer.** L6 says that a write which widens or has no way back is confirmed. A
 ConfirmSheet usually confirms it, and `confirm: true` says so. A ruling MAY confirm a write another way, and the card
@@ -934,7 +979,7 @@ budget applies to the largest part. A checker MUST fail, naming the part and the
 - A part reads a crossing it does not list, or reads what lives in another part.
 - A write is not in the part of the Fields and Choices that draw what it sends.
 - An answer taken over a local crossing is not in the part of every element that changes that local.
-- A write that says `entered_at` is not in the part of `circle`.
+- On a card that reads `circle`, a write that says `entered_at` is not in the part of `circle`.
 - The open-sheet slot is not listed as an input of exactly one part.
 - A part reaches an item only through a free step, or is over the budget.
 
@@ -1461,6 +1506,8 @@ A card that passes says nothing about the matters below. A reader MUST NOT infer
    were observed on a node.
 8. **Whether a scope is right.** `confirm:` trusts the card's `scope:` and `entered_at:`. That a row lands in the same
    room as the surface, and not another room of the same circle, is the card's claim. Two circle names cannot say it.
+   That a row's ScopePill draws the scope of the surface the row opens is the card's claim too. So is that a write which
+   says `entered_at: item` carries nothing chosen or entered off its row, and that a write is no share and no forward.
 9. **What a covering sheet hides.** L12 counts a Field as drawn while a sheet is open over it. A sheet that lists
    everything it sends under `shows:` does not lean on that.
 10. **That the hash a preview shows is the hash that lands.** The node may stamp a new instant and id onto the values.
