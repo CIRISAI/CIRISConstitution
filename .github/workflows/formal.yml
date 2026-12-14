@@ -1,5 +1,9 @@
 name: formal
 
+# Which jobs a run starts, and how many run at once, is decided by tools/formal_plan.py (its head states the rules):
+# five lanes, one job of a lane at a time, so a run holds at most five runners. A push to an rc branch starts the jobs
+# whose inputs changed since the last run that passed on the branch. A push to main and a manual run start every job.
+#
 # The standing verdict's four configurations close (948,721 distinct states in all, the
 # largest 479,605 to depth 16); allow up to two hours on a small runner. State files go
 # to a temp dir.
@@ -19,13 +23,33 @@ on:
       - 'constitution/part_3_the_namespace.md'
       - '.github/workflows/formal.yml'
 
+permissions:
+  contents: read
+  actions: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  plan:
+    name: Plan — which jobs this run starts (tools/formal_plan.py)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      run: ${{ steps.plan.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The workflow is the one the plan writes; then the jobs this run starts. A plan that does not pass starts every job
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/formal_plan.py --check && python3 tools/formal_plan.py --plan >> "$GITHUB_OUTPUT"
+
   tlc:
     name: TLC — CC 3.2 T8 standing verdict
+    needs: [plan]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',tlc,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -42,6 +66,8 @@ jobs:
 
   mesh:
     name: TLC — the mesh net invariants (formal/mesh_net)
+    needs: [plan, halt]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',mesh,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -69,6 +95,8 @@ jobs:
 
   roster:
     name: Lean — the accord roster rule (formal/accord_roster)
+    needs: [plan, two_path]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',roster,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -91,6 +119,8 @@ jobs:
 
   halt:
     name: TLC — the halt's fire path (formal/accord_halt)
+    needs: [plan, retirement]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',halt,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -167,6 +197,8 @@ jobs:
 
   authority:
     name: Enumeration — licensure, grant, delegation to closure (formal/authority_tree)
+    needs: [plan, reciprocity]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',authority,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -191,6 +223,8 @@ jobs:
 
   guarantees:
     name: TLC + Lean — every guarantee at once (formal/guarantees)
+    needs: [plan, cutover]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',guarantees,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -226,6 +260,8 @@ jobs:
 
   withdraws:
     name: TLC — who may erase a row about a subject (formal/withdraws_admission)
+    needs: [plan, mls_commit]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',withdraws,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -251,6 +287,8 @@ jobs:
 
   self_roster:
     name: TLC — key states under one self (formal/self_roster)
+    needs: [plan, guarantees]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',self_roster,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -286,6 +324,8 @@ jobs:
 
   cewp_node:
     name: TLC — the spine (formal/cewp_node) and the generated closure configurations
+    needs: [plan, mesh]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',cewp_node,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -313,6 +353,8 @@ jobs:
 
   reciprocity:
     name: Lean — from reciprocal service to CIRIS (formal/reciprocity)
+    needs: [plan]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',reciprocity,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -374,6 +416,8 @@ jobs:
 
   retirement:
     name: TLC — the Retirement Standard as a machine (formal/retirement)
+    needs: [plan, root_placement]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',retirement,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -389,6 +433,8 @@ jobs:
 
   suite_churn:
     name: TLC — rotating to another algorithm suite (formal/suite_churn)
+    needs: [plan, consent]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',suite_churn,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -403,6 +449,8 @@ jobs:
 
   receipt_gate:
     name: TLC — no blob moves without a receipt, a small file in its row, the blind door (formal/receipt_gate)
+    needs: [plan, onion_layers]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',receipt_gate,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -417,6 +465,8 @@ jobs:
 
   mls_commit:
     name: TLC — two Commits on one epoch stand as branches, a later Commit decides (formal/mls_commit)
+    needs: [plan, roster]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',mls_commit,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -431,6 +481,8 @@ jobs:
 
   root_placement:
     name: TLC — rows a genesis bundle names that state no placement, and the path to a healthy root (formal/root_placement)
+    needs: [plan, receipt_gate]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',root_placement,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -445,6 +497,8 @@ jobs:
 
   benefit_capacity:
     name: TLC — the people count of an agent's capacity score, evidence only (formal/benefit_capacity)
+    needs: [plan, withdraws]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',benefit_capacity,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -459,6 +513,8 @@ jobs:
 
   consent:
     name: TLC — the consent plane (formal/consent)
+    needs: [plan, census_ballot]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',consent,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -473,6 +529,8 @@ jobs:
 
   two_path:
     name: TLC + Lean — the two-path decision and its corridor (formal/two_path)
+    needs: [plan, cewp_node]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',two_path,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -511,6 +569,8 @@ jobs:
 
   cutover:
     name: TLC — the edition's genesis (formal/ceremony)
+    needs: [plan]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',cutover,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -529,6 +589,8 @@ jobs:
 
   membership:
     name: TLC — the membership ceremony (formal/membership)
+    needs: [plan, authority]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',membership,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -556,6 +618,8 @@ jobs:
 
   onion_layers:
     name: TLC + Lean — the onion layer deal (formal/onion_layers)
+    needs: [plan]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',onion_layers,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -583,6 +647,8 @@ jobs:
 
   mesh_life:
     name: TLC — the life of a mesh, one model that closes (formal/mesh_life)
+    needs: [plan, self_roster]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',mesh_life,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
@@ -608,6 +674,8 @@ jobs:
 
   census_ballot:
     name: TLC + Lean — the census, the secret ballot and the base law (formal/census_ballot)
+    needs: [plan, lean-axioms]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',census_ballot,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -660,6 +728,8 @@ jobs:
 
   lean-axioms:
     name: Lean — the headline theorems rest on core axioms only (formal/lean_axioms.sh)
+    needs: [plan]
+    if: ${{ !cancelled() && (needs.plan.result != 'success' || contains(needs.plan.outputs.run, ',lean-axioms,')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -671,3 +741,16 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Every listed file compiles, no sorry, every axiom report core only; both planted breaks caught
         run: bash formal/lean_axioms.sh
+
+  settled:
+    name: Settled — every job the plan started passed
+    needs: [plan, tlc, reciprocity, authority, membership, cutover, guarantees, self_roster, mesh_life, lean-axioms, census_ballot, consent, suite_churn, onion_layers, receipt_gate, root_placement, retirement, halt, mesh, cewp_node, two_path, roster, mls_commit, withdraws, benefit_capacity]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every job the plan started passed
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: python3 tools/formal_plan.py --settle

@@ -27,13 +27,33 @@ permissions:
   contents: read
   issues: read
   pull-requests: read
+  actions: read   # the first job asks whether a push started a run on the same tree
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  once:
+    # A pull request's run is left out where a push ran this workflow on the same tree (tools/ci_once.py). Where this
+    # job does not pass, or gives no answer, the run goes on.
+    name: Once — whether a push ran this on the same tree
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.once.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The merged tree is the head's tree, and a push of the head started a run that stands
+        id: once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci_once.py consistency.yml >> "$GITHUB_OUTPUT"
+
   claims-registry:
+    needs: [once]
+    if: ${{ !cancelled() && needs.once.outputs.run != 'false' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -151,6 +171,10 @@ jobs:
         run: |
           pip install -q pyyaml
           python3 tools/check_formal_counts.py
+      - name: The formal workflow is the one its plan writes; every job is in one lane; no gated job can read outside formal/
+        run: python3 tools/formal_plan.py --check && python3 tools/formal_plan.py --self-test
+      - name: The answers that leave a pull request's run out where a push ran the same tree
+        run: python3 tools/ci_once.py --self-test
       - name: Implementers' section maps are current
         run: python3 tools/recut_sections.py --evidence-rows --check
       - name: Volume map (toc.tsv volume column) is regenerated from constitution/volumes.tsv
