@@ -466,7 +466,6 @@ license_id	not_a_token		payload or envelope member
 license_validity	not_a_token		family or row-type name
 licensure_delegator_not_authority	concludes_nothing		the text says concludes nothing
 lifts_on_own_end	refusal		the text says refused
-lineage_head	not_a_token		charter or bundle member
 lineage_head_lags_roster	report		read or reported, refuses nothing
 lineage_witness	not_a_token		family or row-type name
 local_data	not_a_token		family or row-type name

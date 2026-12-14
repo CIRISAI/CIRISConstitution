@@ -35,7 +35,6 @@ token	transparency	keep		the trust class of a transparency service
 token	transparency_mode	keep		how a licensing authority publishes its record	Unrelated to a transparency service.
 token	attach_window	keep		the attach window	
 token	attach_window_secs	keep		the attach window, in seconds	
-token	lineage_head	keep		a lineage's head	
 token	lineage_head_lags_roster	keep		a head that does not cover a roster change	
 token	cosignatures	keep		the voices of a counted row	
 token	cosigned	keep		counted under a group's protocol	

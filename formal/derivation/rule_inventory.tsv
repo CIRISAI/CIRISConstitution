@@ -2822,7 +2822,7 @@ p4	1233	4.4.3.33	kernel	trust_fold	none	agent_files	is	restates	4.4.3.34	The def
 p4	1237	4.4.3.34	kernel	trust_fold	none	attestation	is	states		A consumer trusts an attestation if attesting_key_id is in its pinned trust set	
 p4	1239	4.4.3.34	kernel	trust_fold	formula	attestation	is	restates	4.4.2	Aggregate per (dimension, attested_key_id) over trusted attesters by the polarity defaults of 4.4.2; the reader's threshold determines the verdict	
 p4	1241	4.4.3.34	kernel	trust_fold	none	attestation	SHOULD	states	3.2	The recommended default is one acceptance edge to the lineage of the shipped bundle, named by its family_key_id; its holders are read from the bundle in force, never a serving install's key; ciris-canonical is no part of the pin	
-p4	1241	4.4.3.34	mechanism	steward	none		is	restates	5.3.4,3.2	Cold start fetches /v1/trust-root/bundle, re-derives its quorum against out-of-band pins, holds a witnessed lineage head inside attach_window, persists anchors locally	
+p4	1241	4.4.3.34	mechanism	steward	none		is	restates	5.3.4,3.2	Cold start fetches /v1/trust-root/statements, re-derives its quorum against out-of-band pins, holds a witnessed lineage head inside attach_window, persists anchors locally	
 p4	1241	4.4.3.34	mechanism	endpoint	none		is	states		/v1/accord-holders is a projection to cross-check, not a second root	
 p4	1245	4.4.3.34	kernel	trust_fold	none	attestation	is	states		First run writes attestation(user to user); the user is their own immutable root; a node inherits it by owner-binding delegates_to, an agent by the partnership object	
 p4	1246	4.4.3.34	kernel	trust_fold	none	delegates_to	is	states		A root is the lineage of a genesis bundle, named by its family_key_id; its charter is the bundle's charter member, and a key that signs a charter about itself is no root	
@@ -3596,22 +3596,22 @@ p5	543	5.3.3.13	mechanism	transport	none		is	restates	2.4,5.3.3.8,5.3.3.9	The st
 p5	547	5.3.4	stewardship	steward	none		MUST	states		A consumer verifies the GenesisBundle quorum against its own records before promoting any field to a trust root.	
 p5	547	5.3.4	stewardship	steward	none		is	states		Nothing a serving install signs on its own account is a trust root.	
 p5	551	5.3.4	stewardship	steward	none		is	restates	4.2.2.1	A registry publishing its own key as its own root is the weakest producer claim; the registry is a conferred slice of a canonical node, not a root.	
-p5	551	5.3.4	mechanism	endpoint	none		is	states		GET /v1/trust-root/bundle and /v1/steward-key serve the same GenesisBundle body.	
-p5	574	5.3.4	stewardship	steward	none		is	states		Trust-root authority lives inside the bundle member and nowhere else in the response.	
+p5	551	5.3.4	mechanism	endpoint	none		is	states		GET /v1/trust-root/statements serves each statement as lowercase hex; the bundle's object id is not served, and the consumer computes it from the holders' statements.	
+p5	574	5.3.4	stewardship	steward	none		is	states		Trust-root authority lives inside the statements and nowhere else in the response.	
 p5	574	5.3.4	stewardship	steward	none		is	restates	3.2	The bundle is tamper-evident, not authentic: a self-consistent attacker bundle under the same identifiers verifies identically.	
 p5	574	5.3.4	stewardship	steward	none		MUST	states		A consumer holds an out-of-band anchor (the pinned object id of the genesis bundle or pinned accord-holder key fingerprints) before accepting a bootstrap bundle.	
 p5	574	5.3.4	stewardship	steward	none		MUST	states		A consumer compares the received bundle against its pinned anchor at attach time.	
 p5	574	5.3.4	stewardship	steward	none		MUST_NOT	states		ciris-canonical and humanity-accord are names, not anchors; a consumer with no anchor promotes nothing in the response to a trust root.	
 p5	574	5.3.4	stewardship	steward	none		is	states		With the anchor held, the consumer re-derives the bundle quorum from its own records (verify_bundle_quorum: the holders' statements) before trusting it.	restates 547
 p5	574	5.3.4	stewardship	steward	none		is	restates	3.2	A trust root once verified is valid until revoked (T4).	
-p5	574	5.3.4	stewardship	steward	none		is	states		Everything outside bundle (served object id, charter root id, served_by) is unsigned convenience the consumer recomputes or ignores; the served object id is never the anchor	
+p5	574	5.3.4	stewardship	steward	none		is	states		The response carries nothing but the statements; a member a server adds beside them is unsigned, and the consumer ignores it	
 p5	574	5.3.4	mechanism	endpoint	none		is	states		The trust-root bundle response carries no response_signature over the wrapper.	
 p5	574	5.3.4	mechanism	endpoint	none		MUST_NOT	states	4.2.2.1	hardware_class, signature_mode and threshold_policy never appear on the outer bundle envelope; custody class rides each holder's signed key record.	
-p5	574	5.3.4	stewardship	steward	none		MAY	restates	3.2	served_by.accepts_this_root false is legitimate: a node may relay the bundle of a lineage its owner has not accepted (T3).	
+p5	574	5.3.4	stewardship	steward	none		MAY	restates	3.2	A node may relay the bundle of a lineage its owner has not accepted (T3).	
 p5	576	5.3.4	stewardship	steward	none		is	states	4.4.3.7	A consumer pins the bundle's lineage by family_key_id, reads its holders and seats from the bundle in force, and never hard-pins a serving install's fingerprint; ciris-canonical is no part of the pin.	
 p5	576	5.3.4	stewardship	freshness	none		is	restates	3.2	A root is valid until revoked, never until a timer lapses; freshness gates attaching only (T4a).	
 p5	578	5.3.4	stewardship	steward	none		is	states	3.2	The accord's genesis head is the first bundle: its holders and charter are the roster and charter at version 1, pinned by the bundle's object id.	
-p5	578	5.3.4	mechanism	endpoint	none		is	states	5.3.1	The route serves a lineage_head member outside bundle: every later bundle in order by prev, each with the Receipts held for it; the same chain at GET /v1/trust-root/lineage-head with ?since=digest, objects fetchable by digest.	
+p5	578	5.3.4	mechanism	endpoint	none		is	states	5.3.1	GET /v1/trust-root/lineage-head serves the head chain since genesis of each lineage: every later bundle in order by prev, each with the Receipts held for it; it takes ?since=digest, and any object in the chain is fetchable by digest.	
 p5	578	5.3.4	stewardship	transparency_log	none		is	states		A consumer walks prev from the genesis head, counting each head on its predecessor's live holders and each Receipt against the services its predecessor's charter names, never the head's own charter; independent services only.	
 p5	578	5.3.4	stewardship	freshness	none		is	applies	3.2	Fewer than receipt_quorum counted Receipts is trust_root_head_unreceipted; a newest counted Receipt older than attach_window_secs is trust_root_head_stale; the consumer fetches a fresher head or refuses, never attaching on the stale one.	
 p5	578	5.3.4	stewardship	transparency_log	none		SHOULD	states		A consumer obtains at least one counted Receipt directly from the service that issued it.	
