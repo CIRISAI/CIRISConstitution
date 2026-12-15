@@ -6,7 +6,7 @@
    "invariants_sha256": "23ebd901ad2fe1a5990e3caae660836c0d915a66ff1db7f5766fcc1f0f4771e1",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "5308fe5ac1ab0db88c012cba9ac6a1d479de74a664e58ba5c1dea608044e5c1b",
+   "claims_sha256": "396c57e9cfd26522a395abe8cf70e1cd0ba2289c86b0765fec24da345f21c92b",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -21,7 +21,7 @@
     "coherence-ratchet": "0c4edfb",
     "RATCHET": "c89356bd",
     "CIRISAgent": "f0a07995",
-    "CIRISVerify": "6a09755",
+    "CIRISVerify": "1c289a7",
     "CIRISPersist": "f74d1b2a",
     "CIRISEdge": "3a6011b9"
    }
@@ -30,16 +30,16 @@
    "atoms": 156,
    "states": 242,
    "invariants": 317,
-   "claims": 615,
+   "claims": 610,
    "entries": 20,
-   "refusal_tokens": 168
+   "refusal_tokens": 169
   },
   "not_here": {
    "trace_step_refusals": "the per-step refused map of each T0–T19 trace is CIRISServer's harness output (packaging/csd4/traces.json vendored in CIRISClient); CC indexes the tokens it names by section under refusal_tokens",
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "b9b345428da39e6e7f7a7c18beacf992f08ed4a75b2b4c9755abc46b415aaf2d"
+  "chain_sha256": "84cd7b4d6cca03d0b40e76b164397405b410a5a401ff2e34f24b546dbb008f5f"
  },
  "chain": [
   {
@@ -677,17 +677,17 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "verify_genesis_bundle"
+        "read_source"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "authorization_digest"
+        "select"
        ]
       },
       {
@@ -695,7 +695,7 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/validation.rs",
        "symbols": [
-        "select_trust_root"
+        "select_over"
        ]
       },
       {
@@ -1871,17 +1871,17 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "verify_genesis_bundle"
+        "read_source"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "authorization_digest"
+        "select"
        ]
       },
       {
@@ -1889,7 +1889,7 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/validation.rs",
        "symbols": [
-        "select_trust_root"
+        "select_over"
        ]
       },
       {
@@ -3029,9 +3029,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -3039,15 +3039,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -5556,9 +5556,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -5566,15 +5566,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -5832,9 +5832,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "Invocation::canonical_bytes"
+        "verify_invocation_row"
        ]
       }
      ]
@@ -6101,9 +6101,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -6111,15 +6111,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -6344,9 +6344,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_invocation"
+        "verify_lifecycle_row"
        ]
       }
      ]
@@ -6697,9 +6697,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -6707,15 +6707,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -6984,9 +6984,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "Invocation::canonical_bytes"
+        "verify_invocation_row"
        ]
       }
      ]
@@ -7109,17 +7109,17 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "verify_genesis_bundle"
+        "read_source"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "authorization_digest"
+        "select"
        ]
       },
       {
@@ -7127,7 +7127,7 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/validation.rs",
        "symbols": [
-        "select_trust_root"
+        "select_over"
        ]
       },
       {
@@ -7289,17 +7289,17 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "verify_genesis_bundle"
+        "read_source"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "authorization_digest"
+        "select"
        ]
       },
       {
@@ -7307,7 +7307,7 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/validation.rs",
        "symbols": [
-        "select_trust_root"
+        "select_over"
        ]
       },
       {
@@ -9421,9 +9421,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/federation_self_record.rs",
+       "path": "src/ciris-verify-core/src/edition2/keys.rs",
        "symbols": [
-        "check_subject_binding"
+        "KeyRecordDirectory::resolve"
        ]
       }
      ]
@@ -10033,9 +10033,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -10043,15 +10043,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -12025,9 +12025,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/federation_self_record.rs",
+       "path": "src/ciris-verify-core/src/edition2/keys.rs",
        "symbols": [
-        "check_subject_binding"
+        "KeyRecordDirectory::resolve"
        ]
       }
      ]
@@ -12817,9 +12817,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -12827,15 +12827,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -14164,17 +14164,17 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "verify_genesis_bundle"
+        "read_source"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "authorization_digest"
+        "select"
        ]
       },
       {
@@ -14182,7 +14182,7 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/validation.rs",
        "symbols": [
-        "select_trust_root"
+        "select_over"
        ]
       },
       {
@@ -15133,17 +15133,17 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "verify_genesis_bundle"
+        "read_source"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "authorization_digest"
+        "select"
        ]
       },
       {
@@ -15151,7 +15151,7 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/validation.rs",
        "symbols": [
-        "select_trust_root"
+        "select_over"
        ]
       },
       {
@@ -17686,9 +17686,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/federation_self_record.rs",
+       "path": "src/ciris-verify-core/src/edition2/keys.rs",
        "symbols": [
-        "check_subject_binding"
+        "KeyRecordDirectory::resolve"
        ]
       }
      ]
@@ -18013,17 +18013,17 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "verify_genesis_bundle"
+        "read_source"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "authorization_digest"
+        "select"
        ]
       },
       {
@@ -18031,7 +18031,7 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/validation.rs",
        "symbols": [
-        "select_trust_root"
+        "select_over"
        ]
       },
       {
@@ -24299,16 +24299,12 @@
     {
      "claim_id": "CLM-cohort",
      "cc_ref": "4.4.3.19",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/self_at_login.rs",
-       "symbols": [
-        "perform_self_at_login"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -29018,17 +29014,17 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "verify_genesis_bundle"
+        "read_source"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "authorization_digest"
+        "select"
        ]
       },
       {
@@ -29036,7 +29032,7 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/validation.rs",
        "symbols": [
-        "select_trust_root"
+        "select_over"
        ]
       },
       {
@@ -30043,9 +30039,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -30053,15 +30049,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -30556,9 +30552,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -30566,15 +30562,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -31069,9 +31065,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -31079,15 +31075,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -31582,9 +31578,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -31592,15 +31588,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -32911,9 +32907,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/federation_self_record.rs",
+       "path": "src/ciris-verify-core/src/edition2/keys.rs",
        "symbols": [
-        "check_subject_binding"
+        "KeyRecordDirectory::resolve"
        ]
       }
      ]
@@ -40898,9 +40894,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/federation_self_record.rs",
+       "path": "src/ciris-verify-core/src/edition2/keys.rs",
        "symbols": [
-        "valid_until_in_envelope"
+        "check_key_record"
        ]
       }
      ]
@@ -42548,17 +42544,17 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "verify_genesis_bundle"
+        "read_source"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "authorization_digest"
+        "select"
        ]
       },
       {
@@ -42566,7 +42562,7 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/validation.rs",
        "symbols": [
-        "select_trust_root"
+        "select_over"
        ]
       },
       {
@@ -42827,17 +42823,17 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "verify_genesis_bundle"
+        "read_source"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/genesis_bundle.rs",
+       "path": "src/ciris-verify-core/src/trust_root.rs",
        "symbols": [
-        "authorization_digest"
+        "select"
        ]
       },
       {
@@ -42845,7 +42841,7 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/validation.rs",
        "symbols": [
-        "select_trust_root"
+        "select_over"
        ]
       },
       {
@@ -43175,16 +43171,12 @@
     {
      "claim_id": "CLM-cohort",
      "cc_ref": "4.4.3.19",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/self_at_login.rs",
-       "symbols": [
-        "perform_self_at_login"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -48773,9 +48765,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "Invocation::canonical_bytes"
+        "verify_invocation_row"
        ]
       }
      ]
@@ -48789,9 +48781,9 @@
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/humanity_accord.rs",
+       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "InvocationKind::required_signatures"
+        "HaltLatch::step"
        ]
       },
       {
@@ -48799,15 +48791,15 @@
        "repo": "CIRISVerify",
        "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
        "symbols": [
-        "HaltLatch::apply"
+        "HaltLatch::apply_forward"
        ]
       },
       {
        "kind": "impl",
        "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/accord_halt_latch.rs",
+       "path": "src/ciris-verify-core/src/edition2/accord_halt.rs",
        "symbols": [
-        "verify_for_latch"
+        "verify_invocation_row"
        ]
       },
       {
@@ -52517,16 +52509,12 @@
     {
      "claim_id": "CLM-cohort",
      "cc_ref": "4.4.3.19",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/self_at_login.rs",
-       "symbols": [
-        "perform_self_at_login"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -52621,16 +52609,12 @@
     {
      "claim_id": "CLM-cohort",
      "cc_ref": "4.4.3.19",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/self_at_login.rs",
-       "symbols": [
-        "perform_self_at_login"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -53015,16 +52999,12 @@
     {
      "claim_id": "CLM-cohort",
      "cc_ref": "4.4.3.19",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/self_at_login.rs",
-       "symbols": [
-        "perform_self_at_login"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -53120,16 +53100,12 @@
     {
      "claim_id": "CLM-presentation-identifier-scope",
      "cc_ref": "5.1",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISVerify",
-       "path": "src/ciris-verify-core/src/presentation.rs",
-       "symbols": [
-        "IdentifierScope"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     }
@@ -57048,6 +57024,9 @@
   },
   "lifts_on_own_end": {
    "2.4.1.1": "after_refusal"
+  },
+  "link_required": {
+   "5.3.3.10": "after_refusal"
   },
   "location_proof": {
    "4.5.9.1": "after_refusal"

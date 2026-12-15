@@ -2,7 +2,14 @@ change	claim_id	decimal_id	status
 added	CLM-agent-signed-manifests-check	3.1.2	staged
 added	CLM-trace-signed-set-digests	3.1.5	staged
 added	CLM-later-bundle-floor	2.6.1.11	staged
+added	CLM-transit-contact-secret	5.3.3.10	established
 added	CLM-file-manifest	3.1.2.1	staged
 added	CLM-key-grant-sealer-forward	3.3.2	normative
 added	CLM-revocation-two-sources	5.2	staged
 added	CLM-referral-order-not-self-report	5.4.3	staged
+withdrawn	CLM-round-trip	8.11.2	established
+withdrawn	CLM-canonicalization	8.11.10	established
+withdrawn	CLM-canonicalization-hexadecimal	8.11.11	established
+withdrawn	CLM-canonicalization-signing	8.11.23	established
+withdrawn	CLM-redactable-commitment	8.11.2	established
+withdrawn	CLM-subject-binding	2.3.2.1	established
