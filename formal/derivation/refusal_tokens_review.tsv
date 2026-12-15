@@ -842,3 +842,4 @@ refused_peers	not_a_token		a body member of a config:admission row
 community_invite	not_a_token		a governance policy table row name
 contact_code	not_a_token		payload or envelope member
 count_unmet_in_fold	not_a_token		name of a Lean theorem
+seated_key_signs_as_itself	concludes_nothing		the statement is no voice of anyone, and the row stands or not on its other statements
