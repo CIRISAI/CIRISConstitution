@@ -6,7 +6,7 @@
    "invariants_sha256": "23ebd901ad2fe1a5990e3caae660836c0d915a66ff1db7f5766fcc1f0f4771e1",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "396c57e9cfd26522a395abe8cf70e1cd0ba2289c86b0765fec24da345f21c92b",
+   "claims_sha256": "4a8bec0cb59a868ed63b477720c0f62c4e90958167178e5d89d67898fe0a6119",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -32,14 +32,14 @@
    "invariants": 317,
    "claims": 610,
    "entries": 20,
-   "refusal_tokens": 169
+   "refusal_tokens": 171
   },
   "not_here": {
    "trace_step_refusals": "the per-step refused map of each T0–T19 trace is CIRISServer's harness output (packaging/csd4/traces.json vendored in CIRISClient); CC indexes the tokens it names by section under refusal_tokens",
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "84cd7b4d6cca03d0b40e76b164397405b410a5a401ff2e34f24b546dbb008f5f"
+  "chain_sha256": "915e7966f5028b1f55735c0e33fd51d16882677f90dfca4ca08c7728bc9cbed4"
  },
  "chain": [
   {
@@ -7667,7 +7667,15 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1140"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1142"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1143"
       }
      ]
     },
@@ -7679,7 +7687,11 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1146"
       }
      ]
     },
@@ -7691,7 +7703,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
       }
      ]
     },
@@ -7703,7 +7715,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
       }
      ]
     },
@@ -7881,7 +7893,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1144"
       }
      ]
     }
@@ -8144,7 +8156,15 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1140"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1142"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1143"
       }
      ]
     },
@@ -8156,7 +8176,11 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1146"
       }
      ]
     },
@@ -8168,7 +8192,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
       }
      ]
     },
@@ -8180,7 +8204,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
       }
      ]
     },
@@ -8358,7 +8382,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1144"
       }
      ]
     }
@@ -12169,7 +12193,15 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1140"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1142"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1143"
       }
      ]
     },
@@ -12181,7 +12213,11 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1146"
       }
      ]
     },
@@ -12193,7 +12229,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
       }
      ]
     },
@@ -12205,7 +12241,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
       }
      ]
     },
@@ -12395,7 +12431,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1144"
       }
      ]
     }
@@ -14307,7 +14343,15 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1140"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1142"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1143"
       }
      ]
     },
@@ -14319,7 +14363,11 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1146"
       }
      ]
     },
@@ -14331,7 +14379,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
       }
      ]
     },
@@ -14343,7 +14391,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
       }
      ]
     },
@@ -14533,7 +14581,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1144"
       }
      ]
     }
@@ -25826,7 +25874,15 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1140"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1142"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1143"
       }
      ]
     },
@@ -25838,7 +25894,11 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
+      },
+      {
+       "kind": "staged",
+       "ticket": "CIRISEdge#1146"
       }
      ]
     },
@@ -25850,7 +25910,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
       }
      ]
     },
@@ -25862,7 +25922,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1062"
       }
      ]
     },
@@ -26040,7 +26100,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#202"
+       "ticket": "CIRISEdge#1144"
       }
      ]
     }
@@ -57083,6 +57143,9 @@
   "occurrence_transport_not_node": {
    "3.3.6.2": "after_refusal"
   },
+  "onion_cover_not_final": {
+   "5.4.6": "after_refusal"
+  },
   "onion_hop_ml_kem_768_reuse": {
    "3.3.6.2": "after_refusal"
   },
@@ -57109,6 +57172,9 @@
   },
   "receipt_quorum_mismatch": {
    "3.2": "after_refusal"
+  },
+  "recovery_key_is_not_a_signer": {
+   "2.6.1.7": "after_refusal"
   },
   "refused_peers": {
    "3.4.5": "after_refusal"
