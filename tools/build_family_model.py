@@ -478,6 +478,13 @@ for _l in open(os.path.join(ROOT, "formal/derivation/names_head_text.tsv"), enco
         _f, _sel, _v, _w = _l.split("\t")
         if _v not in ("roster", "standing", "none", "by_placement"): raise SystemExit(f"names_head_text.tsv: {_f}: unknown value {_v}")
         NAMES_HEAD_TEXT.setdefault(_f, []).append((_sel, _v, _w))
+DESCENDS_TEXT = {}
+for _l in open(os.path.join(ROOT, "formal/derivation/descends_text.tsv"), encoding="utf-8").read().split("\n"):
+    if _l and not _l.startswith("#") and not _l.startswith("family\t"):
+        _f, _v, _w = _l.split("\t")
+        if _v not in ("bytes_and_words", "row", "nothing"): raise SystemExit(f"descends_text.tsv: {_f}: unknown value {_v}")
+        if _f in DESCENDS_TEXT: raise SystemExit(f"descends_text.tsv: {_f}: two rows")
+        DESCENDS_TEXT[_f] = (_v, _w)
 SHAPE_OF = {l.split("\t")[0]: l.split("\t")[1] for l in open(SHAPES, encoding="utf-8").read().split("\n")
             if l and not l.startswith("#") and not l.startswith("family\t")}
 def names_head(row):
@@ -1099,6 +1106,9 @@ def main():
         row["shape"] = {"value": None if shp == "none fits" else shp, "source": "kernel-table", "from": "formal/derivation/family_shapes.tsv"}
         if shp == "none fits": row["shape"]["note"] = "no kernel shape takes the family; it is read as structure"
         row["descends_on_withdrawal"] = {"value": DESCENDS[shp], "source": "derived", "from": "shape", "cc_ref": "CC 6.1.5"}
+        dropped = DESCENDS_TEXT.pop(fam, None)
+        if dropped:
+            row["descends_on_withdrawal"] = {"value": dropped[0], "source": "ruled", "from": "formal/derivation/descends_text.tsv", "note": dropped[1], "derived": DESCENDS[shp], "cc_ref": "CC 2.7.10"}
         stmts = fold_text.pop(fam, [])
         if stmts:
             fc = fold_cell(fam, stmts)
@@ -1271,6 +1281,8 @@ def main():
     if "*" in fold_text:
         fold_every = fold_cell("*", fold_text.pop("*"))
         if fold_every is None: return 1
+    if DESCENDS_TEXT:
+        print("descends_text.tsv names families outside the model: " + ", ".join(sorted(DESCENDS_TEXT))); return 1
     if NAMES_HEAD_TEXT:
         print("names_head_text.tsv names families outside the model: " + ", ".join(sorted(NAMES_HEAD_TEXT))); return 1
     if fold_text:

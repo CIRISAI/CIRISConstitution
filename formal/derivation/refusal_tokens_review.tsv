@@ -849,3 +849,4 @@ link_required	refusal		a session with a peer whose contact secret this end holds
 recovery_key_is_not_a_signer	refusal		a row statement signed by a key that a counted bundle on the reader's line commits as a recovery key is refused at the door
 onion_cover_not_final	refusal		a routing block that carries COVER without FINAL, or with MAILBOX or FETCH, is refused and nothing is forwarded
 onion_cover_dropped	not_a_token		name of a counter
+descends_on_withdrawal	not_a_token		name of a column of the family model

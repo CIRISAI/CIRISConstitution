@@ -1,0 +1,8 @@
+# What a holder other than the signer drops when a row of a family is withdrawn, where the derivation from the shape does not give it.
+# Applied by tools/build_family_model.py over the derived value. value: bytes_and_words | row | nothing.
+# A family whose rows a rule reads through another row drops nothing: the reader of the later row needs the withdrawn one.
+family	value	what
+mls:commit	nothing	A later Commit is read through the Commits it extends.
+mls:key_package	nothing	A Commit names the KeyPackages it spends, and a reader's start is read through them.
+mls:leaf_vouch	nothing	A Commit names a withdrawal it follows, and the term, room and member are read from the vouch that withdrawal names.
+mls:welcome	nothing	A Welcome that counts makes a Commit a start for its reader.

@@ -61305,10 +61305,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "nothing",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later Commit is read through the Commits it extends.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -61677,10 +61679,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "nothing",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A Commit names the KeyPackages it spends, and a reader's start is read through them.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -62051,10 +62055,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "nothing",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A Commit names a withdrawal it follows, and the term, room and member are read from the vouch that withdrawal names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -62382,10 +62388,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "nothing",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A Welcome that counts makes a Commit a start for its reader.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,

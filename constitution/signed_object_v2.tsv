@@ -471,7 +471,7 @@ disclosure	leaf-vouch-entry	suite	-	object	77 / 61517	always	5.1	The suite, 77 o
 mls_group	mls-group-id-input	room	-	derived	group-ref	always	2.6.1.11 5.1	The room's derived id.
 mls_group	mls-group-id-input	gen	-	derived	uint	always	2.6.1.11 5.1	The group's generation, the gen of the room's roster version.
 mls_group	mls-call-group-id-input	room	-	derived	group-ref	always	2.6.1.11 5.1	The room's derived id.
-mls_group	mls-call-group-id-input	call	-	derived	bstr .size 32	always	2.6.1.11 2.6.1.12	The call's id: 32 bytes the call's host mints, as a byte string. A public room's call body carries it as call_id; the member that carries it elsewhere is open.
+mls_group	mls-call-group-id-input	call	-	derived	bstr .size 32	always	2.6.1.11	The call's id: 32 bytes the call's host mints, as a byte string. A public room's call body carries it as call_id, and a Commit of a call group as its `call` member.
 mls_group	mls-call-group-id-input	gen	-	derived	uint	always	2.6.1.11 5.1	The group's generation, the gen of the room's roster version.
 trust_accepts	trust-accepts	"author"	attesting_key_id	payload	identity-ref	always	4.4.3.34 3.2	The owner whose edge it is: a person, and any live key of their roster signs it. A node's own edge is read only while its owner has signed none.
 trust_accepts	trust-accepts	"dimension"	dimension	payload	tstr	always	4.4.3.34 3.2	trust:accepts:v1. The CWT sub is what the edge accepts: a lineage's name, a service's key thumbprint or identity, an author's identity or a group's id. The edge names no refs.head and carries no scope.

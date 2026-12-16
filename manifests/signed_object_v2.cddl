@@ -433,8 +433,8 @@ binding-confirmation = {
 }
 ; A room's MLS group ids (CC 5.1): each is SHA-256 over the deterministic encoding of its array, so a door recomputes
 ; which room a group is of. `call` is the call's id, 32 bytes the call's host mints; a public room's call body carries
-; it as `call_id`, its 64 lowercase hex digits, and a call group's mls:commit row as `call`. The member that carries
-; it elsewhere waits on its owner's submission. `gen` is the generation the room's roster version states.
+; it as `call_id`, its 64 lowercase hex digits, and a call group's mls:commit row as `call`, the 32 bytes as a
+; byte string. `gen` is the generation the room's roster version states.
 mls-group-id-input = ["CEG-mls-group/3", room: group-ref, gen: uint]
 mls-call-group-id-input = ["CEG-mls-call-group/3", room: group-ref, call: bstr .size 32, gen: uint]
 ; The manifest of a chunked file (CC 3.1.3.4): a JSON blob in its RFC 8785 canonical form, named by the SHA-256 of
