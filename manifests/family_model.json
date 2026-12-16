@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "30867f97a71e6ed5d1ef7f37a3e998aa13a5e7807a816353f0011419545bba28",
+  "registry_sha256": "7db06cc8f936fd161bc97434a191be623f3f9ce95078410bd7668e6ee74706f0",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -2229,10 +2229,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later accord row is read through the one it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": {
@@ -4537,10 +4539,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later lifecycle row is read through the one it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -6218,10 +6222,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A counted act that receipts name.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": {
@@ -7582,10 +7588,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "An occurrence names the row that approves the build it runs.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -19486,10 +19494,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "The next row's fold reads the value of the one before it.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -42867,10 +42877,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A progress measure reads the evidence rows it cites.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -47679,10 +47691,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "An accord row cites it for the class of the hardware.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -48563,10 +48577,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later claim of the group is read through the rows it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": false,
@@ -48949,10 +48965,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A claim waits for the stake it cites, and a later stake is read through the one it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": false,
@@ -56122,10 +56140,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later checkpoint is read through the one it supersedes.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -56580,10 +56600,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later head is read through the one it supersedes.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -57007,10 +57029,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later ledger row is read through it.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -57551,10 +57575,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A counted act that receipts name, read through its revision and status.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": false,
@@ -60491,10 +60517,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A counted act that receipts name, and the next row is compared with its value.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": {
@@ -70119,10 +70147,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "An occurrence and an attestation of a running build name the manifest row.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -70555,10 +70585,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "The parent target's manifest is read over its locale leaves.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -70888,10 +70920,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "Every rule of the build manifest's row holds of it.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -79557,10 +79591,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A renewal is checked against the instants of the row it supersedes.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -80018,10 +80054,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A withdrawal does not unmake a settlement, and a dispute or a refund names the original.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,

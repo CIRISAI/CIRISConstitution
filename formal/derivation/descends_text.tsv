@@ -1,8 +1,27 @@
 # What a holder other than the signer drops when a row of a family is withdrawn, where the derivation from the shape does not give it.
 # Applied by tools/build_family_model.py over the derived value. value: bytes_and_words | row | nothing.
-# A family whose rows a rule reads through another row drops nothing: the reader of the later row needs the withdrawn one.
+# A family whose rows a rule reads through another row keeps its signed statement: bytes_and_words where its blind members go, nothing where nothing does.
 family	value	what
 mls:commit	nothing	A later Commit is read through the Commits it extends.
 mls:key_package	nothing	A Commit names the KeyPackages it spends, and a reader's start is read through them.
 mls:leaf_vouch	nothing	A Commit names a withdrawal it follows, and the term, room and member are read from the vouch that withdrawal names.
 mls:welcome	nothing	A Welcome that counts makes a Commit a start for its reader.
+accord:*	bytes_and_words	A later accord row is read through the one it names.
+accord:lifecycle	bytes_and_words	A later lifecycle row is read through the one it names.
+admission:unit	bytes_and_words	A counted act that receipts name.
+agent_files:{kind}:{platform_or_target}	bytes_and_words	An occurrence names the row that approves the build it runs.
+census:expected_active	bytes_and_words	The next row's fold reads the value of the one before it.
+evidence:{suite}:{kind}:{cell}:{prefix}	bytes_and_words	A progress measure reads the evidence rows it cites.
+hardware_custody:{platform}	bytes_and_words	An accord row cites it for the class of the hardware.
+holon:claim	bytes_and_words	A later claim of the group is read through the rows it names.
+holon:stake	bytes_and_words	A claim waits for the stake it cites, and a later stake is read through the one it names.
+ledger:checkpoint:{unit}:{version}	bytes_and_words	A later checkpoint is read through the one it supersedes.
+ledger:head:{unit}:{version}	bytes_and_words	A later head is read through the one it supersedes.
+ledger:promotion:{version}	bytes_and_words	A later ledger row is read through it.
+licensure:{authority_id}	bytes_and_words	A counted act that receipts name, read through its revision and status.
+mesh_config:{key}	bytes_and_words	A counted act that receipts name, and the next row is compared with its value.
+provenance:build_manifest:{target}	bytes_and_words	An occurrence and an attestation of a running build name the manifest row.
+provenance:build_manifest:{target}:locale:{lang_code}	bytes_and_words	The parent target's manifest is read over its locale leaves.
+provenance:file_manifest:{target}	bytes_and_words	Every rule of the build manifest's row holds of it.
+session:{kind}	bytes_and_words	A renewal is checked against the instants of the row it supersedes.
+settlement:*	bytes_and_words	A withdrawal does not unmake a settlement, and a dispute or a refund names the original.
