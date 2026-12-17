@@ -93,7 +93,7 @@ membership-resignation = {
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The roster head the member acts from in refs.head; other rows it names under the also role cites; it MAY carry trusted_through, the member's content rows held good.
+  "refs": refs,                             ; The roster head the member acts from in refs.head; other rows it names under the also role cites; the head of the signer's own key roster under the also role voice, exactly one, required in a private room; it MAY carry trusted_through, the member's content rows held good.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -312,7 +312,7 @@ mls-commit = {
   "author": identity-ref,                   ; The one member whose device commits; the row is never counted.
   "dimension": tstr,                        ; mls:commit:v1; the row's type is scores.
   "message": bstr,                          ; The serialized Commit: a sealed member, never blind.
-  "mls": mls-state,                         ; The generation and suite of the MLS group the Commit is of. The Commit stands only where this equals the mls of the roster version its refs.head names. The group id is derived from the room and gen (CC 2.6.1.11).
+  "mls": mls-state,                         ; The generation and suite of the MLS group the Commit is of. The Commit stands only where this equals the mls of the roster version its refs.head names, or reaches through membership rows. The group id is derived from the room and gen (CC 2.6.1.11).
   ? "call": bstr .size 32,                  ; The call's id of CC 2.6.1.11, the 32 bytes its host mints. Absent, the Commit is of the room's chat group. The group id is derived from the room, call and gen. (iff the Commit is of a call group)
   ? "evidence_refs": [hash-digest],         ; Exactly the tree blob's digest: the serialized ratchet tree after the Commit is applied. At most one entry, and only under suite 61517; a second entry, or any entry under suite 77, is refused at admission. (where a second-suite Commit names its tree)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the room's scope.
@@ -426,7 +426,7 @@ encryption-pubkeys = {
 
 ; The refs of a self-roster row (CC 3.3.6.4): the head it stands on, required; a closed map.
 self-roster-refs = {
-  "head": row-ref,                          ; The last landed self-roster row the signer stood on, a bind or an eviction; the first bind names the genesis key's own record.
+  "head": row-ref,                          ; The last landed self-roster row the signer stood on, a bind, an eviction or the landing of either; the first bind names the genesis key's own record.
   ? "further_heads": row-ref-set,           ; The other tips the row merges, as a roster version names them: a set. (where the row merges tips)
   ? "target": row-ref,                      ; The occurrence this one supersedes. (on a supersession)
   ? "also": { + also-role => row-ref-set }, ; The build manifest's provenance row, and a seat's key record, under the role cites. (where the row names another row)
@@ -648,7 +648,7 @@ holon-claim-body = {
 window-step = {
   "author": identity-ref,                   ; The key that holds the opener, or that lands the window: a key seated in the counted set at the head the opener names.
   "dimension": tstr,                        ; window:held:v1, window:landed:v1 or window:refused:v1; the states are closed at these three. The row's type is scores.
-  "refs": refs,                             ; The opener, under target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role.
+  "refs": refs,                             ; The opener, under target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role.
   "asserted_at": ms-time,                   ; POSIX milliseconds: the held row's instant, or the landing's. The window's length is read between the two.
   * tstr => ceg-value,
 }
@@ -713,7 +713,7 @@ consent-leaf = {
 config-row = {
   "author": identity-ref,                   ; The node, or its live owner. The CWT sub is the node.
   "dimension": tstr,                        ; config:{scope} with its version; the row's type is scores.
-  "body": body,                             ; The configuration value the node is running. For the scope admission it MAY carry refused_peers, a set of identity references the node refuses rows from.
+  "body": body,                             ; The configuration value the node is running. For the scope refused_peer it carries exactly refused_peer, the identity reference of the one peer the node refuses rows from.
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: self for a leaf whose content structural invisibility protects.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)

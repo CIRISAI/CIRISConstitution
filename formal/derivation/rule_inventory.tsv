@@ -793,7 +793,7 @@ p2	1152	2.7.5	kernel	erasure	none		is	states		an effect that cannot be undone na
 p2	1177	2.7.7	kernel	admission_order	none		is	states		on one slot at one head a voice that acknowledged an act and voted to cut it, in two rows neither naming the other, has no say there and stays in the count	
 p2	1179	2.7.7	kernel	roster_fold	none		is	states		whether an act counts is read at the head it names; whether it is still in force is read at a later head	
 p2	1179	2.7.7	kernel	standing	none		is	states		a cut by a voice seated at a later head acts forward from its head and never changes what counted earlier; takedown, moderation and the halt act forward	
-p2	1191	2.7.8	kernel	roster_fold	none		is	states		a reader that acknowledged a head holds void every counted act naming an older head and not in that head's past; its signer acts again forward	
+p2	1191	2.7.8	kernel	roster_fold	none		is	states		a reader keeps each counted act in an acknowledged head's past and holds void every other that is behind one it has kept; its signer acts again forward	
 p2	1191	2.7.8	kernel	roster_fold	none		is	states		a reader's own closure binds nobody else; anything binding others rests on receipts	
 p2	1234	2.7.10	kernel	admission_order	none		MAY	states		a node may keep its folded state and fold only the rows it has not yet folded; a node that keeps every row conforms	
 p2	1234	2.7.10	kernel	erasure	none		MAY	states		a node may drop the bytes of rows beneath its own checkpoint only as CC 2.7.10 allows	
@@ -1835,7 +1835,7 @@ p3	1527	3.3.6.4	kernel	registration	none	identity	MUST_NOT	applies	2.6.8	A consu
 p3	1529	3.3.6.4	kernel	signer	signer_rule	identity,consent,owner_binding	MUST	applies	2.7.5	Any live roster key signs as the fedID for every owner act; nothing is reserved to the genesis key; an owner-or-steward gate MUST accept a live roster key at asserted_at	
 p3	1529	3.3.6.4	kernel	freshness	freshness	*	is	states	3.3.1	An owner act's asserted_at is bounded by the past-freshness window W of the admitting substrate (asserted_at_stale) so an evicted key cannot sign into the window in which it was live	
 p3	1529	3.3.6.4	kernel	freshness	freshness	*	is	exception		The W bound applies only to a key that has lost standing at receipt (evicted, revoked, never seated); a row signed by a still-live key admits at any age	
-p3	1531	3.3.6.4	family	roster_fold	cosign_rule	identity	is	states		A roster addition or eviction is a proposal signed by a live roster key; one open proposal per proposer	
+p3	1531	3.3.6.4	family	roster_fold	cosign_rule	identity	is	states		A roster addition or eviction is a proposal signed by a live roster key	
 p3	1531	3.3.6.4	family	roster_fold	cosign_rule	identity	is	states		With two or more live keys a proposal lands by quorum (strict majority of live roster, at once) or lone path (W_self 86400 s, no majority objects, target silent)	
 p3	1531	3.3.6.4	family	standing	cosign_rule	identity	is	states		Any signed act by a roster key answers every open proposal and proves the key is not lost; a vote from an evicted key is void	
 p3	1531	3.3.6.4	family	freshness	window	identity	is	states		The self-roster window is measured between two instants of one key, its held row's and its landing's, never from the proposer's asserted_at; a lone-path landing is a signed row every node reads alike	
@@ -1844,7 +1844,7 @@ p3	1531	3.3.6.4	family	roster_fold	none	identity	is	exception	3.4.7.3	The self-r
 p3	1531	3.3.6.4	family	row_shape	body	objection	is	states	3.1.9.2	Self-roster votes travel on objection:assent:v1 and objection:raised:v1; the proposal is the proposer's own row, named by its row id; an answer carries cohort self, cohort_key_id and grounds, and names the proposal in refs.answers	
 p3	1531	3.3.6.4	family	policy_row	governance	identity	is	states	4.5.13,4.2.1.1	self_roster_add and self_roster_evict governance rows: enact a strict majority, cancel a strict majority of the others, floor one key, window 86400 s; the same policy shape as the constitutional halt	
 p3	1531	3.3.6.4	family	roster_fold	cosign_rule	identity	is	states		At one key a roster addition is unilateral: the owner's approval of the joining device	
-p3	1531	3.3.6.4	family	roster_fold	none	identity	SHOULD	states		At two keys a theft of one is a stalemate nothing resolves on the wire; a self SHOULD hold three keys	
+p3	1531	3.3.6.4	family	roster_fold	none	identity	is	states		At two keys a theft of one is a stalemate nothing resolves on the wire	
 p3	1537	3.3.7	family	row_shape	none	consent	is	restates	3.3.1,4.5.1.1	consent:replication is a member of the consent:* family, open in parameters, riding scores with no new envelope field	
 p3	1537	3.3.7	family	consent_fold	none	consent	is	states		consent:replication is a fabric node's standing grant to replicate a class of its own attestations to a named peer node, distinct from a subject's consent over a target Contribution	
 p3	1539	3.3.7	family	audience	replication	consent	is	states	4.4.3.4,5.2	A node inside a community shares with co-members by cohort membership; an out-of-group peering needs an explicit revocable consent:replication object	
@@ -2019,7 +2019,7 @@ p3	1850	3.4.4	family	audience	replication	hard_case	MUST_NOT	states	5.2	hard_cas
 p3	1852	3.4.4	family	row_shape	body	hard_case	is	states	3.4.2	There is no separate hard_case:member_removed kind; removal is emitted on the same family or community membership_change kind with the payload carrying the direction	
 p3	1854	3.4.4	family	row_shape	body	hard_case	is	states	4.4.3.22	A membership_change payload carries change_kind added or removed, subject_key_id, cohort_key_id and effective_at	
 p3	1859	3.4.4	family	key_plane	body	hard_case	is	states	4.4.3.22	On removal, effective_at is the re-key epoch boundary after which the removed member receives no new wrapped content	
-p3	1864	3.4.4	family	withdraw	lifecycle	identity_occurrence,hard_case	is	states	3.4.2	An identity_occurrence removal is a withdraws against the occurrence; the substrate emits family or community membership_change wherever the occurrence was a member	
+p3	1864	3.4.4	family	withdraw	lifecycle	identity_occurrence,hard_case	is	states	3.4.2	An identity_occurrence removal is an identity:occurrence_revocation row; the substrate emits family or community membership_change wherever the occurrence was a member	
 p3	1866	3.4.4	family	reserved_prefix	signer_rule	hard_case	MUST	states	3.4.3	A row on a substrate-self-report hard_case kind from any other signer concludes nothing	
 p3	1870	3.4.5	kernel	signer	signer_rule	capacity,trace,consent,ownership,config	is	applies	2.7.5	A verdict about a key must not be signed by that key; a record of a key's own reasoning, consent, ownership or configuration must not be signed by anyone else	
 p3	1874	3.4.5	family	signer	signer_rule	capacity	MUST_NOT	states	3.1.8.1	On a capacity:* row attesting_key_id MUST NOT equal attested_key_id	table
@@ -4332,7 +4332,7 @@ p2	x	2.6.1.1	kernel	wire	none	*	MUST	states		A verifier refuses a row whose cty 
 p2	x	2.6.1.1	kernel	wire	none	*	is	states		A signed object that is not a row carries neither the type nor the family label, and one that does is refused	
 p2	x	2.6.1.3	kernel	wire	none	*	is	states		The roles of also in refs are a closed registry of three, ack, cites and under; any other role is a later registration	
 p2	x	2.6.1.7	kernel	signature	none	*	is	states		ML-DSA-65 signs the composite's message representative with the label bytes as its FIPS 204 context string, never the empty one; Ed25519 signs it as it is	
-p3	x	3.3.4	family	roster_fold	none	family	is	applies	2.7.8	For a node that has acknowledged a head, a sibling of that head is void too, since it names an older head outside that head's past	
+p3	x	3.3.4	family	roster_fold	none	family	is	applies	2.7.8	A sibling of an acknowledged head is behind no line, and the two wait as tips	
 p2	x	2.7.8	kernel	roster_fold	none		is	states		A reader's voiding of acts that name an older head is its own and binds nobody else	
 p3	x	3.4.7.1	mechanism	wire	none	*	MUST	states	2.6.1.2	Where identity_type enters signed bytes the set MUST be encoded as a 2.6.1.2 set: sorted by the bytewise order of its elements' encodings, without duplicates	
 p2	x	2.6.3	mechanism	wire	none	*	is	states		Bytes in a signed text preimage or an HTTP member are hex under the text-identifier rule: lowercase, unpadded, byte-length-exact	
@@ -4412,7 +4412,7 @@ p2	x	2.6.1.7	kernel	key_plane	none	*	is	states	2.6.1.11	A key the bundle in forc
 p2	x	2.6.1.7	kernel	key_plane	none	*	is	states	2.4.1.1	A link that fails only by its predecessor's own revoked_after gives kid_not_of_iss with the detail rotation_after_revocation	
 p2	x	2.6.1.7	kernel	key_plane	none	*	is	states		A link through a rotation with a rival hands on nothing; the statement is kid_not_of_iss until a rotation names both	
 p2	x	2.6.1.7	kernel	key_plane	none	*	is	states		Way (d): a key a live occurrence of iss binds, an identity:occurrence row of iss the reader holds whose occurrence_key_id is the key	
-p2	x	2.6.1.7	kernel	key_plane	none	*	is	states		The occurrence is admitted under the two paths, not evicted, covers the statement's instant and carries the bound key's own statement	
+p2	x	2.6.1.7	kernel	key_plane	none	*	is	states		The occurrence is admitted under the two paths, covers the statement's instant and carries the bound key's own statement	
 p2	x	2.6.1.7	kernel	key_plane	none	*	is	states		An occurrence never binds a node or agent key under a user or accord_holder identity	
 p2	x	2.6.2	kernel	wire	none	*	MUST	states		A row or object covers t when asserted_at <= t < valid_until; valid_until MUST be later than asserted_at, else Invalid valid_until_not_after_asserted_at at step 4	
 p3	x	3.1.3	kernel	key_plane	body	key:record	is	states		A rotation record lacking either statement waits for it; a counted row gains voices and keeps its row id	

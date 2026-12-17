@@ -1,7 +1,7 @@
 # Who a door of the governance policy table counts, typed, each value with the words it rests on.
 # Applied by tools/build_governance_policy.py: a row's `counted` cells take these values; the quote must stand verbatim in the cited section.
 # Columns: count_set (role tokens joined by +, less -target, -proposer or -node), voice (person | key), counted_at (signed | named | act | founding),
-# voices (scrubs | objection | ballot, joined by |), target_silent (yes | no), changes_set (adds | removes | no), target_voice (yes | no).
+# voices (scrubs | objection | ballot, joined by |), target_silent (yes | no), changes_set (adds | removes | no), target_voice (yes | assent | no).
 # A cell with no row here reads `unstated`: the text does not say, and the build counts those so the number only falls.
 row	column	value	cc_ref	quote
 default_content	count_set	member	CC 4.5.13	The base of a row marked `active` is the standing roster at or below the size `k` the governance policy table's base law pins
@@ -33,6 +33,7 @@ self_roster_evict	counted_at	named	CC 3.3.6.4	Both thresholds are counted over t
 self_roster_evict	voices	objection	CC 3.3.6.4	Votes travel on `objection:{state}`
 self_roster_evict	target_silent	yes	CC 3.3.6.4	for an eviction the target was silent all window
 self_roster_evict	changes_set	removes	CC 3.3.6.4	An addition or an eviction is a proposal signed by a live roster key
+self_roster_evict	target_voice	assent	CC 3.3.6.4	The target's own assent to its eviction counts.
 moderation_action	count_set	member	CC 4.5.13	a strict majority of the members who voted
 moderation_action	voice	person	CC 4.5.13	A vote counts once per person, whatever the number of their devices.
 moderation_action	counted_at	named	CC 4.5.13	The members are those of the roster the proposal names

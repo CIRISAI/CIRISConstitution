@@ -191,7 +191,7 @@ membership	membership-resignation	"reason"	reason	payload	uint	where the resigna
 membership	membership-resignation	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed.
 membership	membership-resignation	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
 membership	membership-resignation	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
-membership	membership-resignation	"refs"	-	payload	refs	always	3.1.3.2 3.3.4 2.4.1.1 2.6.1.9	The roster head the member acts from in refs.head; other rows it names under the also role cites; it MAY carry trusted_through, the member's content rows held good.
+membership	membership-resignation	"refs"	-	payload	refs	always	3.1.3.2 3.3.4 2.4.1.1 2.6.1.9	The roster head the member acts from in refs.head; other rows it names under the also role cites; the head of the signer's own key roster under the also role voice, exactly one, required in a private room; it MAY carry trusted_through, the member's content rows held good.
 membership	membership-resignation	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 membership	membership-reply	"author"	attesting_key_id	payload	identity-ref	always	3.1.3.2 3.1.2.1	The one replying, to one row: a membership proposal, a duty conferral or a root's grant. On a reply to a proposal or a conferral, author and sub are the one replying. On a reply to a root's grant (trust:confers), the author is the owner of the key the grant names and the sub is the grantee.
 membership	membership-reply	"dimension"	dimension	payload	tstr	always	3.1.3.2	membership:acceptance:v1 or membership:decline:v1.
@@ -328,7 +328,7 @@ mls_key_package	mls-key-package	"asserted_at"	asserted_at	payload	ms-time	always
 mls_commit	mls-commit	"author"	attesting_key_id	payload	identity-ref	always	5.1 3.1.4	The one member whose device commits; the row is never counted.
 mls_commit	mls-commit	"dimension"	dimension	payload	tstr	always	3.1.4	mls:commit:v1; the row's type is scores.
 mls_commit	mls-commit	"message"	-	payload	bstr	always	5.1 2.6.1.10	The serialized Commit: a sealed member, never blind.
-mls_commit	mls-commit	"mls"	-	payload	mls-state	always	5.1 2.6.1.11	The generation and suite of the MLS group the Commit is of. The Commit stands only where this equals the mls of the roster version its refs.head names. The group id is derived from the room and gen (CC 2.6.1.11).
+mls_commit	mls-commit	"mls"	-	payload	mls-state	always	5.1 2.6.1.11	The generation and suite of the MLS group the Commit is of. The Commit stands only where this equals the mls of the roster version its refs.head names, or reaches through membership rows. The group id is derived from the room and gen (CC 2.6.1.11).
 mls_commit	mls-commit	"call"	-	payload	bstr .size 32	iff the Commit is of a call group	5.1 2.6.1.11	The call's id of CC 2.6.1.11, the 32 bytes its host mints. Absent, the Commit is of the room's chat group. The group id is derived from the room, call and gen.
 mls_commit	mls-commit	"evidence_refs"	evidence_refs	payload	[hash-digest]	where a second-suite Commit names its tree	5.1 2.6.1.6	Exactly the tree blob's digest: the serialized ratchet tree after the Commit is applied. At most one entry, and only under suite 61517; a second entry, or any entry under suite 77, is refused at admission.
 mls_commit	mls-commit	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.1	Where the row is placed: the room's scope.
@@ -393,7 +393,7 @@ occurrence	identity-occurrence	"asserted_at"	asserted_at	payload	ms-time	always	
 occurrence	identity-occurrence	"valid_until"	valid_until	payload	ms-time	where the occurrence states its own end	3.3.6 2.6.2	Later than asserted_at (CC 2.6.2).
 occurrence	encryption-pubkeys	"x25519"	x25519_base64	payload	bstr .size 32	always	3.3.6.1	A fresh content-KEM key, never the signing or the transport key.
 occurrence	encryption-pubkeys	"ml_kem_768"	ml_kem_768_base64	payload	bstr .size 1184	always	3.3.6.1	The ML-KEM-768 public key.
-occurrence	self-roster-refs	"head"	-	payload:refs	row-ref	always	3.3.6.4 2.7.8	The last landed self-roster row the signer stood on, a bind or an eviction; the first bind names the genesis key's own record.
+occurrence	self-roster-refs	"head"	-	payload:refs	row-ref	always	3.3.6.4 2.7.8	The last landed self-roster row the signer stood on, a bind, an eviction or the landing of either; the first bind names the genesis key's own record.
 occurrence	self-roster-refs	"further_heads"	-	payload:refs	row-ref-set	where the row merges tips	3.3.6.4 2.7.8 2.6.1.2	The other tips the row merges, as a roster version names them: a set.
 occurrence	self-roster-refs	"target"	-	payload:refs	row-ref	on a supersession	3.3.6.2 2.6.1.3	The occurrence this one supersedes.
 occurrence	self-roster-refs	"also"	-	payload:refs	{ + also-role => row-ref-set }	where the row names another row	3.3.6 2.6.1.3	The build manifest's provenance row, and a seat's key record, under the role cites.
@@ -584,7 +584,7 @@ holon_claim	holon-claim-body	"unit"	-	payload:body	tstr .size (1..64)	always	3.1
 holon_claim	holon-claim-body	"basis"	-	payload:body	"price" / "realised"	always	3.1.11	What the bound is stated on.
 window_step	window-step	"author"	attesting_key_id	payload	identity-ref	always	3.3.6.4	The key that holds the opener, or that lands the window: a key seated in the counted set at the head the opener names.
 window_step	window-step	"dimension"	dimension	payload	tstr	always	3.1.3	window:held:v1, window:landed:v1 or window:refused:v1; the states are closed at these three. The row's type is scores.
-window_step	window-step	"refs"	-	payload	refs	always	3.3.6.4 2.6.1.3	The opener, under target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role.
+window_step	window-step	"refs"	-	payload	refs	always	3.3.6.4 2.6.1.3	The opener, under target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role.
 window_step	window-step	"asserted_at"	asserted_at	payload	ms-time	always	3.3.6.4 2.6.2	POSIX milliseconds: the held row's instant, or the landing's. The window's length is read between the two.
 mesh_config	mesh-config-row	"author"	attesting_key_id	payload	identity-ref	on the emergency form	4.2.1 2.6.1.3	The holder whose relief the row is. A durable row is counted over the holders of the bundle in force and carries no author.
 mesh_config	mesh-config-row	"dimension"	dimension	payload	tstr	always	3.1.9.2	mesh_config:{key}:v1, its leaf the key the row sets. The row's type is scores, with no score.
@@ -625,7 +625,7 @@ consent	consent-leaf	"family_id"	family_id	payload	group-ref	iff cohort_scope is
 consent	consent-leaf	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 config	config-row	"author"	attesting_key_id	payload	identity-ref	always	3.4.5 3.1.9	The node, or its live owner. The CWT sub is the node.
 config	config-row	"dimension"	dimension	payload	tstr	always	3.1.9	config:{scope} with its version; the row's type is scores.
-config	config-row	"body"	-	payload	body	always	3.1.9 2.6.1.10	The configuration value the node is running. For the scope admission it MAY carry refused_peers, a set of identity references the node refuses rows from.
+config	config-row	"body"	-	payload	body	always	3.1.9 2.6.1.10	The configuration value the node is running. For the scope refused_peer it carries exactly refused_peer, the identity reference of the one peer the node refuses rows from.
 config	config-row	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed: self for a leaf whose content structural invisibility protects.
 config	config-row	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
 config	config-row	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.

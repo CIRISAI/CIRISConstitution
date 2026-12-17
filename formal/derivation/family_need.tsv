@@ -107,7 +107,7 @@ holon:claim	acts of its own	0	0	fold	-	B085	1	-
 holon:stake	acts of its own	0	0	fold	-	B086	1	-
 identity:canonical_binding:{canonical_hash}	nothing shown	0	0	-	-	B087	1	-
 identity:occurrence	read by a rule	2	1	fold count change react clock expiry land while	transport:canonical_rebind	B088	1	key_grant:{axis}.guard key_grant:{axis}.reaction
-identity:occurrence_revocation	acts of its own	0	0	count change	reference	B089	1	-
+identity:occurrence_revocation	read by a rule	1	0	count change	reference	B089	1	identity:occurrence.reaction
 identity_amendment	acts of its own	0	0	guard	deferral:response:{outcome} reference	B090	1	-
 identity_continuity:relational_anchor	nothing shown	0	0	-	-	B010	2	-
 image:*	nothing shown	0	0	-	-	B002	10	-

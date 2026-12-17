@@ -838,11 +838,11 @@ room_row_owner_binding_malformed	refusal		the text says refused
 last_resort	not_a_token		a payload member marking a last-resort KeyPackage
 mls_welcome_unopened	concludes_nothing	5.4.4	a Welcome that does not open under its row's info and aad concludes nothing at the joiner; the row stays Valid
 acceptance_other_scope	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing
+refused_peer	not_a_token		a body member and the leaf of a config:refused_peer row
 refused_peers	not_a_token		a body member of a config:admission row
 community_invite	not_a_token		a governance policy table row name
 contact_code	not_a_token		payload or envelope member
 count_unmet_in_fold	not_a_token		name of a Lean theorem
-seated_key_signs_as_itself	concludes_nothing		the statement is no voice of anyone, and the row stands or not on its other statements
 K_L	not_a_token		name of a derived key
 confirm_r	not_a_token		name of a handshake value
 link_required	refusal		a session with a peer whose contact secret this end holds, that did not confirm under it, is refused

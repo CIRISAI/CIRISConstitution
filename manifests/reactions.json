@@ -308,8 +308,8 @@
    "kind": "react",
    "on": [
     {
-     "event": "withdrawn",
-     "of": "self"
+     "event": "admitted",
+     "of": "identity:occurrence_revocation"
     }
    ],
    "effects": [
