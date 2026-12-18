@@ -103,6 +103,8 @@ jobs:
         run: python3 tools/check_formal_tables.py
       - name: A person's devices, read from the rows held (formal/persons_devices)
         run: python3 -I formal/persons_devices/persons_devices.py
+      - name: A Transparency Service hands its place on (formal/ts_handover)
+        run: python3 -I formal/ts_handover/ts_handover.py
       - name: Every lifecycle in the state table is carried by a model
         run: python3 tools/check_lifecycle_coverage.py
       - name: Every registry family fits its kind profile and the carries firewall; the Lean data is current
