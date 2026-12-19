@@ -1,7 +1,7 @@
 {
  "_meta": {
   "standard": "CSD/5",
-  "draft": 6,
+  "draft": 7,
   "status": "draft. Hand-written, and the standard's one copy: a client vendors this file at a pinned commit of this repository and checks its screens against it.",
   "says": "A screen is a function of the node's answers, the person's input and the context it is opened in. This file names the parts a screen is built from, the states a part bound to a read may be in, and the laws every screen keeps.",
   "builds_on": {
@@ -31,7 +31,8 @@
   "destination": "a top-level place of the shell that is not a circle",
   "tab": "a tab of a top-level place",
   "nav": "a row under a tab or a top-level place",
-  "screen": "a screen root"
+  "screen": "a screen root",
+  "notice": "a standing state that the shell draws on every screen, outside every card; the name is its kind: `halt`, `stop` for an owner's stop, `call` for a ringing call, or `update`"
  },
  "context": {
   "circle": [
@@ -48,6 +49,10 @@
   "mode": [
    "node",
    "agent"
+  ],
+  "camera": [
+   "ready",
+   "none"
   ]
  },
  "read_outcomes": {

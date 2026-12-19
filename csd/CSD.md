@@ -296,6 +296,10 @@ What a screen draws is decided by exactly three kinds of input and nothing else 
 
 A `text` local is modelled as blank or filled. The registry's `read_outcomes` give the meaning of each outcome.
 
+A context value is settled before the screen opens, and it is never a node's answer. A fact of the device that the
+shell knows without asking, such as whether a camera can be used, is context. A change of a context value ends the run,
+and the screen opens again under the new value. Anything a node says is a read.
+
 ### 4.1 Refusal is an answer
 
 A refusal is an answer. A non-2xx status with a body is an answer. The outcome `failed` means that nothing readable
@@ -357,6 +361,13 @@ shell_tag  = shell_prefix "_" name
 | `key` | which one of several: a row id, an option, a step; everything after the first `.` |
 
 A surface id MUST NOT be another surface id followed by `_`, so that the split is unique.
+
+**A notice.** A shell tag with the prefix `notice` is a standing state that the shell draws on every screen, outside
+every card. Its name is its kind: `halt`, `stop` for an owner's stop, `call` for a ringing call, or `update`. A notice
+MUST be present only while the answer it is drawn from says that the state holds (L3). The absence of a notice says
+nothing. A control in a notice is an Action, and L5, L6 and L12 bind it. A standing state is an answer and never
+context, so a card that depends on one reads it. This draft does not state the order when several notices hold, whether
+a person may put one away, or what an operating-system notification may carry.
 
 **A tag is written by nobody.** This binds a Behavioural card. A Core card MAY name its tags freely. The tag is derived
 from the primitive, surface, instance, slot and key. In the client's code, one module MUST build every tag. Three
