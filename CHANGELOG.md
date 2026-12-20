@@ -15,6 +15,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 - Every genesis record of one key, a first record or a renewal, is one genesis head, and a voice's founding records are read the same way within their room (2.4.1.1). A key's type is what any held record of it states.
 - A grant's acceptance is placed at federation scope, in no room, and the family table allows it (3.1.2.1; `manifests/family_placement.tsv`, `membership:{stage}`). No other row of the membership family is placed outside a group.
 - A node's refusal of a peer states which rows are the peer's, which room is one both are in, and the three kinds of row a node still takes to read what it holds (3.4).
+- A moderator's content flag on an item in a room is a withhold: the item is shown to a reader only under that reader's own consent to view (4.5.13). A refusal of a peer ends the yes that lets a direct link form (5.4.6).
 
 ## 1.0-rc23 (released 2026-12-07, tag v1.0-rc23)
 
