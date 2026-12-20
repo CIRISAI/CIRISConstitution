@@ -5358,6 +5358,27 @@
    "quote": "**Yes:** the ledger's single owner (the steward-bound identity of its `ledger_id` triple); no delegate writes"
   },
   {
+   "id": "persist/membership:{stage}/infrastructure node admission",
+   "status": "stated",
+   "reason": "the shipped rule is read from the release's behaviour and from no vendored table; the kernel's owner-lane model holds the text's answer",
+   "cc_ref": "CC 3.1.3.2",
+   "quote": "A node member of an `infrastructure` community is seated by the founders' quorum on the widening alone."
+  },
+  {
+   "id": "persist/(genesis bundle)/bundle in force",
+   "status": "stated",
+   "reason": "the row form carries no bundle, so the oracle cannot run it; the kernel's trust-root model holds the text's answer",
+   "cc_ref": "CC 3.2",
+   "quote": "A later bundle is in force at an attached node once the node holds it with its predecessor, it is counted, and it is not behind that reader's line"
+  },
+  {
+   "id": "persist/trust:{job}:{version}/sub-scope grant",
+   "status": "stated",
+   "reason": "the row form carries no charter, so the oracle cannot run it; the kernel's trust-root model holds the text's answer",
+   "cc_ref": "CC 3.1.2.1",
+   "quote": "A build pipeline's scope token is `infra:attest:provenance:build_manifest`: the capability, sub-scoped to this family's stem"
+  },
+  {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
    "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

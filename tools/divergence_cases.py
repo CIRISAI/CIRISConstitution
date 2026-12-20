@@ -603,6 +603,21 @@ def cases():
         if src: E[-1]["shipped_source"] = src
         if f == "self:delegates_to":   # the text reads no cycle: the closing row concludes, the shipped door refuses it
             E[-1]["text_param"]["gate"] = E[-1]["text_value"] = [["any"]]
+    E.append(stated("persist", "membership:{stage}", "infrastructure node admission", "cosign", ["C577"], "CC 3.1.3.2",
+        "A node member of an `infrastructure` community is seated by the founders' quorum on the widening alone.",
+        "the node's own cosignature is asked on the widening that seats it", "no shipped value",
+        "the shipped rule is read from the release's behaviour and from no vendored table; the kernel's owner-lane model holds the text's answer",
+        shipped_source="CIRISPersist 63.2.1 (formal/derivation/text_conflicts.tsv C577)"))
+    E.append(stated("persist", "(genesis bundle)", "bundle in force", "fold", ["C578"], "CC 3.2",
+        "A later bundle is in force at an attached node once the node holds it with its predecessor, it is counted, and it is not behind that reader's line",
+        "the bundle the reader's acceptance named stays in force after a counted later bundle is held", "no such answer",
+        "the row form carries no bundle, so the oracle cannot run it; the kernel's trust-root model holds the text's answer",
+        shipped_source="CIRISPersist 63.2.1 (formal/derivation/text_conflicts.tsv C578)"))
+    E.append(stated("persist", "trust:{job}:{version}", "sub-scope grant", "count", ["C579"], "CC 3.1.2.1",
+        "A build pipeline's scope token is `infra:attest:provenance:build_manifest`: the capability, sub-scoped to this family's stem",
+        "a grant whose scope is a sub-scope of the charter's duty is not counted", "no such answer",
+        "the row form carries no charter, so the oracle cannot run it; the kernel's trust-root model holds the text's answer",
+        shipped_source="CIRISPersist 63.2.1 (formal/derivation/text_conflicts.tsv C579; CIRISPersist#1356)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
