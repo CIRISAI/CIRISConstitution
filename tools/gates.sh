@@ -37,6 +37,7 @@ run python3 tools/vendor_models.py --check
 run python3 tools/check_ietf_suite.py
 run python3 tools/check_scitt_names.py
 run python3 tools/check_binary_manifest_vectors.py --self-test
+run python3 tools/check_uri_vectors.py --self-test
 run python3 -I formal/ceremony/check_trace.py genesis/humanity-accord-v1/package/trace.json
 run python3 tools/family_text_coverage.py --check
 run python3 tools/cc_namespace_match.py --self-test

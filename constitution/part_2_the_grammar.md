@@ -1,6 +1,6 @@
 # Part 2 — The Grammar
 
-**Decimal range** `2.x` · **61 sections** · **page budget 17pp** · [← master index](../README.md)
+**Decimal range** `2.x` · **62 sections** · **page budget 17pp** · [← master index](../README.md)
 
 > The minimal-and-adequate wire grammar: the envelope, the five primitives, conformance, and canonicalization.
 
@@ -2158,7 +2158,7 @@ hint     = type(1) | len(1) | body(len)
 code     = "CIRIS-V4-" ‖ base32( payload ‖ CRC-16-CCITT(payload) )
 ```
 
-`kid` is the 32-byte thumbprint of the identity's composite key ([CC 2.6.1.7](#2.6.1.7)), and `node_kid` that of the node's. The identity reference is derived from the thumbprint. The thumbprint commits to both halves of the key, so the code carries no separate commitment. `transport_identity` is the node's transport public identity, the X25519 key then the Ed25519 key, in the order of [CC 3.3.6.2](part_3_the_namespace.md#3.3.6.2). The node's destination is derived from it by that section's four steps and from nothing else. The CRC is as for the earlier form, appended as two bytes big-endian. The base32 is RFC 4648 without padding, in its canonical form. A code is displayed in groups of four characters joined by dashes, and its QR form is ungrouped. A decoder drops white space and dashes and folds case. The payload is at most 1024 bytes.
+`kid` is the 32-byte thumbprint of the identity's composite key ([CC 2.6.1.7](#2.6.1.7)), and `node_kid` that of the node's. The identity reference is derived from the thumbprint. For a code of kind `family` or `community`, `kid` is the digest of the group's id ([CC 3.3.4](part_3_the_namespace.md#3.3.4)), and a group has no thumbprint. The thumbprint commits to both halves of the key, so the code carries no separate commitment. `transport_identity` is the node's transport public identity, the X25519 key then the Ed25519 key, in the order of [CC 3.3.6.2](part_3_the_namespace.md#3.3.6.2). The node's destination is derived from it by that section's four steps and from nothing else. The CRC is as for the earlier form, appended as two bytes big-endian. The base32 is RFC 4648 without padding, in its canonical form. A code is displayed in groups of four characters joined by dashes, and its QR form is ungrouped. A decoder drops white space and dashes and folds case. The payload is at most 1024 bytes.
 
 **The hints.** A hint says how to reach a node whose address the transport identity already gives. Hints are a sequence, most preferred first. Each is unsigned and is only a place to dial. A hint is never a transit pair, a route row or a secret, and a network passphrase never stands in one.
 
@@ -2250,6 +2250,41 @@ A code with **no** commitment fails closed at the pull check: there is nothing t
 **`key_id` format of the earlier form (normative).** `key_id = "<label>-<fingerprint>"`, `fingerprint` = the first **10 base32 characters** (50 bits) of `sha256(ed25519_pubkey)`, lowercased; `label` is lowercased and reduced to `[a-z0-9-]`, cosmetic. **Collision-resistant by construction, not collision-free** — the suffix is bound to the key, so two entities choosing one label collide only if their keys' hashes share 50 bits. Under one label that becomes likely near **2²⁵ keys** (the birthday bound), not 2⁵⁰. **Verifiable** — anyone recomputes the suffix from the pubkey (a random UUID cannot do this: one could claim another's). Friendly — `alice-k7f3qd2pza` reads as a name. **Registry global-uniqueness is therefore load-bearing, not a backstop**: a registrar MUST refuse a second key under an already-registered `key_id`, and a consumer resolving a `key_id` MUST verify the fingerprint against the pubkey it obtains ([CC 2.6.8](#2.6.8) constraint above). So an aliasing collision is detected at registration and never at resolution. The fingerprint is ten characters at every deployment size, because a consumer recomputes that length and a longer suffix fails the check. A deployment expecting more than **2¹⁶ identities under one label** relies on the registrar's refusal above, which detects a collision at registration.
 
 **Onboarding — usercode → owner (the chosen model).** Put the owner's usercode (`kind: user`) in a node's configuration and the node becomes one of the owner's devices with **one approval tap and no PIN or QR handshake**. It does so under the honest constraint of [CC 1.13.2](part_1_foundation.md#1.13.2): owner-binding MUST be a **user-signed** `delegates_to`, so a node cannot make itself owned by reading a pubkey. On boot the node decodes the usercode, learns its intended owner `U`, and sends `U`'s node a **device-join request** signed by its own node key ([CC 3.2](part_3_the_namespace.md#3.2), Adding a device) — trust-and-serve only until owned. `U`'s client lists the pending requests. `U` compares the matching code their own node derives and approves; their hardware-rooted key then signs the two rows of [CC 3.2](part_3_the_namespace.md#3.2) (b), `delegates_to(U → node)` and the node's device occurrence. The pending-until-approved window **is** the safety property: a usercode is public (a pubkey), so a stolen one lets a node *request* ownership, never *obtain* it. A usercode embedding a pre-authorized signed delegation, so the node binds with no tap, would be a **bearer credential** (theft = silent ownership) and is NOT the default. If ever added it MUST be expiring, scope-limited, and revocable, by amendment.
+
+#### 2.6.8.1 `uri` — The `ciris` URI (normative)
+
+This entry sets the one URI by which a thing of the mesh is handed from one person or program to another. It gives what a URI names, its grammar, how each form resolves, its web forms, what has no URI and its refusals.
+
+**What a URI names.** A URI names exactly one of four things: a key's holder or a group, by its code; a signed object, by its id; bytes, by their digest; or a trust root, by its anchor. A URI is unsigned and confers no authority: what it names is believed only as what is fetched under it verifies. A URI MUST NOT carry a secret, key material or a group's transport destination ([CC 5.4.6](part_5_transport_substrate.md#5.4.6)). Resolving a URI MUST NOT widen an audience ([CC 5.2](part_5_transport_substrate.md#5.2)). A reader outside the audience of what a URI names MUST get the answer it would get if the thing did not exist.
+
+```
+ciris-uri  = "ciris://" target
+target     = "code/" code
+           / "row/"  digest
+           / "blob/" digest
+           / "root/" digest [ "/" under-root ]
+under-root = "row/" digest / "blob/" digest / "name/" segment *( "/" segment )
+digest     = "sha256:" 64( DIGIT / %x61-66 )
+segment    = 1*( ALPHA / DIGIT / "-" / "." / "_" / "~" )
+```
+
+The scheme and the word that opens a target are read in any case and written in lower case. `code` is a code of [CC 2.6.8](#2.6.8) in its ungrouped form, with its prefix, and a reader reads it as that section reads a code. A digest is lower-case hexadecimal ([CC 2.6.3](#2.6.3)), and a later digest form takes its own prefix ([CC 2.6.1.13](#2.6.1.13)). A URI carries no query, no fragment, no user information and no port. A target that opens with `oauth/` is an application's own sign-in callback and names nothing of the mesh.
+
+**A code.** A `code/` URI is the code byte for byte, so a printed code, its QR form and its URI are one thing, and every rule of [CC 2.6.8](#2.6.8) holds for it. The code's kind says what is named: a person, an agent, a node, or a room of kind `family` or `community`. A reader MUST refuse a code whose kind the act at hand does not take, `uri_code_kind_not_accepted`. A `node` code is never a contact, since a node cannot consent. A room's code resolves on a node that holds the room, and for a public room through its listing row ([CC 3.1.3.2](part_3_the_namespace.md#3.1.3.2)).
+
+**A row.** A `row/` URI carries a row id or an object id ([CC 2.6.1.3](#2.6.1.3)). It names a message, a post, a listing, an invitation or any other signed object, and the object's family says which. A reader resolves it among what it holds, and from holders it may ask. A URI that names an invitation points at a proposal its invitee holds. It is never a bearer token, and following it accepts nothing.
+
+**Bytes.** A `blob/` URI carries an address digest ([CC 3.1.3.3](part_3_the_namespace.md#3.1.3.3)). A reader fetches the bytes from a holder whose custody report it may see, and it MUST verify the full digest before use ([CC 5.3.2.11](part_5_transport_substrate.md#5.3.2.11)). Bytes sealed to an audience open only with a key the reader was already granted. Sharing them wider is a new row to the new audience, and never a URI.
+
+**A trust root.** A `root/` URI carries an anchor: the object id of one first bundle ([CC 2.6.1.11](#2.6.1.11)). That id is the same under every successor, so it names the lineage. A reader fetches the portable trust root ([CC 5.3.4](part_5_transport_substrate.md#5.3.4)) and MUST verify it against the anchor in the URI, and never against the party that served it, `uri_root_not_anchor`. Following such a URI re-roots no reader: taking an anchor is its owner's act.
+
+Under a root, `row/` and `blob/` name a signed object or bytes that MUST chain to that root. A row chains where its signer holds a grant that resolves under that root's bundle in force ([CC 3.1.2.1](part_3_the_namespace.md#3.1.2.1)). Bytes chain where such a row cites them. A reader MUST refuse anything else, `uri_not_under_root`. `name/` carries an alias, which is the serving party's own name for one digest and is never a global name. An alias resolves only through rows that chain to the root. Where they give two digests, a reader MUST refuse it, `uri_alias_conflict`, report both and pick neither.
+
+**Web forms.** A `root/` URI MAY be written as an `https` URL whose path ends in the URI's target, for a tool that takes one URL. A party that serves that form MUST serve only rows and bytes placed at `federation`, and only those that chain to the root in the path. Every other URI MAY be written as an `https` URL only with the whole URI as the URL's fragment, so the party serving the page receives no part of it. Outside the `root/` form, a web form MUST NOT carry a code or a digest in its path or its query.
+
+**What has no URI.** A secret has no URI: a claim PIN, a code two people compare by eye or by voice, a content key. A group's transport destination and a route of the anonymous tier have none either, since a durable name of either is the leak.
+
+**Refusals.** A reader refuses a URI by name, and stores nothing of it: `uri_scheme`, `uri_target_unknown`, `uri_digest_malformed`, with upper-case hexadecimal included, `uri_segment_malformed` and `uri_query_or_fragment`, beside the four above. A code's own refusals are those of [CC 2.6.8](#2.6.8). Known-answer vectors pin an accepted and a refused URI for every form and every refusal.
 
 ### 2.6.9 `conformance-language` — Conformance language
 

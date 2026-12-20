@@ -88,6 +88,7 @@ decimal_id	semantic_id	title	legacy_ref	p_i	import_rank	pages	part	origin	volume
 2.6.6.3	documents	Scope of the H3 rule	§0.8.3	0.00092	234	0.11	II	ceg	wire
 2.6.7	time	Time and clocks	§0.7	0.00173	141	0.21	II	ceg	wire
 2.6.8	key_id	FedCode — the kind-tagged identity shorthand; NodeCode v1 retained as `kind: node` (normative)	§0.10	0.00119	186	0.14	II	ceg	wire
+2.6.8.1	uri	The `ciris` URI (normative)	—	0.00050	444	0.3	II	ceg	wire
 2.6.9	conformance-language	Conformance language	§0.1	0.00118	191	0.14	II	ceg	wire
 2.6.9.1	informative	Normative vs informative content (what interop requires)	§0.1.1	0.00293	85	0.35	II	ceg	wire
 2.7	kernel	The kernel	—	0.00050	444	0.6	II	ceg	wire

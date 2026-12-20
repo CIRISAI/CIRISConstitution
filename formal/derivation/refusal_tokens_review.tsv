@@ -851,3 +851,12 @@ recovery_key_is_not_a_signer	refusal		a row statement signed by a key that a cou
 onion_cover_not_final	refusal		a routing block that carries COVER without FINAL, or with MAILBOX or FETCH, is refused and nothing is forwarded
 onion_cover_dropped	not_a_token		name of a counter
 descends_on_withdrawal	not_a_token		name of a column of the family model
+uri_alias_conflict	refusal		the text says refused
+uri_code_kind_not_accepted	refusal		the text says refused
+uri_digest_malformed	refusal		listed among the refusals of its row or object
+uri_not_under_root	refusal		the text says refused
+uri_query_or_fragment	refusal		listed among the refusals of its row or object
+uri_root_not_anchor	refusal		the text says refused
+uri_scheme	refusal		listed among the refusals of its row or object
+uri_segment_malformed	refusal		listed among the refusals of its row or object
+uri_target_unknown	refusal		listed among the refusals of its row or object
