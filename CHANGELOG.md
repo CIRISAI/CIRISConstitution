@@ -14,6 +14,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 - The screen standard takes a fact of the device as context and names a notice that the shell draws on every screen (`csd/CSD.md` Sections 4 and 5.2; `manifests/ui_primitives.json` draft 7). A context value is settled before a screen opens and is never a node's answer; `camera` is the first such key. A notice is a shell tag of kind `halt`, `stop`, `call` or `update`, present only while its answer says the state holds.
 - Every genesis record of one key, a first record or a renewal, is one genesis head, and a voice's founding records are read the same way within their room (2.4.1.1). A key's type is what any held record of it states.
 - A grant's acceptance is placed at federation scope, in no room, and the family table allows it (3.1.2.1; `manifests/family_placement.tsv`, `membership:{stage}`). No other row of the membership family is placed outside a group.
+- A node's refusal of a peer states which rows are the peer's, which room is one both are in, and the three kinds of row a node still takes to read what it holds (3.4).
 
 ## 1.0-rc23 (released 2026-12-07, tag v1.0-rc23)
 
