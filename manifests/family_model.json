@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "b4056c24b4a4b8664bb3d2db76f1de6c7b93b7839a4a490ed72cdac8a0c5654b",
+  "registry_sha256": "0089cc58899cdccb26945ab6758b46831f4e61f4d730348f13d6fcf07d77384c",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -59080,18 +59080,19 @@
    "placement": {
     "value": [
      "targeted_family",
-     "targeted_room"
+     "targeted_room",
+     "commons"
     ],
     "source": "cc-table",
-    "closed": "targeted_family | targeted_room",
-    "note": "targeted_family | targeted_room",
-    "cc_ref": "CC 3.1.3.2",
+    "closed": "targeted_family | targeted_room | commons",
+    "note": "targeted_family | targeted_room | commons",
+    "cc_ref": "CC 3.1.2.1",
     "code": {
      "value": [
       "targeted_family",
-      "targeted_room (at the group)"
+      "targeted_room"
      ],
-     "source": "code-v61"
+     "source": "cc-table"
     },
     "cites": [
      {
@@ -59862,7 +59863,7 @@
      "leaf=resignation": "the roster version the leaving member acts from",
      "leaf=keeps": "the roster version the keeps row is counted over"
     },
-    "derived": "roster",
+    "derived": "by_placement",
     "cc_ref": "CC 2.4.1.1"
    },
    "shape": {

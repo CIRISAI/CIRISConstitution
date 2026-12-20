@@ -196,7 +196,7 @@ location_proof:{version}	replication	unbuilt	null
 location_proof:{version}	projection	unbuilt	null
 location_proof:{version}	erasure_route	unbuilt	["dsar (the subject's request)", "purge"]
 location_proof:{version}	governance	unbuilt	null
-membership:{stage}	placement	two_consents	["targeted_family", "targeted_room"]
+membership:{stage}	placement	two_consents	["targeted_family", "targeted_room", "commons"]
 membership:{stage}	subject_rule	two_consents	{"proposal": "cardinality exactly 1 invitee (0 for a standing offer in an open public room), expires_at <= 30 d", "reply": "attested = invitee"}
 membership:{stage}	cosign_rule	quorum	{"proposal/reply/resignation": "none", "widening/removal": "group_consensus_protocol"}
 membership:{stage}	lifecycle	quorum	{"expires": "expires_at honoured", "retraction_class": "cosigned", "rotation_on_removal": "yes", "supersedes": "typed record supersede only", "withdraws_by": "{cosigned}"}
