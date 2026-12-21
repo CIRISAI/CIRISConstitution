@@ -2268,7 +2268,7 @@ digest     = "sha256:" 64( DIGIT / %x61-66 )
 segment    = 1*( ALPHA / DIGIT / "-" / "." / "_" / "~" )
 ```
 
-The scheme and the word that opens a target are read in any case and written in lower case. `code` is a code of [CC 2.6.8](#2.6.8) in its ungrouped form, with its prefix, and a reader reads it as that section reads a code. A digest is lower-case hexadecimal ([CC 2.6.3](#2.6.3)), and a later digest form takes its own prefix ([CC 2.6.1.13](#2.6.1.13)). A URI carries no query, no fragment, no user information and no port. A target that opens with `oauth/` is an application's own sign-in callback and names nothing of the mesh.
+The scheme and the word that opens a target are read in any case and written in lower case. `code` is a code of [CC 2.6.8](#2.6.8) in its ungrouped form, with its prefix, and a reader reads it as that section reads a code. A digest is lower-case hexadecimal ([CC 2.6.3](#2.6.3)), and a later digest form takes its own prefix ([CC 2.6.1.13](#2.6.1.13)). A URI whose digest form has retired resolves only as that section resolves a name in a retired form. A URI carries no query, no fragment, no user information and no port. A target that opens with `oauth/` is an application's own sign-in callback and names nothing of the mesh.
 
 **A code.** A `code/` URI is the code byte for byte, so a printed code, its QR form and its URI are one thing, and every rule of [CC 2.6.8](#2.6.8) holds for it. The code's kind says what is named: a person, an agent, a node, or a room of kind `family` or `community`. A reader MUST refuse a code whose kind the act at hand does not take, `uri_code_kind_not_accepted`. A `node` code is never a contact, since a node cannot consent. A room's code resolves on a node that holds the room, and for a public room through its listing row ([CC 3.1.3.2](part_3_the_namespace.md#3.1.3.2)).
 
@@ -2282,7 +2282,7 @@ Under a root, `row/` and `blob/` name a signed object or bytes that MUST chain t
 
 **Web forms.** A `root/` URI MAY be written as an `https` URL whose path ends in the URI's target, for a tool that takes one URL. A party that serves that form MUST serve only rows and bytes placed at `federation`, and only those that chain to the root in the path. Every other URI MAY be written as an `https` URL only with the whole URI as the URL's fragment, so the party serving the page receives no part of it. Outside the `root/` form, a web form MUST NOT carry a code or a digest in its path or its query.
 
-**What has no URI.** A secret has no URI: a claim PIN, a code two people compare by eye or by voice, a content key. A group's transport destination and a route of the anonymous tier have none either, since a durable name of either is the leak.
+**What has no URI.** A secret has no URI: a claim PIN, a code two people compare by eye or by voice, a half of a contact secret ([CC 5.3.3.10](part_5_transport_substrate.md#5.3.3.10)), a content key. Such a thing shown as a QR is never written as a URI, so no handler, history or preview takes it. A group's transport destination and a route of the anonymous tier have none either, since a durable name of either is the leak.
 
 **Refusals.** A reader refuses a URI by name, and stores nothing of it: `uri_scheme`, `uri_target_unknown`, `uri_digest_malformed`, with upper-case hexadecimal included, `uri_segment_malformed` and `uri_query_or_fragment`, beside the four above. A code's own refusals are those of [CC 2.6.8](#2.6.8). Known-answer vectors pin an accepted and a refused URI for every form and every refusal.
 
