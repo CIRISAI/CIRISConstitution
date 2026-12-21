@@ -1,7 +1,7 @@
 {
  "_meta": {
   "cc_version": "1.0-rc24",
-  "family_model_sha256": "345a96f99a3e710c9412224f826d0850aa8db09c17faaaa27ccdad76c2e2447c",
+  "family_model_sha256": "45dcb098b49104251d698daae34f3b281a04a763d559ee99814ba8fa70d3a812",
   "generator": "tools/cc_family_select.py",
   "contract": "every consumer replays these against its own evaluator: for each vector, bind the leaf of `dimension` under `family` (null: the leaf is unknown), take verb, identity, group, seats and act from `ctx` (an absent key is unknown), and read the `cell`. `expect` is the answer: a count's doors, authored or counted, the second signers as [{role, member}], `unknown`, `gap`, or null where every arm reads false; `decided_by` is the deciding arm's index. An arm is false if any test is false, else unknown if any test is unknown; an unknown arm before the decider makes the answer unknown. Where the answer is `subject`, `admits` says whether the statement is admitted: true when ctx `iss` equals ctx `sub`, false when it differs, `unknown` when either is absent. A vector with `voice` offers a statement in that role over the row: `admits` is true only when the second_signers answer names the role",
   "keys": {
