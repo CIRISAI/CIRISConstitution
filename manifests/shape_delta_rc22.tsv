@@ -330,6 +330,50 @@ holon_stake (holon-stake)	"score"	fixed6-score	always	3.1.11 2.6.1.5	added
 holon_stake (holon-stake)	"confidence"	fixed6-unit	where the signer states a confidence	2.6.1.5	added
 holon_stake (holon-stake)	"refs"	refs	where the row follows an earlier row of its signer for the same stake	3.1.11 2.6.1.3	added
 holon_stake (holon-stake)	"asserted_at"	ms-time	always	2.6.2	added
+study_statement (study-statement)	"author"	identity-ref	always	3.1.12	added
+study_statement (study-statement)	"dimension"	tstr	always	3.1.12	added
+study_statement (study-statement)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.12	added
+study_statement (study-statement)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+study_statement (study-statement)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+study_statement (study-statement)	"spec"	tstr .size (1..128)	always	3.1.12	added
+study_statement (study-statement)	"record"	tstr .size (1..128)	always	3.1.12	added
+study_statement (study-statement)	"evidence_refs"	[+ hash-digest]	always	3.1.12 2.6.1.6	added
+study_statement (study-statement)	"score"	fixed6-score	always	3.1.12 2.6.1.5	added
+study_statement (study-statement)	"refs"	refs	where the row names a row	3.1.12 2.6.1.3	added
+study_statement (study-statement)	"asserted_at"	ms-time	always	2.6.2	added
+study_comparison (study-comparison)	"author"	identity-ref	always	3.1.12	added
+study_comparison (study-comparison)	"dimension"	tstr	always	3.1.12	added
+study_comparison (study-comparison)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.12	added
+study_comparison (study-comparison)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+study_comparison (study-comparison)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+study_comparison (study-comparison)	"spec"	tstr .size (1..128)	always	3.1.12	added
+study_comparison (study-comparison)	"record"	tstr .size (1..128)	always	3.1.12	added
+study_comparison (study-comparison)	"evidence_refs"	[+ hash-digest]	always	3.1.12 2.6.1.6	added
+study_comparison (study-comparison)	"score"	fixed6-score	always	3.1.12 2.6.1.5	added
+study_comparison (study-comparison)	"refs"	refs	where the row names a row	3.1.12 2.6.1.3	added
+study_comparison (study-comparison)	"asserted_at"	ms-time	always	2.6.2	added
+study_link (study-link)	"author"	identity-ref	always	3.1.12	added
+study_link (study-link)	"dimension"	tstr	always	3.1.12	added
+study_link (study-link)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.12	added
+study_link (study-link)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+study_link (study-link)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+study_link (study-link)	"spec"	tstr .size (1..128)	always	3.1.12	added
+study_link (study-link)	"record"	tstr .size (1..128)	always	3.1.12	added
+study_link (study-link)	"evidence_refs"	[+ hash-digest]	always	3.1.12 2.6.1.6	added
+study_link (study-link)	"score"	fixed6-score	always	3.1.12 2.6.1.5	added
+study_link (study-link)	"refs"	refs	where the row names a row	3.1.12 2.6.1.3	added
+study_link (study-link)	"asserted_at"	ms-time	always	2.6.2	added
+study_use (study-use)	"author"	identity-ref	always	3.1.12	added
+study_use (study-use)	"dimension"	tstr	always	3.1.12	added
+study_use (study-use)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.12	added
+study_use (study-use)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
+study_use (study-use)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+study_use (study-use)	"spec"	tstr .size (1..128)	always	3.1.12	added
+study_use (study-use)	"record"	tstr .size (1..128)	always	3.1.12	added
+study_use (study-use)	"evidence_refs"	[+ hash-digest]	always	3.1.12 2.6.1.6	added
+study_use (study-use)	"score"	fixed6-score	always	3.1.12 2.6.1.5	added
+study_use (study-use)	"refs"	refs	where the row names a row	3.1.12 2.6.1.3	added
+study_use (study-use)	"asserted_at"	ms-time	always	2.6.2	added
 trace (trace-complete)	"trace"	{ * tstr => any }	iff the row carries no manifest	3.1.5 2.6.1.6	added
 trace (trace-complete)	"manifest"	trace-manifest	iff the row carries no trace	3.1.5	added
 trace (trace-complete)	"run_kind"	"production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock"	always	3.1.5	added

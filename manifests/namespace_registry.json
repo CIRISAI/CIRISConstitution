@@ -252,12 +252,13 @@
     "cc_version": "1.0-rc24",
     "components_outside_normative": [
       "cirisbench",
-      "holon"
+      "holon",
+      "study"
     ],
     "generator": "tools/build_cc_namespace.py",
-    "n_components": 10,
+    "n_components": 11,
     "n_components_normative": 8,
-    "n_families": 195,
+    "n_families": 199,
     "per_component": {
       "accord-agent": 36,
       "anti-sybil": 6,
@@ -268,6 +269,7 @@
       "node": 53,
       "persist": 38,
       "registry": 20,
+      "study": 4,
       "transport-delivery": 11
     },
     "polarity_classes": {
@@ -328,7 +330,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "462942f4c48584e0a5f9e73195a1fbee93c05bb3b0da7f93c71c69b86113b4a0",
+    "registry_sha256": "ed598f525041343bd34b413810dc8424e9f5ba01d809b02726c5964f62182220",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -343,7 +345,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "93a73c92f8408f8320a211bf0e4fb9d94fd3a8f9090a75d17b1ea165084edc84"
+    "source_sha256": "f238c6322cbe95f53a63f6f4ca8456e45e14e48ab6a375a0f49633c88f403990"
   },
   "families": [
     {
@@ -4649,6 +4651,82 @@
         {
           "class": "literal",
           "segment": "head"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.12",
+      "description": "The same, for one comparison of what a stake expected with what was found.",
+      "owning_component": "study",
+      "owning_repo": "CIRISStudy",
+      "polarity": "boolean-via-score",
+      "prefix": "study:comparison",
+      "reserved": false,
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "study"
+        },
+        {
+          "class": "literal",
+          "segment": "comparison"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.12",
+      "description": "The same, for one relation between two records.",
+      "owning_component": "study",
+      "owning_repo": "CIRISStudy",
+      "polarity": "boolean-via-score",
+      "prefix": "study:link",
+      "reserved": false,
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "study"
+        },
+        {
+          "class": "literal",
+          "segment": "link"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.12",
+      "description": "A signer's statement that the checks of the Study format held for one statement over the digests the row cites.",
+      "owning_component": "study",
+      "owning_repo": "CIRISStudy",
+      "polarity": "boolean-via-score",
+      "prefix": "study:statement",
+      "reserved": false,
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "study"
+        },
+        {
+          "class": "literal",
+          "segment": "statement"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.12",
+      "description": "The same, for one use of a statement by a task, under a method of CC 3.1.9.7.",
+      "owning_component": "study",
+      "owning_repo": "CIRISStudy",
+      "polarity": "boolean-via-score",
+      "prefix": "study:use",
+      "reserved": false,
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "study"
+        },
+        {
+          "class": "literal",
+          "segment": "use"
         }
       ]
     },

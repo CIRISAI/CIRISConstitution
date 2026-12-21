@@ -1,6 +1,6 @@
 # Part 3 — The Namespace
 
-**Decimal range** `3.x` · **77 sections** · **page budget 23pp** · [← master index](../README.md)
+**Decimal range** `3.x` · **78 sections** · **page budget 23pp** · [← master index](../README.md)
 
 > The dimension namespace, reserved prefixes, the consent family, and the subject_kind catalogue.
 
@@ -8,7 +8,7 @@
 
 ## 3.1 `namespace` — The dimension namespace
 
-A federation needs a shared vocabulary before it can have a shared judgment. The dimension namespace is that vocabulary: the union of what every sibling component commits to, each family registered once under one owning component. CEG does not author the namespace top-down. It owns its own slice ([CC 3.1.1](#3.1.1)) and consumes everyone else's, so that justice — fair access to capability — and integrity — auditable claims — rest on names every participant agrees on. The family count is **generated, not asserted**. The namespace generator extracts every leaf family from this Part into [`manifests/namespace_registry.json`](../manifests/namespace_registry.json), whose `_meta` carries the totals, the per-component breakdown and the hash of the source it parsed. Read the count there, never from a number restated in prose. **Eight** owning components commit to their families in their own mission statements; the benchmark ([CC 3.1.10](part_3_the_namespace.md#3.1.10)) is catalogued without one and is the ninth. The holon repository ([CC 3.1.11](part_3_the_namespace.md#3.1.11)) is catalogued without one and is the tenth.
+A federation needs a shared vocabulary before it can have a shared judgment. The dimension namespace is that vocabulary: the union of what every sibling component commits to, each family registered once under one owning component. CEG does not author the namespace top-down. It owns its own slice ([CC 3.1.1](#3.1.1)) and consumes everyone else's, so that justice — fair access to capability — and integrity — auditable claims — rest on names every participant agrees on. The family count is **generated, not asserted**. The namespace generator extracts every leaf family from this Part into [`manifests/namespace_registry.json`](../manifests/namespace_registry.json), whose `_meta` carries the totals, the per-component breakdown and the hash of the source it parsed. Read the count there, never from a number restated in prose. **Eight** owning components commit to their families in their own mission statements; the benchmark ([CC 3.1.10](part_3_the_namespace.md#3.1.10)) is catalogued without one and is the ninth. The holon repository ([CC 3.1.11](part_3_the_namespace.md#3.1.11)) is catalogued without one and is the tenth. The study repository ([CC 3.1.12](part_3_the_namespace.md#3.1.12)) is catalogued without one and is the eleventh.
 
 Each family's model states its `authorship`, authored, `subject` (authored by the attested key) or counted, and its `second_signers`: each role besides the author whose statement a row accepts, with the payload member naming that party ([CC 2.6.1.3](part_2_the_grammar.md#2.6.1.3)).
 
@@ -962,6 +962,37 @@ This tier binds every operational act back to M-1. A Goal carries its multi-scal
 **What the row does not say.** The row says that a named signer says the checks held over these digests. It does not say that the evidence supports the claim. No rule of this document reads the content of a blob the row cites.
 
 **Who signs.** Any key MAY sign a row of either family under its own name. One signature carries the row, and no second signer signs it. A node's key or an agent's key signs under its owner-binding ([CC 3.2](part_3_the_namespace.md#3.2)). The row names no head. In `refs` it names only the rows of its own group that it follows or acts on, and a claim names the row of the stake it follows.
+
+### 3.1.12 `study` — CIRISStudy — the records of a study
+
+**Steward**: the study repository.
+
+| Prefix | Description | Polarity | Reserved? |
+|---|---|---|---|
+| `study:statement` | A signer's statement that the checks of the Study format held for one statement over the digests the row cites. A lesson is a statement, and so is each time the lesson was seen. The row's type is `scores` and its wire leaf is `study:statement:v1`. The registration is provisional ([CC 3.1.7](part_3_the_namespace.md#3.1.7) R2(a)). | boolean-via-score | No |
+| `study:comparison` | The same, for one comparison of what a stake expected with what was found. The row's type is `scores` and its wire leaf is `study:comparison:v1`. The registration is provisional ([CC 3.1.7](part_3_the_namespace.md#3.1.7) R2(a)). | boolean-via-score | No |
+| `study:link` | The same, for one relation between two records. The row's type is `scores` and its wire leaf is `study:link:v1`. The registration is provisional ([CC 3.1.7](part_3_the_namespace.md#3.1.7) R2(a)). | boolean-via-score | No |
+| `study:use` | The same, for one use of a statement by a task, under a method of [CC 3.1.9.7](part_3_the_namespace.md#3.1.9.7). The row's type is `scores` and its wire leaf is `study:use:v1`. The registration is provisional ([CC 3.1.7](part_3_the_namespace.md#3.1.7) R2(a)). | boolean-via-score | No |
+
+There are four families and not one, so that a reader tells what kind of record a row is for without fetching the blob.
+
+**The format.** The format of the four families is the Study format, version 0, whose spec string is `ciris/study/0`. The format is not frozen. `spec` names the format whose checks were run.
+
+**The score.** A score of +1 says the signer says the checks held. A score of −1 says the signer ran the checks and they did not hold. A result the signer cannot decide is no row. A prediction that failed, written down as the format asks, scores +1. No row of the four families is without a score.
+
+**The record is a blob.** A record is an unsigned blob, hashed as its stored bytes with SHA-256. `record` holds its id, text of at most 128 bytes. `evidence_refs` MUST hold the record's digest first, then the digest of every file the record cites, in the record's order. A path is not evidence. Every digest of the payload is a `hash-digest`, bytes and never hex. A reader that cannot fetch a cited blob has no evidence for the record, and that is no refusal of the row. No rule of this document reads the content of a blob the row cites, and a node refuses no row for what its blob holds. A node MAY check a blob it holds against the format, and what it finds is its own report beside the row.
+
+**What a row cites.** A row names other rows in `refs` under the also role `cites`. A `study:statement` row cites the rows it rests on or mentions, and the blob says which is which. A `study:comparison` row cites the row of the statement and the row of the stake, where those rows exist. A `study:link` row cites the rows at both its ends. A `study:use` row cites the statement's row and the method's row. The role `stands_on` is about authority and is never used here. A row waits for the rows it cites ([CC 2.7.3](part_2_the_grammar.md#2.7.3)), so a signer cites only rows that the row's own audience can hold.
+
+**How rows are read.** Rows of the four families are read for each signer apart, by (`iss`, `dimension`, `record`). The rows of one signer on one such key are a group. Within a group a row replaces every row of the group that it has in its causal past ([CC 2.7.7](part_2_the_grammar.md#2.7.7)), and no instant decides. The group's heads are the rows that no other row of the group has in its past. One head is the signer's record, or the record's end where that head is a `recants` or a `withdraws`. Two heads or more are the signer saying two things, and the signer has no record for that key until a row names both. A row that follows an earlier row of its group names it in `refs.prev`, and a row that names two heads or more names the others in `refs.further_prev`. A row of another signer is in no group but its own, and it never voids or replaces a record, whatever it names. Two signers that disagree are two records, and the reader's trust set decides which it believes ([CC 3.2](part_3_the_namespace.md#3.2)). The four families are read this way, and not by the default of [CC 3.5.1](part_3_the_namespace.md#3.5.1).
+
+**Taking a record back.** A `supersedes`, a `recants` or a `withdraws` names the row it acts on in `refs.target`. A `recants` or a `withdraws` that is its group's one head is the record's end, and no row it replaced comes back. Such a row acts within its own group only. One that names a row of another group changes nothing there, and it is not refused for that. A record its signer has ceased to maintain is ended by a `withdraws` ([CC 2.4](part_2_the_grammar.md#2.4)). A row that cites a record taken back keeps its own state. Whether the citing record is still supported is a question for a reader of the blobs, and no rule of this document answers it.
+
+**Where the row is placed.** A row of the four families MAY be placed at any `cohort_scope` of [CC 2.1](part_2_the_grammar.md#2.1). The signer cites only digests whose blobs it holds for that scope's audience. A community's moderation reaches a row placed in it as it reaches any other row there.
+
+**What the row does not say.** The row says that a named signer says the checks held over these digests. It does not say that the statement is true, or that its grounds are enough. It does not say that the signer wrote the record or agrees with it: the blob names its author. A row of the four families is never the sole evidence for `slashing:*`.
+
+**Who signs.** Any key MAY sign a row of the four families under its own name. One signature carries the row, and no second signer signs it. A node's key or an agent's key signs under its owner-binding ([CC 3.2](part_3_the_namespace.md#3.2)). The row names no head.
 
 ## 3.2 `community` — `community` subject_kind
 

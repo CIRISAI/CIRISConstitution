@@ -143,6 +143,10 @@ def more(s):
     one("welcome:1", "mls:welcome", "bob", ["member"], "Bob's phone sends Dave the Welcome that follows its Commit, placed at self with Dave named: the committer's row, never the joiner's")
     one("stake:1", "holon:stake", "dave", ["registered"], "Dave signs that a stake statement's checks held over the digests he cites, before any claim that follows it")
     one("holon:1", "holon:claim", "dave", ["registered"], "Dave signs a claim that a holon declaration's checks held over the digests he cites; the reader's trust set weighs it")
+    one("study:1", "study:statement", "dave", ["registered"], "Dave signs that the checks held for one statement of a study over the digests he cites; the reader's trust set weighs it")
+    one("study:2", "study:comparison", "dave", ["registered"], "Dave signs that the checks held for one comparison of a study over the digests he cites; the reader's trust set weighs it")
+    one("study:3", "study:link", "dave", ["registered"], "Dave signs that the checks held for one link of a study over the digests he cites; the reader's trust set weighs it")
+    one("study:4", "study:use", "dave", ["registered"], "Dave signs that the checks held for one use of a study over the digests he cites; the reader's trust set weighs it")
     one("regard:1", "regard:{subject_kind}", "carol", ["registered"], "Carol vouches for the room by her regard for its listing, placed in public; it is her own word and no count")
     # 10. a deferral, and the seat that answers it
     one("defer:1", "deferral:request", "agent:bob", ["self"], "Bob's agent defers a question it should not decide alone")

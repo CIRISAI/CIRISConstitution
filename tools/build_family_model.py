@@ -44,6 +44,7 @@ FORWARD_PAYLOAD = OrderedDict([("group-roster", "group:roster"), ("membership-ch
                                ("act-ack", "act:ack"), ("objection-vote", "objection:{state}"),
                                ("owner-binding", "ownership:{relation}:{target_kind}:{version}"),
                                ("holon-claim", "holon:claim"), ("holon-stake", "holon:stake"),
+                               ("study-statement", "study:statement"), ("study-comparison", "study:comparison"), ("study-link", "study:link"), ("study-use", "study:use"),
                                ("leaf-vouch", "mls:leaf_vouch"), ("mls-key-package", "mls:key_package"),
                                ("mls-commit", "mls:commit"), ("mls-welcome", "mls:welcome"),
                                ("location-proof", "location_proof:{version}"), ("view-consent", "view_consent:{class}"),

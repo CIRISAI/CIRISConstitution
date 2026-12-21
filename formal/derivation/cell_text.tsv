@@ -42,6 +42,14 @@ regard:{subject_kind}	placement	self_collective | targeted_family | targeted_roo
 holon:claim	cosign_rule	none	CC 3.1.11	One signature carries the row, and no second signer signs it.
 holon:stake	placement	self_collective | targeted_family | targeted_room | commons	CC 3.1.11	A row of either family MAY be placed at any `cohort_scope`
 holon:stake	cosign_rule	none	CC 3.1.11	One signature carries the row, and no second signer signs it.
+study:statement	placement	self_collective | targeted_family | targeted_room | commons	CC 3.1.12	A row of the four families MAY be placed at any `cohort_scope`
+study:statement	cosign_rule	none	CC 3.1.12	One signature carries the row, and no second signer signs it.
+study:comparison	placement	self_collective | targeted_family | targeted_room | commons	CC 3.1.12	A row of the four families MAY be placed at any `cohort_scope`
+study:comparison	cosign_rule	none	CC 3.1.12	One signature carries the row, and no second signer signs it.
+study:link	placement	self_collective | targeted_family | targeted_room | commons	CC 3.1.12	A row of the four families MAY be placed at any `cohort_scope`
+study:link	cosign_rule	none	CC 3.1.12	One signature carries the row, and no second signer signs it.
+study:use	placement	self_collective | targeted_family | targeted_room | commons	CC 3.1.12	A row of the four families MAY be placed at any `cohort_scope`
+study:use	cosign_rule	none	CC 3.1.12	One signature carries the row, and no second signer signs it.
 mls:leaf_vouch	cosign_rule	none	CC 5.1	The member's device key signs one vouching row for that key and signs no MLS message.
 window:{state}	cosign_rule	none	CC 3.3.6.4	One key signs each row, and no second signer signs it.
 mls:leaf_vouch	placement	self_collective | targeted_family | targeted_room	CC 5.1	It is placed at that room's scope and reaches that room's audience. A row that vouches for several rooms is placed at `self`, and each room sees only its presentation.

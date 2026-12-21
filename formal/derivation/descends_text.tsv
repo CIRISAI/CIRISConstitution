@@ -15,6 +15,10 @@ evidence:{suite}:{kind}:{cell}:{prefix}	bytes_and_words	A progress measure reads
 hardware_custody:{platform}	bytes_and_words	An accord row cites it for the class of the hardware.
 holon:claim	bytes_and_words	A later claim of the group is read through the rows it names.
 holon:stake	bytes_and_words	A claim waits for the stake it cites, and a later stake is read through the one it names.
+study:statement	bytes_and_words	A row waits for the rows it cites, and a later row of its group is read through the rows it names.
+study:comparison	bytes_and_words	A row waits for the rows it cites, and a later row of its group is read through the rows it names.
+study:link	bytes_and_words	A row waits for the rows it cites, and a later row of its group is read through the rows it names.
+study:use	bytes_and_words	A row waits for the rows it cites, and a later row of its group is read through the rows it names.
 ledger:checkpoint:{unit}:{version}	bytes_and_words	A later checkpoint is read through the one it supersedes.
 ledger:head:{unit}:{version}	bytes_and_words	A later head is read through the one it supersedes.
 ledger:promotion:{version}	bytes_and_words	A later ledger row is read through it.

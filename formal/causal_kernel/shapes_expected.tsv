@@ -190,6 +190,10 @@ view_consent:{class}	claim	sourced | runs
 admission:unit	claim	sourced | runs
 holon:claim	claim	sourced | runs
 holon:stake	claim	sourced | runs
+study:statement	claim	sourced | runs
+study:comparison	claim	sourced | runs
+study:link	claim	sourced | runs
+study:use	claim	sourced | runs
 mls:leaf_vouch	claim	sourced | runs
 mls:key_package	claim	sourced | runs
 mls:commit	claim	sourced | runs

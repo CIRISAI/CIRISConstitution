@@ -176,6 +176,10 @@ session:{kind}	self_collective|targeted_family|targeted_room|commons		attest|rep
 settlement:*	self_collective|targeted_family|targeted_room|commons		attest|withdraw	no	key=transfer_id; pick=pair(settlement:*); combine=sum(amount); test=sum=0 ?matched:flagged; by=reader	CC 3.1.3
 slashing:{outcome}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	yes		CC 3.4.5.1
 stream:head	self_collective|targeted_family|targeted_room|commons	the scope of the stream it heads	attest|replace	no		CC 5.3.3.8
+study:comparison	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no	key=attesting_key_id,record; pick=tips; absent=none; by=reader	CC 3.1.12
+study:link	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no	key=attesting_key_id,record; pick=tips; absent=none; by=reader	CC 3.1.12
+study:statement	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no	key=attesting_key_id,record; pick=tips; absent=none; by=reader	CC 3.1.12
+study:use	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no	key=attesting_key_id,record; pick=tips; absent=none; by=reader	CC 3.1.12
 system:*	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
 takedown_notice:{basis}	self_collective|targeted_family|targeted_room|commons		attest|withdraw	yes		CC 3.4.5.1
 testimonial_witness:{kind}	self_collective		attest|withdraw|recant	no		CC 3.1.9.3

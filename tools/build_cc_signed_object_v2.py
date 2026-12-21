@@ -110,6 +110,10 @@ OBJECTS = [
     ("owner_binding", "An owner-binding: the payload of an `ownership:{relation}:{target_kind}:{version}` row"),
     ("holon_claim", "A holon claim: the payload of a `holon:claim` row"),
     ("holon_stake", "A holon stake: the payload of a `holon:stake` row"),
+    ("study_statement", "A study statement: the payload of a `study:statement` row"),
+    ("study_comparison", "A study comparison: the payload of a `study:comparison` row"),
+    ("study_link", "A study link: the payload of a `study:link` row"),
+    ("study_use", "A study use: the payload of a `study:use` row"),
     ("trace", "A trace: the members this form names of a `trace:complete` row"),
     ("leaf_vouch", "A leaf vouch: the payload of an `mls:leaf_vouch` row"),
     ("mls_key_package", "A KeyPackage: the payload of an `mls:key_package` row"),
@@ -889,6 +893,18 @@ def family_payloads():
         "holon-stake": ("holon:stake", {
             "author": iref(1), "dimension": "holon:stake:v1", "cohort_scope": "federation", "spec": "ciris/hsl/0", "stake": "sample.stake",
             "evidence_refs": [[-16, bytes([5]) * 32], [-16, bytes([4]) * 32]], "score": 1000000, "asserted_at": t}),
+        "study-statement": ("study:statement", {
+            "author": iref(1), "dimension": "study:statement:v1", "cohort_scope": "federation", "spec": "ciris/study/0", "record": "sample.statement",
+            "evidence_refs": [[-16, bytes([5]) * 32]], "score": 1000000, "asserted_at": t}),
+        "study-comparison": ("study:comparison", {
+            "author": iref(1), "dimension": "study:comparison:v1", "cohort_scope": "federation", "spec": "ciris/study/0", "record": "sample.comparison",
+            "evidence_refs": [[-16, bytes([5]) * 32]], "score": 1000000, "asserted_at": t}),
+        "study-link": ("study:link", {
+            "author": iref(1), "dimension": "study:link:v1", "cohort_scope": "federation", "spec": "ciris/study/0", "record": "sample.link",
+            "evidence_refs": [[-16, bytes([5]) * 32]], "score": 1000000, "asserted_at": t}),
+        "study-use": ("study:use", {
+            "author": iref(1), "dimension": "study:use:v1", "cohort_scope": "federation", "spec": "ciris/study/0", "record": "sample.use",
+            "evidence_refs": [[-16, bytes([5]) * 32]], "score": 1000000, "asserted_at": t}),
     }
 
 
@@ -1295,6 +1311,66 @@ def family_payload_samples():
          W("holon-stake", score=-1000000, cohort_scope="family", family_id=gref(6),
            evidence_refs=[[-16, bytes([5]) * 32], [-16, bytes([4]) * 32], [-16, bytes([3]) * 32], [-16, bytes([2]) * 32]]), [
             ("a stake with a score as a decimal", W("holon-stake", score=Tag(4, [-1, 5])))]),
+        ("study-statement", "study:statement payload", cde(P["study-statement"]), [
+            ("a study statement with no author", D("study-statement", "author")),
+            ("a study statement with no spec", D("study-statement", "spec")),
+            ("a study statement naming no record", D("study-statement", "record")),
+            ("a study statement with a record id of 129 bytes", W("study-statement", record="r" * 129)),
+            ("a study statement citing no evidence", D("study-statement", "evidence_refs")),
+            ("a study statement whose record's digest is in hex", W("study-statement", evidence_refs=["05" * 32])),
+            ("a study statement with a path as evidence", W("study-statement", evidence_refs=["records/one.json"])),
+            ("a study statement with no score", D("study-statement", "score")),
+            ("a study statement with a score as text", W("study-statement", score="+1")),
+            ("a study statement that states no cohort_scope", D("study-statement", "cohort_scope"))]),
+        ("study-statement", "study:statement payload of a record whose checks did not hold, citing two rows and two files, placed in a family",
+         W("study-statement", score=-1000000, cohort_scope="family", family_id=gref(6), refs={"also": {"cites": [_ref(36), _ref(37)]}},
+           evidence_refs=[[-16, bytes([5]) * 32], [-16, bytes([4]) * 32], [-16, bytes([3]) * 32]]), [
+            ("a study statement with a score as a decimal", W("study-statement", score=Tag(4, [-1, 5])))]),
+        ("study-comparison", "study:comparison payload", cde(P["study-comparison"]), [
+            ("a study comparison with no author", D("study-comparison", "author")),
+            ("a study comparison with no spec", D("study-comparison", "spec")),
+            ("a study comparison naming no record", D("study-comparison", "record")),
+            ("a study comparison with a record id of 129 bytes", W("study-comparison", record="r" * 129)),
+            ("a study comparison citing no evidence", D("study-comparison", "evidence_refs")),
+            ("a study comparison whose record's digest is in hex", W("study-comparison", evidence_refs=["05" * 32])),
+            ("a study comparison with a path as evidence", W("study-comparison", evidence_refs=["records/one.json"])),
+            ("a study comparison with no score", D("study-comparison", "score")),
+            ("a study comparison with a score as text", W("study-comparison", score="+1")),
+            ("a study comparison that states no cohort_scope", D("study-comparison", "cohort_scope"))]),
+        ("study-comparison", "study:comparison payload of a record whose checks did not hold, citing two rows and two files, placed in a family",
+         W("study-comparison", score=-1000000, cohort_scope="family", family_id=gref(6), refs={"also": {"cites": [_ref(36), _ref(37)]}},
+           evidence_refs=[[-16, bytes([5]) * 32], [-16, bytes([4]) * 32], [-16, bytes([3]) * 32]]), [
+            ("a study comparison with a score as a decimal", W("study-comparison", score=Tag(4, [-1, 5])))]),
+        ("study-link", "study:link payload", cde(P["study-link"]), [
+            ("a study link with no author", D("study-link", "author")),
+            ("a study link with no spec", D("study-link", "spec")),
+            ("a study link naming no record", D("study-link", "record")),
+            ("a study link with a record id of 129 bytes", W("study-link", record="r" * 129)),
+            ("a study link citing no evidence", D("study-link", "evidence_refs")),
+            ("a study link whose record's digest is in hex", W("study-link", evidence_refs=["05" * 32])),
+            ("a study link with a path as evidence", W("study-link", evidence_refs=["records/one.json"])),
+            ("a study link with no score", D("study-link", "score")),
+            ("a study link with a score as text", W("study-link", score="+1")),
+            ("a study link that states no cohort_scope", D("study-link", "cohort_scope"))]),
+        ("study-link", "study:link payload of a record whose checks did not hold, citing two rows and two files, placed in a family",
+         W("study-link", score=-1000000, cohort_scope="family", family_id=gref(6), refs={"also": {"cites": [_ref(36), _ref(37)]}},
+           evidence_refs=[[-16, bytes([5]) * 32], [-16, bytes([4]) * 32], [-16, bytes([3]) * 32]]), [
+            ("a study link with a score as a decimal", W("study-link", score=Tag(4, [-1, 5])))]),
+        ("study-use", "study:use payload", cde(P["study-use"]), [
+            ("a study use with no author", D("study-use", "author")),
+            ("a study use with no spec", D("study-use", "spec")),
+            ("a study use naming no record", D("study-use", "record")),
+            ("a study use with a record id of 129 bytes", W("study-use", record="r" * 129)),
+            ("a study use citing no evidence", D("study-use", "evidence_refs")),
+            ("a study use whose record's digest is in hex", W("study-use", evidence_refs=["05" * 32])),
+            ("a study use with a path as evidence", W("study-use", evidence_refs=["records/one.json"])),
+            ("a study use with no score", D("study-use", "score")),
+            ("a study use with a score as text", W("study-use", score="+1")),
+            ("a study use that states no cohort_scope", D("study-use", "cohort_scope"))]),
+        ("study-use", "study:use payload of a record whose checks did not hold, citing two rows and two files, placed in a family",
+         W("study-use", score=-1000000, cohort_scope="family", family_id=gref(6), refs={"also": {"cites": [_ref(36), _ref(37)]}},
+           evidence_refs=[[-16, bytes([5]) * 32], [-16, bytes([4]) * 32], [-16, bytes([3]) * 32]]), [
+            ("a study use with a score as a decimal", W("study-use", score=Tag(4, [-1, 5])))]),
         ("leaf-vouch", "mls:leaf_vouch payload", cde(P["leaf-vouch"]), [
             ("a vouch with no author", D("leaf-vouch", "author")),
             ("a vouch with no suite", D("leaf-vouch", "suite")),
@@ -1647,6 +1723,15 @@ def family_payload_rule(root, p, family=None):
         enclosure = [k in b for k in ("bound_lo", "bound_hi", "exact")]
         if "body" in p and (any(enclosure) != all(enclosure) or all(enclosure) == ("bound" in b)):
             return PAYLOAD_INVALID                        # a bound, or an exact value's enclosure of three members, never both
+    if root.startswith("study-"):
+        if dim != "study:" + root[6:] + ":v1":
+            return PAYLOAD_INVALID                        # the one leaf of each family (CC 3.1.12)
+        if not set(refs) <= {"prev", "further_prev", "target", "also"} or ("further_prev" in refs and "prev" not in refs):
+            return PAYLOAD_INVALID                        # rows of its own group and the rows it cites; no head
+        if "also" in refs and (set(refs["also"]) != {"cites"} or not refs["also"]["cites"]):
+            return PAYLOAD_INVALID                        # the rows it cites, under cites, and no other role
+        if p.get("score") not in (1000000, -1000000):
+            return PAYLOAD_INVALID                        # held, or run and not held; an undecided result is no row
     if root == "leaf-vouch":
         if dim != "mls:leaf_vouch:v1" or refs:
             return PAYLOAD_INVALID                        # the one leaf; it names no row but a room key's voice head, set aside above
@@ -2115,6 +2200,34 @@ def family_payload_rule_checks():
         ("holon-stake", dict(P["holon-stake"][1], refs={"also": {"cites": [_ref(36)]}}), None),
         ("holon-stake", dict(P["holon-stake"][1], refs={"further_prev": [_ref(26)]}), None),
         ("holon-stake", dict(P["holon-stake"][1], cohort_scope="community"), None),
+        ("study-statement", dict(P["study-statement"][1], dimension="study:statement:v2"), None),
+        ("study-statement", dict(P["study-statement"][1], dimension="holon:stake:v1"), None),
+        ("study-statement", dict(P["study-statement"][1], score=0), None),
+        ("study-statement", dict(P["study-statement"][1], refs={"head": _ref(9)}), None),
+        ("study-statement", dict(P["study-statement"][1], refs={"also": {"stands_on": [_ref(36)]}}), None),
+        ("study-statement", dict(P["study-statement"][1], refs={"further_prev": [_ref(26)]}), None),
+        ("study-statement", dict(P["study-statement"][1], cohort_scope="community"), None),
+        ("study-comparison", dict(P["study-comparison"][1], dimension="study:comparison:v2"), None),
+        ("study-comparison", dict(P["study-comparison"][1], dimension="holon:stake:v1"), None),
+        ("study-comparison", dict(P["study-comparison"][1], score=0), None),
+        ("study-comparison", dict(P["study-comparison"][1], refs={"head": _ref(9)}), None),
+        ("study-comparison", dict(P["study-comparison"][1], refs={"also": {"stands_on": [_ref(36)]}}), None),
+        ("study-comparison", dict(P["study-comparison"][1], refs={"further_prev": [_ref(26)]}), None),
+        ("study-comparison", dict(P["study-comparison"][1], cohort_scope="community"), None),
+        ("study-link", dict(P["study-link"][1], dimension="study:link:v2"), None),
+        ("study-link", dict(P["study-link"][1], dimension="holon:stake:v1"), None),
+        ("study-link", dict(P["study-link"][1], score=0), None),
+        ("study-link", dict(P["study-link"][1], refs={"head": _ref(9)}), None),
+        ("study-link", dict(P["study-link"][1], refs={"also": {"stands_on": [_ref(36)]}}), None),
+        ("study-link", dict(P["study-link"][1], refs={"further_prev": [_ref(26)]}), None),
+        ("study-link", dict(P["study-link"][1], cohort_scope="community"), None),
+        ("study-use", dict(P["study-use"][1], dimension="study:use:v2"), None),
+        ("study-use", dict(P["study-use"][1], dimension="holon:stake:v1"), None),
+        ("study-use", dict(P["study-use"][1], score=0), None),
+        ("study-use", dict(P["study-use"][1], refs={"head": _ref(9)}), None),
+        ("study-use", dict(P["study-use"][1], refs={"also": {"stands_on": [_ref(36)]}}), None),
+        ("study-use", dict(P["study-use"][1], refs={"further_prev": [_ref(26)]}), None),
+        ("study-use", dict(P["study-use"][1], cohort_scope="community"), None),
         ("holon-claim", dict(P["holon-claim"][1], score=0), None),
         ("holon-claim", dict(P["holon-claim"][1], score=500000), None),
         ("holon-claim", dict(P["holon-claim"][1], refs={"head": _ref(9)}), None),
@@ -2274,7 +2387,7 @@ def family_cddl_checks(text, ftext):
 # ---------------------------------------------------------------- the family payload schema, emitted from the table
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
-                  "build_manifest", "file_manifest", "build_approval", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "trace", "leaf_vouch", "window_step", "mesh_config",
+                  "build_manifest", "file_manifest", "build_approval", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "study_statement", "study_comparison", "study_link", "study_use", "trace", "leaf_vouch", "window_step", "mesh_config",
                   "consent_replication", "consent", "config", "capacity_factor", "capacity_composite", "capacity_relay", "mls_key_package", "mls_commit", "mls_welcome",
                   "reconsideration", "quarantine", "slashing", "content_class", "content_body", "location_proof", "view_consent")
 FAMILY_RULE_HEAD = {
@@ -2319,6 +2432,10 @@ FAMILY_RULE_HEAD = {
     "holon-claim": "holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration and the cut statement are unsigned blobs cited by their digests, the first and the second of evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; and the one stake's row it follows, under the also role cites; no head.",
     "holon-claim-body": "The body of a holon:claim that states a bound (CC 3.1.11): a bound, or an exact value's enclosure of bound_lo, bound_hi and exact, never both; a claim of exact agreement carries no body.",
     "holon-stake": "holon:stake (CC 3.1.11): authored by the signer under its own name; one stake, type scores; sub is the stake's id as text. The stake statement is an unsigned blob cited by its digest, the first of evidence_refs, and the frozen stake file the second. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; no head.",
+    "study-statement": "study:statement (CC 3.1.12): authored by the signer under its own name; one statement of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.",
+    "study-comparison": "study:comparison (CC 3.1.12): authored by the signer under its own name; one comparison of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.",
+    "study-link": "study:link (CC 3.1.12): authored by the signer under its own name; one link of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.",
+    "study-use": "study:use (CC 3.1.12): authored by the signer under its own name; one use of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.",
     "leaf-vouch": "mls:leaf_vouch (CC 5.1, CC 3.1.4): authored by the member whose leaf it is and signed under that member's device key; type scores; author, iss and sub are the member. It vouches for the device's MLS leaf key in each room it names, as blinded elements; a presentation discloses one. It names no row, but for a room key the head of its voice roster.",
     "content-body-private": "The body of a content row in a private room (CC 3.1.3.2): the epoch and the minter sealed, the ciphertext minted blind.",
     "chat-body-text": "A message's body in a public room (CC 3.1.3.2), the form text: its words minted blind.",

@@ -1691,7 +1691,7 @@ The build writes this section from the family model, the transitions table and t
 
 **Standing (normative).** Where a card states a value, the card is this document's statement of that value. A description of the family in [Part 3](part_3_the_namespace.md) gives the family's purpose and reasons. A card and a description MUST NOT differ on a value. The build takes a value the text states from words quoted from the text, and fails when those words change. A value the text does not state is read from the shipped store, and a difference between the store and the text is a listed departure (`manifests/divergences.tsv`). An `else` arm of a guard names one reason. Where a section also gives a RETRYABLE reason for that clause, that reason is the one reported while the row the clause waits for is not held.
 
-For a family with no card, the rule tables state none of these beyond the default row, and its description in Part 3 states its rules. Cards: 133 of 195 families.
+For a family with no card, the rule tables state none of these beyond the default row, and its description in Part 3 states its rules. Cards: 137 of 199 families.
 
 **`accord:*`** — Rules, thing
 
@@ -3619,6 +3619,70 @@ Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`
 | supersede | author | selfAct | false | false | supersede |
 
 Count: `none` (CC 3.1.3)
+
+**`study:comparison`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+| recant | author | selfAct | false | false | attest |
+| supersede | author | selfAct | false | false | supersede |
+
+Count: `none` (CC 3.1.12)
+
+Fold:
+- `key=attesting_key_id,record; pick=tips; absent=none; by=reader` (CC 3.1.12)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `record`, `evidence_refs`, `score`, `refs`, `asserted_at`
+
+**`study:link`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+| recant | author | selfAct | false | false | attest |
+| supersede | author | selfAct | false | false | supersede |
+
+Count: `none` (CC 3.1.12)
+
+Fold:
+- `key=attesting_key_id,record; pick=tips; absent=none; by=reader` (CC 3.1.12)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `record`, `evidence_refs`, `score`, `refs`, `asserted_at`
+
+**`study:statement`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+| recant | author | selfAct | false | false | attest |
+| supersede | author | selfAct | false | false | supersede |
+
+Count: `none` (CC 3.1.12)
+
+Fold:
+- `key=attesting_key_id,record; pick=tips; absent=none; by=reader` (CC 3.1.12)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `record`, `evidence_refs`, `score`, `refs`, `asserted_at`
+
+**`study:use`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+| recant | author | selfAct | false | false | attest |
+| supersede | author | selfAct | false | false | supersede |
+
+Count: `none` (CC 3.1.12)
+
+Fold:
+- `key=attesting_key_id,record; pick=tips; absent=none; by=reader` (CC 3.1.12)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `record`, `evidence_refs`, `score`, `refs`, `asserted_at`
 
 **`takedown_notice:{basis}`** — Rules, thing
 

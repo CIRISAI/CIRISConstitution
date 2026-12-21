@@ -297,6 +297,34 @@ stream:head	replication	unbuilt	null
 stream:head	projection	unbuilt	null
 stream:head	erasure_route	unbuilt	null
 stream:head	governance	unbuilt	null
+study:comparison	subject_rule	unbuilt	null
+study:comparison	freshness	unbuilt	null
+study:comparison	lifecycle	unbuilt	null
+study:comparison	replication	unbuilt	null
+study:comparison	projection	unbuilt	null
+study:comparison	erasure_route	unbuilt	null
+study:comparison	governance	unbuilt	null
+study:link	subject_rule	unbuilt	null
+study:link	freshness	unbuilt	null
+study:link	lifecycle	unbuilt	null
+study:link	replication	unbuilt	null
+study:link	projection	unbuilt	null
+study:link	erasure_route	unbuilt	null
+study:link	governance	unbuilt	null
+study:statement	subject_rule	unbuilt	null
+study:statement	freshness	unbuilt	null
+study:statement	lifecycle	unbuilt	null
+study:statement	replication	unbuilt	null
+study:statement	projection	unbuilt	null
+study:statement	erasure_route	unbuilt	null
+study:statement	governance	unbuilt	null
+study:use	subject_rule	unbuilt	null
+study:use	freshness	unbuilt	null
+study:use	lifecycle	unbuilt	null
+study:use	replication	unbuilt	null
+study:use	projection	unbuilt	null
+study:use	erasure_route	unbuilt	null
+study:use	governance	unbuilt	null
 takedown_notice:{basis}	subject_rule	notice_shape	"content_sha256 + legal_basis from the notice shape"
 takedown_notice:{basis}	cosign_rule	quorum	"legal bases: none; steward_purge: GAP (CC trust root's consensus_protocol; held shut)"
 takedown_notice:{basis}	lifecycle	adverse	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}

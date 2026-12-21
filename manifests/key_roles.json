@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "9adcefbdcb6f6506b1cf0a3bec9ecbe98a1c01276677b4476e1a3c22adb60773",
-   "formal/derivation/signer_kind.tsv": "9ecc1e947e9f24b83c609948b23eb1b37e27a06d9619a18647234d3721176358"
+   "manifests/transitions.json": "23892dc9425b3edccdf1754183a70f3761a0d2b44845c986182254051e693314",
+   "formal/derivation/signer_kind.tsv": "21cb4896b6855ab9952ce3db5c9273af4f40b6234824f9bca3cca436a1abc3ac"
   },
   "kinds": [
    "person",
@@ -63,8 +63,8 @@
    ]
   },
   "counts": {
-   "uses": 515,
-   "transitions": 476,
+   "uses": 531,
+   "transitions": 492,
    "open_uses": 0,
    "open_questions": 0
   },
@@ -8640,6 +8640,310 @@
    "at": "P3:134, P3:134"
   },
   {
+   "use": "study:comparison#attest:none>admitted",
+   "family": "study:comparison",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "registered"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:comparison#recant:admitted>recanted",
+   "family": "study:comparison",
+   "verb": "recant",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:comparison#supersede:admitted>superseded",
+   "family": "study:comparison",
+   "verb": "supersede",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:comparison#withdraw:admitted>withdrawn",
+   "family": "study:comparison",
+   "verb": "withdraw",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:link#attest:none>admitted",
+   "family": "study:link",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "registered"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:link#recant:admitted>recanted",
+   "family": "study:link",
+   "verb": "recant",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:link#supersede:admitted>superseded",
+   "family": "study:link",
+   "verb": "supersede",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:link#withdraw:admitted>withdrawn",
+   "family": "study:link",
+   "verb": "withdraw",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:statement#attest:none>admitted",
+   "family": "study:statement",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "registered"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:statement#recant:admitted>recanted",
+   "family": "study:statement",
+   "verb": "recant",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:statement#supersede:admitted>superseded",
+   "family": "study:statement",
+   "verb": "supersede",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:statement#withdraw:admitted>withdrawn",
+   "family": "study:statement",
+   "verb": "withdraw",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:use#attest:none>admitted",
+   "family": "study:use",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "registered"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:use#recant:admitted>recanted",
+   "family": "study:use",
+   "verb": "recant",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:use#supersede:admitted>superseded",
+   "family": "study:use",
+   "verb": "supersede",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
+   "use": "study:use#withdraw:admitted>withdrawn",
+   "family": "study:use",
+   "verb": "withdraw",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "agent",
+    "node",
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "machine_claim",
+   "cc_ref": "CC 3.1.12 (registry); the family's row: any key may sign under its own name",
+   "at": "P3:816"
+  },
+  {
    "use": "system:*#attest:none>admitted",
    "family": "system:*",
    "verb": "attest",
@@ -9833,6 +10137,22 @@
    "slashing:{outcome}#withdraw:admitted>withdrawn",
    "stream:head#attest:none>admitted",
    "stream:head#supersede:admitted>superseded",
+   "study:comparison#attest:none>admitted",
+   "study:comparison#recant:admitted>recanted",
+   "study:comparison#supersede:admitted>superseded",
+   "study:comparison#withdraw:admitted>withdrawn",
+   "study:link#attest:none>admitted",
+   "study:link#recant:admitted>recanted",
+   "study:link#supersede:admitted>superseded",
+   "study:link#withdraw:admitted>withdrawn",
+   "study:statement#attest:none>admitted",
+   "study:statement#recant:admitted>recanted",
+   "study:statement#supersede:admitted>superseded",
+   "study:statement#withdraw:admitted>withdrawn",
+   "study:use#attest:none>admitted",
+   "study:use#recant:admitted>recanted",
+   "study:use#supersede:admitted>superseded",
+   "study:use#withdraw:admitted>withdrawn",
    "takedown_notice:{basis}#attest:none>admitted",
    "takedown_notice:{basis}#withdraw:admitted>withdrawn",
    "testimonial_witness:{kind}#attest:none>admitted",
@@ -10208,6 +10528,22 @@
    "slashing:{outcome}#withdraw:admitted>withdrawn",
    "stream:head#attest:none>admitted",
    "stream:head#supersede:admitted>superseded",
+   "study:comparison#attest:none>admitted",
+   "study:comparison#recant:admitted>recanted",
+   "study:comparison#supersede:admitted>superseded",
+   "study:comparison#withdraw:admitted>withdrawn",
+   "study:link#attest:none>admitted",
+   "study:link#recant:admitted>recanted",
+   "study:link#supersede:admitted>superseded",
+   "study:link#withdraw:admitted>withdrawn",
+   "study:statement#attest:none>admitted",
+   "study:statement#recant:admitted>recanted",
+   "study:statement#supersede:admitted>superseded",
+   "study:statement#withdraw:admitted>withdrawn",
+   "study:use#attest:none>admitted",
+   "study:use#recant:admitted>recanted",
+   "study:use#supersede:admitted>superseded",
+   "study:use#withdraw:admitted>withdrawn",
    "takedown_notice:{basis}#attest:none>admitted",
    "takedown_notice:{basis}#withdraw:admitted>withdrawn",
    "testimonial_witness:{kind}#attest:none>admitted",
@@ -10410,6 +10746,22 @@
    "rollback_detected:{revision_field}#attest:none>admitted",
    "seed_holder_voting_alignment:{cell}#attest:none>admitted",
    "seed_holder_voting_alignment:{cell}#supersede:admitted>superseded",
+   "study:comparison#attest:none>admitted",
+   "study:comparison#recant:admitted>recanted",
+   "study:comparison#supersede:admitted>superseded",
+   "study:comparison#withdraw:admitted>withdrawn",
+   "study:link#attest:none>admitted",
+   "study:link#recant:admitted>recanted",
+   "study:link#supersede:admitted>superseded",
+   "study:link#withdraw:admitted>withdrawn",
+   "study:statement#attest:none>admitted",
+   "study:statement#recant:admitted>recanted",
+   "study:statement#supersede:admitted>superseded",
+   "study:statement#withdraw:admitted>withdrawn",
+   "study:use#attest:none>admitted",
+   "study:use#recant:admitted>recanted",
+   "study:use#supersede:admitted>superseded",
+   "study:use#withdraw:admitted>withdrawn",
    "system:*#attest:none>admitted",
    "system:*#supersede:admitted>superseded",
    "system:*#withdraw:admitted>withdrawn",

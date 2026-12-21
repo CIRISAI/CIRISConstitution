@@ -739,6 +739,50 @@ holon_stake	holon-stake	"score"	score	payload	fixed6-score	always	3.1.11 2.6.1.5
 holon_stake	holon-stake	"confidence"	confidence	payload	fixed6-unit	where the signer states a confidence	2.6.1.5	fixed6 in [0, 10^6].
 holon_stake	holon-stake	"refs"	-	payload	refs	where the row follows an earlier row of its signer for the same stake	3.1.11 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role.
 holon_stake	holon-stake	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+study_statement	study-statement	"author"	attesting_key_id	payload	identity-ref	always	3.1.12	The signer, under its own name. The CWT sub is the record's id as text.
+study_statement	study-statement	"dimension"	dimension	payload	tstr	always	3.1.12	study:statement:v1; the row's type is scores.
+study_statement	study-statement	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.12	Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+study_statement	study-statement	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+study_statement	study-statement	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+study_statement	study-statement	"spec"	-	payload	tstr .size (1..128)	always	3.1.12	The format whose checks were run: ciris/study/0.
+study_statement	study-statement	"record"	-	payload	tstr .size (1..128)	always	3.1.12	The record's id, as text. The fold reads it.
+study_statement	study-statement	"evidence_refs"	evidence_refs	payload	[+ hash-digest]	always	3.1.12 2.6.1.6	The record, then every file the record cites in the record's order, each by its digest: a sequence.
+study_statement	study-statement	"score"	score	payload	fixed6-score	always	3.1.12 2.6.1.5	+10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+study_statement	study-statement	"refs"	-	payload	refs	where the row names a row	3.1.12 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role.
+study_statement	study-statement	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+study_comparison	study-comparison	"author"	attesting_key_id	payload	identity-ref	always	3.1.12	The signer, under its own name. The CWT sub is the record's id as text.
+study_comparison	study-comparison	"dimension"	dimension	payload	tstr	always	3.1.12	study:comparison:v1; the row's type is scores.
+study_comparison	study-comparison	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.12	Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+study_comparison	study-comparison	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+study_comparison	study-comparison	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+study_comparison	study-comparison	"spec"	-	payload	tstr .size (1..128)	always	3.1.12	The format whose checks were run: ciris/study/0.
+study_comparison	study-comparison	"record"	-	payload	tstr .size (1..128)	always	3.1.12	The record's id, as text. The fold reads it.
+study_comparison	study-comparison	"evidence_refs"	evidence_refs	payload	[+ hash-digest]	always	3.1.12 2.6.1.6	The record, then every file the record cites in the record's order, each by its digest: a sequence.
+study_comparison	study-comparison	"score"	score	payload	fixed6-score	always	3.1.12 2.6.1.5	+10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+study_comparison	study-comparison	"refs"	-	payload	refs	where the row names a row	3.1.12 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role.
+study_comparison	study-comparison	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+study_link	study-link	"author"	attesting_key_id	payload	identity-ref	always	3.1.12	The signer, under its own name. The CWT sub is the record's id as text.
+study_link	study-link	"dimension"	dimension	payload	tstr	always	3.1.12	study:link:v1; the row's type is scores.
+study_link	study-link	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.12	Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+study_link	study-link	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+study_link	study-link	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+study_link	study-link	"spec"	-	payload	tstr .size (1..128)	always	3.1.12	The format whose checks were run: ciris/study/0.
+study_link	study-link	"record"	-	payload	tstr .size (1..128)	always	3.1.12	The record's id, as text. The fold reads it.
+study_link	study-link	"evidence_refs"	evidence_refs	payload	[+ hash-digest]	always	3.1.12 2.6.1.6	The record, then every file the record cites in the record's order, each by its digest: a sequence.
+study_link	study-link	"score"	score	payload	fixed6-score	always	3.1.12 2.6.1.5	+10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+study_link	study-link	"refs"	-	payload	refs	where the row names a row	3.1.12 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role.
+study_link	study-link	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+study_use	study-use	"author"	attesting_key_id	payload	identity-ref	always	3.1.12	The signer, under its own name. The CWT sub is the record's id as text.
+study_use	study-use	"dimension"	dimension	payload	tstr	always	3.1.12	study:use:v1; the row's type is scores.
+study_use	study-use	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.12	Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+study_use	study-use	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+study_use	study-use	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+study_use	study-use	"spec"	-	payload	tstr .size (1..128)	always	3.1.12	The format whose checks were run: ciris/study/0.
+study_use	study-use	"record"	-	payload	tstr .size (1..128)	always	3.1.12	The record's id, as text. The fold reads it.
+study_use	study-use	"evidence_refs"	evidence_refs	payload	[+ hash-digest]	always	3.1.12 2.6.1.6	The record, then every file the record cites in the record's order, each by its digest: a sequence.
+study_use	study-use	"score"	score	payload	fixed6-score	always	3.1.12 2.6.1.5	+10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+study_use	study-use	"refs"	-	payload	refs	where the row names a row	3.1.12 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role.
+study_use	study-use	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 trace	trace-complete	"trace"	-	payload	{ * tstr => any }	iff the row carries no manifest	3.1.5 2.6.1.6	The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest.
 trace	trace-complete	"manifest"	-	payload	trace-manifest	iff the row carries no trace	3.1.5	The oversize form, a trace_manifest:v1 object, where the trace exceeds the envelope cap. Exactly one of trace and manifest.
 trace	trace-complete	"run_kind"	-	payload	"production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock"	always	3.1.5	The run the trace is of, closed. A mock trace is refused at federation-tier admission, trace_run_kind_mock.

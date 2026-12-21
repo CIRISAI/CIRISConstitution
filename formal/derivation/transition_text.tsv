@@ -95,6 +95,18 @@ holon:claim	withdraw	policy		selfAct	CC 3.1.11	A claim its signer has ceased to 
 holon:stake	attest	widens		by_scope	CC 3.1.11	A row of either family MAY be placed at any `cohort_scope`
 holon:stake	withdraw	roles		author	CC 3.1.11	Rows of `holon:stake` are read as claims are, for each signer apart
 holon:stake	withdraw	policy		selfAct	CC 3.1.11	Rows of `holon:stake` are read as claims are, for each signer apart
+study:statement	attest	widens		by_scope	CC 3.1.12	A row of the four families MAY be placed at any `cohort_scope`
+study:statement	withdraw	roles		author	CC 3.1.12	A record its signer has ceased to maintain is ended by a `withdraws`
+study:statement	withdraw	policy		selfAct	CC 3.1.12	A record its signer has ceased to maintain is ended by a `withdraws`
+study:comparison	attest	widens		by_scope	CC 3.1.12	A row of the four families MAY be placed at any `cohort_scope`
+study:comparison	withdraw	roles		author	CC 3.1.12	A record its signer has ceased to maintain is ended by a `withdraws`
+study:comparison	withdraw	policy		selfAct	CC 3.1.12	A record its signer has ceased to maintain is ended by a `withdraws`
+study:link	attest	widens		by_scope	CC 3.1.12	A row of the four families MAY be placed at any `cohort_scope`
+study:link	withdraw	roles		author	CC 3.1.12	A record its signer has ceased to maintain is ended by a `withdraws`
+study:link	withdraw	policy		selfAct	CC 3.1.12	A record its signer has ceased to maintain is ended by a `withdraws`
+study:use	attest	widens		by_scope	CC 3.1.12	A row of the four families MAY be placed at any `cohort_scope`
+study:use	withdraw	roles		author	CC 3.1.12	A record its signer has ceased to maintain is ended by a `withdraws`
+study:use	withdraw	policy		selfAct	CC 3.1.12	A record its signer has ceased to maintain is ended by a `withdraws`
 regard:{subject_kind}	attest	widens		by_scope	CC 3.1.9.3	Its `cohort_scope` is the signer's choice for each row.
 regard:{subject_kind}	withdraw	roles		author	CC 3.1.9.3	the latest of the signer's own live rows, and a `withdraws` retracts it
 regard:{subject_kind}	withdraw	policy		selfAct	CC 3.1.9.3	the latest of the signer's own live rows, and a `withdraws` retracts it

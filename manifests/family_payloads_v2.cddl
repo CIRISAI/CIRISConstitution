@@ -840,6 +840,70 @@ holon-stake = {
   * tstr => ceg-value,
 }
 
+; study:statement (CC 3.1.12): authored by the signer under its own name; one statement of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.
+study-statement = {
+  "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the record's id as text.
+  "dimension": tstr,                        ; study:statement:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "spec": tstr .size (1..128),              ; The format whose checks were run: ciris/study/0.
+  "record": tstr .size (1..128),            ; The record's id, as text. The fold reads it.
+  "evidence_refs": [+ hash-digest],         ; The record, then every file the record cites in the record's order, each by its digest: a sequence.
+  "score": fixed6-score,                    ; +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. (where the row names a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; study:comparison (CC 3.1.12): authored by the signer under its own name; one comparison of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.
+study-comparison = {
+  "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the record's id as text.
+  "dimension": tstr,                        ; study:comparison:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "spec": tstr .size (1..128),              ; The format whose checks were run: ciris/study/0.
+  "record": tstr .size (1..128),            ; The record's id, as text. The fold reads it.
+  "evidence_refs": [+ hash-digest],         ; The record, then every file the record cites in the record's order, each by its digest: a sequence.
+  "score": fixed6-score,                    ; +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. (where the row names a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; study:link (CC 3.1.12): authored by the signer under its own name; one link of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.
+study-link = {
+  "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the record's id as text.
+  "dimension": tstr,                        ; study:link:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "spec": tstr .size (1..128),              ; The format whose checks were run: ciris/study/0.
+  "record": tstr .size (1..128),            ; The record's id, as text. The fold reads it.
+  "evidence_refs": [+ hash-digest],         ; The record, then every file the record cites in the record's order, each by its digest: a sequence.
+  "score": fixed6-score,                    ; +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. (where the row names a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; study:use (CC 3.1.12): authored by the signer under its own name; one use of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.
+study-use = {
+  "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the record's id as text.
+  "dimension": tstr,                        ; study:use:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "spec": tstr .size (1..128),              ; The format whose checks were run: ciris/study/0.
+  "record": tstr .size (1..128),            ; The record's id, as text. The fold reads it.
+  "evidence_refs": [+ hash-digest],         ; The record, then every file the record cites in the record's order, each by its digest: a sequence.
+  "score": fixed6-score,                    ; +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. (where the row names a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
 ; trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head and its signer's occurrence row under the also role cites, and no refs where the agent has neither. The members whose types the text does not state are not named here.
 trace-complete = {
   ? "trace": { * tstr => any },             ; The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest. (iff the row carries no manifest)

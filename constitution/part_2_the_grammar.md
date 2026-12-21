@@ -371,7 +371,7 @@ A node MUST admit a `withdraws` against a target row `T` when one line of this t
 | 4 | a delegate of anyone in rules 1 to 3 | the delegate holds a live `delegates_to` from them, and the kept list binds the delegate as it binds them |
 | 5 | the owner of the `agent` key that signed `T` | the withdrawal names in `refs.head` an owner-binding of that key by the withdrawal's own signer, and the binding is in `T`'s own past. At that head the withdrawal's signer is the key's one live owner and the only granter in force over it ([CC 3.2](part_3_the_namespace.md#3.2)). |
 
-**What a withdrawal does to the rows its target replaced (normative).** A withdrawal under rule 1 or rule 5, or by a delegate of either, ends the claim, and no row the target replaced comes back. Its producer MUST withdraw each of those rows too, with one `withdraws` for each. Where one is missing, a reader that never held the target reads the earlier row as live. A node of the author that holds such a line SHOULD sign what is missing. A withdrawal under rule 2 or rule 3, or by a delegate of either, reaches its target and no other row. The target then reads as absent, so what it had replaced is live again until its author withdraws it. The families `holon:claim` and `holon:stake` are read as [CC 3.1.11](part_3_the_namespace.md#3.1.11) states instead.
+**What a withdrawal does to the rows its target replaced (normative).** A withdrawal under rule 1 or rule 5, or by a delegate of either, ends the claim, and no row the target replaced comes back. Its producer MUST withdraw each of those rows too, with one `withdraws` for each. Where one is missing, a reader that never held the target reads the earlier row as live. A node of the author that holds such a line SHOULD sign what is missing. A withdrawal under rule 2 or rule 3, or by a delegate of either, reaches its target and no other row. The target then reads as absent, so what it had replaced is live again until its author withdraws it. The families `holon:claim` and `holon:stake` are read as [CC 3.1.11](part_3_the_namespace.md#3.1.11) states instead. The four `study` families are read as [CC 3.1.12](part_3_the_namespace.md#3.1.12) states instead.
 
 **Any one named party is enough.** Where `T` names several parties, an admitted withdrawal from one retires `T` for all of them, since any bound voice ends a relation alone ([CC 2.7.5](#2.7.5)). A reader MUST NOT wait for a majority or for the others ([CC 4.4.3.29](part_4_composition_governance.md#4.4.3.29)).
 
@@ -1386,6 +1386,70 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `score` | `"score"` | payload | `fixed6-score` | always | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.5](#2.6.1.5) | +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value. |
 | `confidence` | `"confidence"` | payload | `fixed6-unit` | where the signer states a confidence | [2.6.1.5](#2.6.1.5) | fixed6 in [0, 10^6]. |
 | — | `"refs"` | payload | `refs` | where the row follows an earlier row of its signer for the same stake | [3.1.11](part_3_the_namespace.md#3.1.11) [2.6.1.3](#2.6.1.3) | The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target. No head and no other role. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A study statement: the payload of a `study:statement` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The signer, under its own name. The CWT sub is the record's id as text. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | study:statement:v1; the row's type is scores. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [3.1.12](part_3_the_namespace.md#3.1.12) | Where the row is placed: any scope; a record's blobs are held for that scope's audience. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"spec"` | payload | `tstr .size (1..128)` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The format whose checks were run: ciris/study/0. |
+| — | `"record"` | payload | `tstr .size (1..128)` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The record's id, as text. The fold reads it. |
+| `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.6](#2.6.1.6) | The record, then every file the record cites in the record's order, each by its digest: a sequence. |
+| `score` | `"score"` | payload | `fixed6-score` | always | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.5](#2.6.1.5) | +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value. |
+| — | `"refs"` | payload | `refs` | where the row names a row | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.3](#2.6.1.3) | The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A study comparison: the payload of a `study:comparison` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The signer, under its own name. The CWT sub is the record's id as text. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | study:comparison:v1; the row's type is scores. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [3.1.12](part_3_the_namespace.md#3.1.12) | Where the row is placed: any scope; a record's blobs are held for that scope's audience. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"spec"` | payload | `tstr .size (1..128)` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The format whose checks were run: ciris/study/0. |
+| — | `"record"` | payload | `tstr .size (1..128)` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The record's id, as text. The fold reads it. |
+| `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.6](#2.6.1.6) | The record, then every file the record cites in the record's order, each by its digest: a sequence. |
+| `score` | `"score"` | payload | `fixed6-score` | always | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.5](#2.6.1.5) | +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value. |
+| — | `"refs"` | payload | `refs` | where the row names a row | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.3](#2.6.1.3) | The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A study link: the payload of a `study:link` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The signer, under its own name. The CWT sub is the record's id as text. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | study:link:v1; the row's type is scores. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [3.1.12](part_3_the_namespace.md#3.1.12) | Where the row is placed: any scope; a record's blobs are held for that scope's audience. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"spec"` | payload | `tstr .size (1..128)` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The format whose checks were run: ciris/study/0. |
+| — | `"record"` | payload | `tstr .size (1..128)` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The record's id, as text. The fold reads it. |
+| `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.6](#2.6.1.6) | The record, then every file the record cites in the record's order, each by its digest: a sequence. |
+| `score` | `"score"` | payload | `fixed6-score` | always | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.5](#2.6.1.5) | +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value. |
+| — | `"refs"` | payload | `refs` | where the row names a row | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.3](#2.6.1.3) | The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A study use: the payload of a `study:use` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The signer, under its own name. The CWT sub is the record's id as text. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | study:use:v1; the row's type is scores. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [3.1.12](part_3_the_namespace.md#3.1.12) | Where the row is placed: any scope; a record's blobs are held for that scope's audience. |
+| `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
+| `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
+| — | `"spec"` | payload | `tstr .size (1..128)` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The format whose checks were run: ciris/study/0. |
+| — | `"record"` | payload | `tstr .size (1..128)` | always | [3.1.12](part_3_the_namespace.md#3.1.12) | The record's id, as text. The fold reads it. |
+| `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.6](#2.6.1.6) | The record, then every file the record cites in the record's order, each by its digest: a sequence. |
+| `score` | `"score"` | payload | `fixed6-score` | always | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.5](#2.6.1.5) | +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value. |
+| — | `"refs"` | payload | `refs` | where the row names a row | [3.1.12](part_3_the_namespace.md#3.1.12) [2.6.1.3](#2.6.1.3) | The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **A trace: the members this form names of a `trace:complete` row**

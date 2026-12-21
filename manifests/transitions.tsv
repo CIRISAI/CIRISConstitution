@@ -430,6 +430,22 @@ slashing:{outcome}	attest	none	admitted	slash	cosigned	true	withdraw	selfAct	tru
 slashing:{outcome}	withdraw	admitted	withdrawn	author	selfAct	false	attest	cosigned	false	code-v61	code-v61	derived
 stream:head	attest	none	admitted	self	selfAct	false	none		true	derived	cc-table	cc-table
 stream:head	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
+study:comparison	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
+study:comparison	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+study:comparison	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+study:comparison	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
+study:link	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
+study:link	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+study:link	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+study:link	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
+study:statement	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
+study:statement	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+study:statement	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+study:statement	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
+study:use	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	cc-table	cc-table
+study:use	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+study:use	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+study:use	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
 system:*	attest	none	admitted	infra:attest	selfAct	true	withdraw	selfAct	true	cc-table	derived	derived
 system:*	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 system:*	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived

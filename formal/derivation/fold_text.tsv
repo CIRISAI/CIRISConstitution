@@ -217,3 +217,7 @@ cert_validity:{authority}	reads=own+attestation:registry_consensus+attestation:l
 group:roster	over=founders@named/person; test=n>M ?founder_quorum_restored:founder_quorum_unreachable	CC 3.2	It is **live** while its active founder set holds at least **M + 1** signers and **stalled** when it holds M or fewer.
 holon:claim	key=attesting_key_id,holon,read,of,reader,kind,cut; pick=tips; absent=none; by=reader	CC 3.1.11	The group's heads are the rows that no other row of the group has in its past.
 holon:stake	key=attesting_key_id,stake; pick=tips; absent=none; by=reader	CC 3.1.11	Rows of `holon:stake` are read as claims are, for each signer apart
+study:statement	key=attesting_key_id,record; pick=tips; absent=none; by=reader	CC 3.1.12	The group's heads are the rows that no other row of the group has in its past.
+study:comparison	key=attesting_key_id,record; pick=tips; absent=none; by=reader	CC 3.1.12	The group's heads are the rows that no other row of the group has in its past.
+study:link	key=attesting_key_id,record; pick=tips; absent=none; by=reader	CC 3.1.12	The group's heads are the rows that no other row of the group has in its past.
+study:use	key=attesting_key_id,record; pick=tips; absent=none; by=reader	CC 3.1.12	The group's heads are the rows that no other row of the group has in its past.
