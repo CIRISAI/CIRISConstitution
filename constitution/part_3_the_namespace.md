@@ -174,6 +174,8 @@ A rebuild is a `supersedes` on the Contribution it replaces, and a bad build is 
 
 **An entry of `files`.** `path` is text, a relative POSIX path: it does not start with `/`, and none of its segments is empty, `.` or `..`. `size` is the file's length in bytes, an unsigned integer. `sha256` is the SHA-256 digest of the file's bytes, a byte string of 32 bytes. The entries stand in ascending byte order of their paths, and no path stands twice. `files` lists the files the build installs, as its pipeline built them, and no file of a source checkout or of a harness beside the build.
 
+**What a node's claim over a tree covers.** A node's `attestation:agent_integrity` holds only where every listed file is present with the listed size and digest, and no unlisted file stands under a directory the list occupies. A file the runtime would load in place of a listed file counts as unlisted, wherever it stands. A node that has not checked for such files MUST NOT make the claim, and it MAY report what it measured.
+
 **The tree blob's refusals.** A blob is at most `file_manifest_max_bytes` long, and a reader checks its length before it decodes it. A reader refuses a blob on any line of this table.
 
 | Refusal | The fault |
