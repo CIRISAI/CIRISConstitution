@@ -134,7 +134,7 @@ Each row and each bundle is a signed statement a reader verifies offline, and th
 
 A rebuild is a `supersedes` on the Contribution it replaces, and a bad build is withdrawn by the pipeline that signed it.
 
-**The verdicts on a manifest's standing.** A manifest whose standing fails on a line of this table confers nothing, and a reader names the line. A grant short of a strict majority is held and waits, and a grant with no holder's voice yet is the same case. A withdrawn row does not count toward `build_manifest_equivocation`. Where several faults of the manifest row apply, a reader names withdrawn first, then superseded, then equivocation.
+**The verdicts on a manifest's standing.** A manifest whose standing fails on a line of this table confers nothing, and a reader names the line. A grant short of a strict majority is held and waits, and a grant with no holder's voice yet is the same case. A withdrawn row does not count toward `build_manifest_equivocation`. Where several faults of the manifest row apply, a reader names withdrawn first, then superseded, then equivocation. Where `acceptance_other_binding` and `grantee_has_no_owner` both apply, a reader names `acceptance_other_binding`.
 
 | Verdict | The fault |
 |---|---|
