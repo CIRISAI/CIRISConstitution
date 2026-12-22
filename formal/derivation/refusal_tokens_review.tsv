@@ -552,7 +552,7 @@ oversight_mode	not_a_token		payload or envelope member
 own_receipt_pending	hold	3.1.3.3	the offer of a blob waits for the offering node's own receipt
 owner_binding	not_a_token		enumeration value, not a fault
 on_behalf_of	not_a_token		a payload member
-owner_binding_not_an_affiliation	refusal		the text says refused
+owner_binding_not_an_affiliation	concludes_nothing		the text says concludes nothing
 owner_binding_other_key	concludes_nothing		the text says a manifest whose standing fails on this line confers nothing
 owner_of	not_a_token		function, predicate or rule name
 parent_org_id	not_a_token		payload or envelope member
@@ -748,7 +748,7 @@ trust_accepts_depth_out_of_range	refusal		the text says refused
 trust_classes	not_a_token		payload or envelope member
 trust_depth	not_a_token		payload or envelope member
 trust_root_head_stale	concludes_nothing		the text says concludes nothing
-trust_root_head_unnamed	refusal		the text says refused
+trust_root_head_unnamed	concludes_nothing		the text says concludes nothing
 trust_root_head_unreceipted	concludes_nothing		the text says concludes nothing
 trusted_through	not_a_token		a refs role
 trusted_through_too_many	refusal		the text says a row with more is refused
