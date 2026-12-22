@@ -33,8 +33,8 @@ property	break	verdict
 9	opened_as_entry	caught
 9	pick_as_entry	caught
 9	row_entry_undrawn	caught
-#	story steps	144
-#	grid views	108960
+#	story steps	148
+#	grid views	110880
 #	generated worlds	720
 #	writes in flight	384
 #	writes that sign no row	14
