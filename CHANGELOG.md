@@ -5,6 +5,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 ## 1.0-rc24 (open)
 
 - The edition that joins CIRISLock's link secrecy to the kernel's meaning and the CEG record.
+- A key's end is a cut: a row the key signed stands against an end that has it in its past and, where the end states `revoked_after`, is dated before it, or where the reader held it first or a final count holds it. A rotation is such an end of the old key (2.4.1.1).
 - A row serves each blob it names in `evidence_refs` to a party in its audience, unless its family is a `custody:{kind}`, whose digest serves only as the receipt for another row's fetch (6.1.5).
 - A new trust edge that names no head is admitted and attaches no root, `trust_root_head_unnamed`; an owner-binding whose `on_behalf_of` names a group that is no affiliation is admitted and concludes nothing, `owner_binding_not_an_affiliation` (3.2). Each reads a row the door does not read.
 - Where a build manifest's standing fails both because its acceptance cites no live owner-binding of the grantee's key and because the grantee has no single owner, a reader names `acceptance_other_binding` (3.1.2.1).
