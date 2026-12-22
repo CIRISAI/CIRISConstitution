@@ -5,7 +5,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 ## 1.0-rc24 (open)
 
 - The edition that joins CIRISLock's link secrecy to the kernel's meaning and the CEG record.
-- A person's self roster voids a rotation of one of their keys by an eviction that removes the rotated-to key and cites the rotation; a voided rotation is no end, and the old key is restored. A rotation after the key's own revocation concludes nothing, and a revocation is no end while a rotation that is not voided stands (2.4.1.1).
+- A person's self roster voids a rotation of one of their keys by an eviction that removes the rotated-to key and cites the rotation; a voided rotation is no end, and the old key is restored, and of two rival rotations the one not voided hands on. A rotation after the key's own revocation concludes nothing, and a revocation is no end while a rotation that is not voided stands (2.4.1.1).
 - A key's end is a cut: a row the key signed stands against an end that has it in its past and, where the end states `revoked_after`, is dated before it, or where the reader held it first or a final count holds it. A rotation is such an end of the old key (2.4.1.1).
 - A row serves each blob it names in `evidence_refs` to a party in its audience, unless its family is a `custody:{kind}`, whose digest serves only as the receipt for another row's fetch (6.1.5).
 - A new trust edge that names no head is admitted and attaches no root, `trust_root_head_unnamed`; an owner-binding whose `on_behalf_of` names a group that is no affiliation is admitted and concludes nothing, `owner_binding_not_an_affiliation` (3.2). Each reads a row the door does not read.
