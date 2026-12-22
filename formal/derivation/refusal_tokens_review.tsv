@@ -860,3 +860,4 @@ uri_root_not_anchor	refusal		the text says refused
 uri_scheme	refusal		listed among the refusals of its row or object
 uri_segment_malformed	refusal		listed among the refusals of its row or object
 uri_target_unknown	refusal		listed among the refusals of its row or object
+custody_not_for_audience	hold		the text says held or waits

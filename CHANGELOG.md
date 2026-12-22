@@ -5,6 +5,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 ## 1.0-rc24 (open)
 
 - The edition that joins CIRISLock's link secrecy to the kernel's meaning and the CEG record.
+- Custody is for an audience: a node signs `here` for a row and offers its bytes only where it received them under a row whose audience contains that row's, or under rows of the same person; otherwise `custody_not_for_audience`, a wait (3.1.3.3). A key grant's seat is read in its causal past and its signing key's own end as 2.4.1.1 reads it (3.3.2).
 - A node's `attestation:agent_integrity` over a file tree holds only where every listed file matches and no unlisted file stands under a directory the list occupies; a file the runtime would load in place of a listed one counts as unlisted (3.1.2.1).
 - A withdrawal of an owner-binding addressed to a contact carries the binding's `for_key_id` and reaches the contact, as every withdrawal reaches its target's audience (2.6.7).
 - For a node's refusal of a peer, a room key is the peer's where a binding the node holds, or a sealed invitation it opened, names the peer as its person; the node returns no room key to such an invitation (3.4).
