@@ -11,25 +11,25 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 96,
+  "total": 100,
   "by_status": {
    "runnable": 77,
-   "stated": 15,
+   "stated": 19,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 1,
    "edge": 2,
-   "persist": 90,
+   "persist": 94,
    "tooling": 3
   },
   "by_kind": {
-   "audience": 4,
+   "audience": 6,
    "cosign": 8,
-   "count": 5,
-   "door": 24,
-   "fold": 10,
-   "freshness": 1,
+   "count": 4,
+   "door": 25,
+   "fold": 11,
+   "freshness": 2,
    "lifecycle": 9,
    "signer": 28,
    "subject": 1,
@@ -37,8 +37,8 @@
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 58,
-  "conflict_rows_mapped": 58,
+  "conflict_rows_with_implementer_carrier": 62,
+  "conflict_rows_mapped": 62,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
@@ -9005,51 +9005,147 @@
    "gap": "no shipped value"
   },
   {
-   "id": "persist/(genesis bundle)/bundle in force",
+   "id": "persist/key_grant:{axis}/grant by an ended key",
    "implementer": "persist",
-   "family": "(genesis bundle)",
-   "where": "bundle in force",
+   "family": "key_grant:{axis}",
+   "where": "grant by an ended key",
    "kind": "fold",
    "status": "stated",
    "sources": [
-    "C578"
+    "C580"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 2.4.1.1",
+    "quote": "Absent member = revoke-all."
+   },
+   "shipped": {
+    "value": "a key grant is read by its signer's seat alone, and the signing key's own revocation is not asked, so a grant by a key that revoked itself still concludes",
+    "source": "CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C580)",
+    "census_cell": null
+   },
+   "reason": "the row form carries no key end beside a grant, so the oracle cannot run it; the kernel's key-end model holds the text's answer",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/key_grant:{axis}/first-receipt age",
+   "implementer": "persist",
+   "family": "key_grant:{axis}",
+   "where": "first-receipt age",
+   "kind": "freshness",
+   "status": "stated",
+   "sources": [
+    "C581"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 2.6.7",
+    "quote": "A row refused `asserted_at_stale` is well-formed, not malformed, and it is not admitted-as-stale."
+   },
+   "shipped": {
+    "value": "no path raises `asserted_at_stale`: the error is defined and never constructed, so a row older than `W` at first receipt is admitted",
+    "source": "CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C581)",
+    "census_cell": null
+   },
+   "reason": "the check reads the receiving node's clock, and no model of rows carries one",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/config:{scope}/a refused peer's request",
+   "implementer": "persist",
+   "family": "config:{scope}",
+   "where": "a refused peer's request",
+   "kind": "door",
+   "status": "stated",
+   "sources": [
+    "C582"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.4",
+    "quote": "A row addressed to the node's person as a request is none of the three, whatever its family, and it is not taken."
+   },
+   "shipped": {
+    "value": "an owner-binding of a refused peer is taken as a needed row whether or not it is addressed to the node's person, so a contact request arrives",
+    "source": "CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C582)",
+    "census_cell": null
+   },
+   "reason": "the refusal door is a node's own and the oracle has no door per node",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/ownership:{relation}:{target_kind}:{version}/withdrawal of an addressed binding",
+   "implementer": "persist",
+   "family": "ownership:{relation}:{target_kind}:{version}",
+   "where": "withdrawal of an addressed binding",
+   "kind": "audience",
+   "status": "stated",
+   "sources": [
+    "C583"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 2.6.8",
+    "quote": "The withdrawal carries the binding's `for_key_id`"
+   },
+   "shipped": {
+    "value": "a withdrawal copies its target's `cohort_scope` and not its `for_key_id`, so the contact's node goes on reading the binding as live",
+    "source": "CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C583)",
+    "census_cell": null
+   },
+   "reason": "the row form carries no addressee, so the oracle cannot run it",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/ownership:{relation}:{target_kind}:{version}/a binding with one voice",
+   "implementer": "persist",
+   "family": "ownership:{relation}:{target_kind}:{version}",
+   "where": "a binding with one voice",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C584"
    ],
    "claims": [],
    "text": {
     "value": null,
     "cc_ref": "CC 3.2",
-    "quote": "A later bundle is in force at an attached node once the node holds it with its predecessor, it is counted, and it is not behind that reader's line"
+    "quote": "an owner-binding counts toward ownership only when the node's own key cosigned it"
    },
    "shipped": {
-    "value": "the bundle the reader's acceptance named stays in force after a counted later bundle is held",
-    "source": "CIRISPersist 63.2.1 (formal/derivation/text_conflicts.tsv C578)",
+    "value": "a node with no concluded owner-binding reads its owner as undecided while a binding with one voice is held, so its own reads wait",
+    "source": "CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C584)",
     "census_cell": null
    },
-   "reason": "the row form carries no bundle, so the oracle cannot run it; the kernel's trust-root model holds the text's answer",
+   "reason": "the shipped answer is an undecided read, which the row form has no verdict for; the kernel's owner cases hold the text's answer",
    "gap": "no such answer"
   },
   {
-   "id": "persist/trust:{job}:{version}/sub-scope grant",
+   "id": "persist/custody:{kind}/bytes held for a narrower row",
    "implementer": "persist",
-   "family": "trust:{job}:{version}",
-   "where": "sub-scope grant",
-   "kind": "count",
+   "family": "custody:{kind}",
+   "where": "bytes held for a narrower row",
+   "kind": "audience",
    "status": "stated",
    "sources": [
-    "C579"
+    "C585"
    ],
    "claims": [],
    "text": {
     "value": null,
-    "cc_ref": "CC 3.1.2.1",
-    "quote": "A build pipeline's scope token is `infra:attest:provenance:build_manifest`: the capability, sub-scoped to this family's stem"
+    "cc_ref": "CC 3.1.3.3",
+    "quote": "A node signs `here` for a row, and offers the bytes under it, only where it received them under a row whose audience contains that row's audience."
    },
    "shipped": {
-    "value": "a grant whose scope is a sub-scope of the charter's duty is not counted",
-    "source": "CIRISPersist 63.2.1 (formal/derivation/text_conflicts.tsv C579; CIRISPersist#1356)",
+    "value": "bytes held under any row are offered for every row that names their digest",
+    "source": "CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C585)",
     "census_cell": null
    },
-   "reason": "the row form carries no charter, so the oracle cannot run it; the kernel's trust-root model holds the text's answer",
+   "reason": "the row form carries no record of which row bytes arrived under; the kernel's custody model holds the text's answer",
    "gap": "no such answer"
   },
   {

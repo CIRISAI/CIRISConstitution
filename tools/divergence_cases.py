@@ -608,16 +608,36 @@ def cases():
         "the node's own cosignature is asked on the widening that seats it", "no shipped value",
         "the shipped rule is read from the release's behaviour and from no vendored table; the kernel's owner-lane model holds the text's answer",
         shipped_source="CIRISPersist 63.2.1 (formal/derivation/text_conflicts.tsv C577)"))
-    E.append(stated("persist", "(genesis bundle)", "bundle in force", "fold", ["C578"], "CC 3.2",
-        "A later bundle is in force at an attached node once the node holds it with its predecessor, it is counted, and it is not behind that reader's line",
-        "the bundle the reader's acceptance named stays in force after a counted later bundle is held", "no such answer",
-        "the row form carries no bundle, so the oracle cannot run it; the kernel's trust-root model holds the text's answer",
-        shipped_source="CIRISPersist 63.2.1 (formal/derivation/text_conflicts.tsv C578)"))
-    E.append(stated("persist", "trust:{job}:{version}", "sub-scope grant", "count", ["C579"], "CC 3.1.2.1",
-        "A build pipeline's scope token is `infra:attest:provenance:build_manifest`: the capability, sub-scoped to this family's stem",
-        "a grant whose scope is a sub-scope of the charter's duty is not counted", "no such answer",
-        "the row form carries no charter, so the oracle cannot run it; the kernel's trust-root model holds the text's answer",
-        shipped_source="CIRISPersist 63.2.1 (formal/derivation/text_conflicts.tsv C579; CIRISPersist#1356)"))
+    E.append(stated("persist", 'key_grant:{axis}', 'grant by an ended key', 'fold', ['C580'], 'CC 2.4.1.1',
+        'Absent member = revoke-all.',
+        "a key grant is read by its signer's seat alone, and the signing key's own revocation is not asked, so a grant by a key that revoked itself still concludes", "no such answer",
+        "the row form carries no key end beside a grant, so the oracle cannot run it; the kernel's key-end model holds the text's answer",
+        shipped_source="CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C580)"))
+    E.append(stated("persist", 'key_grant:{axis}', 'first-receipt age', 'freshness', ['C581'], 'CC 2.6.7',
+        'A row refused `asserted_at_stale` is well-formed, not malformed, and it is not admitted-as-stale.',
+        'no path raises `asserted_at_stale`: the error is defined and never constructed, so a row older than `W` at first receipt is admitted', "no such answer",
+        "the check reads the receiving node's clock, and no model of rows carries one",
+        shipped_source="CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C581)"))
+    E.append(stated("persist", 'config:{scope}', "a refused peer's request", 'door', ['C582'], 'CC 3.4',
+        "A row addressed to the node's person as a request is none of the three, whatever its family, and it is not taken.",
+        "an owner-binding of a refused peer is taken as a needed row whether or not it is addressed to the node's person, so a contact request arrives", "no such answer",
+        "the refusal door is a node's own and the oracle has no door per node",
+        shipped_source="CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C582)"))
+    E.append(stated("persist", 'ownership:{relation}:{target_kind}:{version}', 'withdrawal of an addressed binding', 'audience', ['C583'], 'CC 2.6.8',
+        "The withdrawal carries the binding's `for_key_id`",
+        "a withdrawal copies its target's `cohort_scope` and not its `for_key_id`, so the contact's node goes on reading the binding as live", "no such answer",
+        'the row form carries no addressee, so the oracle cannot run it',
+        shipped_source="CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C583)"))
+    E.append(stated("persist", 'ownership:{relation}:{target_kind}:{version}', 'a binding with one voice', 'fold', ['C584'], 'CC 3.2',
+        "an owner-binding counts toward ownership only when the node's own key cosigned it",
+        'a node with no concluded owner-binding reads its owner as undecided while a binding with one voice is held, so its own reads wait', "no such answer",
+        "the shipped answer is an undecided read, which the row form has no verdict for; the kernel's owner cases hold the text's answer",
+        shipped_source="CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C584)"))
+    E.append(stated("persist", 'custody:{kind}', 'bytes held for a narrower row', 'audience', ['C585'], 'CC 3.1.3.3',
+        "A node signs `here` for a row, and offers the bytes under it, only where it received them under a row whose audience contains that row's audience.",
+        'bytes held under any row are offered for every row that names their digest', "no such answer",
+        "the row form carries no record of which row bytes arrived under; the kernel's custody model holds the text's answer",
+        shipped_source="CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C585)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

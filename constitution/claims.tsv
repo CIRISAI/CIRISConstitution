@@ -29,7 +29,7 @@ CLM-trust-not-membership	3.2	Trust ≠ membership; default-not-forced-root; stew
 CLM-adult-incapacity	3.4.12	Adult-incapacity stewardship (capacity-assurance, prior-will-first, fail-to-liberty auto-restore)	test:CIRISConformance#test_572_capacity_incapacity_gate	established
 CLM-age-assurance	3.4.11	Verified-rung age assurance + minor-steward binding	test:CIRISConformance#test_350_age_assurance_reservation	established
 CLM-structural-invisibility	5.2	self/family content is structurally invisible — never federates (wire-enforced)	test:CIRISConformance#test_570_structural_invisibility	established
-CLM-epoch-keying	5.1	Epoch keying + cascade (forward-secure content transport)	staged:CIRISServer#930	staged
+CLM-epoch-keying	5.1	Epoch keying + cascade (forward-secure content transport)	staged:CIRISConstitution#235	staged
 CLM-revocation-promotion	5.3.2.2	Subject revocation never rests local; 24h federation-tier promotion SLA	test:CIRISConformance#test_574_revocation_promotion	established
 CLM-fragmentation	5.4.3	Content-fragmentation wire discipline (scope-privacy transport)	test:CIRISConformance#test_571_scope_privacy_fragmentation	established
 CLM-wholeness-witness	6.1.1	WholenessWitness divergence detection (Merkle construction, WW-1..3, N3/N4 equivocation)	test:CIRISConformance#test_582_wholeness_witness_merkle impl:CIRISEdge/src/holonomic/wholeness_witness.rs#unique_merkle_root	established
@@ -267,9 +267,9 @@ CLM-await-jwt-subtype-key-binding	8.8.5	A JWT is verified with its subtype bound
 CLM-await-role-gate-on-routes	8.8.5	API routes are role-gated at the dependency layer; a caller without the required role is refused.	impl:CIRISAgent/ciris_engine/logic/adapters/api/dependencies/auth.py#require_role	established
 CLM-await-revoked-service-token-refused	8.8.5	A revoked service token is refused at validation.	impl:CIRISAgent/ciris_engine/logic/adapters/api/services/auth_service.py#APIAuthService.validate_service_token	established
 CLM-await-setup-closes-after-first-run	8.8.5	Setup mode is available only before first run; after it, the setup routes refuse.	impl:CIRISAgent/ciris_engine/logic/adapters/api/routes/setup/dependencies.py#require_setup_mode	established
-CLM-await-oauth-state-single-use	8.8.5	An OAuth state value is consumed once; a replayed state is refused.	staged:CIRISServer#930	staged
-CLM-await-oauth-redirect-allowlist	8.8.5	An OAuth redirect URI is accepted only from the allowlist.	staged:CIRISServer#672	staged
-CLM-await-apple-id-token-verified	8.8.5	An Apple ID token is verified before it authenticates anyone.	staged:CIRISServer#930	staged
+CLM-await-oauth-state-single-use	8.8.5	An OAuth state value is consumed once; a replayed state is refused.	staged:CIRISConstitution#235	staged
+CLM-await-oauth-redirect-allowlist	8.8.5	An OAuth redirect URI is accepted only from the allowlist.	staged:CIRISConstitution#235	staged
+CLM-await-apple-id-token-verified	8.8.5	An Apple ID token is verified before it authenticates anyone.	staged:CIRISConstitution#235	staged
 CLM-await-ingress-header-trust-boundary	8.8.5	Ingress authentication headers are trusted only from a trusted ingress address; from any other source they are ignored.	impl:CIRISAgent/ciris_adapters/home_assistant/ingress_auth.py#HAIngressAuthProvider._is_trusted_ip	established
 CLM-await-reasoning-cannot-mint-envelope	8.8.5	An authorization envelope cannot be minted from within the reasoning scope; the issuer forbids it.	impl:CIRISAgent/ciris_engine/logic/infrastructure/authorization/envelope_issuer.py#_forbid_in_reasoning_scope	established
 CLM-await-no-killswitch-no-run	3.2	The agent does not run without its halt path: the halt latch is readable and the accord root authority loaded before effectful acts, since without the root key no accord row verifies.	impl:CIRISAgent/ciris_engine/logic/utils/halt_latch.py#read_halt_latch	established
@@ -293,8 +293,8 @@ CLM-await-currency-denominated-ceiling	3.3.9	A spend ceiling is resolved from th
 CLM-await-credit-gate-fails-closed	3.3.9	The credit gate fails closed: a request that cannot be charged is not served.	impl:CIRISAgent/ciris_engine/logic/adapters/base_observer.py#BaseObserver._check_and_charge_credit	established
 CLM-await-every-rail-gated	3.3.9	Every payment rail is gated: with no grant, every rail denies, enforced by test.	impl:CIRISAgent/tests/ciris_adapters/wallet/test_budget_envelope_enforcement.py#TestEveryRailIsGated.test_no_grant_denies_on_every_rail	established
 CLM-await-gate-coverage-floor	8.8.5	Probe gate coverage is checked against a floor; coverage below it fails.	impl:CIRISAgent/tools/research/probe_gate_coverage.py#check_floors	established
-CLM-await-google-token-fails-closed	8.8.5	A Google token verification timeout is not an authentication decision; verification fails closed.	staged:CIRISServer#930	staged
-CLM-await-degraded-path-no-weaker	8.8.5	Every verification failure path raises; a degraded path is never weaker than the primary.	staged:CIRISServer#930	staged
+CLM-await-google-token-fails-closed	8.8.5	A Google token verification timeout is not an authentication decision; verification fails closed.	staged:CIRISConstitution#235	staged
+CLM-await-degraded-path-no-weaker	8.8.5	Every verification failure path raises; a degraded path is never weaker than the primary.	staged:CIRISConstitution#235	staged
 CLM-await-one-emergency-trust-root	3.2	The emergency shutdown route admits one signer, the node's seated Wise Authority, which is the node's owner as the owner binding gives it. The agent holds no emergency key of its own, and an accord holder's key is refused on this route, since the accord's act is the halt.	impl:CIRISAgent/ciris_engine/logic/adapters/api/routes/emergency.py#_seated_wa	established
 CLM-await-manifest-content-identity	4.2.2	A research-override manifest's identity is its content digest, computed over its bytes.	impl:CIRISAgent/ciris_engine/logic/utils/research_overrides.py#compute_manifest_digest	established
 CLM-tpm-vendor-anchors	4.2.2.1	TPM vendor anchor store (deliberately unbaked — Ok(None) honest state; aggregations would misrepresent provenance)	impl:CIRISVerify/src/ciris-verify-core/src/trust_anchor_store.rs#TPM_VENDOR_ROOTS	established
