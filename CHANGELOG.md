@@ -5,6 +5,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 ## 1.0-rc24 (open)
 
 - The edition that joins CIRISLock's link secrecy to the kernel's meaning and the CEG record.
+- For a node's refusal of a peer, a room key is the peer's where a binding the node holds, or a sealed invitation it opened, names the peer as its person; the node returns no room key to such an invitation (3.4).
 - A node that refuses a peer does not take a row the peer addresses to the node's person as a request, whatever its family (3.4).
 - A moderator's withhold stands on the `moderate` seat live at the head it names; after that seat ends it is in force only under a clean receipt by another holder of `moderate`. Each class is its own withhold, and a reader sees an item only where their consent answers every class held against it (4.5.13).
 - A person's self roster voids a rotation of one of their keys by an eviction that removes the rotated-to key and cites the rotation; a voided rotation is no end, and the old key is restored, and of two rival rotations the one not voided hands on. A rotation after the key's own revocation concludes nothing, and a revocation is no end while a rotation that is not voided stands (2.4.1.1).
