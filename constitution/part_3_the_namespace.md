@@ -1037,7 +1037,7 @@ community {
 }
 ```
 
-**`cohort_subkind` is the discriminator** — open vocabulary per [CC 4.5.1.1](part_4_composition_governance.md#4.5.1.1) axis-vocabulary discipline. The three codified subkinds are `geographic`, `infrastructure` and `public` (below); operator vocabularies extend.
+**`cohort_subkind` is the discriminator** — open vocabulary per [CC 4.5.1.1](part_4_composition_governance.md#4.5.1.1) axis-vocabulary discipline. The four codified subkinds are `geographic`, `infrastructure`, `public` and `pair` (below); operator vocabularies extend.
 
 ##### Canonical `cohort_subkind: geographic`
 
@@ -1395,6 +1395,12 @@ A consumer MAY hold any combination across role × axis (trust a member's output
 **Publication is the seam (normative).** Posting into a `public` room is publication: the perceptual-hash tripwire of [CC 1.13.3.4](part_1_foundation.md#1.13.3.4) runs on the post exactly as it runs on a promotion into the Commons, never inside a private cohort and never on the device. It runs there because the post's audience is anyone who reads the room, and a room that anyone may read would otherwise be the way around the seam.
 
 **Forbidding a room: no new power, and the reason recorded (normative).** CC admits no group ban, and this is where a reader will look for one. The accord's powers are enumerated and closed ([CC 4.2.1](part_4_composition_governance.md#4.2.1)): halt, notify, drill, resumption, root conferral, the pipeline grant, the amendment sign-off and entrenched ratification ([CC 4.5.1](part_4_composition_governance.md#4.5.1), [CC 4.5.1.2](part_4_composition_governance.md#4.5.1.2)). Its silence confers no authority, and it cannot reach the consent or licensure planes. [CC 4.5.3](part_4_composition_governance.md#4.5.3) reads the accord as the brake on category-wide exclusion, not its engine. What exists is what applies: a public room is moderated by its named holder, or fails secure without one ([CC 4.5.4](part_4_composition_governance.md#4.5.4)). Its duty holders' keys are subject to `slash` → `slashing:{outcome}` and the key-scoped `quarantine:{state}` marker ([CC 3.1.9.2](part_3_the_namespace.md#3.1.9.2)). A trust root may restrict what its own subscribers carry by `mesh_config` ([CC 4.2.1](part_4_composition_governance.md#4.2.1), relieve-never-expand), and every node's owner chooses what their nodes hold. Nothing bans a room mesh-wide, by construction.
+
+##### Canonical `cohort_subkind: pair`
+
+**A room of two (normative).** A room of two is a community whose first version states `cohort_subkind: pair`. It is read from the first version only. A community whose first version states no subkind or another one is not a room of two. The member names nobody, so a private room states it too.
+
+**The chat of two persons (normative).** The chat of two persons is one room. Among the rooms of two in which both are seated and nobody else, it is the one whose first version states the latest `asserted_at`. Of two that state one instant, it is the one whose first version's row id is higher. A person with no live key left in a room is not seated in it. A node reads the chat from the rows it holds and stores nothing of it. So every device of both persons that holds the same rows reads the same room. A device that does not yet hold the row seating a third person still reads the room as theirs. A room of two that is not the chat stays a room, and nothing in this rule ends it or hides its content.
 
 ##### Trust-root operational semantics — conferral planes, the acceptance edge, liveness-as-signal
 
