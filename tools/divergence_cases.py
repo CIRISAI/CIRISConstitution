@@ -629,7 +629,7 @@ def cases():
         "the breach reads a node's clock against a deadline, and no model of rows carries one",
         shipped_source="CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C588)"))
     E.append(stated("persist", 'quarantine:{state}', 'withhold not consulted', 'door', ['C589'], 'CC 3.1.9.2',
-        "While a withhold of a key stands, a node that holds it serves no peer a row that key signed in the group the marker is placed in, nor a blob that only such rows name.",
+        "While a withhold stands, a node that holds it serves no peer a row signed as the marker's subject in the group the marker is placed in, nor a blob that only such rows name.",
         "nothing that serves a row or a blob asks for a standing quarantine marker, so a withhold withholds nothing", "no such answer",
         "serving is a node's own act and the oracle has no serve path per node",
         shipped_source="CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C589)"))

@@ -5397,7 +5397,7 @@
    "status": "stated",
    "reason": "serving is a node's own act and the oracle has no serve path per node",
    "cc_ref": "CC 3.1.9.2",
-   "quote": "While a withhold of a key stands, a node that holds it serves no peer a row that key signed in the group the marker is placed in, nor a blob that only such rows name."
+   "quote": "While a withhold stands, a node that holds it serves no peer a row signed as the marker's subject in the group the marker is placed in, nor a blob that only such rows name."
   },
   {
    "id": "persist/(tombstoned record)/purge_tombstoned",
