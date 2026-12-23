@@ -1,7 +1,7 @@
 {
   "_meta": {
     "cc_version": "1.0-rc24",
-    "registry_sha256": "ed598f525041343bd34b413810dc8424e9f5ba01d809b02726c5964f62182220",
+    "registry_sha256": "b0ee19f8e9a03b891d20a7b42606ff907e3e6a49f868e10d1c945aa7687922d7",
     "generator": "tools/cc_namespace_match.py",
     "contract": "every consumer replays these against its own matcher; expected (family, refusal) per dimension, exactly as the reference answers them \u2014 a malformed form is attributed to the registered leaf it mutates where one exists, else to its wildcard parent. Patterns are applied whole-segment (full-match): a `$` anchor never admits a trailing newline"
   },
@@ -5759,6 +5759,66 @@
       "family": "observation:reachability",
       "refusal": "missing_version_segment",
       "why": "the trailing version segment is mandatory (R3 version_segment)"
+    },
+    {
+      "dimension": "observation:result:llm:v1",
+      "family": "observation:result:{kind}",
+      "refusal": null,
+      "why": "instantiated sample resolves to its row"
+    },
+    {
+      "dimension": "observation:result:llm:V1",
+      "family": "observation:result:{kind}",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "an uppercase version tail is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "observation:result:llm:v1:v2",
+      "family": "observation:result:{kind}",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a duplicated version tail is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "observation:result:llm:v1beta",
+      "family": "observation:result:{kind}",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a version-shaped tail that fails the version pattern is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "Observation:result:llm:v1",
+      "family": "observation:result:{kind}",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a case-mutated registered stem is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "observation:result:llm",
+      "family": "observation:result:{kind}",
+      "refusal": "missing_version_segment",
+      "why": "the trailing version segment is mandatory (R3 version_segment)"
+    },
+    {
+      "dimension": "observation:result:LLM:v1",
+      "family": "observation:result:{kind}",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a vocab segment carrying uppercase is malformed, never folded (R3)"
+    },
+    {
+      "dimension": "observation:result:search:v1",
+      "family": "observation:result:{kind}",
+      "refusal": null,
+      "why": "a listed value of a closed enumeration resolves to its row"
+    },
+    {
+      "dimension": "observation:result:http:v1",
+      "family": "observation:result:{kind}",
+      "refusal": null,
+      "why": "a listed value of a closed enumeration resolves to its row"
+    },
+    {
+      "dimension": "observation:result:not_a_listed_value:v1",
+      "family": "observation:result:{kind}",
+      "refusal": "namespace_vocab_value_unregistered",
+      "why": "a value outside a closed enumeration is unregistered"
     },
     {
       "dimension": "ownership:sample:sample:v1",

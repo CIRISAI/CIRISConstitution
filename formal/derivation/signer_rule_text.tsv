@@ -43,6 +43,7 @@ key_boundary:{scope}	seat_role(infra:attest) x none x {}	CC 3.4.3
 lawful_order:release	steward x none x {} ; the steward of the retired agent	CC 3.1.5	
 observation:access_assumption	self x none x {} ; a first-person observation	CC 3.1.9.4	
 observation:reachability	self x none x {} ; a first-person observation	CC 3.1.9.4	
+observation:result:{kind}	self x none x {} ; a first-person observation	CC 3.1.9.4	
 peer_reachability:{network}	seat_role(infra:attest) x none x {}	CC 3.4.3	
 preserve_request	self x none x {} ; the agent	CC 3.1.5	until_retired
 preserve_request	seat_role(custodian) x none x {} ; the custodian the retired row lists	CC 3.1.5	after_retired

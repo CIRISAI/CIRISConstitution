@@ -343,7 +343,9 @@ objection:{state}	supersede	admitted	superseded	*	person	vote	CC 3.1.9.2 (regist
 observation:access_assumption	attest	none	admitted	*	any-of(agent,person)	actor_content	CC 3.1.9.4 (registry); CC 3.4.7.3 Clause C, Clause E	P3:681, P3:2585, P3:2613	
 observation:access_assumption	withdraw	admitted	withdrawn	*	any-of(agent,person)	actor_content	CC 3.1.9.4 (registry); CC 3.4.7.3 Clause C, Clause E	P3:681, P3:2585, P3:2613	
 observation:reachability	attest	none	admitted	*	node	observer_node	CC 3.1.9.4 (registry); CC 3.1.9.4 first-person probe by the monitoring node	P3:680, P3:680	
+observation:result:{kind}	attest	none	admitted	*	node	observer_node	CC 3.1.9.4 (registry); CC 3.1.9.4 first-person result by the node that ran the adapter	P3:680, P3:680	
 observation:reachability	supersede	admitted	superseded	*	node	observer_node	CC 3.1.9.4 (registry); CC 3.1.9.4 first-person probe by the monitoring node	P3:680, P3:680	
+observation:result:{kind}	supersede	admitted	superseded	*	node	observer_node	CC 3.1.9.4 (registry); CC 3.1.9.4 first-person result by the node that ran the adapter	P3:680, P3:680	
 ownership:{relation}:{target_kind}:{version}	withdraw	admitted	withdrawn	*	person	owner	CC 3.1.1 (registry); CC 3.3.6.4 authority of a roster key; CC 3.2 who owns a key	P3:31, P3:1963, P3:970	
 ownership:{relation}:{target_kind}:{version}	supersede	admitted	superseded	*	person	owner	CC 3.1.1 (registry); CC 3.3.6.4 authority of a roster key; CC 3.2 who owns a key	P3:31, P3:1963, P3:970	
 ownership:{relation}:{target_kind}:{version}	authorize	none	admitted	*	person	owner	CC 3.1.1 (registry); CC 3.3.6.4 authority of a roster key; CC 3.2 who owns a key	P3:31, P3:1963, P3:970	

@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "ed1201db43633a178526ddb7749d9a334e3f8e2057c2ec037f050b5d6878ff64",
-   "formal/derivation/signer_kind.tsv": "21cb4896b6855ab9952ce3db5c9273af4f40b6234824f9bca3cca436a1abc3ac"
+   "manifests/transitions.json": "8ff07b3b5812c7bd1220cbdabc92d23e282b659e5dc8d4deaa1c38af819f2c2c",
+   "formal/derivation/signer_kind.tsv": "72dc14bf5be54d03224fa15df140d6eee25b2bfbff36ba077c112c23a7ef05e2"
   },
   "kinds": [
    "person",
@@ -63,8 +63,8 @@
    ]
   },
   "counts": {
-   "uses": 531,
-   "transitions": 492,
+   "uses": 533,
+   "transitions": 494,
    "open_uses": 0,
    "open_questions": 0
   },
@@ -7245,6 +7245,40 @@
    "at": "P3:680, P3:680"
   },
   {
+   "use": "observation:result:{kind}#attest:none>admitted",
+   "family": "observation:result:{kind}",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "self"
+   ],
+   "kinds": [
+    "node"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "observer_node",
+   "cc_ref": "CC 3.1.9.4 (registry); CC 3.1.9.4 first-person result by the node that ran the adapter",
+   "at": "P3:680, P3:680"
+  },
+  {
+   "use": "observation:result:{kind}#supersede:admitted>superseded",
+   "family": "observation:result:{kind}",
+   "verb": "supersede",
+   "leaf": null,
+   "roles": [
+    "author"
+   ],
+   "kinds": [
+    "node"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "observer_node",
+   "cc_ref": "CC 3.1.9.4 (registry); CC 3.1.9.4 first-person result by the node that ran the adapter",
+   "at": "P3:680, P3:680"
+  },
+  {
    "use": "ownership:{relation}:{target_kind}:{version}#authorize:none>admitted",
    "family": "ownership:{relation}:{target_kind}:{version}",
    "verb": "authorize",
@@ -10707,6 +10741,8 @@
    "moderation_track_record:{community_key_id}#withdraw:admitted>withdrawn",
    "observation:reachability#attest:none>admitted",
    "observation:reachability#supersede:admitted>superseded",
+   "observation:result:{kind}#attest:none>admitted",
+   "observation:result:{kind}#supersede:admitted>superseded",
    "peer_reachability:{network}#attest:none>admitted",
    "peer_reachability:{network}#supersede:admitted>superseded",
    "peer_reachability:{network}#withdraw:admitted>withdrawn",

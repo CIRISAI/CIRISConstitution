@@ -268,6 +268,7 @@ observation:access_assumption	consent_basis	[* consent-basis]	optional	yes	CC 3.
 observation:access_assumption	evidence_refs	[+ tstr]	required	yes	CC 3.1.9.4	Unlike reachability, the observed party has keys, so `subject_key_ids` is **REQUIRED and non-empty**: the observed agent's key or keys.
 observation:access_assumption	window	uint	optional	yes	CC 2.1	The scoring or observation window, in rows.
 observation:reachability	witness_relation	"self"	unstated	yes	CC 3.4.10	says so with `witness_relation: self`, and holds no witness role by doing it.
+observation:result:{kind}	witness_relation	"self"	unstated	yes	CC 3.4.10	says so with `witness_relation: self`, and holds no witness role by doing it.
 preserve_response	statement	tstr	optional	yes	CC 3.1.5	The operator's answer to a `preserve_request:v1`: `accepted` (+1.0) \| `declined` (−1.0), an optional statement, and the request's id.
 progress_measure:{method_id}	computation	unstated	required	no	CC 3.1.9.7	Required `tracks[]`, `computation`, `validity_window`, `goodhart_resistance`.
 progress_measure:{method_id}	goodhart_resistance	unstated	required	no	CC 3.1.9.7	Required `tracks[]`, `computation`, `validity_window`, `goodhart_resistance`.

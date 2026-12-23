@@ -132,6 +132,7 @@ def more(s):
     one("grant:key", "key_grant:{axis}", "bob", ["member", "owner"], "Bob wraps the room's key to Dave: the sealer's row")
     one("route:1", "rendezvous:route", "rendezvous:carol", ["self"], "A fresh rendezvous key publishes its own route: attester and subject are the one key")
     one("probe:1", "observation:reachability", "monitor", ["self"], "A monitoring node records what it saw from where it stands")
+    one("probe:3", "observation:result:{kind}", "monitor", ["self"], "A node records what its adapter was answered by a service outside the mesh")
     one("probe:2", "observation:access_assumption", "monitor", ["self"], "The monitoring node records what its probe assumes about access")
     one("build:1", "provenance:build_manifest:{target}", "pipeline", ["registered"], "A build pipeline signs the manifest of what it built; the reader judges its standing")
     one("build:2", "provenance:build_manifest:{target}:locale:{lang_code}", "pipeline", ["registered"], "The pipeline signs the manifest of one language's build")

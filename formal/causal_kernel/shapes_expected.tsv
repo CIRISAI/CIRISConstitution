@@ -136,6 +136,7 @@ non_maleficence:{aspect}	claim	sourced | runs
 objection:{state}	door	sourced | runs
 observation:access_assumption	claim	sourced | runs
 observation:reachability	claim	sourced | runs
+observation:result:{kind}	claim	sourced | runs
 ownership:{relation}:{target_kind}:{version}	consent binds=signer+holder	sourced | runs
 partner_role:{role}	consent binds=signer+holder	cannot run | cannot run: the signer cell is any_registered: no conferrer is stated, so as a consent it cannot run; as the cells stand it is a claim
 peer_reachability:{network}	claim	sourced | runs
@@ -275,8 +276,8 @@ mechanism claim	keeps the characteristic property of door	no
 mechanism consent	keeps the characteristic property of door	no
 mechanism content	keeps the characteristic property of door	no
 mechanism door	keeps the characteristic property of door	yes
-removal	order content > claim > door > consent	surviving consent,door | content removed ; claim removed ; door kept (loses 27, e.g. accord:invoke:constitutional:{halt_id}) ; consent kept (loses 168, e.g. accord:*)
-removal	order claim > content > consent > door	surviving consent,door | claim removed ; content removed ; consent kept (loses 168, e.g. accord:*) ; door kept (loses 27, e.g. accord:invoke:constitutional:{halt_id})
+removal	order content > claim > door > consent	surviving consent,door | content removed ; claim removed ; door kept (loses 27, e.g. accord:invoke:constitutional:{halt_id}) ; consent kept (loses 169, e.g. accord:*)
+removal	order claim > content > consent > door	surviving consent,door | claim removed ; content removed ; consent kept (loses 169, e.g. accord:*) ; door kept (loses 27, e.g. accord:invoke:constitutional:{halt_id})
 removal	order door > consent > content > claim	surviving consent,door | door kept (loses 27, e.g. accord:invoke:constitutional:{halt_id}) ; consent kept (loses 19, e.g. ballot:moderator_acceptance) ; content removed ; claim removed
-counts	families per shape	claim 125, consent 15, consent+door 7, content 24, door 25, none fits 3
-counts	status	cannot run 2, no shape, stated 9, sourced 188
+counts	families per shape	claim 126, consent 15, consent+door 7, content 24, door 25, none fits 3
+counts	status	cannot run 2, no shape, stated 9, sourced 189

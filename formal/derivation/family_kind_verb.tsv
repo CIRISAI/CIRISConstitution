@@ -117,6 +117,7 @@ news:*	node	Facts	ACCOUNT	attest,replace,withdraw,recant	M	content claims about 
 non_maleficence:{aspect}	accord-agent	Rules	THING	attest,withdraw	H	apophatic failures are -1 only: what is not allowed	no	—
 objection:{state}	node	Structure	THING	attest,replace,withdraw	M	objection blocks a commons act from going through	no	pre:Structure
 observation:reachability	node	Circumstances	THING	attest,replace	H	from here, now, the target answered or not	no	—
+observation:result:{kind}	node	Circumstances	THING	attest,replace	H	what this node's adapter was answered by a service outside the mesh	no	—
 ownership:{relation}:{target_kind}:{version}	registry	Identity	THING	authorize,replace,withdraw	M	binds a key to its responsible steward; mirrors delegates_to (an owner binding is a delegates_to)	no	pre:Rules
 partner_role:{role}	registry	Rules	THING	attest,replace,withdraw	M	partner status confers permissions	no	—
 peer_reachability:{network}	transport-delivery	Circumstances	THING	attest,replace,withdraw	H	reachability now	no	—

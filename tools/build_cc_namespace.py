@@ -87,7 +87,7 @@ GATED_STEMS = [
     ("self:", "a cohort scope, never a dimension stem: closed to the two legacy labels", "CC 3.1.3"),
     ("device:", "closed: device:label is the only leaf", "CC 3.1.1"),
     ("community:", "closed: community:listing is the only leaf", "CC 3.1.1"),
-    ("observation:", "closed: observation:reachability and observation:access_assumption:v1 are the only leaves", "CC 3.1.9.4"),
+    ("observation:", "closed: observation:reachability, observation:access_assumption:v1 and observation:result:{kind}:v1 are the only leaves", "CC 3.1.9.4"),
     ("takedown_notice:", "closed: takedown_notice:{basis}:v1 is the only family", "CC 3.1.1"),
 ]
 # CC 2.4 — the row-type slot is closed: the five primitives and the
@@ -237,7 +237,7 @@ def _reserved_rules():
         (lambda p, c: p.startswith("collection:"),
          "author-emitted (the collection's creator; amendments by it or the cohort under consensus_protocol)", "CC 3.1.3.4"),
         # CC 3.1.9.4: a monitoring node's first-person probe result.
-        (lambda p, c: p.startswith("observation:reachability"),
+        (lambda p, c: p.startswith("observation:reachability") or p.startswith("observation:result"),
          "first-person observation (attesting_key_id == attested_key_id; witness_relation self; subject_key_ids empty)", "CC 3.1.9.4"),
         # CC 3.1.9.4 / 4.3: a WA's answer to one deferral is signed by the WA's own key.
         (lambda p, c: p.startswith("deferral:response"),

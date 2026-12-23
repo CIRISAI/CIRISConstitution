@@ -1093,15 +1093,15 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | — | `"refs"` | payload | `refs` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.4.1.1](#2.4.1.1) | The bundle in force when the row is signed, in refs.head, and the acceptance the row stands on, as a build manifest's. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds: the signed instant of the manifest, which the blob does not state. |
 
-**A pipeline's approval of an agent's build: the payload of an `agent_files:build:{target}` row a pipeline signs**
+**A pipeline's approval of an agent's build or installer: the payload of an `agent_files:build:{target}` or `agent_files:installer:{platform}` row a pipeline signs**
 
 | Logical name | CBOR member | Placement | Type | Required when | CC | Note |
 |---|---|---|---|---|---|---|
 | `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | The pipeline's key, equal to iss. |
-| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | agent_files:build:{target} with its version; the target is the target the tree blob states. |
-| `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.6](#2.6.1.6) | The tree blob, by its digest; the row states no descriptor, and its project and version are the blob's. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | agent_files:build:{target} or agent_files:installer:{platform} with its version; the target or platform is the target the tree blob states. |
+| `evidence_refs` | `"evidence_refs"` | payload | `[+ hash-digest]` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.6](#2.6.1.6) | The tree blob, by its digest, and on an installer row the installer's own digest beside it; the row states no descriptor, and its project and version are the blob's. |
 | `cohort_scope` | `"cohort_scope"` | payload | `"federation"` | always | [2.1](#2.1) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | Where the row is placed: a pipeline's approval is placed at federation. |
-| — | `"refs"` | payload | `refs` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.4.1.1](#2.4.1.1) | The bundle in force when the row is signed, in refs.head; the acceptance the row stands on; and under the also role cites, the manifest row of the build the agent runs on. |
+| — | `"refs"` | payload | `refs` | always | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.4.1.1](#2.4.1.1) | The bundle in force when the row is signed, in refs.head; the acceptance the row stands on; and under the also role cites, the manifest row of the build the agent runs on, or of each build an installer carries. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
 **A grant: the members this form names of a `trust:confers` row**
@@ -1109,7 +1109,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | Logical name | CBOR member | Placement | Type | Required when | CC | Note |
 |---|---|---|---|---|---|---|
 | `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.1](part_3_the_namespace.md#3.1.1) | trust:confers:v1. |
-| `scope` | `"scope"` | payload | `[+ tstr]` | always | [2.1](#2.1) [4.5.5](part_4_composition_governance.md#4.5.5) | A set of scope tokens; a pipeline's holds infra:attest, or any of infra:attest:provenance:build_manifest, infra:attest:provenance:file_manifest and infra:attest:agent_files:build, and no other. |
+| `scope` | `"scope"` | payload | `[+ tstr]` | always | [2.1](#2.1) [4.5.5](part_4_composition_governance.md#4.5.5) | A set of scope tokens; a pipeline's holds infra:attest, or any of infra:attest:provenance:build_manifest, infra:attest:provenance:file_manifest, infra:attest:agent_files:build and infra:attest:agent_files:installer, and no other. |
 | — | `"projects"` | payload | `[+ tstr]` | on a build pipeline's grant | [3.1.2.1](part_3_the_namespace.md#3.1.2.1) [2.6.1.2](#2.6.1.2) | A set of project names; absent, the grant confers a build manifest for no project. |
 | `cohort_scope` | `"cohort_scope"` | payload | `"federation"` | always | [2.1](#2.1) [3.1.2.1](part_3_the_namespace.md#3.1.2.1) | Where the row is placed: a root's grant is placed at federation. |
 | — | `"refs"` | payload | `refs` | always | [4.2.1](part_4_composition_governance.md#4.2.1) [2.6.1.9](#2.6.1.9) | The bundle in force the grant is counted over, in refs.head. |
@@ -2342,7 +2342,7 @@ The scheme and the word that opens a target are read in any case and written in 
 
 **A trust root.** A `root/` URI carries an anchor: the object id of one first bundle ([CC 2.6.1.11](#2.6.1.11)). That id is the same under every successor, so it names the lineage. A reader fetches the portable trust root ([CC 5.3.4](part_5_transport_substrate.md#5.3.4)) and MUST verify it against the anchor in the URI, and never against the party that served it, `uri_root_not_anchor`. Following such a URI re-roots no reader: taking an anchor is its owner's act.
 
-Under a root, `row/` and `blob/` name a signed object or bytes that MUST chain to that root. A row chains where its signer holds a grant that resolves under that root's bundle in force ([CC 3.1.2.1](part_3_the_namespace.md#3.1.2.1)). Bytes chain where such a row cites them. A reader MUST refuse anything else, `uri_not_under_root`. `name/` carries an alias, which is the serving party's own name for one digest and is never a global name. An alias resolves only through rows that chain to the root. Where they give two digests, a reader MUST refuse it, `uri_alias_conflict`, report both and pick neither.
+Under a root, `row/` and `blob/` name a signed object or bytes that MUST chain to that root. A row chains where its signer holds a grant that resolves under that root's bundle in force ([CC 3.1.2.1](part_3_the_namespace.md#3.1.2.1)). Bytes chain where such a row cites them. A reader MUST refuse anything else, `uri_not_under_root`. `name/` carries an alias, which is the serving party's own name for one digest and is never a global name. An alias resolves only through rows that chain to the root. The alias `installer/{project}/{platform}` names the installer of the one row for that project and platform that chains to the root and that no held row supersedes ([CC 3.1.2.1](part_3_the_namespace.md#3.1.2.1)). Where they give two digests, a reader MUST refuse it, `uri_alias_conflict`, report both and pick neither.
 
 **Web forms.** A `root/` URI MAY be written as an `https` URL whose path ends in the URI's target, for a tool that takes one URL. A party that serves that form MUST serve only rows and bytes placed at `federation`, and only those that chain to the root in the path. Every other URI MAY be written as an `https` URL only with the whole URI as the URL's fragment, so the party serving the page receives no part of it. Outside the `root/` form, a web form MUST NOT carry a code or a digest in its path or its query.
 

@@ -94,7 +94,7 @@ OBJECTS = [
     ("trust_accepts", "An acceptance edge: the members this form names of a `trust:accepts` row"),
     ("build_manifest", "A build manifest: the payload of a `provenance:build_manifest:{target}` row"),
     ("file_manifest", "A file-tree manifest: the payload of a `provenance:file_manifest:{target}` row"),
-    ("build_approval", "A pipeline's approval of an agent's build: the payload of an `agent_files:build:{target}` row a pipeline signs"),
+    ("build_approval", "A pipeline's approval of an agent's build or installer: the payload of an `agent_files:build:{target}` or `agent_files:installer:{platform}` row a pipeline signs"),
     ("grant", "A grant: the members this form names of a `trust:confers` row"),
     ("grant_withdrawal", "The holders' withdrawal of a grant: the payload of a counted `withdraws` row"),
     ("receipt", "A receipt: the payload of an `act:ack` row"),
@@ -1653,7 +1653,7 @@ def family_payload_rule(root, p, family=None):
         if p.get(desc, {}).get("manifest_hash") not in p.get("evidence_refs", []):
             return PAYLOAD_INVALID                        # the blob the descriptor names is the blob the row cites
     if root == "build-approval-row":
-        if dim.split(":")[:2] != ["agent_files", "build"] or "head" not in refs:
+        if dim.split(":")[:2] not in (["agent_files", "build"], ["agent_files", "installer"]) or "head" not in refs:
             return PAYLOAD_INVALID                        # the bundle in force when the row is signed, in refs.head
         if len(refs.get("also", {}).get("stands_on", [])) != 1:
             return PAYLOAD_INVALID                        # the one acceptance of the grant the row stands on, as its manifest row
@@ -2140,7 +2140,7 @@ def family_payload_rule_checks():
         ("file-manifest-row", dict(P["file-manifest-row"][1], dimension="provenance:build_manifest:python-any:v1"), None),
         ("build-approval-row", dict(P["build-approval-row"][1], refs={"head": _ref(9), "also": {"stands_on": [_ref(15)]}}), None),
         ("build-approval-row", dict(P["build-approval-row"][1], refs={"also": {"stands_on": [_ref(15)], "cites": [_ref(17)]}}), None),
-        ("build-approval-row", dict(P["build-approval-row"][1], dimension="agent_files:installer:python-any:v1"), None),
+        ("build-approval-row", dict(P["build-approval-row"][1], dimension="agent_files:adapter:python-any:v1"), None),
         ("trust-confers", dict(P["trust-confers"][1], refs={"also": {"cites": [_ref(9)]}}), None),
         ("trust-confers", dict(P["trust-confers"][1], author=iref(0)), None),
         ("trust-confers", dict(P["trust-confers"][1], projects=["ciris-verify", "ciris-verify"]), None),
@@ -2656,6 +2656,7 @@ def second_row_checks():
 # ---------------------------------------------------------------- a build pipeline's standing (CC 3.1.2.1, CC 4.2.1)
 ATTEST, PIPELINE_SCOPE = "infra:attest", "infra:attest:provenance:build_manifest"
 FILE_SCOPE, APPROVAL_SCOPE = "infra:attest:provenance:file_manifest", "infra:attest:agent_files:build"
+INSTALLER_SCOPE = "infra:attest:agent_files:installer"
 GRANT_OUT_OF_ROLE = "pipeline_grant_out_of_role"
 PROJECT_NOT_GRANTED = "build_manifest_project_not_granted"
 MANIFEST_EQUIVOCATION = "build_manifest_equivocation"
@@ -2671,7 +2672,7 @@ def pipeline_grant_rule(p, sub_roles=()):
     parent (CC 4.5.5). `sub_roles` is the kind of the key named, which decides nothing."""
     if "projects" not in p:
         return None
-    return None if set(p.get("scope", [])) <= {ATTEST, PIPELINE_SCOPE, FILE_SCOPE, APPROVAL_SCOPE} else GRANT_OUT_OF_ROLE
+    return None if set(p.get("scope", [])) <= {ATTEST, PIPELINE_SCOPE, FILE_SCOPE, APPROVAL_SCOPE, INSTALLER_SCOPE} else GRANT_OUT_OF_ROLE
 
 
 def build_manifest_rule(row, grant):
@@ -2743,6 +2744,7 @@ def build_manifest_checks():
     gcases = [("a pipeline's grant under the sub-scope", grant, (), None),
               ("a pipeline's grant under the bare capability", dict(grant, scope=[ATTEST]), (), None),
               ("a pipeline's grant under all three sub-scopes", dict(grant, scope=sorted([PIPELINE_SCOPE, FILE_SCOPE, APPROVAL_SCOPE], key=cde)), (), None),
+              ("a pipeline's grant under the installer sub-scope", dict(grant, scope=[INSTALLER_SCOPE]), (), None),
               ("a pipeline's grant under every kind of agent_files", dict(grant, scope=["infra:attest:agent_files"]), (), GRANT_OUT_OF_ROLE),
               ("a pipeline's grant that also carries infra:serve", dict(grant, scope=sorted([PIPELINE_SCOPE, "infra:serve"], key=cde)), (), GRANT_OUT_OF_ROLE),
               ("a pipeline's grant under another family's sub-scope", dict(grant, scope=["infra:attest:licensure:X"]), (), GRANT_OUT_OF_ROLE),

@@ -62,3 +62,4 @@ mls:welcome	*	none	CC 5.1	A Welcome row is authored by the committer, and its `s
 window:{state}	*	none	CC 3.3.6.4	One key signs each row, and no second signer signs it.
 mesh_config:{key}	act=group	accord_majority@trust_root	CC 4.2.1	It is a row counted over a strict majority of the holders of the bundle in force, and it names that bundle in `refs.head`.
 mesh_config:{key}	*	none	CC 4.2.1	Emergency relief is one holder's row, TTL ≤ 72 h.
+observation:result:{kind}	*	none	CC 3.1.9.4	One signature carries the row, and no second signer signs it.

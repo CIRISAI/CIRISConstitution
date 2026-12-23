@@ -143,58 +143,59 @@ non_maleficence:{aspect}	nothing shown	0	0	-	-	B012	2	-
 objection:{state}	acts of its own	0	0	fold	reference	B108	1	-
 observation:access_assumption	acts of its own	0	0	guard	consent:state:{stance}	B109	1	-
 observation:reachability	acts of its own	0	0	fold	-	B110	1	-
-ownership:{relation}:{target_kind}:{version}	acts of its own	0	0	fold count guard	reference wa_adjudication:{state}	B111	1	-
-partner_role:{role}	nothing shown	0	0	-	-	B112	1	-
-peer_reachability:{network}	nothing shown	0	0	-	-	B113	1	-
-preserve_request	nothing shown	0	0	-	reference	B114	1	-
-preserve_response	nothing shown	0	0	-	reference	B115	1	-
-progress_measure:{method_id}	read by a rule	1	0	fold	-	B116	1	evidence:{suite}:{kind}:{cell}:{prefix}.fold
-prohibited:{category}	nothing shown	0	0	-	-	B117	1	-
-provenance:build_manifest:{target}	acts of its own	0	0	fold	-	B118	1	-
+observation:result:{kind}	acts of its own	0	0	fold	-	B111	1	-
+ownership:{relation}:{target_kind}:{version}	acts of its own	0	0	fold count guard	reference wa_adjudication:{state}	B112	1	-
+partner_role:{role}	nothing shown	0	0	-	-	B113	1	-
+peer_reachability:{network}	nothing shown	0	0	-	-	B114	1	-
+preserve_request	nothing shown	0	0	-	reference	B115	1	-
+preserve_response	nothing shown	0	0	-	reference	B116	1	-
+progress_measure:{method_id}	read by a rule	1	0	fold	-	B117	1	evidence:{suite}:{kind}:{cell}:{prefix}.fold
+prohibited:{category}	nothing shown	0	0	-	-	B118	1	-
+provenance:build_manifest:{target}	acts of its own	0	0	fold	-	B119	1	-
 provenance:build_manifest:{target}:locale:{lang_code}	acts of its own	0	0	fold	-	B017	2	-
-provenance:file_manifest:{target}	acts of its own	0	0	fold	-	B119	1	-
-provenance:skill_import:{source}	acts of its own	0	0	fold	-	B120	1	-
+provenance:file_manifest:{target}	acts of its own	0	0	fold	-	B120	1	-
+provenance:skill_import:{source}	acts of its own	0	0	fold	-	B121	1	-
 provenance:slsa:{level}	acts of its own	0	0	fold	-	B017	2	-
-quarantine:{state}	acts of its own	0	0	fold count	reference	B121	1	-
-ratchet:flag:coordinated_voting_cluster	acts of its own	0	0	fold	-	B122	1	-
+quarantine:{state}	acts of its own	0	0	fold count	reference	B122	1	-
+ratchet:flag:coordinated_voting_cluster	acts of its own	0	0	fold	-	B123	1	-
 ratchet:flag:counter_rii:{layer}	read by a rule	1	0	fold	-	B004	5	slashing:{outcome}.guard
 ratchet:flag:density_anomaly	acts of its own	0	0	fold	-	B004	5	-
 ratchet:flag:expertise_attestation_anomaly	acts of its own	0	0	fold	-	B004	5	-
 ratchet:flag:harassment_pattern	acts of its own	0	0	fold	-	B004	5	-
 ratchet:flag:out_of_distribution_voting	acts of its own	0	0	fold	-	B004	5	-
-reconsideration:{grounds}	nothing shown	0	0	-	reference	B123	1	-
-regard:{subject_kind}	nothing shown	0	0	-	-	B124	1	-
+reconsideration:{grounds}	nothing shown	0	0	-	reference	B124	1	-
+regard:{subject_kind}	nothing shown	0	0	-	-	B125	1	-
 regime:{artifact}:{version}	nothing shown	0	0	-	-	B018	2	-
-rendezvous:route	acts of its own	0	0	guard expiry react	-	B125	1	-
-retirement:{state}	read by a rule	1	1	count change guard clock land	custody:{kind} reference	B126	1	key_grant:{axis}.guard
-revocation:{entity_type}:{reason}	read by a rule	1	0	fold change	bond_posted:{currency}	B127	1	bond_posted:{currency}.reaction
-rollback_detected:{revision_field}	nothing shown	0	0	-	-	B128	1	-
+rendezvous:route	acts of its own	0	0	guard expiry react	-	B126	1	-
+retirement:{state}	read by a rule	1	1	count change guard clock land	custody:{kind} reference	B127	1	key_grant:{axis}.guard
+revocation:{entity_type}:{reason}	read by a rule	1	0	fold change	bond_posted:{currency}	B128	1	bond_posted:{currency}.reaction
+rollback_detected:{revision_field}	nothing shown	0	0	-	-	B129	1	-
 seed_holder_voting_alignment:{cell}	read by a rule	1	0	-	-	B018	2	slashing:{outcome}.guard
-self:delegates_to	acts of its own	0	0	fold count	-	B129	1	-
-self:delegates_to:agent_occurrence	acts of its own	0	0	fold	-	B130	1	-
-session:{kind}	acts of its own	0	0	fold change expiry react	-	B131	1	-
-settlement:*	acts of its own	0	0	fold	-	B132	1	-
-slashing:{outcome}	acts of its own	0	0	count guard	moderation:{allegation_type} ratchet:flag:counter_rii:{layer} seed_holder_voting_alignment:{cell} testimonial_witness:{kind}	B133	1	-
-stream:head	read by a rule	1	0	-	-	B134	1	delivery_ack:{stream_id}.guard
+self:delegates_to	acts of its own	0	0	fold count	-	B130	1	-
+self:delegates_to:agent_occurrence	acts of its own	0	0	fold	-	B131	1	-
+session:{kind}	acts of its own	0	0	fold change expiry react	-	B132	1	-
+settlement:*	acts of its own	0	0	fold	-	B133	1	-
+slashing:{outcome}	acts of its own	0	0	count guard	moderation:{allegation_type} ratchet:flag:counter_rii:{layer} seed_holder_voting_alignment:{cell} testimonial_witness:{kind}	B134	1	-
+stream:head	read by a rule	1	0	-	-	B135	1	delivery_ack:{stream_id}.guard
 study:comparison	acts of its own	0	0	fold	-	B005	4	-
 study:link	acts of its own	0	0	fold	-	B005	4	-
 study:statement	acts of its own	0	0	fold	-	B005	4	-
 study:use	acts of its own	0	0	fold	-	B005	4	-
-system:*	nothing shown	0	0	-	-	B135	1	-
-takedown_notice:{basis}	acts of its own	0	0	count guard react clock land while	-	B136	1	-
-testimonial_witness:{kind}	read by a rule	1	0	-	-	B137	1	slashing:{outcome}.guard
-topical_relation:{kind}	acts of its own	0	0	fold	-	B138	1	-
-trace:{form}:{version}	read by a rule	1	0	-	-	B139	1	consent:community_trust.change
-trace_summary:{kind}	nothing shown	0	0	-	-	B140	1	-
-transport:canonical_rebind	read by a rule	2	0	count change	-	B141	1	identity:occurrence.change transport:{kind}.guard
-transport:{kind}	acts of its own	0	0	guard	transport:canonical_rebind	B142	1	-
-trust:{job}:{version}	read by a rule	3	1	fold change guard react expiry	-	B143	1	accord:*.fold group:roster.change mesh_config:{key}.signer_rule
+system:*	nothing shown	0	0	-	-	B136	1	-
+takedown_notice:{basis}	acts of its own	0	0	count guard react clock land while	-	B137	1	-
+testimonial_witness:{kind}	read by a rule	1	0	-	-	B138	1	slashing:{outcome}.guard
+topical_relation:{kind}	acts of its own	0	0	fold	-	B139	1	-
+trace:{form}:{version}	read by a rule	1	0	-	-	B140	1	consent:community_trust.change
+trace_summary:{kind}	nothing shown	0	0	-	-	B141	1	-
+transport:canonical_rebind	read by a rule	2	0	count change	-	B142	1	identity:occurrence.change transport:{kind}.guard
+transport:{kind}	acts of its own	0	0	guard	transport:canonical_rebind	B143	1	-
+trust:{job}:{version}	read by a rule	3	1	fold change guard react expiry	-	B144	1	accord:*.fold group:roster.change mesh_config:{key}.signer_rule
 truth_grounding:{subject}	read by a rule	1	0	-	-	B001	17	moderation_track_record:{community_key_id}.fold
 video:*	nothing shown	0	0	-	-	B002	10	-
-view_consent:{class}	nothing shown	0	0	-	-	B144	1	-
-vote:{contribution_id}	read by a rule	1	0	fold	-	B145	1	weighted_aggregate:{contribution_id}.fold
-wa_adjudication:{state}	read by a rule	1	0	fold	-	B146	1	ownership:{relation}:{target_kind}:{version}.guard
-watchlist:{id}	acts of its own	0	0	react	-	B147	1	-
-weighted_aggregate:{contribution_id}	acts of its own	0	0	fold	-	B148	1	-
-window:{state}	read by a rule	2	0	-	-	B149	1	content_class:{class}.reaction identity:occurrence.reaction
-witness_diversity:{contribution_id}	read by a rule	1	0	-	-	B150	1	moderation_track_record:{community_key_id}.fold
+view_consent:{class}	nothing shown	0	0	-	-	B145	1	-
+vote:{contribution_id}	read by a rule	1	0	fold	-	B146	1	weighted_aggregate:{contribution_id}.fold
+wa_adjudication:{state}	read by a rule	1	0	fold	-	B147	1	ownership:{relation}:{target_kind}:{version}.guard
+watchlist:{id}	acts of its own	0	0	react	-	B148	1	-
+weighted_aggregate:{contribution_id}	acts of its own	0	0	fold	-	B149	1	-
+window:{state}	read by a rule	2	0	-	-	B150	1	content_class:{class}.reaction identity:occurrence.reaction
+witness_diversity:{contribution_id}	read by a rule	1	0	-	-	B151	1	moderation_track_record:{community_key_id}.fold
