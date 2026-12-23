@@ -6,7 +6,7 @@
    "invariants_sha256": "23ebd901ad2fe1a5990e3caae660836c0d915a66ff1db7f5766fcc1f0f4771e1",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "7d67a6f2a1466d4c12e9c54562441f06c85e4381ab2f5a81e2deea7ac85617d2",
+   "claims_sha256": "626c8dfe58540175cc3bac9fb71e8ebf627e8365bbfa2031ae0d0f532c578f75",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "a890fd3a192ba2fa73779504d844edec348debdd99a49bb171a1ac07cd63c69a"
+  "chain_sha256": "19df7d8030193e81e6b5a01261a9f3f05e564148e07ae0986a8d0313778e43aa"
  },
  "chain": [
   {
@@ -7582,16 +7582,12 @@
     {
      "claim_id": "CLM-minor-no-federation-binding",
      "cc_ref": "5.4.6",
-     "status": "established",
+     "status": "staged",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/admission.rs",
-       "symbols": [
-        "check_minor_owner_binding_not_announced"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISPersist#1368"
       }
      ]
     },
@@ -8071,16 +8067,12 @@
     {
      "claim_id": "CLM-minor-no-federation-binding",
      "cc_ref": "5.4.6",
-     "status": "established",
+     "status": "staged",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/admission.rs",
-       "symbols": [
-        "check_minor_owner_binding_not_announced"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISPersist#1368"
       }
      ]
     },
@@ -12176,16 +12168,12 @@
     {
      "claim_id": "CLM-minor-no-federation-binding",
      "cc_ref": "5.4.6",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/admission.rs",
-       "symbols": [
-        "check_minor_owner_binding_not_announced"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISPersist#1368"
       }
      ]
     },
@@ -14326,16 +14314,12 @@
     {
      "claim_id": "CLM-minor-no-federation-binding",
      "cc_ref": "5.4.6",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/admission.rs",
-       "symbols": [
-        "check_minor_owner_binding_not_announced"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISPersist#1368"
       }
      ]
     },
@@ -20195,16 +20179,12 @@
     {
      "claim_id": "CLM-minor-no-federation-binding",
      "cc_ref": "5.4.6",
-     "status": "established",
+     "status": "staged",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/admission.rs",
-       "symbols": [
-        "check_minor_owner_binding_not_announced"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISPersist#1368"
       }
      ]
     },
@@ -25789,16 +25769,12 @@
     {
      "claim_id": "CLM-minor-no-federation-binding",
      "cc_ref": "5.4.6",
-     "status": "established",
+     "status": "staged",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/admission.rs",
-       "symbols": [
-        "check_minor_owner_binding_not_announced"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISPersist#1368"
       }
      ]
     },
@@ -37932,16 +37908,12 @@
     {
      "claim_id": "CLM-deletion-window",
      "cc_ref": "3.3.1",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/deletion_window.rs",
-       "symbols": [
-        "run_deletion_window_watch"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -38318,16 +38290,12 @@
     {
      "claim_id": "CLM-deletion-window",
      "cc_ref": "3.3.1",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/deletion_window.rs",
-       "symbols": [
-        "run_deletion_window_watch"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -38704,16 +38672,12 @@
     {
      "claim_id": "CLM-deletion-window",
      "cc_ref": "3.3.1",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/deletion_window.rs",
-       "symbols": [
-        "run_deletion_window_watch"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -38948,16 +38912,12 @@
     {
      "claim_id": "CLM-deletion-window",
      "cc_ref": "3.3.1",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/deletion_window.rs",
-       "symbols": [
-        "run_deletion_window_watch"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -39248,16 +39208,12 @@
     {
      "claim_id": "CLM-deletion-window",
      "cc_ref": "3.3.1",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/deletion_window.rs",
-       "symbols": [
-        "run_deletion_window_watch"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -39548,16 +39504,12 @@
     {
      "claim_id": "CLM-deletion-window",
      "cc_ref": "3.3.1",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/deletion_window.rs",
-       "symbols": [
-        "run_deletion_window_watch"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -39930,16 +39882,12 @@
     {
      "claim_id": "CLM-deletion-window",
      "cc_ref": "3.3.1",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/deletion_window.rs",
-       "symbols": [
-        "run_deletion_window_watch"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -40300,16 +40248,12 @@
     {
      "claim_id": "CLM-deletion-window",
      "cc_ref": "3.3.1",
-     "status": "established",
+     "status": "staged",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/deletion_window.rs",
-       "symbols": [
-        "run_deletion_window_watch"
-       ]
+       "kind": "staged",
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },

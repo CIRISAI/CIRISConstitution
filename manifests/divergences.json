@@ -11,34 +11,34 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 96,
+  "total": 99,
   "by_status": {
    "runnable": 77,
-   "stated": 15,
+   "stated": 18,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 1,
    "edge": 2,
-   "persist": 90,
+   "persist": 93,
    "tooling": 3
   },
   "by_kind": {
    "audience": 4,
    "cosign": 8,
    "count": 4,
-   "door": 25,
+   "door": 27,
    "fold": 9,
    "freshness": 2,
    "lifecycle": 9,
    "signer": 28,
    "subject": 1,
-   "window": 2,
+   "window": 3,
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 58,
-  "conflict_rows_mapped": 58,
+  "conflict_rows_with_implementer_carrier": 61,
+  "conflict_rows_mapped": 61,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
@@ -9050,6 +9050,78 @@
     "census_cell": null
    },
    "reason": "the refusal door is a node's own and the oracle has no door per node",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/ownership:{relation}:{target_kind}:{version}/a minor's federation binding",
+   "implementer": "persist",
+   "family": "ownership:{relation}:{target_kind}:{version}",
+   "where": "a minor's federation binding",
+   "kind": "door",
+   "status": "stated",
+   "sources": [
+    "C587"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 5.4.6",
+    "quote": "So a node that carries the occurrence of a `user` key a row on record places in a minor band MUST NOT carry a federation-scope owner-binding, whoever owns it."
+   },
+   "shipped": {
+    "value": "with the owner's own minor-band row held, a federation owner-binding of their node is drafted, admitted and served to a stranger",
+    "source": "CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C587)",
+    "census_cell": null
+   },
+   "reason": "the age row is placed at self, and the oracle has no node that holds one beside a binding",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/consent:deletion_sla:{days}/deletion window breach",
+   "implementer": "persist",
+   "family": "consent:deletion_sla:{days}",
+   "where": "deletion window breach",
+   "kind": "window",
+   "status": "stated",
+   "sources": [
+    "C588"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.3.1",
+    "quote": "It is emitted against the breaching producer and names the breached row, the deadline and the observation time."
+   },
+   "shipped": {
+    "value": "nothing reads a `deletion_window` and nothing emits `hard_case:deletion_window_breach`",
+    "source": "CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C588)",
+    "census_cell": null
+   },
+   "reason": "the breach reads a node's clock against a deadline, and no model of rows carries one",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/quarantine:{state}/withhold not consulted",
+   "implementer": "persist",
+   "family": "quarantine:{state}",
+   "where": "withhold not consulted",
+   "kind": "door",
+   "status": "stated",
+   "sources": [
+    "C589"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.1.9.2",
+    "quote": "While a withhold of a key stands, a node that holds it serves no peer a row that key signed in the group the marker is placed in, nor a blob that only such rows name."
+   },
+   "shipped": {
+    "value": "nothing that serves a row or a blob asks for a standing quarantine marker, so a withhold withholds nothing",
+    "source": "CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C589)",
+    "census_cell": null
+   },
+   "reason": "serving is a node's own act and the oracle has no serve path per node",
    "gap": "no such answer"
   },
   {

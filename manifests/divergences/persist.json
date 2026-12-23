@@ -5379,6 +5379,27 @@
    "quote": "Two rows are such requests: a `membership:proposal` that names the person, or a room key of theirs, in `subject_key_ids`, and an owner-binding whose `for_key_id` names the person."
   },
   {
+   "id": "persist/ownership:{relation}:{target_kind}:{version}/a minor's federation binding",
+   "status": "stated",
+   "reason": "the age row is placed at self, and the oracle has no node that holds one beside a binding",
+   "cc_ref": "CC 5.4.6",
+   "quote": "So a node that carries the occurrence of a `user` key a row on record places in a minor band MUST NOT carry a federation-scope owner-binding, whoever owns it."
+  },
+  {
+   "id": "persist/consent:deletion_sla:{days}/deletion window breach",
+   "status": "stated",
+   "reason": "the breach reads a node's clock against a deadline, and no model of rows carries one",
+   "cc_ref": "CC 3.3.1",
+   "quote": "It is emitted against the breaching producer and names the breached row, the deadline and the observation time."
+  },
+  {
+   "id": "persist/quarantine:{state}/withhold not consulted",
+   "status": "stated",
+   "reason": "serving is a node's own act and the oracle has no serve path per node",
+   "cc_ref": "CC 3.1.9.2",
+   "quote": "While a withhold of a key stands, a node that holds it serves no peer a row that key signed in the group the marker is placed in, nor a blob that only such rows name."
+  },
+  {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
    "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

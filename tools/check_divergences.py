@@ -43,8 +43,9 @@ import build_divergences as B     # noqa: E402
 from build_family_model import section_span  # noqa: E402
 sys.dont_write_bytecode = _dwb
 
-MAX_STATED = 15     # shrink-only: an entry leaves `stated` when the kernel model can run it. Raised to 19 for C580 to C585,
-                    # which read a key end, a node's clock, an address, an undecided owner or a receipt of bytes: the row form carries none
+MAX_STATED = 18     # shrink-only: an entry leaves `stated` when the kernel model can run it. Raised to 19 for C580 to C585,
+                    # which read a key end, a node's clock, an address, an undecided owner or a receipt of bytes: the row form carries none.
+                    # 15 after five closed and C586 was listed; 18 for C587 to C589, which read an age row placed at self, a node's clock and a node's own serve path
 
 
 # token -> (entry, row, change): the change makes the shipped reading agree with the text's, so the verdicts must be equal

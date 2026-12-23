@@ -618,6 +618,21 @@ def cases():
         "every row of a refused peer that names the node's person in `for_key_id` is a request, so an addressed grant a held row names is refused, and a proposal a held row names is taken", "no such answer",
         "the refusal door is a node's own and the oracle has no door per node",
         shipped_source="CIRISPersist 63.4.0 (formal/derivation/text_conflicts.tsv C586)"))
+    E.append(stated("persist", 'ownership:{relation}:{target_kind}:{version}', "a minor's federation binding", 'door', ['C587'], 'CC 5.4.6',
+        "So a node that carries the occurrence of a `user` key a row on record places in a minor band MUST NOT carry a federation-scope owner-binding, whoever owns it.",
+        "with the owner's own minor-band row held, a federation owner-binding of their node is drafted, admitted and served to a stranger", "no such answer",
+        "the age row is placed at self, and the oracle has no node that holds one beside a binding",
+        shipped_source="CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C587)"))
+    E.append(stated("persist", 'consent:deletion_sla:{days}', 'deletion window breach', 'window', ['C588'], 'CC 3.3.1',
+        "It is emitted against the breaching producer and names the breached row, the deadline and the observation time.",
+        "nothing reads a `deletion_window` and nothing emits `hard_case:deletion_window_breach`", "no such answer",
+        "the breach reads a node's clock against a deadline, and no model of rows carries one",
+        shipped_source="CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C588)"))
+    E.append(stated("persist", 'quarantine:{state}', 'withhold not consulted', 'door', ['C589'], 'CC 3.1.9.2',
+        "While a withhold of a key stands, a node that holds it serves no peer a row that key signed in the group the marker is placed in, nor a blob that only such rows name.",
+        "nothing that serves a row or a blob asks for a standing quarantine marker, so a withhold withholds nothing", "no such answer",
+        "serving is a node's own act and the oracle has no serve path per node",
+        shipped_source="CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C589)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
