@@ -93,10 +93,6 @@ persist/takedown_notice:{basis}/admission refusal	persist	door	runnable	takedown
 persist/age_assurance:{level}:{band}:{version}/admission refusal	persist	door	runnable	age_assurance:{level}:{band}:{version}	admission refusal	CC 3.4.11	concludes nothing	refused	C423
 persist/capacity_assurance:{level}:{domain}:{band}:{version}/admission refusal	persist	door	runnable	capacity_assurance:{level}:{domain}:{band}:{version}	admission refusal	CC 3.4.12	concludes nothing	refused	CLM-nsproc-attestation-type-capacity-assurance
 persist/membership:{stage}/infrastructure node admission	persist	cosign	stated	membership:{stage}	infrastructure node admission	CC 3.1.3.2	-	-	C577
-persist/key_grant:{axis}/grant by an ended key	persist	fold	stated	key_grant:{axis}	grant by an ended key	CC 2.4.1.1	-	-	C580
 persist/key_grant:{axis}/first-receipt age	persist	freshness	stated	key_grant:{axis}	first-receipt age	CC 2.6.7	-	-	C581
-persist/config:{scope}/a refused peer's request	persist	door	stated	config:{scope}	a refused peer's request	CC 3.4	-	-	C582
-persist/ownership:{relation}:{target_kind}:{version}/withdrawal of an addressed binding	persist	audience	stated	ownership:{relation}:{target_kind}:{version}	withdrawal of an addressed binding	CC 2.6.8	-	-	C583
-persist/ownership:{relation}:{target_kind}:{version}/a binding with one voice	persist	fold	stated	ownership:{relation}:{target_kind}:{version}	a binding with one voice	CC 3.2	-	-	C584
-persist/custody:{kind}/bytes held for a narrower row	persist	audience	stated	custody:{kind}	bytes held for a narrower row	CC 3.1.3.3	-	-	C585
+persist/config:{scope}/which rows are requests	persist	door	stated	config:{scope}	which rows are requests	CC 3.4	-	-	C586
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not
