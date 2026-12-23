@@ -5383,7 +5383,7 @@
    "status": "stated",
    "reason": "the refusal door is a node's own and the oracle has no door per node",
    "cc_ref": "CC 3.4",
-   "quote": "A row addressed to the node's person as a request is none of the three, whatever its family, and it is not taken."
+   "quote": "A row addressed to the node's person as a request is none of the three, and it is not taken."
   },
   {
    "id": "persist/ownership:{relation}:{target_kind}:{version}/withdrawal of an addressed binding",

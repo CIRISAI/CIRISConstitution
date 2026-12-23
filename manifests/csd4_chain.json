@@ -6,7 +6,7 @@
    "invariants_sha256": "23ebd901ad2fe1a5990e3caae660836c0d915a66ff1db7f5766fcc1f0f4771e1",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "220bc9539a735755344947d592b715ea728830f5ca7bccbae394858dcf1939de",
+   "claims_sha256": "7d67a6f2a1466d4c12e9c54562441f06c85e4381ab2f5a81e2deea7ac85617d2",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -21,7 +21,7 @@
     "coherence-ratchet": "0c4edfb",
     "RATCHET": "c89356bd",
     "CIRISAgent": "f0a07995",
-    "CIRISVerify": "1c289a7",
+    "CIRISVerify": "c4ac7188",
     "CIRISPersist": "f74d1b2a",
     "CIRISEdge": "3a6011b9"
    }
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "899cae30cf41203dc7a88749a117d4a21862e7ca5cbee6c0f22a40e7ba1e407c"
+  "chain_sha256": "a890fd3a192ba2fa73779504d844edec348debdd99a49bb171a1ac07cd63c69a"
  },
  "chain": [
   {
@@ -659,12 +659,24 @@
     {
      "claim_id": "CLM-accord-livequorum",
      "cc_ref": "4.2.6",
-     "status": "staged",
+     "status": "established",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISVerify#302"
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/recovery.rs",
+       "symbols": [
+        "recovery_commitment"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/genesis.rs",
+       "symbols": [
+        "read_genesis_bundles"
+       ]
       }
      ]
     },
@@ -1853,12 +1865,24 @@
     {
      "claim_id": "CLM-accord-livequorum",
      "cc_ref": "4.2.6",
-     "status": "staged",
+     "status": "established",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISVerify#302"
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/recovery.rs",
+       "symbols": [
+        "recovery_commitment"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/genesis.rs",
+       "symbols": [
+        "read_genesis_bundles"
+       ]
       }
      ]
     },
@@ -7176,7 +7200,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISVerify#297"
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -7356,7 +7380,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISVerify#297"
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -11473,7 +11497,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISVerify#297"
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -14854,7 +14878,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISVerify#297"
+       "ticket": "CIRISConstitution#235"
       }
      ]
     },
@@ -29056,12 +29080,24 @@
     {
      "claim_id": "CLM-accord-livequorum",
      "cc_ref": "4.2.6",
-     "status": "staged",
+     "status": "established",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISVerify#302"
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/recovery.rs",
+       "symbols": [
+        "recovery_commitment"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/genesis.rs",
+       "symbols": [
+        "read_genesis_bundles"
+       ]
       }
      ]
     },
@@ -30301,12 +30337,24 @@
     {
      "claim_id": "CLM-accord-livequorum",
      "cc_ref": "4.2.6",
-     "status": "staged",
+     "status": "established",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISVerify#302"
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/recovery.rs",
+       "symbols": [
+        "recovery_commitment"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/genesis.rs",
+       "symbols": [
+        "read_genesis_bundles"
+       ]
       }
      ]
     },
@@ -30814,12 +30862,24 @@
     {
      "claim_id": "CLM-accord-livequorum",
      "cc_ref": "4.2.6",
-     "status": "staged",
+     "status": "established",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISVerify#302"
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/recovery.rs",
+       "symbols": [
+        "recovery_commitment"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/genesis.rs",
+       "symbols": [
+        "read_genesis_bundles"
+       ]
       }
      ]
     },
@@ -31327,12 +31387,24 @@
     {
      "claim_id": "CLM-accord-livequorum",
      "cc_ref": "4.2.6",
-     "status": "staged",
+     "status": "established",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISVerify#302"
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/recovery.rs",
+       "symbols": [
+        "recovery_commitment"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/genesis.rs",
+       "symbols": [
+        "read_genesis_bundles"
+       ]
       }
      ]
     },
@@ -31840,12 +31912,24 @@
     {
      "claim_id": "CLM-accord-livequorum",
      "cc_ref": "4.2.6",
-     "status": "staged",
+     "status": "established",
      "join": "by_invariant",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISVerify#302"
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/recovery.rs",
+       "symbols": [
+        "recovery_commitment"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-verify-core/src/edition2/genesis.rs",
+       "symbols": [
+        "read_genesis_bundles"
+       ]
       }
      ]
     },
@@ -53137,12 +53221,16 @@
     {
      "claim_id": "CLM-stream-dek-per-stream",
      "cc_ref": "5.1",
-     "status": "staged",
+     "status": "established",
      "join": "by_section",
      "evidence": [
       {
-       "kind": "staged",
-       "ticket": "CIRISVerify#308"
+       "kind": "impl",
+       "repo": "CIRISVerify",
+       "path": "src/ciris-crypto/src/stream_dek.rs",
+       "symbols": [
+        "stream_dek"
+       ]
       }
      ]
     },

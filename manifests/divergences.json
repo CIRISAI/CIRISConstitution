@@ -9066,7 +9066,7 @@
    "text": {
     "value": null,
     "cc_ref": "CC 3.4",
-    "quote": "A row addressed to the node's person as a request is none of the three, whatever its family, and it is not taken."
+    "quote": "A row addressed to the node's person as a request is none of the three, and it is not taken."
    },
    "shipped": {
     "value": "an owner-binding of a refused peer is taken as a needed row whether or not it is addressed to the node's person, so a contact request arrives",

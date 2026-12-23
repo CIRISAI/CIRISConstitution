@@ -327,12 +327,19 @@ ISS_SCENARIOS = [
     ("a successor two rotations on", [gA, rec("qB", "B", 4, 14, names=("pA",), succ_of="A", at_old=4),
                                       rec("qC", "C", 6, 16, names=("qB",), succ_of="B", at_old=6, iss="A")],
      ("C", 7, "qC"), ["pA", "qB", "qC"], "valid", None),
-    ("an unrelated key whose own record is of another identity", [gA, rec("pE", "E", 0, 10)], ("E", 5, "pE"), ["pE"], "invalid",
+    ("an unrelated key whose own record is of another identity", [gA, rec("pE", "E", 0, 10)], ("E", 5, "pE"), ["pE"], "waiting",
      "iss_other_identity"),
-    ("an unrelated key whose record claims A with no rotation", [gA, rec("xE", "E", 0, 10, iss="A")], ("E", 5, "xE"), ["xE"], "invalid",
+    ("an unrelated key whose record claims A with no rotation", [gA, rec("xE", "E", 0, 10, iss="A")], ("E", 5, "xE"), ["xE"], "waiting",
      "iss_unchecked"),
     ("a key rotated from another identity", [gA, rec("pE", "E", 0, 10), rec("qC", "C", 4, 14, names=("pE",), succ_of="E", at_old=4)],
-     ("C", 5, "qC"), ["pE", "qC"], "invalid", "iss_other_identity"),
+     ("C", 5, "qC"), ["pE", "qC"], "waiting", "iss_other_identity"),
+    ("a device whose own record is held and whose occurrence is not", [gP, rec("pD", "D", 0, None, typ="user")],
+     ("D", 5, "pD"), ["pD"], "waiting", "iss_unlinked_refutes"),
+    ("the same device once its occurrence is held", [gP, rec("pD", "D", 0, None, typ="user"),
+                                                     occ("oD", "A", "A", "D", 0, 20, names=("pP", "pD"))],
+     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "valid", "iss_skip_occurrence"),
+    ("an agent key signing as a person, no occurrence held", [gP, rec("pG", "G", 0, 10, typ="agent")],
+     ("G", 5, "pG"), ["pG"], "invalid", None),
     ("a record of B superseding A's record (a renewal across keys, no rotation)", [gA, rec("tB", "B", 4, 14, names=("pA",), iss="A")],
      ("B", 5, "tB"), ["pA", "tB"], "invalid", None),
     ("a rotation lacking the predecessor's statement", [gA, rec("uB", "B", 4, 14, names=("pA",), succ_of="A", at_old=4, sigs={"B"})],
@@ -446,7 +453,7 @@ def iss_answer(S):
     if "s" not in S.by:
         return None
     if not S.C.get("s"):
-        return KE.occurrence_answer(S, "s") or "invalid"
+        return KE.occurrence_answer(S, "s") or KE.unlinked_answer(S, "s")
     if KE.of_iss_now(S, "s"):
         return "valid"
     links = KE.iss_chain(S.by["s"], {q["id"]: q for q in S.Cs}) or []
@@ -505,6 +512,7 @@ def iss_section():
               ("evict_waits", "a door that keeps an eviction carrying no proof and judges it as rows arrive"),
               ("iss_occ_agent_as_person", "a reader that accepts an agent key bound under a person's identity"),
               ("iss_occ_no_own_voice", "a reader that admits an occurrence without the bound key's own voice"),
+              ("iss_unlinked_refutes", "a reader that refuses a statement because the key's only held record is of another identity"),
               ("occ_uncovered_refutes", "a reader that lets a held occurrence that does not cover the statement refute it"),
               ("occ_evicted_waits", "a reader that leaves a statement after a concluded eviction waiting"),
               ("occ_later_ignored", "a reader that refutes a statement after an eviction though a later occurrence is held"),

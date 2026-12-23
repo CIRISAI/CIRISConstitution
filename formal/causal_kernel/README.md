@@ -152,8 +152,9 @@ occurrence of `iss` binds the key, never a node or agent key under a person's id
 (`occurrence_answer`): a held occurrence of `iss` binding the key that does not cover the statement refutes nothing
 and the statement waits; the statement is Invalid, `kid_not_of_iss`, where such an occurrence is evicted by a
 concluded eviction, the statement is after it and no later occurrence binding the key is held; an occurrence of
-another identity refutes nothing. Forty-three scenarios run in every arrival order with each chain row withheld in
-turn (it waits), against verdicts written by hand, and twenty-one plants are caught: any held key accepted, a record
+another identity refutes nothing. Where no held row would link the key to `iss`, the statement waits on an occurrence of
+`iss` (`unlinked_answer`): a record of the key under another identity refutes nothing. Forty-six scenarios run in every arrival order with each chain row withheld in
+turn (it waits), against verdicts written by hand, and twenty-two plants are caught: any held key accepted, a record
 of another identity accepted, a rotation without the predecessor's statement accepted, a rotated successor refused,
 a link after the predecessor's own revocation kept, a key seated only by a bundle not counted accepted, a seat a later
 counted bundle ended kept, a rotation with a rival handing on, an uncovered rival blocking a rotation, a record's end
@@ -161,7 +162,7 @@ read as covered, the occurrence way skipped, an occurrence accepted whatever its
 an eviction it cannot resolve counted, an eviction without proof kept, an agent key accepted under a person, an
 occurrence admitted without the bound key's own voice, an occurrence that does not cover the statement refuting it,
 a statement after a concluded eviction left waiting, a later occurrence not read, and an evicted occurrence of
-another identity refuting. "After the eviction" and "a later occurrence" are run two ways, by instants (the
+another identity refuting, and a record of the key under another identity refuting. "After the eviction" and "a later occurrence" are run two ways, by instants (the
 default) and by what the rows name; the two disagree on three scenarios, recorded as `of_iss_reading` lines. Under
 both, a statement made inside an occurrence before its eviction waits once the eviction is held, since an evicted
 occurrence binds nothing.

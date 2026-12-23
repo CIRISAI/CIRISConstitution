@@ -250,7 +250,7 @@ key_record_bad_attestation_evidence	refusal	4.2.2.1	p4:244	A record that does no
 key_record_bad_pq_custody	refusal	4.2.2.1	p4:242	A record that carries any other value is malformed and refused `key_record_bad_pq_custody`.
 key_record_out_of_window	refusal	2.4.1.1	p2:419	A record that breaks the bound, or omits or carries `valid_until` against this paragraph, is refused `key_record_out_of_window`.
 key_revocation_no_standing	concludes_nothing	2.4.1.1	p2:417	A revocation signed by any other key revokes nothing: it concludes nothing, `key_revocation_no_standing`.
-kid_not_of_iss	refusal	2.6.1.7	p2:1827	Otherwise it is Invalid, `kid_not_of_iss`: each held record of the key is of another identity, or its chain does not reach.
+kid_not_of_iss	refusal	2.6.1.7	p2:1827	A statement whose `kid` is not the thumbprint inside `iss` is Invalid for it, `kid_not_of_iss`.
 leaf_vouch_absent	refusal	5.1	p5:84	The five refusals are named in that order: `leaf_vouch_absent`, `leaf_vouch_ended`, `leaf_vouch_other_room`, `leaf_vouch_other_leaf` and `leaf_vouch_not_by_member`.
 leaf_vouch_ended	refusal	5.1	p5:84	The five refusals are named in that order: `leaf_vouch_absent`, `leaf_vouch_ended`, `leaf_vouch_other_room`, `leaf_vouch_other_leaf` and `leaf_vouch_not_by_member`.
 leaf_vouch_not_by_member	refusal	5.1	p5:84	The five refusals are named in that order: `leaf_vouch_absent`, `leaf_vouch_ended`, `leaf_vouch_other_room`, `leaf_vouch_other_leaf` and `leaf_vouch_not_by_member`.

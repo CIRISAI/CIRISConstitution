@@ -619,7 +619,7 @@ def cases():
         "the check reads the receiving node's clock, and no model of rows carries one",
         shipped_source="CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C581)"))
     E.append(stated("persist", 'config:{scope}', "a refused peer's request", 'door', ['C582'], 'CC 3.4',
-        "A row addressed to the node's person as a request is none of the three, whatever its family, and it is not taken.",
+        "A row addressed to the node's person as a request is none of the three, and it is not taken.",
         "an owner-binding of a refused peer is taken as a needed row whether or not it is addressed to the node's person, so a contact request arrives", "no such answer",
         "the refusal door is a node's own and the oracle has no door per node",
         shipped_source="CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C582)"))

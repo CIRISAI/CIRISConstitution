@@ -282,6 +282,31 @@ def occurrence_answer(S, rid):
     return "invalid" if "occ_uncovered_refutes" in MUT else "waiting"    # PLANT: an uncovering occurrence refutes
 
 
+def unlinked_answer(S, rid):
+    """For a statement no way makes valid and no occurrence arm answers: 'waiting' where no held row would link its key
+    to iss (an occurrence may still arrive), else 'invalid', the linking row having failed on what is held. A row that
+    would link is an occurrence of iss binding the key, a bundle seating it for iss, or a record of the key under iss
+    that names another key's record. A record under another identity links nothing and refutes nothing. A node or
+    agent key never signs as a person, so that pair is invalid with no linking row held (CC 2.6.1.7)."""
+    r = S.by[rid]
+    k, iss = r["signer"], r["iss"]
+    if "iss_unlinked_refutes" in MUT:                 # PLANT: a record of another identity refutes the statement
+        return "invalid"
+    recs = [q for q in S.by.values() if q["kind"] == "rec"]
+    if any(q["key"] == k and q.get("typ") in END_REQUIRED for q in recs) and \
+       any(q["key"] == iss and q.get("typ") == "user" for q in recs):
+        return "invalid"
+    for q in S.by.values():
+        if q["kind"] == "occ" and q["okey"] == k and q["iss"] == iss:
+            return "invalid"
+        if q["kind"] == "bun" and q["seats"].get(iss) == k:
+            return "invalid"
+        if q["kind"] == "rec" and q["key"] == k and q["iss"] == iss and any(
+                S.by[n]["kind"] == "rec" and S.by[n]["key"] != k for n in q["names"] if n in S.by):
+            return "invalid"
+    return "waiting"
+
+
 def bundle_in_force_seats(S, b, iss, k):
     """The bundles in force on b's lineage are the counted bundles that have b in their past (or b itself) and that no
     counted bundle names; the seat stands while every one of them seats k for iss."""
