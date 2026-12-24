@@ -147,25 +147,25 @@ predecessor signed at or after its own `revoked_after` does not stand. A key a c
 counts too (a recovery), until a later counted bundle no longer seats it; whether a bundle is counted is the accord
 model's answer, taken as given. Two rival rotations hand on nothing until a rotation names both, and a rival counts
 only where it concluded (it names a valid record of the predecessor covering its own instant). A record covers
-`vf <= t < vu`. A rotation or occurrence that lacks a voice waits for it. A fourth way: a live, admitted, not evicted
-occurrence of `iss` binds the key, never a node or agent key under a person's identity. Step 8's occurrence arms
+`vf <= t < vu`. A rotation or occurrence that lacks a voice waits for it. A fourth way: an admitted
+occurrence of `iss` that covers the statement binds the key, never a node or agent key under a person's identity. Step 8's occurrence arm
 (`occurrence_answer`): a held occurrence of `iss` binding the key that does not cover the statement refutes nothing
-and the statement waits; the statement is Invalid, `kid_not_of_iss`, where such an occurrence is evicted by a
-concluded eviction, the statement is after it and no later occurrence binding the key is held; an occurrence of
-another identity refutes nothing. Where no held row would link the key to `iss`, the statement waits on an occurrence of
-`iss` (`unlinked_answer`): a record of the key under another identity refutes nothing. Forty-six scenarios run in every arrival order with each chain row withheld in
-turn (it waits), against verdicts written by hand, and twenty-two plants are caught: any held key accepted, a record
+and the statement waits. An eviction is no fault there. A valid statement of an evicted key keeps its author, and
+`authority` reads whether it is still the identity's act: every concluded eviction of the key reaches it, being after
+it by what the rows name, or is followed by a place on the roster the statement names. No instant is compared.
+Where no held row would link the key to `iss`, the statement waits on an occurrence of
+`iss` (`unlinked_answer`): a record of the key under another identity refutes nothing. Forty-eight scenarios run in every arrival order with each chain row withheld in
+turn (it waits), against verdicts written by hand, and twenty-four plants are caught: any held key accepted, a record
 of another identity accepted, a rotation without the predecessor's statement accepted, a rotated successor refused,
 a link after the predecessor's own revocation kept, a key seated only by a bundle not counted accepted, a seat a later
 counted bundle ended kept, a rotation with a rival handing on, an uncovered rival blocking a rotation, a record's end
-read as covered, the occurrence way skipped, an occurrence accepted whatever its signer, an evicted occurrence kept,
+read as covered, the occurrence way skipped, an occurrence accepted whatever its signer,
 an eviction it cannot resolve counted, an eviction without proof kept, an agent key accepted under a person, an
 occurrence admitted without the bound key's own voice, an occurrence that does not cover the statement refuting it,
-a statement after a concluded eviction left waiting, a later occurrence not read, and an evicted occurrence of
-another identity refuting, and a record of the key under another identity refuting. "After the eviction" and "a later occurrence" are run two ways, by instants (the
-default) and by what the rows name; the two disagree on three scenarios, recorded as `of_iss_reading` lines. Under
-both, a statement made inside an occurrence before its eviction waits once the eviction is held, since an evicted
-occurrence binds nothing.
+an evicted key's statement called Invalid, an evicted key's authority kept, a statement spared by its instant alone, a
+statement in the eviction's past not spared, a later place on the roster not read, another identity's eviction taking
+authority, and a record of the key under another identity refuting. Not modelled: `trusted_through`, and a vote read in
+the past of the row it is on.
 
 **A member is not the body's voice** (`check_body_voice.py`). CC 2.7.5: where a body places a duty its consent is
 a count, and the bound voice that ends the relation alone is the body, never one of its members. Read by the

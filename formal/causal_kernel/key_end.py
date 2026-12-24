@@ -39,7 +39,7 @@ taken here as a member of the row. Derived over that, the seat ends when a later
 naming it, no longer seats that key for `iss`.
 A fourth way: a live occurrence of `iss` binds the key (`occ`): an identity:occurrence row of `iss` naming the key, signed
 by a key of `iss` and carrying the bound key's own voice, admitted by the self-roster door (taken as given), covering
-the statement's instant, and not evicted. A node or agent key is never bound under a person's identity.
+the statement's instant. An eviction ends the key's authority and not its authorship (`authority`). A node or agent key is never bound under a person's identity.
 A predecessor's voice on a rotation may be a separate statement (`voice`), which the rotation names and waits for.
 
 A row LAPSES at now when its signer's key has ended and no row that has not lapsed has it in its past. A seat
@@ -212,7 +212,7 @@ def of_iss_now(S, rid):
     if links and links[0]["kind"] == "bun":
         return "iss_bundle_superseded" in MUT or bundle_in_force_seats(S, links[0], r["iss"], r["signer"])
     if links and links[0]["kind"] == "occ":
-        return "iss_occ_ignores_eviction" in MUT or not evicted(S, links[0])
+        return "occ_eviction_refutes" not in MUT or not evicted(S, links[0])   # PLANT: an eviction refutes the author
     if not all(handed_on(S, l) for l in links):
         return False
     if "iss_ignores_revoked_after" in MUT:            # PLANT: a link signed after its predecessor's revocation stands
@@ -246,40 +246,42 @@ def evicted(S, o):
     return bool(evictions(S, o))
 
 
-# Step 8's occurrence arms (CC 2.6.1.7, CC 2.6.1.8): a held occurrence that does not cover the statement refutes
-# nothing and the statement waits on an occurrence; the statement is Invalid, kid_not_of_iss, where an occurrence of
-# iss is evicted by a concluded eviction, the statement is after that eviction, and no later occurrence of iss is
-# held; an occurrence of another identity refutes nothing. "After" and "later" are read two ways (READING[0]):
-#   instant  the statement's own instant is later than the eviction's, and a later occurrence is one whose own
-#            instant is later than the eviction's (two signers' instants compared);
-#   causal   the statement has the eviction in its past, and a later occurrence is one that has it in its past.
-# Both readings take "an occurrence of iss" as one binding the statement's key.
-READING = ["instant"]
-
-
-def _after(S, x, e):
-    if READING[0] == "causal":
-        return e["id"] in S.anc.get(x["id"], ())
-    return x.get("at", x.get("vf", 0)) > e["at"]
-
-
+# Step 8's occurrence arm (CC 2.6.1.7, CC 2.6.1.8): a held occurrence of iss that does not cover the statement refutes
+# nothing, and the statement waits on an occurrence. An eviction is no fault there: it ends authority and not
+# authorship, which `authority` below reads apart.
 def occurrence_answer(S, rid):
-    """For a statement no way makes valid: 'invalid' or 'waiting' by the occurrence arms, or None where no held
-    occurrence of iss binds its key (an occurrence of another identity refutes nothing)."""
+    """For a statement no way makes valid: 'waiting' where a held occurrence of iss binds its key and does not cover
+    it, or None where none binds it (an occurrence of another identity refutes nothing)."""
     r = S.by[rid]
-    mine = [o for o in S.Cs if o["kind"] == "occ" and o["okey"] == r["signer"]
-            and (o["iss"] == r["iss"] or "occ_other_identity_refutes" in MUT)]   # PLANT: another identity's counts
-    if not mine:
+    if not any(o["kind"] == "occ" and o["okey"] == r["signer"] and o["iss"] == r["iss"] for o in S.Cs):
         return None
-    for o in mine:
-        for e in evictions(S, o):
-            if not _after(S, r, e):
-                continue
-            later = [q for q in mine if q["id"] != o["id"] and not evicted(S, q) and _after(S, q, e)]
-            if later and "occ_later_ignored" not in MUT:                 # PLANT: a later occurrence is not read
-                continue
-            return "waiting" if "occ_evicted_waits" in MUT else "invalid"   # PLANT: an evicted key only waits
     return "invalid" if "occ_uncovered_refutes" in MUT else "waiting"    # PLANT: an uncovering occurrence refutes
+
+
+def authority(S, rid):
+    """Whether a statement that is its iss's keeps its authority (CC 2.6.1.7, "An eviction ends authority and not
+    authorship"): every held, concluded eviction of its key by iss reaches it, or is followed by a place of that key
+    on the roster that the statement has in its past. An eviction reaches what is in its own past. Each eviction is
+    read by itself, and no instant is compared. `trusted_through` and the votes of a count are not modelled here."""
+    r = S.by[rid]
+    past = S.anc.get(rid, ())
+    if "iss_occ_ignores_eviction" in MUT:                      # PLANT: an evicted key keeps its authority
+        return True
+    occs = [o for o in S.Cs if o["kind"] == "occ" and o["okey"] == r["signer"]
+            and (o["iss"] == r["iss"] or "occ_other_identity_evicts" in MUT)]   # PLANT: another identity's counts
+    for o in occs:
+        for e in evictions(S, o):
+            reached = rid in S.anc.get(e["id"], ())
+            if "reach_by_instant" in MUT:                      # PLANT: reach read by the statement's own instant
+                reached = reached or r.get("at", 0) < e["at"]
+            if "reach_ignored" in MUT:                         # PLANT: a statement the eviction names is not spared
+                reached = False
+            again = any(q["id"] in past and e["id"] in S.anc.get(q["id"], ()) for q in occs)
+            if "occ_later_ignored" in MUT:                     # PLANT: a later place on the roster is not read
+                again = False
+            if not reached and not again:
+                return False
+    return True
 
 
 def unlinked_answer(S, rid):

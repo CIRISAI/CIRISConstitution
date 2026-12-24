@@ -367,12 +367,12 @@ ISS_SCENARIOS = [
      ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "valid", "iss_skip_occurrence"),
     ("an occurrence the roster door evicted, the statement after the eviction", [gP, rec("pD", "D", 0, None, typ="user", iss="A"),
                                                occ("oD", "A", "A", "D", 0, 20, names=("pP", "pD")), evict("xD", "A", "oD", names=("pP",), at=3)],
-     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "invalid", "iss_occ_ignores_eviction"),
+     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "valid, no authority", "iss_occ_ignores_eviction"),
     ("an eviction by another device, carrying that device's record and occurrence, evicts at once",
      [gP, rec("pD", "D", 0, None, typ="user", iss="A"), occ("oD", "A", "A", "D", 0, 20, names=("pP", "pD")),
       rec("pE", "E", 0, None, typ="user", iss="A"), occ("oE", "A", "A", "E", 0, 20, names=("pP", "pE")),
       evict("xE", "E", "oD", names=("pE", "oE"), at=3)],
-     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "invalid", None),
+     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "valid, no authority", None),
     ("an eviction that carries no proof of its signer is Invalid at the door, and the occurrence stands",
      [gP, rec("pD", "D", 0, None, typ="user", iss="A"), occ("oD", "A", "A", "D", 0, 20, names=("pP", "pD")),
       rec("pE", "E", 0, None, typ="user", iss="A"), occ("oE", "A", "A", "E", 0, 20, names=("pP", "pE")),
@@ -394,24 +394,33 @@ ISS_SCENARIOS = [
     ("a statement after an eviction under a later occurrence that covers it",
      [gP, rec("pD", "D", 0, None, typ="user", iss="A"), occ("oD", "A", "A", "D", 0, 20, names=("pP", "pD")),
       evict("xD", "A", "oD", names=("pP",), at=3), occ("oD2", "A", "A", "D", 6, 20, names=("pP", "pD", "xD"))],
-     ("D", 8, "pD", "oD2"), ["pP", "pD", "oD2"], "valid", None),
-    ("a statement after an eviction while a later occurrence not covering it is held: it waits",
+     ("D", 8, "pD", "oD2"), ["pP", "pD", "oD2"], "valid", "occ_later_ignored"),
+    ("a statement after an eviction that does not name the later occurrence held: it keeps its author only",
      [gP, rec("pD", "D", 0, None, typ="user", iss="A"), occ("oD", "A", "A", "D", 0, 20, names=("pP", "pD")),
       evict("xD", "A", "oD", names=("pP",), at=3), occ("oD2", "A", "A", "D", 10, 20, names=("pP", "pD", "xD"))],
-     ("D", 8, "pD", "oD"), ["pP", "pD", "oD"], "waiting", "occ_later_ignored"),
+     ("D", 8, "pD", "oD"), ["pP", "pD", "oD"], "valid, no authority", None),
     ("an evicted occurrence of another identity binding the key refutes nothing",
      [gP, rec("pD", "D", 0, None, typ="user", iss="A"), occ("oD", "A", "A", "D", 0, 4, names=("pP", "pD")),
       rec("pQ", "Q", 0, None, typ="user"), occ("oQ", "Q", "Q", "D", 0, 20, names=("pQ", "pD")),
       evict("xQ", "Q", "oQ", names=("pQ",), at=2)],
-     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "waiting", "occ_other_identity_refutes"),
-    ("a statement made inside an occurrence before its eviction: it waits",
+     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "waiting", None),
+    ("an eviction by another identity of its own occurrence of the key takes nothing",
+     [gP, rec("pD", "D", 0, None, typ="user", iss="A"), occ("oD", "A", "A", "D", 0, 20, names=("pP", "pD")),
+      rec("pQ", "Q", 0, None, typ="user"), occ("oQ", "Q", "Q", "D", 0, 20, names=("pQ", "pD")),
+      evict("xQ", "Q", "oQ", names=("pQ",), at=2)],
+     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "valid", "occ_other_identity_evicts"),
+    ("a statement dated before the eviction that the eviction does not reach: no instant spares it",
      [gP, rec("pD", "D", 0, None, typ="user", iss="A"), occ("oD", "A", "A", "D", 0, 20, names=("pP", "pD")),
       evict("xD", "A", "oD", names=("pP",), at=6)],
-     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "waiting", None),
+     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "valid, no authority", "reach_by_instant"),
+    ("a statement in the eviction's own past",
+     [gP, rec("pD", "D", 0, None, typ="user", iss="A"), occ("oD", "A", "A", "D", 0, 20, names=("pP", "pD")),
+      evict("xD", "A", "oD", names=("pP", "s"), at=6)],
+     ("D", 5, "pD", "oD"), ["pP", "pD", "oD"], "valid", "reach_ignored"),
     ("a statement naming the eviction, at an instant before the eviction's own",
      [gP, rec("pD", "D", 0, None, typ="user", iss="A"), occ("oD", "A", "A", "D", 0, 20, names=("pP", "pD")),
       evict("xD", "A", "oD", names=("pP",), at=6)],
-     ("D", 5, "pD", "oD", "xD"), ["pP", "pD", "oD"], "waiting", None),
+     ("D", 5, "pD", "oD", "xD"), ["pP", "pD", "oD"], "valid, no authority", None),
     ("an agent key bound under a person's identity", [gP, rec("pG", "G", 0, 10, typ="agent"),
                                                       occ("oG", "A", "A", "G", 0, 20, names=("pP", "pG"))],
      ("G", 5, "pG", "oG"), ["pP", "pG", "oG"], "invalid", "iss_occ_agent_as_person"),
@@ -447,20 +456,20 @@ ISS_SCENARIOS = [
 
 def iss_answer(S):
     """valid / invalid / waiting / revoked / contested / seat ended, or None (waiting on a named row), for s.
-    A statement no way makes valid is read by step 8's occurrence arms first (KE.occurrence_answer): a held
-    occurrence of iss binding its key that does not cover it leaves it waiting, and an eviction it is after,
-    with no later occurrence held, makes it invalid."""
+    A statement no way makes valid is read by step 8's occurrence arm first (KE.occurrence_answer): a held
+    occurrence of iss binding its key that does not cover it leaves it waiting. A valid statement whose key was
+    evicted keeps its author, and "valid, no authority" says it is no act of the identity (KE.authority)."""
     if "s" not in S.by:
         return None
     if not S.C.get("s"):
         return KE.occurrence_answer(S, "s") or KE.unlinked_answer(S, "s")
     if KE.of_iss_now(S, "s"):
-        return "valid"
+        return "valid" if KE.authority(S, "s") else "valid, no authority"
     links = KE.iss_chain(S.by["s"], {q["id"]: q for q in S.Cs}) or []
     if links and links[0]["kind"] == "bun":
         return "seat ended"
     if links and links[0]["kind"] == "occ":
-        return KE.occurrence_answer(S, "s") or "invalid"
+        return "invalid"
     return "revoked" if all(KE.handed_on(S, l) for l in links) else "contested"
 
 
@@ -507,16 +516,18 @@ def iss_section():
               ("iss_end_inclusive", "a reader that reads a record's valid_until as covered"),
               ("iss_skip_occurrence", "a reader that skips way (d), so a person's second device is refused"),
               ("iss_occ_any_signer", "a reader that accepts an occurrence whatever its signer"),
-              ("iss_occ_ignores_eviction", "a reader that keeps an evicted occurrence"),
+              ("iss_occ_ignores_eviction", "a reader that keeps the authority of an evicted key"),
               ("iss_occ_unconcluded_eviction", "a reader that lets an eviction it cannot resolve evict"),
               ("evict_waits", "a door that keeps an eviction carrying no proof and judges it as rows arrive"),
               ("iss_occ_agent_as_person", "a reader that accepts an agent key bound under a person's identity"),
               ("iss_occ_no_own_voice", "a reader that admits an occurrence without the bound key's own voice"),
               ("iss_unlinked_refutes", "a reader that refuses a statement because the key's only held record is of another identity"),
               ("occ_uncovered_refutes", "a reader that lets a held occurrence that does not cover the statement refute it"),
-              ("occ_evicted_waits", "a reader that leaves a statement after a concluded eviction waiting"),
-              ("occ_later_ignored", "a reader that refutes a statement after an eviction though a later occurrence is held"),
-              ("occ_other_identity_refutes", "a reader that lets an evicted occurrence of another identity refute")]
+              ("occ_eviction_refutes", "a reader that calls an evicted key's statement Invalid"),
+              ("reach_by_instant", "a reader that spares a statement dated before an eviction that does not reach it"),
+              ("reach_ignored", "a reader that takes the authority of a statement in the eviction's own past"),
+              ("occ_later_ignored", "a reader that takes the authority of a statement that names a later place on the roster"),
+              ("occ_other_identity_evicts", "a reader that lets another identity's eviction take authority")]
     pl = []
     for plant, what in plants:
         KE.MUT.add(plant)
@@ -527,24 +538,6 @@ def iss_section():
     return out, pl, ok
 
 
-def reading_section():
-    """Each scenario that holds an eviction, its verdict where "after" and "later" compare instants and where
-    they follow what rows name (KE.READING)."""
-    out = []
-    for sc in ISS_SCENARIOS:
-        if not any(r["kind"] == "evict" for r in sc[1]):
-            continue
-        got = []
-        for reading in ("instant", "causal"):
-            KE.READING[0] = reading
-            v, _ = every_order(iss_world(sc[1], sc[2]), iss_answer)
-            got.append("waiting" if v is None else v)
-        KE.READING[0] = "instant"
-        out.append((sc[0], got[0], got[1]))
-    return out
-
-
-# ---- the class condition: read from the record, or from an owner-binding --------------------------------------
 def wording_section():
     endless = rec("n", "N", 0, None, typ="node")
     ended_ = rec("n", "N", 0, 10, typ="node")
@@ -815,10 +808,6 @@ def main():
         say("  plant %s (%s): %s" % (plant, what, "caught by " + by if by else "NOT CAUGHT"))
         lines.append("of_iss_plant\t%s\t%s" % (what, "caught" if by else "not caught"))
     ok = ok and iss_ok
-    say("OF ISS, TWO READINGS of an eviction's \"after\" (instants compared, or what rows name)")
-    for name, inst, caus in reading_section():
-        say("  %s: instant %s, causal %s" % (name, inst, caus))
-        lines.append("of_iss_reading\t%s\t%s\t%s" % (name, inst, caus))
     say("WORDING: which records must state an end")
     for label, got, verdict in wording_section():
         say("  %s: %s -> %s" % (label, got, verdict))
