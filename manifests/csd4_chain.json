@@ -3,7 +3,7 @@
   "source": "tools/build_csd4_chain.py",
   "pins": {
    "state_table_sha256": "de3bceb432d393ec73ecc6960f12d752d16a0636e184cf55ac71fa1005504da6",
-   "invariants_sha256": "23ebd901ad2fe1a5990e3caae660836c0d915a66ff1db7f5766fcc1f0f4771e1",
+   "invariants_sha256": "160a94d7eff1b0e703c99bd43190f71e0324ff7fc04d377eeb93aefcc329be8f",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
    "claims_sha256": "626c8dfe58540175cc3bac9fb71e8ebf627e8365bbfa2031ae0d0f532c578f75",
@@ -29,7 +29,7 @@
   "counts": {
    "atoms": 156,
    "states": 242,
-   "invariants": 317,
+   "invariants": 321,
    "claims": 610,
    "entries": 20,
    "refusal_tokens": 176
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "19df7d8030193e81e6b5a01261a9f3f05e564148e07ae0986a8d0313778e43aa"
+  "chain_sha256": "d46ea2bb8f4d8d44c39e235692bafde3eed8ea7ff53cda3880fa99ae15e9ad63"
  },
  "chain": [
   {
@@ -37720,7 +37720,7 @@
      "symbol": "Inv_RevocationIsBoundary",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "closes; no_boundary, one_boundary, party_head, withdrawn_dropped, unresolved_revoke_ignored and unnamed_regrant twins fail"
     },
     {
      "inv_id": "CN.tie",
@@ -37739,6 +37739,15 @@
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
      "verdict": "closes; instant and stranger_ok twins fail"
+    },
+    {
+     "inv_id": "CN.recant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_OwnerCanRecant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; literal_signer twin fails"
     },
     {
      "inv_id": "CN.backdate",
@@ -37795,13 +37804,40 @@
      "verdict": "closes; forged_expiry twin fails"
     },
     {
-     "inv_id": "CN.tieid",
+     "inv_id": "CN.replaced",
      "model": "consent",
      "source": "formal/consent/Consent.tla",
-     "symbol": "Inv_TieOnSmallestId",
+     "symbol": "Inv_ReplacedGrantSilent",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; tie_largest twin fails"
+     "verdict": "closes; replaced_counts twin fails"
+    },
+    {
+     "inv_id": "CN.kernelcases",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_KernelCases",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; twelve plants of the fold must fail against it"
+    },
+    {
+     "inv_id": "CN.evidence",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_EvidenceIsAParty",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; unresolved_grant_counts and owner_any_key twins fail"
+    },
+    {
+     "inv_id": "CN.personregrant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_PersonCanRegrant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; party_signer twin fails"
     }
    ],
    "claims": [
@@ -38102,7 +38138,7 @@
      "symbol": "Inv_RevocationIsBoundary",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "closes; no_boundary, one_boundary, party_head, withdrawn_dropped, unresolved_revoke_ignored and unnamed_regrant twins fail"
     },
     {
      "inv_id": "CN.tie",
@@ -38121,6 +38157,15 @@
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
      "verdict": "closes; instant and stranger_ok twins fail"
+    },
+    {
+     "inv_id": "CN.recant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_OwnerCanRecant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; literal_signer twin fails"
     },
     {
      "inv_id": "CN.backdate",
@@ -38177,13 +38222,40 @@
      "verdict": "closes; forged_expiry twin fails"
     },
     {
-     "inv_id": "CN.tieid",
+     "inv_id": "CN.replaced",
      "model": "consent",
      "source": "formal/consent/Consent.tla",
-     "symbol": "Inv_TieOnSmallestId",
+     "symbol": "Inv_ReplacedGrantSilent",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; tie_largest twin fails"
+     "verdict": "closes; replaced_counts twin fails"
+    },
+    {
+     "inv_id": "CN.kernelcases",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_KernelCases",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; twelve plants of the fold must fail against it"
+    },
+    {
+     "inv_id": "CN.evidence",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_EvidenceIsAParty",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; unresolved_grant_counts and owner_any_key twins fail"
+    },
+    {
+     "inv_id": "CN.personregrant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_PersonCanRegrant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; party_signer twin fails"
     }
    ],
    "claims": [
@@ -38484,7 +38556,7 @@
      "symbol": "Inv_RevocationIsBoundary",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "closes; no_boundary, one_boundary, party_head, withdrawn_dropped, unresolved_revoke_ignored and unnamed_regrant twins fail"
     },
     {
      "inv_id": "CN.tie",
@@ -38503,6 +38575,15 @@
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
      "verdict": "closes; instant and stranger_ok twins fail"
+    },
+    {
+     "inv_id": "CN.recant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_OwnerCanRecant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; literal_signer twin fails"
     },
     {
      "inv_id": "CN.backdate",
@@ -38559,13 +38640,40 @@
      "verdict": "closes; forged_expiry twin fails"
     },
     {
-     "inv_id": "CN.tieid",
+     "inv_id": "CN.replaced",
      "model": "consent",
      "source": "formal/consent/Consent.tla",
-     "symbol": "Inv_TieOnSmallestId",
+     "symbol": "Inv_ReplacedGrantSilent",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; tie_largest twin fails"
+     "verdict": "closes; replaced_counts twin fails"
+    },
+    {
+     "inv_id": "CN.kernelcases",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_KernelCases",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; twelve plants of the fold must fail against it"
+    },
+    {
+     "inv_id": "CN.evidence",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_EvidenceIsAParty",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; unresolved_grant_counts and owner_any_key twins fail"
+    },
+    {
+     "inv_id": "CN.personregrant",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_PersonCanRegrant",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; party_signer twin fails"
     }
    ],
    "claims": [
@@ -39763,7 +39871,7 @@
      "symbol": "Inv_RevocationIsBoundary",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "closes; no_boundary, one_boundary, party_head, withdrawn_dropped, unresolved_revoke_ignored and unnamed_regrant twins fail"
     },
     {
      "inv_id": "CN.recant",
@@ -39817,7 +39925,7 @@
      "symbol": "Prop_TransferKeepsFold",
      "kind": "safety-temporal",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes under InForce = counts; fails under InForce = ends; the text has both readings and neither is chosen"
+     "verdict": "closes; must hold under InForce = counts; must fail under InForce = ends; the text has both readings and neither is chosen"
     },
     {
      "inv_id": "CN.replacedends",
@@ -39826,7 +39934,7 @@
      "symbol": "Inv_ReplacedBindingEndsGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes under InForce = ends; fails under InForce = counts; the text has both readings and neither is chosen"
+     "verdict": "closes; must hold under InForce = ends; must fail under InForce = counts; the text has both readings and neither is chosen"
     },
     {
      "inv_id": "CN.heldwait",
@@ -39836,6 +39944,24 @@
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
      "verdict": "closes; no_wait twin fails"
+    },
+    {
+     "inv_id": "CN.evidence",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_EvidenceIsAParty",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; unresolved_grant_counts and owner_any_key twins fail"
+    },
+    {
+     "inv_id": "CN.oldowner",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_WithdrawnOwnerNeverStopsNewOwner",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; former_owner_blocks twin fails"
     }
    ],
    "claims": [
@@ -40129,7 +40255,7 @@
      "symbol": "Inv_RevocationIsBoundary",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes; no_boundary twin fails"
+     "verdict": "closes; no_boundary, one_boundary, party_head, withdrawn_dropped, unresolved_revoke_ignored and unnamed_regrant twins fail"
     },
     {
      "inv_id": "CN.recant",
@@ -40183,7 +40309,7 @@
      "symbol": "Prop_TransferKeepsFold",
      "kind": "safety-temporal",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes under InForce = counts; fails under InForce = ends; the text has both readings and neither is chosen"
+     "verdict": "closes; must hold under InForce = counts; must fail under InForce = ends; the text has both readings and neither is chosen"
     },
     {
      "inv_id": "CN.replacedends",
@@ -40192,7 +40318,7 @@
      "symbol": "Inv_ReplacedBindingEndsGrant",
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
-     "verdict": "closes under InForce = ends; fails under InForce = counts; the text has both readings and neither is chosen"
+     "verdict": "closes; must hold under InForce = ends; must fail under InForce = counts; the text has both readings and neither is chosen"
     },
     {
      "inv_id": "CN.heldwait",
@@ -40202,6 +40328,24 @@
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
      "verdict": "closes; no_wait twin fails"
+    },
+    {
+     "inv_id": "CN.evidence",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_EvidenceIsAParty",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; unresolved_grant_counts and owner_any_key twins fail"
+    },
+    {
+     "inv_id": "CN.oldowner",
+     "model": "consent",
+     "source": "formal/consent/Consent.tla",
+     "symbol": "Inv_WithdrawnOwnerNeverStopsNewOwner",
+     "kind": "safety",
+     "claim_id": "CLM-consent-community-trust",
+     "verdict": "closes; former_owner_blocks twin fails"
     }
    ],
    "claims": [
