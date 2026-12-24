@@ -1,8 +1,8 @@
 {
  "_meta": {
-  "policy_sha256": "7c9c8e8bfbaa87803e7769444dcee72be54e1b1c1a68af469520e38b55514b44",
+  "policy_sha256": "48f8195bfeef3f098cd1733d1165aef55ad36f9f329f6488bf983488539092d6",
   "count": 819,
-  "rule_vector_count": 300,
+  "rule_vector_count": 315,
   "target_voice": "on a row whose target_voice cell is yes, a vector's target_voice says whether the target's own yes is held: one voice toward the floor of two and toward the floor count, never a member and never part of the enact fraction; a vector without the field reads false",
   "rule_kinds": [
    "fraction",
@@ -14261,6 +14261,151 @@
   },
   {
    "family": "self_roster_evict",
+   "cell": "floor",
+   "rule": {
+    "kind": "one_of_n"
+   },
+   "base": 100,
+   "votes": 1
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "enact",
+   "rule": {
+    "kind": "fraction",
+    "num": 1,
+    "den": 1
+   },
+   "base": 2,
+   "votes": 2
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "enact",
+   "rule": {
+    "kind": "fraction",
+    "num": 1,
+    "den": 1
+   },
+   "base": 3,
+   "votes": 3
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "enact",
+   "rule": {
+    "kind": "fraction",
+    "num": 1,
+    "den": 1
+   },
+   "base": 5,
+   "votes": 5
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "enact",
+   "rule": {
+    "kind": "fraction",
+    "num": 1,
+    "den": 1
+   },
+   "base": 9,
+   "votes": 9
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "enact",
+   "rule": {
+    "kind": "fraction",
+    "num": 1,
+    "den": 1
+   },
+   "base": 100,
+   "votes": 100
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "cancel",
+   "rule": {
+    "kind": "one_of_n"
+   },
+   "base": 2,
+   "votes": 1
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "cancel",
+   "rule": {
+    "kind": "one_of_n"
+   },
+   "base": 3,
+   "votes": 1
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "cancel",
+   "rule": {
+    "kind": "one_of_n"
+   },
+   "base": 5,
+   "votes": 1
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "cancel",
+   "rule": {
+    "kind": "one_of_n"
+   },
+   "base": 9,
+   "votes": 1
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "cancel",
+   "rule": {
+    "kind": "one_of_n"
+   },
+   "base": 100,
+   "votes": 1
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "floor",
+   "rule": {
+    "kind": "one_of_n"
+   },
+   "base": 2,
+   "votes": 1
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "floor",
+   "rule": {
+    "kind": "one_of_n"
+   },
+   "base": 3,
+   "votes": 1
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "floor",
+   "rule": {
+    "kind": "one_of_n"
+   },
+   "base": 5,
+   "votes": 1
+  },
+  {
+   "family": "family_lone_admit",
+   "cell": "floor",
+   "rule": {
+    "kind": "one_of_n"
+   },
+   "base": 9,
+   "votes": 1
+  },
+  {
+   "family": "family_lone_admit",
    "cell": "floor",
    "rule": {
     "kind": "one_of_n"

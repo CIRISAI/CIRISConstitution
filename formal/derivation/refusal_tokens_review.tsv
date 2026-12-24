@@ -12,6 +12,7 @@ CLOCK_SKEW_VIOLATION	http_code		wire error code of the HTTP surface
 CONFERRAL_END	not_a_token		registry or manifest member, or a file name
 distinct_requesters_floor	not_a_token		payload or envelope member
 ENVELOPE_TOO_LARGE	http_code		wire error code of the HTTP surface
+family_lone_admit	not_a_token		a governance policy table row name
 feature_dim	not_a_token		payload or envelope member
 full_traces	not_a_token		enum of another surface (the trace level)
 IDEMPOTENT_CONFLICT	http_code		wire error code of the HTTP surface

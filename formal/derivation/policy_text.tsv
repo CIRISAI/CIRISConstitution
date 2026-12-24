@@ -86,3 +86,9 @@ community_invite	counted_at	named	CC 2.7.4	A count is over the members at the he
 moderation_action	voices	ballot	CC 4.5.13	is a row of the family `ballot:moderation_action`
 accord_halt	counted_at	named	CC 4.2.1.3	and the bundle it is counted over as `head`
 accord_majority	counted_at	named	CC 4.2.1.3	and the bundle it is counted over as `head`
+family_lone_admit	count_set	member	CC 3.3.4	A member proposes the person, and the person accepts by their own row.
+family_lone_admit	voice	person	CC 3.3.4	One objection by any other member, from any live device of theirs and before the landing, stops it.
+family_lone_admit	counted_at	named	CC 2.7.4	A count is over the members at the head its row names
+family_lone_admit	voices	objection	CC 4.5.13	Votes travel on `objection:{state}`
+family_lone_admit	changes_set	adds	CC 3.3.4	after the family's window a landing seats the person
+family_lone_admit	target_voice	yes	CC 3.3.4	A member proposes the person, and the person accepts by their own row.

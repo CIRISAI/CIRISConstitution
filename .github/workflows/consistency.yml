@@ -109,6 +109,8 @@ jobs:
         run: python3 -I formal/ts_handover/ts_handover.py
       - name: A public room under attack, vouching, floods and what a canonical holds (formal/public_room)
         run: python3 formal/public_room/vouch_model.py --check && python3 -I formal/public_room/flood_model.py --check && python3 -I formal/public_room/canonical_flood.py --check
+      - name: A household whose member lost every key, and the floor of two voices on a removal (formal/family_recovery)
+        run: python3 -I formal/family_recovery/family_recovery.py --check
       - name: Every lifecycle in the state table is carried by a model
         run: python3 tools/check_lifecycle_coverage.py
       - name: Every registry family fits its kind profile and the carries firewall; the Lean data is current
