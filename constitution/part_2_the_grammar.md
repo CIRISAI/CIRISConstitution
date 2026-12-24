@@ -1246,10 +1246,14 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `n_eff_floor` | `"n_eff_floor"` | payload | `int / body-decimal` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured effective-sample-size floor, read on n_eff_pr. |
 | `distinct_requesters_floor` | `"distinct_requesters_floor"` | payload | `uint` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured people floor. |
 | `consent_basis` | `"consent_basis"` | payload | `[* consent-basis]` | on an indeterminate result | [2.1](#2.1) [3.4.5](part_3_the_namespace.md#3.4.5) | The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. |
+| `models` | `"models"` | payload | `[+ tstr]` | where the row states it | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.1.2](#2.6.1.2) | A set of the model names the counted traces state. |
+| `model_locations` | `"model_locations"` | payload | `[+ ("this_device" / "own_network" / "hosted")]` | where the row states it | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.1.2](#2.6.1.2) | A set of the places the counted traces state for the model. It states which address the agent called; a relay at that address is not seen. |
+| `owner_binding` | `"owner_binding"` | payload | `row-ref` | where the row states it | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The owner-binding every counted trace names, which refs names under the also role cites. |
+| `m1_answers` | `"m1_answers"` | payload | `uint` | where the row states it | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The number of counted traces that carry the agent's own confidence that its task served the person who asked. |
 | `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
-| — | `"refs"` | payload | `refs` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.6.1.3](#2.6.1.3) | The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5). |
+| — | `"refs"` | payload | `refs` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.6.1.3](#2.6.1.3) | The subject's grants whose scope covers analyze:capacity, and the owner-binding where the row names one, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5). |
 | `expires_at` | `"expires_at"` | payload | `ms-time` | where the row states its end | [2.6.2](#2.6.2) | POSIX milliseconds. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 | — | `"principal"` | payload | `tstr` | always | [2.1](#2.1) | The party whose grant reached the subject. |
@@ -1281,10 +1285,14 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `n_eff_floor` | `"n_eff_floor"` | payload | `int / body-decimal` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured effective-sample-size floor, read on n_eff_pr. |
 | `distinct_requesters_floor` | `"distinct_requesters_floor"` | payload | `uint` | where set under the row's projection | [2.1](#2.1) [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The configured people floor. |
 | `consent_basis` | `"consent_basis"` | payload | `[* consent-basis]` | where the row states it | [2.1](#2.1) [3.4.5](part_3_the_namespace.md#3.4.5) | The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. |
+| `models` | `"models"` | payload | `[+ tstr]` | where the row states it | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.1.2](#2.6.1.2) | A set of the model names the counted traces state. |
+| `model_locations` | `"model_locations"` | payload | `[+ ("this_device" / "own_network" / "hosted")]` | where the row states it | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) [2.6.1.2](#2.6.1.2) | A set of the places the counted traces state for the model. It states which address the agent called; a relay at that address is not seen. |
+| `owner_binding` | `"owner_binding"` | payload | `row-ref` | where the row states it | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The owner-binding every counted trace names, which refs names under the also role cites. |
+| `m1_answers` | `"m1_answers"` | payload | `uint` | where the row states it | [3.1.8.1](part_3_the_namespace.md#3.1.8.1) | The number of counted traces that carry the agent's own confidence that its task served the person who asked. |
 | `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [2.6.1.4](#2.6.1.4) | Where the row is placed. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
-| — | `"refs"` | payload | `refs` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.6.1.3](#2.6.1.3) | The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5). |
+| — | `"refs"` | payload | `refs` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.6.1.3](#2.6.1.3) | The subject's grants whose scope covers analyze:capacity, and the owner-binding where the row names one, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5). |
 | `expires_at` | `"expires_at"` | payload | `ms-time` | where the row states its end | [2.6.2](#2.6.2) | POSIX milliseconds. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
@@ -1293,7 +1301,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | Logical name | CBOR member | Placement | Type | Required when | CC | Note |
 |---|---|---|---|---|---|---|
 | `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [3.1.4](part_3_the_namespace.md#3.1.4) [3.4.5](part_3_the_namespace.md#3.4.5) | The consumer that measured, never the relay (CC 3.4.5). The CWT sub is the relay. |
-| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | capacity:relay_delivery with its version; the row's type is scores. projection, window_from, window_to, rows_excluded, distinct_requesters and distinct_requesters_floor are refused on it. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | capacity:relay_delivery with its version; the row's type is scores. projection, window_from, window_to, rows_excluded, distinct_requesters, distinct_requesters_floor, models, model_locations, owner_binding and m1_answers are refused on it. |
 | `subject_key_ids` | `"subject_key_ids"` | payload | `[identity-ref]` | always | [3.4.5](part_3_the_namespace.md#3.4.5) [2.1](#2.1) | The relay: exactly one. |
 | `score` | `"score"` | payload | `fixed6-score` | always | [3.1.4](part_3_the_namespace.md#3.1.4) [2.6.1.5](#2.6.1.5) | fixed6 in [-10^6, 10^6]: the fulfilment ratio, never a verdict. The row has no indeterminate form. |
 | `confidence` | `"confidence"` | payload | `fixed6-unit` | always | [3.1.4](part_3_the_namespace.md#3.1.4) [2.6.1.5](#2.6.1.5) | fixed6 in [0, 10^6]. |

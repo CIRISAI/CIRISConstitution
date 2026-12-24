@@ -644,7 +644,7 @@ holon-claim-body = {
   * tstr => ceg-value,
 }
 
-; window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.
+; window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.
 window-step = {
   "author": identity-ref,                   ; The key that holds the opener, or that lands the window: a key seated in the counted set at the head the opener names.
   "dimension": tstr,                        ; window:held:v1, window:landed:v1 or window:refused:v1; the states are closed at these three. The row's type is scores.
@@ -722,7 +722,7 @@ config-row = {
   * tstr => ceg-value,
 }
 
-; capacity:{factor} (CC 3.1.8.1, CC 3.4.5): authored by the scorer, never the subject; type scores; sub is the subject, the one entry of subject_key_ids. score and confidence both or neither; neither is an indeterminate result, which carries consent_basis and the ten measures of the window. refs cites each grant consent_basis names, and no other row; window_from is before window_to.
+; capacity:{factor} (CC 3.1.8.1, CC 3.4.5): authored by the scorer, never the subject; type scores; sub is the subject, the one entry of subject_key_ids. score and confidence both or neither; neither is an indeterminate result, which carries consent_basis and the ten measures of the window. refs cites each grant consent_basis names, the owner-binding where the row names one, and no other row; window_from is before window_to. models and model_locations are sets.
 capacity-factor = {
   "author": identity-ref,                   ; The scorer, never the subject (CC 3.4.5). The CWT sub is the subject.
   "dimension": tstr,                        ; capacity:{factor} with its version, {factor} one of the five factors; the row's type is scores.
@@ -745,10 +745,14 @@ capacity-factor = {
   ? "n_eff_floor": int / body-decimal,      ; The configured effective-sample-size floor, read on n_eff_pr. (where set under the row's projection)
   ? "distinct_requesters_floor": uint,      ; The configured people floor. (where set under the row's projection)
   ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. (on an indeterminate result)
+  ? "models": [+ tstr],                     ; A set of the model names the counted traces state. (where the row states it)
+  ? "model_locations": [+ ("this_device" / "own_network" / "hosted")], ; A set of the places the counted traces state for the model. It states which address the agent called; a relay at that address is not seen. (where the row states it)
+  ? "owner_binding": row-ref,               ; The owner-binding every counted trace names, which refs names under the also role cites. (where the row states it)
+  ? "m1_answers": uint,                     ; The number of counted traces that carry the agent's own confidence that its task served the person who asked. (where the row states it)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
+  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, and the owner-binding where the row names one, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
   ? "expires_at": ms-time,                  ; POSIX milliseconds. (where the row states its end)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -785,19 +789,23 @@ capacity-composite = {
   ? "n_eff_floor": int / body-decimal,      ; The configured effective-sample-size floor, read on n_eff_pr. (where set under the row's projection)
   ? "distinct_requesters_floor": uint,      ; The configured people floor. (where set under the row's projection)
   ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. (where the row states it)
+  ? "models": [+ tstr],                     ; A set of the model names the counted traces state. (where the row states it)
+  ? "model_locations": [+ ("this_device" / "own_network" / "hosted")], ; A set of the places the counted traces state for the model. It states which address the agent called; a relay at that address is not seen. (where the row states it)
+  ? "owner_binding": row-ref,               ; The owner-binding every counted trace names, which refs names under the also role cites. (where the row states it)
+  ? "m1_answers": uint,                     ; The number of counted traces that carry the agent's own confidence that its task served the person who asked. (where the row states it)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
+  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, and the owner-binding where the row names one, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
   ? "expires_at": ms-time,                  ; POSIX milliseconds. (where the row states its end)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
 
-; capacity:relay_delivery (CC 3.1.4, CC 3.4.5): authored by the consumer that measured; sub is the relay. Keyed to the relay's own claim by advertiser_key_id, stream_id and epoch; scored only. The trace-window members are refused on it.
+; capacity:relay_delivery (CC 3.1.4, CC 3.4.5): authored by the consumer that measured; sub is the relay. Keyed to the relay's own claim by advertiser_key_id, stream_id and epoch; scored only. The trace-window members and the four members of the service are refused on it.
 capacity-relay-delivery = {
   "author": identity-ref,                   ; The consumer that measured, never the relay (CC 3.4.5). The CWT sub is the relay.
-  "dimension": tstr,                        ; capacity:relay_delivery with its version; the row's type is scores. projection, window_from, window_to, rows_excluded, distinct_requesters and distinct_requesters_floor are refused on it.
+  "dimension": tstr,                        ; capacity:relay_delivery with its version; the row's type is scores. projection, window_from, window_to, rows_excluded, distinct_requesters, distinct_requesters_floor, models, model_locations, owner_binding and m1_answers are refused on it.
   "subject_key_ids": [identity-ref],        ; The relay: exactly one.
   "score": fixed6-score,                    ; fixed6 in [-10^6, 10^6]: the fulfilment ratio, never a verdict. The row has no indeterminate form.
   "confidence": fixed6-unit,                ; fixed6 in [0, 10^6].

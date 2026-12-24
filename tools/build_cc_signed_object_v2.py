@@ -713,6 +713,8 @@ def _ref(n):
 
 CAPACITY_FACTORS = ("core_identity", "integrity", "resilience", "incompleteness_awareness", "sustained_coherence")   # CC 3.1.8.1
 CAPACITY_WINDOW = ("projection", "window_from", "window_to", "rows_excluded", "distinct_requesters", "distinct_requesters_floor")
+CAPACITY_SERVED = ("models", "model_locations", "owner_binding", "m1_answers")   # what the counted traces say of the service (CC 3.1.8.1)
+MODEL_LOCATIONS = ("this_device", "own_network", "hosted")
 CAPACITY_INDETERMINATE = ("consent_basis", "sample_size", "feature_dim", "n_eff_pr", "n_eff_h", "window", "rows_excluded",
                           "distinct_requesters", "window_from", "window_to", "projection")   # the evidence row (CC 3.1.8.1)
 
@@ -728,7 +730,8 @@ def _capacity_window(t):
     """A trace window's measures (CC 3.1.8.1), with two configured gates set."""
     return {"sample_size": 120, "feature_dim": 9, "n_eff_pr": Tag(4, [-1, 485]), "n_eff_h": 51, "window": 131,
             "rows_excluded": 11, "distinct_requesters": 7, "window_from": t - 604800000, "window_to": t,
-            "projection": "trace_features:v2", "sample_size_gate": 100, "n_eff_floor": 30}
+            "projection": "trace_features:v2", "sample_size_gate": 100, "n_eff_floor": 30,
+            "models": ["model-a"], "model_locations": sorted(["hosted", "this_device"], key=cde), "m1_answers": 40}
 
 
 def family_payloads():
@@ -1034,6 +1037,8 @@ def family_payload_samples():
             ("an effective sample size as text", W("capacity-factor", n_eff_h="51")),
             ("a window start as RFC 3339 text", W("capacity-factor", window_from="2026-11-07T00:00:00.000Z")),
             ("a negative people count", W("capacity-factor", distinct_requesters=-1)),
+            ("a model location outside the three", W("capacity-factor", model_locations=["cloud"])),
+            ("an empty set of models", W("capacity-factor", models=[])),
             ("a score above 10^6", W("capacity-factor", score=1000001)),
             ("a grant named by a bare digest", W("capacity-factor", consent_basis=[dict(P["capacity-factor"]["consent_basis"][0], grant=bytes([40]) * 32)])),
             ("a basis entry with no paths", W("capacity-factor", consent_basis=[{"principal": iref(4), "paths": [], "grant": _ref(40)}])),
@@ -1564,15 +1569,23 @@ def family_payload_rule(root, p, family=None):
         if basis is not None:
             if any(e.get("paths") != sorted(set(e.get("paths", [])), key=cde) for e in basis):
                 return PAYLOAD_INVALID                    # paths a set (CC 2.6.1.2)
-            if {cde(e.get("grant")) for e in basis} != {cde(c) for c in cites}:
-                return PAYLOAD_INVALID                    # the grants consent_basis names are the rows refs cites
+            named = {cde(e.get("grant")) for e in basis} | ({cde(p["owner_binding"])} if "owner_binding" in p else set())
+            if named != {cde(c) for c in cites}:
+                return PAYLOAD_INVALID                    # refs cites the grants consent_basis names, the owner-binding, and no other row
+        if "owner_binding" in p and cde(p["owner_binding"]) not in {cde(c) for c in cites}:
+            return PAYLOAD_INVALID                        # the owner-binding is a row refs names (CC 3.1.8.1)
+        for m in ("models", "model_locations"):
+            if m in p and (not p[m] or p[m] != sorted(set(p[m]), key=cde)):
+                return PAYLOAD_INVALID                    # a set of at least one (CC 2.6.1.2)
+        if any(v not in MODEL_LOCATIONS for v in p.get("model_locations", [])):
+            return PAYLOAD_INVALID                        # the three places, closed (CC 3.1.8.1)
         if "window_from" in p and "window_to" in p and p["window_from"] >= p["window_to"]:
             return PAYLOAD_INVALID
         if root == "capacity-factor" and "score" not in p and any(m not in p for m in CAPACITY_INDETERMINATE):
             return PAYLOAD_INVALID                        # the evidence row carries the window's eleven (CC 3.1.8.1)
         if root != "capacity-factor" and "score" not in p:
             return PAYLOAD_INVALID                        # no indeterminate composite, and no indeterminate measurement
-        if root == "capacity-relay-delivery" and any(m in p for m in CAPACITY_WINDOW):
+        if root == "capacity-relay-delivery" and any(m in p for m in CAPACITY_WINDOW + CAPACITY_SERVED):
             return PAYLOAD_INVALID                        # the trace-window members are refused on a relay's measurement
     if root == "membership-resignation":
         if dim != "membership:resignation:v1" or "head" not in p.get("refs", {}):
@@ -2000,6 +2013,9 @@ def family_payload_rule_checks():
         bad.append("an indeterminate factor row carrying the window's eleven breaks its prose rule")
     if family_payload_rule("capacity-factor", _without(P["capacity-factor"][1], "score", "confidence", "sample_size_gate", "n_eff_floor")) is not None:
         bad.append("an indeterminate factor row with no configured gate breaks its prose rule")
+    if family_payload_rule("capacity-factor", dict(P["capacity-factor"][1], owner_binding=_ref(41),
+                                                   refs={"also": {"cites": sorted([_ref(40), _ref(41)], key=cde)}})) is not None:
+        bad.append("a factor row naming its owner-binding under cites breaks its prose rule")
     if family_payload_rule("holon-claim", holon_follows()) is not None:
         bad.append("a holon claim that names the row it follows breaks its prose rule")
     if family_payload_rule("holon-claim", holon_follows(refs={"prev": _ref(25), "further_prev": [_ref(26)]})) is not None:
@@ -2101,6 +2117,8 @@ def family_payload_rule_checks():
         ("capacity-factor", dict(P["capacity-factor"][1], window_from=P["capacity-factor"][1]["window_to"]), None),
         ("capacity-factor", _without(P["capacity-factor"][1], "score", "confidence", "projection"), None),
         ("capacity-composite", _without(P["capacity-composite"][1], "score", "confidence"), None),
+        ("capacity-factor", dict(P["capacity-factor"][1], owner_binding=_ref(41)), None),
+        ("capacity-relay-delivery", dict(P["capacity-relay-delivery"][1], models=["model-a"]), None),
         ("capacity-relay-delivery", dict(P["capacity-relay-delivery"][1], projection="trace_features:v2"), None),
         ("capacity-relay-delivery", dict(P["capacity-relay-delivery"][1], distinct_requesters=3), None),
         ("capacity-relay-delivery", dict(P["capacity-relay-delivery"][1], dimension="capacity:integrity:v1"), None),
@@ -2400,10 +2418,10 @@ FAMILY_RULE_HEAD = {
     "replication-cohort": "An entry of an owner's cohort allow list (CC 3.3.7): a closed map; target is absent on self.",
     "consent-leaf": "consent:{leaf} other than replication (CC 3.3.1): authored by the emitter the leaf's class names; type scores; sub is the subject. scope is on consent:state:granted and on no other leaf.",
     "config-row": "config:{scope} (CC 3.1.9, CC 3.4.5): authored by the node or its live owner; type scores; sub is the node. The configuration value is the body.",
-    "capacity-factor": "capacity:{factor} (CC 3.1.8.1, CC 3.4.5): authored by the scorer, never the subject; type scores; sub is the subject, the one entry of subject_key_ids. score and confidence both or neither; neither is an indeterminate result, which carries consent_basis and the ten measures of the window. refs cites each grant consent_basis names, and no other row; window_from is before window_to.",
+    "capacity-factor": "capacity:{factor} (CC 3.1.8.1, CC 3.4.5): authored by the scorer, never the subject; type scores; sub is the subject, the one entry of subject_key_ids. score and confidence both or neither; neither is an indeterminate result, which carries consent_basis and the ten measures of the window. refs cites each grant consent_basis names, the owner-binding where the row names one, and no other row; window_from is before window_to. models and model_locations are sets.",
     "consent-basis": "An entry of consent_basis (CC 2.1): paths a set of at least one; grant a row refs names under the also role cites.",
     "capacity-composite": "capacity:composite (CC 3.1.8.1, CC 3.4.5): the members of capacity:{factor}, scored only; an indeterminate composite is refused.",
-    "capacity-relay-delivery": "capacity:relay_delivery (CC 3.1.4, CC 3.4.5): authored by the consumer that measured; sub is the relay. Keyed to the relay's own claim by advertiser_key_id, stream_id and epoch; scored only. The trace-window members are refused on it.",
+    "capacity-relay-delivery": "capacity:relay_delivery (CC 3.1.4, CC 3.4.5): authored by the consumer that measured; sub is the relay. Keyed to the relay's own claim by advertiser_key_id, stream_id and epoch; scored only. The trace-window members and the four members of the service are refused on it.",
     "occurrence-revocation": "identity:occurrence_revocation: authored by the revoker, or counted over a user self's roster at the head refs names.",
     "self-roster-refs": "The refs of a self-roster row (CC 3.3.6.4): the head it stands on, required; a closed map.",
     "eviction-refs": "The refs of an eviction (CC 2.6.1.7, CC 3.3.6.4): the head, and the proof of its signers, both required; the evicted key's rows held good, at most 64 (CC 4.4.3.30); a closed map.",
@@ -2448,7 +2466,7 @@ FAMILY_RULE_HEAD = {
     "mls-state": "The MLS group a room's roster version states, and a Commit states (CC 5.1): its generation and suite, a closed map.",
     "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends and each vouch withdrawal it follows under the also role cites.",
     "mls-welcome": "mls:welcome (CC 5.1, CC 5.4.4): authored by the committer, whose row signature is the Welcome's sender authentication; type scores; sub is the one joiner. Placed at self with the joiner named. It names the one Commit it follows under the also role cites, and no head. Its message is the deterministic encoding of [enc, ct], enc exactly 1120 bytes.",
-    "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.",
+    "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.",
     "mesh-config-row": "mesh_config:{key} (CC 4.2.1, CC 3.1.9.2): the emergency form is one holder's relief, authored and bounded by valid_until; the durable form is counted over a strict majority of the holders of the bundle in force, with no author. Type scores, with no score; it names the bundle in force under refs.head.",
     "objection-vote": "objection:{state}, the states assent and raised (CC 3.1.9.2, CC 3.3.6.4): authored by the voter; it names in refs.answers the one proposal it answers or act it objects to.",
     "identity-occurrence": "identity:occurrence (CC 3.3.6): authored by a live roster key of the identity; the occurrence key's own statement is the second voice. Its binding members (the X-Wing keys, the opt-out) are those of transport-destination-binding.",
