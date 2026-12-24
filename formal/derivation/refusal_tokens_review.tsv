@@ -13,6 +13,7 @@ CONFERRAL_END	not_a_token		registry or manifest member, or a file name
 distinct_requesters_floor	not_a_token		payload or envelope member
 ENVELOPE_TOO_LARGE	http_code		wire error code of the HTTP surface
 feature_dim	not_a_token		payload or envelope member
+full_traces	not_a_token		enum of another surface (the trace level)
 IDEMPOTENT_CONFLICT	http_code		wire error code of the HTTP surface
 INCIDENT_CONSTITUTIONAL	not_a_token		enum of another surface (shutdown severity, trace result, capability gate, guardrail)
 INTERNAL_ERROR	http_code		wire error code of the HTTP surface
@@ -769,6 +770,7 @@ valid_until_not_after_asserted_at	refusal		the text says Invalid
 verify_bundle_quorum	not_a_token		function, predicate or rule name
 version_prev_mismatch	detail		detail of genesis_bundle_malformed
 version_segment	not_a_token		registry or manifest member, or a file name
+view_consent	not_a_token		a family's label
 violation_attempt	not_a_token		bare spelling of a hard_case kind that has its own row
 vod_of	not_a_token		enumeration value, not a fault
 vote_variance	hard_case		hard-case kind, spelt bare in the list of canonical kinds
