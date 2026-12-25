@@ -60,7 +60,7 @@ Worked examples by `decide`: a three-way tie for weakest that the declared count
 | E9 | a ballot naming another election is not counted | any id counted |
 | E10 | candidates whom no counting ballot places first are eliminated together before the weakest is sought, so five persons of whom nobody ranks two still elect | a tie among the unranked stopping the count |
 
-A person with no key that stands, by rows the acceptance names, is read as a person whose resignation is in the set: out of the electorate and no candidate. A member who may not hold the duty is read as a decline in the set: struck as a candidate, their ballot counting. The early close, the landing an acceptance names and the reading of a later row in its own causal past are decided in the kernel's model of the election, not here.
+A person with no key that stands, by rows the acceptance names, is read as a person whose resignation is in the set: out of the electorate and no candidate. The count reads no age row: a member barred at their own node signs no acceptance and is passed over by their decline or their grace, as any candidate is. The early close, the landing an acceptance names and the reading of a later row in its own causal past are decided in the kernel's model of the election, not here.
 
 980,937 rooms; every expected answer holds; 12 of 12 planted errors caught.
 

@@ -21,11 +21,11 @@ Expected answers, written before the search:
   E10 candidates whom no counting ballot places first are eliminated together before
       the weakest is sought: five persons, two of them ranked by nobody, still elect
 
-Two persons the text names are read here through fields the worlds already have. A person
+A person the text names is read here through a field the worlds already have. A person
 with no key that stands, by rows the acceptance names, is out of the electorate and no
-candidate, exactly as a person whose resignation is in the set (`left`). A member who may
-not hold the duty is struck as a candidate and their ballot counts, exactly as a decline
-in the set (`declined` = 'before').
+candidate, exactly as a person whose resignation is in the set (`left`). The count reads
+no age row: a member barred at their own node signs no acceptance, and is passed over by
+their decline (`declined`) or their grace, as any candidate is.
 """
 import itertools, sys, hashlib
 
