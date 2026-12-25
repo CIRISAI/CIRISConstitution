@@ -111,6 +111,7 @@ ASEAN Guide on AI Governance and Ethics. The mapping lives outside this reposito
 |---|---|---|
 | `compliance_dimensions.tsv` | 27 | a dimension id, its stem and tier, which works attest it, the registry families that carry the stem, the Part 3 sections that define them |
 | `compliance_wire_forms.tsv` | 1,059 | one wire form a work's mapping cites, the number of mapped lines citing it, the registry family it resolves to, the answer: `resolves`, `open` (open vocabulary no row claims) or the refusal token, and a note where a mapped form was corrected |
+| `lock_reach.tsv` | 202 | one registered family and what a community with no duty holder does to its rows ([CC 4.5.13](../../constitution/part_4_composition_governance.md#4.5.13)): `free`, `exempt`, `door`, `stopped`, or `by_act` with a value for each act; vendored from the kernel's lock table and gated by `tools/check_lock_reach.py`, which fails when a registered family has no row |
 
 `python3 tools/check_compliance_wire_forms.py` re-resolves every form against the generated
 registry and fails when a dimension loses its family or anchor, a cited section is no longer a

@@ -113,6 +113,8 @@ jobs:
         run: python3 -I formal/family_recovery/family_recovery.py --check
       - name: Which rows an election's count reads, and a room of one (formal/moderator_election)
         run: python3 -I formal/moderator_election/election_rows.py --check
+      - name: Every registered family has one answer to the lock (CC 4.5.13)
+        run: python3 -I tools/check_lock_reach.py
       - name: Every lifecycle in the state table is carried by a model
         run: python3 tools/check_lifecycle_coverage.py
       - name: Every registry family fits its kind profile and the carries firewall; the Lean data is current

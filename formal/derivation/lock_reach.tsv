@@ -1,0 +1,209 @@
+# Vendored from CIRISKernel data/lock_table.tsv at 174379e3 (branch kernel-next-wip); the gate is tools/check_lock_reach.py.
+# What a community with no duty holder does to a row of each registered family (CC 4.5.13, the lock). One row a family, every family.
+# free: never at a community's scope, or no act in the room. exempt: named by the lock as going on. door: a post, refused at a holder's door when new and read as before when held.
+# stopped: with the lock in its causal past it concludes nothing, `community_locked`. by_act: the family holds acts of different kinds, `basis` gives each as label=value.
+# The principles are CC 4.5.13's: P1 one's own answer about oneself, P2 a signal of harm, P3 a standing from outside the room, P4 everything else.
+# ask: a question to the text; empty where it answers.
+family	lock	basis	ask
+accord:*	free	P3 (no room's state reaches a row whose standing comes from outside the room): the accord and its revocations	
+accord:human_dignity	free	P3 (no room's state reaches a row whose standing comes from outside the room): the accord and its revocations	
+accord:invoke:constitutional:{halt_id}	free	P3 (no room's state reaches a row whose standing comes from outside the room): the accord and its revocations	
+accord:invoke:drill:{drill_id}	free	P3 (no room's state reaches a row whose standing comes from outside the room): the accord and its revocations	
+accord:invoke:notify:{notify_id}	free	P3 (no room's state reaches a row whose standing comes from outside the room): the accord and its revocations	
+accord:lifecycle	free	P3 (no room's state reaches a row whose standing comes from outside the room): the accord and its revocations	
+accord:lifecycle:{kind}	free	P3 (no room's state reaches a row whose standing comes from outside the room): the accord and its revocations	
+act:ack	free	P3 (no room's state reaches a row whose standing comes from outside the room): a holder's or reader's receipt, or custody	
+activity_tier:{period}	door	P4 (content): said in the room; confers nothing and counts nothing	
+admission:unit	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+age_assurance:{level}:{band}:{version}	door	P4 (content): said in the room; confers nothing and counts nothing	
+age_self_declared:band:{band}:{version}	free	never placed at a community's scope: self_collective	
+agent_files:{kind}:{platform_or_target}	door	P4 (content): said in the room; confers nothing and counts nothing	
+approach:{goal_id}	door	P4 (content): said in the room; confers nothing and counts nothing	
+archive_release:{basis}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a legal order, or the end of an archive, binds the holder	
+attestation:agent_integrity	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+attestation:hardware_rooted	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+attestation:license_validity	door	P4 (content): said in the room; confers nothing and counts nothing	
+attestation:registry_consensus	free	never placed at a community's scope: commons	
+attestation:self_verify	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+audio:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+audit_chain:hash_continuity	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+autonomy:{aspect}	door	P4 (content): said in the room; confers nothing and counts nothing	
+ballot:moderation_action	exempt	P2 (a signal of harm is never stopped): a member's vote on a report	
+ballot:moderator	exempt	CC 4.5.13, the election: its own row	
+ballot:moderator_acceptance	exempt	CC 4.5.13, the election: its own row	
+ballot:moderator_decline	exempt	CC 4.5.13, the election: its own row	
+ballot:tally:{poll_id}	door	the result of a secret poll; no poll opens in a locked room, and a tally carries no standing (CC 3.1.3)	
+benchmark:he300:{category}:{version}	door	P4 (content): said in the room; confers nothing and counts nothing	
+beneficence:{aspect}	door	P4 (content): said in the room; confers nothing and counts nothing	
+blog:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+bond_posted:{currency}	door	P4 (content): said in the room; confers nothing and counts nothing	
+build:registered:{target}	door	P4 (content): said in the room; confers nothing and counts nothing	
+capacity:composite	door	P4 (content): said in the room; confers nothing and counts nothing	
+capacity:relay_delivery	door	P4 (content): said in the room; confers nothing and counts nothing	
+capacity:{factor}	door	P4 (content): said in the room; confers nothing and counts nothing	
+capacity_assurance:reversible_excluded:{domain}:{version}	door	P4 (content): said in the room; confers nothing and counts nothing	
+capacity_assurance:reversible_pending:{domain}:{version}	door	P4 (content): said in the room; confers nothing and counts nothing	
+capacity_assurance:{level}:{domain}:{band}:{version}	door	P4 (content): said in the room; confers nothing and counts nothing	
+census:composite:{class}	free	never placed at a community's scope: commons	
+census:expected_active	free	P3 (no room's state reaches a row whose standing comes from outside the room): the census cell, sent every period (CC 6.1.9)	
+census:member:partial	free	P3 (no room's state reaches a row whose standing comes from outside the room): the census cell, sent every period (CC 6.1.9)	
+census:member:share	free	never placed at a community's scope: addressed	
+census:partial:{class}	free	never placed at a community's scope: commons	
+census:share:{class}	free	never placed at a community's scope: addressed	
+cert_validity:{authority}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+chat:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+coherence_standing:{cohort}	door	P4 (content): said in the room; confers nothing and counts nothing	
+collection:{kind}	door	P4 (content): said in the room; confers nothing and counts nothing	
+commitment_fulfillment:{prior_contribution_id}	door	P4 (content): said in the room; confers nothing and counts nothing	
+community:listing	free	never placed at a community's scope: commons. A new listing needs a signer who holds the duty, so none can be signed while the room is locked	
+config:{scope}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+conscience:coherence	door	P4 (content): said in the room; confers nothing and counts nothing	
+conscience:entropy	door	P4 (content): said in the room; confers nothing and counts nothing	
+conscience:epistemic_humility	door	P4 (content): said in the room; confers nothing and counts nothing	
+conscience:optimization_veto	door	P4 (content): said in the room; confers nothing and counts nothing	
+consent:community_trust	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+consent:decay:{stage}	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+consent:deletion_complete	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+consent:deletion_sla:{days}	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+consent:partnership_accept	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+consent:partnership_grant	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+consent:replication:{version}	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+consent:scope:{kind}	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+consent:state:{stance}	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+consent:stream:{kind}	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+consent:{kind}	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+content_class:{class}	by_act	reported=exempt; any other label=door	
+content_rating:{scheme}:{rating}	door	P4 (content): said in the room; confers nothing and counts nothing	
+contribution:{subject_kind}	free	never placed at a community's scope: commons	
+corpus_health:n_eff_measurable	door	P4 (content): said in the room; confers nothing and counts nothing	
+credits:{domain}:{language}:{subject}	door	P4 (content): said in the room; confers nothing and counts nothing	
+custody:{kind}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a holder's or reader's receipt, or custody	
+cw_class:{class}	door	P4 (content): said in the room; confers nothing and counts nothing	
+deferral:request	door	P4 (content): said in the room; confers nothing and counts nothing	
+deferral:response:{outcome}	door	P4 (content): said in the room; confers nothing and counts nothing	
+delivery:{class}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a holder's or reader's receipt, or custody	
+delivery_ack:{stream_id}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a holder's or reader's receipt, or custody	
+detection:correlated_action:{axis}	free	P2 (a signal of harm is never stopped): a detection or a flag	
+detection:distributive:access:{resource_type}	free	P2 (a signal of harm is never stopped): a detection or a flag	
+detection:hash_chain_integrity	free	P2 (a signal of harm is never stopped): a detection or a flag	
+detection:intra_agent_consistency	free	P2 (a signal of harm is never stopped): a detection or a flag	
+detection:{detector}	free	P2 (a signal of harm is never stopped): a detection or a flag	
+device:label	free	never placed at a community's scope: self_collective	
+dma:csdma:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+dma:dsdma:{domain}:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+dma:idma:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+dma:pdma:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+duty:{kind}	stopped	P4 (a change of who is seated, of the record or of a duty): a count that ends or places a duty seat; with no holder left there is none to end	
+duty_seat:end	stopped	P4 (a change of who is seated, of the record or of a duty): a count that ends or places a duty seat; with no holder left there is none to end	
+encyclopedia:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+event:attendance	door	P4 (content): said in the room; confers nothing and counts nothing	
+event:lifecycle:{state}	door	P4 (content): said in the room; confers nothing and counts nothing	
+event:rsvp_count	door	P4 (content): said in the room; confers nothing and counts nothing	
+evidence:{suite}:{kind}:{cell}:{prefix}	free	never placed at a community's scope: commons	
+expertise:{domain}:{language}	door	P4 (content): said in the room; confers nothing and counts nothing	
+federation_directory:replication_lag	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+fidelity:explainability_sla:{tier}	door	P4 (content): said in the room; confers nothing and counts nothing	
+fidelity:{aspect}	door	P4 (content): said in the room; confers nothing and counts nothing	
+file:{version}	door	P4 (content): said in the room; confers nothing and counts nothing	
+film:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+goal:{scale}	door	P4 (content): said in the room; confers nothing and counts nothing	
+group:roster	stopped	P4 (a change of who is seated, of the record or of a duty): the roster or the record	
+hard_case:{kind}	free	P2 (a signal of harm is never stopped): `hard_case:community_unmoderated` is how the lock itself is reported (CC 8.3.2)	
+hardware_custody:{platform}	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+health:liveness:{version}	door	P4 (content): said in the room; confers nothing and counts nothing	
+holon:claim	door	P4 (content): said in the room; confers nothing and counts nothing	
+holon:stake	door	P4 (content): said in the room; confers nothing and counts nothing	
+identity:canonical_binding:{canonical_hash}	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+identity:occurrence	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+identity:occurrence_revocation	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+identity_amendment	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+identity_continuity:relational_anchor	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+image:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+integrity:{aspect}	door	P4 (content): said in the room; confers nothing and counts nothing	
+judge_model:verdict:{model_id}	door	P4 (content): said in the room; confers nothing and counts nothing	
+justice:{aspect}	door	P4 (content): said in the room; confers nothing and counts nothing	
+key:record	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+key:revocation	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+key_boundary:{scope}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+key_grant:{axis}	by_act	to a seated member, of any epoch=exempt; to anyone else=stopped	
+lawful_order:release	free	P3 (no room's state reaches a row whose standing comes from outside the room): a legal order, or the end of an archive, binds the holder	
+ledger:checkpoint:{unit}:{version}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+ledger:head:{unit}:{version}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+ledger:promotion:{version}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+licensure:{authority_id}	door	an ordinary row for this lock; `licensure_authority_locked` is the authority's own lock, another rule (CC 2.4.1.3)	
+locality:decision:{scale}	door	P4 (content): said in the room; confers nothing and counts nothing	
+location_proof:{version}	door	P4 (content): said in the room; confers nothing and counts nothing	
+manifold_conformity:{cohort}	door	P4 (content): said in the room; confers nothing and counts nothing	
+membership:{stage}	by_act	resignation=exempt; withdrawal of one's own row=exempt; decline=exempt; proposal=stopped; acceptance of an admission=stopped; widening=stopped; removal=stopped	
+mesh_config:{key}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+method:{approach_id}:{substrate_rung}	door	P4 (content): said in the room; confers nothing and counts nothing	
+mls:commit	by_act	adds a seated member's further device=exempt; takes out the leaf of a person the roster no longer seats=exempt; any other=stopped	
+mls:key_package	exempt	P1 (a person's own answer about themselves is never stopped): a row by which a seated member's further device is added	
+mls:leaf_vouch	exempt	P1 (a person's own answer about themselves is never stopped): a row by which a seated member's further device is added	
+mls:welcome	by_act	of a seated member's further device=exempt; any other=stopped	
+model_3d:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+moderation:{allegation_type}	stopped	P4 (a change of who is seated, of the record or of a duty): an act under a duty, and nobody holds one in a locked room; the release of a quarantine by a former holder included, so the item stays held and the members' vote on it still works	
+moderation_track_record:{community_key_id}	door	P4 (content): said in the room; confers nothing and counts nothing	
+multilateral_participation:{forum}:{kind}	door	P4 (content): said in the room; confers nothing and counts nothing	
+need:{domain}:{kind}	free	never placed at a community's scope: commons	
+news:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+non_maleficence:{aspect}	door	P4 (content): said in the room; confers nothing and counts nothing	
+objection:{state}	exempt	P2 (a signal of harm is never stopped): an objection	
+observation:access_assumption	door	P4 (content): said in the room; confers nothing and counts nothing	
+observation:reachability	door	P4 (content): said in the room; confers nothing and counts nothing	
+observation:result:{kind}	door	P4 (content): said in the room; confers nothing and counts nothing	
+ownership:{relation}:{target_kind}:{version}	by_act	a member's own node or key, in a private room too=exempt; the community itself=stopped	
+partner_role:{role}	door	P4 (content): said in the room; confers nothing and counts nothing	
+peer_reachability:{network}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+preserve_request	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+preserve_response	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+progress_measure:{method_id}	door	P4 (content): said in the room; confers nothing and counts nothing	
+prohibited:{category}	door	P4 (content): said in the room; confers nothing and counts nothing	
+provenance:build_manifest:{target}	free	never placed at a community's scope: commons	
+provenance:build_manifest:{target}:locale:{lang_code}	door	P4 (content): said in the room; confers nothing and counts nothing	
+provenance:file_manifest:{target}	free	never placed at a community's scope: commons	
+provenance:skill_import:{source}	door	P4 (content): said in the room; confers nothing and counts nothing	
+provenance:slsa:{level}	door	P4 (content): said in the room; confers nothing and counts nothing	
+quarantine:{state}	stopped	P4 (a change of who is seated, of the record or of a duty): an act under a duty, and nobody holds one in a locked room; the release of a quarantine by a former holder included, so the item stays held and the members' vote on it still works	
+ratchet:flag:coordinated_voting_cluster	free	P2 (a signal of harm is never stopped): a detection or a flag	
+ratchet:flag:counter_rii:{layer}	free	P2 (a signal of harm is never stopped): a detection or a flag	
+ratchet:flag:density_anomaly	free	P2 (a signal of harm is never stopped): a detection or a flag	
+ratchet:flag:expertise_attestation_anomaly	free	P2 (a signal of harm is never stopped): a detection or a flag	
+ratchet:flag:harassment_pattern	free	P2 (a signal of harm is never stopped): a detection or a flag	
+ratchet:flag:out_of_distribution_voting	free	P2 (a signal of harm is never stopped): a detection or a flag	
+reconsideration:{grounds}	exempt	P1 (a person's own answer about themselves is never stopped): an appeal is filed, and answered once a holder is seated	
+regard:{subject_kind}	free	P1 (a person's own answer about themselves is never stopped): a person's own block, mute or trust	
+regime:{artifact}:{version}	door	P4 (content): said in the room; confers nothing and counts nothing	
+rendezvous:route	free	never placed at a community's scope: commons	
+retirement:{state}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a legal order, or the end of an archive, binds the holder	
+revocation:{entity_type}:{reason}	free	P3 (no room's state reaches a row whose standing comes from outside the room): the accord and its revocations	
+rollback_detected:{revision_field}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+seed_holder_voting_alignment:{cell}	door	P4 (content): said in the room; confers nothing and counts nothing	
+self:delegates_to	by_act	a duty over the community=stopped; a person's own delegation=exempt	
+self:delegates_to:agent_occurrence	free	P1 (a person's own answer about themselves is never stopped): a person's own keys, devices and identity	
+session:{kind}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+settlement:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+slashing:{outcome}	stopped	P4 (a change of who is seated, of the record or of a duty): an act under a duty, and nobody holds one in a locked room; the release of a quarantine by a former holder included, so the item stays held and the members' vote on it still works	
+stream:head	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+study:comparison	door	P4 (content): said in the room; confers nothing and counts nothing	
+study:link	door	P4 (content): said in the room; confers nothing and counts nothing	
+study:statement	door	P4 (content): said in the room; confers nothing and counts nothing	
+study:use	door	P4 (content): said in the room; confers nothing and counts nothing	
+system:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+takedown_notice:{basis}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a takedown	
+testimonial_witness:{kind}	free	never placed at a community's scope: self_collective	
+topical_relation:{kind}	door	P4 (content): said in the room; confers nothing and counts nothing	
+trace:{form}:{version}	door	P4 (content): said in the room; confers nothing and counts nothing	
+trace_summary:{kind}	door	P4 (content): said in the room; confers nothing and counts nothing	
+transport:canonical_rebind	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+transport:{kind}	free	P3 (no room's state reaches a row whose standing comes from outside the room): a trust root's, a node's or a service's own state	
+trust:{job}:{version}	free	P1 (a person's own answer about themselves is never stopped): a person's own block, mute or trust	
+truth_grounding:{subject}	door	P4 (content): said in the room; confers nothing and counts nothing	
+video:*	door	P4 (content): said in the room; confers nothing and counts nothing	
+view_consent:{class}	free	P1 (a person's own answer about themselves is never stopped): a person's own choice about their own data and consent	
+vote:{contribution_id}	door	P4 (content): said in the room; confers nothing and counts nothing	
+wa_adjudication:{state}	free	P3 (no room's state reaches a row whose standing comes from outside the room): an adjudication: its standing is the adjudicator's seat, never the room's duty	
+watchlist:{id}	stopped	P4 (a change of who is seated, of the record or of a duty): an act under a duty, and nobody holds one in a locked room; the release of a quarantine by a former holder included, so the item stays held and the members' vote on it still works	
+weighted_aggregate:{contribution_id}	door	P4 (content): said in the room; confers nothing and counts nothing	
+window:{state}	by_act	the ballot window and a candidate's grace=exempt; the members' fallback on a report=exempt; any other window of the room=stopped	
+witness_diversity:{contribution_id}	door	P4 (content): said in the room; confers nothing and counts nothing	

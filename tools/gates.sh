@@ -105,6 +105,7 @@ run python3 -I formal/public_room/flood_model.py --check
 run python3 -I formal/public_room/canonical_flood.py --check
 run python3 -I formal/family_recovery/family_recovery.py --check
 run python3 -I formal/moderator_election/election_rows.py --check
+run python3 -I tools/check_lock_reach.py
 run python3 tools/ui_closure.py --check
 run python3 tools/check_termination.py
 run python3 tools/kernel_closure.py --check
