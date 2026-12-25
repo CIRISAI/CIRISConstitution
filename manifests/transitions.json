@@ -1,7 +1,7 @@
 {
  "_meta": {
   "source": "manifests/family_model.json",
-  "source_sha256": "a60361758835a3a608893dfe9195f89d0ca151725059a83b9647eff3fd5d8086",
+  "source_sha256": "cd3f86165c15bc96f5d1e8c74b66384426ab0897a9f9e921620a76e9e5efb052",
   "cc_section": "4.5.13",
   "model": "formal/event_lifecycle",
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",
@@ -88,10 +88,10 @@
   "widens_when": "one rule reads every widens and confirm cell: the boolean never under-states, and `when` narrows it. widens.when is always, by_scope (widening is read from where a row is entered: a row placed at `self`, or at the scope of the surface it is entered on, does not widen, and a row placed at any other scope does; a person's own space is the surface at `self`, CC 4.5.13) or by_scope_change (a replacing row widens when its scope is wider than the row it replaces, CC 4.4.3.14). confirm.when is always (the row widens at every scope, or this table offers no way back) or if_widens (a way back is offered, and the item is confirmed only when widens.when holds for the row as signed, so a consumer reads it from the scope the row is placed at and the scope of the surface it is entered on). A way back means this table offers a withdraw or recant of the row; a copy a peer took is not recalled",
   "confirm": "a confirm cell is true when the transition widens or has no way back: the item is confirmed before it is signed; false is one step",
   "conditions": "a roles cell with `conditions` carries the signer rule's conditions; not_subject closes the transition to a signer who is the row's subject",
-  "families": 201,
-  "transitions": 495,
+  "families": 202,
+  "transitions": 496,
   "gap_cells": 1,
-  "confirmed": 266,
+  "confirmed": 267,
   "undo_gap_cells": 2,
   "note": "draft 0: states are the five retraction states of CC 2.4.1.1; a family with its own lifecycle (membership stages, the moderator election, the halt) refines these in its chapter model; gap cells mean the queue generator treats the transition as closed until the manifest says otherwise"
  },
@@ -2651,6 +2651,56 @@
        }
       ],
       "source": "cc-table"
+     },
+     "change": {
+      "value": [],
+      "source": "generic"
+     }
+    }
+   ]
+  },
+  {
+   "family": "ballot:moderator_decline",
+   "kind": "Structure",
+   "transitions": [
+    {
+     "verb": "attest",
+     "from": "none",
+     "to": "admitted",
+     "roles": {
+      "value": [
+       "member"
+      ],
+      "source": "derived"
+     },
+     "policy": {
+      "value": {
+       "policy": "selfAct",
+       "rows": []
+      },
+      "source": "cc-table",
+      "cc_ref": [
+       "CC 4.5.13"
+      ],
+      "count": "none"
+     },
+     "widens": {
+      "source": "cc-table",
+      "cc_ref": "CC 3.1.3",
+      "value": false
+     },
+     "undo": {
+      "value": false,
+      "source": "derived"
+     },
+     "confirm": {
+      "value": true,
+      "source": "derived",
+      "when": "always"
+     },
+     "guard": {
+      "value": [],
+      "source": "generic"
      },
      "change": {
       "value": [],

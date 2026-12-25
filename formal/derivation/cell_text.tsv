@@ -29,6 +29,7 @@ ballot:moderator	placement	targeted_room	CC 3.1.3	Wire `ballot:moderator:v1`. Co
 ballot:moderation_action	placement	targeted_room	CC 3.1.3	Wire `ballot:moderation_action:v1`. Community scope.
 duty_seat:end	placement	targeted_room	CC 3.1.3	Wire `duty_seat:end:v1`. Community scope.
 ballot:moderator_acceptance	placement	targeted_room	CC 3.1.3	Wire `ballot:moderator_acceptance:v1`. Community scope.
+ballot:moderator_decline	placement	targeted_room	CC 3.1.3	Wire `ballot:moderator_decline:v1`. Community scope.
 ballot:tally:{poll_id}	placement	targeted_room	CC 3.1.3	governance acts stay identified rows. Community scope.
 census:member:partial	placement	targeted_room	CC 3.1.3	`ballot_partial_period_closed` after the period's tally. Community scope.
 census:share:{class}	placement	addressed	CC 3.1.3	the returning node's key; reach is the named seat only

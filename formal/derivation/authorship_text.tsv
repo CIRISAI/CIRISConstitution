@@ -38,6 +38,7 @@ ballot:moderator	authorship	*	authored	CC 4.5.13	There is **one ballot per perso
 ballot:moderation_action	authorship	*	authored	CC 3.1.3	One ballot per person, folded as `ballot:moderator` is
 duty_seat:end	authorship	*	counted	CC 3.1.3	The row has no author and names no target
 ballot:moderator_acceptance	authorship	*	authored	CC 4.5.13	**The winner accepts by their own row**
+ballot:moderator_decline	authorship	*	authored	CC 4.5.13	A decline is the candidate's own signed row
 content_class:{class}	authorship	*	authored	CC 3.3.12	a member of a room signs it against a row at the room's scope
 collection:{kind}	authorship	act=group	counted	CC 3.1.3.4	a row that is the cohort's act is counted
 trust:{job}:{version}	authorship	act=group	counted	CC 3.4.5	A `trust:confers:v1` row is counted

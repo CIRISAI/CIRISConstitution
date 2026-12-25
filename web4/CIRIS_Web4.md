@@ -151,7 +151,7 @@ The goal is not universal transparency. It is verifiable transparency within leg
 
 **Five kinds of row.** Every row is a claim, or one of four composers that relate claims: a delegation, a replacement, a withdrawal or a recantation. There is no sixth kind. *Implemented* (CC 2).
 
-**Registered families.** What a row is about is its family: 201 are registered at rc24, each stating what it confers, who may sign it and where it may travel. The kernel reads a family only through the rule cells of the Constitution's tables, written in nine operators. A cell using a word those operators do not carry concludes nothing, so no application can quietly give a row a meaning the protocol does not state. *Implemented in part*: some cells still keep such a word, and for some families no sentence states what they confer; the counts are in the family model's own report and were not recounted for this draft.
+**Registered families.** What a row is about is its family: 202 are registered at rc24, each stating what it confers, who may sign it and where it may travel. The kernel reads a family only through the rule cells of the Constitution's tables, written in nine operators. A cell using a word those operators do not carry concludes nothing, so no application can quietly give a row a meaning the protocol does not state. *Implemented in part*: some cells still keep such a word, and for some families no sentence states what they confer; the counts are in the family model's own report and were not recounted for this draft.
 
 **How a row is read:**
 
@@ -235,7 +235,7 @@ The claim is the combination, applied to the acts by which people share, admit, 
 
 | # | Contribution | Status | Evidence |
 |---|---|---|---|
-| 1 | A constitutional grammar for signed records | Implemented | five row kinds; 201 registered families |
+| 1 | A constitutional grammar for signed records | Implemented | five row kinds; 202 registered families |
 | 2 | A deterministic causal kernel | Implemented | `kernel-v0.11.2`; 771 Lean theorems |
 | 3 | State without a universal event order | Implemented, proved | `Causal.lean`, `Order.lean` |
 | 4 | Consent and revocation as protocol | Implemented, proved in part | `Consent.lean`; `formal/consent`, each party's consent folded apart, agreeing with the kernel's 71 cases |

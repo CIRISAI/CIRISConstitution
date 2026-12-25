@@ -1691,7 +1691,7 @@ The build writes this section from the family model, the transitions table and t
 
 **Standing (normative).** Where a card states a value, the card is this document's statement of that value. A description of the family in [Part 3](part_3_the_namespace.md) gives the family's purpose and reasons. A card and a description MUST NOT differ on a value. The build takes a value the text states from words quoted from the text, and fails when those words change. A value the text does not state is read from the shipped store, and a difference between the store and the text is a listed departure (`manifests/divergences.tsv`). An `else` arm of a guard names one reason. Where a section also gives a RETRYABLE reason for that clause, that reason is the one reported while the row the clause waits for is not held.
 
-For a family with no card, the rule tables state none of these beyond the default row, and its description in Part 3 states its rules. Cards: 139 of 201 families.
+For a family with no card, the rule tables state none of these beyond the default row, and its description in Part 3 states its rules. Cards: 140 of 202 families.
 
 **`accord:*`** — Rules, thing
 
@@ -2008,6 +2008,19 @@ Guard:
 
 Fold:
 - `key=community_id,election_id; pick=max(ballot_count); by=node` (CC 3.1.3, CC 4.5.13)
+
+**`ballot:moderator_decline`** — Structure, thing
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | member | selfAct | false | true (always) | none |
+
+Count: `none` (CC 4.5.13)
+
+Authorship: `authored` (CC 4.5.13)
+
+Fold:
+- `key=election_id,signer; pick=union; by=reader` (CC 3.1.3)
 
 **`ballot:tally:{poll_id}`** — Facts, account
 

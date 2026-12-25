@@ -25,6 +25,7 @@ autonomy:{aspect}	self_collective|targeted_family|targeted_room|commons		attest|
 ballot:moderation_action	targeted_room		attest|withdraw	yes	key=proposal,person; pick=agree; over=live@named/person	CC 3.1.3
 ballot:moderator	targeted_room		attest|withdraw	yes	key=election_id,person; pick=agree; over=live@named/person|order=max(moderation_track_record),min(admission_order),min(key_id)|combine=policy(moderator_election)|over=live@named/person|test=voices>=min(2,n) ?seated:open	CC 3.1.3
 ballot:moderator_acceptance	targeted_room		attest	yes	key=community_id,election_id; pick=max(ballot_count); by=node	CC 3.1.3
+ballot:moderator_decline	targeted_room		attest	no	key=election_id,signer; pick=union; by=reader	CC 3.1.3
 ballot:tally:{poll_id}	targeted_room		attest|withdraw	no		CC 3.1.3
 benchmark:he300:{category}:{version}	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw	no		CC 3.4.5.1
 beneficence:{aspect}	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no		CC 3.4.5.1

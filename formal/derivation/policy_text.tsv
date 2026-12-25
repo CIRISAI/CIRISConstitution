@@ -62,7 +62,7 @@ affiliation_member_action	count_set	deciding+outside	CC 4.4.3.12	counts as a dec
 affiliation_member_action	voices	scrubs	CC 4.4.3.12	counts as a decision only when countersigned by a key outside the officers
 moderator_election	count_set	member	CC 4.5.13	The **ballot is the roster**, every member a candidate
 moderator_election	voice	person	CC 4.5.13	There is **one ballot per person** however many keys they hold
-moderator_election	counted_at	named	CC 4.5.13	The electorate is the roster the election names
+moderator_election	counted_at	named	CC 4.5.13	The acceptance names the roster in `refs.head`.
 moderator_election	voices	ballot	CC 4.5.13	A ballot names that id, and every ballot under it belongs to one election.
 cosigned_act	count_set	protocol	CC 3.3.4	Counts signatures on the row (via the `consensus_protocol` rule)
 cosigned_act	voices	scrubs	CC 3.3.4	A voice is a statement of the event itself, under the event's own family and row id

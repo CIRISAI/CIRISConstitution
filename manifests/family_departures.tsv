@@ -59,6 +59,15 @@ ballot:moderator_acceptance	replication	unbuilt	null
 ballot:moderator_acceptance	projection	unbuilt	null
 ballot:moderator_acceptance	erasure_route	unbuilt	null
 ballot:moderator_acceptance	governance	unbuilt	null
+ballot:moderator_decline	placement	unbuilt	"targeted_room"
+ballot:moderator_decline	subject_rule	unbuilt	null
+ballot:moderator_decline	cosign_rule	unbuilt	null
+ballot:moderator_decline	freshness	unbuilt	null
+ballot:moderator_decline	lifecycle	unbuilt	null
+ballot:moderator_decline	replication	unbuilt	null
+ballot:moderator_decline	projection	unbuilt	null
+ballot:moderator_decline	erasure_route	unbuilt	null
+ballot:moderator_decline	governance	unbuilt	null
 ballot:tally:{poll_id}	placement	poll_result	"targeted_room"
 capacity:composite	subject_rule	verdict_not_yours	{"attested_party": ["Targeted only (AV-84, cohort_standing_core)", "PROSE: subject's consent stance must permit (judged at received_at)"], "cardinality": "any", "for_key_id": "none", "in_audience": "no", "kind": "any", "must_be_registered": "attested yes, subjects no"}
 capacity:composite	lifecycle	adverse	{"expires": "expires_at honoured", "retraction_class": "peer", "rotation_on_removal": "no", "supersedes": "same_attester", "withdraws_by": "{attester}"}

@@ -1,7 +1,7 @@
 {
   "_meta": {
     "cc_version": "1.0-rc24",
-    "registry_sha256": "17c5e439829576fc8ff16ff5a1bf5b16763165e6b1aed25d108da7f982b1d582",
+    "registry_sha256": "026988ee8904c5d34a5a7416c894474fce8909995d4da9d612661a35d3c46e59",
     "generator": "tools/cc_namespace_match.py",
     "contract": "every consumer replays these against its own matcher; expected (family, refusal) per dimension, exactly as the reference answers them \u2014 a malformed form is attributed to the registered leaf it mutates where one exists, else to its wildcard parent. Patterns are applied whole-segment (full-match): a `$` anchor never admits a trailing newline"
   },
@@ -957,6 +957,42 @@
     {
       "dimension": "ballot:moderator_acceptance",
       "family": "ballot:moderator_acceptance",
+      "refusal": "missing_version_segment",
+      "why": "the trailing version segment is mandatory (R3 version_segment)"
+    },
+    {
+      "dimension": "ballot:moderator_decline:v1",
+      "family": "ballot:moderator_decline",
+      "refusal": null,
+      "why": "instantiated sample resolves to its row"
+    },
+    {
+      "dimension": "ballot:moderator_decline:V1",
+      "family": "ballot:moderator_decline",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "an uppercase version tail is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "ballot:moderator_decline:v1:v2",
+      "family": "ballot:moderator_decline",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a duplicated version tail is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "ballot:moderator_decline:v1beta",
+      "family": "ballot:moderator_decline",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a version-shaped tail that fails the version pattern is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "Ballot:moderator_decline:v1",
+      "family": "ballot:moderator_decline",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a case-mutated registered stem is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "ballot:moderator_decline",
+      "family": "ballot:moderator_decline",
       "refusal": "missing_version_segment",
       "why": "the trailing version segment is mandatory (R3 version_segment)"
     },

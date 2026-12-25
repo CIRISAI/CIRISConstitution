@@ -515,6 +515,9 @@ model_id	not_a_token		payload or envelope member
 moderation_filed	not_a_token		bare spelling of a hard_case kind that has its own row
 moderation_track_record	not_a_token		family or row-type name
 moderator_acceptance	not_a_token		family or row-type name
+moderator_decline	not_a_token		family or row-type name
+election_grace_secs	not_a_token		a policy member's name
+lone_admit_window_secs	not_a_token		a policy member's name
 monotonic_quorum	not_a_token		enumeration value, not a fault
 n_eff	not_a_token		payload or envelope member
 n_min	not_a_token		constant or parameter name

@@ -258,7 +258,7 @@
     "generator": "tools/build_cc_namespace.py",
     "n_components": 11,
     "n_components_normative": 8,
-    "n_families": 201,
+    "n_families": 202,
     "per_component": {
       "accord-agent": 36,
       "anti-sybil": 6,
@@ -267,7 +267,7 @@
       "holon": 2,
       "lens": 9,
       "node": 54,
-      "persist": 39,
+      "persist": 40,
       "registry": 20,
       "study": 4,
       "transport-delivery": 11
@@ -330,7 +330,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "17c5e439829576fc8ff16ff5a1bf5b16763165e6b1aed25d108da7f982b1d582",
+    "registry_sha256": "026988ee8904c5d34a5a7416c894474fce8909995d4da9d612661a35d3c46e59",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -345,7 +345,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "5f16814a6860dc516ac380ac78748380c0018fc89e15ee70ac22568915c769a7"
+    "source_sha256": "050f2a4061453b192946f57bdb6b79cdf0d9f5606ff331b7b7661d1bf9315604"
   },
   "families": [
     {
@@ -950,7 +950,7 @@
     },
     {
       "cc_section": "3.1.3",
-      "description": "A member's ballot in a moderator election (CC 4.5.13): community_id, the election id (digest of the community id and the last seating row, or of the roster's genesis for an unseated room), ranks (up to three member keys in order).",
+      "description": "A member's ballot in a moderator election (CC 4.5.13): community_id, the election id (digest of the community id and the latest seating rows, or of the roster's genesis for an unseated room), ranks (up to three member keys in order).",
       "owning_component": "persist",
       "owning_repo": "CIRISPersist",
       "polarity": "signed",
@@ -973,7 +973,7 @@
     },
     {
       "cc_section": "3.1.3",
-      "description": "The winner's acceptance, binding the ballot set it was seated on: community_id, the election id, the digest of the ballot and withdrawal rows counted and the signer's own key.",
+      "description": "The winner's acceptance, binding the ballot set it was seated on: community_id, the election id, the digest of the ballot, withdrawal, decline and resignation rows counted and the signer's own key.",
       "owning_component": "persist",
       "owning_repo": "CIRISPersist",
       "polarity": "signed",
@@ -991,6 +991,29 @@
         {
           "class": "literal",
           "segment": "moderator_acceptance"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.3",
+      "description": "A candidate's decline of the seat in one election (CC 4.5.13): community_id and the election id.",
+      "owning_component": "persist",
+      "owning_repo": "CIRISPersist",
+      "polarity": "signed",
+      "prefix": "ballot:moderator_decline",
+      "reserved": true,
+      "reserved_rule": {
+        "cc_ref": "CC 4.5.13",
+        "rule": "a candidate of the election, declining the seat by their own row; never a substrate self-report"
+      },
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "ballot"
+        },
+        {
+          "class": "literal",
+          "segment": "moderator_decline"
         }
       ]
     },

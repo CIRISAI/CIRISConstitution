@@ -21,7 +21,7 @@ Proved:
   for weakest arose (`free_agrees`), and a tie for weakest seats nobody (`free_tie_seats_nobody`);
 - (iii) one ballot per person, and a person whose ballots disagree has none (`fold_unique`,
   `fold_disagree_none`);
-- (iv) nobody is seated below two voices (`below_floor`);
+- (iv) nobody is seated below the floor, the smaller of two voices and the electorate's size (`below_floor`);
 - a winner is a member of the roster under either rule (`winner_in_roster`, `free_in_roster`);
 - the vote count of an option is a function of the multiset of ballots (`votesFor_perm`);
 - the acceptance chain seats the first in runoff order who accepts and nobody who declined.
@@ -102,12 +102,12 @@ def count (brk : List Nat → Option Nat) (bs : List Ballot) : Nat → List Nat 
 /-- The general count, with the roster as the declared order. -/
 def winner (roster : List Nat) (bs0 : List Ballot) : Option Nat :=
   let bs := fold bs0
-  if bs.length < 2 then none else count (later roster) bs (roster.length + 1) roster
+  if bs.length < min 2 roster.length then none else count (later roster) bs (roster.length + 1) roster
 
 /-- The election's count: no declared order. -/
 def winnerFree (roster : List Nat) (bs0 : List Ballot) : Option Nat :=
   let bs := fold bs0
-  if bs.length < 2 then none else count noOrder bs (roster.length + 1) roster
+  if bs.length < min 2 roster.length then none else count noOrder bs (roster.length + 1) roster
 
 /-! ## (i) With no declared order, the listing of the options decides nothing -/
 
@@ -272,15 +272,21 @@ theorem fold_disagree_none (bs : List Ballot) (b1 b2 : Ballot) (h1 : b1 ∈ bs) 
   simp [bne, hbp, ← hp] at e1 e2
   exact hr (e1.trans e2.symm)
 
-/-! ## (iv) Nobody is seated below two voices -/
+/-! ## (iv) Nobody is seated below the floor: the smaller of two voices and the electorate's size -/
 
-theorem below_floor (roster : List Nat) (bs : List Ballot) (h : (fold bs).length < 2) :
+theorem below_floor (roster : List Nat) (bs : List Ballot) (h : (fold bs).length < min 2 roster.length) :
     winner roster bs = none ∧ winnerFree roster bs = none := by
   unfold winner winnerFree; simp [h]
 
 /-- No ballots, no winner: the room stays locked and the ballot stays open until a seating lands. -/
-theorem no_ballots_no_winner (roster : List Nat) : winner roster [] = none ∧ winnerFree roster [] = none :=
-  below_floor roster [] (by decide)
+theorem no_ballots_no_winner (roster : List Nat) (hr : roster ≠ []) :
+    winner roster [] = none ∧ winnerFree roster [] = none := by
+  apply below_floor
+  cases roster with
+  | nil => exact absurd rfl hr
+  | cons a t =>
+    have h0 : (fold ([] : List Ballot)).length = 0 := by decide
+    rw [h0]; simp only [List.length_cons]; omega
 
 /-! ## A winner is a member of the roster -/
 
@@ -354,6 +360,12 @@ theorem example_winner : winner [1, 2, 3] exampleBallots = some 2 := by decide
 
 /-- The election's count: the tie seats nobody, and the count runs again. -/
 theorem example_free_tie : winnerFree [1, 2, 3] exampleBallots = none := by decide
+
+/-- A room of one: its one person's own ballot seats them. -/
+theorem example_room_of_one : winnerFree [1] [⟨1, [1]⟩] = some 1 := by decide
+
+/-- A room of two with one ballot stays locked: the floor is two voices. -/
+theorem example_room_of_two_one_ballot : winnerFree [1, 2] [⟨1, [1]⟩] = none := by decide
 
 /-- Repeating a ballot changes nothing. -/
 theorem example_repeat_ballot :

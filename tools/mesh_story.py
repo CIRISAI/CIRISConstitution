@@ -213,6 +213,8 @@ def more(s):
     one("act:carol", "ballot:moderation_action", "carol", ["member"], "Carol votes against a moderation action no moderator took")
     one("recall:frank", "duty_seat:end", "erin", [], "A stranger tries to sign the recall of a moderator: refused, its voices are the room's members")
     one("recall:frank", "duty_seat:end", "carol", ["member"], "Carol signs the row that ends a moderator's seat, one of the voices of the members' recall")
+    one("decline:carol", "ballot:moderator_decline", "erin", [], "A stranger tries to decline the seat: refused, a decline is a member's")
+    one("decline:carol", "ballot:moderator_decline", "carol", ["member"], "Carol declines the seat for this election: she is no candidate of it, and her ballot still counts")
     one("seat:moderator", "ballot:moderator_acceptance", "dave", ["member"], "Dave tries to accept the seat: refused, the count did not yield him")
     one("seat:moderator", "ballot:moderator_acceptance", "frank", ["member", "winner"], "Frank, whom the count yields, accepts and binds the ballots he was seated on")
     one("listing:1", "community:listing", "dave", ["member"], "Dave tries to list the room: refused, a listing is signed by a holder of the room's moderate duty")

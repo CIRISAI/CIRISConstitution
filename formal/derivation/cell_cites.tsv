@@ -83,14 +83,14 @@ attestation:self_verify	signer_rule	fills	CC 3.1.2.1	signed by the running node 
 audio:*	signer_rule	agree	CC 3.1.9	None is reserved: all are open-vocabulary content claims under ordinary [CC 4.4](part_4_composition_governance.md#4.4) consumer policy.
 audit_chain:hash_continuity	signer_rule	agree	CC 3.1.3	The `system:*` dimensions here are substrate-self-reports — emittable only by the running substrate itself ([CC 3.4.3](#3.4.3)), which is what makes them honest: the substrate cannot be made to lie about its own
 ballot:moderator	cosign_rule	fills	CC 4.5.13	**The voters' ballots are the appointment's signatures**: the seated moderator is appointed by the body under its protocol, with no node signing anything.
-ballot:moderator	fold	agree	CC 4.5.13	**The floor in a small room** is the smaller of two voices and the roster's size
-ballot:moderator	fold	agree	CC 4.5.13	The electorate is the roster the election names, a ballot from a member that roster does not seat counting for nothing.
+ballot:moderator	fold	agree	CC 4.5.13	**The floor in a small room** is the smaller of two voices and the size of the electorate
+ballot:moderator	fold	agree	CC 4.5.13	The electorate is the persons that roster seats, less each whose resignation is in the acceptance's set. A ballot of any other person counts for nothing.
 ballot:moderator	fold	agree	CC 4.5.4	highest [`moderation_track_record`](part_3_the_namespace.md) ([CC 3.1.9.2](part_3_the_namespace.md#3.1.9.2)) first,
 ballot:moderator	governance	fills	CC 4.5.13	the moderator election above **reconstitutes authority**: the room locks and its members elect
 ballot:moderator	governance	fills	CC 4.5.4	the community **locks and elects** ([CC 4.5.13](#4.5.13), the moderator election): read-only until a 24 h ranked-choice vote over its own roster seats one.
 ballot:moderator_acceptance	fold	agree	CC 3.1.3	Among valid acceptances the larger set seats, and two sets of equal size seat nobody until an acceptance over their union is held
 ballot:moderator_acceptance	fold	agree	CC 4.5.13	**The seat is a function of the rows held and never of their arrival**
-ballot:moderator_acceptance	signer_rule	agree	CC 3.1.3	**The winner's acceptance, binding the ballot set it was seated on**: `community_id`, the election id, the digest of the ballot and withdrawal rows counted and the signer's own key. It waits
+ballot:moderator_acceptance	signer_rule	agree	CC 3.1.3	**The winner's acceptance, binding the ballot set it was seated on**: `community_id`, the election id, the digest of the ballot, withdrawal, decline and resignation rows counted and the signer's own key. It names the roster in `refs.head`. It waits
 ballot:moderator_acceptance	signer_rule	agree	CC 4.5.13	**The winner accepts by their own row**, as a member accepts an invitation ([CC 3.1.3.2](part_3_the_namespace.md#3.1.3.2)). A winner who declines, or is silent past a grace the room's policy names, passes
 ballot:tally:{poll_id}	body	agree	CC 8.11.9	Merkle root over the accepted tokens; a contributor checks its token's path against it; both partials of a period must carry the same root.
 ballot:tally:{poll_id}	body	agree	CC 8.11.9	Merkle root over the per-member masses.

@@ -3142,9 +3142,9 @@ p4	1777	4.5.13	family	moderation	signer_rule	ballot	is	states	3.1.3.2	The winner
 p4	1777	4.5.13	family	moderation	cosign_rule	ballot	is	states		The voters' ballots are the appointment's signatures; no node signs anything	
 p4	1777	4.5.13	family	moderation	governance	ballot	is	states		A room where nobody votes stays locked and the ballot stays open	
 p4	1777	4.5.13	family	moderation	signer_rule	ballot	MAY	states		The members may recall any duty holder, however that holder was seated	
-p4	1777	4.5.13	family	moderation	body	ballot	is	states		The election id is the digest of the community id and the last seating row, or the roster genesis for a room never seated; a ballot names that id	
+p4	1777	4.5.13	family	moderation	body	ballot	is	states		The election id is the digest of the community id and the latest seating rows, or the roster genesis for a room never seated; a ballot names that id	
 p4	1777	4.5.13	family	moderation	governance	ballot	is	states		A member leaving while locked changes nothing about the election; a lock traps nobody; nothing is admitted or removed	
-p4	1777	4.5.13	family	moderation	formula	ballot	is	states		The electorate is the roster the election names; a ballot from a member no longer live counts for nothing; the ballot stays open until a seating lands	
+p4	1777	4.5.13	family	moderation	formula	ballot	is	states		The electorate is the persons seated by the roster the acceptance names, less those whose resignation is in its set; any other person's ballot counts for nothing; the ballot stays open until a seating lands	
 p4	1777	4.5.13	family	moderation	body	ballot	is	states		The winner's acceptance row carries the election id and the digest of the ballot set it was counted over	
 p4	1777	4.5.13	family	moderation	none	ballot	is	states		An acceptance waits for the ballot set it names and is not counted unless the count yields the signer, the set meets the floor, and the node holds the landing that closes the ballot window	
 p4	1777	4.5.13	family	moderation	tie_break	ballot	is	states		Among valid acceptances held the one counted over the larger set stands; two over different sets of equal size seat nobody until one counted over their union is held; the seat follows rows held, never arrival	

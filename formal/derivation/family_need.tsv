@@ -25,178 +25,179 @@ autonomy:{aspect}	nothing shown	0	0	-	-	B001	17	-
 ballot:moderation_action	acts of its own	0	0	fold count	reference	B035	1	-
 ballot:moderator	read by a rule	2	1	fold count guard clock land	reference	B036	1	ballot:moderator_acceptance.guard moderation_track_record:{community_key_id}.fold
 ballot:moderator_acceptance	read by a rule	1	0	fold count guard	ballot:moderator reference	B037	1	ballot:moderator.reaction
-ballot:tally:{poll_id}	nothing shown	0	0	-	reference	B038	1	-
-benchmark:he300:{category}:{version}	nothing shown	0	0	-	-	B039	1	-
+ballot:moderator_decline	acts of its own	0	0	fold	reference	B038	1	-
+ballot:tally:{poll_id}	nothing shown	0	0	-	reference	B039	1	-
+benchmark:he300:{category}:{version}	nothing shown	0	0	-	-	B040	1	-
 beneficence:{aspect}	nothing shown	0	0	-	-	B001	17	-
 blog:*	nothing shown	0	0	-	-	B002	10	-
 bond_posted:{currency}	read by a rule	1	0	react	-	B008	2	revocation:{entity_type}:{reason}.change
-build:registered:{target}	nothing shown	0	0	-	-	B040	1	-
-capacity:composite	acts of its own	0	0	fold guard	consent:state:{stance} reference	B041	1	-
-capacity:relay_delivery	acts of its own	0	0	fold guard	consent:state:{stance} reference	B042	1	-
-capacity:{factor}	read by a rule	1	1	fold guard	consent:state:{stance} reference	B043	1	capacity:composite.fold
+build:registered:{target}	nothing shown	0	0	-	-	B041	1	-
+capacity:composite	acts of its own	0	0	fold guard	consent:state:{stance} reference	B042	1	-
+capacity:relay_delivery	acts of its own	0	0	fold guard	consent:state:{stance} reference	B043	1	-
+capacity:{factor}	read by a rule	1	1	fold guard	consent:state:{stance} reference	B044	1	capacity:composite.fold
 capacity_assurance:reversible_excluded:{domain}:{version}	read by a rule	1	0	-	-	B009	2	capacity_assurance:{level}:{domain}:{band}:{version}.reaction
 capacity_assurance:reversible_pending:{domain}:{version}	nothing shown	0	0	-	-	B009	2	-
-capacity_assurance:{level}:{domain}:{band}:{version}	acts of its own	0	0	fold guard expiry react	-	B044	1	-
-census:composite:{class}	read by a rule	1	1	fold guard	reference	B045	1	census:partial:{class}.fold
-census:expected_active	read by a rule	1	0	fold	-	B046	1	census:member:partial.fold
-census:member:partial	acts of its own	0	0	fold	-	B047	1	-
-census:member:share	read by a site only	0	1	fold guard	-	B048	1	-
-census:partial:{class}	acts of its own	0	0	fold	-	B049	1	-
-census:share:{class}	read by a rule	1	1	fold guard	-	B050	1	census:partial:{class}.fold
-cert_validity:{authority}	acts of its own	0	0	fold	-	B051	1	-
+capacity_assurance:{level}:{domain}:{band}:{version}	acts of its own	0	0	fold guard expiry react	-	B045	1	-
+census:composite:{class}	read by a rule	1	1	fold guard	reference	B046	1	census:partial:{class}.fold
+census:expected_active	read by a rule	1	0	fold	-	B047	1	census:member:partial.fold
+census:member:partial	acts of its own	0	0	fold	-	B048	1	-
+census:member:share	read by a site only	0	1	fold guard	-	B049	1	-
+census:partial:{class}	acts of its own	0	0	fold	-	B050	1	-
+census:share:{class}	read by a rule	1	1	fold guard	-	B051	1	census:partial:{class}.fold
+cert_validity:{authority}	acts of its own	0	0	fold	-	B052	1	-
 chat:*	nothing shown	0	0	-	-	B002	10	-
 coherence_standing:{cohort}	acts of its own	0	0	fold	-	B010	2	-
-collection:{kind}	acts of its own	0	0	change	file:{version}	B052	1	-
+collection:{kind}	acts of its own	0	0	change	file:{version}	B053	1	-
 commitment_fulfillment:{prior_contribution_id}	read by a rule	1	0	-	-	B001	17	moderation_track_record:{community_key_id}.fold
-community:listing	nothing shown	0	0	-	reference	B053	1	-
-config:{scope}	read by a site only	0	1	expiry	-	B054	1	-
+community:listing	nothing shown	0	0	-	reference	B054	1	-
+config:{scope}	read by a site only	0	1	expiry	-	B055	1	-
 conscience:coherence	nothing shown	0	0	-	-	B001	17	-
 conscience:entropy	nothing shown	0	0	-	-	B001	17	-
 conscience:epistemic_humility	nothing shown	0	0	-	-	B001	17	-
 conscience:optimization_veto	nothing shown	0	0	-	-	B001	17	-
-consent:community_trust	acts of its own	0	0	fold guard change	reference trace:{form}:{version}	B055	1	-
-consent:decay:{stage}	acts of its own	0	0	react clock land	reference	B056	1	-
-consent:deletion_complete	nothing shown	0	0	-	reference	B057	1	-
-consent:deletion_sla:{days}	acts of its own	0	0	react clock land	reference	B058	1	-
-consent:partnership_accept	read by a rule	2	0	fold expiry	reference	B059	1	consent:partnership_grant.fold topical_relation:{kind}.fold
-consent:partnership_grant	read by a rule	3	0	fold expiry	reference	B060	1	consent:decay:{stage}.reaction consent:partnership_accept.fold topical_relation:{kind}.fold
-consent:replication:{version}	read by a site only	0	1	fold change react	reference	B061	1	-
-consent:scope:{kind}	nothing shown	0	0	-	reference	B062	1	-
-consent:state:{stance}	read by a rule	6	1	fold change expiry react	reference	B063	1	capacity:composite.guard capacity:relay_delivery.guard capacity:{factor}.guard consent:decay:{stage}.reaction consent:deletion_sla:{days}.reaction observation:access_assumption.guard
-consent:stream:{kind}	acts of its own	0	0	expiry	reference	B064	1	-
-consent:{kind}	acts of its own	0	0	react	reference	B065	1	-
-content_class:{class}	read by a site only	0	3	count clock react land while	-	B066	1	-
+consent:community_trust	acts of its own	0	0	fold guard change	reference trace:{form}:{version}	B056	1	-
+consent:decay:{stage}	acts of its own	0	0	react clock land	reference	B057	1	-
+consent:deletion_complete	nothing shown	0	0	-	reference	B058	1	-
+consent:deletion_sla:{days}	acts of its own	0	0	react clock land	reference	B059	1	-
+consent:partnership_accept	read by a rule	2	0	fold expiry	reference	B060	1	consent:partnership_grant.fold topical_relation:{kind}.fold
+consent:partnership_grant	read by a rule	3	0	fold expiry	reference	B061	1	consent:decay:{stage}.reaction consent:partnership_accept.fold topical_relation:{kind}.fold
+consent:replication:{version}	read by a site only	0	1	fold change react	reference	B062	1	-
+consent:scope:{kind}	nothing shown	0	0	-	reference	B063	1	-
+consent:state:{stance}	read by a rule	6	1	fold change expiry react	reference	B064	1	capacity:composite.guard capacity:relay_delivery.guard capacity:{factor}.guard consent:decay:{stage}.reaction consent:deletion_sla:{days}.reaction observation:access_assumption.guard
+consent:stream:{kind}	acts of its own	0	0	expiry	reference	B065	1	-
+consent:{kind}	acts of its own	0	0	react	reference	B066	1	-
+content_class:{class}	read by a site only	0	3	count clock react land while	-	B067	1	-
 content_rating:{scheme}:{rating}	nothing shown	0	0	-	-	B003	5	-
-contribution:{subject_kind}	nothing shown	0	0	-	-	B067	1	-
+contribution:{subject_kind}	nothing shown	0	0	-	-	B068	1	-
 corpus_health:n_eff_measurable	nothing shown	0	0	-	-	B011	2	-
 credits:{domain}:{language}:{subject}	nothing shown	0	0	-	-	B008	2	-
-custody:{kind}	read by a rule	2	3	guard expiry react	-	B068	1	group:roster.change retirement:{state}.change
+custody:{kind}	read by a rule	2	3	guard expiry react	-	B069	1	group:roster.change retirement:{state}.change
 cw_class:{class}	nothing shown	0	0	-	-	B012	2	-
-deferral:request	acts of its own	0	0	land expiry	-	B069	1	-
-deferral:response:{outcome}	read by a rule	1	0	fold	reference	B070	1	identity_amendment.guard
+deferral:request	acts of its own	0	0	land expiry	-	B070	1	-
+deferral:response:{outcome}	read by a rule	1	0	fold	reference	B071	1	identity_amendment.guard
 delivery:{class}	nothing shown	0	0	-	-	B013	2	-
-delivery_ack:{stream_id}	acts of its own	0	0	guard	stream:head	B071	1	-
+delivery_ack:{stream_id}	acts of its own	0	0	guard	stream:head	B072	1	-
 detection:correlated_action:{axis}	acts of its own	0	0	fold	-	B014	2	-
 detection:distributive:access:{resource_type}	acts of its own	0	0	fold	-	B014	2	-
-detection:hash_chain_integrity	acts of its own	0	0	fold	-	B072	1	-
-detection:intra_agent_consistency	acts of its own	0	0	fold	-	B073	1	-
-detection:{detector}	acts of its own	0	0	fold	-	B074	1	-
-device:label	nothing shown	0	0	-	-	B075	1	-
+detection:hash_chain_integrity	acts of its own	0	0	fold	-	B073	1	-
+detection:intra_agent_consistency	acts of its own	0	0	fold	-	B074	1	-
+detection:{detector}	acts of its own	0	0	fold	-	B075	1	-
+device:label	nothing shown	0	0	-	-	B076	1	-
 dma:csdma:*	nothing shown	0	0	-	-	B001	17	-
 dma:dsdma:{domain}:*	nothing shown	0	0	-	-	B001	17	-
 dma:idma:*	nothing shown	0	0	-	-	B001	17	-
 dma:pdma:*	nothing shown	0	0	-	-	B001	17	-
-duty:{kind}	nothing shown	0	0	-	reference	B076	1	-
-duty_seat:end	acts of its own	0	0	count	reference	B077	1	-
+duty:{kind}	nothing shown	0	0	-	reference	B077	1	-
+duty_seat:end	acts of its own	0	0	count	reference	B078	1	-
 encyclopedia:*	acts of its own	0	0	expiry	-	B002	10	-
 event:attendance	nothing shown	0	0	-	-	B001	17	-
-event:lifecycle:{state}	acts of its own	0	0	fold	-	B078	1	-
+event:lifecycle:{state}	acts of its own	0	0	fold	-	B079	1	-
 event:rsvp_count	nothing shown	0	0	-	-	B003	5	-
-evidence:{suite}:{kind}:{cell}:{prefix}	read by a rule	1	0	fold guard	goal:{scale} reference	B079	1	progress_measure:{method_id}.fold
+evidence:{suite}:{kind}:{cell}:{prefix}	read by a rule	1	0	fold guard	goal:{scale} reference	B080	1	progress_measure:{method_id}.fold
 expertise:{domain}:{language}	nothing shown	0	0	-	-	B001	17	-
-federation_directory:replication_lag	nothing shown	0	0	-	-	B080	1	-
+federation_directory:replication_lag	nothing shown	0	0	-	-	B081	1	-
 fidelity:explainability_sla:{tier}	nothing shown	0	0	-	-	B003	5	-
 fidelity:{aspect}	nothing shown	0	0	-	-	B001	17	-
-file:{version}	read by a rule	1	0	-	-	B081	1	collection:{kind}.change
+file:{version}	read by a rule	1	0	-	-	B082	1	collection:{kind}.change
 film:*	nothing shown	0	0	-	-	B002	10	-
-goal:{scale}	read by a rule	1	0	-	-	B082	1	evidence:{suite}:{kind}:{cell}:{prefix}.guard
-group:roster	read by a rule	4	1	fold guard change react expiry clock land while	custody:{kind} key_grant:{axis} licensure:{authority_id} membership:{stage} trust:{job}:{version}	B083	1	licensure:{authority_id}.reaction membership:{stage}.change membership:{stage}.fold trust:{job}:{version}.reaction
-hard_case:{kind}	read by a rule	10	0	-	-	B084	1	agent_files:{kind}:{platform_or_target}.reaction consent:deletion_sla:{days}.reaction consent:{kind}.reaction group:roster.reaction identity:occurrence.reaction key_grant:{axis}.reaction
-hardware_custody:{platform}	read by a rule	1	0	fold	-	B085	1	accord:*.fold
-health:liveness:{version}	nothing shown	0	0	-	-	B086	1	-
-holon:claim	acts of its own	0	0	fold	-	B087	1	-
-holon:stake	acts of its own	0	0	fold	-	B088	1	-
-identity:canonical_binding:{canonical_hash}	nothing shown	0	0	-	-	B089	1	-
-identity:occurrence	read by a rule	2	1	fold count change react clock expiry land while	transport:canonical_rebind	B090	1	key_grant:{axis}.guard key_grant:{axis}.reaction
-identity:occurrence_revocation	read by a rule	1	0	count change	reference	B091	1	identity:occurrence.reaction
-identity_amendment	acts of its own	0	0	guard	deferral:response:{outcome} reference	B092	1	-
+goal:{scale}	read by a rule	1	0	-	-	B083	1	evidence:{suite}:{kind}:{cell}:{prefix}.guard
+group:roster	read by a rule	4	1	fold guard change react expiry clock land while	custody:{kind} key_grant:{axis} licensure:{authority_id} membership:{stage} trust:{job}:{version}	B084	1	licensure:{authority_id}.reaction membership:{stage}.change membership:{stage}.fold trust:{job}:{version}.reaction
+hard_case:{kind}	read by a rule	10	0	-	-	B085	1	agent_files:{kind}:{platform_or_target}.reaction consent:deletion_sla:{days}.reaction consent:{kind}.reaction group:roster.reaction identity:occurrence.reaction key_grant:{axis}.reaction
+hardware_custody:{platform}	read by a rule	1	0	fold	-	B086	1	accord:*.fold
+health:liveness:{version}	nothing shown	0	0	-	-	B087	1	-
+holon:claim	acts of its own	0	0	fold	-	B088	1	-
+holon:stake	acts of its own	0	0	fold	-	B089	1	-
+identity:canonical_binding:{canonical_hash}	nothing shown	0	0	-	-	B090	1	-
+identity:occurrence	read by a rule	2	1	fold count change react clock expiry land while	transport:canonical_rebind	B091	1	key_grant:{axis}.guard key_grant:{axis}.reaction
+identity:occurrence_revocation	read by a rule	1	0	count change	reference	B092	1	identity:occurrence.reaction
+identity_amendment	acts of its own	0	0	guard	deferral:response:{outcome} reference	B093	1	-
 identity_continuity:relational_anchor	nothing shown	0	0	-	-	B011	2	-
 image:*	nothing shown	0	0	-	-	B002	10	-
 integrity:{aspect}	nothing shown	0	0	-	-	B001	17	-
-judge_model:verdict:{model_id}	nothing shown	0	0	-	-	B093	1	-
+judge_model:verdict:{model_id}	nothing shown	0	0	-	-	B094	1	-
 justice:{aspect}	nothing shown	0	0	-	-	B001	17	-
-key:record	read by a site only	0	1	count guard change react expiry	-	B094	1	-
-key:revocation	read by a rule	1	0	fold change	-	B095	1	key:record.reaction
+key:record	read by a site only	0	1	count guard change react expiry	-	B095	1	-
+key:revocation	read by a rule	1	0	fold change	-	B096	1	key:record.reaction
 key_boundary:{scope}	nothing shown	0	0	-	-	B013	2	-
-key_grant:{axis}	read by a rule	2	3	fold guard react	archive_release:{basis} identity:occurrence retirement:{state}	B096	1	group:roster.change membership:{stage}.reaction
-lawful_order:release	nothing shown	0	0	-	-	B097	1	-
-ledger:checkpoint:{unit}:{version}	acts of its own	0	0	fold change	-	B098	1	-
+key_grant:{axis}	read by a rule	2	3	fold guard react	archive_release:{basis} identity:occurrence retirement:{state}	B097	1	group:roster.change membership:{stage}.reaction
+lawful_order:release	nothing shown	0	0	-	-	B098	1	-
+ledger:checkpoint:{unit}:{version}	acts of its own	0	0	fold change	-	B099	1	-
 ledger:head:{unit}:{version}	nothing shown	0	0	-	-	B015	2	-
 ledger:promotion:{version}	nothing shown	0	0	-	-	B015	2	-
-licensure:{authority_id}	read by a rule	1	0	fold count react	reference	B099	1	group:roster.change
-locality:decision:{scale}	acts of its own	0	0	fold	-	B100	1	-
-location_proof:{version}	nothing shown	0	0	-	-	B101	1	-
+licensure:{authority_id}	read by a rule	1	0	fold count react	reference	B100	1	group:roster.change
+locality:decision:{scale}	acts of its own	0	0	fold	-	B101	1	-
+location_proof:{version}	nothing shown	0	0	-	-	B102	1	-
 manifold_conformity:{cohort}	acts of its own	0	0	fold	-	B010	2	-
-membership:{stage}	read by a rule	3	1	fold count guard change expiry react land while	group:roster reference	B102	1	group:roster.change group:roster.fold key_grant:{axis}.reaction
-mesh_config:{key}	acts of its own	0	0	fold count expiry	-	B103	1	-
+membership:{stage}	read by a rule	3	1	fold count guard change expiry react land while	group:roster reference	B103	1	group:roster.change group:roster.fold key_grant:{axis}.reaction
+mesh_config:{key}	acts of its own	0	0	fold count expiry	-	B104	1	-
 method:{approach_id}:{substrate_rung}	nothing shown	0	0	-	-	B003	5	-
 mls:commit	nothing shown	0	0	-	-	B016	2	-
 mls:key_package	nothing shown	0	0	-	-	B016	2	-
-mls:leaf_vouch	nothing shown	0	0	-	-	B104	1	-
-mls:welcome	nothing shown	0	0	-	-	B105	1	-
+mls:leaf_vouch	nothing shown	0	0	-	-	B105	1	-
+mls:welcome	nothing shown	0	0	-	-	B106	1	-
 model_3d:*	nothing shown	0	0	-	-	B002	10	-
-moderation:{allegation_type}	read by a rule	1	0	fold	-	B106	1	slashing:{outcome}.guard
-moderation_track_record:{community_key_id}	acts of its own	0	0	fold	-	B107	1	-
+moderation:{allegation_type}	read by a rule	1	0	fold	-	B107	1	slashing:{outcome}.guard
+moderation_track_record:{community_key_id}	acts of its own	0	0	fold	-	B108	1	-
 multilateral_participation:{forum}:{kind}	nothing shown	0	0	-	-	B003	5	-
-need:{domain}:{kind}	nothing shown	0	0	-	-	B108	1	-
+need:{domain}:{kind}	nothing shown	0	0	-	-	B109	1	-
 news:*	nothing shown	0	0	-	-	B002	10	-
 non_maleficence:{aspect}	nothing shown	0	0	-	-	B012	2	-
-objection:{state}	acts of its own	0	0	fold	reference	B109	1	-
-observation:access_assumption	acts of its own	0	0	guard	consent:state:{stance}	B110	1	-
-observation:reachability	acts of its own	0	0	fold	-	B111	1	-
-observation:result:{kind}	acts of its own	0	0	fold	-	B112	1	-
-ownership:{relation}:{target_kind}:{version}	acts of its own	0	0	fold count guard	reference wa_adjudication:{state}	B113	1	-
-partner_role:{role}	nothing shown	0	0	-	-	B114	1	-
-peer_reachability:{network}	nothing shown	0	0	-	-	B115	1	-
-preserve_request	nothing shown	0	0	-	reference	B116	1	-
-preserve_response	nothing shown	0	0	-	reference	B117	1	-
-progress_measure:{method_id}	read by a rule	1	0	fold	-	B118	1	evidence:{suite}:{kind}:{cell}:{prefix}.fold
-prohibited:{category}	nothing shown	0	0	-	-	B119	1	-
-provenance:build_manifest:{target}	acts of its own	0	0	fold	-	B120	1	-
+objection:{state}	acts of its own	0	0	fold	reference	B110	1	-
+observation:access_assumption	acts of its own	0	0	guard	consent:state:{stance}	B111	1	-
+observation:reachability	acts of its own	0	0	fold	-	B112	1	-
+observation:result:{kind}	acts of its own	0	0	fold	-	B113	1	-
+ownership:{relation}:{target_kind}:{version}	acts of its own	0	0	fold count guard	reference wa_adjudication:{state}	B114	1	-
+partner_role:{role}	nothing shown	0	0	-	-	B115	1	-
+peer_reachability:{network}	nothing shown	0	0	-	-	B116	1	-
+preserve_request	nothing shown	0	0	-	reference	B117	1	-
+preserve_response	nothing shown	0	0	-	reference	B118	1	-
+progress_measure:{method_id}	read by a rule	1	0	fold	-	B119	1	evidence:{suite}:{kind}:{cell}:{prefix}.fold
+prohibited:{category}	nothing shown	0	0	-	-	B120	1	-
+provenance:build_manifest:{target}	acts of its own	0	0	fold	-	B121	1	-
 provenance:build_manifest:{target}:locale:{lang_code}	acts of its own	0	0	fold	-	B017	2	-
-provenance:file_manifest:{target}	acts of its own	0	0	fold	-	B121	1	-
-provenance:skill_import:{source}	acts of its own	0	0	fold	-	B122	1	-
+provenance:file_manifest:{target}	acts of its own	0	0	fold	-	B122	1	-
+provenance:skill_import:{source}	acts of its own	0	0	fold	-	B123	1	-
 provenance:slsa:{level}	acts of its own	0	0	fold	-	B017	2	-
-quarantine:{state}	acts of its own	0	0	fold count	reference	B123	1	-
-ratchet:flag:coordinated_voting_cluster	acts of its own	0	0	fold	-	B124	1	-
+quarantine:{state}	acts of its own	0	0	fold count	reference	B124	1	-
+ratchet:flag:coordinated_voting_cluster	acts of its own	0	0	fold	-	B125	1	-
 ratchet:flag:counter_rii:{layer}	read by a rule	1	0	fold	-	B004	5	slashing:{outcome}.guard
 ratchet:flag:density_anomaly	acts of its own	0	0	fold	-	B004	5	-
 ratchet:flag:expertise_attestation_anomaly	acts of its own	0	0	fold	-	B004	5	-
 ratchet:flag:harassment_pattern	acts of its own	0	0	fold	-	B004	5	-
 ratchet:flag:out_of_distribution_voting	acts of its own	0	0	fold	-	B004	5	-
-reconsideration:{grounds}	nothing shown	0	0	-	reference	B125	1	-
-regard:{subject_kind}	nothing shown	0	0	-	-	B126	1	-
+reconsideration:{grounds}	nothing shown	0	0	-	reference	B126	1	-
+regard:{subject_kind}	nothing shown	0	0	-	-	B127	1	-
 regime:{artifact}:{version}	nothing shown	0	0	-	-	B018	2	-
-rendezvous:route	acts of its own	0	0	guard expiry react	-	B127	1	-
-retirement:{state}	read by a rule	1	1	count change guard clock land	custody:{kind} reference	B128	1	key_grant:{axis}.guard
-revocation:{entity_type}:{reason}	read by a rule	1	0	fold change	bond_posted:{currency}	B129	1	bond_posted:{currency}.reaction
-rollback_detected:{revision_field}	nothing shown	0	0	-	-	B130	1	-
+rendezvous:route	acts of its own	0	0	guard expiry react	-	B128	1	-
+retirement:{state}	read by a rule	1	1	count change guard clock land	custody:{kind} reference	B129	1	key_grant:{axis}.guard
+revocation:{entity_type}:{reason}	read by a rule	1	0	fold change	bond_posted:{currency}	B130	1	bond_posted:{currency}.reaction
+rollback_detected:{revision_field}	nothing shown	0	0	-	-	B131	1	-
 seed_holder_voting_alignment:{cell}	read by a rule	1	0	-	-	B018	2	slashing:{outcome}.guard
-self:delegates_to	acts of its own	0	0	fold count	-	B131	1	-
-self:delegates_to:agent_occurrence	acts of its own	0	0	fold	-	B132	1	-
-session:{kind}	acts of its own	0	0	fold change expiry react	-	B133	1	-
-settlement:*	acts of its own	0	0	fold	-	B134	1	-
-slashing:{outcome}	acts of its own	0	0	count guard	moderation:{allegation_type} ratchet:flag:counter_rii:{layer} seed_holder_voting_alignment:{cell} testimonial_witness:{kind}	B135	1	-
-stream:head	read by a rule	1	0	-	-	B136	1	delivery_ack:{stream_id}.guard
+self:delegates_to	acts of its own	0	0	fold count	-	B132	1	-
+self:delegates_to:agent_occurrence	acts of its own	0	0	fold	-	B133	1	-
+session:{kind}	acts of its own	0	0	fold change expiry react	-	B134	1	-
+settlement:*	acts of its own	0	0	fold	-	B135	1	-
+slashing:{outcome}	acts of its own	0	0	count guard	moderation:{allegation_type} ratchet:flag:counter_rii:{layer} seed_holder_voting_alignment:{cell} testimonial_witness:{kind}	B136	1	-
+stream:head	read by a rule	1	0	-	-	B137	1	delivery_ack:{stream_id}.guard
 study:comparison	acts of its own	0	0	fold	-	B005	4	-
 study:link	acts of its own	0	0	fold	-	B005	4	-
 study:statement	acts of its own	0	0	fold	-	B005	4	-
 study:use	acts of its own	0	0	fold	-	B005	4	-
-system:*	nothing shown	0	0	-	-	B137	1	-
-takedown_notice:{basis}	acts of its own	0	0	count guard react clock land while	-	B138	1	-
-testimonial_witness:{kind}	read by a rule	1	0	-	-	B139	1	slashing:{outcome}.guard
-topical_relation:{kind}	acts of its own	0	0	fold	-	B140	1	-
-trace:{form}:{version}	read by a rule	1	0	-	-	B141	1	consent:community_trust.change
-trace_summary:{kind}	nothing shown	0	0	-	-	B142	1	-
-transport:canonical_rebind	read by a rule	2	0	count change	-	B143	1	identity:occurrence.change transport:{kind}.guard
-transport:{kind}	acts of its own	0	0	guard	transport:canonical_rebind	B144	1	-
-trust:{job}:{version}	read by a rule	3	1	fold change guard react expiry	-	B145	1	accord:*.fold group:roster.change mesh_config:{key}.signer_rule
+system:*	nothing shown	0	0	-	-	B138	1	-
+takedown_notice:{basis}	acts of its own	0	0	count guard react clock land while	-	B139	1	-
+testimonial_witness:{kind}	read by a rule	1	0	-	-	B140	1	slashing:{outcome}.guard
+topical_relation:{kind}	acts of its own	0	0	fold	-	B141	1	-
+trace:{form}:{version}	read by a rule	1	0	-	-	B142	1	consent:community_trust.change
+trace_summary:{kind}	nothing shown	0	0	-	-	B143	1	-
+transport:canonical_rebind	read by a rule	2	0	count change	-	B144	1	identity:occurrence.change transport:{kind}.guard
+transport:{kind}	acts of its own	0	0	guard	transport:canonical_rebind	B145	1	-
+trust:{job}:{version}	read by a rule	3	1	fold change guard react expiry	-	B146	1	accord:*.fold group:roster.change mesh_config:{key}.signer_rule
 truth_grounding:{subject}	read by a rule	1	0	-	-	B001	17	moderation_track_record:{community_key_id}.fold
 video:*	nothing shown	0	0	-	-	B002	10	-
-view_consent:{class}	nothing shown	0	0	-	-	B146	1	-
-vote:{contribution_id}	read by a rule	1	0	fold	-	B147	1	weighted_aggregate:{contribution_id}.fold
-wa_adjudication:{state}	read by a rule	1	0	fold	-	B148	1	ownership:{relation}:{target_kind}:{version}.guard
-watchlist:{id}	acts of its own	0	0	react	-	B149	1	-
-weighted_aggregate:{contribution_id}	acts of its own	0	0	fold	-	B150	1	-
-window:{state}	read by a rule	2	0	-	-	B151	1	content_class:{class}.reaction identity:occurrence.reaction
-witness_diversity:{contribution_id}	read by a rule	1	0	-	-	B152	1	moderation_track_record:{community_key_id}.fold
+view_consent:{class}	nothing shown	0	0	-	-	B147	1	-
+vote:{contribution_id}	read by a rule	1	0	fold	-	B148	1	weighted_aggregate:{contribution_id}.fold
+wa_adjudication:{state}	read by a rule	1	0	fold	-	B149	1	ownership:{relation}:{target_kind}:{version}.guard
+watchlist:{id}	acts of its own	0	0	react	-	B150	1	-
+weighted_aggregate:{contribution_id}	acts of its own	0	0	fold	-	B151	1	-
+window:{state}	read by a rule	2	0	-	-	B152	1	content_class:{class}.reaction identity:occurrence.reaction
+witness_diversity:{contribution_id}	read by a rule	1	0	-	-	B153	1	moderation_track_record:{community_key_id}.fold

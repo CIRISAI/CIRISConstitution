@@ -111,6 +111,8 @@ jobs:
         run: python3 formal/public_room/vouch_model.py --check && python3 -I formal/public_room/flood_model.py --check && python3 -I formal/public_room/canonical_flood.py --check
       - name: A household whose member lost every key, and the floor of two voices on a removal (formal/family_recovery)
         run: python3 -I formal/family_recovery/family_recovery.py --check
+      - name: Which rows an election's count reads, and a room of one (formal/moderator_election)
+        run: python3 -I formal/moderator_election/election_rows.py --check
       - name: Every lifecycle in the state table is carried by a model
         run: python3 tools/check_lifecycle_coverage.py
       - name: Every registry family fits its kind profile and the carries firewall; the Lean data is current

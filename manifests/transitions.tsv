@@ -54,6 +54,7 @@ ballot:moderation_action	withdraw	admitted	withdrawn	author	selfAct	false	attest
 ballot:moderator	attest	none	admitted	member	ranked	true	withdraw	selfAct	true	derived	cc-table	cc-table
 ballot:moderator	withdraw	admitted	withdrawn	author	selfAct	false	attest	ranked	false	cc-table	cc-table	derived
 ballot:moderator_acceptance	attest	none	admitted	winner	ranked	true	none		true	cc-table	cc-table	cc-table
+ballot:moderator_decline	attest	none	admitted	member	selfAct	false	none		true	derived	cc-table	cc-table
 ballot:tally:{poll_id}	attest	none	admitted	tally	selfAct	true	withdraw	selfAct	true	cc-table	derived	derived
 ballot:tally:{poll_id}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 benchmark:he300:{category}:{version}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
