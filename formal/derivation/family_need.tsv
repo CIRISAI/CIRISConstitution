@@ -87,7 +87,7 @@ dma:dsdma:{domain}:*	nothing shown	0	0	-	-	B001	17	-
 dma:idma:*	nothing shown	0	0	-	-	B001	17	-
 dma:pdma:*	nothing shown	0	0	-	-	B001	17	-
 duty:{kind}	nothing shown	0	0	-	reference	B076	1	-
-duty_seat:end	acts of its own	0	0	fold count	reference	B077	1	-
+duty_seat:end	acts of its own	0	0	count	reference	B077	1	-
 encyclopedia:*	acts of its own	0	0	expiry	-	B002	10	-
 event:attendance	nothing shown	0	0	-	-	B001	17	-
 event:lifecycle:{state}	acts of its own	0	0	fold	-	B078	1	-

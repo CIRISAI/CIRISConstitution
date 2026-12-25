@@ -124,3 +124,5 @@ via	value
 view	value	identifier; read by equality only
 wa_adjudication_ref	digest	the digest of the row referenced
 weight	value
+holder	key	the one key a duty seat names (duty_seat:end)	
+duty	value	a duty in force in a room, by its scope word; read by equality only	

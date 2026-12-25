@@ -1683,7 +1683,7 @@ duty_seat:end	governance	open	gap
 duty_seat:end	freshness	open	gap
 duty_seat:end	replication	open	gap
 duty_seat:end	body	open	gap
-duty_seat:end	fold	text	cc-table
+duty_seat:end	fold	unstated	generic
 duty_seat:end	subject_may_withdraw	text	derived
 duty_seat:end	accountability_record	text	derived
 duty_seat:end	may_carry_under	text	derived

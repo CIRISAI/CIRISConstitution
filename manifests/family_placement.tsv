@@ -87,7 +87,7 @@ dma:dsdma:{domain}:*	self_collective|targeted_family|targeted_room|commons		atte
 dma:idma:*	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no		CC 3.4.5.1
 dma:pdma:*	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no		CC 3.4.5.1
 duty:{kind}	self_collective|targeted_family|targeted_room|commons	the scope of the permission it attaches to, or narrower	attest|replace|withdraw	no		CC 3.1.1
-duty_seat:end	targeted_room		attest	yes	key=holder,duty; pick=union; by=reader	CC 3.1.3
+duty_seat:end	targeted_room		attest	yes		CC 3.1.3
 encyclopedia:*	self_collective|targeted_family|targeted_room|commons		attest|replace|withdraw|recant	no		CC 3.4.5.1
 event:attendance	self_collective|targeted_family|targeted_room|commons		attest|withdraw|recant	no		CC 3.4.5.1
 event:lifecycle:{state}	self_collective|targeted_family|targeted_room|commons		attest|replace	no	pick=max(asserted_at); by=reader	CC 3.4.5.1

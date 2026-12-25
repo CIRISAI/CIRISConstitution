@@ -2610,9 +2610,6 @@ Count: `moderator_recall@subject_group` (CC 4.5.13)
 
 Authorship: `counted` (CC 3.1.3)
 
-Fold:
-- `key=holder,duty; pick=union; by=reader` (CC 3.1.3)
-
 **`encyclopedia:*`** — Facts, account
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |

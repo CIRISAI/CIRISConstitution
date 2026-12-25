@@ -156,6 +156,7 @@ build_approval (build-approval-row)	"refs"	refs	always	3.1.2.1 2.4.1.1	added
 build_approval (build-approval-row)	"asserted_at"	ms-time	always	2.6.2	added
 grant (trust-confers)	"cohort_scope"	"federation"	always	2.1 3.1.2.1	added
 duty_seat_end (duty-seat-end)	"dimension"	tstr	always	3.1.3	added
+duty_seat_end (duty-seat-end)	"cohort_scope"	"community"	always	2.1	added
 duty_seat_end (duty-seat-end)	"community_id"	group-ref	always	4.5.13 3.3.4	added
 duty_seat_end (duty-seat-end)	"holder"	identity-ref	always	4.5.13	added
 duty_seat_end (duty-seat-end)	"duty"	tstr	always	4.5.13 4.5.4	added
