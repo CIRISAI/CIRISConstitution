@@ -1929,6 +1929,8 @@ nothing. Protocol replacement requires an out-of-band ceremony
 (documented per family).
 ```
 
+The flag in force is the one at the head a version names. A version that names an entrenched head and does not state `consensus_protocol_entrenched: true` concludes nothing, since an absent flag reads false and would lift the entrenchment. The same holds for a community's record.
+
 **Substrate emissions on family events**:
 - `hard_case:family_membership_change` — member added or removed
 - `hard_case:family_consensus_protocol_change` — consensus_protocol amended (only when `consensus_protocol_entrenched == false`)
