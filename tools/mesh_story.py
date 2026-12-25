@@ -82,7 +82,7 @@ class Story:
     def step(self, who, roles, oid, verb, note):
         obj = self.objects[oid]
         q = [item(t, obj) for t in enabled(obj["family"], obj["state"], roles, obj["atoms"])]
-        lock = None
+        lock = None; was_locked = self.locked
         if self.locked:
             act = obj["atoms"].get("act") or obj["atoms"].get("stage")
             lock = {"answer": lock_answer(obj["family"], verb, roles, act)}
@@ -99,7 +99,7 @@ class Story:
             obj["atoms"][f"last_{verb}_by"] = who
         self.steps.append({"n": len(self.steps)+1, "note": note, "actor": who, "standing": roles,
                            "view": {"object": oid, "family": obj["family"], "state_before": self.steps[-1]["view"]["state_after"] if self.steps and self.steps[-1]["view"]["object"] == oid else None,
-                                    "state_after": obj["state"], "atoms": dict(obj["atoms"])},
+                                    "state_after": obj["state"], "atoms": dict(obj["atoms"], **({"locked": True} if was_locked else {}))},
                            "queue": [i["verb"] for i in q], "chosen": verb if not refused else None,
                            "refused": refused, "row": row})
         if lock: self.steps[-1]["lock"] = lock

@@ -4153,7 +4153,9 @@
     "family": "chat:*",
     "state_before": null,
     "state_after": "none",
-    "atoms": {}
+    "atoms": {
+     "locked": true
+    }
    },
    "queue": [],
    "chosen": null,
@@ -4179,7 +4181,8 @@
     "state_after": "admitted",
     "atoms": {
      "act": "reported",
-     "last_attest_by": "dave"
+     "last_attest_by": "dave",
+     "locked": true
     }
    },
    "queue": [
@@ -4211,7 +4214,8 @@
     "state_before": null,
     "state_after": "admitted",
     "atoms": {
-     "last_attest_by": "dave"
+     "last_attest_by": "dave",
+     "locked": true
     }
    },
    "queue": [
@@ -4244,7 +4248,8 @@
     "state_before": null,
     "state_after": "none",
     "atoms": {
-     "stage": "proposal"
+     "stage": "proposal",
+     "locked": true
     }
    },
    "queue": [],
@@ -4269,7 +4274,9 @@
     "family": "watchlist:{id}",
     "state_before": null,
     "state_after": "none",
-    "atoms": {}
+    "atoms": {
+     "locked": true
+    }
    },
    "queue": [],
    "chosen": null,
@@ -4295,7 +4302,8 @@
     "state_after": "withdrawn",
     "atoms": {
      "last_attest_by": "dave",
-     "last_withdraw_by": "dave"
+     "last_withdraw_by": "dave",
+     "locked": true
     }
    },
    "queue": [
@@ -4328,7 +4336,8 @@
     "state_before": null,
     "state_after": "admitted",
     "atoms": {
-     "last_attest_by": "dave"
+     "last_attest_by": "dave",
+     "locked": true
     }
    },
    "queue": [
@@ -4360,7 +4369,8 @@
     "state_before": null,
     "state_after": "admitted",
     "atoms": {
-     "last_attest_by": "bob"
+     "last_attest_by": "bob",
+     "locked": true
     }
    },
    "queue": [
@@ -4393,7 +4403,8 @@
     "state_before": null,
     "state_after": "admitted",
     "atoms": {
-     "last_attest_by": "dave"
+     "last_attest_by": "dave",
+     "locked": true
     }
    },
    "queue": [

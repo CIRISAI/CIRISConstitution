@@ -30,7 +30,7 @@ key. `now` is read only against a row's own stated end, which draws an admitted 
 | # | Property | Breaks |
 |---|---|---|
 | 1 | nothing drawn that the door refuses | `draw_all` |
-| 2 | nothing admitted undrawn, unless the manifest lists it as not surfaced with its reason | `drop_exits` |
+| 2 | nothing admitted undrawn, unless the manifest lists it as not surfaced with its reason; a view of a room with no duty holder draws nothing the lock stops (CC 4.5.13, `formal/derivation/lock_reach.tsv`), held against the story's own reading of that table | `drop_exits`, `ignore_lock` |
 | 3 | a ConfirmSheet exactly when the rows widen, read from the surface they are entered on (`entered_at`; by the boolean where none is declared), or have no way back, computed from the widens and undo cells at the view's stage and not from the confirm cell; an exit is always one step | `confirm_exit`, `confirm_ignores_when`, `confirm_none`, `widens_from_self`, `confirm_ignores_stage`, `undeclared_as_own` |
 | 4 | the view is the rows: every arrival order draws the same screen, a row outside the viewer's audience changes nothing drawn, and now moves only a lapsed state | `first_held`, `ignore_audience` |
 | 5 | a fact not sent is never drawn as sent | `not_sent_as_value` |

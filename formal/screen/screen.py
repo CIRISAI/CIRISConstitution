@@ -85,11 +85,38 @@ def stage_of(cell, atoms):
     return (cell.get("stages") or {}).get((atoms or {}).get("stage"), cell["value"])
 
 
+def _lock_table():
+    out = {}
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "derivation", "lock_reach.tsv")
+    for line in open(path).read().split("\n"):
+        if line and not line.startswith("#") and not line.startswith("family\t"):
+            c = line.split("\t"); out[c[0]] = (c[1], c[2])
+    return out
+
+
+LOCK = _lock_table()
+
+
+def lock_stops(family, verb, standing, atoms):
+    """Whether a community with no duty holder stops this act (CC 4.5.13, formal/derivation/lock_reach.tsv).
+    A person's withdrawal of their own row is never stopped."""
+    if verb in ("withdraw", "recant") and "author" in standing: return False
+    answer, basis = LOCK[family]
+    if answer == "by_act":
+        acts = dict(part.split("=", 1) for part in basis.split("; "))
+        act = (atoms or {}).get("act") or (atoms or {}).get("stage")
+        act = {"acceptance": "acceptance of an admission"}.get(act, act)
+        answer = acts.get(act, acts.get("any other label"))
+    return answer in ("door", "stopped")
+
+
 def may(family, state, standing, atoms=None):
-    """The transitions the door admits for this standing in this state (CC 4.5.13, formal/event_lifecycle)."""
+    """The transitions the door admits for this standing in this state (CC 4.5.13, formal/event_lifecycle).
+    A view whose atoms say the room is locked is offered nothing the lock stops."""
     out = []
     for t in FAM.get(family, {}).get("transitions", ()):
         if t["from"] != state: continue
+        if (atoms or {}).get("locked") and "ignore_lock" not in MUT and lock_stops(family, t["verb"], standing, atoms): continue
         need = stage_of(t["roles"], atoms)
         if not need: continue
         if "not_subject" in t["roles"].get("conditions", []) and "subject" in standing: continue

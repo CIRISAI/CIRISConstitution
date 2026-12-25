@@ -90,7 +90,7 @@ SLOTS = (("chat:*", "self", "self"), ("chat:*", "community", "community"), ("cha
          ("ballot:moderator", "community", "community"))       # (family, the surface it is opened on, the scope placed at)
 PLACES = (("self", "self"), ("community", "community"), ("self", "community"), (None, "community"))   # (entered_at, scope); None: undeclared
 BREAKS = {  # break -> the property that must catch it
-    "draw_all": 1, "drop_exits": 2, "confirm_exit": 3, "confirm_ignores_when": 3, "confirm_none": 3,
+    "draw_all": 1, "drop_exits": 2, "ignore_lock": 2, "confirm_exit": 3, "confirm_ignores_when": 3, "confirm_none": 3,
     "widens_from_self": 3, "confirm_ignores_stage": 3, "undeclared_as_own": 3,
     "first_held": 4, "ignore_audience": 4, "not_sent_as_value": 5,
     "waiting_as_refused": 6, "waiting_as_done": 6, "waiting_unnamed": 6,

@@ -1,6 +1,7 @@
 property	break	verdict
 1	draw_all	caught
 2	drop_exits	caught
+2	ignore_lock	caught
 3	confirm_exit	caught
 3	confirm_ignores_stage	caught
 3	confirm_ignores_when	caught
@@ -33,7 +34,7 @@ property	break	verdict
 9	opened_as_entry	caught
 9	pick_as_entry	caught
 9	row_entry_undrawn	caught
-#	story steps	153
+#	story steps	165
 #	grid views	112320
 #	generated worlds	720
 #	writes in flight	384
