@@ -21,14 +21,14 @@
 | evidence | the attest duty; evidence offered, admitted, counted, superseded, blessed or not | `MeshLife_evidence.cfg` |
 | event | the affiliation charter and the room's event | `MeshLife_event.cfg` (the room an affiliation) |
 | ledger | the owner's ledger: head, checkpoint, fork | `MeshLife_ledger.cfg` |
-| family | the room is a household: founded with no duty holder, never locked, a person removed by two voices (CC 3.1.3.2, 3.3.4; **the two voices ruled 2026-12-24, text pending**) | `MeshLife_family.cfg` (three persons) |
+| family | the room is a household: founded with no duty holder, never locked, a person removed by two voices (CC 3.1.3.2, 3.3.4; **the two voices ruled 2026-12-24; the model was built on a text where that sentence was pending**; the rc24 head now writes it, with an exception under `founder_only` and a lone admission for a member whose keys are lost, neither modelled here) | `MeshLife_family.cfg` (three persons) |
 | seat | the agent's key seated in the room; the consent naming its key, granted and revoked; the agent's rows; a lone removal by a moderator, or in a family by any member, its withdrawal, the members' lift, and its bind on a later admission (CC 4.5.4, 4.5.13) | `MeshLife_seat.cfg` (a community), `MeshLife_seat_family.cfg` (a household, three persons) |
 | public | the room's listing, its rename, a vouch and its withdrawal, the reader's trust edges, a reply from outside the room, the reader's view (CC 3.2 public rooms, 4.4.3.34) | `MeshLife_public.cfg` |
 | study | a signer's record of a statement, its supersession, its taking back by its signer, its scope, the room's withhold of a record placed in it (CC 3.1.12) | `MeshLife_study.cfg` |
 
 Planes touch each other only through the spine, so every invariant mentions the spine and at most one plane, and a fact checked on spine plus plane holds in the product. The product of every plane on one run is beyond the checker and is not claimed. Two configurations pair a plane with another on purpose: the refusal with contact, and the seat with the household (the household changes who may remove the agent, which is the point of that run).
 
-**What closes.** Every row below was run on 2026-12-24 for this text, through the box's scheduler, with the workers stated.
+**What closes.** Every row below but `MeshLife_live.cfg` was run on 2026-12-24 for this text, through the box's scheduler, with the workers stated.
 
 | configuration | planes | result (this run) |
 |---|---|---|
@@ -52,7 +52,7 @@ Planes touch each other only through the spine, so every invariant mentions the 
 | `MeshLife_seat_family.cfg` (three persons, one row) | the agent's seat in a household: removal by any member, the lift, the bind on a later admission | closes: 936,689 states, 4 min 16 s |
 | `MeshLife_public.cfg` (one row) | the public room and its reader | closes: 780,038 states, 1 min 17 s |
 | `MeshLife_study.cfg` (one row) | the records of a study | closes: 612,998 states, 41 s |
-| `MeshLife_live.cfg` (one row, no symmetry) | halt, consent, contact; `Live_WindsDownToEnd` | not run in this session: queued behind release builds on the shared box when this was written; it last held at 11,778,817 states, 34 min 55 s, on the first story's planes, which the new planes leave unchanged when off |
+| `MeshLife_live.cfg` (one row, no symmetry) | halt, consent, contact; `Live_WindsDownToEnd` | **NOT RUN in this session**: the shared machine had no room for its 7 GB tonight, and the run was withdrawn from the queue. Last recorded 2026-11, before this change: holds, 11,778,817 states, 34 min 55 s on 12 workers. Not a current result. CI does not run it; CI checks the liveness property on `MeshLife_live_contact.cfg` (next row). |
 | `MeshLife_live_contact.cfg` (one row, no symmetry) | contact; `Live_WindsDownToEnd` | holds: 125,847 states, 16 s |
 | `MeshLife_lone_halt.cfg` | one holder may confirm a halt | fails `Inv_HaltIsMajority` |
 | `MeshLife_gone_with_device.cfg` | a person may be gone while a device of theirs is claimed | fails `Inv_DeviceHasOwner` |
@@ -78,7 +78,7 @@ Every closing configuration checks every invariant and every action property lis
 
 - *Counts.* A room's `consensus_protocol` is not modelled. An admission is modelled at its floor (one member's proposal and the joiner's acceptance), a removal and a lift at two voices besides the one removed, a recall at two voices besides the one recalled. At the bound of two or three persons those are the protocols' counts too; above it they are not checked here.
 - *The election.* The ranked ballot, the instant runoff, ties, declines, the grace and the agreement of every node on one result are abstracted to "a member is elected and accepts". That count is the chapter `moderator_election`.
-- *A family.* Removal under `founder_only` and the recovery of a lost key are undecided by the steward and are not modelled. The two-voice removal is a ruling of 2026-12-24 whose sentence is not yet in the text.
+- *A family.* The two-voice removal is a ruling of 2026-12-24; the model was written against a text where its sentence was pending. The rc24 head now states it in CC 3.3.4, 3.1.3.2 and 4.5.13, with two parts the model does not carry: under `founder_only` a founder removes alone, and a member whose keys are all lost returns under a new identity by a lone admission (policy row `family_lone_admit`, chapter `family_recovery`). The model removes by two voices under every protocol and has no lone admission.
 - *The agent's seat.* One agent, one room, one grant. Who else's revocation binds the grant ("any party's that the grant binds") is not modelled: the grant is revoked by its signer. The clean receipt that keeps a removal in force after its author's moderate seat ends is not modelled: the removal ends with the author's seat. A removal concurrent with an admission at one head, and two agents removing each other, are not modelled (the kernel's `seat` module carries them). The agent seat in a room whose roster seats voices (a private room) is not modelled.
 - *The public room.* The reader is one reader; the trust set is direct edges only, with no `curation` depth and no walk; the outside voice is one reply. The perceptual-hash tripwire at publication, the room's stream and the trust root's `mesh_config` are not modelled.
 - *The refusal.* Only the request, the invitation and the contact are modelled as what a refusal stops. Grants, messages outside a room, devices and nodes of the peer, the needed rows and their known signers are not.
