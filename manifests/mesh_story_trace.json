@@ -3,8 +3,8 @@
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",
   "transitions_sha256": "9cbe81d56601bb99dbb41e2062e86bd2244a7c5bc4e52988910ab5873cd50a74",
   "policy_sha256": "48f8195bfeef3f098cd1733d1165aef55ad36f9f329f6488bf983488539092d6",
-  "steps": 153,
-  "rows": 114,
+  "steps": 165,
+  "rows": 123,
   "errors": []
  },
  "steps": [
@@ -4107,6 +4107,369 @@
     "verb": "attest",
     "signer": "edge:ken",
     "object": "deliver:judy"
+   }
+  },
+  {
+   "n": 154,
+   "note": "Frank, the room's only moderator, resigns from the room: his own answer about himself, and the room locks",
+   "actor": "frank",
+   "standing": [
+    "self",
+    "member"
+   ],
+   "view": {
+    "object": "resign:frank",
+    "family": "membership:{stage}",
+    "state_before": null,
+    "state_after": "admitted",
+    "atoms": {
+     "stage": "resignation",
+     "last_attest_by": "frank"
+    }
+   },
+   "queue": [
+    "attest"
+   ],
+   "chosen": "attest",
+   "refused": false,
+   "row": {
+    "id": "row115",
+    "family": "membership:{stage}",
+    "verb": "attest",
+    "signer": "frank",
+    "object": "resign:frank"
+   }
+  },
+  {
+   "n": 155,
+   "note": "Dave tries to post in the locked room: refused at the door, community_locked",
+   "actor": "dave",
+   "standing": [
+    "member",
+    "registered"
+   ],
+   "view": {
+    "object": "post:3",
+    "family": "chat:*",
+    "state_before": null,
+    "state_after": "none",
+    "atoms": {}
+   },
+   "queue": [],
+   "chosen": null,
+   "refused": true,
+   "row": null,
+   "lock": {
+    "answer": "door",
+    "reason": "community_locked"
+   }
+  },
+  {
+   "n": 156,
+   "note": "Dave reports an item in the locked room: a signal of harm is never stopped",
+   "actor": "dave",
+   "standing": [
+    "member",
+    "registered"
+   ],
+   "view": {
+    "object": "report:post2",
+    "family": "content_class:{class}",
+    "state_before": null,
+    "state_after": "admitted",
+    "atoms": {
+     "act": "reported",
+     "last_attest_by": "dave"
+    }
+   },
+   "queue": [
+    "attest"
+   ],
+   "chosen": "attest",
+   "refused": false,
+   "row": {
+    "id": "row116",
+    "family": "content_class:{class}",
+    "verb": "attest",
+    "signer": "dave",
+    "object": "report:post2"
+   },
+   "lock": {
+    "answer": "exempt"
+   }
+  },
+  {
+   "n": 157,
+   "note": "Dave votes on the report: the members' vote takes effect while the room is locked",
+   "actor": "dave",
+   "standing": [
+    "member"
+   ],
+   "view": {
+    "object": "act:dave",
+    "family": "ballot:moderation_action",
+    "state_before": null,
+    "state_after": "admitted",
+    "atoms": {
+     "last_attest_by": "dave"
+    }
+   },
+   "queue": [
+    "attest"
+   ],
+   "chosen": "attest",
+   "refused": false,
+   "row": {
+    "id": "row117",
+    "family": "ballot:moderation_action",
+    "verb": "attest",
+    "signer": "dave",
+    "object": "act:dave"
+   },
+   "lock": {
+    "answer": "exempt"
+   }
+  },
+  {
+   "n": 158,
+   "note": "Bob tries to propose Erin to the locked room: refused, nobody is admitted until a moderator is seated",
+   "actor": "bob",
+   "standing": [
+    "member",
+    "founder"
+   ],
+   "view": {
+    "object": "invite:erin",
+    "family": "membership:{stage}",
+    "state_before": null,
+    "state_after": "none",
+    "atoms": {
+     "stage": "proposal"
+    }
+   },
+   "queue": [],
+   "chosen": null,
+   "refused": true,
+   "row": null,
+   "lock": {
+    "answer": "stopped",
+    "reason": "community_locked"
+   }
+  },
+  {
+   "n": 159,
+   "note": "Frank tries to act under the duty he held: refused, nobody holds a duty in a locked room",
+   "actor": "frank",
+   "standing": [
+    "moderate",
+    "member"
+   ],
+   "view": {
+    "object": "watchrow:2",
+    "family": "watchlist:{id}",
+    "state_before": null,
+    "state_after": "none",
+    "atoms": {}
+   },
+   "queue": [],
+   "chosen": null,
+   "refused": true,
+   "row": null,
+   "lock": {
+    "answer": "stopped",
+    "reason": "community_locked"
+   }
+  },
+  {
+   "n": 160,
+   "note": "Dave withdraws his own second post: a lock stops no withdrawal of a person's own row",
+   "actor": "dave",
+   "standing": [
+    "author",
+    "member"
+   ],
+   "view": {
+    "object": "post:2",
+    "family": "chat:*",
+    "state_before": null,
+    "state_after": "withdrawn",
+    "atoms": {
+     "last_attest_by": "dave",
+     "last_withdraw_by": "dave"
+    }
+   },
+   "queue": [
+    "withdraw",
+    "recant"
+   ],
+   "chosen": "withdraw",
+   "refused": false,
+   "row": {
+    "id": "row118",
+    "family": "chat:*",
+    "verb": "withdraw",
+    "signer": "dave",
+    "object": "post:2"
+   },
+   "lock": {
+    "answer": "exempt"
+   }
+  },
+  {
+   "n": 161,
+   "note": "Dave casts a ballot in the election of the locked room",
+   "actor": "dave",
+   "standing": [
+    "member"
+   ],
+   "view": {
+    "object": "vote2:dave",
+    "family": "ballot:moderator",
+    "state_before": null,
+    "state_after": "admitted",
+    "atoms": {
+     "last_attest_by": "dave"
+    }
+   },
+   "queue": [
+    "attest"
+   ],
+   "chosen": "attest",
+   "refused": false,
+   "row": {
+    "id": "row119",
+    "family": "ballot:moderator",
+    "verb": "attest",
+    "signer": "dave",
+    "object": "vote2:dave"
+   },
+   "lock": {
+    "answer": "exempt"
+   }
+  },
+  {
+   "n": 162,
+   "note": "Bob casts his",
+   "actor": "bob",
+   "standing": [
+    "member"
+   ],
+   "view": {
+    "object": "vote2:bob",
+    "family": "ballot:moderator",
+    "state_before": null,
+    "state_after": "admitted",
+    "atoms": {
+     "last_attest_by": "bob"
+    }
+   },
+   "queue": [
+    "attest"
+   ],
+   "chosen": "attest",
+   "refused": false,
+   "row": {
+    "id": "row120",
+    "family": "ballot:moderator",
+    "verb": "attest",
+    "signer": "bob",
+    "object": "vote2:bob"
+   },
+   "lock": {
+    "answer": "exempt"
+   }
+  },
+  {
+   "n": 163,
+   "note": "Dave, whom the count yields, accepts: a moderator is seated and the lock lifts",
+   "actor": "dave",
+   "standing": [
+    "member",
+    "winner"
+   ],
+   "view": {
+    "object": "seat:moderator2",
+    "family": "ballot:moderator_acceptance",
+    "state_before": null,
+    "state_after": "admitted",
+    "atoms": {
+     "last_attest_by": "dave"
+    }
+   },
+   "queue": [
+    "attest"
+   ],
+   "chosen": "attest",
+   "refused": false,
+   "row": {
+    "id": "row121",
+    "family": "ballot:moderator_acceptance",
+    "verb": "attest",
+    "signer": "dave",
+    "object": "seat:moderator2"
+   },
+   "lock": {
+    "answer": "exempt"
+   }
+  },
+  {
+   "n": 164,
+   "note": "Dave posts: the room takes posts again",
+   "actor": "dave",
+   "standing": [
+    "member",
+    "registered"
+   ],
+   "view": {
+    "object": "post:3",
+    "family": "chat:*",
+    "state_before": null,
+    "state_after": "admitted",
+    "atoms": {
+     "last_attest_by": "dave"
+    }
+   },
+   "queue": [
+    "attest"
+   ],
+   "chosen": "attest",
+   "refused": false,
+   "row": {
+    "id": "row122",
+    "family": "chat:*",
+    "verb": "attest",
+    "signer": "dave",
+    "object": "post:3"
+   }
+  },
+  {
+   "n": 165,
+   "note": "Carol opens her chat with Bob to write, its only moderator gone: she founds a new room of two, and the old one stays readable",
+   "actor": "carol",
+   "standing": [
+    "founder",
+    "member"
+   ],
+   "view": {
+    "object": "room:pair2",
+    "family": "group:roster",
+    "state_before": null,
+    "state_after": "admitted",
+    "atoms": {
+     "last_attest_by": "carol"
+    }
+   },
+   "queue": [
+    "attest"
+   ],
+   "chosen": "attest",
+   "refused": false,
+   "row": {
+    "id": "row123",
+    "family": "group:roster",
+    "verb": "attest",
+    "signer": "carol",
+    "object": "room:pair2"
    }
   }
  ]
