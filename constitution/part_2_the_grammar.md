@@ -1123,6 +1123,17 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | — | `"lifts"` | payload | `true` | where the count lifts single receipts | [2.4.1.1](#2.4.1.1) | Present only as true. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
+**The end of one duty seat by a count: the payload of a `duty_seat:end` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.3](part_3_the_namespace.md#3.1.3) | duty_seat:end with its version; the row's type is scores, with no score and no author. |
+| `community_id` | `"community_id"` | payload | `group-ref` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [3.3.4](part_3_the_namespace.md#3.3.4) | The room whose duty seat ends. |
+| — | `"holder"` | payload | `identity-ref` | always | [4.5.13](part_4_composition_governance.md#4.5.13) | The one key the seat names. |
+| — | `"duty"` | payload | `tstr` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [4.5.4](part_4_composition_governance.md#4.5.4) | One duty in force in the room: moderate, review, slash, takedown, or a duty the room's policy declares. |
+| — | `"refs"` | payload | `refs` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [2.6.1.3](#2.6.1.3) | The newest counted roster heads the voices stand on, under head and further_heads. It names no target. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
 **A receipt: the payload of an `act:ack` row**
 
 | Logical name | CBOR member | Placement | Type | Required when | CC | Note |

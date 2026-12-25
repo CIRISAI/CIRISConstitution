@@ -561,6 +561,17 @@ grant-withdrawal = {
   * tstr => ceg-value,
 }
 
+; duty_seat:end (CC 4.5.13, CC 3.1.3): counted, with no author; type scores, with no score. It names the room, the one holder and the one duty, the newest counted roster heads under refs.head, and no target. It ends that holder's seat for that duty and nothing else.
+duty-seat-end = {
+  "dimension": tstr,                        ; duty_seat:end with its version; the row's type is scores, with no score and no author.
+  "community_id": group-ref,                ; The room whose duty seat ends.
+  "holder": identity-ref,                   ; The one key the seat names.
+  "duty": tstr,                             ; One duty in force in the room: moderate, review, slash, takedown, or a duty the room's policy declares.
+  "refs": refs,                             ; The newest counted roster heads the voices stand on, under head and further_heads. It names no target.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
 ; act:ack (CC 3.1.3, CC 2.7.5): a receipt, type scores; one voice's, or a body's count with no author. It names 1 to 256 acts under refs.also ack, and no head. In a private room a seated duty holder's receipt of a joiner's acceptance, under its room key, is its acknowledgement of that joiner's binding, and the widening cites it (CC 4.5.5).
 act-ack = {
   ? "author": identity-ref,                 ; The one voice that acknowledges; a body's receipt is counted and carries none, and its subject (sub) is the body: its group id, or for the accord the lineage's name. (unless a body's count receipts)

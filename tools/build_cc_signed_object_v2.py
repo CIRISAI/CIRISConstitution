@@ -97,6 +97,7 @@ OBJECTS = [
     ("build_approval", "A pipeline's approval of an agent's build or installer: the payload of an `agent_files:build:{target}` or `agent_files:installer:{platform}` row a pipeline signs"),
     ("grant", "A grant: the members this form names of a `trust:confers` row"),
     ("grant_withdrawal", "The holders' withdrawal of a grant: the payload of a counted `withdraws` row"),
+    ("duty_seat_end", "The end of one duty seat by a count: the payload of a `duty_seat:end` row"),
     ("receipt", "A receipt: the payload of an `act:ack` row"),
     ("objection", "An objection vote: the payload of an `objection:{state}` row"),
     ("window_step", "A step of a window: the payload of a `window:{state}` row"),
@@ -849,6 +850,9 @@ def family_payloads():
             "role": "member", "cohort_scope": "family", "family_id": gref(5), "refs": {"answers": _ref(20)}, "asserted_at": t}),
         "grant-withdrawal": ("trust:.job:.version", {
             "refs": {"head": _ref(9), "target": _ref(15)}, "lifts": True, "asserted_at": t}),
+        "duty-seat-end": ("duty_seat:end", {
+            "dimension": "duty_seat:end:v1", "community_id": gref(5), "holder": iref(3), "duty": "moderate",
+            "refs": {"head": _ref(9)}, "asserted_at": t}),
         "act-ack": ("act:ack", {
             "author": iref(1), "dimension": "act:ack:v1",
             "refs": {"also": {"ack": sorted([_ref(21), _ref(22)], key=cde)}}, "asserted_at": t}),
@@ -1208,6 +1212,11 @@ def family_payload_samples():
         ("grant-withdrawal", "the payload of a counted withdraws of a grant", cde(P["grant-withdrawal"]), [
             ("a withdrawal naming nothing", D("grant-withdrawal", "refs")),
             ("lifts written as false", W("grant-withdrawal", lifts=False))]),
+        ("duty-seat-end", "duty_seat:end payload", cde(P["duty-seat-end"]), [
+            ("an end naming no holder", D("duty-seat-end", "holder")),
+            ("an end naming no duty", D("duty-seat-end", "duty")),
+            ("an end naming no room", D("duty-seat-end", "community_id")),
+            ("a duty written as a number", W("duty-seat-end", duty=1))]),
         ("act-ack", "act:ack payload", cde(P["act-ack"]), [
             ("a receipt with no refs", D("act-ack", "refs")),
             ("a receipt with no dimension", D("act-ack", "dimension")),
@@ -1820,6 +1829,9 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # the states are closed at assent and raised (CC 3.1.9.2)
         if "objects_to_attestation_id" in p or "dismisses_objection_id" in p:
             return PAYLOAD_INVALID                        # the row answered stands in refs.answers and nowhere else
+    if root == "duty-seat-end":
+        if dim != "duty_seat:end:v1" or "author" in p or "head" not in refs or "target" in refs:
+            return PAYLOAD_INVALID                        # counted, with no author; it names the roster heads and no target (CC 4.5.13)
     if root == "grant-withdrawal" and ("target" not in refs or "head" not in refs or "author" in p):
         return PAYLOAD_INVALID                            # the grant withdrawn and the head the count acts from
     return None
@@ -2327,6 +2339,9 @@ def family_payload_rule_checks():
         ("window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "also": {"ack": [_ref(28)]}}), None),
         ("window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "also": {"cites": [_ref(29)], "ack": [_ref(28)]}}), None),
         ("window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "further_prev": [_ref(31)]}), None),
+        ("duty-seat-end", dict(P["duty-seat-end"][1], author=iref(1)), None),
+        ("duty-seat-end", dict(P["duty-seat-end"][1], refs={"head": _ref(9), "target": _ref(15)}), None),
+        ("duty-seat-end", dict(P["duty-seat-end"][1], refs={}), None),
         ("grant-withdrawal", dict(P["grant-withdrawal"][1], refs={"target": _ref(15)}), None),
         ("grant-withdrawal", dict(P["grant-withdrawal"][1], refs={"head": _ref(9)}), None),
         ("holon-claim", dict(P["holon-claim"][1], cohort_scope="community"), None),
@@ -2405,7 +2420,7 @@ def family_cddl_checks(text, ftext):
 # ---------------------------------------------------------------- the family payload schema, emitted from the table
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
-                  "build_manifest", "file_manifest", "build_approval", "grant", "grant_withdrawal", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "study_statement", "study_comparison", "study_link", "study_use", "trace", "leaf_vouch", "window_step", "mesh_config",
+                  "build_manifest", "file_manifest", "build_approval", "grant", "grant_withdrawal", "duty_seat_end", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "study_statement", "study_comparison", "study_link", "study_use", "trace", "leaf_vouch", "window_step", "mesh_config",
                   "consent_replication", "consent", "config", "capacity_factor", "capacity_composite", "capacity_relay", "mls_key_package", "mls_commit", "mls_welcome",
                   "reconsideration", "quarantine", "slashing", "content_class", "content_body", "location_proof", "view_consent")
 FAMILY_RULE_HEAD = {
@@ -2445,6 +2460,7 @@ FAMILY_RULE_HEAD = {
     "trust-confers": "trust:confers (CC 3.1.2.1, CC 4.2.1): a delegates_to row counted over the holders of the bundle in force, with no author; sub is the key the grant names.",
     "membership-reply": "membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): a reply answers one row, a membership proposal, a duty conferral or a root's grant, and is placed as the row it answers. On a reply to a proposal or a conferral, author and sub are the one replying. On a reply to a root's grant (trust:confers) the author is the owner of the key the grant names, the sub is the grantee, and the row is placed at federation. Which of the three it is, is read with the answered row held, never from the absence of group. It names the one row it answers in refs.answers, and no head and no target.",
     "grant-withdrawal": "The withdraws row that ends a grant (CC 4.2.1, CC 2.4.1.1): counted over the holders of the bundle in force, with no author.",
+    "duty-seat-end": "duty_seat:end (CC 4.5.13, CC 3.1.3): counted, with no author; type scores, with no score. It names the room, the one holder and the one duty, the newest counted roster heads under refs.head, and no target. It ends that holder's seat for that duty and nothing else.",
     "act-ack": "act:ack (CC 3.1.3, CC 2.7.5): a receipt, type scores; one voice's, or a body's count with no author. It names 1 to 256 acts under refs.also ack, and no head. In a private room a seated duty holder's receipt of a joiner's acceptance, under its room key, is its acknowledgement of that joiner's binding, and the widening cites it (CC 4.5.5).",
     "owner-binding": "ownership:{relation}:{target_kind}:{version} (CC 3.2): the owner-binding, a delegates_to row authored by the owner; sub is the key owned, whose own statement over the same payload is the first-binding cosign. Its placement is cohort_scope with the group member that scope asks; a key held for an organisation names its affiliation in on_behalf_of.",
     "holon-claim": "holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration and the cut statement are unsigned blobs cited by their digests, the first and the second of evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; and the one stake's row it follows, under the also role cites; no head.",

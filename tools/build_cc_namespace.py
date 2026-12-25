@@ -297,6 +297,8 @@ def _reserved_rules():
          "a member of the roster the proposal names, one ballot a person; never a substrate self-report", "CC 4.5.13"),
         (lambda p, c: p == "ballot:moderator_acceptance",
          "the count's winner over the bound ballot set; never a substrate self-report", "CC 4.5.13"),
+        (lambda p, c: p == "duty_seat:end",
+         "the members of the room, or its duty holders, as voices of one counted row; never a substrate self-report", "CC 4.5.13"),
         (lambda p, c: p == "transport:canonical_rebind",
          "the accord's holders, counted at a strict majority of the holders of the bundle in force; never a substrate self-report", "CC 3.3.6.2"),
         # CC 5.1: a Welcome is the committer's row, its sub the joiner; never a substrate self-report.

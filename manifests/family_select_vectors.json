@@ -1,7 +1,7 @@
 {
  "_meta": {
   "cc_version": "1.0-rc24",
-  "family_model_sha256": "89f75b1b955d86d6e0250ff0a155cd5ece13b1dc3659d5e4fdad2c8ebd4e67bc",
+  "family_model_sha256": "d0ed25f2e18299c4e21f15b946aa49334c8f81ff6bec4b74ed6a580812deccbe",
   "generator": "tools/cc_family_select.py",
   "contract": "every consumer replays these against its own evaluator: for each vector, bind the leaf of `dimension` under `family` (null: the leaf is unknown), take verb, identity, group, seats and act from `ctx` (an absent key is unknown), and read the `cell`. `expect` is the answer: a count's doors, authored or counted, the second signers as [{role, member}], `unknown`, `gap`, or null where every arm reads false; `decided_by` is the deciding arm's index. An arm is false if any test is false, else unknown if any test is unknown; an unknown arm before the decider makes the answer unknown. Where the answer is `subject`, `admits` says whether the statement is admitted: true when ctx `iss` equals ctx `sub`, false when it differs, `unknown` when either is absent. A vector with `voice` offers a statement in that role over the row: `admits` is true only when the second_signers answer names the role",
   "keys": {
@@ -16,7 +16,7 @@
   },
   "counts": {
    "false_beats_unknown": 8,
-   "holds": 107,
+   "holds": 109,
    "no_arm": 2,
    "not_holds": 72,
    "order": 2,
@@ -667,6 +667,30 @@
    "leaf": "sample",
    "ctx": {},
    "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "duty_seat:end",
+   "cell": "count",
+   "dimension": "duty_seat:end:v1",
+   "matcher_family": "duty_seat:end",
+   "leaf": "",
+   "ctx": {},
+   "expect": "moderator_recall@subject_group",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "duty_seat:end",
+   "cell": "authorship",
+   "dimension": "duty_seat:end:v1",
+   "matcher_family": "duty_seat:end",
+   "leaf": "",
+   "ctx": {},
+   "expect": "counted",
    "decided_by": 0,
    "kind": "holds",
    "why": "arm 0 (*) is the first that holds"

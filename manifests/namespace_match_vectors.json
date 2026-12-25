@@ -1,7 +1,7 @@
 {
   "_meta": {
     "cc_version": "1.0-rc24",
-    "registry_sha256": "b0ee19f8e9a03b891d20a7b42606ff907e3e6a49f868e10d1c945aa7687922d7",
+    "registry_sha256": "17c5e439829576fc8ff16ff5a1bf5b16763165e6b1aed25d108da7f982b1d582",
     "generator": "tools/cc_namespace_match.py",
     "contract": "every consumer replays these against its own matcher; expected (family, refusal) per dimension, exactly as the reference answers them \u2014 a malformed form is attributed to the registered leaf it mutates where one exists, else to its wildcard parent. Patterns are applied whole-segment (full-match): a `$` anchor never admits a trailing newline"
   },
@@ -3479,6 +3479,42 @@
       "family": "duty:{kind}",
       "refusal": "namespace_dimension_case_malformed",
       "why": "a vocab segment carrying uppercase is malformed, never folded (R3)"
+    },
+    {
+      "dimension": "duty_seat:end:v1",
+      "family": "duty_seat:end",
+      "refusal": null,
+      "why": "instantiated sample resolves to its row"
+    },
+    {
+      "dimension": "duty_seat:end:V1",
+      "family": "duty_seat:end",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "an uppercase version tail is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "duty_seat:end:v1:v2",
+      "family": "duty_seat:end",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a duplicated version tail is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "duty_seat:end:v1beta",
+      "family": "duty_seat:end",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a version-shaped tail that fails the version pattern is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "Duty_seat:end:v1",
+      "family": "duty_seat:end",
+      "refusal": "namespace_dimension_case_malformed",
+      "why": "a case-mutated registered stem is malformed, not open vocabulary"
+    },
+    {
+      "dimension": "duty_seat:end",
+      "family": "duty_seat:end",
+      "refusal": "missing_version_segment",
+      "why": "the trailing version segment is mandatory (R3 version_segment)"
     },
     {
       "dimension": "encyclopedia:leaf:v1",

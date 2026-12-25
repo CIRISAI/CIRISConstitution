@@ -258,7 +258,7 @@
     "generator": "tools/build_cc_namespace.py",
     "n_components": 11,
     "n_components_normative": 8,
-    "n_families": 200,
+    "n_families": 201,
     "per_component": {
       "accord-agent": 36,
       "anti-sybil": 6,
@@ -267,7 +267,7 @@
       "holon": 2,
       "lens": 9,
       "node": 54,
-      "persist": 38,
+      "persist": 39,
       "registry": 20,
       "study": 4,
       "transport-delivery": 11
@@ -330,7 +330,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "b0ee19f8e9a03b891d20a7b42606ff907e3e6a49f868e10d1c945aa7687922d7",
+    "registry_sha256": "17c5e439829576fc8ff16ff5a1bf5b16763165e6b1aed25d108da7f982b1d582",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -345,7 +345,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "0bc3845bf3c476a16ac6d284b22a45f36a0c1284a8a2e616cfaae8e7796babb8"
+    "source_sha256": "5f16814a6860dc516ac380ac78748380c0018fc89e15ee70ac22568915c769a7"
   },
   "families": [
     {
@@ -2548,6 +2548,29 @@
         {
           "class": "vocab",
           "segment": "{kind}"
+        }
+      ]
+    },
+    {
+      "cc_section": "3.1.3",
+      "description": "The end of one duty seat by a count (CC 4.5.13): community_id, holder (the one key the seat names) and duty (one duty in force in the room).",
+      "owning_component": "persist",
+      "owning_repo": "CIRISPersist",
+      "polarity": "signed",
+      "prefix": "duty_seat:end",
+      "reserved": true,
+      "reserved_rule": {
+        "cc_ref": "CC 4.5.13",
+        "rule": "the members of the room, or its duty holders, as voices of one counted row; never a substrate self-report"
+      },
+      "segments": [
+        {
+          "class": "literal",
+          "segment": "duty_seat"
+        },
+        {
+          "class": "literal",
+          "segment": "end"
         }
       ]
     },

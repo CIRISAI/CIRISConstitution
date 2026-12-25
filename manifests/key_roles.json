@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "1effac790d58b9ae4b9160cb976695ac169165ba4bd63c24ea140515a48c215e",
-   "formal/derivation/signer_kind.tsv": "72dc14bf5be54d03224fa15df140d6eee25b2bfbff36ba077c112c23a7ef05e2"
+   "manifests/transitions.json": "18924ffa11cb9c78f3f37c460b2c85dd694b4947fb18885ce60618b864c03734",
+   "formal/derivation/signer_kind.tsv": "6f1e07c8794b9b05bcc7103a44989653e055b646c104c47a9db496c31bab17c6"
   },
   "kinds": [
    "person",
@@ -63,8 +63,8 @@
    ]
   },
   "counts": {
-   "uses": 533,
-   "transitions": 494,
+   "uses": 534,
+   "transitions": 495,
    "open_uses": 0,
    "open_questions": 0
   },
@@ -4157,6 +4157,23 @@
    "rule": "actor_content",
    "cc_ref": "CC 3.1.1 (registry); CC 3.4.7.3 Clause C, Clause E",
    "at": "P3:24, P3:2585, P3:2613"
+  },
+  {
+   "use": "duty_seat:end#attest:none>admitted",
+   "family": "duty_seat:end",
+   "verb": "attest",
+   "leaf": null,
+   "roles": [
+    "member"
+   ],
+   "kinds": [
+    "person"
+   ],
+   "open": false,
+   "question": null,
+   "rule": "vote",
+   "cc_ref": "CC 3.1.3 (registry); CC 4.5.13 the members' recall and the duty holders' own count",
+   "at": "P3:301, P4:2138"
   },
   {
    "use": "encyclopedia:*#attest:none>admitted",
@@ -9956,6 +9973,7 @@
    "duty:{kind}#attest:none>admitted",
    "duty:{kind}#supersede:admitted>superseded",
    "duty:{kind}#withdraw:admitted>withdrawn",
+   "duty_seat:end#attest:none>admitted",
    "encyclopedia:*#attest:none>admitted",
    "encyclopedia:*#recant:admitted>recanted",
    "encyclopedia:*#supersede:admitted>superseded",

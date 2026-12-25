@@ -210,6 +210,7 @@ dma:pdma:*	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc
 duty:{kind}	attest	none	admitted		selfAct	true	withdraw	selfAct	true	gap	derived	derived
 duty:{kind}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 duty:{kind}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
+duty_seat:end	attest	none	admitted	member	cosigned	false	none		true	derived	cc-table	cc-table
 encyclopedia:*	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 encyclopedia:*	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 encyclopedia:*	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
