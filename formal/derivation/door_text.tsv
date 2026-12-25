@@ -14,7 +14,7 @@ self_roster_evict	opener_counts	yes	CC 3.3.6.4	a strict majority of the live ros
 self_roster_evict	silent	at_window	CC 3.3.6.4	for an eviction the target was silent all window (a row of the target made after the newest one the held row cites answers the proposal and proves the key is not lost)
 moderator_election	opener	none	CC 4.5.13	Nothing signed opens an election, since a seat that reaches the end its own row states has no row of its ending.
 moderator_election	options	roster	CC 4.5.13	The **ballot is the roster**, every member a candidate
-moderator_election	decline	next	CC 4.5.13	A winner who declines, or is silent past a grace the room's policy names, passes the duty to the next in runoff order, and so on.
+moderator_election	decline	next	CC 4.5.13	A winner who declines, or is silent past a grace the room's policy names, is struck as a candidate, and the count runs again without them, and so on.
 takedown_withhold	answers	reversed by review; lift by members	CC 4.5.3	They are withheld while an admitted notice stands against them with no admitted reversal and no admitted lift by the members
 decay_stage	answers	none	CC 4.4.3.26	the party running the protocol emits each stage per its published `decay_protocol` stage map
 poll	tally	member	CC 6.1.9	The same two tally members fold it, and the result is `ballot:tally:{poll_id}:v1`, recomputed by every member.

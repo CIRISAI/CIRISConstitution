@@ -58,8 +58,11 @@ Worked examples by `decide`: a three-way tie for weakest that the declared count
 | E7 | a decline that has the acceptance in its past unseats nobody | a late decline unseating |
 | E8 | an acceptance whose set leaves out a row of the election in its past seats nobody | such an acceptance counted |
 | E9 | a ballot naming another election is not counted | any id counted |
+| E10 | candidates whom no counting ballot places first are eliminated together before the weakest is sought, so five persons of whom nobody ranks two still elect | a tie among the unranked stopping the count |
 
-980,937 rooms; every expected answer holds; 11 of 11 planted errors caught.
+A person with no key that stands, by rows the acceptance names, is read as a person whose resignation is in the set: out of the electorate and no candidate. A member who may not hold the duty is read as a decline in the set: struck as a candidate, their ballot counting. The early close, the landing an acceptance names and the reading of a later row in its own causal past are decided in the kernel's model of the election, not here.
+
+980,937 rooms; every expected answer holds; 12 of 12 planted errors caught.
 
 **What it does not model.** Two acceptances over different sets (the larger stands, `ElectionSeat.tla` and the register's row), the clocks, and a room of more than three. The causal past is modelled by three places of a decline and by one left-out row, not as a graph.
 

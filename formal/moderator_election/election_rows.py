@@ -18,6 +18,14 @@ Expected answers, written before the search:
   E8  an acceptance whose set leaves out a row of the election in its own past
       seats nobody
   E9  a ballot naming another election is not counted
+  E10 candidates whom no counting ballot places first are eliminated together before
+      the weakest is sought: five persons, two of them ranked by nobody, still elect
+
+Two persons the text names are read here through fields the worlds already have. A person
+with no key that stands, by rows the acceptance names, is out of the electorate and no
+candidate, exactly as a person whose resignation is in the set (`left`). A member who may
+not hold the duty is struck as a candidate and their ballot counts, exactly as a decline
+in the set (`declined` = 'before').
 """
 import itertools, sys, hashlib
 
@@ -26,7 +34,7 @@ def subsets(xs, upto=None):
     upto = len(xs) if upto is None else upto
     return map(frozenset, itertools.chain.from_iterable(itertools.combinations(xs, k) for k in range(upto + 1)))
 
-def irv(bs, cands):
+def irv(bs, cands, plant=None):
     """Instant runoff; a tie for weakest seats nobody."""
     cands = set(cands)
     while cands:
@@ -41,6 +49,10 @@ def irv(bs, cands):
         for c, v in tops.items():
             if 2 * v > n:
                 return c
+        unranked = {c for c in cands if not tops.get(c)}
+        if unranked and plant != 'literal_tie':
+            cands -= unranked                         # E10: together, and no ballot moves
+            continue
         low = min(tops.get(c, 0) for c in cands)
         weakest = [c for c in cands if tops.get(c, 0) == low]
         if len(weakest) != 1:
@@ -62,7 +74,7 @@ def count(w, plant=None):
     floor = 2 if plant == 'floor_two' else min(2, n)
     if n == 0 or len(bs) < max(floor, 1):
         return None
-    return irv(bs, live - struck)
+    return irv(bs, live - struck, plant)
 
 def seat(w, plant=None):
     roster, ballots, left, declined, omitted = w
@@ -133,6 +145,8 @@ def check(plant=None):
     for k, ok in reach.items():
         if not ok:
             fail('E1' if len(k[0]) == 1 else 'E2', k)
+    if irv([(0,), (0,), (1,), (1,), (2, 0)], range(5), plant) != 0:
+        fail('E10', 'two candidates nobody ranks stop the count')
     s1 = [('s1', frozenset(), True)]
     base = election_id('room', s1, set(), plant)
     if election_id('room', s1, {'b0', 'leave1', 'decline2'}, plant) != base:
@@ -150,7 +164,7 @@ def check(plant=None):
 
 PLANTS = {'floor_two': 'E1', 'floor_named': 'E2', 'decliner_no_vote': 'E2', 'leaver_votes': 'E3',
           'decline_lost': 'E4', 'concurrent_seats': 'E4', 'id_all_rows': 'E6', 'lost_seats': 'E6',
-          'late_decline_unseats': 'E7', 'omit_ok': 'E8', 'any_id': 'E9'}
+          'late_decline_unseats': 'E7', 'omit_ok': 'E8', 'any_id': 'E9', 'literal_tie': 'E10'}
 
 if __name__ == '__main__':
     seen, bad = check()
