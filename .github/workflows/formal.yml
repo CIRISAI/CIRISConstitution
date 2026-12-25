@@ -597,11 +597,11 @@ jobs:
         run: |
           set +e
           java -XX:+UseParallelGC -Xmx6g -cp ../../tla2tools.jar tlc2.TLC -workers auto -metadir "$RUNNER_TEMP/ml-st" -deadlock -config MeshLife.cfg MeshLife.tla || exit 1
-          for f in spine channel contact identity content moderation moderation_halt wa deferral goal evidence event ledger; do
+          for f in spine channel contact refusal identity content moderation moderation_halt wa deferral goal evidence event ledger family seat seat_family public study; do
             java -XX:+UseParallelGC -Xmx6g -cp ../../tla2tools.jar tlc2.TLC -workers auto -metadir "$RUNNER_TEMP/ml-$f" -deadlock -config MeshLife_$f.cfg MeshLife.tla || exit 1
           done
           java -XX:+UseParallelGC -Xmx6g -cp ../../tla2tools.jar tlc2.TLC -workers auto -metadir "$RUNNER_TEMP/ml-lv" -deadlock -config MeshLife_live_contact.cfg MeshLife.tla || exit 1
-          for t in lone_halt gone_with_device gone_stewarding; do
+          for t in lone_halt gone_with_device gone_stewarding lone_family_removal agent_without_consent stale_listing other_voids; do
             java -Xmx3g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/ml-$t" -deadlock -config MeshLife_$t.cfg MeshLife.tla | tee $t.log
             grep -q "is violated" $t.log || exit 1
           done

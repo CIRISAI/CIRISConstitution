@@ -7,11 +7,11 @@ Start here. Everything in this directory is a chapter of one story, told in orde
 1. **Three people sit down** and perform the genesis ceremony. Out comes the bundle, three seated holders, and the first canonical node, owned by nobody yet.
 2. **The canonical gets an owner**, an announced person, and only then does it serve. Nothing below needs it.
 3. **A person arrives**: a key, a claimed device, an announcement. Now strangers can find them.
-4. **Two people become contacts.** The request crosses a forwarder sealed; after the acceptance they go direct, and the forwarder holds nothing about them.
-5. **A room is founded.** Members propose, the proposed accept or decline, members resign, the others remove; an empty room dissolves.
-6. **Members write.** A row is written, withdrawn, purged, and never comes back.
-7. **A person consents** to their traces being captured, and revokes.
-8. **An agent is bonded** to a steward, handed over, frozen, retired. One way only.
+4. **Two people become contacts.** The request crosses a forwarder sealed; after the acceptance they go direct, and the forwarder holds nothing about them. A node may refuse a peer, and then takes nothing new from them but the rows of a room both are in.
+5. **A room is founded.** Members propose, the proposed accept or decline, members resign, the others remove by two voices at the least; a community with no moderator locks and elects one; a household has no moderator and never locks; an empty room dissolves.
+6. **Members write.** A row is written, withdrawn, purged, and never comes back. A public room is listed for a reader only through a vouch in the reader's own trust set, and nobody bans it. A study record is its signer's alone to take back.
+7. **A person consents** to their traces being captured, and revokes. An agent acts in a room only under its own owner's consent.
+8. **An agent is bonded** to a steward, handed over, frozen, retired. One way only. Seated in a room, it is removed by one moderator, or one member of a family, at once.
 9. **The holders halt.** One latches, a lone latch lapses, a majority confirms and resumes.
 10. **The mesh winds down.** A majority decides; nothing new is born; everything alive runs to its own end; the mesh has ended.
 
@@ -21,7 +21,7 @@ What a node computes from the rows it holds is one function, the kernel. Its inp
 
 ## One model of the whole story
 
-[`mesh_life/MeshLife.tla`](mesh_life/) has one action per sentence above and closes: three holders, two people with a device each, one room, two rows, one agent. Every path from the ceremony reaches the end, nobody is ever left owning nothing or owned by no one, a confirmed halt was always a majority, and once the holders decide to wind down the mesh always ends. Three twins loosen one rule each and fail. The numbers are in its [README](mesh_life/README.md).
+[`mesh_life/MeshLife.tla`](mesh_life/) has one action per sentence in bold of its story and closes: three holders, two people with a device each (three in the household), one room, two rows, one agent. Every path from the ceremony reaches the end, nobody is ever left owning nothing or owned by no one, a confirmed halt was always a majority, and once the holders decide to wind down the mesh always ends. Seven twins loosen one rule each and fail. The numbers are in its [README](mesh_life/README.md).
 
 ## The kernel
 
@@ -108,7 +108,7 @@ Each line below is a step the one above forces. Nothing in a lower step may say 
 1. **Ethics.** Meta-Goal M-1 ([CC 1.1](../constitution/part_1_foundation.md)), the principled decision algorithm and its order of principles with the most vulnerable party as the tie-break ([CC 1.3](../constitution/part_1_foundation.md)), the Recursive Golden Rule that binds every principal including the steward and CIRIS L3C ([CC 1.13.2](../constitution/part_1_foundation.md)), the fail-secure posture that keeps the halt in human hands ([CC 1.5](../constitution/part_1_foundation.md)), and deferral to a named human when the agent is unsure ([CC 1.9](../constitution/part_1_foundation.md)).
 2. **Promises.** Eleven promises written once for human and AI participants alike, each paired with the power that could break it and the check on that power: [`constitution/digest/00_guarantees.md`](../constitution/digest/00_guarantees.md) (the G rows), the plain rules for a user and the digest for an operator beside it. Every promise line carries a marker stamped from data: works today, being built with its ticket, a rule with no code yet, or modelled.
 3. **Rules.** The decimal sections of Parts 2 to 8: what a row is, who may sign it, what a substrate refuses and with which token. A promise that no rule carries is incomplete; a rule that no promise needs is suspect.
-4. **Invariants.** Each rule that can be stated as something that never happens, or always eventually happens, is written as a property: 321 of them today, across 21 models, in [`INVARIANTS.tsv`](INVARIANTS.tsv), each with its CC decimal, its claim id and its verdict, and each restated over one shared vocabulary.
+4. **Invariants.** Each rule that can be stated as something that never happens, or always eventually happens, is written as a property: 341 of them today, across 21 models, in [`INVARIANTS.tsv`](INVARIANTS.tsv), each with its CC decimal, its claim id and its verdict, and each restated over one shared vocabulary.
 5. **The state table.** That vocabulary: [`STATE_TABLE.tsv`](STATE_TABLE.tsv) names the states a mesh node and the things around it can be in (242 states over 81 variables in 12 planes), where the text defines each, which row enters it, who signs, and which model realises it. A state the text defines and no model constrains is listed as such, because the gap is the point.
 6. **Plane models.** One checked model per plane: the standing verdict, the accord halt and its roster arithmetic, the keys under one self, the mesh of blobs and cohorts and roots, delegation and licences and grants, the participant guarantees, erasure. Each has a configuration that closes and must-fail twins, each twin named after the wrong reading it encodes, so a reader sees what the rule prevents and not only that it holds. Where the text admitted two readings, both were run and the counterexample for the rejected one is shown.
 7. **The spine.** [`cewp_node/CewpNode.tla`](cewp_node/CewpNode.tla) composes the planes over the state table and checks only what no plane sees alone: the halt is not a trust leg, an evicted key's authority ends, replication follows consent, a local row never leaves, leaving is one act. Its breaker twin encodes a trust verdict that folds the halt latch, the one cross-plane defect the spine exists to catch, and fails as it must.

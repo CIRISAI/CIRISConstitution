@@ -3,7 +3,7 @@
   "source": "tools/build_csd4_chain.py",
   "pins": {
    "state_table_sha256": "de3bceb432d393ec73ecc6960f12d752d16a0636e184cf55ac71fa1005504da6",
-   "invariants_sha256": "160a94d7eff1b0e703c99bd43190f71e0324ff7fc04d377eeb93aefcc329be8f",
+   "invariants_sha256": "3bf89d87d99a383e3e2c0e566b4b99b90a964dae59672b92982f55bbd32d78d7",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
    "claims_sha256": "626c8dfe58540175cc3bac9fb71e8ebf627e8365bbfa2031ae0d0f532c578f75",
@@ -29,7 +29,7 @@
   "counts": {
    "atoms": 156,
    "states": 242,
-   "invariants": 321,
+   "invariants": 341,
    "claims": 610,
    "entries": 20,
    "refusal_tokens": 176
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "d46ea2bb8f4d8d44c39e235692bafde3eed8ea7ff53cda3880fa99ae15e9ad63"
+  "chain_sha256": "ad125c623ccd39712427e38860b685dad64794433967c507ef4f30ba99cbdd66"
  },
  "chain": [
   {
@@ -7508,6 +7508,15 @@
      "kind": "safety",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.47",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_RefusalIsTheNodesOwn",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -7990,6 +7999,15 @@
      "model": "mesh_life",
      "source": "formal/mesh_life/MeshLife.tla",
      "symbol": "Inv_WaPersonIsAnnounced",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.47",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_RefusalIsTheNodesOwn",
      "kind": "safety",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
@@ -14024,6 +14042,24 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "ML.60",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_ModerationReachesOnlyItsRoom",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.62",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_OneScopePerGroup",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "RG.aud",
      "model": "receipt_gate",
      "source": "formal/receipt_gate/ReceiptGate.tla",
@@ -15001,6 +15037,24 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "ML.60",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_ModerationReachesOnlyItsRoom",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.62",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_OneScopePerGroup",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "RG.aud",
      "model": "receipt_gate",
      "source": "formal/receipt_gate/ReceiptGate.tla",
@@ -15514,6 +15568,69 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.48",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalTakesNoRequest",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.51",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyRemovalHadTwoVoices",
+     "kind": "safety",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -15708,6 +15825,65 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -16987,6 +17163,42 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "ML.45",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedReadOnly",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.54",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_AgentActsOnlyUnderOwnersGrant",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.61",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_ARowActsInItsOwnGroup",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "RG.form",
      "model": "receipt_gate",
      "source": "formal/receipt_gate/ReceiptGate.tla",
@@ -17239,6 +17451,30 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
       }
      ]
     },
@@ -18200,6 +18436,51 @@
      "kind": "safety",
      "claim_id": "CLM-affiliation-dissolution",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.50",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyHasNoDutyHolder",
+     "kind": "safety",
+     "claim_id": "CLM-family-subject",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.52",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_AgentSeatOnABondedAgent",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.56",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_ListedOnlyThroughTrust",
+     "kind": "safety",
+     "claim_id": "CLM-public-community",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.58",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_NobodyBansARoom",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-no-ban",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.59",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_UnlistedOnlyByTheReadersSet",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-trust-root",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -18250,6 +18531,90 @@
       {
        "kind": "staged",
        "ticket": "CIRISPersist#1143"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-family-subject",
+     "cc_ref": "3.3.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/admission.rs",
+       "symbols": [
+        "validate_family_members"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-public-community",
+     "cc_ref": "3.2",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#735"
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/public_room.rs",
+       "symbols": [
+        "check_public_room_conformance"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/public_room.rs",
+       "symbols": [
+        "check_community_listing_admission"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-trust-root",
+     "cc_ref": "4.4.3.34",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/trust_root.rs",
+       "symbols": [
+        "check_trust_charter_admission"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/trust_root.rs",
+       "symbols": [
+        "trust_root_valid"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/trust_root.rs",
+       "symbols": [
+        "ConferralPlane"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/trust_root.rs",
+       "symbols": [
+        "resolve_transit_eligibility"
+       ]
       }
      ]
     },
@@ -18752,34 +19117,6 @@
      ]
     },
     {
-     "claim_id": "CLM-public-community",
-     "cc_ref": "3.2",
-     "status": "staged",
-     "join": "by_section",
-     "evidence": [
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#735"
-      },
-      {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/public_room.rs",
-       "symbols": [
-        "check_public_room_conformance"
-       ]
-      },
-      {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/public_room.rs",
-       "symbols": [
-        "check_community_listing_admission"
-       ]
-      }
-     ]
-    },
-    {
      "claim_id": "CLM-halt-not-a-trust-leg",
      "cc_ref": "3.2",
      "status": "established",
@@ -18981,22 +19318,6 @@
        "kind": "lean",
        "repo": "@formal/audience_view/AudienceView.lean#public_roster_decides_membership,stranger_decides_announced,stranger_never_learns_owned_route,stranger_never_learns_contacts,stranger_never_learns_scoped,stranger_never_learns_sealed_occurrence,stranger_closed_hold,stranger_not_closed_binding",
        "object": ""
-      }
-     ]
-    },
-    {
-     "claim_id": "CLM-family-subject",
-     "cc_ref": "3.3.4",
-     "status": "established",
-     "join": "by_section",
-     "evidence": [
-      {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/admission.rs",
-       "symbols": [
-        "validate_family_members"
-       ]
       }
      ]
     },
@@ -19315,6 +19636,69 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.48",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalTakesNoRequest",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.51",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyRemovalHadTwoVoices",
+     "kind": "safety",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -19509,6 +19893,65 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -19923,6 +20366,69 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.48",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalTakesNoRequest",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.51",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyRemovalHadTwoVoices",
+     "kind": "safety",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -20117,6 +20623,65 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -20353,6 +20918,51 @@
      "kind": "safety",
      "claim_id": "CLM-affiliation-dissolution",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.50",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyHasNoDutyHolder",
+     "kind": "safety",
+     "claim_id": "CLM-family-subject",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.52",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_AgentSeatOnABondedAgent",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.56",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_ListedOnlyThroughTrust",
+     "kind": "safety",
+     "claim_id": "CLM-public-community",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.58",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_NobodyBansARoom",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-no-ban",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.59",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_UnlistedOnlyByTheReadersSet",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-trust-root",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -20448,6 +21058,90 @@
       {
        "kind": "staged",
        "ticket": "CIRISPersist#1143"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-family-subject",
+     "cc_ref": "3.3.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/admission.rs",
+       "symbols": [
+        "validate_family_members"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-public-community",
+     "cc_ref": "3.2",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#735"
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/public_room.rs",
+       "symbols": [
+        "check_public_room_conformance"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/public_room.rs",
+       "symbols": [
+        "check_community_listing_admission"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-trust-root",
+     "cc_ref": "4.4.3.34",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/trust_root.rs",
+       "symbols": [
+        "check_trust_charter_admission"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/trust_root.rs",
+       "symbols": [
+        "trust_root_valid"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/trust_root.rs",
+       "symbols": [
+        "ConferralPlane"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/trust_root.rs",
+       "symbols": [
+        "resolve_transit_eligibility"
+       ]
       }
      ]
     },
@@ -20945,34 +21639,6 @@
        "path": "src/federation/trust_root.rs",
        "symbols": [
         "names_no_trust_job"
-       ]
-      }
-     ]
-    },
-    {
-     "claim_id": "CLM-public-community",
-     "cc_ref": "3.2",
-     "status": "staged",
-     "join": "by_section",
-     "evidence": [
-      {
-       "kind": "staged",
-       "ticket": "CIRISServer#735"
-      },
-      {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/public_room.rs",
-       "symbols": [
-        "check_public_room_conformance"
-       ]
-      },
-      {
-       "kind": "impl",
-       "repo": "CIRISPersist",
-       "path": "src/federation/public_room.rs",
-       "symbols": [
-        "check_community_listing_admission"
        ]
       }
      ]
@@ -21546,6 +22212,69 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.48",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalTakesNoRequest",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.51",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyRemovalHadTwoVoices",
+     "kind": "safety",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -21744,6 +22473,65 @@
      ]
     },
     {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-audience-view-private-room",
      "cc_ref": "3.1.3.2",
      "status": "established",
@@ -21826,6 +22614,60 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.45",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedReadOnly",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.50",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyHasNoDutyHolder",
+     "kind": "safety",
+     "claim_id": "CLM-family-subject",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "ME.same",
      "model": "moderator_election",
      "source": "formal/moderator_election/ElectionSeat.tla",
@@ -21884,22 +22726,10 @@
      ]
     },
     {
-     "claim_id": "CLM-moderator-election",
-     "cc_ref": "4.5.13",
-     "status": "staged",
-     "join": "by_invariant",
-     "evidence": [
-      {
-       "kind": "staged",
-       "ticket": "CIRISPersist#1195"
-      }
-     ]
-    },
-    {
      "claim_id": "CLM-registry-named",
      "cc_ref": "4.5.4",
      "status": "established",
-     "join": "by_section",
+     "join": "by_invariant",
      "evidence": [
       {
        "kind": "test",
@@ -21916,6 +22746,57 @@
        "symbols": [
         "existence_verdict"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-family-subject",
+     "cc_ref": "3.3.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/admission.rs",
+       "symbols": [
+        "validate_family_members"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -24639,6 +25520,33 @@
      "kind": "safety",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.52",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_AgentSeatOnABondedAgent",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.54",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_AgentActsOnlyUnderOwnersGrant",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.55",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_SeatStandsWhenConsentEnds",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -25207,6 +26115,33 @@
      "kind": "safety",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.52",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_AgentSeatOnABondedAgent",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.54",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_AgentActsOnlyUnderOwnersGrant",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.55",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_SeatStandsWhenConsentEnds",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -25692,6 +26627,15 @@
      "model": "mesh_life",
      "source": "formal/mesh_life/MeshLife.tla",
      "symbol": "Inv_WaPersonIsAnnounced",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.47",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_RefusalIsTheNodesOwn",
      "kind": "safety",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
@@ -34668,6 +35612,69 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.48",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalTakesNoRequest",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.51",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyRemovalHadTwoVoices",
+     "kind": "safety",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -34862,6 +35869,65 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -35170,6 +36236,69 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.48",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalTakesNoRequest",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.51",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyRemovalHadTwoVoices",
+     "kind": "safety",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -35364,6 +36493,65 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -35672,6 +36860,69 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.48",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalTakesNoRequest",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.51",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyRemovalHadTwoVoices",
+     "kind": "safety",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -35866,6 +37117,65 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -36174,6 +37484,69 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.48",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalTakesNoRequest",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.51",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyRemovalHadTwoVoices",
+     "kind": "safety",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -36368,6 +37741,65 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -36676,6 +38108,69 @@
      "kind": "safety-temporal",
      "claim_id": "CLM-report-or-raise",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.48",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalTakesNoRequest",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.51",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyRemovalHadTwoVoices",
+     "kind": "safety",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -36874,6 +38369,65 @@
      ]
     },
     {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-audience-view-private-room",
      "cc_ref": "3.1.3.2",
      "status": "established",
@@ -36955,6 +38509,60 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.45",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedReadOnly",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.50",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyHasNoDutyHolder",
+     "kind": "safety",
+     "claim_id": "CLM-family-subject",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "ME.same",
      "model": "moderator_election",
      "source": "formal/moderator_election/ElectionSeat.tla",
@@ -37013,22 +38621,10 @@
      ]
     },
     {
-     "claim_id": "CLM-moderator-election",
-     "cc_ref": "4.5.13",
-     "status": "staged",
-     "join": "by_invariant",
-     "evidence": [
-      {
-       "kind": "staged",
-       "ticket": "CIRISPersist#1195"
-      }
-     ]
-    },
-    {
      "claim_id": "CLM-registry-named",
      "cc_ref": "4.5.4",
      "status": "established",
-     "join": "by_section",
+     "join": "by_invariant",
      "evidence": [
       {
        "kind": "test",
@@ -37045,6 +38641,57 @@
        "symbols": [
         "existence_verdict"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-family-subject",
+     "cc_ref": "3.3.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/admission.rs",
+       "symbols": [
+        "validate_family_members"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -37164,6 +38811,60 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.45",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedReadOnly",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.50",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyHasNoDutyHolder",
+     "kind": "safety",
+     "claim_id": "CLM-family-subject",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "ME.same",
      "model": "moderator_election",
      "source": "formal/moderator_election/ElectionSeat.tla",
@@ -37222,22 +38923,10 @@
      ]
     },
     {
-     "claim_id": "CLM-moderator-election",
-     "cc_ref": "4.5.13",
-     "status": "staged",
-     "join": "by_invariant",
-     "evidence": [
-      {
-       "kind": "staged",
-       "ticket": "CIRISPersist#1195"
-      }
-     ]
-    },
-    {
      "claim_id": "CLM-registry-named",
      "cc_ref": "4.5.4",
      "status": "established",
-     "join": "by_section",
+     "join": "by_invariant",
      "evidence": [
       {
        "kind": "test",
@@ -37254,6 +38943,57 @@
        "symbols": [
         "existence_verdict"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-family-subject",
+     "cc_ref": "3.3.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/admission.rs",
+       "symbols": [
+        "validate_family_members"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -37373,6 +39113,60 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "ML.43",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedAdmitsNobody",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.44",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockLiftsByTheCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-moderator-election",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.45",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedReadOnly",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.46",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RecallNeedsTwo",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.50",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_FamilyHasNoDutyHolder",
+     "kind": "safety",
+     "claim_id": "CLM-family-subject",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.53",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_LoneRemovalStandsOnItsAuthor",
+     "kind": "safety",
+     "claim_id": "CLM-members-lift-moderator-act",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "ME.same",
      "model": "moderator_election",
      "source": "formal/moderator_election/ElectionSeat.tla",
@@ -37431,22 +39225,10 @@
      ]
     },
     {
-     "claim_id": "CLM-moderator-election",
-     "cc_ref": "4.5.13",
-     "status": "staged",
-     "join": "by_invariant",
-     "evidence": [
-      {
-       "kind": "staged",
-       "ticket": "CIRISPersist#1195"
-      }
-     ]
-    },
-    {
      "claim_id": "CLM-registry-named",
      "cc_ref": "4.5.4",
      "status": "established",
-     "join": "by_section",
+     "join": "by_invariant",
      "evidence": [
       {
        "kind": "test",
@@ -37463,6 +39245,57 @@
        "symbols": [
         "existence_verdict"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-moderator-election",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1195"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-removal-floor-every-protocol",
+     "cc_ref": "4.5.13",
+     "status": "normative",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-family-subject",
+     "cc_ref": "3.3.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/admission.rs",
+       "symbols": [
+        "validate_family_members"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-members-lift-moderator-act",
+     "cc_ref": "4.5.13",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#873"
       }
      ]
     },
@@ -39962,6 +41795,24 @@
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
      "verdict": "closes; former_owner_blocks twin fails"
+    },
+    {
+     "inv_id": "ML.54",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_AgentActsOnlyUnderOwnersGrant",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.55",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_SeatStandsWhenConsentEnds",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -40346,6 +42197,24 @@
      "kind": "safety",
      "claim_id": "CLM-consent-community-trust",
      "verdict": "closes; former_owner_blocks twin fails"
+    },
+    {
+     "inv_id": "ML.54",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_AgentActsOnlyUnderOwnersGrant",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.55",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_SeatStandsWhenConsentEnds",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -40881,6 +42750,42 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "ML.45",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedReadOnly",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.54",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_AgentActsOnlyUnderOwnersGrant",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.61",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_ARowActsInItsOwnGroup",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "RG.form",
      "model": "receipt_gate",
      "source": "formal/receipt_gate/ReceiptGate.tla",
@@ -41086,6 +42991,30 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
       }
      ]
     },
@@ -41380,6 +43309,42 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "ML.45",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_LockedReadOnly",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-registry-named",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.49",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_RefusalChangesNoCount",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.54",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_AgentActsOnlyUnderOwnersGrant",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.61",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_ARowActsInItsOwnGroup",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "RG.form",
      "model": "receipt_gate",
      "source": "formal/receipt_gate/ReceiptGate.tla",
@@ -41585,6 +43550,30 @@
      "evidence": [
       {
        "kind": "normative-only"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-registry-named",
+     "cc_ref": "4.5.4",
+     "status": "established",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "test",
+       "repo": "CIRISConformance",
+       "path": "",
+       "symbols": [
+        "test_271_moderator_existence_gate"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISServer",
+       "path": "src/safety/named.rs",
+       "symbols": [
+        "existence_verdict"
+       ]
       }
      ]
     },
@@ -42588,6 +44577,24 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "ML.60",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_ModerationReachesOnlyItsRoom",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.62",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_OneScopePerGroup",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "RG.aud",
      "model": "receipt_gate",
      "source": "formal/receipt_gate/ReceiptGate.tla",
@@ -42864,6 +44871,24 @@
      "symbol": "Prop_RestrictOnly",
      "kind": "safety-temporal",
      "claim_id": "CLM-root-restricts-only",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.60",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_ModerationReachesOnlyItsRoom",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.62",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_OneScopePerGroup",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
     },
     {
@@ -44576,6 +46601,33 @@
      "kind": "safety",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.52",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_AgentSeatOnABondedAgent",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.54",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_AgentActsOnlyUnderOwnersGrant",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.55",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_SeatStandsWhenConsentEnds",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -45142,6 +47194,33 @@
      "source": "formal/mesh_life/MeshLife.tla",
      "symbol": "Inv_AgentModeratorIsBonded",
      "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.52",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_AgentSeatOnABondedAgent",
+     "kind": "safety",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.54",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_AgentActsOnlyUnderOwnersGrant",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-mesh-life (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.55",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_SeatStandsWhenConsentEnds",
+     "kind": "safety-temporal",
      "claim_id": "CLM-mesh-life (proposed)",
      "verdict": "closes"
     }
@@ -55211,13 +57290,69 @@
      "status": "modelled"
     }
    ],
-   "invariants": [],
+   "invariants": [
+    {
+     "inv_id": "ML.56",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_ListedOnlyThroughTrust",
+     "kind": "safety",
+     "claim_id": "CLM-public-community",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.57",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_OutsideVoiceOnlyThroughTrust",
+     "kind": "safety",
+     "claim_id": "CLM-trust-root",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.59",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_UnlistedOnlyByTheReadersSet",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-trust-root",
+     "verdict": "closes"
+    }
+   ],
    "claims": [
+    {
+     "claim_id": "CLM-public-community",
+     "cc_ref": "3.2",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#735"
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/public_room.rs",
+       "symbols": [
+        "check_public_room_conformance"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/public_room.rs",
+       "symbols": [
+        "check_community_listing_admission"
+       ]
+      }
+     ]
+    },
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
      "status": "established",
-     "join": "by_section",
+     "join": "by_invariant",
      "evidence": [
       {
        "kind": "impl",
@@ -55285,13 +57420,69 @@
      "status": "modelled"
     }
    ],
-   "invariants": [],
+   "invariants": [
+    {
+     "inv_id": "ML.56",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_ListedOnlyThroughTrust",
+     "kind": "safety",
+     "claim_id": "CLM-public-community",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.57",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Inv_OutsideVoiceOnlyThroughTrust",
+     "kind": "safety",
+     "claim_id": "CLM-trust-root",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "ML.59",
+     "model": "mesh_life",
+     "source": "formal/mesh_life/MeshLife.tla",
+     "symbol": "Act_UnlistedOnlyByTheReadersSet",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-trust-root",
+     "verdict": "closes"
+    }
+   ],
    "claims": [
+    {
+     "claim_id": "CLM-public-community",
+     "cc_ref": "3.2",
+     "status": "staged",
+     "join": "by_invariant",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISServer#735"
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/public_room.rs",
+       "symbols": [
+        "check_public_room_conformance"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISPersist",
+       "path": "src/federation/public_room.rs",
+       "symbols": [
+        "check_community_listing_admission"
+       ]
+      }
+     ]
+    },
     {
      "claim_id": "CLM-trust-root",
      "cc_ref": "4.4.3.34",
      "status": "established",
-     "join": "by_section",
+     "join": "by_invariant",
      "evidence": [
       {
        "kind": "impl",
