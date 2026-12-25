@@ -12,7 +12,7 @@ self_roster_evict	concluder	self as window:{state}	CC 3.3.6.4	Any key seated in 
 self_roster_add	opener_counts	yes	CC 3.3.6.4	a strict majority of the live roster, proposer counted, approves and it lands at once
 self_roster_evict	opener_counts	yes	CC 3.3.6.4	a strict majority of the live roster, proposer counted, approves and it lands at once
 self_roster_evict	silent	at_window	CC 3.3.6.4	for an eviction the target was silent all window (a row of the target made after the newest one the held row cites answers the proposal and proves the key is not lost)
-moderator_election	opener	none	CC 4.5.13	Nothing signed opens an election, since a seat that reaches the end its own row states has no row of its ending.
+moderator_election	opener	none	CC 4.5.13	Nothing signed opens an election, since a seat ends by rows of more than one kind.
 moderator_election	options	roster	CC 4.5.13	The **ballot is the roster**, every member a candidate
 moderator_election	decline	next	CC 4.5.13	A winner who declines, or is silent past a grace the room's policy names, is struck as a candidate, and the count runs again without them, and so on.
 takedown_withhold	answers	reversed by review; lift by members	CC 4.5.3	They are withheld while an admitted notice stands against them with no admitted reversal and no admitted lift by the members
