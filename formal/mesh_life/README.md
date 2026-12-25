@@ -30,7 +30,39 @@ Planes touch each other only through the spine, so every invariant mentions the 
 
 **What closes.** Every row below was run on 2026-12-24 for this text, through the box's scheduler, with the workers stated.
 
-RESULTS_TABLE
+| configuration | planes | result (this run) |
+|---|---|---|
+| `MeshLife_spine.cfg` | none (the bare spine) | closes: 38,230 distinct states, 3 s |
+| `MeshLife.cfg` | halt, consent, contact | closes: 9,802,021 distinct states, 14 min 42 s on 12 workers |
+| `MeshLife_contact.cfg` | contact (request, accept, ignore, block, mute) | closes: 207,810 states, 24 s |
+| `MeshLife_refusal.cfg` | contact and the refusal of a peer | closes: 592,410 states, 1 min 22 s |
+| `MeshLife_channel.cfg` | the bare spine with a room that names its writers (`WriteRight = "named"`) | closes: 62,422 states, 6 s |
+| `MeshLife_identity.cfg` | identity (p2 a minor) | closes: 1,094,797 states, 1 min 4 s |
+| `MeshLife_content.cfg` | content | closes: 277,738 states, 23 s |
+| `MeshLife_moderation.cfg` (one row) | moderation: any member raises an action, members respond, a moderator or the agent it conferred the duty on rules at any time, else the majority of respondents decides at the window; the recall | closes: 915,314 states, 55 s |
+| `MeshLife_moderation_halt.cfg` (one row) | moderation with the halt: the halt stops the agent moderator's ruling and leaves the members their vote | closes: 10,983,757 states, 10 min 16 s on 12 workers |
+| `MeshLife_wa.cfg` | the Wise Authority seat | closes: 218,518 states, 31 s |
+| `MeshLife_deferral.cfg` | the deferral | closes: 201,925 states, 21 s |
+| `MeshLife_goal.cfg` | the goal tree | closes: 204,382 states, 19 s |
+| `MeshLife_evidence.cfg` | evidence, with the goal chain | closes: 2,249,084 states, 2 min 34 s on 12 workers |
+| `MeshLife_event.cfg` | the event and the charter (the room an affiliation) | closes: 287,458 states, 26 s |
+| `MeshLife_ledger.cfg` | the ledger | closes: 529,246 states, 42 s |
+| `MeshLife_family.cfg` (three persons, one row) | the household | closes: 139,313 states, 15 s |
+| `MeshLife_seat.cfg` | the agent's seat in a community | closes: 231,790 states, 26 s |
+| `MeshLife_seat_family.cfg` (three persons, one row) | the agent's seat in a household: removal by any member, the lift, the bind on a later admission | closes: 936,689 states, 4 min 16 s |
+| `MeshLife_public.cfg` (one row) | the public room and its reader | closes: 780,038 states, 1 min 17 s |
+| `MeshLife_study.cfg` (one row) | the records of a study | closes: 612,998 states, 41 s |
+| `MeshLife_live.cfg` (one row, no symmetry) | halt, consent, contact; `Live_WindsDownToEnd` | not run in this session: queued behind release builds on the shared box when this was written; it last held at 11,778,817 states, 34 min 55 s, on the first story's planes, which the new planes leave unchanged when off |
+| `MeshLife_live_contact.cfg` (one row, no symmetry) | contact; `Live_WindsDownToEnd` | holds: 125,847 states, 16 s |
+| `MeshLife_lone_halt.cfg` | one holder may confirm a halt | fails `Inv_HaltIsMajority` |
+| `MeshLife_gone_with_device.cfg` | a person may be gone while a device of theirs is claimed | fails `Inv_DeviceHasOwner` |
+| `MeshLife_gone_stewarding.cfg` | a person may be gone while stewarding an agent | fails `Inv_AgentHasSteward` |
+| `MeshLife_lone_family_removal.cfg` (three persons) | one member may remove a person from a family | fails `Inv_FamilyRemovalHadTwoVoices` |
+| `MeshLife_agent_without_consent.cfg` | the agent's row may enter with no grant by its owner | fails `Act_AgentActsOnlyUnderOwnersGrant` |
+| `MeshLife_stale_listing.cfg` | the reader's view keeps a listing after the trust edge it came through is removed | fails `Inv_ListedOnlyThroughTrust` |
+| `MeshLife_other_voids.cfg` | one signer's record voids another signer's record it disagrees with | fails `Act_ARowActsInItsOwnGroup` |
+
+Six workers unless stated. The counts of the moderation rows moved with the recall's floor and the conferral of the agent moderator; every other configuration of the first story closes at the count it had before.
 
 Every closing configuration checks every invariant and every action property listed in `MeshLife.cfg`, the two progress facts (`Act_WindNeverRaisesRank`, `Act_WindStepLowersRank`) among them, with no deadlock. A property of a plane that is off holds trivially there.
 
@@ -52,5 +84,7 @@ Every closing configuration checks every invariant and every action property lis
 - *The refusal.* Only the request, the invitation and the contact are modelled as what a refusal stops. Grants, messages outside a room, devices and nodes of the peer, the needed rows and their known signers are not.
 - *The study.* One statement, one record per signer, no blob, no citation between records, no reader's belief between two disagreeing records (the model shows that both stand, not which a reader believes). A record taken back stays ended.
 - *Planes not in this model at all.* More than one room, more than one device per person, more than one agent, federation between meshes, the anonymous tier (see `contact/`), the content of rows, the trust-root arithmetic (see `trust_root/`, `accord_halt/`), the self roster's thief and loss cases (see `self_roster/`), the retirement ladder's seven steps (see `retirement/`), files and receipts, installers and adapter results (see `receipt_gate/`), algorithm-suite rotation (see `suite_churn/`), transparency services (see `ts_handover/`), a pair room as its own object, a key's end and what stands after it, a private room's voices and room keys. Each of those is a chapter model or not yet a model; this one is the spine they hang on.
+
+**Where the text leaves the model to choose.** Each choice below is the model's, and each is a question for the steward, not a ruling: whether CC 5.4.6's block and CC 3.4's refusal of a peer are one act (the model keeps both); whether an agent's key is a candidate in a locked room's election (the model says no, and seats an agent moderator only by a conferral); whether a member may withdraw their own row or raise an action while the room is locked (the model lets them); whether the owner whose grant counts for an agent is read at the grant's head or at the acting row (the model reads the acting row); whether a public room's listing outlives the moderate seat that signed it (the model keeps it until the room ends); whether a reply by a key seated in another room the reader reads reaches that reader (the model shows a reply only through the trust set); and whether a study record taken back may be begun again by its signer (the model says no).
 
 **Run.** `java -cp tla2tools.jar tlc2.TLC -workers auto -deadlock -config MeshLife.cfg MeshLife.tla` and the same for each configuration and each twin; the liveness run wants a few cores and half an hour. CI runs every configuration but `MeshLife_live.cfg` (`.github/workflows/formal.yml`, job `mesh_life`).
