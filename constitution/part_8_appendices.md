@@ -2019,9 +2019,6 @@ Count: `none` (CC 4.5.13)
 
 Authorship: `authored` (CC 4.5.13)
 
-Fold:
-- `key=election_id,signer; pick=union; by=reader` (CC 3.1.3)
-
 **`ballot:tally:{poll_id}`** — Facts, account
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |

@@ -505,7 +505,7 @@ ballot:moderator_decline	governance	open	gap
 ballot:moderator_decline	freshness	open	gap
 ballot:moderator_decline	replication	open	gap
 ballot:moderator_decline	body	open	gap
-ballot:moderator_decline	fold	text	cc-table
+ballot:moderator_decline	fold	unstated	generic
 ballot:moderator_decline	subject_may_withdraw	text	derived
 ballot:moderator_decline	accountability_record	text	derived
 ballot:moderator_decline	may_carry_under	text	derived

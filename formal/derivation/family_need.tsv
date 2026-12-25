@@ -25,7 +25,7 @@ autonomy:{aspect}	nothing shown	0	0	-	-	B001	17	-
 ballot:moderation_action	acts of its own	0	0	fold count	reference	B035	1	-
 ballot:moderator	read by a rule	2	1	fold count guard clock land	reference	B036	1	ballot:moderator_acceptance.guard moderation_track_record:{community_key_id}.fold
 ballot:moderator_acceptance	read by a rule	1	0	fold count guard	ballot:moderator reference	B037	1	ballot:moderator.reaction
-ballot:moderator_decline	acts of its own	0	0	fold	reference	B038	1	-
+ballot:moderator_decline	nothing shown	0	0	-	reference	B038	1	-
 ballot:tally:{poll_id}	nothing shown	0	0	-	reference	B039	1	-
 benchmark:he300:{category}:{version}	nothing shown	0	0	-	-	B040	1	-
 beneficence:{aspect}	nothing shown	0	0	-	-	B001	17	-
