@@ -71,13 +71,13 @@ membership-change = {
   * tstr => ceg-value,
 }
 
-; membership:keeps (CC 3.1.3.2): counted over the roster head refs.head names, with no author; sub is the member whose content it keeps. It cites exactly one end of that member's seat and names 1 to 64 tips.
+; membership:keeps (CC 3.1.3.2): counted over the roster head refs.head names, with no author; sub is the member whose content it keeps. Among the rows it cites, exactly one is a removal or resignation row of that member, and it names 1 to 64 tips.
 membership-keeps = {
   "dimension": tstr,                        ; membership:keeps:v1.
   "group_kind": "family" / "community",     ; Which group the room is.
   "group": group-ref,                       ; The group's id.
   "member": identity-ref,                   ; The member whose content the row keeps.
-  "refs": refs,                             ; The roster head the row is counted over in refs.head; exactly one end of that member's seat under the also role cites; 1 to 64 tips in trusted_through.
+  "refs": refs,                             ; The roster head the row is counted over in refs.head; under the also role cites, exactly one removal or resignation row of that member, and any other row the count reads; 1 to 64 tips in trusted_through.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }

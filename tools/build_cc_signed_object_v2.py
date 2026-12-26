@@ -1541,8 +1541,8 @@ def family_payload_rule(root, p, family=None):
         r = p.get("refs", {})
         if dim != "membership:keeps:v1" or "author" in p or "head" not in r:
             return PAYLOAD_INVALID                        # counted over the roster head refs.head names, with no author
-        if len(r.get("also", {}).get("cites", [])) != 1 or not r.get("trusted_through"):
-            return PAYLOAD_INVALID                        # exactly one end cited, and 1 to 64 tips
+        if not r.get("also", {}).get("cites") or not r.get("trusted_through"):
+            return PAYLOAD_INVALID                        # at least one row cited (which is the end is the fold's), and 1 to 64 tips
     if root == "consent-replication":
         if dim.split(":")[:2] != ["consent", "replication"] or len(p.get("subject_key_ids", [])) != 1:
             return PAYLOAD_INVALID
@@ -2097,13 +2097,14 @@ def family_payload_rule_checks():
         bad.append("a trace of an agent with an occurrence row and no owner breaks its prose rule")
     if family_payload_rule("trace-complete", dict(P["trace-complete"][1], refs={"head": _ref(24)})) is not None:
         bad.append("a trace of an agent with an owner and no occurrence row breaks its prose rule")
+    if family_payload_rule("membership-keeps", dict(P["membership-keeps"][1], refs=dict(P["membership-keeps"][1]["refs"], also={"cites": sorted([_ref(16), _ref(19)], key=cde)}))) is not None:
+        bad.append("a keeps row that cites a second row breaks its prose rule")
     breaks = [
         ("membership-change", dict(P["membership-change"][1], dimension="membership:proposal:v1"), None),
         ("membership-change", _without(P["membership-change"][1], "joined_at"), None),
         ("membership-change", dict(P["membership-change"][1], refs={"also": {"cites": [_ref(3)]}}), None),
         ("membership-keeps", dict(P["membership-keeps"][1], author=iref(0)), None),
         ("membership-keeps", dict(P["membership-keeps"][1], refs=_without(P["membership-keeps"][1]["refs"], "head")), None),
-        ("membership-keeps", dict(P["membership-keeps"][1], refs=dict(P["membership-keeps"][1]["refs"], also={"cites": sorted([_ref(16), _ref(19)], key=cde)})), None),
         ("membership-keeps", dict(P["membership-keeps"][1], refs=_without(P["membership-keeps"][1]["refs"], "also")), None),
         ("membership-keeps", dict(P["membership-keeps"][1], refs=_without(P["membership-keeps"][1]["refs"], "trusted_through")), None),
         ("membership-keeps", dict(P["membership-keeps"][1], dimension="membership:removal:v1"), None),
@@ -2429,7 +2430,7 @@ FAMILY_RULE_HEAD = {
     "group-roster": "group:roster: a counted row, with no author; sub is the group's identity reference.",
     "roster-member": "A member of a roster version: a closed map.",
     "membership-change": "membership:{stage}, the stages widening and removal: counted, with no author; sub is the member.",
-    "membership-keeps": "membership:keeps (CC 3.1.3.2): counted over the roster head refs.head names, with no author; sub is the member whose content it keeps. It cites exactly one end of that member's seat and names 1 to 64 tips.",
+    "membership-keeps": "membership:keeps (CC 3.1.3.2): counted over the roster head refs.head names, with no author; sub is the member whose content it keeps. Among the rows it cites, exactly one is a removal or resignation row of that member, and it names 1 to 64 tips.",
     "membership-resignation": "membership:resignation (CC 3.1.3.2, CC 3.3.4): authored by the leaving member alone, with no count; author and sub are the member. It names the roster head it acts from in refs.head, and is no head itself.",
     "consent-replication": "consent:replication:{version} (CC 3.3.7): authored by the granting node, or by the owner on an owner's grant, which names its node in for_key_id; type scores; sub is the recipient peer, the one entry of subject_key_ids. At federation it cites the federation owner-binding of each of its two nodes.",
     "replication-cohort": "An entry of an owner's cohort allow list (CC 3.3.7): a closed map; target is absent on self.",

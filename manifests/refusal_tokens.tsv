@@ -243,7 +243,7 @@ iat_missing	refusal	2.6.1.11	p2:1971	The refusals are `statement_invalid`, `stat
 identity_amendment_unauthorized	hold	3.1.5	p3:582	Either failure is a reason on the held row, `identity_amendment_unauthorized`, never a refusal.
 invalid_kem_key	detail	3.4.4	p3:2781	Payload: excluded recipient `key_id`, `reason ∈ {expired_occurrence, invalid_kem_key, missing_encryption_pubkeys}`, skipped Contribution's envelope ref.
 iss_not_holder	refusal	4.2.1.1	p4:133	A holder's key signing under another holder's `iss` is refused, `iss_not_holder`.
-keeps_cites_no_end	concludes_nothing	3.1.3.2	p3:407	A `keeps` row that cites no end of that member's seat concludes nothing, `keeps_cites_no_end`.
+keeps_cites_no_end	concludes_nothing	3.1.3.2	p3:407	A `keeps` row that cites no removal or resignation row of that member, or more than one, concludes nothing, `keeps_cites_no_end`.
 key_grant_key_not_of_voice	concludes_nothing	3.3.2	p3:1769	A row whose `recipient_key` is not a live key of that voice in the row's causal past concludes nothing, `key_grant_key_not_of_voice`.
 key_grant_recipient_not_seat	concludes_nothing	3.3.2	p3:1769	A row whose `sub` is not a seated voice of the room it is placed at concludes nothing, `key_grant_recipient_not_seat`.
 key_grant_signer_not_sealer	concludes_nothing	3.3.2	p3:1765	A grant whose signer is not its sealer is admitted and concludes nothing, `key_grant_signer_not_sealer`.
