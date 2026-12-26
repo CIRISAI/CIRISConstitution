@@ -24,14 +24,20 @@
 # A steward purge is one `takedown_notice` cosigned under the trust root's protocol, counted over the holders of the bundle in force (CC 2.4.1.1, CC 3.3.2).
 # families: the families whose rows the act signs, joined by |, as the family model's count cell binds them; — where no one family carries the act.
 # A private room's voice adds and evicts its keys by the self roster's door (CC 3.1.3.2, a voice and its keys): community_kind `voice`.
+# A `keeps` row names further content tips for one end of a member's seat (CC 3.1.3.2). It takes the row a removal of that member takes, at the head it names;
+# it is counted over the members at that head less each whose end is in the row's past, and where one voice remains that voice's signature meets the count.
+# A lock does not stop it (CC 4.5.13).
 # Checked by tools/check_policy_acts.py: every policy is a row of the table, and every cited section exists.
 act	scope	community_kind	policy	choice	cc_ref	families
 admit	member	community	cosigned_act|community_invite	row	3.1.3.2 4.5.13	membership:{stage}
 admit	agent	community	cosigned_act|community_invite	row	4.5.4	membership:{stage}
 remove	member	community	community_remove	fixed	3.1.3.2 3.3.4	membership:{stage}
+keeps	member	community	community_remove	fixed	3.1.3.2	membership:{stage}
 remove	agent	community	community_remove	fixed	4.5.13	membership:{stage}
+keeps	agent	community	community_remove	fixed	3.1.3.2	membership:{stage}
 admit	agent	family	cosigned_act	fixed	4.5.4	membership:{stage}
 remove	agent	family	cosigned_act	fixed	4.5.13	membership:{stage}
+keeps	agent	family	cosigned_act	fixed	3.1.3.2	membership:{stage}
 duty_confer	duty	community	duty_confer	fixed	4.5.4	—
 duty_withdraw	duty	community	duty_withdraw	fixed	4.5.4	duty_seat:end
 seat_confer	detect	community	duty_confer	fixed	4.5.7	—
@@ -53,6 +59,7 @@ change	content	community	default_content	fixed	4.5.13	—
 change	irreversible	community	default_irreversible	fixed	4.5.13	—
 admit	member	family	cosigned_act|family_lone_admit	row	3.1.3.2 3.3.4	—
 remove	member	family	cosigned_act	fixed	3.1.3.2 3.3.4	—
+keeps	member	family	cosigned_act	fixed	3.1.3.2	membership:{stage}
 record_change	record	family	cosigned_act	fixed	3.1.3.2	—
 dissolve	record	family	cosigned_act	fixed	3.3.4	—
 remove	founder	infrastructure	cosigned_act	fixed	3.1.3.2 3.2	—
@@ -65,6 +72,7 @@ halt_confirm	halt	accord	accord_halt	fixed	4.2.1.1	accord:invoke:constitutional:
 resume	halt	accord	accord_majority	fixed	4.2.1.3	accord:lifecycle:{kind}
 standing_act	any	accord	accord_majority	fixed	4.2.1.3	—
 remove	member	affiliation	affiliation_member_action|cosigned_act	row	4.4.3.12	membership:{stage}
+keeps	member	affiliation	affiliation_member_action|cosigned_act	row	3.1.3.2	membership:{stage}
 admit	member	affiliation	cosigned_act	fixed	4.4.3.12	—
 record_change	record	affiliation	affiliation_member_action|cosigned_act	row	4.4.3.12	—
 dissolve	record	affiliation	affiliation_member_action|cosigned_act	row	3.3.4 4.4.3.12	—

@@ -201,7 +201,7 @@ group:roster	statutory_basis	unstated	unstated	no	CC 4.4.3.12	Each authority dec
 group:roster	transparency_mode	unstated	unstated	no	CC 4.4.3.12	Each authority declares a **type**, a `statutory_basis`, a **per-authority `transparency_mode`**, and optional **carve-out compartments** lawful access cannot reach
 group:roster	transparency_obligations	unstated	unstated	no	CC 4.4.3.12	transparency here is a *duty to publish*, not an *access concession*. Default: none.
 hardware_custody:{platform}	hardware_class	tstr	optional	no	CC 3.1.2	is a member of a key record's `attestation_evidence`, never a value of `{platform}`).
-identity:canonical_binding:{canonical_hash}	witness_relation	"self"	unstated	yes	CC 3.3.14	**Self-asserted** (`witness_relation: self`): K declares "I am the federation identity behind H." Hybrid-signed; admitted federation-tier (it grants authority — not local-tier-eligible, [CC 5.3.2.2](part_5_transport_substrate.md#5.3.2.2) discipline).
+identity:canonical_binding:{canonical_hash}	witness_relation	"self"	unstated	yes	CC 3.3.14	**Self-asserted** (`witness_relation: self`): K declares "I am the federation identity behind H." Hybrid-signed; admitted federation-tier (it binds an identity to an address — not local-tier-eligible, [CC 5.3.2.2](part_5_transport_substrate.md#5.3.2.2) discipline).
 identity:occurrence	app_name	unstated	unstated	no	CC 4.4.3.20	carrying the binding; signed by `identity_key_id` (or a current occurrence):
 identity:occurrence	aspects	unstated	unstated	no	CC 4.4.3.20	carrying the binding; signed by `identity_key_id` (or a current occurrence):
 identity:occurrence	asserted_at	unstated	unstated	yes	CC 3.3.6	device_class: DeviceClass // closed-set enum per below

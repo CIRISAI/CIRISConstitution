@@ -330,7 +330,7 @@
       }
     },
     "private_use_prefix": "x_private:",
-    "registry_sha256": "026988ee8904c5d34a5a7416c894474fce8909995d4da9d612661a35d3c46e59",
+    "registry_sha256": "4f3908f0fd6ef06c21520f38561635935be9d7961a4febdcd9aeb6ad4a7a8d28",
     "row_types": {
       "carriers": [],
       "cc_ref": "CC 2.4",
@@ -345,7 +345,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "eb067943aca3e83189f39ea2a7de6fdbf6f49602da4a0a3d6159b15476fb6276"
+    "source_sha256": "d90475bb83a6f5e3484eda0b527464ee82d80b43d581b45b5b93a4cb43d7bed6"
   },
   "families": [
     {
@@ -3833,7 +3833,7 @@
     },
     {
       "cc_section": "3.1.5.2",
-      "description": "\"Avoid Harm.\" Apophatic-bound failures (the 22 prohibited categories) are -1 only.",
+      "description": "\"Avoid Harm.\" Apophatic-bound failures (the 22 prohibited categories) score \u22121 or \u22120.5 and no other value (below).",
       "owning_component": "accord-agent",
       "owning_repo": "CIRISAgent",
       "polarity": "signed",
