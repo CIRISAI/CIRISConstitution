@@ -88,6 +88,7 @@ decimal_id	semantic_id	title	legacy_ref	p_i	import_rank	pages	part	origin	volume
 2.6.6.3	documents	Scope of the H3 rule	§0.8.3	0.00092	234	0.11	II	ceg	wire
 2.6.7	time	Time and clocks	§0.7	0.00173	141	0.21	II	ceg	wire
 2.6.8	key_id	FedCode — the kind-tagged identity shorthand; NodeCode v1 retained as `kind: node` (normative)	§0.10	0.00119	186	0.14	II	ceg	wire
+2.6.8.1	uri	The `ciris` URI (normative)	—	0.00050	444	0.3	II	ceg	wire
 2.6.9	conformance-language	Conformance language	§0.1	0.00118	191	0.14	II	ceg	wire
 2.6.9.1	informative	Normative vs informative content (what interop requires)	§0.1.1	0.00293	85	0.35	II	ceg	wire
 2.7	kernel	The kernel	—	0.00050	444	0.6	II	ceg	wire
@@ -136,6 +137,7 @@ decimal_id	semantic_id	title	legacy_ref	p_i	import_rank	pages	part	origin	volume
 3.1.9.7	tier--tier-3	Tier-2: Decision-hierarchy prefixes (upward-only DAG)	§5.6.2	0.00092	291	0.11	III	ceg	dictionary
 3.1.10	cirisbench	CIRISBench — HE-300 benchmark outcomes	§5.8	0.00092	292	0.11	III	ceg	dictionary
 3.1.11	holon	CIRISHolon — claims over a declared holon	—	0.00050	467	0.3	III	ceg	dictionary
+3.1.12	study	CIRISStudy — the records of a study	—	0.00050	467	0.3	III	ceg	dictionary
 3.2	community	`community` subject_kind	§5.6.8.10	0.00901	15	1.08	III	ceg	constitution
 3.3	content-ingestion	Content-ingestion prefixes	§5.6.8	0.00850	20	1.02	III	ceg	dictionary
 3.3.1	consent	Consent namespace family	§5.6.8.6	0.00749	24	0.9	III	ceg	dictionary

@@ -153,28 +153,25 @@ configuration is not closing over an empty machine. All eleven are reached:
 - **Walk-away during the ladder.** The model assumes that turning off the operator's copy does not
   stop the harness running the retirement.
 
-## Ambiguities in the text
+## Four readings, each stated in CC 7.5.5
 
-- **Who withdraws `decided`.** The CC 3.1.5 row says the ladder is "Self-emitted up to `retired`
-  (attester = the agent key)". It also says "A planned retirement is cancelled by the decider
-  `withdraws`-ing the `decided` row". Under CC 2.4.1.1 rule 1, the producer withdraws, and the
-  producer is the agent key. The model assumes the key named in `decided_by` withdraws, and that
-  this is admitted because the row names it.
-- **Where the objection window is stated.** The window ("A steward's planned shutdown is
-  explained, the agent may object or ask to postpone inside a short window, the steward decides")
-  appears in the executive summary and in `CLM-agent-shutdown-consent`. It does not appear in the
-  body of CC 7.5 or CC 7.5.5. The text does not bound postponements, and does not say whether the
-  window applies when the operator decides. The model allows one postponement. It gives every
-  planned retirement other than the welfare route a window and requires the steward's decision.
-- **Walk-away against the role gate.** "Any person may turn off, remove or walk away from an agent
-  at any time without asking it" (executive summary item 5; CC 1.13.2) sits beside G16, "Only a
-  ROOT or AUTHORITY principal may force a shutdown over the agent's objection". The model reads the
-  first as acting outside the shutdown request path and the second as the in-band shutdown path.
-  They are two actions, and only the second is gated.
-- **Adverse rows after `retired`.** CC 7.5.5 says a deletion inside the record is "written by
-  whoever holds custody". The producer of an adverse row about the subject is the retired agent.
-  The model assumes the custodian executes the controller's rule-1 withdrawal on request, and that
-  the subject's own key never does (CC 4.5.3).
+The model fixed a reading on four points, and CC 7.5.5 states each (*Four readings the model fixes*).
+
+- **Who withdraws `decided`.** Reading (1): the key named in `decided_by` withdraws the `decided`
+  row, admitted because that row names it. The agent key, the ladder's producer, may also withdraw
+  it under CC 2.4.1.1 rule 1. The model has the key named in `decided_by` withdraw.
+- **The objection window.** Reading (2): every planned retirement other than the welfare route is
+  put to the agent before it is decided, the decider may grant one postponement, which opens the
+  window again, and the `decided` row closes the window. The model gives each such retirement a
+  window of `W` ticks of the proposal's own age, allows one postponement and requires the
+  steward's decision. The length the text states, 300 seconds unless the decider's record names a
+  longer one, is no part of the model: `W` counts ticks and no clock.
+- **Walk-away against the role gate.** Reading (3): turning an agent off, removing it or walking
+  away acts outside the shutdown request path and is never gated. Forcing a shutdown over the
+  agent's objection inside that path takes a ROOT or AUTHORITY principal (G16). They are two
+  actions, and only the second is gated.
+- **Adverse rows after `retired`.** Reading (4): the custodian executes the controller's rule-1
+  withdrawal on request, and the subject's own key never withdraws an adverse row (CC 4.5.3).
 
 ## Files and how to run
 

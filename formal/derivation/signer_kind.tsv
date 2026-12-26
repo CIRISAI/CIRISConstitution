@@ -52,7 +52,9 @@ ballot:moderator	attest	none	admitted	*	person	vote	CC 3.1.3 (registry); CC 1.13
 ballot:moderator	withdraw	admitted	withdrawn	*	person	vote	CC 3.1.3 (registry); CC 1.13.2 Kind (no vote of its own); CC 4.5.13 one voice a person	P3:189, P1:199, P4:2178	
 ballot:moderation_action	attest	none	admitted	*	person	vote	CC 3.1.3 (registry); CC 1.13.2 Kind (no vote of its own); CC 4.5.13 one voice a person	P3:253, P1:199, P4:2178	
 ballot:moderation_action	withdraw	admitted	withdrawn	*	person	vote	CC 3.1.3 (registry); CC 1.13.2 Kind (no vote of its own); CC 4.5.13 one voice a person	P3:253, P1:199, P4:2178	
+duty_seat:end	attest	none	admitted	*	person	vote	CC 3.1.3 (registry); CC 4.5.13 the members' recall and the duty holders' own count	P3:301, P4:2138	
 ballot:moderator_acceptance	attest	none	admitted	*	person	vote	CC 3.1.3 (registry); CC 1.13.2 Kind (no vote of its own); CC 4.5.13 one voice a person	P3:190, P1:199, P4:2178	
+ballot:moderator_decline	attest	none	admitted	*	person	vote	CC 3.1.3 (registry); CC 1.13.2 Kind (no vote of its own); CC 4.5.13 one voice a person	P3:190, P1:199, P4:2178	
 ballot:tally:{poll_id}	attest	none	admitted	*	person	membership	CC 3.1.3 (registry); CC 3.1.3.2; CC 3.3.4; CC 4.5.13 (one voice a person)	P3:188, P3:228, P3:186	
 ballot:tally:{poll_id}	withdraw	admitted	withdrawn	*	person	membership	CC 3.1.3 (registry); CC 3.1.3.2; CC 3.3.4; CC 4.5.13 (one voice a person)	P3:188, P3:228, P3:186	
 benchmark:he300:{category}:{version}	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.10 (registry); the family's row: a claim a machine may make	P3:725	
@@ -343,7 +345,9 @@ objection:{state}	supersede	admitted	superseded	*	person	vote	CC 3.1.9.2 (regist
 observation:access_assumption	attest	none	admitted	*	any-of(agent,person)	actor_content	CC 3.1.9.4 (registry); CC 3.4.7.3 Clause C, Clause E	P3:681, P3:2585, P3:2613	
 observation:access_assumption	withdraw	admitted	withdrawn	*	any-of(agent,person)	actor_content	CC 3.1.9.4 (registry); CC 3.4.7.3 Clause C, Clause E	P3:681, P3:2585, P3:2613	
 observation:reachability	attest	none	admitted	*	node	observer_node	CC 3.1.9.4 (registry); CC 3.1.9.4 first-person probe by the monitoring node	P3:680, P3:680	
+observation:result:{kind}	attest	none	admitted	*	node	observer_node	CC 3.1.9.4 (registry); CC 3.1.9.4 first-person result by the node that ran the adapter	P3:680, P3:680	
 observation:reachability	supersede	admitted	superseded	*	node	observer_node	CC 3.1.9.4 (registry); CC 3.1.9.4 first-person probe by the monitoring node	P3:680, P3:680	
+observation:result:{kind}	supersede	admitted	superseded	*	node	observer_node	CC 3.1.9.4 (registry); CC 3.1.9.4 first-person result by the node that ran the adapter	P3:680, P3:680	
 ownership:{relation}:{target_kind}:{version}	withdraw	admitted	withdrawn	*	person	owner	CC 3.1.1 (registry); CC 3.3.6.4 authority of a roster key; CC 3.2 who owns a key	P3:31, P3:1963, P3:970	
 ownership:{relation}:{target_kind}:{version}	supersede	admitted	superseded	*	person	owner	CC 3.1.1 (registry); CC 3.3.6.4 authority of a roster key; CC 3.2 who owns a key	P3:31, P3:1963, P3:970	
 ownership:{relation}:{target_kind}:{version}	authorize	none	admitted	*	person	owner	CC 3.1.1 (registry); CC 3.3.6.4 authority of a roster key; CC 3.2 who owns a key	P3:31, P3:1963, P3:970	
@@ -364,6 +368,9 @@ prohibited:{category}	withdraw	admitted	withdrawn	*	any-of(agent,person)	actor_c
 provenance:build_manifest:{target}	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:56	
 provenance:build_manifest:{target}	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:56	
 provenance:build_manifest:{target}	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:56	
+provenance:file_manifest:{target}	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:58	
+provenance:file_manifest:{target}	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:58	
+provenance:file_manifest:{target}	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:58	
 provenance:build_manifest:{target}:locale:{lang_code}	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:57	
 provenance:build_manifest:{target}:locale:{lang_code}	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:57	
 provenance:skill_import:{source}	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.2 (registry); the family's row: a claim a machine may make	P3:58	
@@ -485,6 +492,22 @@ holon:stake	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.
 holon:stake	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.11 (registry); the family's row: any key may sign under its own name	P3:816	
 holon:stake	recant	admitted	recanted	*	any-of(agent,node,person)	machine_claim	CC 3.1.11 (registry); the family's row: any key may sign under its own name	P3:816	
 holon:stake	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.11 (registry); the family's row: any key may sign under its own name	P3:816	
+study:statement	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:statement	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:statement	recant	admitted	recanted	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:statement	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:comparison	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:comparison	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:comparison	recant	admitted	recanted	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:comparison	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:link	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:link	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:link	recant	admitted	recanted	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:link	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:use	attest	none	admitted	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:use	withdraw	admitted	withdrawn	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:use	recant	admitted	recanted	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
+study:use	supersede	admitted	superseded	*	any-of(agent,node,person)	machine_claim	CC 3.1.12 (registry); the family's row: any key may sign under its own name	P3:816	
 mls:leaf_vouch	attest	none	admitted	*	any-of(agent,person,room)	actor_content	CC 3.1.4 (registry); CC 5.1 the member's device key signs the vouch, never a node key	P3:461, P5:80	
 mls:leaf_vouch	withdraw	admitted	withdrawn	*	any-of(agent,person,room)	actor_content	CC 3.1.4 (registry); CC 5.1 the member's device key signs the vouch, never a node key	P3:461, P5:80	
 mls:key_package	attest	none	admitted	*	any-of(agent,person,room)	actor_content	CC 3.1.4 (registry); CC 5.1 the member's device key signs the KeyPackage row, never a node key	P3:488, P5:93	

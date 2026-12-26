@@ -65,6 +65,7 @@ envelope = {
   ? family_id: key-id,  ; REQUIRED iff cohort_scope is family
   ? session_id: tstr,  ; REQUIRED on session:*
   ? claimed_at: rfc3339-ms,  ; REQUIRED on session:*
+  ? held_since: rfc3339-ms,  ; REQUIRED on a session:* renewal, otherwise absent
   ? custody_state: "here" / "none",  ; REQUIRED on custody:ack
   ? group_kind: "family" / "community",  ; REQUIRED on membership:proposal
   ? role: tstr,  ; OPTIONAL on membership:proposal, restated on membership:acceptance; default absent

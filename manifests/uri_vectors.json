@@ -1,0 +1,228 @@
+{
+ "section": "CC 2.6.8.1",
+ "cases": [
+  {
+   "name": "a person's code with one node",
+   "uri": "ciris://code/CIRIS-V4-AQAQAAICAMCAKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4HYBQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIAAQCDIQSJSXQYLNOBWGKLTOMV2GQBA",
+   "act": "contact",
+   "accept": {
+    "target": "code",
+    "kind": "user"
+   }
+  },
+  {
+   "name": "a person's code with no node",
+   "uri": "ciris://code/CIRIS-V4-AQAQAAICAMCAKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4HYATAWA",
+   "act": "contact",
+   "accept": {
+    "target": "code",
+    "kind": "user"
+   }
+  },
+  {
+   "name": "the scheme and the opening word in upper case",
+   "uri": "CIRIS://CODE/CIRIS-V4-AQAQAAICAMCAKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4HYATAWA",
+   "accept": {
+    "target": "code",
+    "kind": "user"
+   }
+  },
+  {
+   "name": "a node's code, to claim it",
+   "uri": "ciris://code/CIRIS-V4-AQBQAAICAMCAKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4H2AIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAAIBBUIJEZLYMFWXA3DFFZXGK5GU3A",
+   "act": "claim",
+   "accept": {
+    "target": "code",
+    "kind": "node"
+   }
+  },
+  {
+   "name": "a node's code is never a contact",
+   "uri": "ciris://code/CIRIS-V4-AQBQAAICAMCAKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4H2AIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAQCAIBAEAAIBBUIJEZLYMFWXA3DFFZXGK5GU3A",
+   "act": "contact",
+   "refuse": "uri_code_kind_not_accepted"
+  },
+  {
+   "name": "a room's code",
+   "uri": "ciris://code/CIRIS-V4-AQCQAAICAMCAKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4H5RP4",
+   "act": "open_room",
+   "accept": {
+    "target": "code",
+    "kind": "community"
+   }
+  },
+  {
+   "name": "a room's code carries nothing after its id",
+   "uri": "ciris://code/CIRIS-V4-AQCQAAICAMCAKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4HYAZD5A",
+   "refuse": "fedcode_nodes_not_user"
+  },
+  {
+   "name": "a code of the earlier form",
+   "uri": "ciris://code/CIRIS-V3-AAAA",
+   "refuse": "fedcode_earlier_form"
+  },
+  {
+   "name": "a code with one character changed",
+   "uri": "ciris://code/CIRIS-V4-AQAQAAICAMCBKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4HYATAWA",
+   "refuse": "fedcode_crc"
+  },
+  {
+   "name": "a row",
+   "uri": "ciris://row/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+   "accept": {
+    "target": "row",
+    "digest": "sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"
+   }
+  },
+  {
+   "name": "a row id in upper-case hexadecimal",
+   "uri": "ciris://row/sha256:0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A0A",
+   "refuse": "uri_digest_malformed"
+  },
+  {
+   "name": "a row id that is short",
+   "uri": "ciris://row/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+   "refuse": "uri_digest_malformed"
+  },
+  {
+   "name": "a row id with no digest form",
+   "uri": "ciris://row/0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+   "refuse": "uri_digest_malformed"
+  },
+  {
+   "name": "bytes",
+   "uri": "ciris://blob/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+   "accept": {
+    "target": "blob",
+    "digest": "sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"
+   }
+  },
+  {
+   "name": "a query",
+   "uri": "ciris://blob/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a?key=00",
+   "refuse": "uri_query_or_fragment"
+  },
+  {
+   "name": "a fragment",
+   "uri": "ciris://row/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a#top",
+   "refuse": "uri_query_or_fragment"
+  },
+  {
+   "name": "a trust root",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+   "served_anchor": "sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+   "accept": {
+    "target": "root",
+    "anchor": "sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"
+   }
+  },
+  {
+   "name": "a party serves another first bundle",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+   "served_anchor": "sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+   "refuse": "uri_root_not_anchor"
+  },
+  {
+   "name": "a row under a root",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a/row/sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+   "chains": true,
+   "accept": {
+    "target": "root",
+    "anchor": "sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+    "under": {
+     "target": "row",
+     "digest": "sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b"
+    }
+   }
+  },
+  {
+   "name": "a row whose signer holds no grant under the root",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a/row/sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+   "chains": false,
+   "refuse": "uri_not_under_root"
+  },
+  {
+   "name": "bytes under a root",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a/blob/sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b",
+   "chains": true,
+   "accept": {
+    "target": "root",
+    "anchor": "sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+    "under": {
+     "target": "blob",
+     "digest": "sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b"
+    }
+   }
+  },
+  {
+   "name": "an alias with one digest",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a/name/tool/1.0/tool.whl",
+   "alias_digests": [
+    "sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b"
+   ],
+   "accept": {
+    "target": "root",
+    "anchor": "sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+    "under": {
+     "target": "name",
+     "segments": [
+      "tool",
+      "1.0",
+      "tool.whl"
+     ]
+    }
+   }
+  },
+  {
+   "name": "an alias with two digests",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a/name/tool/1.0/tool.whl",
+   "alias_digests": [
+    "sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+    "sha256:1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b"
+   ],
+   "refuse": "uri_alias_conflict"
+  },
+  {
+   "name": "an alias with an empty segment",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a/name/tool//tool.whl",
+   "refuse": "uri_segment_malformed"
+  },
+  {
+   "name": "an alias with a space",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a/name/my%20tool",
+   "refuse": "uri_segment_malformed"
+  },
+  {
+   "name": "a word no target opens with",
+   "uri": "ciris://room/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+   "refuse": "uri_target_unknown"
+  },
+  {
+   "name": "an application's sign-in callback",
+   "uri": "ciris://oauth/callback",
+   "refuse": "uri_target_unknown"
+  },
+  {
+   "name": "a word no target opens with, under a root",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a/code/CIRIS-V4-AQAQAAICAMCAKBQHBAEQUCYMBUHA6EARCIJRIFIWC4MBSGQ3DQOR4HYATAWA",
+   "refuse": "uri_target_unknown"
+  },
+  {
+   "name": "another scheme",
+   "uri": "https://example.net/row/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+   "refuse": "uri_scheme"
+  }
+ ],
+ "web_forms": [
+  {
+   "name": "the whole URI as the fragment",
+   "url": "https://example.net/open#ciris://row/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a",
+   "uri": "ciris://row/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a"
+  },
+  {
+   "name": "a root in the path",
+   "url": "https://example.net/get/root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a/name/tool/1.0/tool.whl",
+   "uri": "ciris://root/sha256:0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a/name/tool/1.0/tool.whl"
+  }
+ ]
+}

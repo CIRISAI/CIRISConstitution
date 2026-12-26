@@ -1689,6 +1689,7 @@ end Removal
 #print axioms same_kind_both_or_neither
 #print axioms Kinds.recant_beats_withdraw
 #print axioms counts_function
+#print axioms counts_perm
 #print axioms sign_after_removal_never_counts
 #print axioms sign_after_removal_step
 #print axioms counting_survives
@@ -1696,5 +1697,117 @@ end Removal
 #print axioms Removal.honest_but_unnamed
 #print axioms Removal.acknowledged_counts
 #print axioms Removal.stale_head_voids_more
+
+/-! ## Arrival order: which readings are the same on every node holding the same rows
+
+  A node takes rows in the order they arrive. Its state is the set of rows it holds, and a step
+  appends (CC 4.5.13, the processor's state and step). `foldK` is a node's arrival fold over
+  any step. It is the same for every arrival order exactly when the step commutes on any two
+  rows (`foldK_perm_iff`). The processor's step, append, gives the same held set in every
+  order (`held_perm`), so every reading that is a function of the held set gives the same
+  answer in every order (`reading_perm`): the kept set, the conclusions, the counts, the stands
+  (`kept_arrival`, `concl_arrival`). A reading that also takes the reader's key gives the same
+  answer in every order for one key (`keyed_reading_perm`), and two nodes holding the same rows
+  with different keys can differ (`Trust.own_key_reading_differs`): the board's row means
+  something to the board and nothing to a reader who has not accepted it. A reading that judges
+  each row on arrival is not a function of the rows (`Order.Two.arrival_not_a_function`). -/
+
+section Arrival
+
+variable {Row St : Type}
+
+/-- A node's arrival fold: the state after taking the rows in the order they arrived. -/
+def foldK (step : St → Row → St) (s0 : St) (l : List Row) : St := l.foldl step s0
+
+/-- An arrival fold whose step commutes on any two rows is the same in every arrival order. -/
+theorem foldK_perm (step : St → Row → St) (hc : ∀ s a b, step (step s a) b = step (step s b) a) :
+    ∀ (s0 : St) (l l' : List Row), l.Perm l' → foldK step s0 l = foldK step s0 l' := by
+  intro s0 l l' h
+  unfold foldK
+  induction h generalizing s0 with
+  | nil => rfl
+  | cons x _ ih => exact ih (step s0 x)
+  | swap x y l => exact congrArg (fun s => List.foldl step s l) (hc s0 y x)
+  | trans _ _ ih1 ih2 => exact (ih1 s0).trans (ih2 s0)
+
+/-- Exactly then: an arrival fold is the same in every order iff its step commutes on any two
+    rows. A step that does not commute gives two nodes holding the same two rows two states. -/
+theorem foldK_perm_iff (step : St → Row → St) :
+    (∀ (s0 : St) (l l' : List Row), l.Perm l' → foldK step s0 l = foldK step s0 l') ↔
+      ∀ s a b, step (step s a) b = step (step s b) a :=
+  ⟨fun h s a b => h s [a, b] [b, a] (List.Perm.swap b a []), fun hc => foldK_perm step hc⟩
+
+/-- The processor's step: the row is appended, nothing is rewritten. -/
+def hold (S : List Row) (r : Row) : List Row := S ++ [r]
+
+theorem foldK_hold (S0 l : List Row) : foldK hold S0 l = S0 ++ l := by
+  induction l generalizing S0 with
+  | nil => simp [foldK]
+  | cons x xs ih =>
+    show foldK hold (S0 ++ [x]) xs = S0 ++ x :: xs
+    rw [ih]
+    simp
+
+/-- The rows a node holds after the rows of `l` arrived, in that order. -/
+def heldOf (l : List Row) : Row → Prop := fun r => r ∈ foldK hold [] l
+
+/-- The held set is the same in every arrival order. -/
+theorem held_perm (l l' : List Row) (h : l.Perm l') : heldOf l = heldOf l' := by
+  funext r
+  apply propext
+  simp only [heldOf, foldK_hold, List.nil_append]
+  exact h.mem_iff
+
+/-- SAME ROWS, SAME ANSWERS. Every reading that is a function of the rows held gives the same
+    answer in every arrival order. -/
+theorem reading_perm {α : Sort _} (R : (Row → Prop) → α) (l l' : List Row) (h : l.Perm l') :
+    R (heldOf l) = R (heldOf l') := by
+  rw [held_perm l l' h]
+
+/-- A reading that also takes the reader's key gives the same answer in every arrival order to
+    one reader. Two readers with different keys are not covered: see
+    `Trust.own_key_reading_differs`. -/
+theorem keyed_reading_perm {Key : Type} {α : Sort _} (R : Key → (Row → Prop) → α) (own : Key)
+    (l l' : List Row) (h : l.Perm l') : R own (heldOf l) = R own (heldOf l') :=
+  reading_perm (R own) l l' h
+
+/-- The kept set, in every arrival order. -/
+theorem kept_arrival (parent : Row → Row → Prop) (wf : WellFounded parent)
+    (wellFormed : Row → Prop) (l l' : List Row) (h : l.Perm l') :
+    kept parent wf wellFormed (heldOf l) = kept parent wf wellFormed (heldOf l') :=
+  reading_perm (kept parent wf wellFormed) l l' h
+
+/-- The conclusions, in every arrival order. -/
+theorem concl_arrival (parent : Row → Row → Prop) (wf : WellFounded parent)
+    (judge : Row → (Row → Prop) → (Row → Prop) → Prop) (wellFormed root : Row → Prop)
+    (l l' : List Row) (h : l.Perm l') :
+    concl parent wf judge wellFormed root (heldOf l) = concl parent wf judge wellFormed root (heldOf l') :=
+  reading_perm (concl parent wf judge wellFormed root) l l' h
+
+end Arrival
+
+namespace Trust
+
+open R
+
+/-- OWN KEY. Two nodes holding the same rows, the charter and the board's row, read the board's
+    row differently: it means nothing to the reader `me`, which has accepted nothing, and means
+    something to the board, whose own row it is. A reading that turns on the node's own key is
+    not the same on every node holding the same rows. -/
+theorem own_key_reading_differs :
+    ¬ Means S1 p ∧ means parent signer names isWd Cn 1 Key.board S1 p :=
+  ⟨before.2, before.1, Or.inl rfl⟩
+
+end Trust
+
+#print axioms foldK_perm
+#print axioms foldK_perm_iff
+#print axioms foldK_hold
+#print axioms held_perm
+#print axioms reading_perm
+#print axioms keyed_reading_perm
+#print axioms kept_arrival
+#print axioms concl_arrival
+#print axioms Trust.own_key_reading_differs
 
 end Causal

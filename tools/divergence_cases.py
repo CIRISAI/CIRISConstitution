@@ -329,15 +329,6 @@ def cases():
                                            fam("oc", "K", "identity:occurrence", ("b",), binding="b")],
               "ask": {"answer": "audience", "target": "oc", "reader": "P"}})
     # ---- door: a check that reads another row concludes nothing, it does not refuse ---------------------------------
-    E.append(signer_entry("tooling", "identity:occurrence", ["C516"], "CC 3.3.6",
-        "It counts at a node only where that row is Rooted there and its manifest hash equals `build_manifest_hash`, and otherwise concludes nothing.",
-        [["provenance_matches"]], [["any"]], "manifests/transitions.json identity:occurrence attest: guard value [] (source generic)",
-        [fam("pv", "B", "provenance:build_manifest:{target}", (), rooted=True, hash="h1"),
-         fam("oc", "K", "identity:occurrence", ("pv",), provenance="pv", build_manifest_hash="h2")], "oc",
-        census=None, kind="door", where="transition attest guard"))
-    E[-1]["shipped_source"] = "manifests/transitions.json identity:occurrence attest guard (formal/derivation/guard_text.tsv has no row)"
-    E[-1]["note"] = ("stays: the guard row is written and held back, since its void clause needs a reason token the text states and "
-                     "none is stated, and a clause with none may not be added (a named limit in CC 8.3.4)")
     E.append(signer_entry("persist", "capacity:{factor}", ["CLM-capacity-consent-gate"], "CC 3.4.5",
         "A `capacity:*` row MUST name that grant in `refs`, under the also role `cites`.",
         [["grant_named"]], [["subject_grant_held"]], "admission reads the subject's grants; the scoring row names none",
@@ -612,6 +603,36 @@ def cases():
         if src: E[-1]["shipped_source"] = src
         if f == "self:delegates_to":   # the text reads no cycle: the closing row concludes, the shipped door refuses it
             E[-1]["text_param"]["gate"] = E[-1]["text_value"] = [["any"]]
+    E.append(stated("persist", "membership:{stage}", "infrastructure node admission", "cosign", ["C577"], "CC 3.1.3.2",
+        "A node member of an `infrastructure` community is seated by the founders' quorum on the widening alone.",
+        "the node's own cosignature is asked on the widening that seats it", "no shipped value",
+        "the shipped rule is read from the release's behaviour and from no vendored table; the kernel's owner-lane model holds the text's answer",
+        shipped_source="CIRISPersist 63.2.1 (formal/derivation/text_conflicts.tsv C577)"))
+    E.append(stated("persist", 'key_grant:{axis}', 'first-receipt age', 'freshness', ['C581'], 'CC 2.6.7',
+        'A row refused `asserted_at_stale` is well-formed, not malformed, and it is not admitted-as-stale.',
+        'no path raises `asserted_at_stale`: the error is defined and never constructed, so a row older than `W` at first receipt is admitted', "no such answer",
+        "the check reads the receiving node's clock, and no model of rows carries one",
+        shipped_source="CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C581)"))
+    E.append(stated("persist", 'config:{scope}', 'which rows are requests', 'door', ['C586'], 'CC 3.4',
+        "Two rows are such requests: a `membership:proposal` that names the person, or a room key of theirs, in `subject_key_ids`, and an owner-binding whose `for_key_id` names the person.",
+        "every row of a refused peer that names the node's person in `for_key_id` is a request, so an addressed grant a held row names is refused, and a proposal a held row names is taken", "no such answer",
+        "the refusal door is a node's own and the oracle has no door per node",
+        shipped_source="CIRISPersist 63.4.0 (formal/derivation/text_conflicts.tsv C586)"))
+    E.append(stated("persist", 'ownership:{relation}:{target_kind}:{version}', "a minor's federation binding", 'door', ['C587'], 'CC 5.4.6',
+        "So a node that carries the occurrence of a `user` key a row on record places in a minor band MUST NOT carry a federation-scope owner-binding, whoever owns it.",
+        "with the owner's own minor-band row held, a federation owner-binding of their node is drafted, admitted and served to a stranger", "no such answer",
+        "the age row is placed at self, and the oracle has no node that holds one beside a binding",
+        shipped_source="CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C587)"))
+    E.append(stated("persist", 'consent:deletion_sla:{days}', 'deletion window breach', 'window', ['C588'], 'CC 3.3.1',
+        "It is emitted against the breaching producer and names the breached row, the deadline and the observation time.",
+        "nothing reads a `deletion_window` and nothing emits `hard_case:deletion_window_breach`", "no such answer",
+        "the breach reads a node's clock against a deadline, and no model of rows carries one",
+        shipped_source="CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C588)"))
+    E.append(stated("persist", 'quarantine:{state}', 'withhold not consulted', 'door', ['C589'], 'CC 3.1.9.2',
+        "While a withhold stands, a node that holds it serves no peer a row signed as the marker's subject in the group the marker is placed in, nor a blob that only such rows name.",
+        "nothing that serves a row or a blob asks for a standing quarantine marker, so a withhold withholds nothing", "no such answer",
+        "serving is a node's own act and the oracle has no serve path per node",
+        shipped_source="CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C589)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

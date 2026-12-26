@@ -198,6 +198,56 @@ theorem two_voices_two_rows (P W : Row → Prop) (cut : Row → T → Prop) (t :
 
 end Act
 
+/-! ### Any bound voice ends the relation alone
+
+  `withdrawal_ends` and `root_withdrawal_ends` end one consent row or one root. Here the
+  relation itself: a voice the relation binds withdraws its own consents, and the relation
+  stands on no root, whatever any other key has signed and whatever the cut. The withdrawal
+  rows read are the voice's own and no others. -/
+
+section BoundVoice
+
+variable {Row Key T : Type}
+variable (parent : Row → Row → Prop) (signer : Row → Key) (isWd : Row → Prop)
+variable (gives : Row → T → Prop) (ans : Row → Prop) (binds : T → Key → Prop)
+variable (ok : Row → T → Prop)
+
+/-- ANY BOUND VOICE ENDS IT. Voice `k` is bound by `t`, and each concluded consent of `k`'s to
+    `t` is withdrawn. Then `t` does not stand, on any root, for any rows of other keys and any
+    cut. -/
+theorem bound_voice_ends (P W : Row → Prop) (cut : Row → T → Prop) (t : T) (k : Key)
+    (hk : binds t k)
+    (hw : ∀ a, P a → signer a = k → ok a t → withdrawn parent signer isWd W a) :
+    ¬ stands parent signer isWd gives ans binds ok P W cut t :=
+  fun ⟨_, h⟩ =>
+    let ⟨a, a1, a2, a3, _, a5⟩ := h.2.2.2.2.2.2 k hk
+    a5 (hw a a1 a2 a3)
+
+/-- ALONE. The same with the withdrawal set cut down to the rows `k` itself signed: `k`'s own
+    withdrawals of its consents end the relation, and no row of any other key is needed. -/
+theorem bound_voice_ends_alone (P W : Row → Prop) (cut : Row → T → Prop) (t : T) (k : Key)
+    (hk : binds t k)
+    (hw : ∀ a, P a → signer a = k → ok a t → withdrawn parent signer isWd W a) :
+    ¬ stands parent signer isWd gives ans binds ok P (fun w => W w ∧ signer w = k) cut t :=
+  bound_voice_ends parent signer isWd gives ans binds ok P (fun w => W w ∧ signer w = k) cut t k
+    hk (fun a a1 a2 a3 =>
+      let ⟨w, hw', hW⟩ := hw a a1 a2 a3
+      ⟨w, hw', hW, hw'.2.2.trans a2⟩)
+
+/-- EVERY BOUND VOICE CAN END IT. For every relation and every voice it binds, that voice's
+    withdrawal rows alone, one naming each of its concluded consents, end the relation: with
+    exactly those rows as the withdrawal set, it does not stand. -/
+theorem every_bound_voice_ends (P : Row → Prop) (cut : Row → T → Prop) (t : T) (k : Key)
+    (hk : binds t k) (Wk : Row → Prop) (hWk : ∀ w, Wk w → signer w = k)
+    (hw : ∀ a, P a → signer a = k → ok a t → ∃ w, Wk w ∧ isWd w ∧ parent a w) :
+    ¬ stands parent signer isWd gives ans binds ok P Wk cut t :=
+  bound_voice_ends parent signer isWd gives ans binds ok P Wk cut t k hk
+    (fun a a1 a2 a3 =>
+      let ⟨w, h1, h2, h3⟩ := hw a a1 a2 a3
+      ⟨w, ⟨h2, h3, (hWk w h1).trans a2.symm⟩, h1⟩)
+
+end BoundVoice
+
 /-! ### The seat is two consents -/
 
 section IsSeat
@@ -412,5 +462,10 @@ end Consent
 #print axioms Consent.only_holder_or_cut_ends
 #print axioms Consent.holder_still_ends_its_own
 #print axioms Consent.count_of_one_is_one_row
+#print axioms Consent.withdrawal_ends
+#print axioms Consent.root_withdrawal_ends
+#print axioms Consent.bound_voice_ends
+#print axioms Consent.bound_voice_ends_alone
+#print axioms Consent.every_bound_voice_ends
 
 end Kernel

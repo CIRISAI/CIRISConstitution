@@ -61,7 +61,7 @@ ROLES = json.load(open(os.path.join(ROOT, "manifests", "transitions.json")))["_m
 # Who a door counts, typed. `deciding` and `outside` are the two seats of CC 4.4.3.12, which no role token names.
 COUNTED = OrderedDict([("count_set", None), ("voice", ("person", "key")), ("counted_at", ("signed", "named", "act", "founding")),
                        ("voices", ("scrubs", "objection", "ballot")), ("target_silent", ("yes", "no")), ("changes_set", ("adds", "removes", "no")),
-                       ("target_voice", ("yes", "no"))])
+                       ("target_voice", ("yes", "assent", "no"))])
 COUNTED_DEFAULT = {"target_silent": "no", "changes_set": "no", "target_voice": "no"}
 SET_ROLES = set(ROLES) | {"deciding", "outside", "key"}   # `key`: a seat of a room voice's key roster (CC 3.1.3.2)
 SET_EXCL = ("target", "proposer", "node")
@@ -611,7 +611,8 @@ def build():
                             ("voices", "where the voices are found: scrubs (cosignatures of the one row), objection (objection:{state} rows), ballot (ballot rows)"),
                             ("target_silent", "yes: the reverse path lands only if no row signed by the target was first held inside the window"),
                             ("changes_set", "whether the act adds to or removes from the set it counts"),
-                            ("target_voice", "yes: the target's own row naming the act is one of the voices counted, though the target is not in the count set"),
+                            ("target_voice", "yes: the target's own row naming the act is one of the voices counted, though the target is not in the count set; "
+                                             "assent: the target is in the count set, its assent counts and its objection does not"),
                             ("unstated", "the text does not state the cell"), ("unstated_cells", unstated)])),
                         ("explicit_columns", OrderedDict(list(EXPLICIT_MEANING.items()) + [
                             ("unstated_cells", [f"{r['family']}.{c}" for r in rows for c in EXPLICIT if r[c] == "unstated"])])),

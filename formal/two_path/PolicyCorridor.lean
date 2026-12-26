@@ -181,3 +181,18 @@ def lax : Policy := ⟨2, 3, 1, 3, 1, 344, 259200, false, by decide, by decide, 
 theorem lax_outside : inCorridor lax 344 86400 = false := by decide
 
 end TwoPathCorridor
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms TwoPathCorridor.self_roster_outside_community_corridor
+#print axioms TwoPathCorridor.self_roster_in_own_corridor
+#print axioms TwoPathCorridor.rigidity_outside
+#print axioms TwoPathCorridor.chaos_outside
+#print axioms TwoPathCorridor.zero_floor_is_chaos
+#print axioms TwoPathCorridor.corridor_floor_at_least_two
+#print axioms TwoPathCorridor.standing_fraction_dies_with_size
+#print axioms TwoPathCorridor.active_base_stays_reachable
+#print axioms TwoPathCorridor.small_community_pays_full
+#print axioms TwoPathCorridor.floor_holds
+#print axioms TwoPathCorridor.floor_scales_with_size
+#print axioms TwoPathCorridor.strict_in_corridor
+#print axioms TwoPathCorridor.lax_outside

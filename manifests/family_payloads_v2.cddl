@@ -28,6 +28,9 @@ group-roster = {
   ? "transparency_services": [2* identity-ref], ; The transparency services the room names: a set of at least two identity references, each resolved through its own key record. One of the two members without the other is refused, transparency_members_partial. (where a community names the services its accountable streams register with)
   ? "receipt_quorum": uint .ge 2,           ; How many of the named services must register a head: exactly ⌊n/2⌋+1 of the n named. Any other value is refused, receipt_quorum_mismatch. (where transparency_services is present, and never without it)
   "mls": mls-state,                         ; The room's MLS group: its generation and suite, on the first version and every later one. A membership row counted over a head carries none.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: its own group, at family for a family and at community or affiliations for a community.
+  ? "community_id": group-ref,              ; The group itself: equal to group. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family itself: equal to group. (iff cohort_scope is family)
   ? "refs": refs,                           ; The predecessor version in refs.head. charter_digest names nothing in this form: no row carries a charter, and a root's charter is its bundle's charter member. (on every version after the first)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -66,18 +69,24 @@ membership-change = {
   ? "witness_set": [* identity-ref],        ; The keys that vouch for the removal, never signatures: a set. (on a removal that names its witnesses)
   ? "valid_until": ms-time,                 ; The seat lapses at this instant. (on a time-boxed guest's widening)
   ? "reason": uint,                         ; A code from the closed registry; free text stands in body.note. (where the change carries a reason)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the group it changes.
+  ? "community_id": group-ref,              ; The group the row changes: equal to group. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row changes: equal to group. (iff cohort_scope is family)
   "refs": refs,                             ; The roster head the change is counted over in refs.head; on a widening, the joiner's acceptance under the also role cites; a removal MAY carry trusted_through, the member's content rows held good.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
 
-; membership:keeps (CC 3.1.3.2): counted over the roster head refs.head names, with no author; sub is the member whose content it keeps. It cites exactly one end of that member's seat and names 1 to 64 tips.
+; membership:keeps (CC 3.1.3.2): counted over the roster head refs.head names, with no author; sub is the member whose content it keeps. Among the rows it cites, exactly one is a removal or resignation row of that member, and it names 1 to 64 tips.
 membership-keeps = {
   "dimension": tstr,                        ; membership:keeps:v1.
   "group_kind": "family" / "community",     ; Which group the room is.
   "group": group-ref,                       ; The group's id.
   "member": identity-ref,                   ; The member whose content the row keeps.
-  "refs": refs,                             ; The roster head the row is counted over in refs.head; exactly one end of that member's seat under the also role cites; 1 to 64 tips in trusted_through.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the group whose content it keeps.
+  ? "community_id": group-ref,              ; The group: equal to group. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family: equal to group. (iff cohort_scope is family)
+  "refs": refs,                             ; The roster head the row is counted over in refs.head; under the also role cites, exactly one removal or resignation row of that member, and any other row the count reads; 1 to 64 tips in trusted_through.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -93,7 +102,7 @@ membership-resignation = {
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The roster head the member acts from in refs.head; other rows it names under the also role cites; it MAY carry trusted_through, the member's content rows held good.
+  "refs": refs,                             ; The roster head the member acts from in refs.head; other rows it names under the also role cites; the head of the signer's own key roster under the also role voice, exactly one, required in a private room; it MAY carry trusted_through, the member's content rows held good.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -151,6 +160,9 @@ entity-revocation = {
   "revoked_at": ms-time,                    ; POSIX milliseconds.
   "effective_at": ms-time,                  ; POSIX milliseconds.
   ? "revoked_after": ms-time,               ; POSIX milliseconds. (where the revocation bounds what it ends)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "refs": refs,                           ; The revoked row under target. (where the revoked entity is a row)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -240,6 +252,9 @@ custody-ack = {
   "custody_state": "here" / "none",         ; Whether the device holds the blob.
   "evidence_refs": [hash-digest],           ; The blob's address digest: exactly one.
   ? "size": uint,                           ; The blob's size in bytes. (when custody_state is here)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the scope of the content it reports.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "asserted_at": ms-time,                   ; The instant the report is live from, for 72 hours.
   * tstr => ceg-value,
 }
@@ -258,6 +273,10 @@ key-grant = {
   ? "minter": identity-ref,                 ; The epoch's minter. (on the epoch axis)
   ? "epoch": uint,                          ; The epoch index. (on the epoch and stream axes)
   ? "stream_id": tstr,                      ; The stream. (on the stream axis)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the cohort whose content, epoch or stream the key opens.
+  ? "community_id": group-ref,              ; The group the row is placed in; on the epoch axis it equals community. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  ? "refs": refs,                           ; The roster heads the grant is read at, under head and further_heads. Under the also role cites: the heads of the voice roster of the recipient key and, on a forward, the entitling grant. (where the row names a roster head or an entitling grant)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -270,6 +289,9 @@ delivery-ack = {
   "epoch": uint,                            ; The key-rotation index.
   "k": uint,                                ; The chunk index acknowledged.
   "chunk_root": hash-digest,                ; The published tree root the subscriber signs over.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the scope of the stream it acknowledges.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -311,7 +333,7 @@ mls-commit = {
   "author": identity-ref,                   ; The one member whose device commits; the row is never counted.
   "dimension": tstr,                        ; mls:commit:v1; the row's type is scores.
   "message": bstr,                          ; The serialized Commit: a sealed member, never blind.
-  "mls": mls-state,                         ; The generation and suite of the MLS group the Commit is of. The Commit stands only where this equals the mls of the roster version its refs.head names. The group id is derived from the room and gen (CC 2.6.1.11).
+  "mls": mls-state,                         ; The generation and suite of the MLS group the Commit is of. The Commit stands only where this equals the mls of the roster version its refs.head names, or reaches through membership rows. The group id is derived from the room and gen (CC 2.6.1.11).
   ? "call": bstr .size 32,                  ; The call's id of CC 2.6.1.11, the 32 bytes its host mints. Absent, the Commit is of the room's chat group. The group id is derived from the room, call and gen. (iff the Commit is of a call group)
   ? "evidence_refs": [hash-digest],         ; Exactly the tree blob's digest: the serialized ratchet tree after the Commit is applied. At most one entry, and only under suite 61517; a second entry, or any entry under suite 77, is refused at admission. (where a second-suite Commit names its tree)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the room's scope.
@@ -425,7 +447,7 @@ encryption-pubkeys = {
 
 ; The refs of a self-roster row (CC 3.3.6.4): the head it stands on, required; a closed map.
 self-roster-refs = {
-  "head": row-ref,                          ; The last landed self-roster row the signer stood on, a bind or an eviction; the first bind names the genesis key's own record.
+  "head": row-ref,                          ; The last landed self-roster row the signer stood on, a bind, an eviction or the landing of either; the first bind names the genesis key's own record.
   ? "further_heads": row-ref-set,           ; The other tips the row merges, as a roster version names them: a set. (where the row merges tips)
   ? "target": row-ref,                      ; The occurrence this one supersedes. (on a supersession)
   ? "also": { + also-role => row-ref-set }, ; The build manifest's provenance row, and a seat's key record, under the role cites. (where the row names another row)
@@ -435,6 +457,9 @@ self-roster-refs = {
 identity-amendment = {
   "author": identity-ref,                   ; The agent's occurrence key's identity.
   "amendment_digest": hash-digest,          ; The SHA-256 of the applied amendment; it equals the approving response's.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "refs": refs,                             ; The approving deferral:response:approved row, under the also role cites; the amendment it follows in refs.prev, absent on the base template (CC 2.7.11).
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -445,6 +470,9 @@ admission-unit = {
   ? "author": identity-ref,                 ; The one person who admits; absent on a counted row, whose voices are its statements. Naming an effect, it admits only on the author's own host. (where the row is one person's)
   "unit": hash-digest,                      ; SHA-256 over the unit's bytes as the host loads them, or over its manifest; equals the CWT sub's digest.
   "capabilities": [+ capability],           ; A set from the closed seven; the last five are effects.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: self on an owner's admission.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "refs": refs,                           ; The roster head the count is over, in refs.head. (where the row is counted)
   "asserted_at": ms-time,                   ; The lease opens.
   "valid_until": ms-time,                   ; The lease closes: later than asserted_at, by at most unit_lease_max_secs.
@@ -460,6 +488,9 @@ deferral-response = {
   ? "amendment_digest": hash-digest,        ; The digest of the amendment approved. (on an approval that authorises an identity amendment)
   "deferral_id": tstr,                      ; The request's own correlation id, copied from it.
   ? "call_fingerprint": hash-digest,        ; The fingerprint of the call approved; a dispatch resting on it executes only that call. (on an approval of a call)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "refs": refs,                             ; The request answered, under answers.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -470,6 +501,9 @@ deferral-request = {
   "author": identity-ref,                   ; The deferring party: an agent's occurrence key, or a person's own key.
   "deferral_id": tstr,                      ; The deferring party's own correlation id.
   "reason_digest": hash-digest,             ; The SHA-256 of the reason, which travels as bytes beside the row; a response carries none.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "refs": refs,                           ; The request it was handed, under answers. (where the request sends a handed case up)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   "valid_until": ms-time,                   ; The request's own end, after which it re-routes.
@@ -478,6 +512,9 @@ deferral-request = {
 
 ; transport:canonical_rebind (CC 3.1.3, CC 3.3.6.2): counted by a strict majority of the holders of the bundle in force; sub is the seated node.
 canonical-rebind = {
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "refs": refs,                             ; The bundle in force the re-bind is counted over, in refs.head.
   "transport_destination": transport-destination, ; The seated node's new destination.
   "transit_xwing_pubkey": bstr .size 1216,  ; The seat's new transit key.
@@ -490,10 +527,13 @@ canonical-rebind = {
 trust-accepts = {
   "author": identity-ref,                   ; The owner whose edge it is: a person, and any live key of their roster signs it. A node's own edge is read only while its owner has signed none.
   "dimension": tstr,                        ; trust:accepts:v1. The CWT sub is what the edge accepts: a lineage's name, a service's key thumbprint or identity, an author's identity or a group's id. The edge names no refs.head and carries no scope.
-  ? "attached_head_digest": hash-digest,    ; The object id of the bundle in force that the edge attaches on (CC 3.2 T4a). The member is what makes the edge one that attaches a root. A reader that holds a lineage of the name in sub refuses a new edge without it, trust_root_head_unnamed. (on an edge that attaches a root)
+  ? "attached_head_digest": hash-digest,    ; The object id of the bundle in force that the edge attaches on (CC 3.2 T4a). The member is what makes the edge one that attaches a root. A new edge without it attaches no root, trust_root_head_unnamed. (on an edge that attaches a root)
   ? "trust_classes": [+ tstr],              ; A set of class ids; absent, every class the charter declares. (where the edge narrows its classes)
   ? "trust_depth": 0..5,                    ; Absent reads 0. (where the edge reaches further)
   ? "service_key": { 1: int, 3: int, * int => any } / identity-ref, ; The Transparency Service's key: a COSE key with its kty and alg, or an identity reference whose key is its key:record. (on an edge of the class transparency)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -504,6 +544,7 @@ build-manifest-row = {
   "dimension": tstr,                        ; provenance:build_manifest:{target} with its version.
   "build": build-descriptor,                ; The descriptor of the manifest blob the row cites.
   "evidence_refs": [+ hash-digest],         ; The manifest blob, by its digest: the digest of build.manifest_hash is among them.
+  "cohort_scope": "federation",             ; Where the row is placed: a pipeline's manifest is placed at federation.
   "refs": refs,                             ; The bundle in force when the row is signed, in refs.head: the one the pipeline's grant names or a later bundle of the same lineage.
   "asserted_at": ms-time,                   ; POSIX milliseconds: the signed instant of the manifest, which the blob does not state.
   * tstr => ceg-value,
@@ -517,10 +558,33 @@ build-descriptor = {
   "manifest_size": uint .ge 1,              ; The blob's length in bytes, checked before the digest.
 }
 
+; provenance:file_manifest:{target} (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores; the tree blob is unsigned and cited by its digest. It names the manifest row of each build it bundles under the also role cites.
+file-manifest-row = {
+  "author": identity-ref,                   ; The pipeline's key, equal to iss.
+  "dimension": tstr,                        ; provenance:file_manifest:{target} with its version.
+  "tree": build-descriptor,                 ; The descriptor of the tree blob the row cites: the four members of a build manifest's build.
+  "evidence_refs": [+ hash-digest],         ; The tree blob, by its digest: the digest of tree.manifest_hash is among them.
+  "cohort_scope": "federation",             ; Where the row is placed: a pipeline's manifest is placed at federation.
+  "refs": refs,                             ; The bundle in force when the row is signed, in refs.head, and the acceptance the row stands on, as a build manifest's.
+  "asserted_at": ms-time,                   ; POSIX milliseconds: the signed instant of the manifest, which the blob does not state.
+  * tstr => ceg-value,
+}
+
+; agent_files:build:{target} where a pipeline signs it (CC 3.1.2.1): authored by the pipeline's key; one claim, type scores, with no score, no subject_key_ids and no descriptor. It cites the tree blob by its digest and names under the also role cites the manifest row of the build the agent runs on.
+build-approval-row = {
+  "author": identity-ref,                   ; The pipeline's key, equal to iss.
+  "dimension": tstr,                        ; agent_files:build:{target} or agent_files:installer:{platform} with its version; the target or platform is the target the tree blob states.
+  "evidence_refs": [+ hash-digest],         ; The tree blob, by its digest, and on an installer row the installer's own digest beside it; the row states no descriptor, and its project and version are the blob's.
+  "cohort_scope": "federation",             ; Where the row is placed: a pipeline's approval is placed at federation.
+  "refs": refs,                             ; The bundle in force when the row is signed, in refs.head; the acceptance the row stands on; and under the also role cites, the manifest row of the build the agent runs on, or of each build an installer carries.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
 ; trust:confers (CC 3.1.2.1, CC 4.2.1): a delegates_to row counted over the holders of the bundle in force, with no author; sub is the key the grant names.
 trust-confers = {
   "dimension": tstr,                        ; trust:confers:v1.
-  "scope": [+ tstr],                        ; A set of scope tokens; a pipeline's holds infra:attest:provenance:build_manifest or infra:attest and no other.
+  "scope": [+ tstr],                        ; A set of scope tokens; a pipeline's holds infra:attest, or any of infra:attest:provenance:build_manifest, infra:attest:provenance:file_manifest, infra:attest:agent_files:build and infra:attest:agent_files:installer, and no other.
   ? "projects": [+ tstr],                   ; A set of project names; absent, the grant confers a build manifest for no project. (on a build pipeline's grant)
   "cohort_scope": "federation",             ; Where the row is placed: a root's grant is placed at federation.
   "refs": refs,                             ; The bundle in force the grant is counted over, in refs.head.
@@ -530,8 +594,23 @@ trust-confers = {
 
 ; The withdraws row that ends a grant (CC 4.2.1, CC 2.4.1.1): counted over the holders of the bundle in force, with no author.
 grant-withdrawal = {
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: as the grant it ends.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "refs": refs,                             ; The grant withdrawn, under target; the head the withdrawal acts from, under head.
   ? "lifts": true,                          ; Present only as true. (where the count lifts single receipts)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; duty_seat:end (CC 4.5.13, CC 3.1.3): counted, with no author; type scores, with no score; sub is the holder. It is placed at community scope and names the room, the one holder and the one duty, the newest counted roster heads under refs.head, and no target. It ends that holder's seat for that duty and nothing else.
+duty-seat-end = {
+  "dimension": tstr,                        ; duty_seat:end with its version; the row's type is scores, with no score and no author.
+  "cohort_scope": "community",              ; Where the row is placed: the room, at community scope.
+  "community_id": group-ref,                ; The room whose duty seat ends.
+  "holder": identity-ref,                   ; The one key the seat names, equal to the CWT sub.
+  "duty": tstr,                             ; One duty in force in the room: moderate, review, slash, takedown, or a duty the room's policy declares.
+  "refs": refs,                             ; The newest counted roster heads the voices stand on, under head and further_heads. It names no target.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
@@ -540,6 +619,9 @@ grant-withdrawal = {
 act-ack = {
   ? "author": identity-ref,                 ; The one voice that acknowledges; a body's receipt is counted and carries none, and its subject (sub) is the body: its group id, or for the accord the lineage's name. (unless a body's count receipts)
   "dimension": tstr,                        ; act:ack:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the scope of the acts it names.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "refs": refs,                             ; The acts acknowledged, under the also role ack: 1 to 256 of them. A receipt names no head; one that names more than 256 acts is refused, ack_names_too_many.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -571,7 +653,7 @@ owner-binding = {
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: the scope its owner first places the node at, and a row re-signed at another scope stands beside it.
   ? "community_id": group-ref,              ; The group the row is placed in. It places the row and says nothing of who answers for the key. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  ? "on_behalf_of": group-ref,              ; The organisation's affiliation, which answers alongside the owner. One that names no affiliation is refused, owner_binding_not_an_affiliation. (where the owner holds the key for an organisation)
+  ? "on_behalf_of": group-ref,              ; The organisation's affiliation, which answers alongside the owner. One that names no affiliation concludes nothing, owner_binding_not_an_affiliation. (where the owner holds the key for an organisation)
   ? "for_key_id": identity-ref,             ; The one contact the row is addressed to. Such a row states self, and it is placed at the signer's self and at that contact (CC 2.1). (where the row is addressed to one contact)
   ? "contact_code": tstr,                   ; The FedCode of CC 2.6.8 exactly as it was handed, in its CIRIS-V4- text form. Only on a row that carries for_key_id. Unsigned and no authority: the signature says only that this is the code the signer was handed. (where the contact was added from a code)
   ? "refs": refs,                           ; The affiliation's roster version, under head, and no other role; the affiliation's voices are further statements counted at that head. (iff the row carries on_behalf_of)
@@ -619,11 +701,14 @@ holon-claim-body = {
   * tstr => ceg-value,
 }
 
-; window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.
+; window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.
 window-step = {
   "author": identity-ref,                   ; The key that holds the opener, or that lands the window: a key seated in the counted set at the head the opener names.
   "dimension": tstr,                        ; window:held:v1, window:landed:v1 or window:refused:v1; the states are closed at these three. The row's type is scores.
-  "refs": refs,                             ; The opener, under target, and no head. A held row names no row under prev, and it MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: as the opener it holds or lands.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "refs": refs,                             ; The opener, under target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role.
   "asserted_at": ms-time,                   ; POSIX milliseconds: the held row's instant, or the landing's. The window's length is read between the two.
   * tstr => ceg-value,
 }
@@ -638,6 +723,9 @@ mesh-config-row = {
   "form": "emergency" / "durable",          ; emergency: one holder's relief, bounded by valid_until; durable: counted over a strict majority of the holders of the bundle in force.
   ? "valid_until": ms-time,                 ; POSIX milliseconds, later than asserted_at and at most mesh_config_emergency_ttl_secs after it. The relief ends at this instant with no further row. (on the emergency form)
   ? "grounds": tstr,                        ; Why the root relieves. No rule reads it. (where the row states its grounds)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   "refs": refs,                             ; The bundle in force, under head. A row signed under a root grant names the acceptance it stands on under the also role stands_on.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -688,7 +776,7 @@ consent-leaf = {
 config-row = {
   "author": identity-ref,                   ; The node, or its live owner. The CWT sub is the node.
   "dimension": tstr,                        ; config:{scope} with its version; the row's type is scores.
-  "body": body,                             ; The configuration value the node is running. For the scope admission it MAY carry refused_peers, a set of identity references the node refuses rows from.
+  "body": body,                             ; The configuration value the node is running. For the scope refused_peer it carries exactly refused_peer, the identity reference of the one peer the node refuses rows from.
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: self for a leaf whose content structural invisibility protects.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
@@ -697,7 +785,7 @@ config-row = {
   * tstr => ceg-value,
 }
 
-; capacity:{factor} (CC 3.1.8.1, CC 3.4.5): authored by the scorer, never the subject; type scores; sub is the subject, the one entry of subject_key_ids. score and confidence both or neither; neither is an indeterminate result, which carries consent_basis and the ten measures of the window. refs cites each grant consent_basis names, and no other row; window_from is before window_to.
+; capacity:{factor} (CC 3.1.8.1, CC 3.4.5): authored by the scorer, never the subject; type scores; sub is the subject, the one entry of subject_key_ids. score and confidence both or neither; neither is an indeterminate result, which carries consent_basis and the ten measures of the window. refs cites each grant consent_basis names, the owner-binding where the row names one, and no other row; window_from is before window_to. models and model_locations are sets.
 capacity-factor = {
   "author": identity-ref,                   ; The scorer, never the subject (CC 3.4.5). The CWT sub is the subject.
   "dimension": tstr,                        ; capacity:{factor} with its version, {factor} one of the five factors; the row's type is scores.
@@ -720,10 +808,14 @@ capacity-factor = {
   ? "n_eff_floor": int / body-decimal,      ; The configured effective-sample-size floor, read on n_eff_pr. (where set under the row's projection)
   ? "distinct_requesters_floor": uint,      ; The configured people floor. (where set under the row's projection)
   ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. (on an indeterminate result)
+  ? "models": [+ tstr],                     ; A set of the model names the counted traces state. (where the row states it)
+  ? "model_locations": [+ ("this_device" / "own_network" / "hosted")], ; A set of the places the counted traces state for the model. It states which address the agent called; a relay at that address is not seen. (where the row states it)
+  ? "owner_binding": row-ref,               ; The owner-binding every counted trace names, which refs names under the also role cites. (where the row states it)
+  ? "m1_answers": uint,                     ; The number of counted traces that carry the agent's own confidence that its task served the person who asked. (where the row states it)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
+  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, and the owner-binding where the row names one, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
   ? "expires_at": ms-time,                  ; POSIX milliseconds. (where the row states its end)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -760,19 +852,23 @@ capacity-composite = {
   ? "n_eff_floor": int / body-decimal,      ; The configured effective-sample-size floor, read on n_eff_pr. (where set under the row's projection)
   ? "distinct_requesters_floor": uint,      ; The configured people floor. (where set under the row's projection)
   ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. (where the row states it)
+  ? "models": [+ tstr],                     ; A set of the model names the counted traces state. (where the row states it)
+  ? "model_locations": [+ ("this_device" / "own_network" / "hosted")], ; A set of the places the counted traces state for the model. It states which address the agent called; a relay at that address is not seen. (where the row states it)
+  ? "owner_binding": row-ref,               ; The owner-binding every counted trace names, which refs names under the also role cites. (where the row states it)
+  ? "m1_answers": uint,                     ; The number of counted traces that carry the agent's own confidence that its task served the person who asked. (where the row states it)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
+  "refs": refs,                             ; The subject's grants whose scope covers analyze:capacity, and the owner-binding where the row names one, under the also role cites: a set of at least one. A row naming no grant is refused (CC 3.4.5).
   ? "expires_at": ms-time,                  ; POSIX milliseconds. (where the row states its end)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
 }
 
-; capacity:relay_delivery (CC 3.1.4, CC 3.4.5): authored by the consumer that measured; sub is the relay. Keyed to the relay's own claim by advertiser_key_id, stream_id and epoch; scored only. The trace-window members are refused on it.
+; capacity:relay_delivery (CC 3.1.4, CC 3.4.5): authored by the consumer that measured; sub is the relay. Keyed to the relay's own claim by advertiser_key_id, stream_id and epoch; scored only. The trace-window members and the four members of the service are refused on it.
 capacity-relay-delivery = {
   "author": identity-ref,                   ; The consumer that measured, never the relay (CC 3.4.5). The CWT sub is the relay.
-  "dimension": tstr,                        ; capacity:relay_delivery with its version; the row's type is scores. projection, window_from, window_to, rows_excluded, distinct_requesters and distinct_requesters_floor are refused on it.
+  "dimension": tstr,                        ; capacity:relay_delivery with its version; the row's type is scores. projection, window_from, window_to, rows_excluded, distinct_requesters, distinct_requesters_floor, models, model_locations, owner_binding and m1_answers are refused on it.
   "subject_key_ids": [identity-ref],        ; The relay: exactly one.
   "score": fixed6-score,                    ; fixed6 in [-10^6, 10^6]: the fulfilment ratio, never a verdict. The row has no indeterminate form.
   "confidence": fixed6-unit,                ; fixed6 in [0, 10^6].
@@ -815,12 +911,79 @@ holon-stake = {
   * tstr => ceg-value,
 }
 
-; trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head, and no refs where the agent has no owner. The members whose types the text does not state are not named here.
+; study:statement (CC 3.1.12): authored by the signer under its own name; one statement of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.
+study-statement = {
+  "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the record's id as text.
+  "dimension": tstr,                        ; study:statement:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "spec": tstr .size (1..128),              ; The format whose checks were run: ciris/study/0.
+  "record": tstr .size (1..128),            ; The record's id, as text. The fold reads it.
+  "evidence_refs": [+ hash-digest],         ; The record, then every file the record cites in the record's order, each by its digest: a sequence.
+  "score": fixed6-score,                    ; +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. (where the row names a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; study:comparison (CC 3.1.12): authored by the signer under its own name; one comparison of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.
+study-comparison = {
+  "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the record's id as text.
+  "dimension": tstr,                        ; study:comparison:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "spec": tstr .size (1..128),              ; The format whose checks were run: ciris/study/0.
+  "record": tstr .size (1..128),            ; The record's id, as text. The fold reads it.
+  "evidence_refs": [+ hash-digest],         ; The record, then every file the record cites in the record's order, each by its digest: a sequence.
+  "score": fixed6-score,                    ; +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. (where the row names a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; study:link (CC 3.1.12): authored by the signer under its own name; one link of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.
+study-link = {
+  "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the record's id as text.
+  "dimension": tstr,                        ; study:link:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "spec": tstr .size (1..128),              ; The format whose checks were run: ciris/study/0.
+  "record": tstr .size (1..128),            ; The record's id, as text. The fold reads it.
+  "evidence_refs": [+ hash-digest],         ; The record, then every file the record cites in the record's order, each by its digest: a sequence.
+  "score": fixed6-score,                    ; +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. (where the row names a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; study:use (CC 3.1.12): authored by the signer under its own name; one use of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.
+study-use = {
+  "author": identity-ref,                   ; The signer, under its own name. The CWT sub is the record's id as text.
+  "dimension": tstr,                        ; study:use:v1; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: any scope; a record's blobs are held for that scope's audience.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "spec": tstr .size (1..128),              ; The format whose checks were run: ciris/study/0.
+  "record": tstr .size (1..128),            ; The record's id, as text. The fold reads it.
+  "evidence_refs": [+ hash-digest],         ; The record, then every file the record cites in the record's order, each by its digest: a sequence.
+  "score": fixed6-score,                    ; +10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
+  ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. (where the row names a row)
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head and its signer's occurrence row under the also role cites, and no refs where the agent has neither. The members whose types the text does not state are not named here.
 trace-complete = {
   ? "trace": { * tstr => any },             ; The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest. (iff the row carries no manifest)
   ? "manifest": trace-manifest,             ; The oversize form, a trace_manifest:v1 object, where the trace exceeds the envelope cap. Exactly one of trace and manifest. (iff the row carries no trace)
   "run_kind": "production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock", ; The run the trace is of, closed. A mock trace is refused at federation-tier admission, trace_run_kind_mock.
-  ? "refs": refs,                           ; The agent's owner-binding it signs under, under head; a trace of an agent with no owner names none. (where the agent has an owner)
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  ? "refs": refs,                           ; The agent's owner-binding it signs under, under head; the signer's occurrence row addressed to no contact, under the also role cites; a trace of an agent with neither names none. (where the agent has an owner or an occurrence row)
   * tstr => ceg-value,
 }
 

@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "fca88dbbfa3f9c7961243f40a9b08400e15a05fb0a09fa92b69c1ad1075205f7",
+  "registry_sha256": "017f8e2b6eae27f4666264a1bd391eae2a785391b93d953a9a41b8977a809f2d",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -76,10 +76,10 @@
    "binds_segment": "placeholder → signer | subject | group | none; a segment of class literal, vocab or external names no key (formal/derivation/confers_text.tsv)",
    "evidence": "{claim_ids, refusal tokens}"
   },
-  "families": 194,
+  "families": 202,
   "coverage": {
    "kind": {
-    "cc-table": 194,
+    "cc-table": 202,
     "code-v61": 0,
     "generic": 0,
     "prose": 0,
@@ -87,7 +87,7 @@
     "gap": 0
    },
    "side": {
-    "cc-table": 194,
+    "cc-table": 202,
     "code-v61": 0,
     "generic": 0,
     "prose": 0,
@@ -95,7 +95,7 @@
     "gap": 0
    },
    "verbs": {
-    "cc-table": 194,
+    "cc-table": 202,
     "code-v61": 0,
     "generic": 0,
     "prose": 0,
@@ -103,7 +103,7 @@
     "gap": 0
    },
    "maintains_record": {
-    "cc-table": 194,
+    "cc-table": 202,
     "code-v61": 0,
     "generic": 0,
     "prose": 0,
@@ -111,7 +111,7 @@
     "gap": 0
    },
    "reference": {
-    "cc-table": 194,
+    "cc-table": 202,
     "code-v61": 0,
     "generic": 0,
     "prose": 0,
@@ -119,7 +119,7 @@
     "gap": 0
    },
    "placement": {
-    "cc-table": 194,
+    "cc-table": 202,
     "code-v61": 0,
     "generic": 0,
     "prose": 0,
@@ -127,10 +127,10 @@
     "gap": 0
    },
    "signer_rule": {
-    "cc-table": 60,
+    "cc-table": 69,
     "code-v61": 112,
     "generic": 0,
-    "prose": 16,
+    "prose": 15,
     "mixed": 6,
     "gap": 0
    },
@@ -140,7 +140,7 @@
     "generic": 0,
     "prose": 0,
     "mixed": 0,
-    "gap": 2
+    "gap": 1
    },
    "subject_rule": {
     "cc-table": 1,
@@ -148,7 +148,7 @@
     "generic": 0,
     "prose": 0,
     "mixed": 13,
-    "gap": 21,
+    "gap": 29,
     "sub_cells": {
      "cc-table": 0,
      "code-v61": 917,
@@ -159,15 +159,15 @@
     }
    },
    "cosign_rule": {
-    "cc-table": 16,
+    "cc-table": 22,
     "code-v61": 166,
     "generic": 0,
     "prose": 6,
     "mixed": 1,
-    "gap": 5
+    "gap": 7
    },
    "polarity": {
-    "cc-table": 17,
+    "cc-table": 25,
     "code-v61": 177,
     "generic": 0,
     "prose": 0,
@@ -175,12 +175,12 @@
     "gap": 0
    },
    "body": {
-    "cc-table": 72,
+    "cc-table": 78,
     "code-v61": 0,
     "generic": 0,
     "prose": 26,
     "mixed": 0,
-    "gap": 96
+    "gap": 98
    },
    "freshness": {
     "cc-table": 1,
@@ -188,18 +188,18 @@
     "generic": 170,
     "prose": 7,
     "mixed": 0,
-    "gap": 16
+    "gap": 24
    },
    "lifecycle": {
-    "cc-table": 1,
+    "cc-table": 2,
     "code-v61": 177,
     "generic": 0,
     "prose": 0,
     "mixed": 0,
-    "gap": 16,
+    "gap": 23,
     "sub_cells": {
      "cc-table": 0,
-     "code-v61": 865,
+     "code-v61": 870,
      "generic": 0,
      "prose": 0,
      "mixed": 0,
@@ -212,7 +212,7 @@
     "generic": 0,
     "prose": 0,
     "mixed": 172,
-    "gap": 17,
+    "gap": 25,
     "sub_cells": {
      "cc-table": 0,
      "code-v61": 510,
@@ -228,7 +228,7 @@
     "generic": 0,
     "prose": 0,
     "mixed": 0,
-    "gap": 17,
+    "gap": 25,
     "sub_cells": {
      "cc-table": 0,
      "code-v61": 344,
@@ -244,7 +244,7 @@
     "generic": 0,
     "prose": 0,
     "mixed": 0,
-    "gap": 16
+    "gap": 24
    },
    "names_head": {
     "cc-table": 0,
@@ -332,28 +332,28 @@
     "generic": 0,
     "prose": 0,
     "mixed": 0,
-    "gap": 16
+    "gap": 24
    },
    "fold": {
-    "cc-table": 78,
+    "cc-table": 84,
     "code-v61": 0,
-    "generic": 116,
+    "generic": 118,
     "prose": 0,
     "mixed": 0,
     "gap": 0
    },
    "count": {
-    "cc-table": 34,
+    "cc-table": 41,
     "code-v61": 0,
-    "generic": 156,
+    "generic": 157,
     "prose": 0,
     "mixed": 0,
     "gap": 4
    },
    "authorship": {
-    "cc-table": 28,
+    "cc-table": 30,
     "code-v61": 0,
-    "generic": 166,
+    "generic": 172,
     "prose": 0,
     "mixed": 0,
     "gap": 0
@@ -361,7 +361,7 @@
    "second_signers": {
     "cc-table": 8,
     "code-v61": 0,
-    "generic": 186,
+    "generic": 194,
     "prose": 0,
     "mixed": 0,
     "gap": 0
@@ -372,10 +372,10 @@
     "generic": 0,
     "prose": 0,
     "mixed": 0,
-    "gap": 191
+    "gap": 199
    },
    "read_by": {
-    "cc-table": 194,
+    "cc-table": 202,
     "code-v61": 0,
     "generic": 0,
     "prose": 0,
@@ -383,20 +383,20 @@
     "gap": 0
    },
    "confers": {
-    "cc-table": 168,
-    "code-v61": 0,
-    "generic": 0,
-    "prose": 0,
-    "mixed": 0,
-    "gap": 26
-   },
-   "binds_segment": {
-    "cc-table": 166,
+    "cc-table": 174,
     "code-v61": 0,
     "generic": 0,
     "prose": 0,
     "mixed": 0,
     "gap": 28
+   },
+   "binds_segment": {
+    "cc-table": 173,
+    "code-v61": 0,
+    "generic": 0,
+    "prose": 0,
+    "mixed": 0,
+    "gap": 29
    },
    "evidence": {
     "cc-table": 0,
@@ -404,13 +404,13 @@
     "generic": 0,
     "prose": 0,
     "mixed": 0,
-    "gap": 139
+    "gap": 147
    }
   },
   "cites": {
    "source": "formal/derivation/cell_cites.tsv",
-   "cells_cited": 385,
-   "citations": 561,
+   "cells_cited": 387,
+   "citations": 563,
    "reading": "a cell with `cites` is stated by those sections; `fills` marks a sentence that says more than the cell holds"
   },
   "placement": {
@@ -534,7 +534,7 @@
   },
   "body": {
    "source": "constitution/signed_object.tsv",
-   "families_with_members": 72,
+   "families_with_members": 78,
    "presence_in_words": [
     "accord_root: accord:* rows",
     "confidence: scores",
@@ -544,6 +544,8 @@
     "differs_in: supersedes",
     "dimension: every row type",
     "halt_fuse_secs: the accord's charter",
+    "held_since: a session:* renewal",
+    "held_since: otherwise absent",
     "recantation_reason: recants",
     "recovers: a charter recovery",
     "recovery_commitments: the accord's charter",
@@ -568,7 +570,7 @@
     "witnesses: a witnessed lineage's charter"
    ],
    "members_from_text": {
-    "in_cddl": 114,
+    "in_cddl": 116,
     "named_by_the_text_alone": 141
    }
   },
@@ -677,8 +679,8 @@
      "cc_ref": "CC 4.4.2"
     }
    ],
-   "typed_families": 78,
-   "statements": 153,
+   "typed_families": 84,
+   "statements": 159,
    "marks": {
     "agree": 4,
     "authority": 1,
@@ -702,22 +704,22 @@
   },
   "conferral": {
    "confers": {
-    "default": 144,
-    "gap": 26,
+    "default": 150,
+    "gap": 28,
     "shape": 20,
     "stated": 4
    },
    "binds_segment": {
-    "class": 164,
-    "gap": 28,
+    "class": 171,
+    "gap": 29,
     "stated": 2
    },
    "derived": {
-    "gap": 191,
+    "gap": 199,
     "stated": 3
    },
    "read_by": {
-    "cells": 115,
+    "cells": 123,
     "default": 79
    },
    "read_by_default": {
@@ -870,15 +872,15 @@
   "authorship": {
    "source": "formal/derivation/authorship_text.tsv",
    "families": {
-    "authored": 173,
+    "authored": 180,
     "subject": 2,
-    "counted": 3,
+    "counted": 4,
     "mixed": 16,
     "gap": 0
    },
    "second_signers": {
     "families_with_roles": 8,
-    "families_author_only": 186,
+    "families_author_only": 194,
     "roles": 11,
     "roles_without_member": 0
    },
@@ -1064,22 +1066,22 @@
     "subject_may_withdraw": {
      "by_value": {
       "by_selector": 10,
-      "false": 27,
-      "true": 157
+      "false": 32,
+      "true": 160
      },
      "by_source": {
-      "derived": 170,
-      "quote": 24,
+      "derived": 174,
+      "quote": 28,
       "ruling": 0,
       "open": 0
      }
     },
     "accountability_record": {
      "by_value": {
-      "false": 194
+      "false": 202
      },
      "by_source": {
-      "derived": 194,
+      "derived": 202,
       "quote": 0,
       "ruling": 0,
       "open": 0
@@ -1088,11 +1090,11 @@
     "may_carry_under": {
      "by_value": {
       "by_selector": 1,
-      "false": 191,
+      "false": 199,
       "open": 2
      },
      "by_source": {
-      "derived": 191,
+      "derived": 199,
       "quote": 1,
       "ruling": 0,
       "open": 2
@@ -1103,13 +1105,13 @@
       "acceptance": 2,
       "by_selector": 3,
       "end": 2,
-      "exercise": 155,
-      "none": 18,
+      "exercise": 158,
+      "none": 23,
       "offer": 4,
       "open": 10
      },
      "by_source": {
-      "derived": 176,
+      "derived": 184,
       "quote": 8,
       "ruling": 0,
       "open": 10
@@ -1118,11 +1120,11 @@
     "room_content": {
      "by_value": {
       "by_selector": 1,
-      "false": 183,
+      "false": 191,
       "true": 10
      },
      "by_source": {
-      "derived": 183,
+      "derived": 191,
       "quote": 11,
       "ruling": 0,
       "open": 0
@@ -1130,12 +1132,12 @@
     },
     "names_stands_on": {
      "by_value": {
-      "false": 181,
-      "true": 13
+      "false": 188,
+      "true": 14
      },
      "by_source": {
-      "derived": 181,
-      "quote": 13,
+      "derived": 188,
+      "quote": 14,
       "ruling": 0,
       "open": 0
      }
@@ -1236,9 +1238,9 @@
     "4": 2,
     "5": 9,
     "6": 2,
-    "7": 5,
-    "8": 11,
-    "9": 2
+    "7": 10,
+    "8": 12,
+    "9": 4
    },
    "reading": "a family's cell in one of these columns is the default unless the family is listed in departs; manifests/family_departures.tsv carries the departures alone"
   },
@@ -1250,7 +1252,7 @@
      "when": "The store holds no rows of the family: the census read no cell for it, or the family is held shut.",
      "why": "Its cells are unread, not different. When the family is built each cell sits on the default or takes a reason of its own.",
      "basis": "census",
-     "cells": 159
+     "cells": 220
     },
     {
      "id": "key",
@@ -1522,10 +1524,10 @@
      "id": "earliest_claim",
      "title": "The earliest claim on a session holds it",
      "when": "Two devices of one identity claim the same session.",
-     "why": "No device can lock a session across a mesh, so two claims are expected. Every reader must pick the same holder with no further message: the earliest claim stands, and a tie goes to the lowest key.",
+     "why": "No device can lock a session across a mesh, so two claims are expected. Every reader must pick the same holder with no further message: the earliest place stands (a renewal keeps its claim's place), and a tie goes to the lowest key.",
      "basis": "text",
      "cc_ref": "CC 3.1.3.1",
-     "quote": "MUST settle on **earliest `claimed_at`, ties broken on the lowest occurrence `key_id`**",
+     "quote": "MUST settle on **the earliest place, ties broken on the lowest occurrence `key_id`**",
      "cells": 1
     },
     {
@@ -2227,10 +2229,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later accord row is read through the one it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": {
@@ -4535,10 +4539,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later lifecycle row is read through the one it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -5370,6 +5376,30 @@
        "when": "always",
        "in_cddl": true,
        "cc_ref": "CC 3.1.3"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "refs",
@@ -6216,10 +6246,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A counted act that receipts name.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": {
@@ -7580,10 +7612,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "An occurrence names the row that approves the build it runs.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -12870,6 +12904,290 @@
      {
       "when": "*",
       "doors": "moderator_election@subject_group!result",
+      "cc_ref": "CC 4.5.13"
+     }
+    ],
+    "source": "cc-table"
+   },
+   "authorship": {
+    "value": "authored",
+    "source": "cc-table",
+    "arms": [
+     {
+      "when": "*",
+      "value": "authored",
+      "cc_ref": [
+       "CC 4.5.13"
+      ]
+     }
+    ],
+    "cc_ref": [
+     "CC 4.5.13"
+    ]
+   },
+   "second_signers": {
+    "value": [],
+    "source": "generic",
+    "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
+   },
+   "blind": {
+    "value": [
+     "body.note"
+    ],
+    "source": "derived",
+    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+   },
+   "departs": [
+    "placement",
+    "subject_rule",
+    "cosign_rule",
+    "freshness",
+    "lifecycle",
+    "replication",
+    "projection",
+    "erasure_route",
+    "governance"
+   ],
+   "because": {
+    "placement": [
+     "unbuilt"
+    ],
+    "subject_rule": [
+     "unbuilt"
+    ],
+    "cosign_rule": [
+     "unbuilt"
+    ],
+    "freshness": [
+     "unbuilt"
+    ],
+    "lifecycle": [
+     "unbuilt"
+    ],
+    "replication": [
+     "unbuilt"
+    ],
+    "projection": [
+     "unbuilt"
+    ],
+    "erasure_route": [
+     "unbuilt"
+    ],
+    "governance": [
+     "unbuilt"
+    ]
+   }
+  },
+  {
+   "family": "ballot:moderator_decline",
+   "kind": {
+    "value": "Structure",
+    "source": "cc-table",
+    "confidence": "M"
+   },
+   "side": {
+    "value": "thing",
+    "source": "cc-table"
+   },
+   "verbs": {
+    "value": [
+     "attest"
+    ],
+    "source": "cc-table"
+   },
+   "maintains_record": {
+    "value": false,
+    "source": "cc-table"
+   },
+   "reference": {
+    "value": "pre:Structure",
+    "source": "cc-table"
+   },
+   "placement": {
+    "value": "targeted_room",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.3",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "signer_rule": {
+    "value": {
+     "who": "roster_member(at)",
+     "via": "none",
+     "conditions": []
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.3",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "qualifier": "the signer's membership is live at the head the acceptance names"
+   },
+   "subject_rule": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "cosign_rule": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "body": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "freshness": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "lifecycle": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "replication": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "projection": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "erasure_route": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "governance": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "evidence": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "polarity": {
+    "value": "signed",
+    "source": "cc-table",
+    "registry": "signed"
+   },
+   "emitter_class": {
+    "value": "roster",
+    "source": "derived"
+   },
+   "derived": {
+    "value": null,
+    "source": "gap",
+    "note": "no sentence says whether a row of this family equals a recomputation from other rows"
+   },
+   "read_by": {
+    "value": [
+     "state",
+     "stands"
+    ],
+    "source": "cc-table",
+    "rule": "cells",
+    "by": [
+     {
+      "grammar": "fold",
+      "cell": "tools/fold_grammar.py DEFAULT",
+      "answers": [
+       "state",
+       "stands"
+      ]
+     }
+    ]
+   },
+   "confers": {
+    "value": null,
+    "source": "gap",
+    "from": "formal/derivation/family_shapes.tsv",
+    "note": "a door family, and no sentence says what its rows confer"
+   },
+   "binds_segment": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.7",
+    "rule": "class"
+   },
+   "names_head": {
+    "value": "none",
+    "source": "ruled",
+    "from": "formal/derivation/names_head_text.tsv",
+    "note": "the candidate's own refusal of the seat; it names the election",
+    "derived": "roster",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "shape": {
+    "value": "door",
+    "source": "kernel-table",
+    "from": "formal/derivation/family_shapes.tsv"
+   },
+   "descends_on_withdrawal": {
+    "value": "nothing",
+    "source": "derived",
+    "from": "shape",
+    "cc_ref": "CC 6.1.5"
+   },
+   "subject_may_withdraw": {
+    "value": true,
+    "source": "derived",
+    "from": "authorship",
+    "note": "a named party may retire a row about itself; the family is on no kept list",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "accountability_record": {
+    "value": false,
+    "source": "derived",
+    "note": "no sentence keeps the family's rows from their signer's owner",
+    "cc_ref": "CC 3.1.5"
+   },
+   "may_carry_under": {
+    "value": false,
+    "source": "derived",
+    "note": "no row of the family is a deputy's edge",
+    "cc_ref": "CC 4.5.5"
+   },
+   "standing_act": {
+    "value": "none",
+    "source": "derived",
+    "from": "names_head",
+    "note": "a row of its signer's own, exercising no conferred standing",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "room_content": {
+    "value": false,
+    "source": "derived",
+    "note": "the family is not among those CC 3.1.3.2 names as a room's content",
+    "cc_ref": "CC 3.1.3.2"
+   },
+   "names_stands_on": {
+    "value": false,
+    "source": "derived",
+    "note": "no root confers the family's duty, so no row of it stands on an acceptance of a root grant",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "fold": {
+    "value": [],
+    "source": "generic",
+    "note": "no fold is typed for the family; it reads by the default"
+   },
+   "count": {
+    "value": "none",
+    "arms": [
+     {
+      "when": "*",
+      "doors": "none",
       "cc_ref": "CC 4.5.13"
      }
     ],
@@ -19484,10 +19802,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "The next row's fold reads the value of the one before it.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -33514,6 +33834,30 @@
        "cc_ref": "CC 3.1.3.3"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "asserted_at",
        "type": "ms-time",
        "presence": "required",
@@ -34477,6 +34821,30 @@
        "cc_ref": "CC 3.1.9.3"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "optional",
@@ -34986,6 +35354,30 @@
        "when": "on an approval of a call",
        "in_cddl": true,
        "cc_ref": "CC 2.7.11"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "refs",
@@ -35890,6 +36282,30 @@
        "when": "always",
        "in_cddl": true,
        "cc_ref": "CC 5.3.3.11"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "asserted_at",
@@ -40931,6 +41347,297 @@
    }
   },
   {
+   "family": "duty_seat:end",
+   "kind": {
+    "value": "Rules",
+    "source": "cc-table",
+    "confidence": "M"
+   },
+   "side": {
+    "value": "thing",
+    "source": "cc-table"
+   },
+   "verbs": {
+    "value": [
+     "attest"
+    ],
+    "source": "cc-table"
+   },
+   "maintains_record": {
+    "value": false,
+    "source": "cc-table"
+   },
+   "reference": {
+    "value": "pre:Rules",
+    "source": "cc-table"
+   },
+   "placement": {
+    "value": "targeted_room",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.3",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "signer_rule": {
+    "value": {
+     "who": "roster_member(at)",
+     "via": "none",
+     "conditions": []
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.3",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "qualifier": "its voices meet the members' recall or the duty holders' own count"
+   },
+   "subject_rule": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "cosign_rule": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "body": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "freshness": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "lifecycle": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "replication": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "projection": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "erasure_route": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "governance": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "evidence": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "polarity": {
+    "value": "signed",
+    "source": "cc-table",
+    "registry": "signed"
+   },
+   "emitter_class": {
+    "value": "roster",
+    "source": "derived"
+   },
+   "derived": {
+    "value": null,
+    "source": "gap",
+    "note": "no sentence says whether a row of this family equals a recomputation from other rows"
+   },
+   "read_by": {
+    "value": [
+     "state",
+     "stands",
+     "tally"
+    ],
+    "source": "cc-table",
+    "rule": "cells",
+    "by": [
+     {
+      "grammar": "count",
+      "cell": "formal/derivation/count_text.tsv#duty_seat:end",
+      "answers": [
+       "tally"
+      ]
+     },
+     {
+      "grammar": "fold",
+      "cell": "tools/fold_grammar.py DEFAULT",
+      "answers": [
+       "state",
+       "stands"
+      ]
+     }
+    ]
+   },
+   "confers": {
+    "value": null,
+    "source": "gap",
+    "from": "formal/derivation/family_shapes.tsv",
+    "note": "a door family, and no sentence says what its rows confer"
+   },
+   "binds_segment": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.7",
+    "rule": "class"
+   },
+   "names_head": {
+    "value": "roster",
+    "source": "derived",
+    "from": "placement, signer_rule",
+    "note": "placed only at a room's or a family's scope",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "shape": {
+    "value": "door",
+    "source": "kernel-table",
+    "from": "formal/derivation/family_shapes.tsv"
+   },
+   "descends_on_withdrawal": {
+    "value": "nothing",
+    "source": "derived",
+    "from": "shape",
+    "cc_ref": "CC 6.1.5"
+   },
+   "subject_may_withdraw": {
+    "value": false,
+    "source": "derived",
+    "from": "authorship",
+    "note": "every row of the family is counted: rules 1 to 5 never reach a counted row",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "accountability_record": {
+    "value": false,
+    "source": "derived",
+    "note": "no sentence keeps the family's rows from their signer's owner",
+    "cc_ref": "CC 3.1.5"
+   },
+   "may_carry_under": {
+    "value": false,
+    "source": "derived",
+    "note": "no row of the family is a deputy's edge",
+    "cc_ref": "CC 4.5.5"
+   },
+   "standing_act": {
+    "value": "exercise",
+    "source": "derived",
+    "from": "names_head",
+    "note": "its rows name a head (roster)",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "room_content": {
+    "value": false,
+    "source": "derived",
+    "note": "the family is not among those CC 3.1.3.2 names as a room's content",
+    "cc_ref": "CC 3.1.3.2"
+   },
+   "names_stands_on": {
+    "value": false,
+    "source": "derived",
+    "note": "no root confers the family's duty, so no row of it stands on an acceptance of a root grant",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "fold": {
+    "value": [],
+    "source": "generic",
+    "note": "no fold is typed for the family; it reads by the default"
+   },
+   "count": {
+    "value": "moderator_recall@subject_group",
+    "arms": [
+     {
+      "when": "*",
+      "doors": "moderator_recall@subject_group",
+      "cc_ref": "CC 4.5.13"
+     }
+    ],
+    "source": "cc-table"
+   },
+   "authorship": {
+    "value": "counted",
+    "source": "cc-table",
+    "arms": [
+     {
+      "when": "*",
+      "value": "counted",
+      "cc_ref": [
+       "CC 3.1.3"
+      ]
+     }
+    ],
+    "cc_ref": [
+     "CC 3.1.3"
+    ]
+   },
+   "second_signers": {
+    "value": [],
+    "source": "generic",
+    "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
+   },
+   "blind": {
+    "value": [
+     "body.note"
+    ],
+    "source": "derived",
+    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+   },
+   "departs": [
+    "placement",
+    "subject_rule",
+    "cosign_rule",
+    "freshness",
+    "lifecycle",
+    "replication",
+    "projection",
+    "erasure_route",
+    "governance"
+   ],
+   "because": {
+    "placement": [
+     "unbuilt"
+    ],
+    "subject_rule": [
+     "unbuilt"
+    ],
+    "cosign_rule": [
+     "unbuilt"
+    ],
+    "freshness": [
+     "unbuilt"
+    ],
+    "lifecycle": [
+     "unbuilt"
+    ],
+    "replication": [
+     "unbuilt"
+    ],
+    "projection": [
+     "unbuilt"
+    ],
+    "erasure_route": [
+     "unbuilt"
+    ],
+    "governance": [
+     "unbuilt"
+    ]
+   }
+  },
+  {
    "family": "encyclopedia:*",
    "kind": {
     "value": "Facts",
@@ -42865,10 +43572,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A progress measure reads the evidence rows it cites.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -46169,6 +46878,30 @@
        "cc_ref": "CC 5.1"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "optional",
@@ -47677,10 +48410,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "An accord row cites it for the class of the hardware.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -48561,10 +49296,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later claim of the group is read through the rows it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": false,
@@ -48947,10 +49684,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A claim waits for the stake it cites, and a later stake is read through the one it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": false,
@@ -50870,6 +51609,30 @@
        "when": "always",
        "in_cddl": true,
        "cc_ref": "CC 3.1.5"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "refs",
@@ -53834,8 +54597,21 @@
     }
    },
    "signer_rule": {
-    "value": "revoker-signed, judged without the subject's record",
-    "source": "prose",
+    "value": {
+     "who": [
+      "self",
+      "owner_of_subject"
+     ],
+     "via": "none",
+     "conditions": []
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 2.4.1.1",
+    "code": {
+     "value": "revoker-signed, judged without the subject's record",
+     "source": "prose"
+    },
+    "qualifier": "the owner names its binding in refs.head and ends that binding only; any other signer concludes nothing, key_revocation_no_standing",
     "cites": [
      {
       "cc_ref": "CC 2.4.1.1",
@@ -54047,9 +54823,8 @@
     "registry": "-1 only"
    },
    "emitter_class": {
-    "value": null,
-    "source": "gap",
-    "note": "signer rule names no emitter"
+    "value": "owner|self",
+    "source": "derived"
    },
    "derived": {
     "value": null,
@@ -54948,6 +55723,38 @@
        "type": "tstr",
        "presence": "optional",
        "when": "on the stream axis",
+       "in_cddl": true,
+       "cc_ref": "CC 3.3.2"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "refs",
+       "type": "refs",
+       "presence": "optional",
+       "when": "where the row names a roster head or an entitling grant",
        "in_cddl": true,
        "cc_ref": "CC 3.3.2"
       },
@@ -56100,10 +56907,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later checkpoint is read through the one it supersedes.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -56558,10 +57367,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later head is read through the one it supersedes.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -56985,10 +57796,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later ledger row is read through it.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -57529,10 +58342,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A counted act that receipts name, read through its revision and status.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": false,
@@ -59032,18 +59847,19 @@
    "placement": {
     "value": [
      "targeted_family",
-     "targeted_room"
+     "targeted_room",
+     "commons"
     ],
     "source": "cc-table",
-    "closed": "targeted_family | targeted_room",
-    "note": "targeted_family | targeted_room",
-    "cc_ref": "CC 3.1.3.2",
+    "closed": "targeted_family | targeted_room | commons",
+    "note": "targeted_family | targeted_room | commons",
+    "cc_ref": "CC 3.1.2.1",
     "code": {
      "value": [
       "targeted_family",
-      "targeted_room (at the group)"
+      "targeted_room"
      ],
-     "source": "code-v61"
+     "source": "cc-table"
     },
     "cites": [
      {
@@ -59204,6 +60020,33 @@
        "when": "where the change carries a reason",
        "in_cddl": true,
        "cc_ref": "CC 2.6.1.10",
+       "rule": "membership-change"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "rule": "membership-change"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "rule": "membership-change"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
        "rule": "membership-change"
       },
       {
@@ -59814,7 +60657,7 @@
      "leaf=resignation": "the roster version the leaving member acts from",
      "leaf=keeps": "the roster version the keeps row is counted over"
     },
-    "derived": "roster",
+    "derived": "by_placement",
     "cc_ref": "CC 2.4.1.1"
    },
    "shape": {
@@ -60469,10 +61312,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A counted act that receipts name, and the next row is compared with its value.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": {
@@ -61283,10 +62128,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "nothing",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A later Commit is read through the Commits it extends.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -61655,10 +62502,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "nothing",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A Commit names the KeyPackages it spends, and a reader's start is read through them.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -62029,10 +62878,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "nothing",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A Commit names a withdrawal it follows, and the term, room and member are read from the vouch that withdrawal names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -62360,10 +63211,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "nothing",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A Welcome that counts makes a Commit a start for its reader.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -66831,6 +67684,306 @@
    }
   },
   {
+   "family": "observation:result:{kind}",
+   "kind": {
+    "value": "Circumstances",
+    "source": "cc-table",
+    "confidence": "H"
+   },
+   "side": {
+    "value": "thing",
+    "source": "cc-table"
+   },
+   "verbs": {
+    "value": [
+     "attest",
+     "replace"
+    ],
+    "source": "cc-table"
+   },
+   "maintains_record": {
+    "value": false,
+    "source": "cc-table"
+   },
+   "reference": {
+    "value": null,
+    "source": "cc-table"
+   },
+   "placement": {
+    "value": [
+     "self_collective",
+     "targeted_family",
+     "targeted_room",
+     "commons"
+    ],
+    "source": "cc-table",
+    "closed": "self_collective | targeted_family | targeted_room | commons",
+    "note": "self_collective | targeted_family | targeted_room | commons",
+    "cc_ref": "CC 3.1.9.4",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "signer_rule": {
+    "value": {
+     "who": "self",
+     "via": "none",
+     "conditions": []
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.9.4",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "qualifier": "a first-person observation"
+   },
+   "subject_rule": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "cosign_rule": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.9.4",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "body": {
+    "value": {
+     "members": [
+      {
+       "member": "witness_relation",
+       "type": "\"self\"",
+       "presence": "unstated",
+       "in_cddl": true,
+       "cc_ref": "CC 3.4.10"
+      }
+     ]
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 8.11.9",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "note": "the members the signed-object table states for this family's wire forms, and those the text states (each with its section and whether the name is in the CDDL), beyond those every row carries"
+   },
+   "freshness": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "lifecycle": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "replication": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "projection": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "erasure_route": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "governance": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "evidence": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "polarity": {
+    "value": "signed",
+    "source": "cc-table",
+    "registry": "signed"
+   },
+   "emitter_class": {
+    "value": "self",
+    "source": "derived"
+   },
+   "derived": {
+    "value": null,
+    "source": "gap",
+    "note": "no sentence says whether a row of this family equals a recomputation from other rows"
+   },
+   "read_by": {
+    "value": [
+     "state",
+     "stands"
+    ],
+    "source": "cc-table",
+    "rule": "cells",
+    "by": [
+     {
+      "grammar": "fold",
+      "cell": "formal/derivation/fold_text.tsv#observation:result:{kind} (CC 3.1.9.4)",
+      "answers": [
+       "state"
+      ]
+     }
+    ]
+   },
+   "confers": {
+    "value": "nothing",
+    "source": "cc-table",
+    "cc_ref": "CC 3.4.5.1",
+    "rule": "default"
+   },
+   "binds_segment": {
+    "value": {
+     "{kind}": "none"
+    },
+    "source": "cc-table",
+    "cc_ref": [
+     "CC 3.1.7"
+    ],
+    "rule": "class"
+   },
+   "names_head": {
+    "value": "by_placement",
+    "source": "derived",
+    "from": "placement, signer_rule",
+    "note": "placed at a room or a family and elsewhere",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "shape": {
+    "value": "claim",
+    "source": "kernel-table",
+    "from": "formal/derivation/family_shapes.tsv"
+   },
+   "descends_on_withdrawal": {
+    "value": "row",
+    "source": "derived",
+    "from": "shape",
+    "cc_ref": "CC 6.1.5"
+   },
+   "subject_may_withdraw": {
+    "value": true,
+    "source": "derived",
+    "from": "authorship",
+    "note": "a named party may retire a row about itself; the family is on no kept list",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "accountability_record": {
+    "value": false,
+    "source": "derived",
+    "note": "no sentence keeps the family's rows from their signer's owner",
+    "cc_ref": "CC 3.1.5"
+   },
+   "may_carry_under": {
+    "value": false,
+    "source": "derived",
+    "note": "no row of the family is a deputy's edge",
+    "cc_ref": "CC 4.5.5"
+   },
+   "standing_act": {
+    "value": "exercise",
+    "source": "derived",
+    "from": "names_head",
+    "note": "its rows name a head (by_placement)",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "room_content": {
+    "value": false,
+    "source": "derived",
+    "note": "the family is not among those CC 3.1.3.2 names as a room's content",
+    "cc_ref": "CC 3.1.3.2"
+   },
+   "names_stands_on": {
+    "value": false,
+    "source": "derived",
+    "note": "no root confers the family's duty, so no row of it stands on an acceptance of a root grant",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "fold": {
+    "value": [
+     {
+      "fold": "key=attested_key_id; pick=union; by=reader",
+      "cc_ref": [
+       "CC 3.1.9.4"
+      ]
+     }
+    ],
+    "source": "cc-table"
+   },
+   "count": {
+    "value": "none",
+    "arms": [
+     {
+      "when": "*",
+      "doors": "none",
+      "cc_ref": "CC 3.1.9.4"
+     }
+    ],
+    "source": "cc-table"
+   },
+   "authorship": {
+    "value": "authored",
+    "source": "generic",
+    "note": "no counted arm: one party authors the row (CC 2.6.1.3)"
+   },
+   "second_signers": {
+    "value": [],
+    "source": "generic",
+    "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
+   },
+   "blind": {
+    "value": [
+     "body.note"
+    ],
+    "source": "derived",
+    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+   },
+   "departs": [
+    "subject_rule",
+    "freshness",
+    "lifecycle",
+    "replication",
+    "projection",
+    "erasure_route",
+    "governance"
+   ],
+   "because": {
+    "subject_rule": [
+     "unbuilt"
+    ],
+    "freshness": [
+     "unbuilt"
+    ],
+    "lifecycle": [
+     "unbuilt"
+    ],
+    "replication": [
+     "unbuilt"
+    ],
+    "projection": [
+     "unbuilt"
+    ],
+    "erasure_route": [
+     "unbuilt"
+    ],
+    "governance": [
+     "unbuilt"
+    ]
+   }
+  },
+  {
    "family": "ownership:{relation}:{target_kind}:{version}",
    "kind": {
     "value": "Identity",
@@ -70089,10 +71242,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "An occurrence and an attestation of a running build name the manifest row.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -70525,10 +71680,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "The parent target's manifest is read over its locale leaves.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -70636,6 +71793,344 @@
    },
    "departs": [],
    "because": {}
+  },
+  {
+   "family": "provenance:file_manifest:{target}",
+   "kind": {
+    "value": "Facts",
+    "source": "cc-table",
+    "confidence": "H"
+   },
+   "side": {
+    "value": "account",
+    "source": "cc-table"
+   },
+   "verbs": {
+    "value": [
+     "attest",
+     "replace",
+     "withdraw"
+    ],
+    "source": "cc-table"
+   },
+   "maintains_record": {
+    "value": false,
+    "source": "cc-table"
+   },
+   "reference": {
+    "value": null,
+    "source": "cc-table"
+   },
+   "placement": {
+    "value": "commons",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.2.1",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "cites": [
+     {
+      "cc_ref": "CC 3.1.2.1",
+      "reading": "agree"
+     }
+    ]
+   },
+   "signer_rule": {
+    "value": {
+     "who": "any_registered",
+     "via": "none",
+     "conditions": []
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.2.1",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "qualifier": "the pipeline that built it, whose standing the reader judges",
+    "cites": [
+     {
+      "cc_ref": "CC 3.1.2.1",
+      "reading": "agree"
+     }
+    ]
+   },
+   "subject_rule": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "cosign_rule": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.2.1",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "body": {
+    "value": {
+     "members": [
+      {
+       "member": "evidence_refs",
+       "type": "[+ tstr]",
+       "presence": "required",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.2.1"
+      }
+     ]
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 8.11.9",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "note": "the members the signed-object table states for this family's wire forms, and those the text states (each with its section and whether the name is in the CDDL), beyond those every row carries"
+   },
+   "freshness": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "lifecycle": {
+    "value": {
+     "withdraws_by": "{attester}",
+     "retraction_class": "peer",
+     "supersedes": "same_attester",
+     "expires": "expires_at honoured",
+     "rotation_on_removal": "no"
+    },
+    "source": "cc-table",
+    "parts": {
+     "withdraws_by": {
+      "value": "{attester}",
+      "source": "code-v61"
+     },
+     "retraction_class": {
+      "value": "peer",
+      "source": "code-v61"
+     },
+     "supersedes": {
+      "value": "same_attester",
+      "source": "code-v61"
+     },
+     "expires": {
+      "value": "expires_at honoured",
+      "source": "code-v61"
+     },
+     "rotation_on_removal": {
+      "value": "no",
+      "source": "code-v61"
+     }
+    },
+    "cc_ref": "CC 3.1.2.1",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "replication": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "projection": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "erasure_route": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "governance": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "evidence": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "polarity": {
+    "value": "boolean-via-score",
+    "source": "cc-table",
+    "registry": "boolean-via-score"
+   },
+   "emitter_class": {
+    "value": "person",
+    "source": "derived"
+   },
+   "derived": {
+    "value": null,
+    "source": "gap",
+    "note": "no sentence says whether a row of this family equals a recomputation from other rows"
+   },
+   "read_by": {
+    "value": [
+     "state",
+     "stands"
+    ],
+    "source": "cc-table",
+    "rule": "cells",
+    "by": [
+     {
+      "grammar": "fold",
+      "cell": "formal/derivation/fold_text.tsv#provenance:file_manifest:{target} (CC 3.1.2.1)",
+      "answers": [
+       "state",
+       "stands"
+      ]
+     }
+    ]
+   },
+   "confers": {
+    "value": "nothing",
+    "source": "cc-table",
+    "cc_ref": "CC 3.4.5.1",
+    "rule": "default"
+   },
+   "binds_segment": {
+    "value": null,
+    "source": "gap",
+    "parts": {},
+    "note": "no sentence says which key slot {target} holds"
+   },
+   "names_head": {
+    "value": "standing",
+    "source": "ruled",
+    "from": "formal/derivation/names_head_text.tsv",
+    "note": "the bundle in force when the row is signed: the one the pipeline's grant names or a later bundle of the same lineage",
+    "derived": "none",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "shape": {
+    "value": "claim",
+    "source": "kernel-table",
+    "from": "formal/derivation/family_shapes.tsv"
+   },
+   "descends_on_withdrawal": {
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "Every rule of the build manifest's row holds of it.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
+   },
+   "subject_may_withdraw": {
+    "value": true,
+    "source": "derived",
+    "from": "authorship",
+    "note": "a named party may retire a row about itself; the family is on no kept list",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "accountability_record": {
+    "value": false,
+    "source": "derived",
+    "note": "no sentence keeps the family's rows from their signer's owner",
+    "cc_ref": "CC 3.1.5"
+   },
+   "may_carry_under": {
+    "value": false,
+    "source": "derived",
+    "note": "no row of the family is a deputy's edge",
+    "cc_ref": "CC 4.5.5"
+   },
+   "standing_act": {
+    "value": "exercise",
+    "source": "derived",
+    "from": "names_head",
+    "note": "its rows name a head (standing)",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "room_content": {
+    "value": false,
+    "source": "derived",
+    "note": "the family is not among those CC 3.1.3.2 names as a room's content",
+    "cc_ref": "CC 3.1.3.2"
+   },
+   "names_stands_on": {
+    "value": true,
+    "source": "quote",
+    "from": "formal/derivation/standing_text.tsv",
+    "cc_ref": "CC 3.1.2.1",
+    "quote": "Its `refs` are those of the build manifest's row.",
+    "derived": false
+   },
+   "fold": {
+    "value": [
+     {
+      "fold": "reads=own&cap(infra:attest); by=reader",
+      "cc_ref": [
+       "CC 3.1.2.1"
+      ]
+     }
+    ],
+    "source": "cc-table"
+   },
+   "count": {
+    "value": "none",
+    "source": "generic",
+    "note": "the cosign cell reads none: one signature carries the row"
+   },
+   "authorship": {
+    "value": "authored",
+    "source": "generic",
+    "note": "no counted arm: one party authors the row (CC 2.6.1.3)"
+   },
+   "second_signers": {
+    "value": [],
+    "source": "generic",
+    "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
+   },
+   "blind": {
+    "value": [
+     "body.note"
+    ],
+    "source": "derived",
+    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+   },
+   "departs": [
+    "placement",
+    "subject_rule",
+    "freshness",
+    "lifecycle",
+    "replication",
+    "projection",
+    "erasure_route",
+    "governance"
+   ],
+   "because": {
+    "placement": [
+     "unbuilt"
+    ],
+    "subject_rule": [
+     "unbuilt"
+    ],
+    "freshness": [
+     "unbuilt"
+    ],
+    "lifecycle": [
+     "unbuilt"
+    ],
+    "replication": [
+     "unbuilt"
+    ],
+    "projection": [
+     "unbuilt"
+    ],
+    "erasure_route": [
+     "unbuilt"
+    ],
+    "governance": [
+     "unbuilt"
+    ]
+   }
   },
   {
    "family": "provenance:skill_import:{source}",
@@ -76693,6 +78188,30 @@
        "cc_ref": "CC 2.4.1.1"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "optional",
@@ -79191,10 +80710,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A renewal is checked against the instants of the row it supersedes.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -79652,10 +81173,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A withdrawal does not unmake a settlement, and a dispute or a refund names the original.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": true,
@@ -80621,6 +82144,1526 @@
     "placement": [
      "unbuilt"
     ],
+    "subject_rule": [
+     "unbuilt"
+    ],
+    "freshness": [
+     "unbuilt"
+    ],
+    "lifecycle": [
+     "unbuilt"
+    ],
+    "replication": [
+     "unbuilt"
+    ],
+    "projection": [
+     "unbuilt"
+    ],
+    "erasure_route": [
+     "unbuilt"
+    ],
+    "governance": [
+     "unbuilt"
+    ]
+   }
+  },
+  {
+   "family": "study:comparison",
+   "kind": {
+    "value": "Facts",
+    "source": "cc-table",
+    "confidence": "M"
+   },
+   "side": {
+    "value": "account",
+    "source": "cc-table"
+   },
+   "verbs": {
+    "value": [
+     "attest",
+     "replace",
+     "withdraw",
+     "recant"
+    ],
+    "source": "cc-table"
+   },
+   "maintains_record": {
+    "value": false,
+    "source": "cc-table"
+   },
+   "reference": {
+    "value": null,
+    "source": "cc-table"
+   },
+   "placement": {
+    "value": [
+     "self_collective",
+     "targeted_family",
+     "targeted_room",
+     "commons"
+    ],
+    "source": "cc-table",
+    "closed": "self_collective | targeted_family | targeted_room | commons",
+    "note": "self_collective | targeted_family | targeted_room | commons",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "signer_rule": {
+    "value": {
+     "who": "any_registered",
+     "via": "none",
+     "conditions": []
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "qualifier": "any key under its own name, whose record the reader's trust set weighs"
+   },
+   "subject_rule": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "cosign_rule": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "body": {
+    "value": {
+     "rule": "study-comparison",
+     "members": [
+      {
+       "member": "author",
+       "type": "identity-ref",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "dimension",
+       "type": "tstr",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "spec",
+       "type": "tstr .size (1..128)",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "record",
+       "type": "tstr .size (1..128)",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "evidence_refs",
+       "type": "[+ hash-digest]",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "score",
+       "type": "fixed6-score",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "refs",
+       "type": "refs",
+       "presence": "optional",
+       "when": "where the row names a row",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "asserted_at",
+       "type": "ms-time",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.6.2"
+      }
+     ]
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 2.6.1.4",
+    "note": "the family's payload in this form, member for member from the members table of CC 2.6.1.4"
+   },
+   "freshness": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "lifecycle": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "replication": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "projection": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "erasure_route": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "governance": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "evidence": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "polarity": {
+    "value": "boolean-via-score",
+    "source": "cc-table",
+    "registry": "boolean-via-score"
+   },
+   "emitter_class": {
+    "value": "person",
+    "source": "derived"
+   },
+   "derived": {
+    "value": null,
+    "source": "gap",
+    "note": "no sentence says whether a row of this family equals a recomputation from other rows"
+   },
+   "read_by": {
+    "value": [
+     "state",
+     "stands"
+    ],
+    "source": "cc-table",
+    "rule": "cells",
+    "by": [
+     {
+      "grammar": "fold",
+      "cell": "formal/derivation/fold_text.tsv#study:comparison (CC 3.1.12)",
+      "answers": [
+       "state"
+      ]
+     }
+    ]
+   },
+   "confers": {
+    "value": "nothing",
+    "source": "cc-table",
+    "cc_ref": "CC 3.4.5.1",
+    "rule": "default"
+   },
+   "binds_segment": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.7",
+    "rule": "class"
+   },
+   "names_head": {
+    "value": "none",
+    "source": "ruled",
+    "from": "formal/derivation/names_head_text.tsv",
+    "note": "a study row names no head; in refs it names the rows of its own group that it follows or acts on, and the rows it cites",
+    "derived": "by_placement",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "shape": {
+    "value": "claim",
+    "source": "kernel-table",
+    "from": "formal/derivation/family_shapes.tsv"
+   },
+   "descends_on_withdrawal": {
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A row waits for the rows it cites, and a later row of its group is read through the rows it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
+   },
+   "subject_may_withdraw": {
+    "value": false,
+    "source": "quote",
+    "from": "formal/derivation/standing_text.tsv",
+    "cc_ref": "CC 3.1.12",
+    "quote": "A row of another signer is in no group but its own, and it never voids or replaces a record, whatever it names.",
+    "derived": true
+   },
+   "accountability_record": {
+    "value": false,
+    "source": "derived",
+    "note": "no sentence keeps the family's rows from their signer's owner",
+    "cc_ref": "CC 3.1.5"
+   },
+   "may_carry_under": {
+    "value": false,
+    "source": "derived",
+    "note": "no row of the family is a deputy's edge",
+    "cc_ref": "CC 4.5.5"
+   },
+   "standing_act": {
+    "value": "none",
+    "source": "derived",
+    "from": "names_head",
+    "note": "a row of its signer's own, exercising no conferred standing",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "room_content": {
+    "value": false,
+    "source": "derived",
+    "note": "the family is not among those CC 3.1.3.2 names as a room's content",
+    "cc_ref": "CC 3.1.3.2"
+   },
+   "names_stands_on": {
+    "value": false,
+    "source": "derived",
+    "note": "no root confers the family's duty, so no row of it stands on an acceptance of a root grant",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "fold": {
+    "value": [
+     {
+      "fold": "key=attesting_key_id,record; pick=tips; absent=none; by=reader",
+      "cc_ref": [
+       "CC 3.1.12"
+      ]
+     }
+    ],
+    "source": "cc-table"
+   },
+   "count": {
+    "value": "none",
+    "arms": [
+     {
+      "when": "*",
+      "doors": "none",
+      "cc_ref": "CC 3.1.12"
+     }
+    ],
+    "source": "cc-table"
+   },
+   "authorship": {
+    "value": "authored",
+    "source": "generic",
+    "note": "no counted arm: one party authors the row (CC 2.6.1.3)"
+   },
+   "second_signers": {
+    "value": [],
+    "source": "generic",
+    "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
+   },
+   "blind": {
+    "value": [
+     "body.note"
+    ],
+    "source": "derived",
+    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+   },
+   "departs": [
+    "subject_rule",
+    "freshness",
+    "lifecycle",
+    "replication",
+    "projection",
+    "erasure_route",
+    "governance"
+   ],
+   "because": {
+    "subject_rule": [
+     "unbuilt"
+    ],
+    "freshness": [
+     "unbuilt"
+    ],
+    "lifecycle": [
+     "unbuilt"
+    ],
+    "replication": [
+     "unbuilt"
+    ],
+    "projection": [
+     "unbuilt"
+    ],
+    "erasure_route": [
+     "unbuilt"
+    ],
+    "governance": [
+     "unbuilt"
+    ]
+   }
+  },
+  {
+   "family": "study:link",
+   "kind": {
+    "value": "Facts",
+    "source": "cc-table",
+    "confidence": "M"
+   },
+   "side": {
+    "value": "account",
+    "source": "cc-table"
+   },
+   "verbs": {
+    "value": [
+     "attest",
+     "replace",
+     "withdraw",
+     "recant"
+    ],
+    "source": "cc-table"
+   },
+   "maintains_record": {
+    "value": false,
+    "source": "cc-table"
+   },
+   "reference": {
+    "value": null,
+    "source": "cc-table"
+   },
+   "placement": {
+    "value": [
+     "self_collective",
+     "targeted_family",
+     "targeted_room",
+     "commons"
+    ],
+    "source": "cc-table",
+    "closed": "self_collective | targeted_family | targeted_room | commons",
+    "note": "self_collective | targeted_family | targeted_room | commons",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "signer_rule": {
+    "value": {
+     "who": "any_registered",
+     "via": "none",
+     "conditions": []
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "qualifier": "any key under its own name, whose record the reader's trust set weighs"
+   },
+   "subject_rule": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "cosign_rule": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "body": {
+    "value": {
+     "rule": "study-link",
+     "members": [
+      {
+       "member": "author",
+       "type": "identity-ref",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "dimension",
+       "type": "tstr",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "spec",
+       "type": "tstr .size (1..128)",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "record",
+       "type": "tstr .size (1..128)",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "evidence_refs",
+       "type": "[+ hash-digest]",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "score",
+       "type": "fixed6-score",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "refs",
+       "type": "refs",
+       "presence": "optional",
+       "when": "where the row names a row",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "asserted_at",
+       "type": "ms-time",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.6.2"
+      }
+     ]
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 2.6.1.4",
+    "note": "the family's payload in this form, member for member from the members table of CC 2.6.1.4"
+   },
+   "freshness": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "lifecycle": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "replication": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "projection": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "erasure_route": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "governance": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "evidence": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "polarity": {
+    "value": "boolean-via-score",
+    "source": "cc-table",
+    "registry": "boolean-via-score"
+   },
+   "emitter_class": {
+    "value": "person",
+    "source": "derived"
+   },
+   "derived": {
+    "value": null,
+    "source": "gap",
+    "note": "no sentence says whether a row of this family equals a recomputation from other rows"
+   },
+   "read_by": {
+    "value": [
+     "state",
+     "stands"
+    ],
+    "source": "cc-table",
+    "rule": "cells",
+    "by": [
+     {
+      "grammar": "fold",
+      "cell": "formal/derivation/fold_text.tsv#study:link (CC 3.1.12)",
+      "answers": [
+       "state"
+      ]
+     }
+    ]
+   },
+   "confers": {
+    "value": "nothing",
+    "source": "cc-table",
+    "cc_ref": "CC 3.4.5.1",
+    "rule": "default"
+   },
+   "binds_segment": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.7",
+    "rule": "class"
+   },
+   "names_head": {
+    "value": "none",
+    "source": "ruled",
+    "from": "formal/derivation/names_head_text.tsv",
+    "note": "a study row names no head; in refs it names the rows of its own group that it follows or acts on, and the rows it cites",
+    "derived": "by_placement",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "shape": {
+    "value": "claim",
+    "source": "kernel-table",
+    "from": "formal/derivation/family_shapes.tsv"
+   },
+   "descends_on_withdrawal": {
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A row waits for the rows it cites, and a later row of its group is read through the rows it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
+   },
+   "subject_may_withdraw": {
+    "value": false,
+    "source": "quote",
+    "from": "formal/derivation/standing_text.tsv",
+    "cc_ref": "CC 3.1.12",
+    "quote": "A row of another signer is in no group but its own, and it never voids or replaces a record, whatever it names.",
+    "derived": true
+   },
+   "accountability_record": {
+    "value": false,
+    "source": "derived",
+    "note": "no sentence keeps the family's rows from their signer's owner",
+    "cc_ref": "CC 3.1.5"
+   },
+   "may_carry_under": {
+    "value": false,
+    "source": "derived",
+    "note": "no row of the family is a deputy's edge",
+    "cc_ref": "CC 4.5.5"
+   },
+   "standing_act": {
+    "value": "none",
+    "source": "derived",
+    "from": "names_head",
+    "note": "a row of its signer's own, exercising no conferred standing",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "room_content": {
+    "value": false,
+    "source": "derived",
+    "note": "the family is not among those CC 3.1.3.2 names as a room's content",
+    "cc_ref": "CC 3.1.3.2"
+   },
+   "names_stands_on": {
+    "value": false,
+    "source": "derived",
+    "note": "no root confers the family's duty, so no row of it stands on an acceptance of a root grant",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "fold": {
+    "value": [
+     {
+      "fold": "key=attesting_key_id,record; pick=tips; absent=none; by=reader",
+      "cc_ref": [
+       "CC 3.1.12"
+      ]
+     }
+    ],
+    "source": "cc-table"
+   },
+   "count": {
+    "value": "none",
+    "arms": [
+     {
+      "when": "*",
+      "doors": "none",
+      "cc_ref": "CC 3.1.12"
+     }
+    ],
+    "source": "cc-table"
+   },
+   "authorship": {
+    "value": "authored",
+    "source": "generic",
+    "note": "no counted arm: one party authors the row (CC 2.6.1.3)"
+   },
+   "second_signers": {
+    "value": [],
+    "source": "generic",
+    "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
+   },
+   "blind": {
+    "value": [
+     "body.note"
+    ],
+    "source": "derived",
+    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+   },
+   "departs": [
+    "subject_rule",
+    "freshness",
+    "lifecycle",
+    "replication",
+    "projection",
+    "erasure_route",
+    "governance"
+   ],
+   "because": {
+    "subject_rule": [
+     "unbuilt"
+    ],
+    "freshness": [
+     "unbuilt"
+    ],
+    "lifecycle": [
+     "unbuilt"
+    ],
+    "replication": [
+     "unbuilt"
+    ],
+    "projection": [
+     "unbuilt"
+    ],
+    "erasure_route": [
+     "unbuilt"
+    ],
+    "governance": [
+     "unbuilt"
+    ]
+   }
+  },
+  {
+   "family": "study:statement",
+   "kind": {
+    "value": "Facts",
+    "source": "cc-table",
+    "confidence": "M"
+   },
+   "side": {
+    "value": "account",
+    "source": "cc-table"
+   },
+   "verbs": {
+    "value": [
+     "attest",
+     "replace",
+     "withdraw",
+     "recant"
+    ],
+    "source": "cc-table"
+   },
+   "maintains_record": {
+    "value": false,
+    "source": "cc-table"
+   },
+   "reference": {
+    "value": null,
+    "source": "cc-table"
+   },
+   "placement": {
+    "value": [
+     "self_collective",
+     "targeted_family",
+     "targeted_room",
+     "commons"
+    ],
+    "source": "cc-table",
+    "closed": "self_collective | targeted_family | targeted_room | commons",
+    "note": "self_collective | targeted_family | targeted_room | commons",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "signer_rule": {
+    "value": {
+     "who": "any_registered",
+     "via": "none",
+     "conditions": []
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "qualifier": "any key under its own name, whose record the reader's trust set weighs"
+   },
+   "subject_rule": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "cosign_rule": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "body": {
+    "value": {
+     "rule": "study-statement",
+     "members": [
+      {
+       "member": "author",
+       "type": "identity-ref",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "dimension",
+       "type": "tstr",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "spec",
+       "type": "tstr .size (1..128)",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "record",
+       "type": "tstr .size (1..128)",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "evidence_refs",
+       "type": "[+ hash-digest]",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "score",
+       "type": "fixed6-score",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "refs",
+       "type": "refs",
+       "presence": "optional",
+       "when": "where the row names a row",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "asserted_at",
+       "type": "ms-time",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.6.2"
+      }
+     ]
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 2.6.1.4",
+    "note": "the family's payload in this form, member for member from the members table of CC 2.6.1.4"
+   },
+   "freshness": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "lifecycle": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "replication": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "projection": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "erasure_route": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "governance": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "evidence": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "polarity": {
+    "value": "boolean-via-score",
+    "source": "cc-table",
+    "registry": "boolean-via-score"
+   },
+   "emitter_class": {
+    "value": "person",
+    "source": "derived"
+   },
+   "derived": {
+    "value": null,
+    "source": "gap",
+    "note": "no sentence says whether a row of this family equals a recomputation from other rows"
+   },
+   "read_by": {
+    "value": [
+     "state",
+     "stands"
+    ],
+    "source": "cc-table",
+    "rule": "cells",
+    "by": [
+     {
+      "grammar": "fold",
+      "cell": "formal/derivation/fold_text.tsv#study:statement (CC 3.1.12)",
+      "answers": [
+       "state"
+      ]
+     }
+    ]
+   },
+   "confers": {
+    "value": "nothing",
+    "source": "cc-table",
+    "cc_ref": "CC 3.4.5.1",
+    "rule": "default"
+   },
+   "binds_segment": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.7",
+    "rule": "class"
+   },
+   "names_head": {
+    "value": "none",
+    "source": "ruled",
+    "from": "formal/derivation/names_head_text.tsv",
+    "note": "a study row names no head; in refs it names the rows of its own group that it follows or acts on, and the rows it cites",
+    "derived": "by_placement",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "shape": {
+    "value": "claim",
+    "source": "kernel-table",
+    "from": "formal/derivation/family_shapes.tsv"
+   },
+   "descends_on_withdrawal": {
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A row waits for the rows it cites, and a later row of its group is read through the rows it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
+   },
+   "subject_may_withdraw": {
+    "value": false,
+    "source": "quote",
+    "from": "formal/derivation/standing_text.tsv",
+    "cc_ref": "CC 3.1.12",
+    "quote": "A row of another signer is in no group but its own, and it never voids or replaces a record, whatever it names.",
+    "derived": true
+   },
+   "accountability_record": {
+    "value": false,
+    "source": "derived",
+    "note": "no sentence keeps the family's rows from their signer's owner",
+    "cc_ref": "CC 3.1.5"
+   },
+   "may_carry_under": {
+    "value": false,
+    "source": "derived",
+    "note": "no row of the family is a deputy's edge",
+    "cc_ref": "CC 4.5.5"
+   },
+   "standing_act": {
+    "value": "none",
+    "source": "derived",
+    "from": "names_head",
+    "note": "a row of its signer's own, exercising no conferred standing",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "room_content": {
+    "value": false,
+    "source": "derived",
+    "note": "the family is not among those CC 3.1.3.2 names as a room's content",
+    "cc_ref": "CC 3.1.3.2"
+   },
+   "names_stands_on": {
+    "value": false,
+    "source": "derived",
+    "note": "no root confers the family's duty, so no row of it stands on an acceptance of a root grant",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "fold": {
+    "value": [
+     {
+      "fold": "key=attesting_key_id,record; pick=tips; absent=none; by=reader",
+      "cc_ref": [
+       "CC 3.1.12"
+      ]
+     }
+    ],
+    "source": "cc-table"
+   },
+   "count": {
+    "value": "none",
+    "arms": [
+     {
+      "when": "*",
+      "doors": "none",
+      "cc_ref": "CC 3.1.12"
+     }
+    ],
+    "source": "cc-table"
+   },
+   "authorship": {
+    "value": "authored",
+    "source": "generic",
+    "note": "no counted arm: one party authors the row (CC 2.6.1.3)"
+   },
+   "second_signers": {
+    "value": [],
+    "source": "generic",
+    "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
+   },
+   "blind": {
+    "value": [
+     "body.note"
+    ],
+    "source": "derived",
+    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+   },
+   "departs": [
+    "subject_rule",
+    "freshness",
+    "lifecycle",
+    "replication",
+    "projection",
+    "erasure_route",
+    "governance"
+   ],
+   "because": {
+    "subject_rule": [
+     "unbuilt"
+    ],
+    "freshness": [
+     "unbuilt"
+    ],
+    "lifecycle": [
+     "unbuilt"
+    ],
+    "replication": [
+     "unbuilt"
+    ],
+    "projection": [
+     "unbuilt"
+    ],
+    "erasure_route": [
+     "unbuilt"
+    ],
+    "governance": [
+     "unbuilt"
+    ]
+   }
+  },
+  {
+   "family": "study:use",
+   "kind": {
+    "value": "Facts",
+    "source": "cc-table",
+    "confidence": "M"
+   },
+   "side": {
+    "value": "account",
+    "source": "cc-table"
+   },
+   "verbs": {
+    "value": [
+     "attest",
+     "replace",
+     "withdraw",
+     "recant"
+    ],
+    "source": "cc-table"
+   },
+   "maintains_record": {
+    "value": false,
+    "source": "cc-table"
+   },
+   "reference": {
+    "value": null,
+    "source": "cc-table"
+   },
+   "placement": {
+    "value": [
+     "self_collective",
+     "targeted_family",
+     "targeted_room",
+     "commons"
+    ],
+    "source": "cc-table",
+    "closed": "self_collective | targeted_family | targeted_room | commons",
+    "note": "self_collective | targeted_family | targeted_room | commons",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "signer_rule": {
+    "value": {
+     "who": "any_registered",
+     "via": "none",
+     "conditions": []
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    },
+    "qualifier": "any key under its own name, whose record the reader's trust set weighs"
+   },
+   "subject_rule": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "cosign_rule": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.12",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
+   },
+   "body": {
+    "value": {
+     "rule": "study-use",
+     "members": [
+      {
+       "member": "author",
+       "type": "identity-ref",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "dimension",
+       "type": "tstr",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "spec",
+       "type": "tstr .size (1..128)",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "record",
+       "type": "tstr .size (1..128)",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "evidence_refs",
+       "type": "[+ hash-digest]",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "score",
+       "type": "fixed6-score",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "refs",
+       "type": "refs",
+       "presence": "optional",
+       "when": "where the row names a row",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.12"
+      },
+      {
+       "member": "asserted_at",
+       "type": "ms-time",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.6.2"
+      }
+     ]
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 2.6.1.4",
+    "note": "the family's payload in this form, member for member from the members table of CC 2.6.1.4"
+   },
+   "freshness": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "lifecycle": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "replication": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "projection": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "erasure_route": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "governance": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "evidence": {
+    "value": null,
+    "source": "gap",
+    "note": "not in the census"
+   },
+   "polarity": {
+    "value": "boolean-via-score",
+    "source": "cc-table",
+    "registry": "boolean-via-score"
+   },
+   "emitter_class": {
+    "value": "person",
+    "source": "derived"
+   },
+   "derived": {
+    "value": null,
+    "source": "gap",
+    "note": "no sentence says whether a row of this family equals a recomputation from other rows"
+   },
+   "read_by": {
+    "value": [
+     "state",
+     "stands"
+    ],
+    "source": "cc-table",
+    "rule": "cells",
+    "by": [
+     {
+      "grammar": "fold",
+      "cell": "formal/derivation/fold_text.tsv#study:use (CC 3.1.12)",
+      "answers": [
+       "state"
+      ]
+     }
+    ]
+   },
+   "confers": {
+    "value": "nothing",
+    "source": "cc-table",
+    "cc_ref": "CC 3.4.5.1",
+    "rule": "default"
+   },
+   "binds_segment": {
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.7",
+    "rule": "class"
+   },
+   "names_head": {
+    "value": "none",
+    "source": "ruled",
+    "from": "formal/derivation/names_head_text.tsv",
+    "note": "a study row names no head; in refs it names the rows of its own group that it follows or acts on, and the rows it cites",
+    "derived": "by_placement",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "shape": {
+    "value": "claim",
+    "source": "kernel-table",
+    "from": "formal/derivation/family_shapes.tsv"
+   },
+   "descends_on_withdrawal": {
+    "value": "bytes_and_words",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A row waits for the rows it cites, and a later row of its group is read through the rows it names.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
+   },
+   "subject_may_withdraw": {
+    "value": false,
+    "source": "quote",
+    "from": "formal/derivation/standing_text.tsv",
+    "cc_ref": "CC 3.1.12",
+    "quote": "A row of another signer is in no group but its own, and it never voids or replaces a record, whatever it names.",
+    "derived": true
+   },
+   "accountability_record": {
+    "value": false,
+    "source": "derived",
+    "note": "no sentence keeps the family's rows from their signer's owner",
+    "cc_ref": "CC 3.1.5"
+   },
+   "may_carry_under": {
+    "value": false,
+    "source": "derived",
+    "note": "no row of the family is a deputy's edge",
+    "cc_ref": "CC 4.5.5"
+   },
+   "standing_act": {
+    "value": "none",
+    "source": "derived",
+    "from": "names_head",
+    "note": "a row of its signer's own, exercising no conferred standing",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "room_content": {
+    "value": false,
+    "source": "derived",
+    "note": "the family is not among those CC 3.1.3.2 names as a room's content",
+    "cc_ref": "CC 3.1.3.2"
+   },
+   "names_stands_on": {
+    "value": false,
+    "source": "derived",
+    "note": "no root confers the family's duty, so no row of it stands on an acceptance of a root grant",
+    "cc_ref": "CC 2.4.1.1"
+   },
+   "fold": {
+    "value": [
+     {
+      "fold": "key=attesting_key_id,record; pick=tips; absent=none; by=reader",
+      "cc_ref": [
+       "CC 3.1.12"
+      ]
+     }
+    ],
+    "source": "cc-table"
+   },
+   "count": {
+    "value": "none",
+    "arms": [
+     {
+      "when": "*",
+      "doors": "none",
+      "cc_ref": "CC 3.1.12"
+     }
+    ],
+    "source": "cc-table"
+   },
+   "authorship": {
+    "value": "authored",
+    "source": "generic",
+    "note": "no counted arm: one party authors the row (CC 2.6.1.3)"
+   },
+   "second_signers": {
+    "value": [],
+    "source": "generic",
+    "note": "no role is named: the author's statement alone, or on a counted row the voices of its count"
+   },
+   "blind": {
+    "value": [
+     "body.note"
+    ],
+    "source": "derived",
+    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+   },
+   "departs": [
+    "subject_rule",
+    "freshness",
+    "lifecycle",
+    "replication",
+    "projection",
+    "erasure_route",
+    "governance"
+   ],
+   "because": {
     "subject_rule": [
      "unbuilt"
     ],
@@ -83545,6 +86588,30 @@
      "rule": "canonical-rebind",
      "members": [
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "required",
@@ -84473,6 +87540,33 @@
        "when": "on an edge of the class transparency",
        "in_cddl": true,
        "cc_ref": "CC 2.7.11",
+       "leaf": "trust:accepts"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "leaf": "trust:accepts"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "leaf": "trust:accepts"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
        "leaf": "trust:accepts"
       },
       {
@@ -88049,6 +91143,30 @@
        "when": "always",
        "in_cddl": true,
        "cc_ref": "CC 3.1.3"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "refs",

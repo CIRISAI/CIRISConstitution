@@ -244,3 +244,26 @@ theorem ten_thousand_live_on_wifi : liveSenders 625000 32 = 19531 := by decide
 theorem ten_thousand_do_not_fit_cellular : liveSenders 62500 32 = 1953 := by decide
 theorem twelve_senders_today_on_cellular : liveSenders 62500 5000 = 12 := by decide
 
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms tree_permutation_invariant
+#print axioms publisher_is_the_only_root
+#print axioms seats_and_unverified_outside
+#print axioms child_one_deeper
+#print axioms clamp_before_scoring
+#print axioms per_layer_parents_differ
+#print axioms phones_carry_the_base_only
+#print axioms dave_and_frank_are_siblings
+#print axioms today_loss_is_final
+#print axioms sibling_pull_completes
+#print axioms one_percent_five_hops
+#print axioms three_percent_five_hops
+#print axioms five_percent_five_hops
+#print axioms ten_percent_eight_hops
+#print axioms refetch_cheaper_at_one_percent
+#print axioms rateless_cheaper_at_five_percent_past_two_hops
+#print axioms striped_upload_is_once
+#print axioms presence_floor_keeps_everyone
+#print axioms ten_thousand_live_on_wifi
+#print axioms ten_thousand_do_not_fit_cellular
+#print axioms twelve_senders_today_on_cellular

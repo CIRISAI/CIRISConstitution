@@ -201,7 +201,7 @@ group:roster	statutory_basis	unstated	unstated	no	CC 4.4.3.12	Each authority dec
 group:roster	transparency_mode	unstated	unstated	no	CC 4.4.3.12	Each authority declares a **type**, a `statutory_basis`, a **per-authority `transparency_mode`**, and optional **carve-out compartments** lawful access cannot reach
 group:roster	transparency_obligations	unstated	unstated	no	CC 4.4.3.12	transparency here is a *duty to publish*, not an *access concession*. Default: none.
 hardware_custody:{platform}	hardware_class	tstr	optional	no	CC 3.1.2	is a member of a key record's `attestation_evidence`, never a value of `{platform}`).
-identity:canonical_binding:{canonical_hash}	witness_relation	"self"	unstated	yes	CC 3.3.14	**Self-asserted** (`witness_relation: self`): K declares "I am the federation identity behind H." Hybrid-signed; admitted federation-tier (it grants authority — not local-tier-eligible, [CC 5.3.2.2](part_5_transport_substrate.md#5.3.2.2) discipline).
+identity:canonical_binding:{canonical_hash}	witness_relation	"self"	unstated	yes	CC 3.3.14	**Self-asserted** (`witness_relation: self`): K declares "I am the federation identity behind H." Hybrid-signed; admitted federation-tier (it binds an identity to an address — not local-tier-eligible, [CC 5.3.2.2](part_5_transport_substrate.md#5.3.2.2) discipline).
 identity:occurrence	app_name	unstated	unstated	no	CC 4.4.3.20	carrying the binding; signed by `identity_key_id` (or a current occurrence):
 identity:occurrence	aspects	unstated	unstated	no	CC 4.4.3.20	carrying the binding; signed by `identity_key_id` (or a current occurrence):
 identity:occurrence	asserted_at	unstated	unstated	yes	CC 3.3.6	device_class: DeviceClass // closed-set enum per below
@@ -268,12 +268,14 @@ observation:access_assumption	consent_basis	[* consent-basis]	optional	yes	CC 3.
 observation:access_assumption	evidence_refs	[+ tstr]	required	yes	CC 3.1.9.4	Unlike reachability, the observed party has keys, so `subject_key_ids` is **REQUIRED and non-empty**: the observed agent's key or keys.
 observation:access_assumption	window	uint	optional	yes	CC 2.1	The scoring or observation window, in rows.
 observation:reachability	witness_relation	"self"	unstated	yes	CC 3.4.10	says so with `witness_relation: self`, and holds no witness role by doing it.
+observation:result:{kind}	witness_relation	"self"	unstated	yes	CC 3.4.10	says so with `witness_relation: self`, and holds no witness role by doing it.
 preserve_response	statement	tstr	optional	yes	CC 3.1.5	The operator's answer to a `preserve_request:v1`: `accepted` (+1.0) \| `declined` (−1.0), an optional statement, and the request's id.
 progress_measure:{method_id}	computation	unstated	required	no	CC 3.1.9.7	Required `tracks[]`, `computation`, `validity_window`, `goodhart_resistance`.
 progress_measure:{method_id}	goodhart_resistance	unstated	required	no	CC 3.1.9.7	Required `tracks[]`, `computation`, `validity_window`, `goodhart_resistance`.
 progress_measure:{method_id}	tracks	[* any]	required	no	CC 3.1.9.7	Required `tracks[]`, `computation`, `validity_window`, `goodhart_resistance`.
 progress_measure:{method_id}	validity_window	unstated	required	no	CC 3.1.9.7	Required `tracks[]`, `computation`, `validity_window`, `goodhart_resistance`.
 provenance:build_manifest:{target}	evidence_refs	[+ tstr]	required	yes	CC 3.1.2.1	The row MUST cite the blob by its digest in `evidence_refs[]`.
+provenance:file_manifest:{target}	evidence_refs	[+ tstr]	required	yes	CC 3.1.2.1	The row MUST cite the tree blob by its digest in `evidence_refs[]`.
 provenance:build_manifest:{target}:locale:{lang_code}	evidence_refs	[+ tstr]	required	yes	CC 3.1.2.1	The row MUST cite the blob by its digest in `evidence_refs[]`.
 provenance:skill_import:{source}	capability_declaration	unstated	unstated	no	CC 3.1.2	Envelope: `{skill_manifest_sha256, signer_identity, import_timestamp, capability_declaration}`.
 provenance:skill_import:{source}	import_timestamp	unstated	unstated	no	CC 3.1.2	Envelope: `{skill_manifest_sha256, signer_identity, import_timestamp, capability_declaration}`.

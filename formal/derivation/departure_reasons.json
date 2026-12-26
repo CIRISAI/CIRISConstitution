@@ -485,10 +485,10 @@
    "id": "earliest_claim",
    "title": "The earliest claim on a session holds it",
    "when": "Two devices of one identity claim the same session.",
-   "why": "No device can lock a session across a mesh, so two claims are expected. Every reader must pick the same holder with no further message: the earliest claim stands, and a tie goes to the lowest key.",
+   "why": "No device can lock a session across a mesh, so two claims are expected. Every reader must pick the same holder with no further message: the earliest place stands (a renewal keeps its claim's place), and a tie goes to the lowest key.",
    "basis": "text",
    "cc_ref": "CC 3.1.3.1",
-   "quote": "MUST settle on **earliest `claimed_at`, ties broken on the lowest occurrence `key_id`**",
+   "quote": "MUST settle on **the earliest place, ties broken on the lowest occurrence `key_id`**",
    "moves": {
     "lifecycle": [
      "session:{kind}"

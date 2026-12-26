@@ -23,6 +23,9 @@ prose cannot disagree. README.md's figures are held the same way:
 
 and constitution/EXECUTIVE_SUMMARY.md's models, catalogue entries and divergence cases the same way.
 
+and VISION.md's theorem counts: the `theorem` declarations of every .lean file under formal/ (build
+directories excluded), and those under formal/causal_order.
+
 and CC 4.5.1's register of declared privileges against the bound its revision condition states (the
 condition's mechanical evaluator), and formal/derivation/README.md's headline numbers against formal/derivation/rule_inventory.tsv
 (statements by Part, scope and role) and rule_cut_candidates.tsv (blocks).
@@ -59,6 +62,18 @@ def rows(p):
         return list(csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE))
 
 
+THEOREM = re.compile(r"^[ \t]*(?:@\[[^\]]*\][ \t]*)?(?:(?:private|protected|nonrec)[ \t]+)*theorem[ \t]", re.M)
+
+
+def lean_theorems(sub=""):
+    """The `theorem` declarations of the .lean files under formal/<sub> (build directories excluded)."""
+    n = 0
+    for p in glob.glob(os.path.join(ROOT, "formal", sub, "**", "*.lean"), recursive=True):
+        if ".lake" not in p.split(os.sep):
+            n += len(THEOREM.findall(open(p, encoding="utf-8").read()))
+    return n
+
+
 def counts():
     st, iv = rows("formal/STATE_TABLE.tsv"), rows("formal/INVARIANTS.tsv")
     variables = {r["variable"] for r in st}
@@ -78,6 +93,7 @@ def counts():
         "atoms": len(voc["atoms"]), "catalogue_version": voc["_meta"]["catalogue_version"],
         "entries": len(entries), "commit": pin["commit"][:8],
         "exercised": int(m.group(1)) if m else None,
+        "theorems": lean_theorems(), "causal_theorems": lean_theorems("causal_order"),
     }
 
 
@@ -125,6 +141,8 @@ def main():
         ("constitution/EXECUTIVE_SUMMARY.md", r"([\w-]+) machine-checked models, a table of every state", (c["models"],)),
         ("constitution/EXECUTIVE_SUMMARY.md", r"and ([\w-]+) test networks", (c["entries"],)),
         ("constitution/EXECUTIVE_SUMMARY.md", r"a published list of (\d+) cases", (dmeta["total"],)),
+        ("VISION.md", r"That is proved in Lean \(`formal/causal_order`, ([\d,]+) theorems\)", (c["causal_theorems"],)),
+        ("VISION.md", r"([\d,]+) Lean theorems in `formal/`", (c["theorems"],)),
     ]
     if sum(dimp.values()) != dmeta["total"] or set(dimp) - {"persist", "tooling", "agent", "edge"}:
         errs.append(f"README.md names the implementers persist, tooling, agent and edge; manifests/divergences.json has {dimp}")
@@ -225,7 +243,7 @@ def main():
     print(f"formal counts: {c['states']} states, {c['variables']} variables, {c['planes']} planes; "
           f"{c['properties']} properties in {c['models']} models; {c['with_inv']}/{c['variables']} variables with an invariant; "
           f"{c['atoms']} atoms (catalogue v{c['catalogue_version']}, {c['entries']} entries at {c['commit']}); "
-          f"{c['exercised']}/{c['states']} states exercised; README.md register {status.get('established', 0)}/"
+          f"{c['exercised']}/{c['states']} states exercised; {c['theorems']} Lean theorems ({c['causal_theorems']} causal); README.md register {status.get('established', 0)}/"
           f"{status.get('normative', 0)}/{status.get('staged', 0)}, divergences {dmeta['total']}; "
           f"deliberate breaks caught {caught} of {caught + missed}")
     for e in errs:

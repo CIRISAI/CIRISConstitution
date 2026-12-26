@@ -117,12 +117,14 @@ news:*	node	Facts	ACCOUNT	attest,replace,withdraw,recant	M	content claims about 
 non_maleficence:{aspect}	accord-agent	Rules	THING	attest,withdraw	H	apophatic failures are -1 only: what is not allowed	no	—
 objection:{state}	node	Structure	THING	attest,replace,withdraw	M	objection blocks a commons act from going through	no	pre:Structure
 observation:reachability	node	Circumstances	THING	attest,replace	H	from here, now, the target answered or not	no	—
+observation:result:{kind}	node	Circumstances	THING	attest,replace	H	what this node's adapter was answered by a service outside the mesh	no	—
 ownership:{relation}:{target_kind}:{version}	registry	Identity	THING	authorize,replace,withdraw	M	binds a key to its responsible steward; mirrors delegates_to (an owner binding is a delegates_to)	no	pre:Rules
 partner_role:{role}	registry	Rules	THING	attest,replace,withdraw	M	partner status confers permissions	no	—
 peer_reachability:{network}	transport-delivery	Circumstances	THING	attest,replace,withdraw	H	reachability now	no	—
 progress_measure:{method_id}	node	Facts	ACCOUNT	attest,replace,withdraw	M	evidence of progress	no	—
 prohibited:{category}	accord-agent	Rules	THING	attest,withdraw	H	-1 / -0.5 only: a never-allowed category	no	—
 provenance:build_manifest:{target}	attestation	Facts	ACCOUNT	attest,replace,withdraw	H	provenance: manifest hash equality	no	—
+provenance:file_manifest:{target}	attestation	Facts	ACCOUNT	attest,replace,withdraw	H	provenance: file-tree manifest hash equality	no	—
 provenance:build_manifest:{target}:locale:{lang_code}	attestation	Facts	ACCOUNT	attest,withdraw	H	provenance per locale	no	—
 provenance:skill_import:{source}	attestation	Facts	ACCOUNT	attest,withdraw	H	import provenance	no	—
 provenance:slsa:{level}	attestation	Facts	ACCOUNT	attest,withdraw	H	SLSA level provenance	no	—
@@ -182,12 +184,18 @@ retirement:{state}	registry	Process	THING	attest,withdraw	L	the seven-step retir
 transport:canonical_rebind	registry	Identity	THING	attest,replace	L	a holder quorum rebinds the canonical's transport destination	no	—
 ballot:moderator	registry	Structure	THING	attest,withdraw	M	a member's ranked ballot in a moderator election; the fold keeps the person's latest	no	pre:Identity
 ballot:moderation_action	registry	Structure	THING	attest,withdraw	M	a member's vote for or against a moderation action where no moderator acts; the fold keeps the person's latest	no	pre:Identity
+duty_seat:end	registry	Rules	THING	attest	M	the end of one duty seat by a count: the members' recall or the duty holders' own withdrawal	no	pre:Rules
 ballot:moderator_acceptance	registry	Structure	THING	attest	M	the winner's acceptance binding the ballot set it was counted over	no	pre:Structure
+ballot:moderator_decline	registry	Structure	THING	attest	M	a candidate's decline of the seat in one election	no	pre:Structure
 act:ack	persist	Facts	ACCOUNT	attest	M	a receipt of one or more acts: the signer acknowledges them at a head (kind Facts about the record)	no	—
 location_proof:{version}	persist	Circumstances	THING	attest,withdraw	M	the subject's own rough-location declaration, ended by its signer's withdraws	no	—
 admission:unit	persist	Rules	THING	attest,withdraw	M	a person's, or a counted group's, admission of one unit digest to execute with named capabilities until an instant; renewal is a later row	no	—
 holon:claim	holon	Facts	ACCOUNT	attest,replace,withdraw,recant	M	a signer's statement that a declaration's checks held over the digests it cites (kind Facts about the record)	no	—
 holon:stake	holon	Facts	ACCOUNT	attest,replace,withdraw,recant	M	a signer's statement that a stake statement's checks held over the digests it cites (kind Facts about the record)	no	—
+study:statement	study	Facts	ACCOUNT	attest,replace,withdraw,recant	M	a signer's statement that the checks held for one statement of a study over the digests it cites (kind Facts about the record)	no	—
+study:comparison	study	Facts	ACCOUNT	attest,replace,withdraw,recant	M	a signer's statement that the checks held for one comparison of a study over the digests it cites (kind Facts about the record)	no	—
+study:link	study	Facts	ACCOUNT	attest,replace,withdraw,recant	M	a signer's statement that the checks held for one link of a study over the digests it cites (kind Facts about the record)	no	—
+study:use	study	Facts	ACCOUNT	attest,replace,withdraw,recant	M	a signer's statement that the checks held for one use of a study over the digests it cites (kind Facts about the record)	no	—
 mls:leaf_vouch	transport-delivery	Identity	THING	attest,withdraw	M	a member's vouch for the MLS leaf key of one of its devices, in the rooms it names	no	—
 mls:key_package	transport-delivery	Identity	THING	attest	M	a member's KeyPackage for the MLS leaf of one of its devices, spent by a standing Commit that names it	no	—
 mls:commit	transport-delivery	Process	THING	attest	M	one member's MLS Commit in a room's group, realising the roster head it names; never counted	no	—

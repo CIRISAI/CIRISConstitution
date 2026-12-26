@@ -541,3 +541,39 @@ theorem shaped_wire_independent_of_demand (c : Class) (w d d' : Nat) :
 
 /-- A home link moves 1,680,000 bytes in its 600 s window, idle or saturated. -/
 theorem home_window_bytes_fixed (d : Nat) : shapedWire .home 600 d = 1680000 := rfl
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms home_displaces_a_phone
+#print axioms phone_does_not_displace_a_phone
+#print axioms displaced_keeps_shaping
+#print axioms lower_never_displaces
+#print axioms rate_is_function_of_device_classes
+#print axioms same_device_same_rate
+#print axioms place_keeps_bound
+#print axioms current_stranger_carries_room_body
+#print axioms current_stranger_carries_media
+#print axioms stranger_only_consent_free
+#print axioms carriage_independent_of_class
+#print axioms consent_only_same_at_every_rate
+#print axioms seat_link_may_be_consent_only
+#print axioms carrying_bulk_needs_a_yes
+#print axioms carrying_a_room_body_needs_a_yes
+#print axioms endpoints_keep_everything
+#print axioms proposed_narrows_current
+#print axioms every_road_runs_on_strangers
+#print axioms strict_takes_rows_off_shaping
+#print axioms ordinary_pair_has_no_seat_link
+#print axioms routed_nine_canonicals
+#print axioms flooded_home_link_six_seconds
+#print axioms key_plane_whole_takes_ten_days
+#print axioms unowned_only_strands_the_73rd
+#print axioms marker_default_off_strands_the_73rd
+#print axioms relay_offering_seats_everyone
+#print axioms each_home_adds_seven
+#print axioms unreachable_homes_add_nothing
+#print axioms each_reachable_home_adds_seven
+#print axioms zero_reach_rests_on_seats
+#print axioms reach_forty_of_a_thousand
+#print axioms seat_budget_is_thirty_three_thousand
+#print axioms shaped_wire_independent_of_demand
+#print axioms home_window_bytes_fixed

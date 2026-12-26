@@ -11,34 +11,34 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 94,
+  "total": 99,
   "by_status": {
-   "runnable": 78,
-   "stated": 12,
+   "runnable": 77,
+   "stated": 18,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 1,
    "edge": 2,
-   "persist": 87,
-   "tooling": 4
+   "persist": 93,
+   "tooling": 3
   },
   "by_kind": {
    "audience": 4,
-   "cosign": 7,
+   "cosign": 8,
    "count": 4,
-   "door": 25,
+   "door": 27,
    "fold": 9,
-   "freshness": 1,
+   "freshness": 2,
    "lifecycle": 9,
    "signer": 28,
    "subject": 1,
-   "window": 2,
+   "window": 3,
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 55,
-  "conflict_rows_mapped": 55,
+  "conflict_rows_with_implementer_carrier": 61,
+  "conflict_rows_mapped": 61,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
@@ -5628,92 +5628,6 @@
    "order_dependent_shipped": false
   },
   {
-   "id": "tooling/identity:occurrence/transition attest guard",
-   "implementer": "tooling",
-   "family": "identity:occurrence",
-   "where": "transition attest guard",
-   "kind": "door",
-   "status": "runnable",
-   "sources": [
-    "C516"
-   ],
-   "claims": [],
-   "text": {
-    "value": [
-     [
-      "provenance_matches"
-     ]
-    ],
-    "cc_ref": "CC 3.3.6",
-    "quote": "It counts at a node only where that row is Rooted there and its manifest hash equals `build_manifest_hash`, and otherwise concludes nothing.",
-    "param": {
-     "family": "identity:occurrence",
-     "gate": [
-      [
-       "provenance_matches"
-      ]
-     ]
-    }
-   },
-   "shipped": {
-    "value": "manifests/transitions.json identity:occurrence attest: guard value [] (source generic)",
-    "source": "manifests/transitions.json identity:occurrence attest guard (formal/derivation/guard_text.tsv has no row)",
-    "census_cell": null,
-    "file": "manifests/transitions.json",
-    "file_sha256": "3ba54c61d2688d0418b205385b6c1a4b9e84d192db3e42f1364477fb820a4fa7",
-    "param": {
-     "family": "identity:occurrence",
-     "gate": [
-      [
-       "any"
-      ]
-     ]
-    }
-   },
-   "case": {
-    "rows": [
-     {
-      "id": "pv",
-      "kind": "fam",
-      "signer": "B",
-      "names": [],
-      "family": "provenance:build_manifest:{target}",
-      "rooted": true,
-      "hash": "h1"
-     },
-     {
-      "id": "oc",
-      "kind": "fam",
-      "signer": "K",
-      "names": [
-       "pv"
-      ],
-      "family": "identity:occurrence",
-      "provenance": "pv",
-      "build_manifest_hash": "h2"
-     }
-    ],
-    "ask": {
-     "answer": "state",
-     "target": "oc"
-    }
-   },
-   "expect_shipped": "admitted",
-   "expect_kernel": "concludes nothing",
-   "orders": {
-    "run": 2,
-    "of": 2,
-    "kernel": [
-     "concludes nothing"
-    ],
-    "shipped_judged_on_arrival": [
-     "admitted"
-    ]
-   },
-   "order_dependent_shipped": false,
-   "note": "stays: the guard row is written and held back, since its void clause needs a reason token the text states and none is stated, and a clause with none may not be added (a named limit in CC 8.3.4)"
-  },
-  {
    "id": "persist/capacity:{factor}/consent gate",
    "implementer": "persist",
    "family": "capacity:{factor}",
@@ -9065,6 +8979,150 @@
     ]
    },
    "order_dependent_shipped": false
+  },
+  {
+   "id": "persist/membership:{stage}/infrastructure node admission",
+   "implementer": "persist",
+   "family": "membership:{stage}",
+   "where": "infrastructure node admission",
+   "kind": "cosign",
+   "status": "stated",
+   "sources": [
+    "C577"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.1.3.2",
+    "quote": "A node member of an `infrastructure` community is seated by the founders' quorum on the widening alone."
+   },
+   "shipped": {
+    "value": "the node's own cosignature is asked on the widening that seats it",
+    "source": "CIRISPersist 63.2.1 (formal/derivation/text_conflicts.tsv C577)",
+    "census_cell": null
+   },
+   "reason": "the shipped rule is read from the release's behaviour and from no vendored table; the kernel's owner-lane model holds the text's answer",
+   "gap": "no shipped value"
+  },
+  {
+   "id": "persist/key_grant:{axis}/first-receipt age",
+   "implementer": "persist",
+   "family": "key_grant:{axis}",
+   "where": "first-receipt age",
+   "kind": "freshness",
+   "status": "stated",
+   "sources": [
+    "C581"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 2.6.7",
+    "quote": "A row refused `asserted_at_stale` is well-formed, not malformed, and it is not admitted-as-stale."
+   },
+   "shipped": {
+    "value": "no path raises `asserted_at_stale`: the error is defined and never constructed, so a row older than `W` at first receipt is admitted",
+    "source": "CIRISPersist 63.3.0 (formal/derivation/text_conflicts.tsv C581)",
+    "census_cell": null
+   },
+   "reason": "the check reads the receiving node's clock, and no model of rows carries one",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/config:{scope}/which rows are requests",
+   "implementer": "persist",
+   "family": "config:{scope}",
+   "where": "which rows are requests",
+   "kind": "door",
+   "status": "stated",
+   "sources": [
+    "C586"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.4",
+    "quote": "Two rows are such requests: a `membership:proposal` that names the person, or a room key of theirs, in `subject_key_ids`, and an owner-binding whose `for_key_id` names the person."
+   },
+   "shipped": {
+    "value": "every row of a refused peer that names the node's person in `for_key_id` is a request, so an addressed grant a held row names is refused, and a proposal a held row names is taken",
+    "source": "CIRISPersist 63.4.0 (formal/derivation/text_conflicts.tsv C586)",
+    "census_cell": null
+   },
+   "reason": "the refusal door is a node's own and the oracle has no door per node",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/ownership:{relation}:{target_kind}:{version}/a minor's federation binding",
+   "implementer": "persist",
+   "family": "ownership:{relation}:{target_kind}:{version}",
+   "where": "a minor's federation binding",
+   "kind": "door",
+   "status": "stated",
+   "sources": [
+    "C587"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 5.4.6",
+    "quote": "So a node that carries the occurrence of a `user` key a row on record places in a minor band MUST NOT carry a federation-scope owner-binding, whoever owns it."
+   },
+   "shipped": {
+    "value": "with the owner's own minor-band row held, a federation owner-binding of their node is drafted, admitted and served to a stranger",
+    "source": "CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C587)",
+    "census_cell": null
+   },
+   "reason": "the age row is placed at self, and the oracle has no node that holds one beside a binding",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/consent:deletion_sla:{days}/deletion window breach",
+   "implementer": "persist",
+   "family": "consent:deletion_sla:{days}",
+   "where": "deletion window breach",
+   "kind": "window",
+   "status": "stated",
+   "sources": [
+    "C588"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.3.1",
+    "quote": "It is emitted against the breaching producer and names the breached row, the deadline and the observation time."
+   },
+   "shipped": {
+    "value": "nothing reads a `deletion_window` and nothing emits `hard_case:deletion_window_breach`",
+    "source": "CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C588)",
+    "census_cell": null
+   },
+   "reason": "the breach reads a node's clock against a deadline, and no model of rows carries one",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/quarantine:{state}/withhold not consulted",
+   "implementer": "persist",
+   "family": "quarantine:{state}",
+   "where": "withhold not consulted",
+   "kind": "door",
+   "status": "stated",
+   "sources": [
+    "C589"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.1.9.2",
+    "quote": "While a withhold stands, a node that holds it serves no peer a row signed as the marker's subject in the group the marker is placed in, nor a blob that only such rows name."
+   },
+   "shipped": {
+    "value": "nothing that serves a row or a blob asks for a standing quarantine marker, so a withhold withholds nothing",
+    "source": "CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C589)",
+    "census_cell": null
+   },
+   "reason": "serving is a node's own act and the oracle has no serve path per node",
+   "gap": "no such answer"
   },
   {
    "id": "persist/(tombstoned record)/purge_tombstoned",

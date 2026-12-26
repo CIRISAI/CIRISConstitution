@@ -213,3 +213,20 @@ theorem witness_not_vacuous :
     ∧ dutyShowReasoning allyHeld = dutyShowReasoning humanHeld
     ∧ dutyShowReasoning agentExternal = dutyShowReasoning stewardHuman
     ∧ mustSubscribe agentExternal = true ∧ mustSubscribe stewardHuman = false := by decide
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms reach_blind
+#print axioms obligation_bound
+#print axioms everything_else_blind
+#print axioms path_out_lifts_duties
+#print axioms path_out_keeps_reach
+#print axioms path_out_g5_discharged
+#print axioms path_out_keeps_evidence
+#print axioms halt_does_not_lift
+#print axioms finding_changes_nothing
+#print axioms bond_depth_one
+#print axioms revocable
+#print axioms leave_ends_reach
+#print axioms leave_is_one_step
+#print axioms witness_world
+#print axioms witness_not_vacuous

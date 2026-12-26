@@ -765,6 +765,292 @@ theorem stranger_not_closed_binding (s n : Key) :
     (by simp [strangerView, servedBy, hasBinding, bindsSubject])
   simp [strangerView, hold, servedBy, hasBinding, bindsSubject] at this
 
+/-! ## Part 5. What a reader is not served leaves its view as it was, for every row and every rule
+
+  Part 2's `outside_row_hidden` is one witness pair. Here the general statements. Under the row's
+  audience, a row reaches a reader by its own audience or carried by a newer row the reader is
+  served (CC 5.2). A row that reaches the reader by neither, anywhere in any mesh, leaves the
+  reader's view exactly as the mesh without it: no quantity of the view tells them apart
+  (`unserved_row_invisible`, `unserved_row_learns_nothing`). A row outside its own audience that
+  no newer row names is such a row (`outside_row_invisible`). The scope is exact: a row held once
+  is served iff it reaches the reader so (`served_iff`), and a row outside its own audience that
+  a newer row carries is served (`outside_row_carried_is_seen`, the reply of Part 2): that is the
+  text's carriage rule, and the outside-audience premise alone does not hide a row.
+
+  The list view and the order-free served set `Seen` agree on every ordered mesh (each row's
+  named rows are older than it), which is every mesh the waiting rule builds (`seen_iff_view`,
+  `ordered_admit`); the list view is always inside `Seen` (`view_sub_seen`). On a causal mesh
+  that is not ordered they disagree (`causal_unordered_disagrees`).
+
+  In the private room, the outsider decides exactly the quantities that are constant, and the
+  holder of the rows exactly those the rows fix (`outsider_decides_only_constants`,
+  `rows_decide_only_rows`), for every quantity. At the served set, an item the stranger is not
+  served, that binds no subject, leaves the stranger's view as it was wherever it sits among the
+  items held (`stranger_unserved_invisible`). -/
+
+theorem viewFrom_mem_iff (w : World) (k : Key) (x : Row) :
+    ∀ m nw, x ∈ viewFrom w k nw m ↔
+      ∃ pre post, m = pre ++ x :: post ∧ reachesAfter w (pre.reverse ++ nw) x k = true := by
+  intro m
+  induction m with
+  | nil =>
+    intro nw
+    simp only [viewFrom]
+    constructor
+    · intro h; exact absurd h (List.not_mem_nil x)
+    · intro ⟨pre, post, h, _⟩; cases pre <;> simp at h
+  | cons z older ih =>
+    intro nw
+    simp only [viewFrom, List.mem_append, ih (z :: nw)]
+    constructor
+    · intro h
+      rcases h with h | ⟨pre, post, hm, hr⟩
+      · cases hz : reachesAfter w nw z k
+        · simp [hz] at h
+        · simp [hz] at h
+          subst h
+          exact ⟨[], older, rfl, by simpa using hz⟩
+      · refine ⟨z :: pre, post, by rw [hm]; rfl, ?_⟩
+        simpa [List.reverse_cons, List.append_assoc] using hr
+    · intro ⟨pre, post, hm, hr⟩
+      cases pre with
+      | nil =>
+        simp at hm
+        obtain ⟨h1, h2⟩ := hm
+        subst h1; subst h2
+        left
+        simp at hr
+        simp [hr]
+      | cons a pre' =>
+        simp only [List.cons_append, List.cons.injEq] at hm
+        obtain ⟨h1, hm'⟩ := hm
+        subst h1
+        right
+        refine ⟨pre', post, hm', ?_⟩
+        simpa [List.reverse_cons, List.append_assoc] using hr
+
+/-- the view holds only rows of the mesh -/
+theorem view_sub_mesh (w : World) (k : Key) (m : Mesh) (x : Row) (h : x ∈ view w k m) : x ∈ m := by
+  obtain ⟨pre, post, hm, _⟩ := (viewFrom_mem_iff w k x m []).mp h
+  rw [hm]; simp
+
+theorem reachesAfter_skip (w : World) (k : Key) (x : Row) (B : List Row)
+    (hx : reachesAfter w B x k = false) :
+    ∀ A z, reachesAfter w (A ++ x :: B) z k = reachesAfter w (A ++ B) z k := by
+  intro A
+  induction A with
+  | nil => intro z; simp [reachesAfter, hx]
+  | cons y A ih => intro z; simp only [List.cons_append, reachesAfter, List.append_eq, ih]
+
+theorem viewFrom_skip (w : World) (k : Key) (x : Row) (B : List Row)
+    (hx : reachesAfter w B x k = false) :
+    ∀ post A, viewFrom w k (A ++ x :: B) post = viewFrom w k (A ++ B) post := by
+  intro post
+  induction post with
+  | nil => intro A; rfl
+  | cons z older ih =>
+    intro A
+    have h1 := ih (z :: A)
+    simp only [List.cons_append] at h1
+    simp only [viewFrom, reachesAfter_skip w k x B hx A z, h1]
+
+theorem viewFrom_append (w : World) (k : Key) :
+    ∀ pre nw rest, viewFrom w k nw (pre ++ rest) =
+      viewFrom w k nw pre ++ viewFrom w k (pre.reverse ++ nw) rest := by
+  intro pre
+  induction pre with
+  | nil => intro nw rest; simp [viewFrom]
+  | cons z pre ih => intro nw rest; simp [viewFrom, ih, List.append_assoc]
+
+/-- **(b) HIDES, for every row and every mesh.** A row that reaches the reader neither by its own
+    audience nor carried by a newer row leaves the reader's view exactly as the mesh without it,
+    wherever it sits -/
+theorem unserved_row_invisible (w : World) (k : Key) (pre : List Row) (x : Row) (post : List Row)
+    (h : reachesAfter w pre.reverse x k = false) :
+    view w k (pre ++ x :: post) = view w k (pre ++ post) := by
+  unfold view
+  rw [viewFrom_append w k pre [] (x :: post), viewFrom_append w k pre [] post]
+  have h1 := viewFrom_skip w k x pre.reverse h post []
+  simp only [List.nil_append] at h1
+  simp [viewFrom, h, h1]
+
+/-- no quantity of the reader's view separates the mesh with such a row from the mesh without it -/
+theorem unserved_row_learns_nothing {E : Type} (w : World) (k : Key) (pre : List Row) (x : Row)
+    (post : List Row) (h : reachesAfter w pre.reverse x k = false) (f : List Row → E) :
+    f (view w k (pre ++ x :: post)) = f (view w k (pre ++ post)) := by
+  rw [unserved_row_invisible w k pre x post h]
+
+theorem reachesAfter_unnamed (w : World) (k : Key) (x : Row) :
+    ∀ nw, (∀ y ∈ nw, x.id ∉ y.names) → reachesAfter w nw x k = reaches w x k := by
+  intro nw
+  induction nw with
+  | nil => intro _; rfl
+  | cons y rest ih =>
+    intro h
+    have hc : carries w y x = false := by
+      cases hc : carries w y x
+      · rfl
+      · exact absurd (carries_names hc) (h y (List.mem_cons_self _ _))
+    simp only [reachesAfter, hc, Bool.false_and, Bool.or_false]
+    exact ih (fun z hz => h z (List.mem_cons_of_mem _ hz))
+
+/-- **(b) HIDES: `outside_row_invisible`.** For every row outside the reader's own audience that
+    no newer row names, in every mesh at every position: the reader's view is the view of the
+    mesh without it -/
+theorem outside_row_invisible (w : World) (k : Key) (pre : List Row) (x : Row) (post : List Row)
+    (hout : reaches w x k = false) (hnone : ∀ y ∈ pre, x.id ∉ y.names) :
+    view w k (pre ++ x :: post) = view w k (pre ++ post) := by
+  apply unserved_row_invisible
+  rw [reachesAfter_unnamed w k x pre.reverse (fun y hy => hnone y (List.mem_reverse.mp hy))]
+  exact hout
+
+/-- the scope, exactly: a row held once is in the reader's view iff it reaches the reader by its
+    own audience or carried by a newer row -/
+theorem served_iff (w : World) (k : Key) (pre : List Row) (x : Row) (post : List Row)
+    (hpre : x ∉ pre) (hpost : x ∉ post) :
+    x ∈ view w k (pre ++ x :: post) ↔ reachesAfter w pre.reverse x k = true := by
+  constructor
+  · intro h
+    cases hr : reachesAfter w pre.reverse x k
+    · rw [unserved_row_invisible w k pre x post hr] at h
+      have := view_sub_mesh w k _ x h
+      simp only [List.mem_append] at this
+      rcases this with h1 | h1
+      · exact absurd h1 hpre
+      · exact absurd h1 hpost
+    · rfl
+  · intro h
+    exact (viewFrom_mem_iff w k x _ []).mpr ⟨pre, post, rfl, by simpa using h⟩
+
+/-- **(b) THE SCOPE: a row outside its own audience, carried.** `old` is outside the joiner's own
+    audience and is in its view, carried by the reply (CC 5.2): the outside-audience premise alone
+    does not hide a row; `outside_row_invisible` needs that no newer row names it -/
+theorem outside_row_carried_is_seen :
+    reaches w0 old 9 = false ∧ old ∈ view w0 9 [reply, old] := by decide
+
+/-! ### The list view and `Seen` agree on ordered meshes -/
+
+theorem seen_of_reachesAfter (w : World) (k : Key) (m : Mesh) :
+    ∀ L x, (∀ y ∈ L, y ∈ m) → x ∈ m → reachesAfter w L x k = true → Seen w k m x := by
+  intro L
+  induction L with
+  | nil => intro x _ hx h; exact .own hx (by simpa [reachesAfter] using h)
+  | cons y rest ih =>
+    intro x hL hx h
+    have hL' : ∀ z ∈ rest, z ∈ m := fun z hz => hL z (List.mem_cons_of_mem _ hz)
+    have hy : y ∈ m := hL y (List.mem_cons_self _ _)
+    simp only [reachesAfter, Bool.or_eq_true, Bool.and_eq_true] at h
+    rcases h with h | ⟨hc, hyr⟩
+    · exact ih x hL' hx h
+    · exact .carried hx hy hc (ih y hL' hy hyr)
+
+/-- every row of the list view is in `Seen`, for every world, reader and mesh -/
+theorem view_sub_seen (w : World) (k : Key) (m : Mesh) (x : Row) (h : x ∈ view w k m) :
+    Seen w k m x := by
+  obtain ⟨pre, post, hm, hr⟩ := (viewFrom_mem_iff w k x m []).mp h
+  apply seen_of_reachesAfter w k m (pre.reverse ++ []) x
+  · intro y hy; rw [hm]; simp at hy; simp [hy]
+  · rw [hm]; simp
+  · exact hr
+
+/-- an ordered mesh: every row's named rows are held older than it -/
+def Ordered (U : RowId → Row) (m : Mesh) : Prop :=
+  ∀ pre y post, m = pre ++ y :: post → ∀ n ∈ y.names, U n ∈ post
+
+/-- admitting a row whose named rows are held keeps the mesh ordered: every mesh the waiting rule
+    builds from the empty mesh is ordered -/
+theorem ordered_admit {U : RowId → Row} {y : Row} {m : Mesh} (hord : Ordered U m)
+    (hy : ∀ n ∈ y.names, U n ∈ m) : Ordered U (admit y m) := by
+  intro pre z post hm n hn
+  cases pre with
+  | nil =>
+    simp [admit] at hm
+    obtain ⟨h1, h2⟩ := hm
+    subst h1; subst h2
+    exact hy n hn
+  | cons a pre' =>
+    simp only [admit, List.cons_append, List.cons.injEq] at hm
+    exact hord pre' z post hm.2 n hn
+
+theorem ordered_nil (U : RowId → Row) : Ordered U [] := by
+  intro pre y post h; cases pre <;> simp at h
+
+theorem reachesAfter_prefix (w : World) (k : Key) (z : Row) :
+    ∀ A L, reachesAfter w L z k = true → reachesAfter w (A ++ L) z k = true := by
+  intro A
+  induction A with
+  | nil => intro L h; simpa using h
+  | cons a A ih => intro L h; simp [reachesAfter, ih L h]
+
+/-- **`Seen` IS THE LIST VIEW, read without order,** on every ordered mesh whose rows are the rows
+    `U` gives their ids -/
+theorem seen_iff_view (w : World) (k : Key) (U : RowId → Row) (m : Mesh)
+    (hU : ∀ x ∈ m, U x.id = x) (hord : Ordered U m) (x : Row) :
+    Seen w k m x ↔ x ∈ view w k m := by
+  constructor
+  · intro h
+    induction h with
+    | own hx hr =>
+      obtain ⟨pre, post, hm⟩ := List.append_of_mem hx
+      exact (viewFrom_mem_iff w k _ m []).mpr ⟨pre, post, hm, reachesAfter_of_reaches w _ k hr _⟩
+    | @carried a b ha _ hc _ ih =>
+      obtain ⟨pre, post, hm, hr⟩ := (viewFrom_mem_iff w k b m []).mp ih
+      have haid := carries_names hc
+      have hapost : a ∈ post := by
+        have := hord pre b post hm _ haid
+        rwa [hU a ha] at this
+      obtain ⟨p1, p2, hp⟩ := List.append_of_mem hapost
+      refine (viewFrom_mem_iff w k a m []).mpr ⟨pre ++ b :: p1, p2, by rw [hm, hp]; simp, ?_⟩
+      have he : (pre ++ b :: p1).reverse ++ [] = p1.reverse ++ (b :: pre.reverse) := by simp
+      rw [he]
+      apply reachesAfter_prefix
+      simp only [List.append_nil] at hr
+      simp [reachesAfter, hc, hr]
+  · exact view_sub_seen w k m x
+
+/-- the ids of Part 2's rows -/
+def U0 : RowId → Row
+  | 1 => old
+  | 2 => reply
+  | _ => beside
+
+/-- **FINDING: ON A CAUSAL MESH THAT IS NOT ORDERED THE TWO DISAGREE.** `[old, reply]` is causal
+    (what each row names is held) and holds the reply older than the row it answers: `Seen` serves
+    the joiner `old`, the list view does not. The waiting rule never builds this mesh. -/
+theorem causal_unordered_disagrees :
+    Causal U0 [old, reply] ∧ Seen w0 9 [old, reply] old ∧ old ∉ view w0 9 [old, reply] := by
+  refine ⟨by unfold Causal; decide, ?_, by decide⟩
+  exact Seen.carried (x := old) (y := reply) (by decide) (by decide) (by decide)
+    (Seen.own (x := reply) (by decide) (by decide))
+
+/-! ### The private room and the served set, for every quantity and every item -/
+
+/-- **(b) HIDES, for every quantity.** An outsider decides a quantity of the room exactly when it
+    is the same for every room -/
+theorem outsider_decides_only_constants {E : Type} (f : Room → E) :
+    Factors f outsiderView ↔ ∀ s s', f s = f s' := by
+  constructor
+  · intro ⟨h, hh⟩ s s'; rw [hh]; rfl
+  · intro hc; exact ⟨fun _ => f ⟨[], []⟩, funext fun s => hc s _⟩
+
+/-- **(b) HIDES, for every quantity.** A holder of the rows decides a quantity exactly when rooms
+    with the same rows agree on it: nothing it learns reads a binding -/
+theorem rows_decide_only_rows {E : Type} (f : Room → E) :
+    Factors f rowsView ↔ ∀ s s', s.rows = s'.rows → f s = f s' := by
+  constructor
+  · intro ⟨h, hh⟩ s s' hr; rw [hh]; simp [Function.comp, rowsView, hr]
+  · intro hc; exact ⟨fun rows => f ⟨rows, []⟩, funext fun s => hc s ⟨s.rows, []⟩ rfl⟩
+
+/-- **(b) HIDES, for every item.** An item that binds no subject and that the stranger is not
+    served leaves the stranger's view as it was, wherever it sits among the items held -/
+theorem stranger_unserved_invisible (i : Item) (hi : ∀ s, bindsSubject s i = false)
+    (pre post : List Item) (hns : servedBy (hasBinding (pre ++ post)) i = false) :
+    strangerView (pre ++ i :: post) = strangerView (pre ++ post) := by
+  have hb : hasBinding (pre ++ i :: post) = hasBinding (pre ++ post) := by
+    funext s; simp [hasBinding, List.any_append, List.any_cons, hi s]
+  simp only [strangerView, hb, List.filter_append, List.filter_cons, hns]
+  simp
+
 end AudienceView
 
 /-! ## The axioms each top theorem rests on -/
@@ -807,3 +1093,16 @@ end AudienceView
 #print axioms AudienceView.stranger_closed_hold
 #print axioms AudienceView.stranger_held_private
 #print axioms AudienceView.stranger_not_closed_binding
+#print axioms AudienceView.view_sub_mesh
+#print axioms AudienceView.unserved_row_invisible
+#print axioms AudienceView.unserved_row_learns_nothing
+#print axioms AudienceView.outside_row_invisible
+#print axioms AudienceView.served_iff
+#print axioms AudienceView.outside_row_carried_is_seen
+#print axioms AudienceView.view_sub_seen
+#print axioms AudienceView.ordered_admit
+#print axioms AudienceView.seen_iff_view
+#print axioms AudienceView.causal_unordered_disagrees
+#print axioms AudienceView.outsider_decides_only_constants
+#print axioms AudienceView.rows_decide_only_rows
+#print axioms AudienceView.stranger_unserved_invisible

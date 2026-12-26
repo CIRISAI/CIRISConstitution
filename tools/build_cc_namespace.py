@@ -41,7 +41,7 @@ EXPECTED_FAMILIES = None
 # it checks the claim the prose actually makes — the MISSION.md-committed set, not the
 # catalogued total, which is legitimately 9.
 EXPECTED_NORMATIVE_COMPONENTS = 8       # CC 3.1: components committed by a sibling MISSION.md
-CATALOGUED_NOT_NORMATIVE = {"cirisbench", "holon"}   # CC 3.1.10, CC 3.1.11 — catalogued without a MISSION.md: the ninth and the tenth
+CATALOGUED_NOT_NORMATIVE = {"cirisbench", "holon", "study"}   # CC 3.1.10, CC 3.1.11, CC 3.1.12 — catalogued without a MISSION.md: the ninth, the tenth and the eleventh
 
 # ---- owning components -------------------------------------------------------
 # Every top-level `### 3.1.N` heading (N != 7 summary) is one owning component.
@@ -57,6 +57,7 @@ COMPONENT_REPO = {
     "node": "CIRISNodeCore",
     "cirisbench": "CIRISBench",
     "holon": "CIRISHolon",
+    "study": "CIRISStudy",
 }
 # CC 3.1.7 R1 — a fold keeps the row and moves the owner. Previous owning repos per
 # component, oldest first; the row carries `owning_repo_history` only when non-empty,
@@ -86,7 +87,7 @@ GATED_STEMS = [
     ("self:", "a cohort scope, never a dimension stem: closed to the two legacy labels", "CC 3.1.3"),
     ("device:", "closed: device:label is the only leaf", "CC 3.1.1"),
     ("community:", "closed: community:listing is the only leaf", "CC 3.1.1"),
-    ("observation:", "closed: observation:reachability and observation:access_assumption:v1 are the only leaves", "CC 3.1.9.4"),
+    ("observation:", "closed: observation:reachability, observation:access_assumption:v1 and observation:result:{kind}:v1 are the only leaves", "CC 3.1.9.4"),
     ("takedown_notice:", "closed: takedown_notice:{basis}:v1 is the only family", "CC 3.1.1"),
 ]
 # CC 2.4 — the row-type slot is closed: the five primitives and the
@@ -236,7 +237,7 @@ def _reserved_rules():
         (lambda p, c: p.startswith("collection:"),
          "author-emitted (the collection's creator; amendments by it or the cohort under consensus_protocol)", "CC 3.1.3.4"),
         # CC 3.1.9.4: a monitoring node's first-person probe result.
-        (lambda p, c: p.startswith("observation:reachability"),
+        (lambda p, c: p.startswith("observation:reachability") or p.startswith("observation:result"),
          "first-person observation (attesting_key_id == attested_key_id; witness_relation self; subject_key_ids empty)", "CC 3.1.9.4"),
         # CC 3.1.9.4 / 4.3: a WA's answer to one deferral is signed by the WA's own key.
         (lambda p, c: p.startswith("deferral:response"),
@@ -296,6 +297,10 @@ def _reserved_rules():
          "a member of the roster the proposal names, one ballot a person; never a substrate self-report", "CC 4.5.13"),
         (lambda p, c: p == "ballot:moderator_acceptance",
          "the count's winner over the bound ballot set; never a substrate self-report", "CC 4.5.13"),
+        (lambda p, c: p == "ballot:moderator_decline",
+         "a candidate of the election, declining the seat by their own row; never a substrate self-report", "CC 4.5.13"),
+        (lambda p, c: p == "duty_seat:end",
+         "the members of the room, or its duty holders, as voices of one counted row; never a substrate self-report", "CC 4.5.13"),
         (lambda p, c: p == "transport:canonical_rebind",
          "the accord's holders, counted at a strict majority of the holders of the bundle in force; never a substrate self-report", "CC 3.3.6.2"),
         # CC 5.1: a Welcome is the committer's row, its sub the joiner; never a substrate self-report.

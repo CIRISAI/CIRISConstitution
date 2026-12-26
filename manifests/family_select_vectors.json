@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "cc_version": "1.0-rc23",
-  "family_model_sha256": "ac899905e4f96d95495ef355217b3c1f8e2c1cd03c8b9e98db795a31a311d8fa",
+  "cc_version": "1.0-rc24",
+  "family_model_sha256": "9042a4ae7f1439f5f51c77370144916fa138ddf6634a02320df094e5a6882881",
   "generator": "tools/cc_family_select.py",
   "contract": "every consumer replays these against its own evaluator: for each vector, bind the leaf of `dimension` under `family` (null: the leaf is unknown), take verb, identity, group, seats and act from `ctx` (an absent key is unknown), and read the `cell`. `expect` is the answer: a count's doors, authored or counted, the second signers as [{role, member}], `unknown`, `gap`, or null where every arm reads false; `decided_by` is the deciding arm's index. An arm is false if any test is false, else unknown if any test is unknown; an unknown arm before the decider makes the answer unknown. Where the answer is `subject`, `admits` says whether the statement is admitted: true when ctx `iss` equals ctx `sub`, false when it differs, `unknown` when either is absent. A vector with `voice` offers a statement in that role over the row: `admits` is true only when the second_signers answer names the role",
   "keys": {
@@ -16,7 +16,7 @@
   },
   "counts": {
    "false_beats_unknown": 8,
-   "holds": 102,
+   "holds": 111,
    "no_arm": 2,
    "not_holds": 72,
    "order": 2,
@@ -532,6 +532,30 @@
    "why": "arm 0 (*) is the first that holds"
   },
   {
+   "family": "ballot:moderator_decline",
+   "cell": "count",
+   "dimension": "ballot:moderator_decline:v1",
+   "matcher_family": "ballot:moderator_decline",
+   "leaf": "",
+   "ctx": {},
+   "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "ballot:moderator_decline",
+   "cell": "authorship",
+   "dimension": "ballot:moderator_decline:v1",
+   "matcher_family": "ballot:moderator_decline",
+   "leaf": "",
+   "ctx": {},
+   "expect": "authored",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
    "family": "collection:{kind}",
    "cell": "authorship",
    "dimension": "collection:sample:v1",
@@ -667,6 +691,30 @@
    "leaf": "sample",
    "ctx": {},
    "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "duty_seat:end",
+   "cell": "count",
+   "dimension": "duty_seat:end:v1",
+   "matcher_family": "duty_seat:end",
+   "leaf": "",
+   "ctx": {},
+   "expect": "moderator_recall@subject_group",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "duty_seat:end",
+   "cell": "authorship",
+   "dimension": "duty_seat:end:v1",
+   "matcher_family": "duty_seat:end",
+   "leaf": "",
+   "ctx": {},
+   "expect": "counted",
    "decided_by": 0,
    "kind": "holds",
    "why": "arm 0 (*) is the first that holds"
@@ -1749,6 +1797,18 @@
    "why": "arm 0 (*) is the first that holds"
   },
   {
+   "family": "observation:result:{kind}",
+   "cell": "count",
+   "dimension": "observation:result:llm:v1",
+   "matcher_family": "observation:result:{kind}",
+   "leaf": "llm",
+   "ctx": {},
+   "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
    "family": "ownership:{relation}:{target_kind}:{version}",
    "cell": "count",
    "dimension": "ownership:sample:sample:v1",
@@ -2673,6 +2733,54 @@
    "cell": "count",
    "dimension": "stream:head:v1",
    "matcher_family": "stream:head",
+   "leaf": "",
+   "ctx": {},
+   "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "study:comparison",
+   "cell": "count",
+   "dimension": "study:comparison:v1",
+   "matcher_family": "study:comparison",
+   "leaf": "",
+   "ctx": {},
+   "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "study:link",
+   "cell": "count",
+   "dimension": "study:link:v1",
+   "matcher_family": "study:link",
+   "leaf": "",
+   "ctx": {},
+   "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "study:statement",
+   "cell": "count",
+   "dimension": "study:statement:v1",
+   "matcher_family": "study:statement",
+   "leaf": "",
+   "ctx": {},
+   "expect": "none",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "study:use",
+   "cell": "count",
+   "dimension": "study:use:v1",
+   "matcher_family": "study:use",
    "leaf": "",
    "ctx": {},
    "expect": "none",

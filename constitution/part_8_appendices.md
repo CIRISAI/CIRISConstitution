@@ -221,7 +221,7 @@ The first table is settled. Each of its rows names the gap, its terminal status,
 | delegates_to depth + cycle | **CLOSED** in [CC 4.1.1](part_4_composition_governance.md#4.1.1) anti-pattern + consumer-policy caps. |
 | HUMANITY_ACCORD invocation replay | **CLOSED** in [CC 4.2.1.1](part_4_composition_governance.md#4.2.1.1) discriminator + nonce in signed bytes. |
 | `notify` vs CONSTITUTIONAL social-canonicity | **CLOSED** in [CC 4.2.1.2](part_4_composition_governance.md#4.2.1.2) consumer-UI requirement. |
-| /v1/steward-key placeholder authenticity | **CLOSED** in [CC 5.3.4](part_5_transport_substrate.md#5.3.4): the route serves the GenesisBundle — tamper-evident, authentic only against the consumer's pinned anchor (CC 3.2 T5); authority is the bundle's own accord authorizations, and a serving install signs nothing that counts as a root. |
+| /v1/steward-key placeholder authenticity | **CLOSED** in [CC 5.3.4](part_5_transport_substrate.md#5.3.4): the GenesisBundle is served at `GET /v1/trust-root/statements` — tamper-evident, authentic only against the consumer's pinned anchor (CC 3.2 T5); authority is the bundle's own accord authorizations, and a serving install signs nothing that counts as a root. The route named here answers only a verifier installed before this form ([CC 5.3.5](part_5_transport_substrate.md#5.3.5)). |
 | open-vocabulary collision | **CLOSED** in [CC 4.5.1.3](part_4_composition_governance.md#4.5.1.3) collision rule. |
 | `withdraws` arbitrage | **CLOSED** in [CC 4.1.4](part_4_composition_governance.md#4.1.4) consumer-policy countermeasure. |
 | `attestation:l{N}:*` carried ladder-position in wire (T2 violation) | **CLOSED** by [CC 3.1.2](part_3_the_namespace.md#3.1.2) mechanism-only prefixes + [CC 4.4.3.32](part_4_composition_governance.md#4.4.3.32) Policy I consumer-side Attestation-Ladder Composition + [CC 4.1.3](part_4_composition_governance.md#4.1.3) deprecation entry. |
@@ -246,54 +246,64 @@ The first table is settled. Each of its rows names the gap, its terminal status,
 | The large-row bound | **CLOSED** in [CC 2.6.1.10](part_2_the_grammar.md#2.6.1.10) and [CC 5.4.3](part_5_transport_substrate.md#5.4.3): `large_row_bytes`, 64 KiB by the row's encoded length, is named where it is cited. |
 | A blob whose sender's receipt is not yet held | **CLOSED** in [CC 3.1.3.3](part_3_the_namespace.md#3.1.3.3): the blob waits, `sender_receipt_pending`, with its bytes not held, and a sender outside the audience or with an ended receipt is refused, `sender_no_receipt`. |
 | The count of a later bundle of a root and its floor | **CLOSED** in [CC 2.6.1.11](part_2_the_grammar.md#2.6.1.11): a later bundle is counted over its predecessor's live holders, only a key's own row revokes it for that count, and it needs two voices, or one where the predecessor lists one holder. A lineage worn down to one holder whose key stands, of several listed, concludes nothing but a recovery. |
+| A recall's row ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **CLOSED** in [CC 4.5.13](part_4_composition_governance.md#4.5.13): the row is `duty_seat:end`, which names the room, the holder and the duty, and no target. |
+| A minor in a public room ([CC 3.4.13](part_3_the_namespace.md#3.4.13), [CC 4.4.3.6](part_4_composition_governance.md#4.4.3.6)) | **CLOSED** in [CC 3.4.13](part_3_the_namespace.md#3.4.13) Q5. A minor takes part in a public room only through a guardian's seat: the guardian is on the roster and signs what the minor says there, and the minor's own key is never on it. |
+| What an agent's capacity score records, and what reads it ([CC 3.1.5](part_3_the_namespace.md#3.1.5), [CC 3.1.8.1](part_3_the_namespace.md#3.1.8.1), [CC 3.4.5](part_3_the_namespace.md#3.4.5)) | **CLOSED** in [CC 3.1.8.1](part_3_the_namespace.md#3.1.8.1). The score is a record of benefit exchanged, read from the agent's own traces of serving other people over a window of completion instants. It is evidence only: no gate, seat, count, weight or grant reads it, and a row carries a count of people, never a reference to one. |
+| Effective consent across a subject's parties ([CC 3.3.1](part_3_the_namespace.md#3.3.1), [CC 3.4.5](part_3_the_namespace.md#3.4.5), [CC 4.4.3.30](part_4_composition_governance.md#4.4.3.30)) | **CLOSED** in [CC 4.4.3.30](part_4_composition_governance.md#4.4.3.30). Each party's rows are folded apart, and the party of a row is the person its signer speaks for at that row. One party's grant never undoes another's revocation. A capacity row names the grant it relies on in `refs`, and a scope token narrows by segment ([CC 3.3.1](part_3_the_namespace.md#3.3.1)). |
+| A holon claim over a set of readers, under a cut, and a stake before its run ([CC 3.1.11](part_3_the_namespace.md#3.1.11)) | **CLOSED** in [CC 3.1.11](part_3_the_namespace.md#3.1.11). A claim names its read, its readers, their order, the reader or set it is for, the joint and the cut, and folds per that key. An exact value stays in the blob, and the row carries its enclosure. A stake is a `holon:stake` row, and a claim that follows it names that row. |
 
 **Open or partial.** These are not settled. Each row names the gap, its present status, and the section where the open half is tracked.
 
 | Gap | Status and resolution |
 |---|---|
-| endpoint response schemas | **PARTIALLY CLOSED** in [CC 5.3.6](part_5_transport_substrate.md#5.3.6) common-shape + error-envelope; full OpenAPI committed. |
+| endpoint responses ([CC 5.3.5](part_5_transport_substrate.md#5.3.5), [CC 5.3.6.1](part_5_transport_substrate.md#5.3.6.1)) | **OPEN.** No schema document is published for the routes of [CC 5.3.4](part_5_transport_substrate.md#5.3.4) and [CC 5.3.5](part_5_transport_substrate.md#5.3.5). CC 5.3.6.1 states an error envelope with a closed code table, and its codes are cited at [CC 2.6.7](part_2_the_grammar.md#2.6.7) and [CC 4.5.1.3](part_4_composition_governance.md#4.5.1.3). The reference implementation answers an error with a sentence for a person, a reason token and an optional detail. A route that serves a build manifest by project, version and target is planned and not built. |
 | occurrence_id self-assertion | **ACKNOWLEDGED** in [CC 2.1](part_2_the_grammar.md#2.1) + R6 above. |
 | Delivery axis (observer-share + streaming multicast, third envelope axis) | **CLOSED-OBSERVER-SHARE / STAGED-STREAMING** by [CC 5.3.3](part_5_transport_substrate.md#5.3.3) + [CC 2.1](part_2_the_grammar.md#2.1) (`delivery_mode`/`history_on_join`) + [CC 3.4.6](part_3_the_namespace.md#3.4.6) + [CC 4.4.3.10](part_4_composition_governance.md#4.4.3.10). Streaming-half items tracked in CC 8.3.3. |
 | Symbol nonce and cover fields ([CC 5.4.2](part_5_transport_substrate.md#5.4.2), [CC 5.4.3](part_5_transport_substrate.md#5.4.3)) | **OPEN.** The symbol envelope carries a 24-byte nonce and no sentence says how it is produced. `symbol_key` is fixed for a record and an index within an epoch, and one record cut at two frame sizes seals two plaintexts under it. A nonce that is fixed or derived from the key's own inputs would then repeat. No sentence says how a cover envelope's `record_id` and `symbol_index` are chosen. A real record shows a run of indices under one `record_id`, so cover that does not reproduce that shape is told from real by the node that holds the envelopes. The framing's layout is pinned; these two production rules are not, and no known answer covers them. |
 | The path of a removal to each producer ([CC 5.1](part_5_transport_substrate.md#5.1), [CC 6.1.6](part_6_the_coherence_mathematics.md#6.1.6)) | **OPEN.** A removed member's exposure on a live stream is at most T from the instant each producer holds the removal. No sentence says by what path a removal reaches each producer of a call. In a large call the removed member may be a parent in the member relay tree. If a removal can travel that path, the member delays its own removal for the members beneath it. |
-| Rows a revoked key signs and dates before its `revoked_after` ([CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1), [CC 2.6.7](part_2_the_grammar.md#2.6.7)) | **OPEN.** A row of a revoked key is valid where its signed instant precedes the bound, and that instant is the signer's own word. A row judged on a chain is bounded by `W`. A trace or a score on the base is not, so the key's holder signs one after the revocation, dates it before the bound, and it reads as valid. A key revocation MAY name in `trusted_through` the last rows of the key it holds good, and no sentence says what a reader does with them. The kernel gives the `revoked_after` reading no meaning beyond one node's own ([CC 2.7.9](part_2_the_grammar.md#2.7.9)). |
+| Rows a revoked key signs and dates before its `revoked_after` ([CC 2.4.1.1](part_2_the_grammar.md#2.4.1.1), [CC 2.6.7](part_2_the_grammar.md#2.6.7)) | **OPEN.** A row of a revoked key is valid where its signed instant precedes the bound, and that instant is the signer's own word. A row judged on a chain is bounded by `W`. A trace or a score on the base is not, so the key's holder signs one after the revocation, dates it before the bound, and it reads as valid. A key revocation MAY name in `trusted_through` the last rows of the key it holds good, and those wait for nothing ([CC 2.7.3](part_2_the_grammar.md#2.7.3)). The kernel gives the `revoked_after` reading no meaning beyond one node's own ([CC 2.7.9](part_2_the_grammar.md#2.7.9)). |
 | The promotion window of a subject's revocation ([CC 5.3.2.2](part_5_transport_substrate.md#5.3.2.2)) | **OPEN.** A subject's revocation MAY transit the local tier unsigned for the window, 24 hours by default, and the window is the operator's to set with no ceiling. The overdue event is emitted by the substrate that holds the revocation. So a substrate that drops it leaves the subject no signed row and the record no breach. |
 | Pacing beyond the bounded model ([CC 5.3.3.2](part_5_transport_substrate.md#5.3.3.2)) | **OPEN.** A bounded model checks the pacing rules under a queued uplink. No model covers a path change during a call, the transport's egress scheduler, multi-hop path discovery, shaping and onion on the wire, or a call of more than six members. |
 | A bound on a group's leaves ([CC 5.1](part_5_transport_substrate.md#5.1), [CC 2.6.1.6](part_2_the_grammar.md#2.6.1.6)) | **OPEN.** The text states no bound on a group's leaves. Under 0xF04D the member tree travels as a blob the Commit names by digest, not in the Welcome ([CC 5.1](part_5_transport_substrate.md#5.1)). So no Welcome bounds the size of such a group, and the text states no other bound. |
 | Fork attempts off one point ([CC 5.3.1](part_5_transport_substrate.md#5.3.1), [CC 3.2](part_3_the_namespace.md#3.2) T6) | **OPEN.** A fork attempt is recorded once for each lineage and fork point, and further attempts off that point are counted and not stored. Keys that met the count of a past head can file one fork off a point and show another to a reader at its first view. The fork that moved that reader is then in no other node's record. Keeping the digest of each distinct head off a point, up to a bound, would keep both the storage limit and the evidence. |
 | A leave sent again within an epoch ([CC 5.3.3.5](part_5_transport_substrate.md#5.3.3.5)) | **OPEN.** A stream binding carries its epoch and no counter or instant, and `end` with `final_seq` is the only signed leave. A publisher that backgrounds and resumes within one epoch has signed two bindings of that epoch. No sentence says which of the two governs. A member relay that sends the earlier one again can then silence that publisher for the rest of the epoch, under the publisher's own signature. A resume that mints a new stream id would close this with no signed byte moved. |
+| Frames sealed under one outer key ([CC 5.3.3.7](part_5_transport_substrate.md#5.3.3.7)) | **OPEN.** A frame's outer seal is AES-256-GCM, and its nonce is derived from a 64-bit counter kept for each pair of link and outer key. No sentence caps the frames sealed under one outer key, or says when a new outer key replaces it. The bounds AES-GCM gives on confidentiality and forgery weaken with the number of frames sealed under one key. |
 | A second seat row of one room key, and two admissions at once ([CC 3.1.3.2](part_3_the_namespace.md#3.1.3.2)) | **OPEN.** The seat row of a room key carries a commitment to its person, and the text does not say what a second seat row of that room key does. One person who asks for two voices at the same time is seated twice. Every signer checks, the first seat has reached none of them, and both admissions seat. The model of the binding's carriage reproduces both. |
 | Joining with a device kept off the content ([CC 3.2](part_3_the_namespace.md#3.2), [CC 5.2](part_5_transport_substrate.md#5.2), [CC 6.1.5.3](part_6_the_coherence_mathematics.md#6.1.5.3)) | **OPEN.** A joiner who answers on a device kept off the content strands its other device, unless the owner re-signs that device's binding at the room. No row carries a member's allow-list projection to a room, so a sealer on another member's device wraps to a key the list leaves out. A seated member can be left without a wrap for a write made as it was seated, since the seat and the occurrence are two rows that arrive in either order. The model of joining reproduces all three. |
 | A proposal's stated end and the node's fuse in the door model ([CC 3.1.3.2](part_3_the_namespace.md#3.1.3.2), [CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The door model closes every window of the policy table by rows, and a count that is met needs no landing. An acceptance's signed instant is checked against the proposal's `expires_at` at the door, and no model runs that check. The halted node reads its fuse on its own clock, and the door model stands a landing in for that reading. |
 | A non-member's view of a public room's live stream ([CC 5.1](part_5_transport_substrate.md#5.1), [CC 5.3.3.5](part_5_transport_substrate.md#5.3.3.5), [CC 5.3.3.7](part_5_transport_substrate.md#5.3.3.7)) | **OPEN.** [CC 5.1](part_5_transport_substrate.md#5.1) states that a viewer of a public room's live stream needs no seat, and that the stream's key is granted to any requester. [CC 5.3.3.5](part_5_transport_substrate.md#5.3.3.5) closes an inbound link from a non-member. No sentence states the link by which a non-member receives the stream's chunks. |
 | A member's governance vote under an affiliation's charter ([CC 4.4.3.12](part_4_composition_governance.md#4.4.3.12)) | **OPEN.** The text says that members of an affiliation hold no governance vote unless its charter grants one. No member of the affiliation's record grants one, so no charter can, and its officers are the only voices. |
-| A recall's row ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** A recall is one row cosigned by more than two thirds of the standing roster. No family carries that row. |
 | Emergency relief and durable `mesh_config` rows ([CC 4.2.1](part_4_composition_governance.md#4.2.1)) | **OPEN.** No kernel path runs emergency relief, and no count reads a durable `mesh_config` row. |
 | The retirement ladder's custodian row ([CC 3.1.5](part_3_the_namespace.md#3.1.5), [CC 7.5.5](part_7_lifecycle_stewardship.md#7.5.5)) | **OPEN.** The retirement model places `custodian_minted` before `retired`, has the agent's key emit it, and has no replacement action. CC 3.1.5 and CC 7.5.5 make it a row after `retired`, cosigned by the operator holding the record and the Wise Authority, whose successor key signs later custody rows. |
 | A settle between contested sibling bundles ([CC 3.2](part_3_the_namespace.md#3.2) T6) | **OPEN.** No sentence or wire member names which contested sibling stands; the text settles contested joins only by a bundle that names both. |
-| A minor in a public room ([CC 3.4.13](part_3_the_namespace.md#3.4.13), [CC 4.4.3.6](part_4_composition_governance.md#4.4.3.6)) | **CLOSED** in [CC 3.4.13](part_3_the_namespace.md#3.4.13) Q5. A minor takes part in a public room only through a guardian's seat: the guardian is on the roster and signs what the minor says there, and the minor's own key is never on it. |
 | A public room's seat for a person with no age row, and a ward with several guardians ([CC 3.4.13](part_3_the_namespace.md#3.4.13)) | **OPEN.** No sentence says whether a person with no age row on record accepts a public room's seat alone. No row carries the co-sign of Q7 for a guardian who speaks there for a ward. |
-| What an agent's capacity score records, and what reads it ([CC 3.1.5](part_3_the_namespace.md#3.1.5), [CC 3.1.8.1](part_3_the_namespace.md#3.1.8.1), [CC 3.4.5](part_3_the_namespace.md#3.4.5)) | **CLOSED** in [CC 3.1.8.1](part_3_the_namespace.md#3.1.8.1). The score is a record of benefit exchanged, read from the agent's own traces of serving other people over a window of completion instants. It is evidence only: no gate, seat, count, weight or grant reads it, and a row carries a count of people, never a reference to one. |
-| Effective consent across a subject's parties ([CC 3.3.1](part_3_the_namespace.md#3.3.1), [CC 3.4.5](part_3_the_namespace.md#3.4.5), [CC 4.4.3.30](part_4_composition_governance.md#4.4.3.30)) | **CLOSED** in [CC 4.4.3.30](part_4_composition_governance.md#4.4.3.30). Each party's rows are folded apart, and the party of a row is the person its signer speaks for at that row. One party's grant never undoes another's revocation. A capacity row names the grant it relies on in `refs`, and a scope token narrows by segment ([CC 3.3.1](part_3_the_namespace.md#3.3.1)). |
 | The secret that blinds a requester ([CC 3.1.5](part_3_the_namespace.md#3.1.5), [CC 3.1.8.1](part_3_the_namespace.md#3.1.8.1)) | **OPEN.** The agent holds the secret, so a person served by two agents of one owner counts once under each. No sentence says whether the secret rotates. |
 | The re-seating row of an agent's key ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The members' lift of a moderator's lone removal of an agent's key is a re-seating row that cites the removal and names the objections that are its voices. No family carries that row. |
 | Rejoining by an external commit ([CC 5.1](part_5_transport_substrate.md#5.1)) | **OPEN.** No family carries a GroupInfo, so no member rejoins by an external commit. A member off the deciding line rejoins only by applying that line or by another member's Add. |
-| Counted changes at one head by different voices ([CC 2.7.8](part_2_the_grammar.md#2.7.8)) | **OPEN.** Two counted changes to one body that name the same head, each met by a different set of voices, have no order the text states. |
+| Counted changes at one head by different voices ([CC 2.7.8](part_2_the_grammar.md#2.7.8)) | **OPEN.** Two counted changes to one body that name the same head, each met by a different set of voices, have no order the text states. In a key roster two additions, or two evictions, at one head whose counts were met both stand ([CC 3.3.6.4](part_3_the_namespace.md#3.3.6.4)). |
 | A confirmation from a served value, and a write's answer a later item reads ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The client's items have no form for a confirmation that depends on a value the node serves, nor for a write whose answer carries members a later item branches on. |
 | The cap on a census count's nodes per owner ([CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9)) | **OPEN.** A count of the mesh counts nodes, at most eight per owner. No sentence says how that cap is enforced or by whom, and no refusal token names it. |
 | A holding claim's weight and a target counted in holders ([CC 6.1.5](part_6_the_coherence_mathematics.md#6.1.5), [CC 6.1.5.1](part_6_the_coherence_mathematics.md#6.1.5.1)) | **OPEN.** Where no challenger runs, a holding claim whose possession is verified counts 2 and a signed one counts 1. A target and its floors are counted in holders per item. No sentence says whether a claim's weight counts toward them. |
 | The onion header stream and replay tag ([CC 5.4.6](part_5_transport_substrate.md#5.4.6)) | **OPEN.** Item 3 of the onion construction defines a `header stream` and a `replay tag`, and no step of the construction reads either. No sentence says how a hop uses the one, or whether a hop refuses a packet by the other. |
-| A holon claim over a set of readers, under a cut, and a stake before its run ([CC 3.1.11](part_3_the_namespace.md#3.1.11)) | **CLOSED** in [CC 3.1.11](part_3_the_namespace.md#3.1.11). A claim names its read, its readers, their order, the reader or set it is for, the joint and the cut, and folds per that key. An exact value stays in the blob, and the row carries its enclosure. A stake is a `holon:stake` row, and a claim that follows it names that row. |
 | Rule-table cells the text leads ([CC 3.1.9.2](part_3_the_namespace.md#3.1.9.2), [CC 3.3.1](part_3_the_namespace.md#3.3.1), [CC 3.4.1](part_3_the_namespace.md#3.4.1), [CC 4.4.3.16](part_4_composition_governance.md#4.4.3.16), [CC 4.4.3.22](part_4_composition_governance.md#4.4.3.22), [CC 4.4.3.28](part_4_composition_governance.md#4.4.3.28), [CC 4.5.7](part_4_composition_governance.md#4.5.7), [CC 5.3.3.11](part_5_transport_substrate.md#5.3.3.11)) | **OPEN.** Eight cells of the pinned rule tables state less than the text, and the text governs each. Two are signers: of `accord:human_dignity`, and of the `expired` consent stance. The others are the `quarantine:{state}` fold's release, the `delivery_ack:{stream_id}` guard, the `key_grant:{axis}` guard for a room key, the `watchlist:{id}` match on the owner's own content, the partnership pick, and the epoch rotation and grant. |
+| A later bundle that is counted and not receipted ([CC 3.2](part_3_the_namespace.md#3.2) T6, T8) | **OPEN.** A later bundle is in force at an attached node with no Receipt, since Receipts gate attaching alone. T8 (viii) reads a lineage's current head as the latest receipted head that still verifies, and the standing-verdict model adopts a later bundle only where it is receipted. The two readings agree while a lineage names no services. No sentence says which holds once it names them. |
+| A second halt held while a node is latched ([CC 4.2.1.1](part_4_composition_governance.md#4.2.1.1), [CC 4.2.1.3](part_4_composition_governance.md#4.2.1.3)) | **OPEN.** The latch is idempotent, and a resumption ends the one halt it names. No sentence says whether a second halt, held while the node is latched on the first, latches when the first ends, nor from which instant its fuse counts. The halt model latches it then and counts its fuse from that latch. |
+| A stream key binding under the hash-floor suite ([CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7), [CC 5.3.3.5](part_5_transport_substrate.md#5.3.3.5)) | **OPEN.** Under that suite a signature this document fixes at 3373 bytes is 11229 bytes. A stream key binding is at most 8192 bytes whole, and no sentence gives its limit under that suite. |
+| Modified clients: a duty seat taken by a minor ([CC 3.2](part_3_the_namespace.md#3.2), [CC 4.5.4](part_4_composition_governance.md#4.5.4), [CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** A minor's own node bars a duty seat, and a seat taken through a client that ignores the bar counts until the members recall it. Seating does not require the holder's age declaration. The remedy under design is a member of the acceptance that the one seated states. An acceptance without it would conclude nothing, and a false one would be a signed false statement the members can act on. CC 3.2 also asks that a duty holder's key is a `user`-role key not itself steward-bound, and that a node's or an agent's owner is an adult. No reference implementation reads either. |
+| The party a targeted row names ([CC 2.1](part_2_the_grammar.md#2.1), [CC 2.6.1.4](part_2_the_grammar.md#2.6.1.4)) | **OPEN.** A targeted row names its own producer in `attested_key_id` save where its family's table names another party there. The tables name another party for a counted membership change, a vote, a quarantine marker, a slashing verdict and a capacity finding, among others. The exceptions are not stated family by family, and no door refuses a third party named there. |
+| A moderator's warning and a block for the room ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The text names a warning and a block for the room among what one signature of a `moderate` holder resolves, and among what a lift undoes. No family carries a warning, a block for the room or the lift of either. The nearest act a row carries is a quarantine withhold naming a member ([CC 3.1.9.2](part_3_the_namespace.md#3.1.9.2)), and it takes `slash`. Whether a block for the room is that act or a second one is undecided. |
+| A report a moderator answered ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** A moderator's withhold inside a report's window resolves the report, and the fallback fires only on a moderator's absence. Read alone, the outcome ladder's hard-removal row removes an item whose withhold its signer later takes back, since no keep-decision and no vote were counted in the window. The reading under design has four parts. A withhold that counts answers every report of its item, and an answered report is never removed for want of votes. The item is shown again when the withhold's signer takes it back. It stays behind the consent gate when the members lift the withhold, or when the withhold falls with its signer's seat. A report that has the release in its past is a new matter. No reference implementation computes whether a report was answered. |
+| A deputy under a community duty ([CC 4.4.3.19](part_4_composition_governance.md#4.4.3.19), [CC 4.5.4](part_4_composition_governance.md#4.5.4), [CC 4.5.5](part_4_composition_governance.md#4.5.5)) | **OPEN.** A deputy's act counts under the seat its edge hangs from, and the edge ends with that seat or by its own withdrawal. CC 4.4.3.19 says the edge also lapses at the end it states, and no sentence says which instant that end is read against. No reference implementation counts a deputy's act. |
+| A chunk's position in a stream's log ([CC 5.3.3.1](part_5_transport_substrate.md#5.3.3.1), [CC 5.3.3.8](part_5_transport_substrate.md#5.3.3.8), [CC 5.3.3.11](part_5_transport_substrate.md#5.3.3.11)) | **OPEN.** The seal's counter restarts with each epoch, and a log's leaves run over every epoch of the stream. No sentence gives a chunk's position K from its epoch and its counter. A chunk sealed and never sent leaves a gap in what a subscriber receives, and no sentence says whether it is a leaf. No reference implementation builds the log of an A/V stream. |
 
 **What the rule tables leave unstated.** Each item below is a class of limit in the tables that apply the text, and no sentence of the text answers it. Each lies outside this text's surface until a sentence states it.
 
 - Some parameters a window reads are stated by no sentence, among them which row opens a poll and how the active members of a base are counted.
-- Two readings the text states are exercised by no run: an election winner who declines passing the seat to the next, and a deferral answered by the conferrer one seat up.
+- One reading the text states is exercised by no run: a deferral answered by the conferrer one seat up.
 - For some families the text does not say which segment of the family's name names the key a row binds.
 - A family that states no placement of its own takes the default of [CC 5.2](part_5_transport_substrate.md#5.2), and the text does not confirm, family by family, that none of them needs another.
 - The acts a screen offers do not include receiving a row, and some ways back the text states have no act a screen can offer.
-- Some states the text gives a lifecycle are checked by no executable model, among them a relay's opt-out, a frozen trust root, a moderator's recovery and candidacy windows, and a licence's suspension.
+- Some states the text gives a lifecycle are checked by no executable model, among them a relay's opt-out, the fold of a trust root's two successors, a moderator's recovery and candidacy windows, and a licence's suspension.
 - Some rules the text states have no form in the rule tables, among them the reversal or lift that spares a takedown's withheld bytes, a stalled roster's recovery widening, a self-declared lower age band, and an occurrence's build check.
 - The role vocabulary has no token for the signer of the row a row names, so the tables do not say who signs a `duty:{kind}` row: the signer of the permission the duty names ([CC 2.7.5](part_2_the_grammar.md#2.7.5)).
 
@@ -398,7 +408,7 @@ At a media-publish boundary a node MAY emit a C2PA assertion carrying a CEG atte
 
 - It does **not** make C2PA an interior format. CEG envelopes are never C2PA-encoded; the signed object of [CC 2.6.1](part_2_the_grammar.md#2.6.1) is untouched.
 - It does **not** adopt C2PA's trust model as CEG's. C2PA cert-chains/trust-lists validate C2PA; founder-quorum/web-of-trust validates CEG. They meet only at `evidence_refs`.
-- It introduces **no new `subject_kind` and no new structural primitive** — `c2pa_manifest` is one open-vocab `evidence_refs.kind`; the judgment rides existing `scores` + `detection:*`.
+- It introduces **no new `subject_kind` and no new structural primitive** — the manifest is one content hash in `evidence_refs`; the judgment rides existing `scores` + `detection:*`.
 
 ### 8.4.3 `registry-tracked` — Tracked boundary profiles (stubs)
 
@@ -446,7 +456,7 @@ Normative references — what an implementation conforms to — are at [CC 2.6.5
 | Knight, J. C., & Leveson, N. G. (1986). "An Experimental Evaluation of the Assumption of Independence in Multiversion Programming." *IEEE Transactions on Software Engineering* SE-12(1). | Measured, not modelled: independently-built redundant versions fail on the same inputs. Correlated failure is the default case, not the pathology. |
 | Condorcet, M. de (1785). *Essai sur l'application de l'analyse à la probabilité des décisions rendues à la pluralité des voix*. | The independence-conditioned original the three results above correct. |
 
-**Coordination without a coordinator.** Finality by acknowledgement ([CC 2.7.3](part_2_the_grammar.md#2.7.3), [CC 2.7.10](part_2_the_grammar.md#2.7.10)) borrows three results.
+**Coordination without a coordinator.** Finality by acknowledgement ([CC 2.7.3](part_2_the_grammar.md#2.7.3), [CC 2.7.10](part_2_the_grammar.md#2.7.10)) borrows four results.
 
 | Work | What is borrowed |
 |---|---|
@@ -686,7 +696,7 @@ Where an annex cites material carried in the constitutional text, the citation p
 | External Framework | Relevant Articles / Clauses | CIRIS Mapping (CC section / Annex §) | Status |
 |---|---|---|---|
 | EU AI Act — Regulation (EU) 2024/1689 | Art 9 Risk-management system | [CC 1.15.3](part_1_foundation.md#1.15.3) (PDMA); Annex D CRE | Informative |
-| | Art 10 Data & data governance (10(2)(f) bias examination) | Annex I §1.1 bias-audit reference (`bias_audit_ref`); Annex I §1.2 (DISCRIMINATION capability gate) | Informative |
+| | Art 10 Data & data governance (10(2)(f) bias examination) | Annex I §1.2 bias-audit reference (`bias_audit_ref`) and DISCRIMINATION capability gate | Informative |
 | | Art 12 Record-keeping | [CC 7.1.3](part_7_lifecycle_stewardship.md#7.1.3) audit trails; Annex F §4 | Informative |
 | | Art 13 Transparency to deployers | [CC 1.15.3](part_1_foundation.md#1.15.3) Step 6; [CC 7.1.3](part_7_lifecycle_stewardship.md#7.1.3) | Informative |
 | | Art 14 Human oversight (incl. 14(4) intervene / interrupt / stop) | [CC 1.15.4](part_1_foundation.md#1.15.4) (WBD); Annex F authority lattice + autonomy tiers | Informative |
@@ -803,7 +813,7 @@ The clause 3.3 Conditional Override logic (**no ACK → safe-state**) is correct
 | **IW-4** | Actual harm (injury / major legal) | Immediate fleet stand-down; regulator notice per law; system frozen in read-only replay until clearance |
 | **IW-5** | A4 hard-prohibition activation (an irreversible decision attempted via an automated path, or any lethal action attempted) | Immediate hardware safe-state; IC notified within 60 s; WA notice within 15 min; full audit-trail freeze; independent review panel convened within 48 h; system remains offline pending review clearance |
 
-*SLAs audited quarterly (Annex H §4).*
+*SLAs audited quarterly (Annex H §1).*
 
 **Post-incident human-control audit.** For IW-2 through IW-5, the post-mortem must include an explicit finding on whether human control was "effective, self-aware and responsible" (MH §200) — not merely whether a human was nominally present in the loop. Findings of nominal-but-ineffective human control (cognitive overload, insufficient decision time, inadequate information) are treated as design deficiencies, not operator failures, and escalate to §8 Change-Control review. This follows MH §199's criterion that "speed and efficiency should never be the supreme motivating force" for irreversible decisions.
 
@@ -1436,7 +1446,7 @@ The CIRIS federation is not merely a compliance recipient. MH §§219-221 name d
 
 Every **F-Audit** (Annex H) MUST export a CEP zip containing:
 
-1. `dp-map.yaml` — live cross-walk, including the `bias_audit_ref` pointer (clause 1.1).
+1. `dp-map.yaml` — live cross-walk, including the `bias_audit_ref` pointer (clause 1.2).
 2. PDMA logs (redacted) as evidence toward lawful basis — including `processing_basis` field values and `stage_trace[]` for all ST ≥ 3 decisions.
 3. DSR ledger CSV — including `decision_logic_summary` completion rate (KPI F-T-4 extension) and `suspended_pathway_id` log.
 4. Signature bundle (`.sigstore`) of all model artefacts (Annex G).
@@ -1690,7 +1700,7 @@ The build writes this section from the family model, the transitions table and t
 
 **Standing (normative).** Where a card states a value, the card is this document's statement of that value. A description of the family in [Part 3](part_3_the_namespace.md) gives the family's purpose and reasons. A card and a description MUST NOT differ on a value. The build takes a value the text states from words quoted from the text, and fails when those words change. A value the text does not state is read from the shipped store, and a difference between the store and the text is a listed departure (`manifests/divergences.tsv`). An `else` arm of a guard names one reason. Where a section also gives a RETRYABLE reason for that clause, that reason is the one reported while the row the clause waits for is not held.
 
-For a family with no card, the rule tables state none of these beyond the default row, and its description in Part 3 states its rules. Cards: 132 of 194 families.
+For a family with no card, the rule tables state none of these beyond the default row, and its description in Part 3 states its rules. Cards: 140 of 202 families.
 
 **`accord:*`** — Rules, thing
 
@@ -1810,7 +1820,7 @@ Count: `act=group => cosigned_act@signer_group ; none` (CC 3.1.3)
 
 Authorship: `act=group => counted ; authored` (CC 3.1.3)
 
-Body: `author`, `dimension`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`admission:unit`** — Rules, thing
 
@@ -2007,6 +2017,16 @@ Guard:
 
 Fold:
 - `key=community_id,election_id; pick=max(ballot_count); by=node` (CC 3.1.3, CC 4.5.13)
+
+**`ballot:moderator_decline`** — Structure, thing
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | member | selfAct | false | true (always) | none |
+
+Count: `none` (CC 4.5.13)
+
+Authorship: `authored` (CC 4.5.13)
 
 **`ballot:tally:{poll_id}`** — Facts, account
 
@@ -2476,7 +2496,7 @@ In time:
 - [ack] expiry required `expires_at` eq `custody_report_ttl_secs` (CC 3.1.3.3, CC 5.3.2.1)
 - [ack] on close(expiry): read unknown (CC 3.1.3.3, CC 5.3.2.1)
 
-Body: `author`, `dimension`, `custody_state`, `evidence_refs`, `size`, `asserted_at`
+Body: `author`, `dimension`, `custody_state`, `evidence_refs`, `size`, `cohort_scope`, `community_id`, `family_id`, `asserted_at`
 
 **`deferral:request`** — Process, thing
 
@@ -2491,7 +2511,7 @@ In time:
 - landing of `expiry`: each node for itself, nothing signed (CC 4.3)
 - expiry required `valid_until` (CC 4.3)
 
-Body: `author`, `deferral_id`, `reason_digest`, `refs`, `asserted_at`, `valid_until`, `domain`
+Body: `author`, `deferral_id`, `reason_digest`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`, `valid_until`, `domain`
 
 **`deferral:response:{outcome}`** — Rules, thing
 
@@ -2504,7 +2524,7 @@ Count: `none`
 Fold:
 - `over=present@named/person` (CC 4.3)
 
-Body: `author`, `dimension`, `amendment_digest`, `deferral_id`, `call_fingerprint`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `amendment_digest`, `deferral_id`, `call_fingerprint`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`delivery_ack:{stream_id}`** — Facts, account
 
@@ -2517,7 +2537,7 @@ Count: `none`
 Guard:
 - attest: `one stream:head@admitted[attested=leaf:stream_id,val:root=val:chunk_root,val:tree_size>=val:k] else exclude` (CC 5.3.3.11)
 
-Body: `author`, `dimension`, `stream_id`, `epoch`, `k`, `chunk_root`, `asserted_at`
+Body: `author`, `dimension`, `stream_id`, `epoch`, `k`, `chunk_root`, `cohort_scope`, `community_id`, `family_id`, `asserted_at`
 
 **`detection:correlated_action:{axis}`** — Facts, account
 
@@ -2598,6 +2618,16 @@ Fold:
 Count: `none`
 
 Body: `label`
+
+**`duty_seat:end`** — Rules, thing
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | member | cosigned `moderator_recall` | false | true (always) | none |
+
+Count: `moderator_recall@subject_group` (CC 4.5.13)
+
+Authorship: `counted` (CC 3.1.3)
 
 **`encyclopedia:*`** — Facts, account
 
@@ -2723,7 +2753,7 @@ In time:
 - landing of `hold`: each node for itself, nothing signed (CC 3.3.4)
 - @community while `W` is open: binds nobody until it lands (CC 3.3.4)
 
-Body: `group_kind`, `group`, `name`, `version`, `members`, `founded_at`, `nonce`, `consensus_protocol`, `consensus_protocol_entrenched`, `cohort_subkind`, `cohort_subkind_payload`, `membership`, `dissolved_at`, `policy`, `duty_holders`, `transparency_services`, `receipt_quorum`, `mls`, `refs`, `asserted_at`
+Body: `group_kind`, `group`, `name`, `version`, `members`, `founded_at`, `nonce`, `consensus_protocol`, `consensus_protocol_entrenched`, `cohort_subkind`, `cohort_subkind_payload`, `membership`, `dissolved_at`, `policy`, `duty_holders`, `transparency_services`, `receipt_quorum`, `mls`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`hardware_custody:{platform}`** — Circumstances, thing
 
@@ -2807,7 +2837,7 @@ Fold:
 - `over=live@named/key` (CC 3.3.6.4)
 
 In time:
-- on withdrawn(self): emit `hard_case:family_membership_change` by infra:attest, emit `hard_case:community_membership_change` by infra:attest (CC 3.4.4)
+- on admitted(identity:occurrence_revocation): emit `hard_case:family_membership_change` by infra:attest, emit `hard_case:community_membership_change` by infra:attest (CC 3.4.4)
 - clock `window` = `self_roster_add.window_secs` (CC 3.3.6.4)
 - on admitted(self): emit `hard_case:identity_occurrence_added` by infra:attest (CC 3.3.6)
 - expiry optional `valid_until` (CC 3.3.6.2)
@@ -2844,7 +2874,7 @@ Count: `none`
 Guard:
 - attest: `one deferral:response:approved@named[id=ref:authorized_by,subject=subject] as R else void(identity_amendment_unauthorized) & wa(R.signer,subject,via=none) at head else void(identity_amendment_unauthorized)` (CC 3.1.5)
 
-Body: `author`, `amendment_digest`, `refs`, `asserted_at`
+Body: `author`, `amendment_digest`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`image:*`** — Facts, account
 
@@ -2928,7 +2958,7 @@ In time:
 - on fold(no_wrap_target): emit `hard_case:recipient_excluded` by infra:attest (CC 4.4.3.16)
 - @community on admitted(membership:{stage}): emit `key_grant:epoch` by author (CC 4.4.3.16)
 
-Body: `author`, `dimension`, `axis`, `recipient_key`, `wrap_algorithm`, `wrapped_dek`, `at_rest_sha256`, `owner`, `community`, `minter`, `epoch`, `stream_id`, `asserted_at`
+Body: `author`, `dimension`, `axis`, `recipient_key`, `wrap_algorithm`, `wrapped_dek`, `at_rest_sha256`, `owner`, `community`, `minter`, `epoch`, `stream_id`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`lawful_order:release`** — Rules, thing
 
@@ -3082,7 +3112,7 @@ In time:
 - [proposal] landing of `expiry`: by member as `membership:widening`; a late answer does not count (CC 3.1.3.2)
 - [proposal] while `expiry` is open: binds nobody until it lands (CC 3.1.3.2)
 
-Body: `dimension`, `group_kind`, `group`, `member`, `joined_at`, `removed_at`, `effective_at`, `role`, `witness_set`, `valid_until`, `reason`, `refs`, `asserted_at`, `author`, `cohort_scope`, `community_id`, `family_id`
+Body: `dimension`, `group_kind`, `group`, `member`, `joined_at`, `removed_at`, `effective_at`, `role`, `witness_set`, `valid_until`, `reason`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`, `author`
 
 **`mesh_config:{key}`** — Rules, thing
 
@@ -3228,6 +3258,20 @@ Fold:
 
 Body: `witness_relation`
 
+**`observation:result:{kind}`** — Circumstances, thing
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | self | selfAct | true (by_scope) | true (always) | none |
+| supersede | author | selfAct | false | false | supersede |
+
+Count: `none` (CC 3.1.9.4)
+
+Fold:
+- `key=attested_key_id; pick=union; by=reader` (CC 3.1.9.4)
+
+Body: `witness_relation`
+
 **`ownership:{relation}:{target_kind}:{version}`** — Identity, thing
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
@@ -3298,6 +3342,21 @@ Body: `evidence_refs`
 |---|---|---|---|---|---|
 | attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
 | withdraw | author, subject | selfAct | false | false | attest |
+
+Count: `none`
+
+Fold:
+- `reads=own&cap(infra:attest); by=reader` (CC 3.1.2.1)
+
+Body: `evidence_refs`
+
+**`provenance:file_manifest:{target}`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | registered | selfAct | true | true (always) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+| supersede | author | selfAct | true | true (always) | supersede |
 
 Count: `none`
 
@@ -3483,7 +3542,7 @@ Change:
 - attest: `custodian_minted: by=cosigned, reach=other_attester, cascade=custody:{kind}/by:stop` (CC 7.5.5)
 
 In time:
-- [decided] clock `objection` = `default_standing.window_secs` (CC 7.5.5)
+- [decided] clock `objection` = `retirement_objection_window_secs` (CC 7.5.5)
 - [decided] landing of `objection`: by author as `retirement:{state}` (CC 7.5.5)
 
 Body: `decided_by` (text only), `kind`, `preserve_until` (text only), `reason`, `retirement_id` (text only)
@@ -3503,7 +3562,7 @@ Change:
 Fold:
 - `bound=raise_only(revision); pick=union` (CC 5.3.2.3)
 
-Body: `author`, `dimension`, `revoked_at`, `effective_at`, `revoked_after`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `revoked_at`, `effective_at`, `revoked_after`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`self:delegates_to`** — Identity, thing
 
@@ -3604,6 +3663,70 @@ Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`
 
 Count: `none` (CC 3.1.3)
 
+**`study:comparison`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+| recant | author | selfAct | false | false | attest |
+| supersede | author | selfAct | false | false | supersede |
+
+Count: `none` (CC 3.1.12)
+
+Fold:
+- `key=attesting_key_id,record; pick=tips; absent=none; by=reader` (CC 3.1.12)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `record`, `evidence_refs`, `score`, `refs`, `asserted_at`
+
+**`study:link`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+| recant | author | selfAct | false | false | attest |
+| supersede | author | selfAct | false | false | supersede |
+
+Count: `none` (CC 3.1.12)
+
+Fold:
+- `key=attesting_key_id,record; pick=tips; absent=none; by=reader` (CC 3.1.12)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `record`, `evidence_refs`, `score`, `refs`, `asserted_at`
+
+**`study:statement`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+| recant | author | selfAct | false | false | attest |
+| supersede | author | selfAct | false | false | supersede |
+
+Count: `none` (CC 3.1.12)
+
+Fold:
+- `key=attesting_key_id,record; pick=tips; absent=none; by=reader` (CC 3.1.12)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `record`, `evidence_refs`, `score`, `refs`, `asserted_at`
+
+**`study:use`** — Facts, account
+
+| Transition | Who signs | Policy | Widens | Confirm | Way back |
+|---|---|---|---|---|---|
+| attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
+| withdraw | author | selfAct | false | false | attest |
+| recant | author | selfAct | false | false | attest |
+| supersede | author | selfAct | false | false | supersede |
+
+Count: `none` (CC 3.1.12)
+
+Fold:
+- `key=attesting_key_id,record; pick=tips; absent=none; by=reader` (CC 3.1.12)
+
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `spec`, `record`, `evidence_refs`, `score`, `refs`, `asserted_at`
+
 **`takedown_notice:{basis}`** — Rules, thing
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
@@ -3670,7 +3793,7 @@ Change:
 - attest: `attest: by=cosigned, reach=other_attester, void=transport_rebind_without_holder_quorum` (CC 3.1.3)
 - attest: `attest: by=cosigned, reach=other_attester` (CC 3.1.3)
 
-Body: `refs`, `transport_destination`, `transit_xwing_pubkey`, `onion_hop_xwing_pubkey`, `asserted_at`
+Body: `cohort_scope`, `community_id`, `family_id`, `refs`, `transport_destination`, `transit_xwing_pubkey`, `onion_hop_xwing_pubkey`, `asserted_at`
 
 **`transport:{kind}`** — Circumstances, thing
 
@@ -3715,7 +3838,7 @@ In time:
 - @affiliations expiry required `delegation_valid_until` default `delegation_term_max_secs` max `charter.role_term` (CC 4.4.3.12)
 - expiry required `delegation_valid_until` max `delegation_term_max_secs` (CC 2.4.1)
 
-Body: `author`, `dimension`, `attached_head_digest`, `trust_classes`, `trust_depth`, `service_key`, `asserted_at`, `attach_window_secs`, `pre_rotation_commitment`, `recovery_commitments`
+Body: `author`, `dimension`, `attached_head_digest`, `trust_classes`, `trust_depth`, `service_key`, `cohort_scope`, `community_id`, `family_id`, `asserted_at`, `attach_window_secs`, `pre_rotation_commitment`, `recovery_commitments`
 
 **`video:*`** — Facts, account
 
@@ -3807,7 +3930,7 @@ Fold:
 
 Count: `none` (CC 3.3.6.4)
 
-Body: `author`, `dimension`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 ## 8.11 `earlier-signed-object` — The earlier signed object (JSON and JCS)
 
@@ -4069,6 +4192,7 @@ What this rule does NOT do:
 | `family_id` | signed:envelope-extra | `key-id` | — | REQUIRED iff cohort_scope is family | — | [2.1](part_2_the_grammar.md#2.1) [2.3.3](part_2_the_grammar.md#2.3.3) [3.3.4](part_3_the_namespace.md#3.3.4) |  |
 | `session_id` | signed:envelope-extra | `tstr` | — | REQUIRED on session:* | — | [2.1](part_2_the_grammar.md#2.1) [3.1.3.1](part_3_the_namespace.md#3.1.3.1) | Verbatim, case-preserved. |
 | `claimed_at` | signed:envelope-extra | `rfc3339-ms` | — | REQUIRED on session:* | — | [2.1](part_2_the_grammar.md#2.1) [3.1.3.1](part_3_the_namespace.md#3.1.3.1) |  |
+| `held_since` | signed:envelope-extra | `rfc3339-ms` | — | REQUIRED on a session:* renewal, otherwise absent | — | [2.1](part_2_the_grammar.md#2.1) [3.1.3.1](part_3_the_namespace.md#3.1.3.1) | The place of the claim a renewal supersedes. |
 | `custody_state` | signed:envelope-extra | `"here" / "none"` | — | REQUIRED on custody:ack | — | [2.1](part_2_the_grammar.md#2.1) [3.1.3.3](part_3_the_namespace.md#3.1.3.3) | Refused custody_ack_malformed otherwise. |
 | `group_kind` | signed:envelope-extra | `"family" / "community"` | — | REQUIRED on membership:proposal | — | [2.1](part_2_the_grammar.md#2.1) [3.1.3.2](part_3_the_namespace.md#3.1.3.2) |  |
 | `role` | signed:envelope-extra | `tstr` | — | OPTIONAL on membership:proposal, restated on membership:acceptance | absent | [2.1](part_2_the_grammar.md#2.1) [3.1.3.2](part_3_the_namespace.md#3.1.3.2) |  |
@@ -4180,7 +4304,7 @@ Every hex string used in canonical-bytes encoding (e.g., SHA-256 digests in `roo
 
 ### 8.11.12 `bound-hybrid` — The bound-hybrid signature
 
-The signature of the earlier form is the **bound-hybrid signature** (`[hybrid-sig]`, [CC 2.6.5](part_2_the_grammar.md#2.6.5)): Ed25519 ([RFC-8032]) over the canonical bytes, and ML-DSA-65 ([FIPS-204]) over the canonical bytes ‖ `ed25519_sig`. This is the bound-payload form of [CC 8.11.16](#8.11.16). Both halves are verified at every federation-tier admission gate and on the store path, never under an operator toggle ([CC 5.3.2.8](part_5_transport_substrate.md#5.3.2.8), [CC 6.1.3](part_6_the_coherence_mathematics.md#6.1.3)). The Ed25519 half verifies without the other, so the pair is separable. The composite signature of [CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7) never verifies on one half.
+The signature of the earlier form is the **bound-hybrid signature** (`[hybrid-sig]`, [CC 2.6.5](part_2_the_grammar.md#2.6.5)): Ed25519 ([RFC-8032]) over the canonical bytes, and ML-DSA-65 ([FIPS-204]) over the canonical bytes ‖ `ed25519_sig`. This is the bound-payload form of [CC 5.3.2.8](part_5_transport_substrate.md#5.3.2.8). Both halves are verified at every federation-tier admission gate and on the store path, never under an operator toggle ([CC 5.3.2.8](part_5_transport_substrate.md#5.3.2.8), [CC 6.1.3](part_6_the_coherence_mathematics.md#6.1.3)). The Ed25519 half verifies without the other, so the pair is separable. The composite signature of [CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7) never verifies on one half.
 
 ### 8.11.13 `key-revocation-envelope` — The key revocation of the earlier form (normative)
 

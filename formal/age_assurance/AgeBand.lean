@@ -116,3 +116,10 @@ example : resolve [⟨.self, .adult⟩, ⟨.provider, .adult⟩] = Band.adult :=
 example : resolve [⟨.provider, .adult⟩, ⟨.self, .b13_15⟩] = Band.b13_15 := by decide
 /-- A government row outranks a provider row. -/
 example : resolve [⟨.provider, .adult⟩, ⟨.government, .b16_17⟩] = Band.b16_17 := by decide
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms absent_is_under13
+#print axioms self_alone_is_under13
+#print axioms self_never_raises
+#print axioms adult_needs_witness
+#print axioms device_independent

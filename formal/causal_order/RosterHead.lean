@@ -10,7 +10,11 @@
   of the count its protocol asks, by distinct members at the heads it names
   (`Consent.bodyConsents`, with `member` instantiated as "a member at every head named"), and
   the holder's yes is on it or in its past: its signature on the row, or an acceptance the
-  version names. The MEMBERS AT a version are the keys it lists, when it stands, less any key
+  version names. Every key it lists that is new, not a member at every head it names (at a
+  genesis: every key it lists), has its own act on it: its signature on the version, or an
+  acceptance it signed that the version names (CC 3.1.3.2: a founding record seats a listed member
+  iff that member signed it; on a widening every new member needs its own acceptance; a key of a
+  self roster carries its own proof of possession). The MEMBERS AT a version are the keys it lists, when it stands, less any key
   that has withdrawn from the lineage by its own row in the version's past. A leaving binds by
   causal past, as a removal does (KERNEL.md 6): a version with the leaving in its past does not
   count that key, and one without it still does. Recursion is on
@@ -39,6 +43,11 @@
        members, or because that member withdrew by its own row.
    (7) `leaving_binds_by_past`, `left_head`: a member's own leaving is a fact for the rows that
        have it in their past and for no others.
+   (8) `member_by_own_act`, `member_traces_to_own_act`, `unsigned_founder_not_member`: nobody is
+       a member at a version by others' signatures alone. A member at `v` is a member at every
+       head `v` names, or has its own act on `v`; following heads back, every member has its own
+       act on some version at or before `v`. A genesis lists a key that did not sign it, and that
+       key is not a member there.
 
   THE REJECTED RULE. `Rejected` keeps the rule under which a body's voices were separate rows
   each of which its signer could withdraw (`Consent.Rejected.standsCountedW`), with two models
@@ -104,10 +113,17 @@ def holderYes (P : Row → Prop) (v : Row) : Prop :=
 def votersOf (M : Row → Key → Prop) (v : Row) (k : Key) : Prop :=
   ((∃ h, hd L h v) ∧ ∀ h, hd L h v → M h k) ∨ ((¬ ∃ h, hd L h v) ∧ L.base v k)
 
+/-- `k`'s own act on `v`: its signature on the version, or an acceptance it signed that the
+    version names. -/
+def ownYes (P : Row → Prop) (v : Row) (k : Key) : Prop :=
+  L.cosigns v k ∨ ∃ a, L.parent a v ∧ L.isAcc a ∧ P a ∧ L.signer a = k
+
 /-- Version `v` stands over the voices `M`: a version, carrying the count by distinct members
-    (`Consent.bodyConsents`), with the holder's yes. -/
+    (`Consent.bodyConsents`), with the holder's yes, and with the own act of every key it lists
+    that is not already a voice of a version naming heads. -/
 def stV (M : Key → Prop) (P : Row → Prop) (v : Row) : Prop :=
-  L.isVer v ∧ Consent.bodyConsents (fun _ k => M k) L.need L.cosigns P v v ∧ holderYes L P v
+  L.isVer v ∧ Consent.bodyConsents (fun _ k => M k) L.need L.cosigns P v v ∧ holderYes L P v ∧
+    ∀ k, L.states v k → ((∃ h, hd L h v) ∧ M k) ∨ ownYes L P v k
 
 /-- The members at each version, by recursion on what rows name. -/
 noncomputable def mem (P : Row → Prop) : Row → Key → Prop :=
@@ -143,13 +159,21 @@ theorem left_congr (P P' : Row → Prop) (v : Row) (k : Key)
     (hP : ∀ r, pastOrSelf L r v → (P r ↔ P' r)) : left L P v k → left L P' v k :=
   fun ⟨w, hw, h1, h2⟩ => ⟨w, hw, (hP w hw).1 h1, h2⟩
 
+theorem ownYes_congr (P P' : Row → Prop) (v : Row) (k : Key)
+    (hP : ∀ r, pastOrSelf L r v → (P r ↔ P' r)) : ownYes L P v k → ownYes L P' v k :=
+  fun h => h.elim Or.inl (fun ⟨a, a1, a2, a3, a4⟩ =>
+    Or.inr ⟨a, a1, a2, (hP a (Or.inr (TransGen.single a1))).1 a3, a4⟩)
+
 theorem stV_congr (M M' : Key → Prop) (P P' : Row → Prop) (v : Row)
     (hM : ∀ k, M k → M' k) (hP : ∀ r, pastOrSelf L r v → (P r ↔ P' r)) :
     stV L M P v → stV L M' P' v := by
-  intro ⟨hv, ⟨h0, l, hnd, hn, hl⟩, hy⟩
-  refine ⟨hv, ⟨(hP v (Or.inl rfl)).1 h0, l, hnd, hn, fun k hk => ⟨hM k (hl k hk).1, (hl k hk).2⟩⟩,
-    hy.elim Or.inl (fun ⟨a, a1, a2, a3, a4⟩ => Or.inr ⟨a, a1, a2, ?_, a4⟩)⟩
-  exact (hP a (Or.inr (TransGen.single a1))).1 a3
+  intro ⟨hv, ⟨h0, l, hnd, hn, hl⟩, hy, hown⟩
+  have hy' : holderYes L P' v := by
+    refine hy.elim Or.inl (fun ⟨a, a1, a2, a3, a4⟩ => Or.inr ⟨a, a1, a2, ?_, a4⟩)
+    exact (hP a (Or.inr (TransGen.single a1))).1 a3
+  exact ⟨hv, ⟨(hP v (Or.inl rfl)).1 h0, l, hnd, hn, fun k hk => ⟨hM k (hl k hk).1, (hl k hk).2⟩⟩,
+    hy', fun k hk => (hown k hk).elim (fun ⟨e, m⟩ => Or.inl ⟨e, hM k m⟩)
+      (fun o => Or.inr (ownYes_congr L P P' v k hP o))⟩
 
 theorem votersOf_mono (M M' : Row → Key → Prop) (v : Row) (k : Key)
     (h : ∀ h, hd L h v → M h k → M' h k) : votersOf L M v k → votersOf L M' v k :=
@@ -364,6 +388,40 @@ theorem voters_is_common [DecidableEq Key] (P : Row → Prop) (v : Row)
       exact Or.inl ⟨⟨x, (hheads x).1 (List.mem_cons_self _ _)⟩,
         fun h' hh => (hml h' hh k).1 (h h' ((hheads h').2 hh))⟩
 
+/-! ### Nobody is a member by others' signatures alone -/
+
+/-- (8) OWN ACT. A member at `v` is a member at every head `v` names, or has its own act on `v`:
+    its signature on the version, or an acceptance it signed that the version names. -/
+theorem member_by_own_act (P : Row → Prop) (v : Row) (k : Key) (h : mem L P v k) :
+    ((∃ h, hd L h v) ∧ ∀ h, hd L h v → mem L P h k) ∨ ownYes L P v k := by
+  have ⟨⟨_, _, _, hown⟩, hst, _⟩ := (mem_iff L P v k).1 h
+  refine (hown k hst).elim (fun ⟨e, hv⟩ => Or.inl ⟨e, ?_⟩) Or.inr
+  exact hv.1.elim (fun x => x.2) (fun x => absurd e x.1)
+
+/-- (8) Following the heads back, every member at `v` has its own act on some version at or
+    before `v`. -/
+theorem member_traces_to_own_act (P : Row → Prop) :
+    ∀ v k, mem L P v k → ∃ u, pastOrSelf L u v ∧ L.isVer u ∧ ownYes L P u k := by
+  intro v
+  induction v using WellFounded.induction L.wf with | _ v ih => ?_
+  intro k hk
+  have ⟨⟨hv, _⟩, _⟩ := (mem_iff L P v k).1 hk
+  cases member_by_own_act L P v k hk with
+  | inr o => exact ⟨v, Or.inl rfl, hv, o⟩
+  | inl hh =>
+    have ⟨⟨h, hhd⟩, hall⟩ := hh
+    have ⟨u, hu, hver, o⟩ := ih h hhd.2 k (hall h hhd)
+    exact ⟨u, pastOrSelf_head L hhd.2 hu, hver, o⟩
+
+/-- (8) FOUNDING (CC 3.1.3.2). A genesis seats a listed key only by its own act: a key it lists
+    that neither signed it nor signed an acceptance it names is not a member there. -/
+theorem unsigned_founder_not_member (P : Row → Prop) (v : Row) (k : Key)
+    (hg : ¬ ∃ h, hd L h v) (hn : ¬ ownYes L P v k) : ¬ mem L P v k := by
+  intro hm
+  cases member_by_own_act L P v k hm with
+  | inl hh => exact hg hh.1
+  | inr o => exact hn o
+
 /-! ## The second rejected rule: a leaving that reaches back
 
   `Seat.withdrawn` and `Consent.holderYes` read every held withdrawal, which is right for the
@@ -398,7 +456,8 @@ namespace Model
 
 inductive K | a | b deriving DecidableEq
 
-/-- `h` a genesis version signed by `b`, listing `a` and `b`; `w` `a`'s leaving, naming `h`. -/
+/-- `h` a genesis version signed by `b` and cosigned by `a`, listing `a` and `b`; `w` `a`'s
+    leaving, naming `h`. -/
 inductive R | h | w deriving DecidableEq
 
 def parent (p r : R) : Prop := p = .h ∧ r = .w
@@ -422,7 +481,7 @@ def LM : Lineage R K where
   isWd := fun r => r = .w
   isVer := fun r => r = .h
   isAcc := fun _ => False
-  cosigns := fun r k => r = .h ∧ k = .b
+  cosigns := fun r _ => r = .h
   states := fun _ _ => True
   base := fun _ k => k = .b
   need := fun _ => 1
@@ -441,11 +500,11 @@ theorem not_left_h (k : K) : ¬ left LM All .h k :=
 
 theorem h_stands : standsV LM All .h := by
   refine ⟨rfl, ⟨trivial, [.b], List.Pairwise.cons (fun _ h => nomatch h) List.Pairwise.nil,
-    Nat.le_refl 1, fun k hk => ?_⟩, Or.inl ⟨rfl, rfl⟩⟩
+    Nat.le_refl 1, fun k hk => ?_⟩, Or.inl rfl, fun k _ => Or.inr (Or.inl rfl)⟩
   have e : k = .b := List.mem_singleton.1 hk
   subst e
   exact ⟨show voters LM All .h .b from
-    ⟨Or.inr ⟨fun ⟨_, _, hp⟩ => (nomatch hp.2), rfl⟩, not_left_h _⟩, rfl, rfl⟩
+    ⟨Or.inr ⟨fun ⟨_, _, hp⟩ => (nomatch hp.2), rfl⟩, not_left_h _⟩, rfl⟩
 
 /-- `a`'s leaving `w` is not in `h`'s past. The rule taken keeps `a` a member at `h`; the
     retroactive reading takes it out. -/
@@ -670,6 +729,9 @@ end RosterHead
 #print axioms RosterHead.voters_is_common
 #print axioms RosterHead.leaving_binds_by_past
 #print axioms RosterHead.left_head
+#print axioms RosterHead.member_by_own_act
+#print axioms RosterHead.member_traces_to_own_act
+#print axioms RosterHead.unsigned_founder_not_member
 #print axioms RosterHead.Retro.retro_agrees
 #print axioms RosterHead.Retro.Model.retro_reaches_back
 #print axioms RosterHead.Rejected.Model.later_withdrawal_changes_members

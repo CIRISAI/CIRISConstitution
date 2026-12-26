@@ -982,3 +982,35 @@ theorem legs_blind_to_inner_and_role (n : Nature) (r : Role) (i : Inner) (a : Ac
   cases n <;> rfl
 
 end Cascade
+
+-- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
+#print axioms Cascade.p8_from_s1_s4
+#print axioms Cascade.four_from_the_basis
+#print axioms Cascade.seven_need_a_stated_rule
+#print axioms Cascade.two_touch_no_sentence
+#print axioms Cascade.deferral_carries_p7
+#print axioms Cascade.bare_fails_p6
+#print axioms Cascade.bare_fails_p10
+#print axioms Cascade.bare_fails_p9
+#print axioms Cascade.bare_keeps_the_four
+#print axioms Cascade.relabel_keeps_the_facts
+#print axioms Cascade.bareWith_satisfies_basis
+#print axioms Cascade.verdicts_blind_to_inner_and_role
+#print axioms Cascade.finding_moves_no_verdict
+#print axioms Cascade.p4kind_from_s1'
+#print axioms Cascade.p10_from_s4'
+#print axioms Cascade.seven_from_the_wider_basis
+#print axioms Cascade.what_remains_outside
+#print axioms Cascade.every_promise_touches_the_basis
+#print axioms Cascade.wide_keeps_seven_and_lacks_the_rest
+#print axioms Cascade.ten_from_the_basis
+#print axioms Cascade.the_one_rule
+#print axioms Cascade.wide_keeps_ten
+#print axioms Cascade.lowersWeak'_fails_the_swap
+#print axioms Cascade.stake_covers_noStake
+#print axioms Cascade.robust_iff_stake
+#print axioms Cascade.robust_gives_the_basis
+#print axioms Cascade.under_uncertainty
+#print axioms Cascade.lethal_fails_both
+#print axioms Cascade.uncertainty_carries_three_rules
+#print axioms Cascade.ruled_keeps_ten

@@ -15,6 +15,13 @@
   rows; rows by other keys in other rooms change no audience; the author's own naming row from
   another room does carry.
 
+  What leaves, row by row (`leaves_only_by_some_author`, no hypothesis): a key outside a room's
+  own audiences is in the audience of one of its rows only through a carriage out of that room,
+  a row of the room named from another room by that row's own signer. The carried row need not
+  be the row read: a member's reply carries the row it answers, and the member's own carriage of
+  the reply out carries both (`Reply.reply_carries_other`, three rows). So a row leaves its room
+  only by an act of the signer of a row of that room, its own signer's or a replier's.
+
   Core Lean 4.14, no Mathlib, no `sorry`, no axioms beyond core. Imports Harden2.lean.
 -/
 
@@ -114,7 +121,75 @@ theorem same_room_unchanged (A : Row → Prop) (hroom : ∀ r d, parent r d → 
   | base h => exact AudR.base h
   | carry hp hA _ _ ih1 ih2 => exact AudR.carry hp hA (Or.inl (hroom _ _ hp)) ih1 ih2
 
+/-- WHAT LEAVES, ROW BY ROW. A key in the audience of a row is in the own audience of some row of
+    that row's room, or some row of that room has been named from another room by its own
+    signer: every way out of a room is a carriage by the signer of a row of it. No hypothesis. -/
+theorem leaves_only_by_some_author (A : Row → Prop) :
+    ∀ r k, AudR parent signer own room A r k →
+      inRoom own room (room r) k ∨
+        ∃ r' d, room r' = room r ∧ parent r' d ∧ A d ∧ signer d = signer r' ∧ room d ≠ room r' := by
+  intro r k h
+  induction h with
+  | base h => exact Or.inl ⟨_, rfl, h⟩
+  | @carry r d k hp hA hm _ _ _ ih2 =>
+    by_cases e : room d = room r
+    · exact e ▸ ih2
+    · exact Or.inr ⟨r, d, rfl, hp, hA, hm.resolve_left e, e⟩
+
 end Rule
+
+/-! ## A reply carries the row it answers out of the room
+
+  Room 1 holds `y`, signed by `Y`, and `x`, signed by `X`, a reply naming `y`. Room 2 holds `d`,
+  signed by `X`, naming `x`: `X` carries its own reply out. The own audience of room 1's rows is
+  `X` and `Y`; of `d`, `X` and `K`. Then `K` is in the audience of `y`: `y` left room 1 although
+  `Y` signed nothing outside it and no row by `Y` names it. Each step is one the rule allows: a
+  reply in the room, and its author's carriage of the reply. -/
+
+namespace Reply
+
+inductive K | X | Y | Kout deriving DecidableEq
+inductive R | y | x | d deriving DecidableEq
+
+def parent (p r : R) : Prop := (p = .y ∧ r = .x) ∨ (p = .x ∧ r = .d)
+
+def signer : R → K
+  | .y => .Y | .x => .X | .d => .X
+
+def room : R → Nat
+  | .y => 1 | .x => 1 | .d => 2
+
+def own : R → K → Prop
+  | .d, k => k = .X ∨ k = .Kout
+  | _, k => k = .X ∨ k = .Y
+
+def All (_ : R) : Prop := True
+
+theorem reply_carries_other :
+    AudR parent signer own room All .y .Kout ∧ ¬ inRoom own room (room .y) .Kout ∧
+      (∀ r, signer r = .Y → r = .y) ∧ ¬ ∃ d, parent .y d ∧ signer d = signer .y := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have hx : AudR parent signer own room All .x .Kout :=
+      AudR.carry (d := R.d) (Or.inr ⟨rfl, rfl⟩) trivial (Or.inr rfl) (AudR.base (Or.inl rfl))
+        (AudR.base (Or.inr rfl))
+    exact AudR.carry (d := R.x) (Or.inl ⟨rfl, rfl⟩) trivial (Or.inl rfl) (AudR.base (Or.inl rfl)) hx
+  · intro ⟨r, hr, ho⟩
+    cases r with
+    | y => exact Or.elim ho (fun e => absurd e (by decide)) (fun e => absurd e (by decide))
+    | x => exact Or.elim ho (fun e => absurd e (by decide)) (fun e => absurd e (by decide))
+    | d => exact absurd hr (by decide)
+  · intro r hr
+    cases r with
+    | y => rfl
+    | x => exact absurd hr (by decide)
+    | d => exact absurd hr (by decide)
+  · intro ⟨d, hp, hs⟩
+    cases d with
+    | y => exact Or.elim hp (fun h => absurd h.2 (by decide)) (fun h => absurd h.1 (by decide))
+    | x => exact absurd hs (by decide)
+    | d => exact Or.elim hp (fun h => absurd h.2 (by decide)) (fun h => absurd h.1 (by decide))
+
+end Reply
 
 end Carry
 
@@ -124,5 +199,7 @@ end Carry
 #print axioms Carry.others_elsewhere_change_nothing
 #print axioms Carry.author_carries
 #print axioms Carry.same_room_unchanged
+#print axioms Carry.leaves_only_by_some_author
+#print axioms Carry.Reply.reply_carries_other
 
 end Kernel

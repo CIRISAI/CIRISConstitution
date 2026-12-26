@@ -8,6 +8,7 @@ Inputs (all generated artefacts of this repo):
   manifests/transitions.json      the transitions of every family (from the family model)
   manifests/governance_policy.json the five numbers per door
   manifests/topology_vocabulary.json the atoms a view carries
+  formal/derivation/lock_reach.tsv what a community with no duty holder does to a row of each family
 A family whose signer the text gives per stage or leaf (manifests/transitions.json, `stages`) is
 served by the stage the object's view names in its `stage` atom.
 Output:
@@ -27,6 +28,21 @@ GP = json.loads((ROOT / "manifests" / "governance_policy.json").read_text())
 OUT = ROOT / "manifests" / "mesh_story_trace.json"
 
 FAM = {r["family"]: r for r in TR["rows"]}
+LOCK = {}
+for _l in (ROOT / "formal" / "derivation" / "lock_reach.tsv").read_text().split("\n"):
+    if _l and not _l.startswith("#") and not _l.startswith("family\t"):
+        _c = _l.split("\t"); LOCK[_c[0]] = (_c[1], _c[2])
+ACT_LABEL = {"acceptance": "acceptance of an admission"}
+
+def lock_answer(family, verb, roles, act):
+    """What the lock does to this act (CC 4.5.13). A person's withdrawal of their own row is never stopped."""
+    if verb in ("withdraw", "recant") and "author" in roles:
+        return "exempt"
+    answer, basis = LOCK[family]
+    if answer != "by_act":
+        return answer
+    acts = dict(part.split("=", 1) for part in basis.split("; "))
+    return acts[ACT_LABEL.get(act, act)] if ACT_LABEL.get(act, act) in acts else acts["any other label"]
 
 def transitions(family):
     return FAM[family]["transitions"] if family in FAM else []
@@ -57,6 +73,7 @@ def item(t, obj):
 class Story:
     def __init__(self):
         self.steps = []; self.objects = {}; self.rows = []
+        self.holders = None; self.locked = False   # the duty holders of the room the lock walk is told in
 
     def new(self, oid, family, state="none", atoms=None):
         self.objects[oid] = {"id": oid, "family": family, "state": state, "atoms": atoms or {}}
@@ -65,6 +82,13 @@ class Story:
     def step(self, who, roles, oid, verb, note):
         obj = self.objects[oid]
         q = [item(t, obj) for t in enabled(obj["family"], obj["state"], roles, obj["atoms"])]
+        lock = None; was_locked = self.locked
+        if self.locked:
+            act = obj["atoms"].get("act") or obj["atoms"].get("stage")
+            lock = {"answer": lock_answer(obj["family"], verb, roles, act)}
+            if lock["answer"] in ("door", "stopped"):
+                lock["reason"] = "community_locked"
+            q = [i for i in q if lock_answer(obj["family"], i["verb"], roles, act) not in ("door", "stopped")]   # the queue of a locked room offers only what goes on
         chosen = next((i for i in q if i["verb"] == verb), None)
         refused = chosen is None
         row = None
@@ -75,9 +99,15 @@ class Story:
             obj["atoms"][f"last_{verb}_by"] = who
         self.steps.append({"n": len(self.steps)+1, "note": note, "actor": who, "standing": roles,
                            "view": {"object": oid, "family": obj["family"], "state_before": self.steps[-1]["view"]["state_after"] if self.steps and self.steps[-1]["view"]["object"] == oid else None,
-                                    "state_after": obj["state"], "atoms": dict(obj["atoms"])},
+                                    "state_after": obj["state"], "atoms": dict(obj["atoms"], **({"locked": True} if was_locked else {}))},
                            "queue": [i["verb"] for i in q], "chosen": verb if not refused else None,
                            "refused": refused, "row": row})
+        if lock: self.steps[-1]["lock"] = lock
+        if row and self.holders is not None:
+            if obj["atoms"].get("stage") == "resignation" and who in self.holders:
+                self.holders.discard(who); self.locked = not self.holders
+            if obj["family"] == "ballot:moderator_acceptance":
+                self.holders.add(who); self.locked = False
         return not refused
 
 def run():
@@ -110,8 +140,8 @@ def run():
 def more(s):
     """The families whose signer the text names: each one admitted from the standing the text gives,
     and refused from a standing it does not."""
-    def one(oid, family, who, roles, note, verb="attest", stage=None):
-        if oid not in s.objects: s.new(oid, family, atoms={"stage": stage} if stage else None)
+    def one(oid, family, who, roles, note, verb="attest", stage=None, act=None):
+        if oid not in s.objects: s.new(oid, family, atoms={k: v for k, v in (("stage", stage), ("act", act)) if v} or None)
         return s.step(who, roles, oid, verb, note)
     # 8. what a device's edge says of itself is the edge's to say
     one("own:edge-bob", "ownership:{relation}:{target_kind}:{version}", "erin", [], "A stranger tries to bind Bob's device as its owner: no standing, refused", verb="authorize")
@@ -132,9 +162,11 @@ def more(s):
     one("grant:key", "key_grant:{axis}", "bob", ["member", "owner"], "Bob wraps the room's key to Dave: the sealer's row")
     one("route:1", "rendezvous:route", "rendezvous:carol", ["self"], "A fresh rendezvous key publishes its own route: attester and subject are the one key")
     one("probe:1", "observation:reachability", "monitor", ["self"], "A monitoring node records what it saw from where it stands")
+    one("probe:3", "observation:result:{kind}", "monitor", ["self"], "A node records what its adapter was answered by a service outside the mesh")
     one("probe:2", "observation:access_assumption", "monitor", ["self"], "The monitoring node records what its probe assumes about access")
     one("build:1", "provenance:build_manifest:{target}", "pipeline", ["registered"], "A build pipeline signs the manifest of what it built; the reader judges its standing")
     one("build:2", "provenance:build_manifest:{target}:locale:{lang_code}", "pipeline", ["registered"], "The pipeline signs the manifest of one language's build")
+    one("build:3", "provenance:file_manifest:{target}", "pipeline", ["registered"], "The pipeline signs the file-tree manifest of a tree it built; the reader judges its standing")
     one("vouch:dave", "mls:leaf_vouch", "dave", ["self"], "Dave's phone vouches for the MLS leaf key it holds for the room: the member's own row, under his own key on that device")
     one("view:dave", "view_consent:{class}", "dave", ["self"], "Dave chooses to view a reported item behind the interstitial: his own row naming it")
     one("kp:dave", "mls:key_package", "dave", ["self"], "Dave's phone publishes a KeyPackage for its vouched leaf at the room's scope: the member's own row")
@@ -142,6 +174,10 @@ def more(s):
     one("welcome:1", "mls:welcome", "bob", ["member"], "Bob's phone sends Dave the Welcome that follows its Commit, placed at self with Dave named: the committer's row, never the joiner's")
     one("stake:1", "holon:stake", "dave", ["registered"], "Dave signs that a stake statement's checks held over the digests he cites, before any claim that follows it")
     one("holon:1", "holon:claim", "dave", ["registered"], "Dave signs a claim that a holon declaration's checks held over the digests he cites; the reader's trust set weighs it")
+    one("study:1", "study:statement", "dave", ["registered"], "Dave signs that the checks held for one statement of a study over the digests he cites; the reader's trust set weighs it")
+    one("study:2", "study:comparison", "dave", ["registered"], "Dave signs that the checks held for one comparison of a study over the digests he cites; the reader's trust set weighs it")
+    one("study:3", "study:link", "dave", ["registered"], "Dave signs that the checks held for one link of a study over the digests he cites; the reader's trust set weighs it")
+    one("study:4", "study:use", "dave", ["registered"], "Dave signs that the checks held for one use of a study over the digests he cites; the reader's trust set weighs it")
     one("regard:1", "regard:{subject_kind}", "carol", ["registered"], "Carol vouches for the room by her regard for its listing, placed in public; it is her own word and no count")
     # 10. a deferral, and the seat that answers it
     one("defer:1", "deferral:request", "agent:bob", ["self"], "Bob's agent defers a question it should not decide alone")
@@ -205,6 +241,10 @@ def more(s):
     one("vote:carol", "ballot:moderator", "carol", ["author"], "Carol withdraws her ballot: her own act, counted as withdrawn", verb="withdraw")
     one("act:carol", "ballot:moderation_action", "erin", [], "A stranger tries to vote on a moderation action: refused, a ballot is a live member's")
     one("act:carol", "ballot:moderation_action", "carol", ["member"], "Carol votes against a moderation action no moderator took")
+    one("recall:frank", "duty_seat:end", "erin", [], "A stranger tries to sign the recall of a moderator: refused, its voices are the room's members")
+    one("recall:frank", "duty_seat:end", "carol", ["member"], "Carol signs the row that ends a moderator's seat, one of the voices of the members' recall")
+    one("decline:carol", "ballot:moderator_decline", "erin", [], "A stranger tries to decline the seat: refused, a decline is a member's")
+    one("decline:carol", "ballot:moderator_decline", "carol", ["member"], "Carol declines the seat for this election: she is no candidate of it, and her ballot still counts")
     one("seat:moderator", "ballot:moderator_acceptance", "dave", ["member"], "Dave tries to accept the seat: refused, the count did not yield him")
     one("seat:moderator", "ballot:moderator_acceptance", "frank", ["member", "winner"], "Frank, whom the count yields, accepts and binds the ballots he was seated on")
     one("listing:1", "community:listing", "dave", ["member"], "Dave tries to list the room: refused, a listing is signed by a holder of the room's moderate duty")
@@ -256,6 +296,21 @@ def more(s):
     one("widen:judy", "membership:{stage}", "judy", ["self"], "Judy tries to sign the widening that seats her: refused, a widening is the members' counted row", stage="widening")
     one("widen:judy", "membership:{stage}", "ken", ["member"], "Ken signs the widening that seats Judy, citing her acceptance", stage="widening")
     one("deliver:judy", "delivery:{class}", "edge:ken", ["infra:attest"], "The edge on Ken's device serves a row of the family to Judy's node and reports the delivery")
+    # 24. the room loses its only moderator and locks, and the members elect (CC 4.5.13, what the lock reaches)
+    s.holders = {"frank"}
+    one("resign:frank", "membership:{stage}", "frank", ["self", "member"], "Frank, the room's only moderator, resigns from the room: his own answer about himself, and the room locks", stage="resignation")
+    one("post:3", "chat:*", "dave", ["member", "registered"], "Dave tries to post in the locked room: refused at the door, community_locked")
+    one("report:post2", "content_class:{class}", "dave", ["member", "registered"], "Dave reports an item in the locked room: a signal of harm is never stopped", act="reported")
+    one("act:dave", "ballot:moderation_action", "dave", ["member"], "Dave votes on the report: the members' vote takes effect while the room is locked")
+    one("invite:erin", "membership:{stage}", "bob", ["member", "founder"], "Bob tries to propose Erin to the locked room: refused, nobody is admitted until a moderator is seated", stage="proposal")
+    one("watchrow:2", "watchlist:{id}", "frank", ["moderate", "member"], "Frank tries to act under the duty he held: refused, nobody holds a duty in a locked room")
+    s.step("dave", ["author", "member"], "post:2", "withdraw", "Dave withdraws his own second post: a lock stops no withdrawal of a person's own row")
+    one("vote2:dave", "ballot:moderator", "dave", ["member"], "Dave casts a ballot in the election of the locked room")
+    one("vote2:bob", "ballot:moderator", "bob", ["member"], "Bob casts his")
+    one("seat:moderator2", "ballot:moderator_acceptance", "dave", ["member", "winner"], "Dave, whom the count yields, accepts: a moderator is seated and the lock lifts")
+    one("post:3", "chat:*", "dave", ["member", "registered"], "Dave posts: the room takes posts again")
+    # 25. a chat of two whose only moderator has left is found again as a new room of two (CC 3.3)
+    one("room:pair2", "group:roster", "carol", ["founder", "member"], "Carol opens her chat with Bob to write, its only moderator gone: she founds a new room of two, and the old one stays readable")
 
 def check(s):
     errs = []
@@ -266,6 +321,15 @@ def check(s):
             errs.append(f"step {st['n']}: refused but the story expected admission: {st['note']}")
         if not st["standing"] and st["queue"]:
             errs.append(f"step {st['n']}: a stranger was served a queue")
+        lk = st.get("lock")
+        if lk and lk["answer"] in ("door", "stopped") and not st["refused"]:
+            errs.append(f"step {st['n']}: the lock stops this act and the story admitted it")
+        if lk and lk["answer"] in ("free", "exempt") and st["refused"]:
+            errs.append(f"step {st['n']}: the lock does not reach this act and the story refused it")
+    if s.locked:
+        errs.append("the story ends with the room locked")
+    if not {"door", "stopped", "exempt"} <= {st["lock"]["answer"] for st in s.steps if st.get("lock")}:
+        errs.append("the lock walk does not show a refused post, a stopped act and an act that goes on")
     # every family whose signer or cell the text states is admitted at least once in the story
     told = set()
     for name in ("signer_rule_text.tsv", "transition_text.tsv"):

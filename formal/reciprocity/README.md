@@ -104,6 +104,18 @@ only negatively).
 | 7 | A promise testable after its makers are gone | **one unenforced link** (`custody_is_the_weakest_link`) | P7: custody of the record is kept after retirement | CC 7.5.5: five years as a best practice, never a legal duty |
 | 8 | M-1 (coherence) ⇒ dignity, justice, autonomy | **independent** (`coherence_does_not_entail_justice`) | P8: that the goods are co-equal constraints, none traded for another, is its own axiom | CC 1.1 (constraints, not weights); CC 1.3 step 4 |
 
+## The gate, the walk-away and the agent's nature (§10′, §11, §13)
+
+`Decision` is an act with its actor, seat, doubt and deferral, and `admitted` is the gate every act passes: an unsure
+act is admitted only deferred to the addressee its seat names (`addresseeOf`). `deferral_every_being`: for every being
+at every seat, an unsure act not so deferred is refused; `deferred_to_whom`: position fixes only the addressee;
+`verdict_blind_to_nature`: the gate does not read the actor. `mustDefer` and `mustDeferD` are read off the gate.
+`verdicts_independent_of_consciousness`: for every decision and every value of the actor's consciousness, the verdict
+is the same. R2 is stated as `resolveR` over `Claim` (a standing and a weight): across standings the existing being's
+claim decides, within a standing the heavier claim decides; `walkaway_from_ladder` holds at every weight and in either
+order, `walkaway_where_agent_weighs_more` names the case the made claim weighs more, and `made_claims_still_weigh` keeps
+weight in force among made beings.
+
 ## What the main Lean already carries, and does not
 
 Read at the pins (coherence-ratchet `0c4edfb`, RATCHET `c34064e`, CIRISHolon, CIRISOntology): none of the four formalises the Recursive Golden Rule, M-1, the order of principles, vulnerability, dignity, the halt as the condition of symmetry, or moral patienthood as a Lean object. What they carry that bears on the eight premises:

@@ -101,8 +101,8 @@ Worlds: one row with two blinded members (`m2`), two rows with one (`i2`), two r
 
 ## Checked elsewhere
 
-23. CC 2.6.1.7 step 8: a held occurrence that does not cover the statement refutes nothing and the statement waits; Invalid, `kid_not_of_iss`, after a concluded eviction of an occurrence of iss with no later one held; an occurrence of another identity refutes nothing.
-    Checked by: `formal/causal_kernel/check_key_end.py`, section "of iss" (four plants: `occ_uncovered_refutes`, `occ_evicted_waits`, `occ_later_ignored`, `occ_other_identity_refutes`), with the two readings of "after" in the `of_iss_reading` lines.
+23. CC 2.6.1.7 step 8: a held occurrence that does not cover the statement refutes nothing and the statement waits; an eviction is no fault there, and ends the statement's authority where it does not reach it and no later place on the roster is in its past; an occurrence of another identity refutes nothing.
+    Checked by: `formal/causal_kernel/check_key_end.py`, section "of iss" (plants `occ_uncovered_refutes`, `occ_eviction_refutes`, `iss_occ_ignores_eviction`, `reach_by_instant`, `reach_ignored`, `occ_later_ignored`, `occ_other_identity_evicts`).
 
 24. CC 2.7.5: a member is not the body's voice, so the bound voice that ends the relation alone is the body, never one of its members.
     Checked by: `formal/causal_kernel/check_body_voice.py` (the kernel's seat model; plant `member_as_body` removes seat.py's clause in a copy loaded in memory).
