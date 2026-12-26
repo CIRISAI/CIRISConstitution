@@ -940,7 +940,7 @@ All error responses MUST conform to:
 | 500 | `INTERNAL_ERROR` | Server-side fault; request_id usable for support |
 | 503 | `SUBSTRATE_LAGGING` | Substrate replication lag exceeds liveness bound |
 
-Admission refusal tokens are refusal reasons carried in the row's refusal, not HTTP statuses, and this table does not map them. That covers every refusal token, for example `attestation_type_unregistered`, `federation_malformed_row` with its closed reason set, `federation_set_semantics_unsorted` ([CC 2.6.1.2](part_2_the_grammar.md#2.6.1.2)), `asserted_at_stale` ([CC 2.6.7](part_2_the_grammar.md#2.6.7)), `trust_root_head_unreceipted` and `trust_root_head_stale` ([CC 5.3.4](#5.3.4)), and the census tokens of [CC 2.1](part_2_the_grammar.md#2.1).
+Admission refusal tokens are refusal reasons carried in the row's refusal, not HTTP statuses, and this table does not map them. That covers every refusal token, for example `attestation_type_unregistered`, `federation_malformed_row` with its closed reason set, `federation_set_semantics_unsorted` ([CC 2.6.1.2](part_2_the_grammar.md#2.6.1.2)), `asserted_at_stale` ([CC 2.6.7](part_2_the_grammar.md#2.6.7)), `trust_root_head_unreceipted` and `trust_root_head_stale` ([CC 5.3.4](#5.3.4)), and the census tokens of [CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9).
 
 A response MUST NOT carry a limit's remaining count or its reset time, since either tells a sender the rate it can keep up.
 
