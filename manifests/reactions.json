@@ -1430,7 +1430,7 @@
    ],
    "kind": "clock",
    "name": "objection",
-   "dur": "default_standing.window_secs",
+   "dur": "retirement_objection_window_secs",
    "from": "first_held",
    "by": "receipt",
    "cc_ref": [

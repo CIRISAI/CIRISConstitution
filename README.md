@@ -6,7 +6,7 @@ The rulebook for a network that people, organizations and AI systems share, runn
 
 **What it is for.** Messages, groups, posts, photos and files, events, reviews of the businesses around you, and AI agents that work for you: a social network and a personal store in one, with no operator. It carries research too: a study's records are signed statements that anyone may publish, that only their signer takes back, and that each reader weighs by whom they trust. It lets you make and coordinate decisions with others, by votes that no single voice can carry and polls nobody outside can see. It streams live video and chat to groups of thousands peer to peer, through an application-layer multicast mesh the members themselves form, without giving up privacy or the community's ability to moderate. Your things live on your own devices and copy between them, in five circles from just you outward: you, your family, your neighbours, the communities and businesses you join, everyone. Nothing leaves a circle unless you move it, and a stranger reaches you only if you chose to be found. Ignore, block and mute are yours and private. Each thing people do on a social network, and the rule that carries it, is listed in [`formal/STORIES.md`](formal/STORIES.md).
 
-**This tree:** 1.0-rc24, open: the join of secrecy to meaning and record · **Latest release:** 1.0-rc23, 2026-12-07, tag `v1.0-rc23`, released as guidance: the payload of every row a store must decode, the MLS rows of a private room, the suites in force, the bytes plane of a file, an owner's withdrawal of its agent's rows, and a public room that is invitation-only and readable by anyone ([`ietf/`](ietf/)). The register ties every rule to the code, test or proof behind it or says plainly that nothing does yet: 366 established rows, 64 normative, 180 staged. Twenty-one machine-checked models carrying 341 properties, the life of a mesh told as one story whose model closes, and one state processor whose preview is proved equal to its door ([`formal/`](formal/)). **Steward:** Eric Moore ([`constitution/STEWARDSHIP.md`](constitution/STEWARDSHIP.md)). Releases: [`CHANGELOG.md`](CHANGELOG.md).
+**This tree:** 1.0-rc24 · **Latest release:** 1.0-rc24, 2026-12-26, tag `v1.0-rc24`, released as guidance: a room that keeps order with no server, locking and electing its moderator; a household's two voices; a public room read by anyone and joined by invitation; an agent in a shared room under its owner's consent; the placement of every row; the records of a study; the `ciris://` URI; and a contact secret two devices trade ([`ietf/`](ietf/)). The register ties every rule to the code, test or proof behind it or says plainly that nothing does yet: 366 established rows, 64 normative, 180 staged. Twenty-one machine-checked models carrying 341 properties, the life of a mesh told as one story whose model closes, and one state processor whose preview is proved equal to its door ([`formal/`](formal/)). **Steward:** Eric Moore ([`constitution/STEWARDSHIP.md`](constitution/STEWARDSHIP.md)). Releases: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What it protects
 
@@ -83,6 +83,30 @@ The kernel derives, for each act, which voices could change the answer, and the 
 **Where shipped code differs from the text.** [`manifests/divergences.json`](manifests/divergences.json) lists every known place where an implementation's shipped behaviour differs from this text: 99 entries, of which 77 runnable, 18 stated and 4 wording only. Each entry is one test the implementer edits: a case of rows, one named question, and the verdict the kernel gives under the text, which the test asserts once the code moves. [`manifests/divergences.tsv`](manifests/divergences.tsv) gives one line per entry, and `manifests/divergences/<implementer>.md` the entries of one implementer: [persist](manifests/divergences/persist.md) 93, [tooling](manifests/divergences/tooling.md) 3, [agent](manifests/divergences/agent.md) 1, [edge](manifests/divergences/edge.md) 2. An implementer that holds an entry wrong returns it through [`formal/derivation/divergence_returns.tsv`](formal/derivation/divergence_returns.tsv).
 
 **Where it is consumed.** [CIRISServer](https://github.com/CIRISAI/CIRISServer), [CIRISPersist](https://github.com/CIRISAI/CIRISPersist), [CIRISEdge](https://github.com/CIRISAI/CIRISEdge), [CIRISVerify](https://github.com/CIRISAI/CIRISVerify) and [CIRISAgent](https://github.com/CIRISAI/CIRISAgent) implement it; [CIRISConformance](https://github.com/CIRISAI/CIRISConformance) checks them against it; [CEWP](https://github.com/CIRISAI/CEWP) is the platform it governs. Part of [CIRIS](https://ciris.ai).
+
+## License and ethical use
+
+CIRISConstitution is licensed under the **GNU AGPL-3.0** (see `LICENSE`). This project is intended
+for **ethical use cases only**, as understood by the
+[CIRIS Constitution](https://github.com/CIRISAI/CIRISConstitution). We state precisely how
+that intention binds, because pretending a copyright license can carry it would be false:
+
+- **The code license is pure AGPL-3.0, with no added restrictions.** The AGPL grants its
+  freedoms without discrimination by field of use, and its terms (§7, §10) do not permit
+  bolting an ethics clause onto it; a license modified to do so would no longer be the AGPL
+  and would be incompatible with the ecosystem this project belongs to. The AGPL's network
+  copyleft is itself the structural safeguard we rely on most: anyone operating a modified
+  CIRISConstitution as a service must offer its source to that service's users.
+- **The name is where the ethics gate is enforceable.** "CIRISConstitution" and the CIRIS marks
+  (CIRIS is a trademark of CIRIS L3C) may be used only by deployments consistent with the
+  CIRIS Constitution. Forks are welcome under the AGPL; calling an unethical deployment by
+  this project's name is not.
+- **The community is governed by the Constitution.** Contribution, maintainer support,
+  partnership, and any commercial licensing beyond the AGPL are extended only to
+  Constitution-aligned uses, at the maintainers' discretion.
+
+If your use case needs a grant the AGPL does not give, the ethical-use review IS the
+licensing conversation: contact the maintainers.
 
 ---
 

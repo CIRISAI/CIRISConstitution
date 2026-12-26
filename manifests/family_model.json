@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "fdbe8c46360afc27caae56f813d9eee76aa2bc8bbcb310c80a28987940260871",
+  "registry_sha256": "ddf9d65824ace7d90efbea73112d6baf8649def2f2caa16da56a32b9238f7d51",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -5376,6 +5376,30 @@
        "when": "always",
        "in_cddl": true,
        "cc_ref": "CC 3.1.3"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "refs",
@@ -33810,6 +33834,30 @@
        "cc_ref": "CC 3.1.3.3"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "asserted_at",
        "type": "ms-time",
        "presence": "required",
@@ -34773,6 +34821,30 @@
        "cc_ref": "CC 3.1.9.3"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "optional",
@@ -35282,6 +35354,30 @@
        "when": "on an approval of a call",
        "in_cddl": true,
        "cc_ref": "CC 2.7.11"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "refs",
@@ -36186,6 +36282,30 @@
        "when": "always",
        "in_cddl": true,
        "cc_ref": "CC 5.3.3.11"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "asserted_at",
@@ -46758,6 +46878,30 @@
        "cc_ref": "CC 5.1"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "optional",
@@ -51467,6 +51611,30 @@
        "cc_ref": "CC 3.1.5"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "required",
@@ -55557,6 +55725,30 @@
        "when": "on the stream axis",
        "in_cddl": true,
        "cc_ref": "CC 3.3.2"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "refs",
@@ -59828,6 +60020,33 @@
        "when": "where the change carries a reason",
        "in_cddl": true,
        "cc_ref": "CC 2.6.1.10",
+       "rule": "membership-change"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "rule": "membership-change"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "rule": "membership-change"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
        "rule": "membership-change"
       },
       {
@@ -77969,6 +78188,30 @@
        "cc_ref": "CC 2.4.1.1"
       },
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "optional",
@@ -86345,6 +86588,30 @@
      "rule": "canonical-rebind",
      "members": [
       {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
        "member": "refs",
        "type": "refs",
        "presence": "required",
@@ -87273,6 +87540,33 @@
        "when": "on an edge of the class transparency",
        "in_cddl": true,
        "cc_ref": "CC 2.7.11",
+       "leaf": "trust:accepts"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "leaf": "trust:accepts"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
+       "leaf": "trust:accepts"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1",
        "leaf": "trust:accepts"
       },
       {
@@ -90849,6 +91143,30 @@
        "when": "always",
        "in_cddl": true,
        "cc_ref": "CC 3.1.3"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
       },
       {
        "member": "refs",

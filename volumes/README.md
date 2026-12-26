@@ -7,7 +7,7 @@ Each volume opens with its plain-language cover from `constitution/covers/`.
 |---|---|---|
 | The Charter (`charter`) | 89 | 42 |
 | The Constitution (`constitution`) | 53 | 106 |
-| The Wire (`wire`) | 141 | 322 |
+| The Wire (`wire`) | 141 | 330 |
 | The Dictionary (`dictionary`) | 78 | 211 |
 | The Reader's Policies (`policies`) | 50 | 46 |
 | The Mathematics (`maths`) | 18 | 26 |

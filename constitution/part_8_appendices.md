@@ -289,9 +289,10 @@ The first table is settled. Each of its rows names the gap, its terminal status,
 | A later bundle that is counted and not receipted ([CC 3.2](part_3_the_namespace.md#3.2) T6, T8) | **OPEN.** A later bundle is in force at an attached node with no Receipt, since Receipts gate attaching alone. T8 (viii) reads a lineage's current head as the latest receipted head that still verifies, and the standing-verdict model adopts a later bundle only where it is receipted. The two readings agree while a lineage names no services. No sentence says which holds once it names them. |
 | A second halt held while a node is latched ([CC 4.2.1.1](part_4_composition_governance.md#4.2.1.1), [CC 4.2.1.3](part_4_composition_governance.md#4.2.1.3)) | **OPEN.** The latch is idempotent, and a resumption ends the one halt it names. No sentence says whether a second halt, held while the node is latched on the first, latches when the first ends, nor from which instant its fuse counts. The halt model latches it then and counts its fuse from that latch. |
 | A stream key binding under the hash-floor suite ([CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7), [CC 5.3.3.5](part_5_transport_substrate.md#5.3.3.5)) | **OPEN.** Under that suite a signature this document fixes at 3373 bytes is 11229 bytes. A stream key binding is at most 8192 bytes whole, and no sentence gives its limit under that suite. |
-| A duty seat held by a minor ([CC 3.2](part_3_the_namespace.md#3.2), [CC 4.5.4](part_4_composition_governance.md#4.5.4), [CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** CC 3.2 voids a duty appointment onto a person whom a held row places in a minor band, and CC 4.5.4 names no minor a moderator. The count of an election and the lock read no age row, since an age row is placed at `self` or counts under a root the reader trusts. No sentence says what a node that holds such a row concludes about a seated holder's acts, and no reference implementation computes the void. |
+| Modified clients: a duty seat taken by a minor ([CC 3.2](part_3_the_namespace.md#3.2), [CC 4.5.4](part_4_composition_governance.md#4.5.4), [CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** A minor's own node bars a duty seat, and a seat taken through a client that ignores the bar counts until the members recall it. Seating does not require the holder's age declaration. The remedy under design is a member of the acceptance that the one seated states. An acceptance without it would conclude nothing, and a false one would be a signed false statement the members can act on. CC 3.2 also asks that a duty holder's key is a `user`-role key not itself steward-bound, and that a node's or an agent's owner is an adult. No reference implementation reads either. |
 | The party a targeted row names ([CC 2.1](part_2_the_grammar.md#2.1), [CC 2.6.1.4](part_2_the_grammar.md#2.6.1.4)) | **OPEN.** A targeted row names its own producer in `attested_key_id` save where its family's table names another party there. The tables name another party for a counted membership change, a vote, a quarantine marker, a slashing verdict and a capacity finding, among others. The exceptions are not stated family by family, and no door refuses a third party named there. |
 | A moderator's warning and a block for the room ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The text names a warning and a block for the room among what one signature of a `moderate` holder resolves, and among what a lift undoes. No family carries a warning, a block for the room or the lift of either. The nearest act a row carries is a quarantine withhold naming a member ([CC 3.1.9.2](part_3_the_namespace.md#3.1.9.2)), and it takes `slash`. Whether a block for the room is that act or a second one is undecided. |
+| A report a moderator answered ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** A moderator's withhold inside a report's window resolves the report, and the fallback fires only on a moderator's absence. Read alone, the outcome ladder's hard-removal row removes an item whose withhold its signer later takes back, since no keep-decision and no vote were counted in the window. The reading under design has four parts. A withhold that counts answers every report of its item, and an answered report is never removed for want of votes. The item is shown again when the withhold's signer takes it back. It stays behind the consent gate when the members lift the withhold, or when the withhold falls with its signer's seat. A report that has the release in its past is a new matter. No reference implementation computes whether a report was answered. |
 | A deputy under a community duty ([CC 4.4.3.19](part_4_composition_governance.md#4.4.3.19), [CC 4.5.4](part_4_composition_governance.md#4.5.4), [CC 4.5.5](part_4_composition_governance.md#4.5.5)) | **OPEN.** A deputy's act counts under the seat its edge hangs from, and the edge ends with that seat or by its own withdrawal. CC 4.4.3.19 says the edge also lapses at the end it states, and no sentence says which instant that end is read against. No reference implementation counts a deputy's act. |
 | A chunk's position in a stream's log ([CC 5.3.3.1](part_5_transport_substrate.md#5.3.3.1), [CC 5.3.3.8](part_5_transport_substrate.md#5.3.3.8), [CC 5.3.3.11](part_5_transport_substrate.md#5.3.3.11)) | **OPEN.** The seal's counter restarts with each epoch, and a log's leaves run over every epoch of the stream. No sentence gives a chunk's position K from its epoch and its counter. A chunk sealed and never sent leaves a gap in what a subscriber receives, and no sentence says whether it is a leaf. No reference implementation builds the log of an A/V stream. |
 
@@ -1819,7 +1820,7 @@ Count: `act=group => cosigned_act@signer_group ; none` (CC 3.1.3)
 
 Authorship: `act=group => counted ; authored` (CC 3.1.3)
 
-Body: `author`, `dimension`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`admission:unit`** — Rules, thing
 
@@ -2495,7 +2496,7 @@ In time:
 - [ack] expiry required `expires_at` eq `custody_report_ttl_secs` (CC 3.1.3.3, CC 5.3.2.1)
 - [ack] on close(expiry): read unknown (CC 3.1.3.3, CC 5.3.2.1)
 
-Body: `author`, `dimension`, `custody_state`, `evidence_refs`, `size`, `asserted_at`
+Body: `author`, `dimension`, `custody_state`, `evidence_refs`, `size`, `cohort_scope`, `community_id`, `family_id`, `asserted_at`
 
 **`deferral:request`** — Process, thing
 
@@ -2510,7 +2511,7 @@ In time:
 - landing of `expiry`: each node for itself, nothing signed (CC 4.3)
 - expiry required `valid_until` (CC 4.3)
 
-Body: `author`, `deferral_id`, `reason_digest`, `refs`, `asserted_at`, `valid_until`, `domain`
+Body: `author`, `deferral_id`, `reason_digest`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`, `valid_until`, `domain`
 
 **`deferral:response:{outcome}`** — Rules, thing
 
@@ -2523,7 +2524,7 @@ Count: `none`
 Fold:
 - `over=present@named/person` (CC 4.3)
 
-Body: `author`, `dimension`, `amendment_digest`, `deferral_id`, `call_fingerprint`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `amendment_digest`, `deferral_id`, `call_fingerprint`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`delivery_ack:{stream_id}`** — Facts, account
 
@@ -2536,7 +2537,7 @@ Count: `none`
 Guard:
 - attest: `one stream:head@admitted[attested=leaf:stream_id,val:root=val:chunk_root,val:tree_size>=val:k] else exclude` (CC 5.3.3.11)
 
-Body: `author`, `dimension`, `stream_id`, `epoch`, `k`, `chunk_root`, `asserted_at`
+Body: `author`, `dimension`, `stream_id`, `epoch`, `k`, `chunk_root`, `cohort_scope`, `community_id`, `family_id`, `asserted_at`
 
 **`detection:correlated_action:{axis}`** — Facts, account
 
@@ -2752,7 +2753,7 @@ In time:
 - landing of `hold`: each node for itself, nothing signed (CC 3.3.4)
 - @community while `W` is open: binds nobody until it lands (CC 3.3.4)
 
-Body: `group_kind`, `group`, `name`, `version`, `members`, `founded_at`, `nonce`, `consensus_protocol`, `consensus_protocol_entrenched`, `cohort_subkind`, `cohort_subkind_payload`, `membership`, `dissolved_at`, `policy`, `duty_holders`, `transparency_services`, `receipt_quorum`, `mls`, `refs`, `asserted_at`
+Body: `group_kind`, `group`, `name`, `version`, `members`, `founded_at`, `nonce`, `consensus_protocol`, `consensus_protocol_entrenched`, `cohort_subkind`, `cohort_subkind_payload`, `membership`, `dissolved_at`, `policy`, `duty_holders`, `transparency_services`, `receipt_quorum`, `mls`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`hardware_custody:{platform}`** — Circumstances, thing
 
@@ -2873,7 +2874,7 @@ Count: `none`
 Guard:
 - attest: `one deferral:response:approved@named[id=ref:authorized_by,subject=subject] as R else void(identity_amendment_unauthorized) & wa(R.signer,subject,via=none) at head else void(identity_amendment_unauthorized)` (CC 3.1.5)
 
-Body: `author`, `amendment_digest`, `refs`, `asserted_at`
+Body: `author`, `amendment_digest`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`image:*`** — Facts, account
 
@@ -2957,7 +2958,7 @@ In time:
 - on fold(no_wrap_target): emit `hard_case:recipient_excluded` by infra:attest (CC 4.4.3.16)
 - @community on admitted(membership:{stage}): emit `key_grant:epoch` by author (CC 4.4.3.16)
 
-Body: `author`, `dimension`, `axis`, `recipient_key`, `wrap_algorithm`, `wrapped_dek`, `at_rest_sha256`, `owner`, `community`, `minter`, `epoch`, `stream_id`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `axis`, `recipient_key`, `wrap_algorithm`, `wrapped_dek`, `at_rest_sha256`, `owner`, `community`, `minter`, `epoch`, `stream_id`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`lawful_order:release`** — Rules, thing
 
@@ -3111,7 +3112,7 @@ In time:
 - [proposal] landing of `expiry`: by member as `membership:widening`; a late answer does not count (CC 3.1.3.2)
 - [proposal] while `expiry` is open: binds nobody until it lands (CC 3.1.3.2)
 
-Body: `dimension`, `group_kind`, `group`, `member`, `joined_at`, `removed_at`, `effective_at`, `role`, `witness_set`, `valid_until`, `reason`, `refs`, `asserted_at`, `author`, `cohort_scope`, `community_id`, `family_id`
+Body: `dimension`, `group_kind`, `group`, `member`, `joined_at`, `removed_at`, `effective_at`, `role`, `witness_set`, `valid_until`, `reason`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`, `author`
 
 **`mesh_config:{key}`** — Rules, thing
 
@@ -3541,7 +3542,7 @@ Change:
 - attest: `custodian_minted: by=cosigned, reach=other_attester, cascade=custody:{kind}/by:stop` (CC 7.5.5)
 
 In time:
-- [decided] clock `objection` = `default_standing.window_secs` (CC 7.5.5)
+- [decided] clock `objection` = `retirement_objection_window_secs` (CC 7.5.5)
 - [decided] landing of `objection`: by author as `retirement:{state}` (CC 7.5.5)
 
 Body: `decided_by` (text only), `kind`, `preserve_until` (text only), `reason`, `retirement_id` (text only)
@@ -3561,7 +3562,7 @@ Change:
 Fold:
 - `bound=raise_only(revision); pick=union` (CC 5.3.2.3)
 
-Body: `author`, `dimension`, `revoked_at`, `effective_at`, `revoked_after`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `revoked_at`, `effective_at`, `revoked_after`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 **`self:delegates_to`** — Identity, thing
 
@@ -3792,7 +3793,7 @@ Change:
 - attest: `attest: by=cosigned, reach=other_attester, void=transport_rebind_without_holder_quorum` (CC 3.1.3)
 - attest: `attest: by=cosigned, reach=other_attester` (CC 3.1.3)
 
-Body: `refs`, `transport_destination`, `transit_xwing_pubkey`, `onion_hop_xwing_pubkey`, `asserted_at`
+Body: `cohort_scope`, `community_id`, `family_id`, `refs`, `transport_destination`, `transit_xwing_pubkey`, `onion_hop_xwing_pubkey`, `asserted_at`
 
 **`transport:{kind}`** — Circumstances, thing
 
@@ -3837,7 +3838,7 @@ In time:
 - @affiliations expiry required `delegation_valid_until` default `delegation_term_max_secs` max `charter.role_term` (CC 4.4.3.12)
 - expiry required `delegation_valid_until` max `delegation_term_max_secs` (CC 2.4.1)
 
-Body: `author`, `dimension`, `attached_head_digest`, `trust_classes`, `trust_depth`, `service_key`, `asserted_at`, `attach_window_secs`, `pre_rotation_commitment`, `recovery_commitments`
+Body: `author`, `dimension`, `attached_head_digest`, `trust_classes`, `trust_depth`, `service_key`, `cohort_scope`, `community_id`, `family_id`, `asserted_at`, `attach_window_secs`, `pre_rotation_commitment`, `recovery_commitments`
 
 **`video:*`** — Facts, account
 
@@ -3929,7 +3930,7 @@ Fold:
 
 Count: `none` (CC 3.3.6.4)
 
-Body: `author`, `dimension`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
 ## 8.11 `earlier-signed-object` — The earlier signed object (JSON and JCS)
 

@@ -20,7 +20,7 @@ trap 'rm -rf "$out"' EXIT
 
 defaults=(
   vendor/kernel/Admission.lean vendor/kernel/DerivedCircle.lean vendor/kernel/KeyOfIssuer.lean
-  vendor/kernel/MinorVoid.lean vendor/kernel/TipsFold.lean
+  vendor/kernel/TipsFold.lean
   age_assurance/AgeBand.lean alm/Alm.lean affiliation/Affiliation.lean transport_tiers/Tiers.lean
   two_path/PolicyCorridor.lean guarantees/Guarantees.lean onion_layers/OnionLayersCount.lean contact/Contact.lean
   reciprocity/Cascade.lean family_model/FamilyModel.lean trust_set/TrustSet.lean standing/Standing.lean

@@ -19,6 +19,9 @@ cwt	cwt-claims	5	-	header:cwt	uint	iff the payload carries valid_from	2.6.2	nbf:
 cwt	cwt-claims	4	-	header:cwt	uint	iff the payload carries valid_until	2.6.2	exp: floor(valid_until / 1000); a disagreement is refused.
 cwt	cwt-claims	-70003	-	header:cwt	2	always	2.6.1.1	edition: the constant 2.
 payload	attestation-envelope	"author"	attesting_key_id	payload	identity-ref	iff the family is authored	2.6.1.3 2.6.1.9	The iss of the author, read by the row id from the payload; in a private room, the voice. A counted family carries none, and its row id takes null.
+payload	attestation-envelope	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always, save an accord row, and a key record or an occurrence that waits for a first bundle	2.1 2.6.1.11	Where the row is placed.
+payload	attestation-envelope	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+payload	attestation-envelope	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 payload	attestation-envelope	"refs"	references_attestation_id	payload	refs	iff the row names a row	2.6.1.3	Every row this row names, and the only member that names a row; never empty.
 payload	attestation-envelope	"dimension"	dimension	payload	tstr	where the family scores a dimension	2.6.1.1	The full scored dimension, leaf and version; it resolves to the family id of label -70002, and is refused otherwise.
 payload	attestation-envelope	"evidence_refs"	evidence_refs	payload	[+ hash-digest]	where the row cites a blob	2.6.1.6 2.6.1.2	The blobs the row cites, by content hash: a sequence, bytes never hex.
@@ -66,6 +69,9 @@ key	ceg-key	3	-	object	composite-alg	always	2.6.1.7	alg: -70100, the composite.
 key	ceg-key	-1	pubkey_ed25519_base64, pubkey_ml_dsa_65_base64	object	bstr .size 1984	always	2.6.1.7	pub: the ML-DSA-65 public key then the Ed25519 public key, one byte string.
 key_record	key-record-members	"key"	-	payload	ceg-key	always	2.6.1.7	The composite key.
 key_record	key-record-members	"identity_type"	identity_type	payload	[+ tstr]	always	2.6.1.7 2.4.1.1	A set of roles; user or accord_holder never with node or agent.
+key_record	key-record-members	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	unless the first bundle of a lineage names the record	2.1 2.6.1.11 2.4.1.1	Where the record is placed. A record that states none waits for a first bundle that names it.
+key_record	key-record-members	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+key_record	key-record-members	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 key_record	key-record-members	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 key_record	key-record-members	"valid_until"	valid_until	payload	ms-time	as the key's end rule states	2.6.1.7	Absent where the set contains user or accord_holder; required where it contains node or agent, unless a room key of a private room; a set mixing the two groups is refused. At most key_record_max_secs after asserted_at.
 key_record	key-record-members	"room"	-	payload	group-ref	iff the key is a room key	3.1.3.2 2.4.1.1	The one room the key is made for, by the room's derived id. Its presence makes the record a room key's, and the end rule reads it.
@@ -154,6 +160,9 @@ roster	group-roster	"duty_holders"	-	payload	{ + tstr => [+ identity-ref] }	on a
 roster	group-roster	"transparency_services"	-	payload	[2* identity-ref]	where a community names the services its accountable streams register with	5.3.3.8 2.6.1.2	The transparency services the room names: a set of at least two identity references, each resolved through its own key record. One of the two members without the other is refused, transparency_members_partial.
 roster	group-roster	"receipt_quorum"	-	payload	uint .ge 2	where transparency_services is present, and never without it	5.3.3.8	How many of the named services must register a head: exactly ⌊n/2⌋+1 of the n named. Any other value is refused, receipt_quorum_mismatch.
 roster	group-roster	"mls"	-	payload	mls-state	always	5.1 2.6.1.11	The room's MLS group: its generation and suite, on the first version and every later one. A membership row counted over a head carries none.
+roster	group-roster	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.3.4	Where the row is placed: its own group, at family for a family and at community or affiliations for a community.
+roster	group-roster	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group itself: equal to group.
+roster	group-roster	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family itself: equal to group.
 roster	group-roster	"refs"	prev_head_digest, charter_digest	payload	refs	on every version after the first	3.2 2.6.1.3	The predecessor version in refs.head. charter_digest names nothing in this form: no row carries a charter, and a root's charter is its bundle's charter member.
 roster	group-roster	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 roster	roster-member	"key"	key_id	payload	identity-ref	always	3.2 3.3.4	The member's identity, never an occurrence.
@@ -174,12 +183,18 @@ membership	membership-change	"role"	role	payload	tstr	on a widening that assigns
 membership	membership-change	"witness_set"	-	payload	[* identity-ref]	on a removal that names its witnesses	3.1.3.2 2.6.1.2	The keys that vouch for the removal, never signatures: a set.
 membership	membership-change	"valid_until"	valid_until	payload	ms-time	on a time-boxed guest's widening	3.3.4 2.6.2	The seat lapses at this instant.
 membership	membership-change	"reason"	reason	payload	uint	where the change carries a reason	2.6.1.10	A code from the closed registry; free text stands in body.note.
+membership	membership-change	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.3.2	Where the row is placed: the group it changes.
+membership	membership-change	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row changes: equal to group.
+membership	membership-change	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row changes: equal to group.
 membership	membership-change	"refs"	-	payload	refs	always	3.1.3.2 2.6.1.9	The roster head the change is counted over in refs.head; on a widening, the joiner's acceptance under the also role cites; a removal MAY carry trusted_through, the member's content rows held good.
 membership	membership-change	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 membership	membership-keeps	"dimension"	dimension	payload	tstr	always	3.1.3.2	membership:keeps:v1.
 membership	membership-keeps	"group_kind"	group_kind	payload	"family" / "community"	always	3.1.3.2	Which group the room is.
 membership	membership-keeps	"group"	family_key_id, community_key_id	payload	group-ref	always	3.1.3.2	The group's id.
 membership	membership-keeps	"member"	-	payload	identity-ref	always	3.1.3.2	The member whose content the row keeps.
+membership	membership-keeps	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.3.2	Where the row is placed: the group whose content it keeps.
+membership	membership-keeps	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group: equal to group.
+membership	membership-keeps	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family: equal to group.
 membership	membership-keeps	"refs"	-	payload	refs	always	3.1.3.2 2.6.1.9	The roster head the row is counted over in refs.head; under the also role cites, exactly one removal or resignation row of that member, and any other row the count reads; 1 to 64 tips in trusted_through.
 membership	membership-keeps	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 membership	membership-resignation	"author"	attesting_key_id	payload	identity-ref	always	3.1.3.2 3.3.4	The leaving member, who alone signs; equal to member.
@@ -226,6 +241,9 @@ revocation	entity-revocation	"dimension"	dimension	payload	tstr	always	3.1.1	rev
 revocation	entity-revocation	"revoked_at"	-	payload	ms-time	always	3.1.1 2.6.2	POSIX milliseconds.
 revocation	entity-revocation	"effective_at"	effective_at	payload	ms-time	always	3.1.1 2.6.2	POSIX milliseconds.
 revocation	entity-revocation	"revoked_after"	revoked_after	payload	ms-time	where the revocation bounds what it ends	2.4.1.1 2.6.2	POSIX milliseconds.
+revocation	entity-revocation	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed.
+revocation	entity-revocation	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+revocation	entity-revocation	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 revocation	entity-revocation	"refs"	-	payload	refs	where the revoked entity is a row	2.6.1.3	The revoked row under target.
 revocation	entity-revocation	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 takedown	takedown-notice	"author"	attesting_key_id	payload	identity-ref	iff the notice is authored	3.1.1 3.3.2 4.4.3.12	A steward purge is counted and carries none, and so is the notice of an affiliation with one deciding seat.
@@ -281,6 +299,9 @@ custody	custody-ack	"dimension"	dimension	payload	tstr	always	3.1.3.3	custody:ac
 custody	custody-ack	"custody_state"	custody_state	payload	"here" / "none"	always	3.1.3.3	Whether the device holds the blob.
 custody	custody-ack	"evidence_refs"	evidence_refs	payload	[hash-digest]	always	3.1.3.3 2.6.1.6	The blob's address digest: exactly one.
 custody	custody-ack	"size"	size	payload	uint	when custody_state is here	3.1.3.3	The blob's size in bytes.
+custody	custody-ack	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.3.3	Where the row is placed: the scope of the content it reports.
+custody	custody-ack	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+custody	custody-ack	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 custody	custody-ack	"asserted_at"	asserted_at	payload	ms-time	always	3.1.3.3 2.6.2	The instant the report is live from, for 72 hours.
 key_grant	key-grant	"author"	attesting_key_id	payload	identity-ref	always	3.3.2	The sealer.
 key_grant	key-grant	"dimension"	dimension	payload	tstr	always	3.3.2	key_grant:{axis}:v1.
@@ -294,6 +315,9 @@ key_grant	key-grant	"community"	community_key_id	payload	group-ref	on the epoch 
 key_grant	key-grant	"minter"	minter_key_id	payload	identity-ref	on the epoch axis	3.3.2	The epoch's minter.
 key_grant	key-grant	"epoch"	epoch	payload	uint	on the epoch and stream axes	3.3.2	The epoch index.
 key_grant	key-grant	"stream_id"	stream_id	payload	tstr	on the stream axis	3.3.2	The stream.
+key_grant	key-grant	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.3.2	Where the row is placed: the cohort whose content, epoch or stream the key opens.
+key_grant	key-grant	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in; on the epoch axis it equals community.
+key_grant	key-grant	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 key_grant	key-grant	"refs"	-	payload	refs	where the row names a roster head or an entitling grant	3.3.2 2.6.1.3 2.7.3	The roster heads the grant is read at, under head and further_heads. Under the also role cites: the heads of the voice roster of the recipient key and, on a forward, the entitling grant.
 key_grant	key-grant	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 delivery_ack	delivery-ack	"author"	attesting_key_id	payload	identity-ref	always	5.3.3.11	The subscriber, equal to iss and the CWT sub.
@@ -302,6 +326,9 @@ delivery_ack	delivery-ack	"stream_id"	stream_id	payload	tstr	always	5.3.3.11	The
 delivery_ack	delivery-ack	"epoch"	epoch	payload	uint	always	5.3.3.11	The key-rotation index.
 delivery_ack	delivery-ack	"k"	K	payload	uint	always	5.3.3.11	The chunk index acknowledged.
 delivery_ack	delivery-ack	"chunk_root"	chunk_root	payload	hash-digest	always	5.3.3.11	The published tree root the subscriber signs over.
+delivery_ack	delivery-ack	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 5.3.3.11	Where the row is placed: the scope of the stream it acknowledges.
+delivery_ack	delivery-ack	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+delivery_ack	delivery-ack	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 delivery_ack	delivery-ack	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 leaf_vouch	leaf-vouch	"author"	attesting_key_id	payload	identity-ref	always	5.1 3.1.4	The member whose leaf it is: a person, an agent, or in a private room a voice. The member's device key signs, and author, iss and sub are the member.
 leaf_vouch	leaf-vouch	"dimension"	dimension	payload	tstr	always	3.1.4	mls:leaf_vouch:v1; the row's type is scores.
@@ -399,11 +426,17 @@ occurrence	self-roster-refs	"target"	-	payload:refs	row-ref	on a supersession	3.
 occurrence	self-roster-refs	"also"	-	payload:refs	{ + also-role => row-ref-set }	where the row names another row	3.3.6 2.6.1.3	The build manifest's provenance row, a seat's key record, and on an agent's occurrence the owner-binding of the agent, under the role cites.
 amendment	identity-amendment	"author"	attesting_key_id	payload	identity-ref	always	3.1.5	The agent's occurrence key's identity.
 amendment	identity-amendment	"amendment_digest"	amendment_digest	payload	hash-digest	always	3.1.5 2.1	The SHA-256 of the applied amendment; it equals the approving response's.
+amendment	identity-amendment	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed.
+amendment	identity-amendment	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+amendment	identity-amendment	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 amendment	identity-amendment	"refs"	authorized_by	payload	refs	always	3.1.5 2.6.1.3	The approving deferral:response:approved row, under the also role cites; the amendment it follows in refs.prev, absent on the base template (CC 2.7.11).
 amendment	identity-amendment	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 admission	admission-unit	"author"	attesting_key_id	payload	identity-ref	where the row is one person's	2.7.11 3.1.3	The one person who admits; absent on a counted row, whose voices are its statements. Naming an effect, it admits only on the author's own host.
 admission	admission-unit	"unit"	unit	payload	hash-digest	always	2.7.11	SHA-256 over the unit's bytes as the host loads them, or over its manifest; equals the CWT sub's digest.
 admission	admission-unit	"capabilities"	capabilities	payload	[+ capability]	always	2.7.11 2.6.1.2	A set from the closed seven; the last five are effects.
+admission	admission-unit	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.7.11	Where the row is placed: self on an owner's admission.
+admission	admission-unit	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+admission	admission-unit	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 admission	admission-unit	"refs"	head	payload	refs	where the row is counted	2.7.11 2.6.1.9	The roster head the count is over, in refs.head.
 admission	admission-unit	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2 2.7.11	The lease opens.
 admission	admission-unit	"valid_until"	valid_until	payload	ms-time	always	2.6.2 2.7.11	The lease closes: later than asserted_at, by at most unit_lease_max_secs.
@@ -412,14 +445,23 @@ deferral	deferral-response	"dimension"	dimension	payload	tstr	always	3.1.9.3	def
 deferral	deferral-response	"amendment_digest"	amendment_digest	payload	hash-digest	on an approval that authorises an identity amendment	3.1.5 2.1	The digest of the amendment approved.
 deferral	deferral-response	"deferral_id"	deferral_id	payload	tstr	always	3.1.9.3	The request's own correlation id, copied from it.
 deferral	deferral-response	"call_fingerprint"	call_fingerprint	payload	hash-digest	on an approval of a call	2.7.11 4.3	The fingerprint of the call approved; a dispatch resting on it executes only that call.
+deferral	deferral-response	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed.
+deferral	deferral-response	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+deferral	deferral-response	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 deferral	deferral-response	"refs"	references_attestation_id	payload	refs	always	3.1.9.3 2.6.1.3	The request answered, under answers.
 deferral	deferral-response	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 deferral_request	deferral-request	"author"	attesting_key_id	payload	identity-ref	always	3.1.9.3 4.3	The deferring party: an agent's occurrence key, or a person's own key.
 deferral_request	deferral-request	"deferral_id"	deferral_id	payload	tstr	always	3.1.9.3	The deferring party's own correlation id.
 deferral_request	deferral-request	"reason_digest"	reason_digest	payload	hash-digest	always	3.1.9.3	The SHA-256 of the reason, which travels as bytes beside the row; a response carries none.
+deferral_request	deferral-request	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed.
+deferral_request	deferral-request	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+deferral_request	deferral-request	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 deferral_request	deferral-request	"refs"	references_attestation_id	payload	refs	where the request sends a handed case up	3.1.9.3 2.6.1.3	The request it was handed, under answers.
 deferral_request	deferral-request	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 deferral_request	deferral-request	"valid_until"	valid_until	payload	ms-time	always	3.1.9.3 4.3	The request's own end, after which it re-routes.
+rebind	canonical-rebind	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed.
+rebind	canonical-rebind	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+rebind	canonical-rebind	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 rebind	canonical-rebind	"refs"	-	payload	refs	always	3.1.3 2.6.1.11	The bundle in force the re-bind is counted over, in refs.head.
 rebind	canonical-rebind	"transport_destination"	transport_destination	payload	transport-destination	always	3.1.3 3.3.6.2	The seated node's new destination.
 rebind	canonical-rebind	"transit_xwing_pubkey"	-	payload	bstr .size 1216	always	3.3.6.2	The seat's new transit key.
@@ -479,6 +521,9 @@ trust_accepts	trust-accepts	"attached_head_digest"	attached_head_digest	payload	
 trust_accepts	trust-accepts	"trust_classes"	trust_classes	payload	[+ tstr]	where the edge narrows its classes	4.4.3.34 2.6.1.2	A set of class ids; absent, every class the charter declares.
 trust_accepts	trust-accepts	"trust_depth"	trust_depth	payload	0..5	where the edge reaches further	4.4.3.34	Absent reads 0.
 trust_accepts	trust-accepts	"service_key"	-	payload	{ 1: int, 3: int, * int => any } / identity-ref	on an edge of the class transparency	2.7.11 4.4.3.34	The Transparency Service's key: a COSE key with its kty and alg, or an identity reference whose key is its key:record.
+trust_accepts	trust-accepts	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 4.4.3.34	Where the row is placed.
+trust_accepts	trust-accepts	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+trust_accepts	trust-accepts	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 trust_accepts	trust-accepts	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 build_manifest	build-manifest-row	"author"	attesting_key_id	payload	identity-ref	always	3.1.2.1	The pipeline's key, equal to iss.
 build_manifest	build-manifest-row	"dimension"	dimension	payload	tstr	always	3.1.2.1	provenance:build_manifest:{target} with its version.
@@ -510,6 +555,9 @@ grant	trust-confers	"projects"	-	payload	[+ tstr]	on a build pipeline's grant	3.
 grant	trust-confers	"cohort_scope"	cohort_scope	payload	"federation"	always	2.1 3.1.2.1	Where the row is placed: a root's grant is placed at federation.
 grant	trust-confers	"refs"	-	payload	refs	always	4.2.1 2.6.1.9	The bundle in force the grant is counted over, in refs.head.
 grant	trust-confers	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+grant_withdrawal	grant-withdrawal	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed: as the grant it ends.
+grant_withdrawal	grant-withdrawal	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+grant_withdrawal	grant-withdrawal	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 grant_withdrawal	grant-withdrawal	"refs"	-	payload	refs	always	4.2.1 2.4.1.1	The grant withdrawn, under target; the head the withdrawal acts from, under head.
 grant_withdrawal	grant-withdrawal	"lifts"	-	payload	true	where the count lifts single receipts	2.4.1.1	Present only as true.
 grant_withdrawal	grant-withdrawal	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
@@ -522,6 +570,9 @@ duty_seat_end	duty-seat-end	"refs"	-	payload	refs	always	4.5.13 2.6.1.3	The newe
 duty_seat_end	duty-seat-end	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 receipt	act-ack	"author"	attesting_key_id	payload	identity-ref	unless a body's count receipts	3.1.3 2.7.5	The one voice that acknowledges; a body's receipt is counted and carries none, and its subject (sub) is the body: its group id, or for the accord the lineage's name.
 receipt	act-ack	"dimension"	dimension	payload	tstr	always	3.1.3	act:ack:v1; the row's type is scores.
+receipt	act-ack	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.7.5	Where the row is placed: the scope of the acts it names.
+receipt	act-ack	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+receipt	act-ack	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 receipt	act-ack	"refs"	-	payload	refs	always	3.1.3 2.7.5	The acts acknowledged, under the also role ack: 1 to 256 of them. A receipt names no head; one that names more than 256 acts is refused, ack_names_too_many.
 receipt	act-ack	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 objection	objection-vote	"author"	attesting_key_id	payload	identity-ref	always	3.1.9.2	The voter.
@@ -591,6 +642,9 @@ holon_claim	holon-claim-body	"unit"	-	payload:body	tstr .size (1..64)	always	3.1
 holon_claim	holon-claim-body	"basis"	-	payload:body	"price" / "realised"	always	3.1.11	What the bound is stated on.
 window_step	window-step	"author"	attesting_key_id	payload	identity-ref	always	3.3.6.4	The key that holds the opener, or that lands the window: a key seated in the counted set at the head the opener names.
 window_step	window-step	"dimension"	dimension	payload	tstr	always	3.1.3	window:held:v1, window:landed:v1 or window:refused:v1; the states are closed at these three. The row's type is scores.
+window_step	window-step	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.3.6.4	Where the row is placed: as the opener it holds or lands.
+window_step	window-step	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+window_step	window-step	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 window_step	window-step	"refs"	-	payload	refs	always	3.3.6.4 2.6.1.3	The opener, under target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role.
 window_step	window-step	"asserted_at"	asserted_at	payload	ms-time	always	3.3.6.4 2.6.2	POSIX milliseconds: the held row's instant, or the landing's. The window's length is read between the two.
 mesh_config	mesh-config-row	"author"	attesting_key_id	payload	identity-ref	on the emergency form	4.2.1 2.6.1.3	The holder whose relief the row is. A durable row is counted over the holders of the bundle in force and carries no author.
@@ -601,6 +655,9 @@ mesh_config	mesh-config-row	"root_ref"	-	payload	tstr	always	4.2.1 3.2	The root 
 mesh_config	mesh-config-row	"form"	-	payload	"emergency" / "durable"	always	4.2.1	emergency: one holder's relief, bounded by valid_until; durable: counted over a strict majority of the holders of the bundle in force.
 mesh_config	mesh-config-row	"valid_until"	valid_until	payload	ms-time	on the emergency form	4.2.1 2.6.2	POSIX milliseconds, later than asserted_at and at most mesh_config_emergency_ttl_secs after it. The relief ends at this instant with no further row.
 mesh_config	mesh-config-row	"grounds"	grounds	payload	tstr	where the row states its grounds	4.2.1	Why the root relieves. No rule reads it.
+mesh_config	mesh-config-row	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed.
+mesh_config	mesh-config-row	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+mesh_config	mesh-config-row	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 mesh_config	mesh-config-row	"refs"	-	payload	refs	always	4.2.1 2.6.1.3	The bundle in force, under head. A row signed under a root grant names the acceptance it stands on under the also role stands_on.
 mesh_config	mesh-config-row	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 consent_replication	consent-replication	"author"	attesting_key_id	payload	identity-ref	always	3.3.7 3.3.1	The granting node, or the owner on an owner's grant. The CWT sub is the recipient peer.
@@ -801,6 +858,9 @@ study_use	study-use	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX
 trace	trace-complete	"trace"	-	payload	{ * tstr => any }	iff the row carries no manifest	3.1.5 2.6.1.6	The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest.
 trace	trace-complete	"manifest"	-	payload	trace-manifest	iff the row carries no trace	3.1.5	The oversize form, a trace_manifest:v1 object, where the trace exceeds the envelope cap. Exactly one of trace and manifest.
 trace	trace-complete	"run_kind"	-	payload	"production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock"	always	3.1.5	The run the trace is of, closed. A mock trace is refused at federation-tier admission, trace_run_kind_mock.
+trace	trace-complete	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.5	Where the row is placed.
+trace	trace-complete	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+trace	trace-complete	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 trace	trace-complete	"refs"	-	payload	refs	where the agent has an owner or an occurrence row	3.1.5 2.4.1.1 2.6.1.3 3.3.6	The agent's owner-binding it signs under, under head; the signer's occurrence row addressed to no contact, under the also role cites; a trace of an agent with neither names none.
 trace	trace-manifest	"schema"	-	payload	"trace_manifest:v1"	always	3.1.5	The pinned literal.
 trace	trace-manifest	"content_hash"	-	payload	tstr .regexp "sha256:[0-9a-f]{64}"	always	3.1.5 2.6.3	The SHA-256 of the referenced trace, sha256:-prefixed, in hex.

@@ -1,7 +1,7 @@
 {
  "_meta": {
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",
-  "transitions_sha256": "2060b2f6679b9ea827580dd57aa7fa8361cd5c43512eab4ab4a6b88d2ad7ebfe",
+  "transitions_sha256": "613fca08bd29290abce492a22ec5ed11b62d7c36b34701aeb70b6038e2865ec4",
   "policy_sha256": "48f8195bfeef3f098cd1733d1165aef55ad36f9f329f6488bf983488539092d6",
   "steps": 165,
   "rows": 123,
