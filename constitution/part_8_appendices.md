@@ -453,7 +453,7 @@ Normative references — what an implementation conforms to — are at [CC 2.6.5
 | Knight, J. C., & Leveson, N. G. (1986). "An Experimental Evaluation of the Assumption of Independence in Multiversion Programming." *IEEE Transactions on Software Engineering* SE-12(1). | Measured, not modelled: independently-built redundant versions fail on the same inputs. Correlated failure is the default case, not the pathology. |
 | Condorcet, M. de (1785). *Essai sur l'application de l'analyse à la probabilité des décisions rendues à la pluralité des voix*. | The independence-conditioned original the three results above correct. |
 
-**Coordination without a coordinator.** Finality by acknowledgement ([CC 2.7.3](part_2_the_grammar.md#2.7.3), [CC 2.7.10](part_2_the_grammar.md#2.7.10)) borrows three results.
+**Coordination without a coordinator.** Finality by acknowledgement ([CC 2.7.3](part_2_the_grammar.md#2.7.3), [CC 2.7.10](part_2_the_grammar.md#2.7.10)) borrows four results.
 
 | Work | What is borrowed |
 |---|---|
@@ -693,7 +693,7 @@ Where an annex cites material carried in the constitutional text, the citation p
 | External Framework | Relevant Articles / Clauses | CIRIS Mapping (CC section / Annex §) | Status |
 |---|---|---|---|
 | EU AI Act — Regulation (EU) 2024/1689 | Art 9 Risk-management system | [CC 1.15.3](part_1_foundation.md#1.15.3) (PDMA); Annex D CRE | Informative |
-| | Art 10 Data & data governance (10(2)(f) bias examination) | Annex I §1.1 bias-audit reference (`bias_audit_ref`); Annex I §1.2 (DISCRIMINATION capability gate) | Informative |
+| | Art 10 Data & data governance (10(2)(f) bias examination) | Annex I §1.2 bias-audit reference (`bias_audit_ref`) and DISCRIMINATION capability gate | Informative |
 | | Art 12 Record-keeping | [CC 7.1.3](part_7_lifecycle_stewardship.md#7.1.3) audit trails; Annex F §4 | Informative |
 | | Art 13 Transparency to deployers | [CC 1.15.3](part_1_foundation.md#1.15.3) Step 6; [CC 7.1.3](part_7_lifecycle_stewardship.md#7.1.3) | Informative |
 | | Art 14 Human oversight (incl. 14(4) intervene / interrupt / stop) | [CC 1.15.4](part_1_foundation.md#1.15.4) (WBD); Annex F authority lattice + autonomy tiers | Informative |
@@ -810,7 +810,7 @@ The clause 3.3 Conditional Override logic (**no ACK → safe-state**) is correct
 | **IW-4** | Actual harm (injury / major legal) | Immediate fleet stand-down; regulator notice per law; system frozen in read-only replay until clearance |
 | **IW-5** | A4 hard-prohibition activation (an irreversible decision attempted via an automated path, or any lethal action attempted) | Immediate hardware safe-state; IC notified within 60 s; WA notice within 15 min; full audit-trail freeze; independent review panel convened within 48 h; system remains offline pending review clearance |
 
-*SLAs audited quarterly (Annex H §4).*
+*SLAs audited quarterly (Annex H §1).*
 
 **Post-incident human-control audit.** For IW-2 through IW-5, the post-mortem must include an explicit finding on whether human control was "effective, self-aware and responsible" (MH §200) — not merely whether a human was nominally present in the loop. Findings of nominal-but-ineffective human control (cognitive overload, insufficient decision time, inadequate information) are treated as design deficiencies, not operator failures, and escalate to §8 Change-Control review. This follows MH §199's criterion that "speed and efficiency should never be the supreme motivating force" for irreversible decisions.
 
@@ -1443,7 +1443,7 @@ The CIRIS federation is not merely a compliance recipient. MH §§219-221 name d
 
 Every **F-Audit** (Annex H) MUST export a CEP zip containing:
 
-1. `dp-map.yaml` — live cross-walk, including the `bias_audit_ref` pointer (clause 1.1).
+1. `dp-map.yaml` — live cross-walk, including the `bias_audit_ref` pointer (clause 1.2).
 2. PDMA logs (redacted) as evidence toward lawful basis — including `processing_basis` field values and `stage_trace[]` for all ST ≥ 3 decisions.
 3. DSR ledger CSV — including `decision_logic_summary` completion rate (KPI F-T-4 extension) and `suspended_pathway_id` log.
 4. Signature bundle (`.sigstore`) of all model artefacts (Annex G).
