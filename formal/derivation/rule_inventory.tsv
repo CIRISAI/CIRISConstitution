@@ -320,7 +320,7 @@ p2	197	2.3.2.2	kernel	delegation	none	*	is	restates	2.4.1.1	an enrolled key prox
 p2	198	2.3.2.2	kernel	registration	none	*	is	states		canonical_binding: a now-enrolled key asserts it is the entity behind a canonical hash; the claim admits nothing and opens no withdraws under rule 2	
 p2	200	2.3.2.2	kernel	registration	none	*	is	states		canonical_binding is not a fifth admission rule; it is a bare scores row self-asserted by the enrolling key, and withdrawal for that subject stays the rule 3 proxy	
 p2	204	2.3.2.3	kernel	row_shape	body	*	is	states	8.11.9,2.1.1	subject_kind is not a typed envelope member; it rides inside the signed payload of 2.6.1.4, preserved on relay	
-p2	204	2.3.2.3	kernel	row_shape	none	*	is	states		the substrate neither validates nor indexes subject_kind	
+p2	204	2.3.2.3	kernel	row_shape	none	*	is	states		the substrate neither validates nor indexes subject_kind, and reads it only to select a declared merge	
 p2	204	2.3.2.3	kernel	admission_order	body	*	is	states	3.3	subject_kind selects which 3.3 payload schema applies, validated at the family's own gate, as sub_kind does on external_content	
 p2	208	2.3.2.4	family	admission_order	cosign_rule	consent	is	states	3.3.5	the substrate admits each half of a bilateral partnership independently; ingest never enforces ratification	
 p2	208	2.3.2.4	family	consent_fold	projection	consent	is	states	3.3.5	bilateral ratification (both halves present under one bilateral_pair_id with stance granted) is consumer policy computed at read time, never an admission gate	

@@ -286,7 +286,7 @@ preimage = b"CIRIS-WANT-HAVE\0"                // 16-byte domain separator (exac
 // lp(x) = u32_be(byte_len(utf8(x))) ‖ utf8(x)
 ```
 
-Composite-signed and verified as above; **PIN-NORMATIVE**. A producer MUST NOT send a corpus object whose size exceeds the advertised `size_cap_bytes`, nor any object whose `content_id` is absent from an active `CorpusWantV1` from the receiver (**wanted-then-pulled, never unsolicited-pushed**). A `CorpusWantV1` MUST NOT name a `self` / `family` `cohort_scope`.
+Composite-signed and verified as above; **PIN-NORMATIVE**. A producer MUST NOT send a corpus object whose size exceeds the advertised `size_cap_bytes`, nor one whose `content_id` is absent from an active `CorpusWantV1` from the receiver (**wanted-then-pulled, never unsolicited-pushed**). A `CorpusWantV1` MUST NOT name a `self` / `family` `cohort_scope`. Content at those two scopes moves by the cohort's own anti-entropy and on no want ([CC 6.1.5.3](#6.1.5.3)).
 
 **PIN line.** `StorageBudgetV1` and `CorpusWantV1` signed preimages = **PIN-NORMATIVE** (all `cohort_scope`, `subject_kind`, and `content_id` lists sorted lexicographically over UTF-8 bytes and deduplicated before signing); per-scope **consumption accounting = edge-internal** (recomputed from held content per B5, never on the wire).
 

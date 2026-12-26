@@ -596,12 +596,12 @@ A `cohort_subkind` outside this list brings no predicate of its own. Admission i
 For community `C`, the current member set is computed as:
 
 ```
-resolve_community(C, now):
+resolve_community(C, now, at: none):
   held = the group record this node holds as head for C
            // one held version per group id: a new version waits until the head its signed
            // prev_head_digest names is held; a later signed instant that does not
            // name it is not preferred (CC 3.2 T6)
-  head = held
+  head = at where the caller names a head, else held
            // a room has one head, the roster version this node holds; only a bundle's
            // lineage has a receipted head (CC 5.3.1)
   roster = fold(head, membership rows effective at now)
@@ -1158,12 +1158,12 @@ This section owns these member sets. The verifier verifies the composite signatu
 For family `F`, the current member set is computed as:
 
 ```
-resolve_family(F, now):
+resolve_family(F, now, at: none):
   held = the group record this node holds as head for F
            // one held version per group id: a new version waits until the head its signed
            // prev_head_digest names is held; a later signed instant that does not
            // name it is not preferred (CC 3.2 T6)
-  head = held
+  head = at where the caller names a head, else held
            // a family has one head, the roster version this node holds; only a bundle's
            // lineage has a receipted head (CC 5.3.1)
   roster = fold(head, membership rows effective at now)
@@ -2173,7 +2173,7 @@ A harm report is not a change proposal. Its window's default is removal; the act
 
 For a report undefended, each node writes the tombstone of [CC 4.5.3](#4.5.3) naming the proposal, the `content_class:reported` row, where a notice's id would stand.
 
-**Single-point warning + recall.** A community with **only one duty holder MUST be warned to seat a second**. A lone authority is a single point of capture and of failure. **An absent duty holder is answered by recall:** silence alone ends no seat, and the members may recall any duty holder (above), or a member closes the seat at the end its own row states ([CC 2.7.5](part_2_the_grammar.md#2.7.5)). Where that leaves a duty holder, the remaining holders confer the vacant seat. Where it leaves none, the moderator election above **reconstitutes authority**: the room locks and its members elect. **No community is ever hostage to an absent duty holder.**
+**Single-point warning + recall.** A community with **only one duty holder MUST be warned to seat a second**. A lone authority is a single point of capture and of failure. **An absent duty holder is answered by recall:** silence alone ends no seat, and the members may recall any duty holder (above), or a member closes the seat at the end its own row states ([CC 2.7.5](part_2_the_grammar.md#2.7.5)). Where that leaves a duty holder, the remaining holders confer the vacant seat. Where it leaves none, the moderator election above **reconstitutes authority**: the room locks and its members elect. **No community of three or more persons is hostage to an absent duty holder.** In a room of two the floor of two voices is out of reach, and the other member's way out is to leave and found another room (the election, above).
 
 **What the protocol guarantees — structure, not behavior (the M-1 framing).** The protocol guarantees the **structure**: **default-remove, attributable-keep, attributable-view**. It does **not** guarantee the *behavior* of a community that **affirmatively chooses harm** — a moderator may sign to keep abuse, a majority may vote to keep it, and a viewer may consent to view it. What the protocol forecloses is doing any of these **silently**: every transition up the ladder — flag, keep, view — is an **affirmative, attributable act by a named identity**. Per [CC 4.2](part_4_composition_governance.md#4.2) M-1, the federation's promise here is **revocability and accountability**, not behavioral control. A community that harbors harm is on the record as having done so, and that record is what justice composes over.
 
