@@ -11,6 +11,6 @@ Each volume opens with its plain-language cover from `constitution/covers/`.
 | The Dictionary (`dictionary`) | 78 | 211 |
 | The Reader's Policies (`policies`) | 50 | 45 |
 | The Mathematics (`maths`) | 18 | 26 |
-| The Evidence Register (`register`) | 42 | 159 |
+| The Evidence Register (`register`) | 42 | 160 |
 | The Threat Model (`threats`) | 48 | 84 |
 | The Digest (`digest`) | digest + executive summary | 39 |
