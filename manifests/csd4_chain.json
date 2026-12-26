@@ -2,7 +2,7 @@
  "_meta": {
   "source": "tools/build_csd4_chain.py",
   "pins": {
-   "state_table_sha256": "7435ba506c293d71d333e78590a595c7c5cec4ff8a56cd854285c9a7fb8ad337",
+   "state_table_sha256": "74abb4a05ddf57bf612c0129509d55df4fdb67d8e101ec3e357e18d0cd950a1a",
    "invariants_sha256": "3bf89d87d99a383e3e2c0e566b4b99b90a964dae59672b92982f55bbd32d78d7",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "8157720cd3e9713bee88805a884c2c16bf6201b9c78d0cd78b84c9ffb5af7b1f"
+  "chain_sha256": "6f28f75c5a6fa275fb66130547c5ed009965af03ba2954c0a8a95d9320f7d489"
  },
  "chain": [
   {
@@ -28702,7 +28702,7 @@
      "state": "stalled",
      "plane": "root",
      "cc_ref": "3.2 T8 4.2.6",
-     "enters_by": "fewer live holders than a strict majority; valid, and seats nothing new until a holder's recovery bundle",
+     "enters_by": "fewer live holders than a strict majority; valid; a later bundle needs the live holders' count and the floor, or a holder's recovery",
      "signer": "revoking key",
      "model_ref": "trust_root.TrustRootVerdict.tla:Inv_Stalled",
      "status": "modelled"

@@ -1015,7 +1015,7 @@ There are four families and not one, so that a reader tells what kind of record 
 
 A `community` is a **larger node-collective with explicit admission semantics** — a sibling subject_kind to `family`, but with different defaults. Content scoped `cohort_scope: community` takes the audience rule of [CC 5.2](part_5_transport_substrate.md#5.2), under which no non-member holds community bytes. A community is not plaintext-by-default: its content is encrypted at rest under a per-community DEK (the cascade detailed below). The contrast with `family` is one of disclosure shape, not of whether encryption exists: families protect intimate trust circles by hiding even the existence of their content from outsiders. Communities keep their bytes, their roster and their holders from outsiders too, and differ in the shape of the roster. Only a `public` room, and an affiliation by its public face ([CC 4.4.3.12](part_4_composition_governance.md#4.4.3.12)), is discoverable, by its listing row ([CC 5.2](part_5_transport_substrate.md#5.2)).
 
-Communities differ from families along three axes:
+Communities differ from families along four axes:
 
 | | `family` | `community` |
 |---|---|---|
@@ -1574,7 +1574,7 @@ The exception is bounded the way a restore-only power is bounded. It can only *a
 *States.*
 
 - `Rooted` — a live chain runs from the self-root the evaluating node inherits (T1) through its owner's `trust:accepts:v1` edge (T3) to a head of a bundle's lineage (T5). The bundle's charter carries a recovery commitment for each holder and a scope set covering at least `infra:serve` and `infra:attest`. The lineage has a current head under T6 (receipted, or anchored out of band where the charter names no services). A strict majority of the bundle's holders is live ([CC 4.2.6](part_4_composition_governance.md#4.2.6)). A holder is live while the key the bundle in force seats for it has no revocation in effect. Holder custody ([CC 4.2.2.1](part_4_composition_governance.md#4.2.2.1)) is an admission gate at the seating bundle, never a leg of V — an attestation chain can lapse without a row, and V has no inputs but rows ([CC 2.7.1](part_2_the_grammar.md#2.7.1)).
-- `Stalled` — every leg of `Rooted` holds except the holders' margin: fewer of the bundle's holders are live than a strict majority. The root is valid and seats nothing new ([CC 4.2.6](part_4_composition_governance.md#4.2.6)). T4 holds: nothing detaches, and a node whose acceptance edge is written into `Stalled` is federated.
+- `Stalled` — every leg of `Rooted` holds except the holders' margin: fewer of the bundle's holders are live than a strict majority. The root is valid. Its live holders still conclude a later bundle where they meet the count and the floor ([CC 2.6.1.11](part_2_the_grammar.md#2.6.1.11)). A lineage worn down to one live holder, of several listed, concludes none but a holder's recovery ([CC 4.2.6](part_4_composition_governance.md#4.2.6)). T4 holds: nothing detaches, and a node whose acceptance edge is written into `Stalled` is federated.
 - `NotRooted` — otherwise, including: no acceptance edge; the edge withdrawn, recanted or tombstoned; the edge's signer past its effective `revoked_after`; the charter missing a recovery commitment or its scope. At attach time only, it also includes a head whose Receipts fall out of the count: the services that issued them revoked before the Receipts' issue time, or the named set collapsed to services that are not independent. At attach time only, it includes a head whose counted Receipts are older than `attach_window_secs` (T4a). Each attach-time clause is never a leg of V for a node already attached (T4).
 
 *Inputs.*
@@ -1593,6 +1593,7 @@ The exception is bounded the way a restore-only power is bounded. It can only *a
 - the edge deleted (`→ NotRooted`, one row, T3);
 - a key revocation or `revoked_after` crossing that leaves fewer live holders than a strict majority (`Rooted → Stalled`);
 - a holder's recovery, a later bundle under its recovery key, that restores the majority (`Stalled → Rooted`);
+- a later bundle that the live holders count and that restores the majority (`Stalled → Rooted`, [CC 2.6.1.11](part_2_the_grammar.md#2.6.1.11));
 - a later receipted head that removes a leg (`→ NotRooted`); a bundle that drops a recovery commitment or the scope is malformed, so no counted bundle makes this move ([CC 2.6.1.11](part_2_the_grammar.md#2.6.1.11));
 - a competing head, receipted or not: it is a tip, and V reads the holders of the fold of the tips (T6);
 - a `revoked_after` lowered below a head's `asserted_at` (see viii).

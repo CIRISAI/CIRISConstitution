@@ -166,6 +166,9 @@ hold. The model takes the reading named first. The text is unchanged.
 
 ## What it does not model
 
+- **A roster change that restores the majority.** `Holders` is the same in every bundle, so no later
+  bundle adds a holder here, and only a recovery moves `Stalled` to `Rooted`. T8's transition for a
+  later bundle that the live holders count is read from CC 2.6.1.11 and is not run.
 - **The count's base at state level.** With three holders and the floor, a base of the live
   holders and a base of every listed holder conclude the same bundles, so the machine cannot tell
   them apart. `Inv_R1_LiveBase` and `Inv_R2_OwnRow` check the count operator the machine reads on
