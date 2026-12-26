@@ -1163,7 +1163,7 @@ p3	373	3.1.5	family	admission_order	body	trace	is	states		A trace row violating 
 p3	373	3.1.5	stewardship	amendment	none	trace	is	states		A trace field bump is a re-pin, not a ruling.	
 p3	377	3.1.5.1	family	row_shape	body	dma	is	states		dma:pdma, dma:csdma, dma:dsdma:{domain}, dma:idma are DMA verdicts about an agent's reasoning chain; polarity signed.	
 p3	383	3.1.5.2	family	row_shape	body	beneficence,non_maleficence,integrity,fidelity,autonomy,justice	is	states		The six accord-principle families are polarity signed.	table
-p3	384	3.1.5.2	family	row_shape	body	non_maleficence	is	states		Apophatic-bound failures on non_maleficence are -1 only.	table
+p3	384	3.1.5.2	family	row_shape	body	non_maleficence	is	states		Apophatic-bound failures on non_maleficence score −1 or −0.5 and no other value.	table
 p3	387	3.1.5.2	family	row_shape	body	fidelity	is	states		fidelity:explainability_sla tier is l1_summary, l2_reasoning_trace, l3_full_dma_chain, l4_attested_chain; envelope committed_tier, achieved_tier, optional fallback_reason.	table
 p3	387	3.1.5.2	family	moderation	projection	fidelity,hard_case	is	states	3.1.9.4	An explainability SLA breach surfaces as hard_case:sla_breach_unattested.	table
 p3	393	3.1.5.3	family	row_shape	body	conscience	is	states		The four conscience verdict leaves are polarity signed.	
