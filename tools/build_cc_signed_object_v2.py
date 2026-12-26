@@ -18,7 +18,7 @@ Placement vocabulary:
   statement           a position of the COSE_Sign1 array
   header:protected    a member of the protected header, covered by the signature
   header:cwt          a CWT claim inside the protected header (label 15)
-  header:unprotected  a member of the unprotected header: never signed, never read by a rule
+  header:unprotected  a member of the unprotected header: never signed, read by no admission check
   payload             a member of the payload, covered by the signature and by the row id
   payload:refs        a member of the payload's `refs`, the one member that names rows
   payload:body        a member of the payload's `body`
@@ -3486,7 +3486,7 @@ def build_block(rows, here):
     L.append("**Placement vocabulary.** `statement`: a position of the `COSE_Sign1` array. "
              "`header:protected`: the protected header, covered by the signature. "
              "`header:cwt`: a CWT claim inside the protected header. "
-             "`header:unprotected`: never signed, and never read by a rule. "
+             "`header:unprotected`: never signed, and read by no admission check. "
              "`payload`: covered by the signature and by the row id. "
              "`payload:refs`: inside `refs`, the one member that names rows. "
              "`payload:body`: inside `body`. "
