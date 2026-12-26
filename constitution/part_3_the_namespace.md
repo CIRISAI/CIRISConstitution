@@ -2698,7 +2698,7 @@ Each Source struct conforms to a sub_kind-specific schema the owning component p
 
 A `subject_key_ids[]` entry MAY be a **canonical-hash** identifier — `sha256("discord:user_id:12345")`, an external-party id — rather than a `federation_keys` row ([CC 2.3.2](part_2_the_grammar.md#2.3.2)). When the real-world subject behind a canonical hash **later acquires a federation_keys identity**, it needs a wire-format way to **claim** that hash so its revocation authority (and proxy-delegation eligibility) attaches. That is the rebinding ceremony — autonomy reaching back to data that named you before you had a key.
 
-**Shape.** A bare `scores` Contribution on the registered dimension **`identity:canonical_binding:{canonical_hash}`** — `attesting_key_id = K` (the claiming federation key), naming the canonical hash `H` as the bound subject ([CC 2.3.2.2](part_2_the_grammar.md#2.3.2.2)). **Self-asserted** (`witness_relation: self`): K declares "I am the federation identity behind H." Hybrid-signed; admitted federation-tier (it grants authority — not local-tier-eligible, [CC 5.3.2.2](part_5_transport_substrate.md#5.3.2.2) discipline).
+**Shape.** A bare `scores` Contribution on the registered dimension **`identity:canonical_binding:{canonical_hash}`** — `attesting_key_id = K` (the claiming federation key), naming the canonical hash `H` as the bound subject ([CC 2.3.2.2](part_2_the_grammar.md#2.3.2.2)). **Self-asserted** (`witness_relation: self`): K declares "I am the federation identity behind H." Hybrid-signed; admitted federation-tier (it binds an identity to an address — not local-tier-eligible, [CC 5.3.2.2](part_5_transport_substrate.md#5.3.2.2) discipline).
 
 ```
 scores {

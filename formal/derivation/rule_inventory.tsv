@@ -195,7 +195,7 @@ p2	32	2.1	kernel	audience	replication	*	is	restates	5.2	no holding claim for sel
 p2	33	2.1	family	row_shape	body	session	MUST	states	3.1.3.1	session_id is required on session:* rows, verbatim and case-preserved; with community_id it is the claim's key	table
 p2	34	2.1	family	row_shape	body	session	MUST	states	2.6.2,3.1.3.1	claimed_at is required on session:* rows as an instant	table
 p2	34	2.1	family	supersede	tie_break	session	is	restates	3.1.3.1	the convergent merge of session claims orders on claimed_at	table
-p2	35	2.1	family	row_shape	body	consent	MUST	states	3.3.1,4.4.3.19	scope is required on consent:state:granted (the grant's scope) and on delegates_to (the delegated scope set); a bare token or an array	table
+p2	35	2.1	family	row_shape	body	consent	MUST	states	3.3.1,4.4.3.19	scope is required on consent:state:granted (the grant's scope), and on a delegates_to where its family's table states it (the delegated scope set); a bare token or an array	table
 p2	35	2.1	family	consent_fold	body	consent	is	restates	3.3.1	a consent grant's scope tokens are retain, share, analyze, train, publish, sub-scoped as retain:90d; a grant whose scope names no token matches nothing	table
 p2	35	2.1	family	consent_fold	none	capacity,consent	MUST_NOT	states	2.1.1	a consumer that does not know the scope member preserves it and MUST NOT compose a capacity:* verdict that ignores it	table
 p2	36	2.1	family	row_shape	body	custody	MUST	states	3.1.3.3	custody_state is required on custody:ack, here or none; a signed none is a custody fact, not an absence	table
@@ -2790,7 +2790,7 @@ p4	1123	4.4.3.29	kernel	withdraw	projection	withdraws	MUST	states		Consumer poli
 p4	1125	4.4.3.29	family	legal_hold	erasure_route	withdraws,legal_hold	is	exception	4.4.3.12,4.5.5	Under an erasure_exempt affiliation class or legal_hold the withdraws is admitted and recorded but the descent is refused with reason; the subject's path is 4.5.5	
 p4	1132	4.4.3.29	kernel	content_ingestion	none	*	MAY	states		Producers may partition content into per-subject Contributions so one subject's revocation does not evict another's content	
 p4	1134	4.4.3.29	kernel	withdraw	subject_rule	withdraws	is	restates	2.4.1.1	A per-subject withdraws is admitted exactly as a single-subject one; the rule does not change for more subjects	
-p4	1134	4.4.3.29	kernel	withdraw	projection	withdraws	is	restates	4.4.3.30	Latest-wins and revoke-is-terminal apply per subject; any one subject's terminal withdraws evicts for all	
+p4	1134	4.4.3.29	kernel	withdraw	projection	withdraws	is	restates	4.4.3.30	The consent fold's precedence applies per subject; any one subject's withdraws evicts for all	
 p4	1134	4.4.3.29	kernel	conformance	projection	withdraws	is	states		There is no separate evict event: the withdrawal is the evict; substrates implement the OR over per-subject revocation state	
 p4	1142	4.4.3.30	family	consent_fold	projection	consent	is	states		Consent state rows for subject s are those of its parties, each row's party being the one its signer speaks for at that row, and those of a roster key of a party that speaks for no party	
 p4	1144	4.4.3.30	family	consent_fold	projection	consent	is	states		A subject named but never declaring resolves to unspecified	

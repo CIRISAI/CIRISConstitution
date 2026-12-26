@@ -8,7 +8,7 @@ plain	1f	works today	G3
 plain	2a	works today for the signed act and the reasoning shown first	the detectors are staged: RATCHET#30
 plain	2b	works today	run_kind is staged: CIRISAgent#1249
 plain	2c	works today, test-backed	G4
-plain	2d	works today	moderation ledger rows, CC 3.1.9.2
+plain	2d	works today	moderation ledger rows, CC 3.1.9.2; the protected report is a rule, no code yet
 plain	2e	works today for a joined node	the first-join receipt rule is staged: CIRISServer#693
 plain	2f	works today for scope, revocation, cycle and depth	the 365-day term is staged: CIRISServer#752, CIRISEdge#896; G13
 plain	2g	works today	G20
