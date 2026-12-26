@@ -11,7 +11,7 @@ plain	2c	works today, test-backed	G4
 plain	2d	works today	moderation ledger rows, CC 3.1.9.2; the protected report is a rule, no code yet
 plain	2e	works today for a joined node	the first-join receipt rule is staged: CIRISServer#693
 plain	2f	works today for scope, revocation, cycle and depth	the 365-day term is staged: CIRISServer#752, CIRISEdge#896; G13
-plain	2g	works today	G20
+plain	2g	works today for the agent's own copy	G20; the steward's record is in code in part, the request through the API and an objection, with no register row yet; the public record is a rule, no code yet
 plain	2h	a rule, no code yet	
 plain	3a	works today for the bond, its listed powers and the stop when it lapses, test-backed	the 365-day review term is staged: CIRISServer#752, CIRISEdge#896; G5
 plain	3b	in code; no register row yet	
@@ -23,7 +23,7 @@ plain	4b	works today
 plain	4c	modelled, no code test yet	G10
 plain	4d	works today	measured end to end on the pinned pair; the agent act gate shipped, and serving reads no latch (CC 4.2.1.1)
 plain	4e	modelled	the halt and roster models
-plain	5a	works today	G15; the force path, G16, is staged: CIRISAgent#1250
+plain	5a	works today	G15; two shipped templates with no ongoing commitments stop at once without asking (CC 7.5.5); the force path, G16, is staged: CIRISAgent#1250
 plain	5b	staged: CIRISAgent#1250	in code; G16
 plain	5c	works today	G17, five tests
 plain	5d	works today	one gap, dream edges, G19
@@ -74,7 +74,7 @@ operator	If you hold a steward key for an agent|You accepted the root on the age
 operator	If you hold a steward key for an agent|The bond is a signed row with listed powers.	works today for the bond and its listed powers	the 365-day review term is staged: CIRISServer#752, CIRISEdge#896; the organisation on the bond is in code; no register row yet
 operator	If you hold a steward key for an agent|Tier before operation.	a rule, no code yet	
 operator	If you hold a steward key for an agent|You are the agent's Wise Authority today.	in code; no register row yet	deferral, G24; the duty not to sign reasoning you cannot evaluate does not bind anyone yet
-operator	If you hold a steward key for an agent|Shutdown, in two acts.	works today	
+operator	If you hold a steward key for an agent|Shutdown, in two acts.	works today for the two acts and the agent's own copy	the steward's record is in code in part, the request through the API and an objection, with no register row yet; the public record is a rule, no code yet
 operator	If you hold a steward key for an agent|Identity and upgrades.	works today on the agent	the manager still has paths that restart or force without asking and re-stage a refused update without recording who refused: CIRISManager#27
 operator	If you hold a steward key for an agent|Retirement Standard.	being built: CIRISAgent#1250	
 operator	If you hold a steward key for an agent|The data people choose.	works today	
