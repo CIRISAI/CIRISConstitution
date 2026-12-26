@@ -699,6 +699,14 @@ def recovery_samples():
 
 # ---------------------------------------------------------------- the payloads of nine families (CC 2.6.1.4)
 PAYLOAD_INVALID = "edition2_payload_invalid"
+# The family payloads that are rows: each states cohort_scope (CC 2.1). Filled from family_payloads() on first use.
+class _Placed(set):
+    def __contains__(self, root):
+        if not len(self):
+            self.update(family_payloads())
+        return set.__contains__(self, root)
+PLACED_ROOTS = _Placed()
+GROUP_ROOTS = ("group-roster", "membership-change", "membership-keeps", "membership-resignation")   # each carries group_kind and group
 TRACE_SHAPE = "trace_field_shape_violation"           # a trace:complete payload that breaks its shape (CC 3.1.5)
 LEAF_VOUCH_MAX_MS = 2592000 * 1000                       # leaf_vouch_max_secs (CC 5.1)
 XWING_WRAP = "xwing_hpke_aes256_gcm_hkdf_sha256"         # the wrap_algorithm of a wrap to a room key (CC 2.6.1.11)
@@ -744,12 +752,15 @@ def family_payloads():
             "group_kind": "community", "group": gref(5), "name": "Austin", "version": 2, "members": members,
             "founded_at": t, "consensus_protocol": "majority", "consensus_protocol_entrenched": False,
             "cohort_subkind": "geographic", "membership": "public", "mls": {"gen": 0, "suite": 77},
+            "cohort_scope": "community", "community_id": gref(5),
             "refs": {"head": _ref(1), "also": {"cites": [_ref(2)]}}, "asserted_at": t}),
         "membership-change": ("membership:.stage", {
             "dimension": "membership:widening:v1", "group_kind": "family", "group": gref(5), "member": iref(2),
+            "cohort_scope": "family", "family_id": gref(5),
             "joined_at": t, "effective_at": t, "refs": {"head": _ref(1), "also": {"cites": [_ref(3)]}}, "asserted_at": t}),
         "membership-keeps": ("membership:.stage", {
             "dimension": "membership:keeps:v1", "group_kind": "community", "group": gref(5), "member": iref(2),
+            "cohort_scope": "community", "community_id": gref(5),
             "refs": {"head": _ref(1), "also": {"cites": [_ref(16)]}, "trusted_through": sorted([_ref(17), _ref(18)], key=cde)},
             "asserted_at": t}),
         "membership-resignation": ("membership:.stage", {
@@ -778,7 +789,7 @@ def family_payloads():
             "asserted_at": t}),
         "entity-revocation": ("revocation:.entity_type:.reason", {
             "author": iref(0), "dimension": "revocation:agent:compromised:v1", "revoked_at": t, "effective_at": t,
-            "asserted_at": t}),
+            "cohort_scope": "federation", "asserted_at": t}),
         "takedown-notice": ("takedown_notice:.basis", {
             "author": iref(0), "dimension": "takedown_notice:dmca512:v1", "legal_basis": "dmca512", "claimant": iref(0),
             "content_sha256": dig, "content_holders": [iref(1)], "jurisdiction": "US", "good_faith_statement": "sample",
@@ -798,37 +809,39 @@ def family_payloads():
             "refs": {"also": {"cites": [_ref(38)]}}, "asserted_at": t}),
         "custody-ack": ("custody:.kind", {
             "author": iref(1), "dimension": "custody:ack:v1", "custody_state": "here", "evidence_refs": [dig], "size": 4096,
-            "asserted_at": t}),
+            "cohort_scope": "self", "asserted_at": t}),
         "key-grant": ("key_grant:.axis", {
             "author": iref(0), "dimension": "key_grant:epoch:v1", "axis": "epoch", "recipient_key": iref(3),
             "wrap_algorithm": "x25519_mlkem768_aes256_gcm_hkdf_sha256", "wrapped_dek": bytes(40), "community": gref(5),
-            "minter": iref(0), "epoch": 3, "asserted_at": t}),
+            "minter": iref(0), "epoch": 3, "cohort_scope": "community", "community_id": gref(5), "asserted_at": t}),
         "identity-occurrence": ("identity:occurrence", {
             "author": iref(0), "identity_key_id": iref(0), "occurrence_key_id": iref(3), "device_class": "phone",
             "encryption_pubkeys": {"x25519": bytes([5]) * 32, "ml_kem_768": bytes([6]) * 1184},
             "room_binding_xwing_pubkey": bytes([9]) * 1216, "build_manifest_hash": dig, "refs": {"head": _ref(10), "further_heads": [_ref(11)], "also": {"cites": [_ref(4)]}},
             "cohort_scope": "self", "asserted_at": t, "valid_until": t + 1}),
         "identity-amendment": ("identity_amendment", {
-            "author": iref(3), "amendment_digest": dig, "refs": {"also": {"cites": [_ref(5)]}}, "asserted_at": t}),
+            "author": iref(3), "amendment_digest": dig, "cohort_scope": "self", "refs": {"also": {"cites": [_ref(5)]}}, "asserted_at": t}),
         "deferral-response": ("deferral:response:.outcome", {
             "author": iref(1), "dimension": "deferral:response:approved:v1", "amendment_digest": dig,
-            "deferral_id": "d-17", "refs": {"answers": _ref(6)}, "asserted_at": t}),
+            "deferral_id": "d-17", "cohort_scope": "self", "refs": {"answers": _ref(6)}, "asserted_at": t}),
         "deferral-request": ("deferral:request", {
-            "author": iref(3), "deferral_id": "d-17", "reason_digest": dig, "asserted_at": t,
+            "author": iref(3), "deferral_id": "d-17", "reason_digest": dig, "cohort_scope": "self", "asserted_at": t,
             "valid_until": t + 86400000}),
         "canonical-rebind": ("transport:canonical_rebind", {
             "refs": {"head": _ref(9)}, "transport_destination": {
                 "reticulum_x25519_pubkey": bytes(32), "reticulum_ed25519_pubkey": bytes([1]) * 32, "app_name": "ciris",
                 "aspects": ["node", "transit"], "destination_hash": bytes(16)},
-            "transit_xwing_pubkey": bytes([2]) * 1216, "onion_hop_xwing_pubkey": bytes([3]) * 1216, "asserted_at": t}),
+            "transit_xwing_pubkey": bytes([2]) * 1216, "onion_hop_xwing_pubkey": bytes([3]) * 1216,
+            "cohort_scope": "federation", "asserted_at": t}),
         "admission-unit": ("admission:unit", {
             "author": iref(0), "unit": dig, "capabilities": ["read", "compute"], "cohort_scope": "self", "asserted_at": t,
             "valid_until": t + 86400000}),
         "trust-accepts": ("trust:accepts", {
-            "author": iref(0), "dimension": "trust:accepts:v1", "attached_head_digest": dig, "trust_depth": 1, "asserted_at": t}),
+            "author": iref(0), "dimension": "trust:accepts:v1", "attached_head_digest": dig, "trust_depth": 1,
+            "cohort_scope": "self", "asserted_at": t}),
         "delivery-ack": ("delivery_ack:.stream_id", {
             "author": iref(1), "dimension": "delivery_ack:s1:v1", "stream_id": "s1", "epoch": 3, "k": 12,
-            "chunk_root": dig, "asserted_at": t}),
+            "chunk_root": dig, "cohort_scope": "self", "asserted_at": t}),
         "build-manifest-row": ("provenance:build_manifest:.target", {
             "author": iref(4), "dimension": "provenance:build_manifest:x86_64-unknown-linux-gnu:v1",
             "build": {"project": "ciris-verify", "version": "1.2.3", "manifest_hash": dig, "manifest_size": 2048},
@@ -849,22 +862,22 @@ def family_payloads():
             "author": iref(2), "dimension": "membership:acceptance:v1", "group_kind": "family", "group": gref(5),
             "role": "member", "cohort_scope": "family", "family_id": gref(5), "refs": {"answers": _ref(20)}, "asserted_at": t}),
         "grant-withdrawal": ("trust:.job:.version", {
-            "refs": {"head": _ref(9), "target": _ref(15)}, "lifts": True, "asserted_at": t}),
+            "refs": {"head": _ref(9), "target": _ref(15)}, "lifts": True, "cohort_scope": "federation", "asserted_at": t}),
         "duty-seat-end": ("duty_seat:end", {
             "dimension": "duty_seat:end:v1", "cohort_scope": "community", "community_id": gref(5), "holder": iref(3), "duty": "moderate",
             "refs": {"head": _ref(9)}, "asserted_at": t}),
         "act-ack": ("act:ack", {
-            "author": iref(1), "dimension": "act:ack:v1",
+            "author": iref(1), "dimension": "act:ack:v1", "cohort_scope": "self",
             "refs": {"also": {"ack": sorted([_ref(21), _ref(22)], key=cde)}}, "asserted_at": t}),
         "objection-vote": ("objection:.state", {
             "author": iref(1), "dimension": "objection:raised:v1", "cohort": "self", "cohort_key_id": "fed-1",
             "cohort_scope": "self", "grounds": "sample", "refs": {"answers": _ref(23)}, "asserted_at": t}),
         "window-step": ("window:.state", {
-            "author": iref(1), "dimension": "window:held:v1", "refs": {"target": _ref(27)}, "asserted_at": t}),
+            "author": iref(1), "dimension": "window:held:v1", "cohort_scope": "self", "refs": {"target": _ref(27)}, "asserted_at": t}),
         "mesh-config-row": ("mesh_config:.key", {
             "author": iref(1), "dimension": "mesh_config:antientropy.round_secs:v1", "mesh_config_key": "antientropy.round_secs",
             "value": 120, "root_ref": "sample-root", "form": "emergency", "valid_until": t + MESH_CONFIG_EMERGENCY_MS,
-            "grounds": "sample", "refs": {"head": _ref(9)}, "asserted_at": t}),
+            "grounds": "sample", "cohort_scope": "federation", "refs": {"head": _ref(9)}, "asserted_at": t}),
         "owner-binding": ("ownership:.relation:.target_kind:.version", {
             "author": iref(0), "dimension": "ownership:responsible_party:node:v1", "delegation_purpose": "owner_binding",
             "scope": sorted(["infra:attest", "infra:serve"], key=cde), "delegation_valid_until": t + 86400000,
@@ -895,7 +908,7 @@ def family_payloads():
             "evidence_refs": [dig, [-16, bytes([6]) * 32], [-16, bytes([8]) * 32]], "score": 1000000, "confidence": 900000,
             "body": {"bound": Tag(4, [-2, 5]), "unit": "ratio", "basis": "price"}, "asserted_at": t}),
         "trace-complete": ("trace:.form:.version", {
-            "trace": {"trace_level": "generic", "components": []}, "run_kind": "production",
+            "trace": {"trace_level": "generic", "components": []}, "run_kind": "production", "cohort_scope": "federation",
             "refs": {"head": _ref(24), "also": {"cites": [_ref(25)]}}}),
         "holon-stake": ("holon:stake", {
             "author": iref(1), "dimension": "holon:stake:v1", "cohort_scope": "federation", "spec": "ciris/hsl/0", "stake": "sample.stake",
@@ -999,6 +1012,7 @@ def family_payload_samples():
     D = lambda root, *k: cde(_without(P[root], *k))
     return [
         ("group-roster", "group:roster payload", cde(P["group-roster"]), [
+            ("a row placed at no scope", D("group-roster", "cohort_scope")),
             ("a roster version with no members", D("group-roster", "members")),
             ("a roster version that states no MLS group", D("group-roster", "mls")),
             ("a roster version under a suite outside the two", W("group-roster", mls={"gen": 0, "suite": 1})),
@@ -1007,10 +1021,12 @@ def family_payload_samples():
             ("an entrenchment written as text", W("group-roster", consensus_protocol_entrenched="true")),
             ("a member's joined_at as text", W("group-roster", members=[{"key": iref(0), "joined_at": "2026-11-14T00:00:00Z"}]))]),
         ("membership-change", "membership:{stage} payload", cde(P["membership-change"]), [
+            ("a row placed at no scope", D("membership-change", "cohort_scope")),
             ("a widening with no refs", D("membership-change", "refs")),
             ("a change to a group of another kind", W("membership-change", group_kind="room")),
             ("a reason in free text", W("membership-change", reason="spam"))]),
         ("membership-keeps", "membership:keeps payload", cde(P["membership-keeps"]), [
+            ("a row placed at no scope", D("membership-keeps", "cohort_scope")),
             ("a keeps row naming no member", D("membership-keeps", "member")),
             ("a keeps row with no refs", D("membership-keeps", "refs")),
             ("a keeps row in a group of another kind", W("membership-keeps", group_kind="room")),
@@ -1078,6 +1094,7 @@ def family_payload_samples():
             ("an eviction without its signer's proof", W("occurrence-revocation", refs={"head": _ref(10)})),
             ("an eviction whose proof is under another role", W("occurrence-revocation", refs={"head": _ref(10), "also": {"ack": [_ref(13)]}}))]),
         ("entity-revocation", "revocation:{entity_type}:{reason} payload", cde(P["entity-revocation"]), [
+            ("a row placed at no scope", D("entity-revocation", "cohort_scope")),
             ("an entity revocation with no author", D("entity-revocation", "author")),
             ("an entity revocation with revoked_at as text", W("entity-revocation", revoked_at="2026-11-14T00:00:00Z"))]),
         ("takedown-notice", "takedown_notice:{basis} payload", cde(P["takedown-notice"]), [
@@ -1105,9 +1122,11 @@ def family_payload_samples():
         ("takedown-notice", "takedown_notice:steward_purge payload", cde(purge_notice()), [
             ("a purge whose refs are a bare reference", cde(dict(purge_notice(), refs=_ref(9))))]),
         ("custody-ack", "custody:{kind} payload", cde(P["custody-ack"]), [
+            ("a row placed at no scope", D("custody-ack", "cohort_scope")),
             ("a report on two blobs", W("custody-ack", evidence_refs=[[-16, bytes([7]) * 32], [-16, bytes([8]) * 32]])),
             ("a custody_state outside the two", W("custody-ack", custody_state="lost"))]),
         ("key-grant", "key_grant:{axis} payload", cde(P["key-grant"]), [
+            ("a row placed at no scope", D("key-grant", "cohort_scope")),
             ("a grant under the v1 wrap", W("key-grant", wrap_algorithm="hpke_rfc9180_base_x25519_aes_gcm")),
             ("a wrapped key in base64", W("key-grant", wrapped_dek="AAAA")),
             ("a grant with no axis", D("key-grant", "axis")),
@@ -1130,21 +1149,26 @@ def family_payload_samples():
             ("an occurrence naming no self-roster head", W("identity-occurrence", refs={"also": {"cites": [_ref(4)]}})),
             ("an occurrence whose refs carry a role a self-roster row does not", W("identity-occurrence", refs={"head": _ref(10), "answers": _ref(12)}))]),
         ("identity-amendment", "identity_amendment payload", cde(P["identity-amendment"]), [
+            ("a row placed at no scope", D("identity-amendment", "cohort_scope")),
             ("an amendment digest in hex, the earlier form", W("identity-amendment", amendment_digest="cd" * 32)),
             ("an amendment naming no approval", D("identity-amendment", "refs"))]),
         ("deferral-response", "deferral:response:{outcome} payload", cde(P["deferral-response"]), [
+            ("a row placed at no scope", D("deferral-response", "cohort_scope")),
             ("an approval's amendment digest in hex", W("deferral-response", amendment_digest="cd" * 32)),
             ("a response naming no request", D("deferral-response", "refs")),
             ("a response with no deferral_id", D("deferral-response", "deferral_id"))]),
         ("deferral-request", "deferral:request payload", cde(P["deferral-request"]), [
+            ("a row placed at no scope", D("deferral-request", "cohort_scope")),
             ("a reason digest in hex", W("deferral-request", reason_digest="ab" * 32)),
             ("a request with no end", D("deferral-request", "valid_until")),
             ("a request with no reason_digest", D("deferral-request", "reason_digest")),
             ("a request with no deferral_id", D("deferral-request", "deferral_id"))]),
         ("canonical-rebind", "transport:canonical_rebind payload", cde(P["canonical-rebind"]), [
+            ("a row placed at no scope", D("canonical-rebind", "cohort_scope")),
             ("a re-bind naming no bundle", D("canonical-rebind", "refs")),
             ("a re-bind with a transit key of 1184 bytes", W("canonical-rebind", transit_xwing_pubkey=bytes(1184)))]),
         ("admission-unit", "admission:unit payload", cde(P["admission-unit"]), [
+            ("a row placed at no scope", D("admission-unit", "cohort_scope")),
             ("a unit digest in hex", W("admission-unit", unit="ab" * 32)),
             ("a capability outside the closed set", W("admission-unit", capabilities=["compute", "shell"])),
             ("an admission with no capability", W("admission-unit", capabilities=[])),
@@ -1162,6 +1186,7 @@ def family_payload_samples():
         ("ceg-statement", "an admission:unit statement whose receipt is no COSE_Sign1",
          statement(P["admission-unit"], rtype="scores", family="admission:unit", unprotected={394: [cde([bytes(4), {}, None, bytes(64)])]}), []),
         ("trust-accepts", "an acceptance edge that attaches a root", cde(family_payloads()["trust-accepts"][1]), [
+            ("a row placed at no scope", D("trust-accepts", "cohort_scope")),
             ("an attached head digest as hex text", cde(dict(family_payloads()["trust-accepts"][1], attached_head_digest="07" * 32))),
             ("a trust depth of 6", cde(dict(family_payloads()["trust-accepts"][1], trust_depth=6)))]),
         ("trust-accepts", "a transparency edge carrying its service's COSE key", cde(service_edge()), [
@@ -1170,6 +1195,7 @@ def family_payload_samples():
         ("trust-accepts", "an edge on the admission walk", cde(admission_edge()), [
             ("an edge with no author", cde(_without(admission_edge(), "author")))]),
         ("delivery-ack", "delivery_ack:{stream_id} payload", cde(P["delivery-ack"]), [
+            ("a row placed at no scope", D("delivery-ack", "cohort_scope")),
             ("an ack with no chunk index", D("delivery-ack", "k")),
             ("a chunk root as bare bytes", W("delivery-ack", chunk_root=bytes(32)))]),
         ("build-manifest-row", "provenance:build_manifest:{target} payload", cde(P["build-manifest-row"]), [
@@ -1210,6 +1236,7 @@ def family_payload_samples():
             ("an acceptance of a grant with no author", cde(_without(grant_reply(), "author"))),
             ("an acceptance naming no grant", cde(_without(grant_reply(), "refs")))]),
         ("grant-withdrawal", "the payload of a counted withdraws of a grant", cde(P["grant-withdrawal"]), [
+            ("a row placed at no scope", D("grant-withdrawal", "cohort_scope")),
             ("a withdrawal naming nothing", D("grant-withdrawal", "refs")),
             ("lifts written as false", W("grant-withdrawal", lifts=False))]),
         ("duty-seat-end", "duty_seat:end payload", cde(P["duty-seat-end"]), [
@@ -1219,6 +1246,7 @@ def family_payload_samples():
             ("an end placed at no scope", D("duty-seat-end", "cohort_scope")),
             ("a duty written as a number", W("duty-seat-end", duty=1))]),
         ("act-ack", "act:ack payload", cde(P["act-ack"]), [
+            ("a row placed at no scope", D("act-ack", "cohort_scope")),
             ("a receipt with no refs", D("act-ack", "refs")),
             ("a receipt with no dimension", D("act-ack", "dimension")),
             ("acts as one bare reference", W("act-ack", refs={"also": {"ack": _ref(21)}})),
@@ -1291,6 +1319,7 @@ def family_payload_samples():
         ("holon-claim", "holon:claim payload of a claim that follows a stake", cde(holon_staked()), [
             ("a stake's row named as a bare reference", cde(holon_staked(refs={"also": {"cites": _ref(36)}})))]),
         ("trace-complete", "trace:complete payload, the trace inline", cde(P["trace-complete"]), [
+            ("a row placed at no scope", D("trace-complete", "cohort_scope")),
             ("a trace that states no run_kind", D("trace-complete", "run_kind")),
             ("a run_kind outside the six", W("trace-complete", run_kind="test")),
             ("a trace that is not a map", W("trace-complete", trace="a trace as text")),
@@ -1493,11 +1522,13 @@ def family_payload_samples():
             ("a vote placed at no scope", D("objection-vote", "cohort_scope")),
             ("grounds as a number", W("objection-vote", grounds=7))]),
         ("mesh-config-row", "mesh_config:{key} payload of an emergency relief", cde(P["mesh-config-row"]), [
+            ("a row placed at no scope", D("mesh-config-row", "cohort_scope")),
             ("a relief with no value", D("mesh-config-row", "value")),
             ("a value as text", W("mesh-config-row", value="120")),
             ("a form outside the two", W("mesh-config-row", form="standing")),
             ("a relief with no bundle", D("mesh-config-row", "refs"))]),
         ("window-step", "window:{state} payload of a held row", cde(P["window-step"]), [
+            ("a row placed at no scope", D("window-step", "cohort_scope")),
             ("a held row with no author", D("window-step", "author")),
             ("a held row with no refs", D("window-step", "refs")),
             ("a held row with no dimension", D("window-step", "dimension")),
@@ -1533,8 +1564,17 @@ def family_payload_rule(root, p, family=None):
         return FAMILY_UNREGISTERED                        # no family stands under the stem: the payload is never read
     dim = p.get("dimension", "")
     cs = p.get("cohort_scope")
+    if cs is None and root in PLACED_ROOTS and not (root == "identity-occurrence" and "transport_destination" in p):
+        return PAYLOAD_INVALID                            # every row states its placement (CC 2.1); a seat's binding waits
     if cs is not None and (("community_id" in p) != (cs in ("community", "affiliations")) or ("family_id" in p) != (cs == "family")):
         return PAYLOAD_INVALID                            # the group member the scope asks, and no other (CC 2.1)
+    if root in GROUP_ROOTS and cs is not None:
+        kind, here = (("family", p.get("family_id")) if cs == "family" else
+                      ("community", p.get("community_id")) if cs in ("community", "affiliations") else (None, None))
+        if kind is None or p.get("group_kind") != kind or p.get("group") != here:
+            return PAYLOAD_INVALID                        # a row of a group is placed in that group, and names it once (CC 2.1)
+    if root == "key-grant" and p.get("axis") == "epoch" and cs in ("community", "affiliations") and p.get("community") != p.get("community_id"):
+        return PAYLOAD_INVALID                            # an epoch grant placed in a community is placed in the epoch's own (CC 2.1)
     if len(p.get("refs", {}).get("trusted_through", [])) > TIPS_MAX:
         return TIPS_TOO_MANY                              # at most 64 tips on any row (CC 3.1.3.2)
     if root == "membership-keeps":
@@ -2103,6 +2143,15 @@ def family_payload_rule_checks():
         ("membership-change", dict(P["membership-change"][1], dimension="membership:proposal:v1"), None),
         ("membership-change", _without(P["membership-change"][1], "joined_at"), None),
         ("membership-change", dict(P["membership-change"][1], refs={"also": {"cites": [_ref(3)]}}), None),
+        ("group-roster", dict(P["group-roster"][1], community_id=gref(6)), None),                       # two groups in one row
+        ("group-roster", dict(P["group-roster"][1], group_kind="family"), None),                        # a family's roster placed at community
+        ("membership-change", dict(_without(P["membership-change"][1], "family_id"), cohort_scope="self"), None),   # a row of a group placed outside it
+        ("membership-change", dict(P["membership-change"][1], family_id=gref(6)), None),
+        ("membership-keeps", dict(P["membership-keeps"][1], community_id=gref(6)), None),
+        ("membership-resignation", dict(P["membership-resignation"][1], community_id=gref(6)), None),
+        ("key-grant", dict(P["key-grant"][1], community_id=gref(6)), None),                             # an epoch grant placed in another community
+        ("custody-ack", _without(P["custody-ack"][1], "cohort_scope"), None),                           # a row placed at no scope
+        ("act-ack", _without(P["act-ack"][1], "cohort_scope"), None),
         ("membership-keeps", dict(P["membership-keeps"][1], author=iref(0)), None),
         ("membership-keeps", dict(P["membership-keeps"][1], refs=_without(P["membership-keeps"][1]["refs"], "head")), None),
         ("membership-keeps", dict(P["membership-keeps"][1], refs=_without(P["membership-keeps"][1]["refs"], "also")), None),

@@ -58,3 +58,4 @@ multiplicity_n_min	2 by default, substrate-side and pinned per corpus kind; neve
 build_manifest_max_bytes	1,048,576 bytes (1 MiB): a build manifest blob is never longer, and its length is checked before it is decoded	3.1.2.1		
 file_manifest_max_bytes	8,388,608 bytes (8 MiB): a file-tree manifest blob is never longer, and its length is checked before it is decoded	3.1.2.1		
 delegate_weight_cap	0.5 × root_trust, consumer default: the trust weight one terminal delegate may gather from one root attester	4.1.1		
+retirement_objection_window_secs	300 s: the objection window of a planned retirement, unless the decider's record names a longer one	7.5.5		
