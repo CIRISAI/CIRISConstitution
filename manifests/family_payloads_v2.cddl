@@ -396,9 +396,9 @@ view-consent = {
   * tstr => ceg-value,
 }
 
-; identity:occurrence (CC 3.3.6): authored by a live roster key of the identity; the occurrence key's own statement is the second voice. Its binding members (the X-Wing keys, the opt-out) are those of transport-destination-binding.
+; identity:occurrence (CC 3.3.6): authored by a live roster key of the identity, or by the owner of an agent; the occurrence key's own statement is the second voice. Its binding members (the X-Wing keys, the opt-out) are those of transport-destination-binding.
 identity-occurrence = {
-  "author": identity-ref,                   ; A live roster key's identity: the identity named by identity_key_id.
+  "author": identity-ref,                   ; The identity named by identity_key_id, by a live roster key; on an agent's occurrence, the agent's owner.
   "identity_key_id": identity-ref,          ; The identity the occurrence speaks for: a person's, or an agent's own; on a row that seats a further room key, the voice.
   "occurrence_key_id": identity-ref,        ; The participant's key, equal to the CWT sub; its own statement over the payload is the second voice.
   "device_class": "phone" / "laptop" / "server" / "embedded" / "agent" / "service", ; A closed set; agent stands only under an agent's own identity.
@@ -426,10 +426,10 @@ encryption-pubkeys = {
 
 ; The refs of a self-roster row (CC 3.3.6.4): the head it stands on, required; a closed map.
 self-roster-refs = {
-  "head": row-ref,                          ; The last landed self-roster row the signer stood on, a bind, an eviction or the landing of either; the first bind names the genesis key's own record.
+  "head": row-ref,                          ; The last landed self-roster row the signer stood on, a bind, an eviction or the landing of either; the first bind, and every bind of a key of an agent, names the genesis key's own record.
   ? "further_heads": row-ref-set,           ; The other tips the row merges, as a roster version names them: a set. (where the row merges tips)
   ? "target": row-ref,                      ; The occurrence this one supersedes. (on a supersession)
-  ? "also": { + also-role => row-ref-set }, ; The build manifest's provenance row, and a seat's key record, under the role cites. (where the row names another row)
+  ? "also": { + also-role => row-ref-set }, ; The build manifest's provenance row, a seat's key record, and on an agent's occurrence the owner-binding of the agent, under the role cites. (where the row names another row)
 }
 
 ; identity_amendment (CC 3.1.5): authored by the agent's occurrence key; sub is the agent's identity.
