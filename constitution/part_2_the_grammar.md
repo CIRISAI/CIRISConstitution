@@ -529,7 +529,7 @@ The wire stays minimal precisely because the richness lives in how consumers *re
 | **Scope** | At what scale does the claim apply | self / family / community / affiliations / species / biosphere / federation |
 | **Inter-attestation relations** | How does this attestation relate to others | standalone / refers-to / supersedes / withdraws / recants / corroborates / contradicts / clarifies |
 
-`biosphere` is a distinct Scope value from `species` (which is the Homo sapiens cohort). See [CC 4.1](part_4_composition_governance.md#4.1) for the `planet` colloquial alias note.
+`biosphere` is a distinct Scope value from `species` (which is the Homo sapiens cohort). `planet` is no value of `cohort_scope` and no alias of one: it is a value of `goal:{scale}`, a different axis ([CC 3.1.9.7](part_3_the_namespace.md#3.1.9.7)).
 
 ## 2.6 `foreword` — Canonical form and the signed object
 

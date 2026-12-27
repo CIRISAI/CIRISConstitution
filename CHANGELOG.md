@@ -12,6 +12,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 - A device's class is stated on its occurrence at `self` and read there alone (3.3.7, 6.1.5.3, 2.6.1.4). A row placed wider need not state one, since only the owner's own nodes read it. A seat's binding that a genesis bundle names still states `server` (2.6.1.11).
 - An owner-binding counts toward ownership only where the node's own key cosigned it (3.2). The clause that let a node's genesis record carry it named nothing on the wire.
 - An occurrence that states no `cohort_scope` waits on a Valid bundle that names it as a seat's binding (5.4.6, 2.6.1.11). One sentence called it Invalid.
+- `planet` is no value of `cohort_scope` and no alias of one (2.5). The sentence pointed to an alias note that no section has; `planet` is a value of `goal:{scale}`, a different axis (3.1.9.7).
 - A contact request MAY carry a name its sender chose, sealed with the request (5.4.6). It is the sender's claim, no row, off by default on a minor's node, and dropped with the request.
 - Open items stated (8.3.4): the rule for an agent's further keys is computed by no kernel and no verifier and checked by no model, and no sentence answers a later record of a machine's key that states a person's role. The reference kernel seats a key from a row the agent's own key authors. It reads every route row of a key together, so a node still carries its route on one row.
 
