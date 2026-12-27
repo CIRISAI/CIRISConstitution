@@ -2352,7 +2352,7 @@ p8	x	8.11.29	mechanism	wire	body	accord	is	states	2.6.3	Earlier-form accord invo
 p4	93	4.2.1.1	mechanism	signature	none	accord	is	restates	2.6.1.7	Each accord invocation statement carries the composite signature of 2.6.1.7	
 p4	93	4.2.1.1	family	cosign	cosign_rule	accord	is	states		A constitutional halt is one holder's statement; a consumer verifies the row's one statement against the holders of the bundle in force and halts	
 p4	95	4.2.1.1	family	halt	none	accord	is	states		A halt is one self-contained row signed by any holder with a holder-minted nonce; it fires on receipt at every node holding a live acceptance edge	
-p4	95	4.2.1.1	family	halt	freshness	accord	is	states		A receiving node halts in the same step and latches; the latch is idempotent so a replayed or second row changes nothing; the nonce is single-use within valid_until	
+p4	95	4.2.1.1	family	halt	freshness	accord	is	states		A receiving node halts in the same step and latches; a row held twice changes nothing, and a second halt latches by itself with its own fuse; the nonce is single-use within valid_until	
 p4	95	4.2.1.1	family	halt	none	accord	MAY	states		A holder may sign a halt in advance and keep it sealed offline; publication may ride any channel reaching one subscribed node	
 p4	95	4.2.1.1	family	halt	none	accord	is	states		A stolen sealed halt row that is published is a false halt, recoverable by resumption	
 p4	95	4.2.1.1	family	accord	none	accord	is	restates	4.2.6	The holders a consumer verifies a halt against are those of the bundle in force: its genesis and every later bundle counted on it	

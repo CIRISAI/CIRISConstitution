@@ -117,13 +117,29 @@ jobs:
           grep -q 'Invariant Inv_LatchedHeldEdge is violated' b.log || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h8" -deadlock -config AccordHaltRow.cfg AccordHaltRow.tla || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h9" -deadlock -config AccordHaltRow_stranger.cfg AccordHaltRow.tla | tee r1.log
-          grep -q 'Invariant Inv_HaltFromHolder is violated' r1.log || exit 1
+          grep -q 'Action property Prop_HaltFromHolder is violated' r1.log || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h10" -deadlock -config AccordHaltRow_anytarget.cfg AccordHaltRow.tla | tee r2.log
-          grep -q 'Invariant Inv_LifecycleNamesHalt is violated' r2.log || exit 1
+          grep -q 'Action property Prop_LifecycleNamesHalt is violated' r2.log || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h11" -deadlock -config AccordHaltRow_discard.cfg AccordHaltRow.tla | tee r3.log
-          grep -q 'Inv_HolderHaltLatchable is violated' r3.log || exit 1
-          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h12" -deadlock -config AccordHaltRow_reach_h4.cfg AccordHaltRow.tla | tee r4.log
-          grep -q 'NeverLatchedOnH4 is violated' r4.log || exit 1
+          grep -q 'Invariant Inv_HolderHaltLatchable is violated' r3.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h12" -deadlock -config AccordHaltRow_chained.cfg AccordHaltRow.tla | tee r4.log
+          grep -q 'Invariant Inv_PauseBounded is violated' r4.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h13" -deadlock -config AccordHaltRow_dropsecond.cfg AccordHaltRow.tla | tee r5.log
+          grep -q 'Invariant Inv_NoHaltLost is violated' r5.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h14" -deadlock -config AccordHaltRow_norecord.cfg AccordHaltRow.tla | tee r6.log
+          grep -q 'Action property Prop_LatchOnce is violated' r6.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h15" -deadlock -config AccordHaltRow_reach_h4.cfg AccordHaltRow.tla | tee r7.log
+          grep -q 'Invariant NeverLatchedOnH4 is violated' r7.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h16" -deadlock -config AccordHaltRow_reach_two.cfg AccordHaltRow.tla | tee r8.log
+          grep -q 'Invariant NeverTwoStanding is violated' r8.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h17" -deadlock -config AccordHaltRow_reach_confirm.cfg AccordHaltRow.tla | tee r9.log
+          grep -q 'Invariant NeverConfirmed is violated' r9.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h18" -deadlock -config AccordHaltRow_reach_early_resume.cfg AccordHaltRow.tla | tee r10.log
+          grep -q 'Invariant NeverResumedBeforeArrival is violated' r10.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h19" -deadlock -config AccordHaltRow_reach_removed.cfg AccordHaltRow.tla | tee r11.log
+          grep -q 'Action property NeverResumedAfterRemoval is violated' r11.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h20" -deadlock -config AccordHaltRow_reach_early_confirm.cfg AccordHaltRow.tla | tee r12.log
+          grep -q 'Action property NeverEarlyConfirmLatches is violated' r12.log || exit 1
       - name: The members' lift of a moderator's act closes; a count over later joiners is shown to fail
         working-directory: formal/moderation_lift
         run: |

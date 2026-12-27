@@ -103,4 +103,5 @@ persist/identity:occurrence/class required at every placement	persist	door	state
 verify/identity:occurrence/class required to link a key	verify	door	stated	identity:occurrence	class required to link a key	CC 3.3.7	-	-	C592
 persist/identity:occurrence/route read across placements	persist	fold	stated	identity:occurrence	route read across placements	CC 3.3.6.2	-	-	C593
 persist/identity:occurrence/an agent's own key adds a key	persist	signer	stated	identity:occurrence	an agent's own key adds a key	CC 3.3.6	-	-	C594
+verify/accord:invoke:constitutional:{halt_id}/the latch keeps one halt	verify	fold	stated	accord:invoke:constitutional:{halt_id}	the latch keeps one halt	CC 4.2.1.1	-	-	C595
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not

@@ -22,6 +22,13 @@
    "reason": "which keys sign as an identity is the verifier's step 8, and the oracle is handed rows whose author is already read",
    "cc_ref": "CC 3.3.7",
    "quote": "Only the owner's own nodes read it, so a row placed wider than `self` need not state a class, and no reader takes a node's class from one."
+  },
+  {
+   "id": "verify/accord:invoke:constitutional:{halt_id}/the latch keeps one halt",
+   "status": "stated",
+   "reason": "the latch is the verifier's own state machine over the instants a node received its rows, and the oracle is handed rows and no receipt order",
+   "cc_ref": "CC 4.2.1.1",
+   "quote": "A second halt is a halt of its own."
   }
  ]
 }

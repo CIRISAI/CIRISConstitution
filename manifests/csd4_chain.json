@@ -3,7 +3,7 @@
   "source": "tools/build_csd4_chain.py",
   "pins": {
    "state_table_sha256": "74abb4a05ddf57bf612c0129509d55df4fdb67d8e101ec3e357e18d0cd950a1a",
-   "invariants_sha256": "3bf89d87d99a383e3e2c0e566b4b99b90a964dae59672b92982f55bbd32d78d7",
+   "invariants_sha256": "0591e346ee4ee19358b2088e043f81eec8eef3043b180998e952b96523f1e045",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
    "claims_sha256": "da2c82304958309ac1da7eff1186a7d70b402ac5dc37ae74c4390571ea5f965c",
@@ -29,7 +29,7 @@
   "counts": {
    "atoms": 156,
    "states": 240,
-   "invariants": 341,
+   "invariants": 344,
    "claims": 613,
    "entries": 20,
    "refusal_tokens": 177
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "40ff1463a6ad1ea20a49ca671172ace24859a161fa2a4be6ba7da6ca3e1d18e1"
+  "chain_sha256": "cc94bd57a187e7f86b4d5f82460c9d7728a174e931c2ad49f49413eaf3bac497"
  },
  "chain": [
   {
@@ -5249,8 +5249,8 @@
      "inv_id": "AW.holder",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_HaltFromHolder",
-     "kind": "safety",
+     "symbol": "Prop_HaltFromHolder",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; stranger twin fails"
     },
@@ -5262,6 +5262,33 @@
      "kind": "safety",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; discard twin fails"
+    },
+    {
+     "inv_id": "AW.nolost",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_NoHaltLost",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained and drop-second twins fail"
+    },
+    {
+     "inv_id": "AW.bound",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_PauseBounded",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained twin fails"
+    },
+    {
+     "inv_id": "AW.once",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_LatchOnce",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; no-record twin fails"
     },
     {
      "inv_id": "AD.halt",
@@ -5393,8 +5420,8 @@
      "inv_id": "AW.names",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_LifecycleNamesHalt",
-     "kind": "safety",
+     "symbol": "Prop_LifecycleNamesHalt",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; anytarget twin fails"
     },
@@ -6082,8 +6109,8 @@
      "inv_id": "AW.holder",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_HaltFromHolder",
-     "kind": "safety",
+     "symbol": "Prop_HaltFromHolder",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; stranger twin fails"
     },
@@ -6091,8 +6118,8 @@
      "inv_id": "AW.names",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_LifecycleNamesHalt",
-     "kind": "safety",
+     "symbol": "Prop_LifecycleNamesHalt",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; anytarget twin fails"
     },
@@ -6113,6 +6140,33 @@
      "kind": "safety",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; discard twin fails"
+    },
+    {
+     "inv_id": "AW.nolost",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_NoHaltLost",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained and drop-second twins fail"
+    },
+    {
+     "inv_id": "AW.bound",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_PauseBounded",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained twin fails"
+    },
+    {
+     "inv_id": "AW.once",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_LatchOnce",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; no-record twin fails"
     }
    ],
    "claims": [
@@ -6520,8 +6574,8 @@
      "inv_id": "AW.holder",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_HaltFromHolder",
-     "kind": "safety",
+     "symbol": "Prop_HaltFromHolder",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; stranger twin fails"
     },
@@ -6533,6 +6587,33 @@
      "kind": "safety",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; discard twin fails"
+    },
+    {
+     "inv_id": "AW.nolost",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_NoHaltLost",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained and drop-second twins fail"
+    },
+    {
+     "inv_id": "AW.bound",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_PauseBounded",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained twin fails"
+    },
+    {
+     "inv_id": "AW.once",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_LatchOnce",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; no-record twin fails"
     },
     {
      "inv_id": "AD.halt",
@@ -6673,8 +6754,8 @@
      "inv_id": "AW.names",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_LifecycleNamesHalt",
-     "kind": "safety",
+     "symbol": "Prop_LifecycleNamesHalt",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; anytarget twin fails"
     },

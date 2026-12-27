@@ -11,10 +11,10 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 104,
+  "total": 105,
   "by_status": {
    "runnable": 77,
-   "stated": 23,
+   "stated": 24,
    "wording-only": 4
   },
   "by_implementer": {
@@ -22,14 +22,14 @@
    "edge": 2,
    "persist": 97,
    "tooling": 3,
-   "verify": 1
+   "verify": 2
   },
   "by_kind": {
    "audience": 5,
    "cosign": 8,
    "count": 4,
    "door": 29,
-   "fold": 10,
+   "fold": 11,
    "freshness": 2,
    "lifecycle": 9,
    "signer": 29,
@@ -9243,6 +9243,30 @@
     "census_cell": null
    },
    "reason": "the oracle's seat rule is handed no class and no author apart from the signer, as the shipped one is",
+   "gap": "no such answer"
+  },
+  {
+   "id": "verify/accord:invoke:constitutional:{halt_id}/the latch keeps one halt",
+   "implementer": "verify",
+   "family": "accord:invoke:constitutional:{halt_id}",
+   "where": "the latch keeps one halt",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C595"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 4.2.1.1",
+    "quote": "A second halt is a halt of its own."
+   },
+   "shipped": {
+    "value": "the latch keeps one halt: a halt applied while another stands is dropped, a halt latches although a counted resumption that names it is held, a confirmation applied before its halt is dropped, and a lapse leaves no record",
+    "source": "CIRISVerify at its 27.3.0 head (formal/derivation/text_conflicts.tsv C595)",
+    "census_cell": null
+   },
+   "reason": "the latch is the verifier's own state machine over the instants a node received its rows, and the oracle is handed rows and no receipt order",
    "gap": "no such answer"
   },
   {

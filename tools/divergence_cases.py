@@ -658,6 +658,11 @@ def cases():
         "an occurrence that the agent's own key authors for another key, with both voices, seats that key under the agent's identity", "no such answer",
         "the oracle's seat rule is handed no class and no author apart from the signer, as the shipped one is",
         shipped_source="CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C594)"))
+    E.append(stated("verify", 'accord:invoke:constitutional:{halt_id}', 'the latch keeps one halt', 'fold', ['C595'], 'CC 4.2.1.1',
+        "A second halt is a halt of its own.",
+        "the latch keeps one halt: a halt applied while another stands is dropped, a halt latches although a counted resumption that names it is held, a confirmation applied before its halt is dropped, and a lapse leaves no record", "no such answer",
+        "the latch is the verifier's own state machine over the instants a node received its rows, and the oracle is handed rows and no receipt order",
+        shipped_source="CIRISVerify at its 27.3.0 head (formal/derivation/text_conflicts.tsv C595)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
