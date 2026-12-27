@@ -6,7 +6,7 @@
    "invariants_sha256": "3bf89d87d99a383e3e2c0e566b4b99b90a964dae59672b92982f55bbd32d78d7",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "a2219066937f3c1d2acf8d47a28daf95b72c4b6fcdf71190cdd80b0ae6114af0",
+   "claims_sha256": "da2c82304958309ac1da7eff1186a7d70b402ac5dc37ae74c4390571ea5f965c",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -30,7 +30,7 @@
    "atoms": 156,
    "states": 240,
    "invariants": 341,
-   "claims": 610,
+   "claims": 613,
    "entries": 20,
    "refusal_tokens": 176
   },
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "3c402eeca9df5a3db825d10f46f5da6369f42e57849b9e675e4c928669e41211"
+  "chain_sha256": "66c3c5b848ea4c02202f91ee8427b54726b1bc15556e610d0997713b72b036a3"
  },
  "chain": [
   {
@@ -9499,6 +9499,30 @@
      ]
     },
     {
+     "claim_id": "CLM-agent-added-keys",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-keeps-at-self",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-self-roster-key-id",
      "cc_ref": "3.3.6.4",
      "status": "staged",
@@ -12099,6 +12123,30 @@
       {
        "kind": "staged",
        "ticket": "CIRISPersist#1116"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-added-keys",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-keeps-at-self",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
       }
      ]
     }
@@ -14814,6 +14862,18 @@
        ]
       }
      ]
+    },
+    {
+     "claim_id": "CLM-occurrence-class-at-self",
+     "cc_ref": "3.3.7",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
+      }
+     ]
     }
    ],
    "promised_by": [
@@ -14974,6 +15034,18 @@
        "symbols": [
         "covers"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-occurrence-class-at-self",
+     "cc_ref": "3.3.7",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
       }
      ]
     }
@@ -17994,6 +18066,30 @@
       {
        "kind": "staged",
        "ticket": "CIRISPersist#1116"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-added-keys",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-keeps-at-self",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
       }
      ]
     }
@@ -33989,6 +34085,30 @@
        "ticket": "CIRISPersist#1116"
       }
      ]
+    },
+    {
+     "claim_id": "CLM-agent-added-keys",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-keeps-at-self",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
+      }
+     ]
     }
    ],
    "promised_by": [
@@ -42552,6 +42672,18 @@
        "symbols": [
         "covers"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-occurrence-class-at-self",
+     "cc_ref": "3.3.7",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1384"
       }
      ]
     }
