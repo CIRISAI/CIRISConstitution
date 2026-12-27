@@ -663,6 +663,11 @@ def cases():
         "the latch keeps one halt: a halt applied while another stands is dropped, a halt latches although a counted resumption that names it is held, a confirmation applied before its halt is dropped, and a lapse leaves no record", "no such answer",
         "the latch is the verifier's own state machine over the instants a node received its rows, and the oracle is handed rows and no receipt order",
         shipped_source="CIRISVerify at its 27.3.0 head (formal/derivation/text_conflicts.tsv C595)"))
+    E.append(stated("persist", 'mls:commit', 'a Commit of a leaf that has ended stands', 'fold', ['C596'], 'CC 5.1',
+        "A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands.",
+        "a Commit is read at the roster head it names, so one that a leaf sends after its member's removal, naming the head from before it, stands as a branch and spends the KeyPackages it names", "no such answer",
+        "the oracle reads a Commit at the roster head it names, as the shipped kernel does, and is handed no end that a reader holds",
+        shipped_source="CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C596)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

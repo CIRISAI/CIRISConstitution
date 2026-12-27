@@ -6,7 +6,7 @@ How to consume: each entry is one test: build `case`, ask `ask`, assert `expect_
 
 To return an entry whose verdict you hold wrong, add a row to `formal/derivation/divergence_returns.tsv` with the entry's `id`, your implementer name, the date, what it `disputes` (case, expect_kernel or sentence), your counter-case as JSON rows in `counter_rows` with `counter_ask`, `their_verdict`, a one-line `reason` and `outcome` open. The entry then reads `disputed`, the kernel's verdict on your counter-case is recorded beside yours, and the text or the model is corrected or the entry stands.
 
-97 entries: 75 runnable, 0 disputed, 18 stated, 4 wording only.
+98 entries: 75 runnable, 0 disputed, 19 stated, 4 wording only.
 
 | id | family | where | the sentence | the case | assert |
 |---|---|---|---|---|---|
@@ -106,4 +106,5 @@ To return an entry whose verdict you hold wrong, add a row to `formal/derivation
 | persist/identity:occurrence/class required at every placement | identity:occurrence | class required at every placement | CC 3.3.7: Only the owner's own nodes read it, so a row placed wider than `self` need not state a class, and no reader takes a node's class from one. | (stated) a payload's shape is the door's, and the oracle reads rows a door has passed | - |
 | persist/identity:occurrence/route read across placements | identity:occurrence | route read across placements | CC 3.3.6.2: A node's own occurrence rows are read placement by placement. | (stated) the oracle's rows carry no placement, and its route reading is the one the shipped store hands on | - |
 | persist/identity:occurrence/an agent's own key adds a key | identity:occurrence | an agent's own key adds a key | CC 3.3.6: One that a key of the agent authors adds no key, whatever class it states or leaves out, since a stolen key would then add a second. | (stated) the oracle's seat rule is handed no class and no author apart from the signer, as the shipped one is | - |
+| persist/mls:commit/a Commit of a leaf that has ended stands | mls:commit | a Commit of a leaf that has ended stands | CC 5.1: A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands. | (stated) the oracle reads a Commit at the roster head it names, as the shipped kernel does, and is handed no end that a reader holds | - |
 | persist/(tombstoned record)/purge_tombstoned | (tombstoned record) | purge_tombstoned | CC 4.5.3: While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows | (wording-only) not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both | - |

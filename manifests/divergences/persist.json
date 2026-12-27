@@ -5428,6 +5428,13 @@
    "quote": "One that a key of the agent authors adds no key, whatever class it states or leaves out, since a stolen key would then add a second."
   },
   {
+   "id": "persist/mls:commit/a Commit of a leaf that has ended stands",
+   "status": "stated",
+   "reason": "the oracle reads a Commit at the roster head it names, as the shipped kernel does, and is handed no end that a reader holds",
+   "cc_ref": "CC 5.1",
+   "quote": "A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands."
+  },
+  {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
    "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

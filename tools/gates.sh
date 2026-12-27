@@ -100,6 +100,7 @@ run python3 -I formal/roster_fork/fork_check.py --check
 run python3 -I formal/self_roster/heads.py --check
 run python3 -I formal/persons_devices/persons_devices.py
 run python3 -I formal/ts_handover/ts_handover.py
+run python3 -I formal/mls_commit/ended_leaf.py
 run python3 formal/public_room/vouch_model.py --check
 run python3 -I formal/public_room/flood_model.py --check
 run python3 -I formal/public_room/canonical_flood.py --check

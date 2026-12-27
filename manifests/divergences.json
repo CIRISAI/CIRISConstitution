@@ -11,16 +11,16 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 105,
+  "total": 106,
   "by_status": {
    "runnable": 77,
-   "stated": 24,
+   "stated": 25,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 1,
    "edge": 2,
-   "persist": 97,
+   "persist": 98,
    "tooling": 3,
    "verify": 2
   },
@@ -29,7 +29,7 @@
    "cosign": 8,
    "count": 4,
    "door": 29,
-   "fold": 11,
+   "fold": 12,
    "freshness": 2,
    "lifecycle": 9,
    "signer": 29,
@@ -38,8 +38,8 @@
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 65,
-  "conflict_rows_mapped": 65,
+  "conflict_rows_with_implementer_carrier": 66,
+  "conflict_rows_mapped": 66,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
@@ -9267,6 +9267,30 @@
     "census_cell": null
    },
    "reason": "the latch is the verifier's own state machine over the instants a node received its rows, and the oracle is handed rows and no receipt order",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/mls:commit/a Commit of a leaf that has ended stands",
+   "implementer": "persist",
+   "family": "mls:commit",
+   "where": "a Commit of a leaf that has ended stands",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C596"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 5.1",
+    "quote": "A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands."
+   },
+   "shipped": {
+    "value": "a Commit is read at the roster head it names, so one that a leaf sends after its member's removal, naming the head from before it, stands as a branch and spends the KeyPackages it names",
+    "source": "CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C596)",
+    "census_cell": null
+   },
+   "reason": "the oracle reads a Commit at the roster head it names, as the shipped kernel does, and is handed no end that a reader holds",
    "gap": "no such answer"
   },
   {
