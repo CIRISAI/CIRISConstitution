@@ -183,7 +183,7 @@ On admission of a Contribution C with cohort_scope ∈ {self, family}:
     substrate MUST NOT propagate C beyond the self-collective / family scope
         via any other directory or discovery surface
     # (2) AT-REST ENCRYPTION — the CC 4.4.3.16 cascade, always on (CC 4.4.3.15):
-    recipients := if cohort_scope == self:   all current identity_occurrences of C.attesting_key_id whose node's allow list names the cohort (CC 6.1.5.3)
+    recipients := if cohort_scope == self:   all current identity_occurrences of the person whose self it is, and the live keys of each agent that person owns, whose node's allow list names the cohort (CC 6.1.5.3, CC 4.4.3.19)
                   if cohort_scope == family: all current occurrences of the members of family per C.family_id whose node's allow list names the cohort (CC 6.1.5.3)
     FOR each recipient r:
         kem := resolve_encryption_keys(r.key_id)    # current occurrence's encryption_pubkeys (CC 3.3.6.1)

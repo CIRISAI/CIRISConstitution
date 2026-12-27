@@ -4,8 +4,10 @@ The CIRIS Constitution is one document with one version line. Each release below
 
 ## 1.0-rc25 (open)
 
-- An agent may run in several places, each with its own store and key (3.3.6). Its owner adds the key of each further place, that key signs as the agent, and the owner's one row evicts it and says which of its rows are held good. What the agent keeps in several places is sealed rows at `self`, which its owner's nodes carry and the agent's own keys alone open. A version of a record says in its sealed bytes what its writer had read, and names no earlier version. The payload table, the registry rows and 2.6.1.7 said that a live roster key of the identity authors every occurrence, where 3.3.6 gives an agent's to its owner.
+- An agent may run in several places, each with its own store and key (3.3.6). Its owner adds the key of each further place, that key signs as the agent, and the owner's one row evicts it and says which of its rows are held good. What the agent keeps in several places is sealed rows at its owner's `self`: the owner's nodes that serve `self` carry them, and the owner's devices and the agent's keys open them (4.4.3.19, 5.2). A later owner is given none of the records kept before its binding, and what the agent keeps of a room keeps that room's circle (1.13.3.4). The owner's withdrawal of a version erases the record at every place. A version of a record says in its sealed bytes what its writer had read, and names no earlier version. The payload table, the registry rows and 2.6.1.7 said that a live roster key of the identity authors every occurrence, where 3.3.6 gives an agent's to its owner.
 - A small file's `bytes` are ciphertext at `self`, as in a private room (3.1.3.4). The text named a private room and a public scope only.
+- The recipients of a write at `self` are the occurrences of the person whose self it is and the keys of the agents that person owns (5.2). The formula named the occurrences of the row's author, which for a row an agent signs left its owner out.
+- Open items stated (8.3.4): the rule for an agent's further keys is computed by no kernel and no verifier and checked by no model, and no sentence answers a later record of a machine's key that states a person's role.
 
 ## 1.0-rc24 (released 2026-12-26, tag v1.0-rc24)
 
