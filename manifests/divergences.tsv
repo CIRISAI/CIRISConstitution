@@ -98,4 +98,9 @@ persist/config:{scope}/which rows are requests	persist	door	stated	config:{scope
 persist/ownership:{relation}:{target_kind}:{version}/a minor's federation binding	persist	door	stated	ownership:{relation}:{target_kind}:{version}	a minor's federation binding	CC 5.4.6	-	-	C587
 persist/consent:deletion_sla:{days}/deletion window breach	persist	window	stated	consent:deletion_sla:{days}	deletion window breach	CC 3.3.1	-	-	C588
 persist/quarantine:{state}/withhold not consulted	persist	door	stated	quarantine:{state}	withhold not consulted	CC 3.1.9.2	-	-	C589
+persist/consent:replication:{version}/allow list not read	persist	audience	stated	consent:replication:{version}	allow list not read	CC 6.1.5.3	-	-	C590
+persist/identity:occurrence/class required at every placement	persist	door	stated	identity:occurrence	class required at every placement	CC 3.3.7	-	-	C591
+verify/identity:occurrence/class required to link a key	verify	door	stated	identity:occurrence	class required to link a key	CC 3.3.7	-	-	C592
+persist/identity:occurrence/route read across placements	persist	fold	stated	identity:occurrence	route read across placements	CC 3.3.6.2	-	-	C593
+persist/identity:occurrence/an agent's own key adds a key	persist	signer	stated	identity:occurrence	an agent's own key adds a key	CC 3.3.6	-	-	C594
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not

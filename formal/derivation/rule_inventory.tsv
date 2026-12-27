@@ -1445,7 +1445,7 @@ p3	837	3.2	kernel	owner_binding	replication		is	states		A key with zero owner-bi
 p3	837	3.2	kernel	owner_binding	projection		MUST_NOT	states		A key with two or more distinct owners has an undefined self boundary and is treated as owned by none	
 p3	837	3.2	kernel	audience	replication	identity_occurrence	is	states	5.2	An occurrence of an owned key inherits its owner; the 5.2 occurrence recipient set is a subset of the owner-binding cohort	
 p3	838	3.2	kernel	signer	signer_rule	delegates_to	MUST	applies	2.7.5	Who signs an owner-binding: the owner, whose attesting_key_id signature is the claim of ownership	
-p3	838	3.2	kernel	owner_binding	cosign_rule	delegates_to	MUST	applies	2.7.5	The genesis owner-binding is set at provisioning, co-signed by the node's own key or carried in its genesis record; never first-come	
+p3	838	3.2	kernel	owner_binding	cosign_rule	delegates_to	MUST	applies	2.7.5	The first owner-binding is set at provisioning and cosigned by the node's own key; never first-come	
 p3	838	3.2	kernel	owner_binding	none		is	applies	2.7.5	A node with no genesis owner is unowned (empty self), not a landgrab target	
 p3	839	3.2	kernel	roster_fold	cosign_rule	delegates_to	is	restates	3.3.6.4	A next node's genesis binding is set by the owner on an owned node; with two or more self keys a new user key lands by the self-roster door	
 p3	839	3.2	mechanism	wire	body	key_record	MAY	states		An unowned node originates only a device-join request (kind 0x0000_0002) with exactly key_record (self-signed) and challenge (32 random bytes), signed by its node key, no attestation, route or third-party record	

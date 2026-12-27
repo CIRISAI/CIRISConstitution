@@ -5400,6 +5400,34 @@
    "quote": "While a withhold stands, a node that holds it serves no peer a row signed as the marker's subject in the group the marker is placed in, nor a blob that only such rows name."
   },
   {
+   "id": "persist/consent:replication:{version}/allow list not read",
+   "status": "stated",
+   "reason": "what replicates to a node is a node's own serve decision, and the oracle has no serve path per node",
+   "cc_ref": "CC 6.1.5.3",
+   "quote": "With the member present, `self` flows only where it is listed."
+  },
+  {
+   "id": "persist/identity:occurrence/class required at every placement",
+   "status": "stated",
+   "reason": "a payload's shape is the door's, and the oracle reads rows a door has passed",
+   "cc_ref": "CC 3.3.7",
+   "quote": "Only the owner's own nodes read it, so a row placed wider than `self` need not state a class, and no reader takes a node's class from one."
+  },
+  {
+   "id": "persist/identity:occurrence/route read across placements",
+   "status": "stated",
+   "reason": "the oracle's rows carry no placement, and its route reading is the one the shipped store hands on",
+   "cc_ref": "CC 3.3.6.2",
+   "quote": "A node's own occurrence rows are read placement by placement."
+  },
+  {
+   "id": "persist/identity:occurrence/an agent's own key adds a key",
+   "status": "stated",
+   "reason": "the oracle's seat rule is handed no class and no author apart from the signer, as the shipped one is",
+   "cc_ref": "CC 3.3.6",
+   "quote": "One that a key of the agent authors adds no key, whatever class it states or leaves out, since a stolen key would then add a second."
+  },
+  {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
    "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

@@ -11,34 +11,35 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 99,
+  "total": 104,
   "by_status": {
    "runnable": 77,
-   "stated": 18,
+   "stated": 23,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 1,
    "edge": 2,
-   "persist": 93,
-   "tooling": 3
+   "persist": 97,
+   "tooling": 3,
+   "verify": 1
   },
   "by_kind": {
-   "audience": 4,
+   "audience": 5,
    "cosign": 8,
    "count": 4,
-   "door": 27,
-   "fold": 9,
+   "door": 29,
+   "fold": 10,
    "freshness": 2,
    "lifecycle": 9,
-   "signer": 28,
+   "signer": 29,
    "subject": 1,
    "window": 3,
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 61,
-  "conflict_rows_mapped": 61,
+  "conflict_rows_with_implementer_carrier": 65,
+  "conflict_rows_mapped": 65,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
@@ -9122,6 +9123,126 @@
     "census_cell": null
    },
    "reason": "serving is a node's own act and the oracle has no serve path per node",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/consent:replication:{version}/allow list not read",
+   "implementer": "persist",
+   "family": "consent:replication:{version}",
+   "where": "allow list not read",
+   "kind": "audience",
+   "status": "stated",
+   "sources": [
+    "C590"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 6.1.5.3",
+    "quote": "With the member present, `self` flows only where it is listed."
+   },
+   "shipped": {
+    "value": "the `cohorts` member is written and its shape checked, and nothing reads it: every node of the owner is sent every `self` row, sealed",
+    "source": "CIRISPersist 63.6.2 (formal/derivation/text_conflicts.tsv C590)",
+    "census_cell": null
+   },
+   "reason": "what replicates to a node is a node's own serve decision, and the oracle has no serve path per node",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/identity:occurrence/class required at every placement",
+   "implementer": "persist",
+   "family": "identity:occurrence",
+   "where": "class required at every placement",
+   "kind": "door",
+   "status": "stated",
+   "sources": [
+    "C591"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.3.7",
+    "quote": "Only the owner's own nodes read it, so a row placed wider than `self` need not state a class, and no reader takes a node's class from one."
+   },
+   "shipped": {
+    "value": "an occurrence that states no `device_class` is refused at the door at every placement, `edition2_payload_invalid`",
+    "source": "CIRISPersist 63.6.2 (formal/derivation/text_conflicts.tsv C591)",
+    "census_cell": null
+   },
+   "reason": "a payload's shape is the door's, and the oracle reads rows a door has passed",
+   "gap": "no such answer"
+  },
+  {
+   "id": "verify/identity:occurrence/class required to link a key",
+   "implementer": "verify",
+   "family": "identity:occurrence",
+   "where": "class required to link a key",
+   "kind": "door",
+   "status": "stated",
+   "sources": [
+    "C592"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.3.7",
+    "quote": "Only the owner's own nodes read it, so a row placed wider than `self` need not state a class, and no reader takes a node's class from one."
+   },
+   "shipped": {
+    "value": "a key is linked from an occurrence only where the row states a class, wherever it is placed; a statement of a key that a row with no class adds is refused `kid_not_of_iss`",
+    "source": "CIRISVerify 27.3.0 (formal/derivation/text_conflicts.tsv C592)",
+    "census_cell": null
+   },
+   "reason": "which keys sign as an identity is the verifier's step 8, and the oracle is handed rows whose author is already read",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/identity:occurrence/route read across placements",
+   "implementer": "persist",
+   "family": "identity:occurrence",
+   "where": "route read across placements",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C593"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.3.6.2",
+    "quote": "A node's own occurrence rows are read placement by placement."
+   },
+   "shipped": {
+    "value": "every route row of a key is read together, so a second route row at another placement that names no other makes the route contested",
+    "source": "CIRISPersist 63.6.2 with CIRISKernel 0.12.1 (formal/derivation/text_conflicts.tsv C593)",
+    "census_cell": null
+   },
+   "reason": "the oracle's rows carry no placement, and its route reading is the one the shipped store hands on",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/identity:occurrence/an agent's own key adds a key",
+   "implementer": "persist",
+   "family": "identity:occurrence",
+   "where": "an agent's own key adds a key",
+   "kind": "signer",
+   "status": "stated",
+   "sources": [
+    "C594"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.3.6",
+    "quote": "One that a key of the agent authors adds no key, whatever class it states or leaves out, since a stolen key would then add a second."
+   },
+   "shipped": {
+    "value": "an occurrence that the agent's own key authors for another key, with both voices, seats that key under the agent's identity",
+    "source": "CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C594)",
+    "census_cell": null
+   },
+   "reason": "the oracle's seat rule is handed no class and no author apart from the signer, as the shipped one is",
    "gap": "no such answer"
   },
   {

@@ -633,6 +633,31 @@ def cases():
         "nothing that serves a row or a blob asks for a standing quarantine marker, so a withhold withholds nothing", "no such answer",
         "serving is a node's own act and the oracle has no serve path per node",
         shipped_source="CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C589)"))
+    E.append(stated("persist", 'consent:replication:{version}', 'allow list not read', 'audience', ['C590'], 'CC 6.1.5.3',
+        "With the member present, `self` flows only where it is listed.",
+        "the `cohorts` member is written and its shape checked, and nothing reads it: every node of the owner is sent every `self` row, sealed", "no such answer",
+        "what replicates to a node is a node's own serve decision, and the oracle has no serve path per node",
+        shipped_source="CIRISPersist 63.6.2 (formal/derivation/text_conflicts.tsv C590)"))
+    E.append(stated("persist", 'identity:occurrence', 'class required at every placement', 'door', ['C591'], 'CC 3.3.7',
+        "Only the owner's own nodes read it, so a row placed wider than `self` need not state a class, and no reader takes a node's class from one.",
+        "an occurrence that states no `device_class` is refused at the door at every placement, `edition2_payload_invalid`", "no such answer",
+        "a payload's shape is the door's, and the oracle reads rows a door has passed",
+        shipped_source="CIRISPersist 63.6.2 (formal/derivation/text_conflicts.tsv C591)"))
+    E.append(stated("verify", 'identity:occurrence', 'class required to link a key', 'door', ['C592'], 'CC 3.3.7',
+        "Only the owner's own nodes read it, so a row placed wider than `self` need not state a class, and no reader takes a node's class from one.",
+        "a key is linked from an occurrence only where the row states a class, wherever it is placed; a statement of a key that a row with no class adds is refused `kid_not_of_iss`", "no such answer",
+        "which keys sign as an identity is the verifier's step 8, and the oracle is handed rows whose author is already read",
+        shipped_source="CIRISVerify 27.3.0 (formal/derivation/text_conflicts.tsv C592)"))
+    E.append(stated("persist", 'identity:occurrence', 'route read across placements', 'fold', ['C593'], 'CC 3.3.6.2',
+        "A node's own occurrence rows are read placement by placement.",
+        "every route row of a key is read together, so a second route row at another placement that names no other makes the route contested", "no such answer",
+        "the oracle's rows carry no placement, and its route reading is the one the shipped store hands on",
+        shipped_source="CIRISPersist 63.6.2 with CIRISKernel 0.12.1 (formal/derivation/text_conflicts.tsv C593)"))
+    E.append(stated("persist", 'identity:occurrence', "an agent's own key adds a key", 'signer', ['C594'], 'CC 3.3.6',
+        "One that a key of the agent authors adds no key, whatever class it states or leaves out, since a stolen key would then add a second.",
+        "an occurrence that the agent's own key authors for another key, with both voices, seats that key under the agent's identity", "no such answer",
+        "the oracle's seat rule is handed no class and no author apart from the signer, as the shipped one is",
+        shipped_source="CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C594)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

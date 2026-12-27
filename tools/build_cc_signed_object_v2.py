@@ -1143,7 +1143,6 @@ def family_payload_samples():
             ("an occurrence of an unlisted device class", W("identity-occurrence", device_class="tablet")),
             ("an ML-KEM-768 key of 1183 bytes", W("identity-occurrence", encryption_pubkeys={"x25519": bytes(32), "ml_kem_768": bytes(1183)})),
             ("a build manifest hash in hex", W("identity-occurrence", build_manifest_hash="00" * 32)),
-            ("an occurrence with no device_class", D("identity-occurrence", "device_class")),
             ("a binding key of 1215 bytes", W("identity-occurrence", room_binding_xwing_pubkey=bytes(1215))),
             ("a binding key as the content pair", W("identity-occurrence", room_binding_xwing_pubkey={"x25519": bytes(32), "ml_kem_768": bytes(1184)})),
             ("an occurrence naming no self-roster head", W("identity-occurrence", refs={"also": {"cites": [_ref(4)]}})),
@@ -2664,6 +2663,15 @@ def occurrence_rule(p, types):
     return None
 
 
+def occurrence_class_rule(p):
+    """CC 3.3.7: an occurrence states its device_class where it is placed at self and addressed to no contact. On any
+    other row the member is optional. A seat's binding a genesis bundle names states server, which the genesis reader
+    checks (CC 2.6.1.11)."""
+    if p.get("cohort_scope") == "self" and "for_key_id" not in p and "device_class" not in p:
+        return PAYLOAD_INVALID
+    return None
+
+
 OCCURRENCE_TRANSPORT = "occurrence_transport_not_node"
 TRANSPORT_MEMBERS = ("transport_destination", "transit_xwing_pubkey", "onion_hop_xwing_pubkey", "onion_relay", "dial_hints")
 
@@ -2698,6 +2706,15 @@ def second_row_checks():
     for why, p, want in ocases:
         if occurrence_rule(p, types) != want:
             bad.append(f"occurrence rule: {why} gives {occurrence_rule(p, types)}, the text gives {want}")
+    noclass = _without(occ, "device_class")
+    ccases = [("an occurrence at self with its class", occ, None),
+              ("an occurrence at self with no class", noclass, PAYLOAD_INVALID),
+              ("an occurrence addressed to one contact with no class", dict(noclass, for_key_id=iref(6)), None),
+              ("an occurrence placed at federation with no class", dict(noclass, cohort_scope="federation"), None),
+              ("an occurrence placed in a family with no class", dict(noclass, cohort_scope="family", family_id=gref(5)), None)]
+    for why, p, want in ccases:
+        if occurrence_class_rule(p) != want:
+            bad.append(f"occurrence class rule: {why} gives {occurrence_class_rule(p)}, the text gives {want}")
     node, td = iref(9), {"reticulum_x25519_pubkey": bytes([1]) * 32}
     ttypes = dict(types, **{node: {"node"}})
     tcases = [("a node's occurrence with its destination", dict(occ, identity_key_id=node, transport_destination=td), None),
@@ -2736,6 +2753,7 @@ def second_row_checks():
             bad.append(f"room key record rule: {why} gives {room_key_record_rule(p)}, the text gives {want}")
     return (f"rules over a second row: {len(cases)} amendment cases ({AMENDMENT_MISMATCH} on a differing and on an absent digest), "
             f"{len(ocases)} occurrence cases ({OCCURRENCE_MIXED} on an agent key or device_class agent under a person), "
+            f"{len(ccases)} class cases ({PAYLOAD_INVALID} on a row at self that states no class and is addressed to no contact), "
             f"{len(tcases)} transport cases ({OCCURRENCE_TRANSPORT} on a transport member under any identity but a node's)"), bad
 
 

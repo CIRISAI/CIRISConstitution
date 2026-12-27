@@ -156,6 +156,7 @@ view_consent (view-consent)	"community_id"	group-ref	iff cohort_scope is communi
 view_consent (view-consent)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
 view_consent (view-consent)	"refs"	refs	always	4.5.13 2.6.1.3	added
 view_consent (view-consent)	"asserted_at"	ms-time	always	2.6.2	added
+occurrence (identity-occurrence)	"device_class"	"phone" / "laptop" / "server" / "embedded" / "agent" / "service"	where the row states cohort_scope self and carries no for_key_id, and on a seat's binding a genesis bundle names; optional on any other row	3.3.6 3.3.7 2.6.1.11	changed:required_when
 occurrence (identity-occurrence)	"transport_destination"	transport-destination	where the occurrence binds an address, and only where the identity_type set of identity_key_id contains node	3.3.6.2 3.3.6.3	changed:required_when
 occurrence (identity-occurrence)	"for_key_id"	identity-ref	where the row is addressed to one contact	2.1 5.4.6	added
 occurrence (identity-occurrence)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	unless the row is a seat's binding the first bundle of a lineage names	2.1 5.4.6 2.6.1.11	added
