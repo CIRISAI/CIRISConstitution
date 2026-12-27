@@ -18,7 +18,7 @@ acceptance_other_grant	concludes_nothing	3.1.2.1	p3:150	`acceptance_other_grant`
 acceptance_other_grantee	concludes_nothing	3.1.2.1	p3:151	`acceptance_other_grantee` | the acceptance's `sub` is not the grant's grantee
 acceptance_other_scope	concludes_nothing	3.1.2.1	p3:156	`acceptance_other_scope` | the acceptance is not placed at `federation`
 acceptance_withdrawn	concludes_nothing	3.1.2.1	p3:152	`acceptance_withdrawn` | a withdrawal of the acceptance by the owner stands
-accord_invocation_replayed	concludes_nothing	4.2.1.1	p4:155	A second row of one kind with an `invocation_id` or a `nonce` already held within `valid_until` is kept and changes nothing, reason `accord_invocation_replayed`.
+accord_invocation_replayed	concludes_nothing	4.2.1.1	p4:155	A second row of one kind, `notify` or `drill`, with an `invocation_id` or a `nonce` already held within `valid_until` is kept and changes nothing, reason `accord_invocation_replayed`.
 ack_names_too_many	refusal	3.1.3	p3:256	A receipt with more is refused, `ack_names_too_many`.
 act_names_no_head	concludes_nothing	2.4.1.1	p2:345	A row that exercises a standing and names no head concludes nothing, `act_names_no_head`.
 action_approval_mismatch	refusal	2.7.11	p2:2712	`action_approval_mismatch` | not dispatched | the approval names another fingerprint

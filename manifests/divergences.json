@@ -11,16 +11,16 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 106,
+  "total": 108,
   "by_status": {
    "runnable": 77,
-   "stated": 25,
+   "stated": 27,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 1,
    "edge": 2,
-   "persist": 98,
+   "persist": 100,
    "tooling": 3,
    "verify": 2
   },
@@ -29,7 +29,7 @@
    "cosign": 8,
    "count": 4,
    "door": 29,
-   "fold": 12,
+   "fold": 14,
    "freshness": 2,
    "lifecycle": 9,
    "signer": 29,
@@ -38,8 +38,8 @@
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 66,
-  "conflict_rows_mapped": 66,
+  "conflict_rows_with_implementer_carrier": 68,
+  "conflict_rows_mapped": 68,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
@@ -9291,6 +9291,54 @@
     "census_cell": null
    },
    "reason": "the oracle reads a Commit at the roster head it names, as the shipped kernel does, and is handed no end that a reader holds",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/accord:invoke:constitutional:{halt_id}/a halt is cleared or dropped as a replay",
+   "implementer": "persist",
+   "family": "accord:invoke:constitutional:{halt_id}",
+   "where": "a halt is cleared or dropped as a replay",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C597"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 4.2.1.1",
+    "quote": "A shared id or nonce never ranks, joins or clears a halt."
+   },
+   "shipped": {
+    "value": "rows that share an id or nonce are ranked by their stated instant and then by row id, across the kinds of invocation; a halt ranked later is cleared from the latch or never latches, a confirmed one too, and a drill or a notice is enough",
+    "source": "CIRISPersist 62.0.0 to 63.6.2 (formal/derivation/text_conflicts.tsv C597)",
+    "census_cell": null
+   },
+   "reason": "the latch is state over the instants a node received its rows, and the oracle is handed rows and no receipt order",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/mls:commit/a key's end outside a Commit's past empties the group",
+   "implementer": "persist",
+   "family": "mls:commit",
+   "where": "a key's end outside a Commit's past empties the group",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C598"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 5.1",
+    "quote": "The removal or revocation of a device's key ends its vouch for a Commit only where that end is in the Commit's causal past."
+   },
+   "shipped": {
+    "value": "a held removal of a device's key that does not reach the device's vouch ends the vouch's link for every Commit, so each Commit whose tree held that device stops standing, other members' Commits included, and the group has no head",
+    "source": "CIRISPersist 63.6.2 with the reference kernel, 0.6.20 to 0.15.0 (formal/derivation/text_conflicts.tsv C598)",
+    "census_cell": null
+   },
+   "reason": "the oracle reads a vouch's link from the rows held, as the shipped kernel does, and not from a Commit's own past",
    "gap": "no such answer"
   },
   {

@@ -817,7 +817,7 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 |---|---|---|---|---|---|---|
 | `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [4.2.1.1](part_4_composition_governance.md#4.2.1.1) [2.6.1.3](#2.6.1.3) | The holder who signs: the statement's iss. One holder's statement is the halt. |
 | — | `"accord_root"` | payload | `tstr` | always | [4.2.1.1](part_4_composition_governance.md#4.2.1.1) [2.1](#2.1) | The accord's family_key_id; it picks the bundle in force the row is verified against. |
-| — | `"invocation_id"` | payload | `tstr` | always | [4.2.1.1](part_4_composition_governance.md#4.2.1.1) | The id of the halt, the notify or the drill; duplicates within valid_until are refused per kind. |
+| — | `"invocation_id"` | payload | `tstr` | always | [4.2.1.1](part_4_composition_governance.md#4.2.1.1) | The id of the halt, the notify or the drill. A duplicate on a notify or a drill within valid_until is kept and changes nothing; a halt is known by its row id. |
 | — | `"nonce"` | payload | `bstr .size 32` | always | [4.2.1.1](part_4_composition_governance.md#4.2.1.1) | Minted by the holder; single-use within valid_until. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [4.2.1.1](part_4_composition_governance.md#4.2.1.1) [2.6.2](#2.6.2) | POSIX milliseconds. |
 | `valid_until` | `"valid_until"` | payload | `ms-time` | always | [4.2.1.1](part_4_composition_governance.md#4.2.1.1) [2.6.2](#2.6.2) | Bounds the reuse of the nonce, never the reach of a halt. |

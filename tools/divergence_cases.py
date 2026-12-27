@@ -668,6 +668,16 @@ def cases():
         "a Commit is read at the roster head it names, so one that a leaf sends after its member's removal, naming the head from before it, stands as a branch and spends the KeyPackages it names", "no such answer",
         "the oracle reads a Commit at the roster head it names, as the shipped kernel does, and is handed no end that a reader holds",
         shipped_source="CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C596)"))
+    E.append(stated("persist", 'accord:invoke:constitutional:{halt_id}', 'a halt is cleared or dropped as a replay', 'fold', ['C597'], 'CC 4.2.1.1',
+        "A shared id or nonce never ranks, joins or clears a halt.",
+        "rows that share an id or nonce are ranked by their stated instant and then by row id, across the kinds of invocation; a halt ranked later is cleared from the latch or never latches, a confirmed one too, and a drill or a notice is enough", "no such answer",
+        "the latch is state over the instants a node received its rows, and the oracle is handed rows and no receipt order",
+        shipped_source="CIRISPersist 62.0.0 to 63.6.2 (formal/derivation/text_conflicts.tsv C597)"))
+    E.append(stated("persist", 'mls:commit', "a key's end outside a Commit's past empties the group", 'fold', ['C598'], 'CC 5.1',
+        "The removal or revocation of a device's key ends its vouch for a Commit only where that end is in the Commit's causal past.",
+        "a held removal of a device's key that does not reach the device's vouch ends the vouch's link for every Commit, so each Commit whose tree held that device stops standing, other members' Commits included, and the group has no head", "no such answer",
+        "the oracle reads a vouch's link from the rows held, as the shipped kernel does, and not from a Commit's own past",
+        shipped_source="CIRISPersist 63.6.2 with the reference kernel, 0.6.20 to 0.15.0 (formal/derivation/text_conflicts.tsv C598)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

@@ -5435,6 +5435,20 @@
    "quote": "A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands."
   },
   {
+   "id": "persist/accord:invoke:constitutional:{halt_id}/a halt is cleared or dropped as a replay",
+   "status": "stated",
+   "reason": "the latch is state over the instants a node received its rows, and the oracle is handed rows and no receipt order",
+   "cc_ref": "CC 4.2.1.1",
+   "quote": "A shared id or nonce never ranks, joins or clears a halt."
+  },
+  {
+   "id": "persist/mls:commit/a key's end outside a Commit's past empties the group",
+   "status": "stated",
+   "reason": "the oracle reads a vouch's link from the rows held, as the shipped kernel does, and not from a Commit's own past",
+   "cc_ref": "CC 5.1",
+   "quote": "The removal or revocation of a device's key ends its vouch for a Commit only where that end is in the Commit's causal past."
+  },
+  {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
    "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

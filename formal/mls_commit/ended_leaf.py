@@ -13,7 +13,10 @@ The rule modelled here:
      device's key, or the withdrawal of its vouch. A reader holds it or does not. A leaf may have several:
      a device that leaves withdraws its vouch as well, later, and somebody seated again may be removed again.
   1. A Commit LACKS an end of its sender's leaf where that end is held and is not in the Commit's own past.
-     A Commit is STALE where it lacks one.
+     A Commit is STALE where it lacks one. A Commit's past holds the past of every Commit it names.
+  1b. A Commit that has an end of its sender's leaf in its past stands only where a return of that leaf after
+     that end is in its past too. Otherwise it does not stand, nothing built on it stands, and it realises
+     nothing: a leaf cannot name its own end, take itself out and so settle what it sent.
   2. A REALISER of an end is a Commit that has the end in its past (so by today's rule its tree does not carry
      the leaf) and is not itself stale. It is read from the Commit's past and tree, never from which Commit
      took the leaf out: a later Commit of another member realises every end in its past.
@@ -28,6 +31,7 @@ The rule modelled here:
      it is on. The HEADS are the standing Commits that no standing Commit names; the TIPS are the Commits of S
      that no Commit of S names. A waiting Commit is never a head and may be a tip.
 A leaf is one device's leaf, so a stolen phone whose key its owner ended is the same case as a member removed.
+Every world here is one group: a realiser realises an end in its own group (one room, one gen, one call) only.
 A joiner reads the same rule over the rows it holds: a realiser whose own line it does not hold in full does not
 stand for it yet, so its start waits.
 
@@ -55,7 +59,16 @@ class World:
             self.C[n] = d
         self.ends_of = {}
         for x, leaf in self.E.items(): self.ends_of.setdefault(leaf, set()).add(x)
-        self._lin, self._lv = {}, {}
+        self._lin, self._lv, self._past = {}, {}, {}
+
+    def past(self, c):
+        """The end and return rows in the Commit's causal past: those it states and those of every Commit it names."""
+        if c == G: return frozenset()
+        if c not in self._past:
+            s = set(self.C[c]["past"])
+            for p in self.names(c): s |= self.past(p)
+            self._past[c] = frozenset(s)
+        return self._past[c]
 
     def names(self, c): return {self.C[c]["prev"]} | set(self.C[c]["further"])
 
@@ -82,18 +95,20 @@ class World:
             if x in self.B: undone |= self.B[x]
         return {self.E[x] for x in past if x in self.E and x not in undone}
 
-    def realises(self, c):
-        """Today's rule 4, and the committer is a leaf of the tree it extends."""
+    def realises(self, c, plant=None):
+        """Today's rule 4, the committer is a leaf of the tree it extends, and (clause 1b) the committer's own
+        leaf is not ended in the Commit's own past. The planted `self_realise` leaves clause 1b out."""
         d = self.C[c]
-        return not (self.leaves(c) & self.out(d["past"])) and d["sender"] in self.leaves(d["prev"])
+        if not (plant == "self_realise" or d["sender"] not in self.out(self.past(c))): return False
+        return not (self.leaves(c) & self.out(self.past(c))) and d["sender"] in self.leaves(d["prev"])
 
-    def struct(self, held):
-        """Standing by today's rules over the Commits held."""
+    def struct(self, held, plant=None):
+        """Standing by today's rules, and clause 1b, over the Commits held."""
         S, more = set(), True
         while more:
             more = False
             for c in held:
-                if c not in S and self.realises(c) and all(p == G or p in S for p in self.names(c)):
+                if c not in S and self.realises(c, plant) and all(p == G or p in S for p in self.names(c)):
                     S.add(c); more = True
         return S
 
@@ -101,10 +116,10 @@ class World:
         """The held ends of the sender's leaf that the Commit does not have in its past."""
         mine = self.ends_of.get(self.C[c]["sender"], set()) & set(ends)
         if plant == "no_past": return frozenset(mine)        # cuts every Commit of an ended leaf
-        return frozenset(mine - self.C[c]["past"])
+        return frozenset(mine - self.past(c))
 
     def realiser(self, r, x, ends, plant=None):
-        if x not in self.C[r]["past"]: return False
+        if x not in self.past(r): return False
         return plant == "no_clean" or not self.lacks(r, ends, plant)
 
     def settled(self, c, L, S, ends, plant, active):
@@ -117,7 +132,7 @@ class World:
 
     def verdict(self, held, ends, plant=None):
         """-> (S, stands, waits, heads, spent, tips). `held`: Commits held; `ends`: end rows held."""
-        St = self.struct(held)
+        St = self.struct(held, plant)
         if plant == "today":
             heads = {c for c in St if not any(c in self.names(d) for d in St)}
             return St, set(St), set(), heads, self.spent(St), heads
@@ -189,7 +204,8 @@ def expect_fail(name, ok):
 # ---------------------------------------------------------------------------------------------------------
 # A. D is out for good. d made the line's first Commit while seated (p0); a realises d's end (r); d then
 #    commits beside it (x1, spending a KeyPackage), on its own branch (x2), "decides" the fork for itself (xd),
-#    and forks again from the root (x0).
+#    and forks again from the root (x0). Then it names its own end and takes itself out: beside the realiser
+#    (xs), and as a Commit that names both branches (xt). Naming r puts d's end in the past of xd and xt.
 A = World({"a", "b", "d"}, {"Ed": "d"}, {
     "p0": dict(sender="d"),
     "p1": dict(prev="p0", sender="a"),
@@ -198,8 +214,10 @@ A = World({"a", "b", "d"}, {"Ed": "d"}, {
     "x2": dict(prev="x1", sender="d"),
     "xd": dict(prev="x2", further={"r"}, sender="d"),
     "x0": dict(sender="d"),
+    "xs": dict(prev="x1", sender="d", past={"Ed"}, removes={"d"}),
+    "xt": dict(prev="x2", further={"r"}, sender="d", removes={"d"}),
 })
-ROGUE = {"x1", "x2", "xd", "x0"}
+ROGUE = {"x1", "x2", "xd", "x0", "xs", "xt"}
 
 
 def prop_out_for_good(W, rogue, realiser, end, plant=None):
@@ -211,9 +229,21 @@ def prop_out_for_good(W, rogue, realiser, end, plant=None):
     return True
 
 
+def prop_no_self_realiser(W, end, plant=None):
+    """Whatever is held, a Commit that has its own sender's end in its past, with no return, is not in S."""
+    for H in subsets(W.C):
+        S = W.verdict(H, {end}, plant)[0]
+        if any(W.C[c]["sender"] in W.out(W.past(c)) for c in S): return False
+    return True
+
+
 check("A1 once d's end is realised, nothing d sends beside or after it stands, is a head or spends a KeyPackage",
       prop_out_for_good(A, ROGUE, "r", "Ed"))
 expect_fail("A1 plant `today` (the rule as shipped): d's Commit is a head and spends", prop_out_for_good(A, ROGUE, "r", "Ed", "today"))
+expect_fail("A1 plant `self_realise` (a leaf may name its own end and take itself out): d settles what it sent, and it spends",
+            prop_out_for_good(A, ROGUE, "r", "Ed", "self_realise"))
+check("A5 a Commit that has its own sender's end in its past, and no return of that leaf, never stands", prop_no_self_realiser(A, "Ed"))
+expect_fail("A5 plant `self_realise`: such a Commit stands", prop_no_self_realiser(A, "Ed", "self_realise"))
 
 
 def prop_history_kept(W, plant=None):
@@ -324,7 +354,7 @@ def prop_only_a_member_cuts(W, ends, plant=None):
     for H in subsets(W.C):
         St = W.struct(H); S = W.verdict(H, ends, plant)[0]
         for c in St - S:
-            if not any(any(x in W.C[r]["past"] and not W.lacks(r, ends) for r in St for x in W.lacks(w, ends))
+            if not any(any(x in W.past(r) and not W.lacks(r, ends) for r in St for x in W.lacks(w, ends))
                        for w in W.lineage(c)): return False
     return True
 
@@ -406,15 +436,16 @@ R2 = World({"a", "b", "d"}, {"E1": "d", "E2": "d"}, {
     "r2":   dict(prev="cb", sender="a", past={"E1", "Bd", "E2"}, removes={"d"}),
     "xa":   dict(prev="cb", sender="d", past={"E1", "Bd"}),
     "xo":   dict(sender="d"),
+    "xr":   dict(prev="cb", sender="d", past={"E1", "Bd", "E2"}, removes={"d"}),
 }, backs={"Bd": {"E1"}})
 
 
 def prop_removed_again(W, plant=None):
     old = {"p0", "r1", "radd"}
-    v = W.verdict(old | {"cb"}, {"E1", "E2"}, plant)       # the second removal is held, nobody has realised it
+    v = W.verdict(old | {"cb", "xr"}, {"E1", "E2"}, plant) # the second removal is held, nobody has realised it
     if not (old <= v[1] and v[2] == {"cb"} and v[3] == {"radd"} and v[5] == {"cb"}): return False
     v = W.verdict(set(W.C), {"E1", "E2"}, plant)             # realised: the line stands, what d sends beside is out
-    return old | {"cb", "r2"} <= v[1] and v[3] == {"r2"} and not ({"xa", "xo"} & v[0])
+    return old | {"cb", "r2"} <= v[1] and v[3] == {"r2"} and not ({"xa", "xo", "xr"} & v[0])
 
 
 check("R1 removed again after coming back: the line up to the return stands, only what they sent since waits, and later is out",

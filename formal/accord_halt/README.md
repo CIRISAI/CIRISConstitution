@@ -46,7 +46,7 @@ when the row is published is bound when the row reaches it, if it holds an edge 
 **The halt as a row (`AccordHaltRow.tla`, CC 4.2.1.1, CC 4.2.1.3).** A halt is an ordinary row with one
 statement, its holder's signature over the row's payload, verified against the holders of the bundle in force at the
 node. Each halt latches by itself, at its own admission, and runs its own fuse; the node is paused while any halt
-stands. The lifecycle rows are counted rows, each statement naming the halt it confirms or ends by row id in
+stands. A halt is known by its row id, whatever `invocation_id` or nonce it shares with another row. The lifecycle rows are counted rows, each statement naming the halt it confirms or ends by row id in
 `refs.target`. A count may land before its halt arrives: a resumption then keeps the halt from latching, and a
 confirmation confirms it when it latches. The fuse is the charter's `halt_fuse_secs`. One node, three holders, a
 later bundle that removes one and a later bundle that seats a new holder h4 (whose halt can arrive first), a
@@ -55,7 +55,10 @@ any halt row that exists, so a stockpiled statement naming an earlier halt is in
 
 | Config | Result |
 |---|---|
-| `AccordHaltRow.cfg` | closes at 4,750,782 distinct states. A halt is admitted only on a holder's statement (`Prop_HaltFromHolder`). A confirmation or resumption is counted only on a majority of holders whose statements name that halt (`Prop_LifecycleNamesHalt`). A lone halt lapses at the fuse (`Inv_LoneBounded`). A held halt by a holder of the bundle in force can always latch, whatever else stands, so a halt that arrived before the bundle seating its signer waits and then latches (`Inv_HolderHaltLatchable`). No halt waits behind another and none is dropped because another stands (`Inv_NoHaltLost`). With no confirmation the node is paused no longer than one fuse after the last halt it admitted, so rows that arrive together buy one fuse (`Inv_PauseBounded`). A halt that lapsed or was resumed never latches again (`Prop_LatchOnce`) |
+| `AccordHaltRow.cfg` | closes at 4,750,782 distinct states. A halt is admitted only on a holder's statement (`Prop_HaltFromHolder`). A confirmation or resumption is counted only on a majority of holders whose statements name that halt (`Prop_LifecycleNamesHalt`). A lone halt lapses at the fuse (`Inv_LoneBounded`). A held halt by a holder of the bundle in force can always latch, whatever else stands, so a halt that arrived before the bundle seating its signer waits and then latches (`Inv_HolderHaltLatchable`). No halt waits behind another and none is dropped because another stands (`Inv_NoHaltLost`). With no confirmation the node is paused no longer than one fuse after the last halt it admitted, so rows that arrive together buy one fuse (`Inv_PauseBounded`). A halt that lapsed or was resumed never latches again (`Prop_LatchOnce`). A halt that a majority confirmed never lapses, and no latch is cleared (`Prop_ConfirmedStands`). A halt is resumed only by a counted resumption that names it (`Prop_ResumedByName`) |
+| `AccordHaltRow_join.cfg` | `Inv_NoHaltLost` violated: a reading that joins two rows with one id or nonce into one halt keeps the later row as the other's halt, so a halt that a holder fired never latches |
+| `AccordHaltRow_join_resume.cfg` | `Prop_ResumedByName` violated: under that reading a resumption that names one row ends the other, which no majority resumed |
+| `AccordHaltRow_cut.cfg` | `Prop_ConfirmedStands` violated: a store that ranks two rows with one id or nonce clears the latch of the row it ranks later, a confirmed one included |
 | `AccordHaltRow_chained.cfg` | `Inv_PauseBounded` violated: the earlier reading, in which a halt admitted while another stands latches when that one ends, lets two rows buy two fuses |
 | `AccordHaltRow_dropsecond.cfg` | `Inv_NoHaltLost` violated: a latch that keeps one halt drops a halt admitted while another stands |
 | `AccordHaltRow_norecord.cfg` | `Prop_LatchOnce` violated: a latch that keeps no record of a lapse latches the same held row again |

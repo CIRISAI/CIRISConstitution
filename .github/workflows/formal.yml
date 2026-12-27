@@ -140,6 +140,12 @@ jobs:
           grep -q 'Action property NeverResumedAfterRemoval is violated' r11.log || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h20" -deadlock -config AccordHaltRow_reach_early_confirm.cfg AccordHaltRow.tla | tee r12.log
           grep -q 'Action property NeverEarlyConfirmLatches is violated' r12.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h21" -deadlock -config AccordHaltRow_join.cfg AccordHaltRow.tla | tee r13.log
+          grep -q 'Invariant Inv_NoHaltLost is violated' r13.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h22" -deadlock -config AccordHaltRow_join_resume.cfg AccordHaltRow.tla | tee r14.log
+          grep -q 'Action property Prop_ResumedByName is violated' r14.log || exit 1
+          java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/h23" -deadlock -config AccordHaltRow_cut.cfg AccordHaltRow.tla | tee r15.log
+          grep -q 'Action property Prop_ConfirmedStands is violated' r15.log || exit 1
       - name: The members' lift of a moderator's act closes; a count over later joiners is shown to fail
         working-directory: formal/moderation_lift
         run: |

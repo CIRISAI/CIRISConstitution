@@ -16,14 +16,15 @@ A sentence counts as checked only where a planted break fails the run cited.
 
 ## A Commit of a leaf that has ended (CC 5.1)
 
-The first table reads a Commit at the roster head it names. A leaf that has ended names an older head, so by those rules alone its Commit stands: it forks the group, again after every deciding Commit since it keeps its leaf on its own branch, and each standing Commit spends the KeyPackages it names. The paragraph of CC 5.1 closes that. `ended_leaf.py` enumerates it over every set of rows a reader may hold, in ten small worlds, 43 checks (`python3 -I formal/mls_commit/ended_leaf.py`).
+The first table reads a Commit at the roster head it names. A leaf that has ended names an older head, so by those rules alone its Commit stands: it forks the group, again after every deciding Commit since it keeps its leaf on its own branch, and each standing Commit spends the KeyPackages it names. The paragraph of CC 5.1 closes that. `ended_leaf.py` enumerates it over every set of rows a reader may hold, in ten small worlds of one group each, 46 checks (`python3 -I formal/mls_commit/ended_leaf.py`).
 
 | # | Sentence of CC 5.1 | Checked by | Plant that fails it |
 |---|---|---|---|
 | 8 | "A leaf has one such end or several: a device that leaves withdraws its vouch as well, and a member seated again can be removed again." | the worlds' ends: T (two ends of one leaf), R (removed again) | — (structure) |
-| 9 | "A Commit is *stale* where its sender's leaf has an end that the reader holds and that the Commit does not have in its past. A Commit of a member removed and seated again has that removal in its past, so it is not stale." | B1, R2 | `no_past`: the one who came back never commits again |
-| 10 | "A *realiser* of an end is a Commit that has the end in its past and is not itself stale. It is read from the Commit's past and its tree, never from which Commit took the leaf out" | X1, X2, X3 | `no_clean`: an ended device strikes the line everybody is on (E1) |
-| 11 | "An end is *realised* where a realiser of it stands by the other rules of this section." | G1: this is what makes the answer one answer | `exists_striker`: two answers for one set of rows (G2) |
+| 9 | "A Commit is *stale* where its sender's leaf has an end that the reader holds and that the Commit does not have in its past." | B1, R2 | `no_past`: the one who came back never commits again |
+| 9b | "A Commit that has an end of its sender's leaf in its past stands only where a return of that leaf after that end is in its past too. Otherwise it does not stand, nothing built on it stands, and it realises nothing." A Commit's past holds the past of every Commit it names. | A1, A5, R1 | `self_realise`: a leaf names its own end, takes itself out, and so settles what it sent and spends (A1); such a Commit stands (A5) |
+| 10 | "A *realiser* of an end is a Commit that has the end in its past and is not itself stale. It realises the end in its own group ... It is read from the Commit's past and its tree, never from which Commit took the leaf out" | X1, X2, X3; every world is one group | `no_clean`: an ended device strikes the line everybody is on (E1) |
+| 11 | "An end is *realised* in a group where a realiser of it in that group stands by the other rules of this section." | G1: this is what makes the answer one answer | `exists_striker`: two answers for one set of rows (G2) |
 | 12 | "A stale Commit is *settled* where it is in the line of a standing realiser of any end it lacks, and there it stands as history. The question is asked of the leaf and not of each end" | A2, C1, D3, T1, R1 | `per_row`: a late second end of the leaf, which its holder sends when it likes, makes a settled line wait with no head (T1), and a second removal makes the first line wait (R1) |
 | 13 | "A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands." | A1, D2, G3, G4 | `today`: the ended leaf's Commit is a head and spends (A1); `exists_striker`: the line above it falls though a member realised over it (C1) |
 | 14 | "Where none of those ends is realised it *waits*, and so does everything built on it. A waiting Commit is the head of no branch and spends no KeyPackage, and no new key is derived under it." | A3, C0, D1, E2, F1, R1 | `strike_all`: the line everybody is on stops standing (A3); `today`: the Commit spends before anybody realises the end (A3) |
@@ -39,7 +40,7 @@ What follows, as the checks show it:
 - The ended leaf still gets a Commit in where it reaches a member before the end does and that member realises above it (C1). It becomes history.
 - Two branches that each hold a Commit the other end cuts both stop standing until a member realises the missing end on one (G3, G4).
 
-Not modelled here: the lapse of a vouch's term, which is read by the Commit's instant and is not an end row; the duty to realise an end, the coalescing window and which member commits first; the joiner, which reads the same rule over the rows it holds; Adds and Welcomes beyond "its start does not stand"; and MLS itself, where a tree is a set of leaves as in `MlsCommit.tla`. No reference kernel computes the rule (CC 8.3.4).
+Not modelled here: two groups of one room, so that a realiser in one realises nothing in the other; the lapse of a vouch's term, which is read by the Commit's instant and is not an end row; the duty to realise an end, the coalescing window and which member commits first; the joiner, which reads the same rule over the rows it holds; Adds and Welcomes beyond "its start does not stand"; and MLS itself, where a tree is a set of leaves as in `MlsCommit.tla`. No reference kernel computes the rule (CC 8.3.4).
 
 ## Not modelled
 

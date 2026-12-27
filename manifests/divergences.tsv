@@ -105,4 +105,6 @@ persist/identity:occurrence/route read across placements	persist	fold	stated	ide
 persist/identity:occurrence/an agent's own key adds a key	persist	signer	stated	identity:occurrence	an agent's own key adds a key	CC 3.3.6	-	-	C594
 verify/accord:invoke:constitutional:{halt_id}/the latch keeps one halt	verify	fold	stated	accord:invoke:constitutional:{halt_id}	the latch keeps one halt	CC 4.2.1.1	-	-	C595
 persist/mls:commit/a Commit of a leaf that has ended stands	persist	fold	stated	mls:commit	a Commit of a leaf that has ended stands	CC 5.1	-	-	C596
+persist/accord:invoke:constitutional:{halt_id}/a halt is cleared or dropped as a replay	persist	fold	stated	accord:invoke:constitutional:{halt_id}	a halt is cleared or dropped as a replay	CC 4.2.1.1	-	-	C597
+persist/mls:commit/a key's end outside a Commit's past empties the group	persist	fold	stated	mls:commit	a key's end outside a Commit's past empties the group	CC 5.1	-	-	C598
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not
