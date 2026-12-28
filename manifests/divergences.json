@@ -11,41 +11,41 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 112,
+  "total": 113,
   "by_status": {
    "runnable": 77,
-   "stated": 31,
+   "stated": 32,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 1,
    "edge": 2,
-   "persist": 105,
+   "persist": 106,
    "tooling": 3,
    "verify": 1
   },
   "by_kind": {
    "audience": 6,
    "cosign": 8,
-   "count": 6,
+   "count": 7,
    "door": 28,
-   "fold": 16,
+   "fold": 17,
    "freshness": 2,
    "lifecycle": 9,
-   "signer": 29,
+   "signer": 28,
    "subject": 1,
    "window": 3,
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 73,
-  "conflict_rows_mapped": 73,
+  "conflict_rows_with_implementer_carrier": 74,
+  "conflict_rows_mapped": 74,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
   "source_3_rows_read": {
    "seven_rankings_shipped.tsv": 22,
-   "models_vs_text.tsv (this repository's models; not entered)": 47
+   "models_vs_text.tsv (this repository's models; not entered)": 48
   }
  },
  "entries": [
@@ -9198,27 +9198,51 @@
    "gap": "no such answer"
   },
   {
-   "id": "persist/identity:occurrence/an agent's own key adds a key",
+   "id": "persist/identity:occurrence/an ended key is counted in the base",
    "implementer": "persist",
    "family": "identity:occurrence",
-   "where": "an agent's own key adds a key",
-   "kind": "signer",
+   "where": "an ended key is counted in the base",
+   "kind": "count",
    "status": "stated",
    "sources": [
-    "C594"
+    "C605"
    ],
    "claims": [],
    "text": {
     "value": null,
-    "cc_ref": "CC 3.3.6",
-    "quote": "One that a key of the agent authors adds no key, whatever class it states or leaves out, since a stolen key would then add a second."
+    "cc_ref": "CC 3.3.6.4",
+    "quote": "Both thresholds are counted over it, less each key whose own revocation is in the past of the change."
    },
    "shipped": {
-    "value": "an occurrence that the agent's own key authors for another key, with both voices, seats that key under the agent's identity",
-    "source": "CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C594)",
+    "value": "a key whose own revocation is in the past of the change is still counted in the roster the count is taken over",
+    "source": "the reference kernel to its 0.16.1, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C605)",
     "census_cell": null
    },
-   "reason": "the oracle's seat rule is handed no class and no author apart from the signer, as the shipped one is",
+   "reason": "the oracle's vendored kernel model has no count over a device list",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/identity:occurrence/an open proposal puts older heads behind it",
+   "implementer": "persist",
+   "family": "identity:occurrence",
+   "where": "an open proposal puts older heads behind it",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C606"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.3.6.4",
+    "quote": "A proposal that is open, refused or withdrawn is no successor, whoever acknowledged it."
+   },
+   "shipped": {
+    "value": "a proposal that is not in force puts a change at an older head behind it for a reader that acknowledged or answered it",
+    "source": "the reference kernel to its 0.16.1, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C606)",
+    "census_cell": null
+   },
+   "reason": "the oracle's vendored kernel model reads no reader's line",
    "gap": "no such answer"
   },
   {

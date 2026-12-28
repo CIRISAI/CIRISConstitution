@@ -116,6 +116,11 @@ The CIRIS Constitution is one document with one version line. Each release below
 - The reference store's takedown differs from the text and is listed (8.3.4, 4.5.3). Its mark is kept by the digest of the bytes alone, so a notice in one room reaches the same bytes in another on a node that holds both. A notice on a message does not count, and a file's name outlives the takedown of its bytes. The store is to read a notice by the rows of its room. 112 entries, 31 stated.
 - The register gains four staged rows for rules the reference store now tests: a row's own content (3.1.3.3), a room's key closed by where it went (4.4.3.22), a stranger's revocation of a key (2.4.1.1), and a stream's head sealed by its producer alone (5.3.3.8). Three rows on an agent's further keys, what it keeps at `self` and a node's class move to the issue for the store's re-pin, since the store's own issue closed with its release. 191 staged rows.
 - The halt row's note says what the reference store shows at its newest release: each halt latches by itself. The row closes with the release that carries the test of every case.
+- One difference is closed by the reference store's release: an occurrence that an agent's own key authors for another key adds nothing there (3.3.6). Checked against its test at the tag.
+- Two differences of the reference kernel on a person's device list are listed (3.3.6.4, 8.3.4). A key whose own revocation is in the past of a change is still counted in the roster the count is taken over. And a proposal that is not in force puts a change at an older head behind it, for a reader that acknowledged or answered it. Both are the kernel's to follow the text. 113 entries, 32 stated.
+- 3.3.6.4 names the model that runs the sibling rules: the reference kernel's model of the reader's line, on chosen cases read in many arrival orders, with planted breaks.
+- This repository's model of the head a device-list row names is listed as behind the text (`formal/derivation/models_vs_text.tsv`): it reads a stricter sibling rule and the keys common to several tips. It has been rebuilt and run against the reference kernel's model of the reader's line, and lands with that kernel's next release.
+- The register row for a node's class read at `self` is staged on the reference store's own issue for it (3.3.7).
 
 ## 1.0-rc24 (released 2026-12-26, tag v1.0-rc24)
 

@@ -6,7 +6,7 @@
    "invariants_sha256": "a2ba9956cb2d3f39bb685d0b69955ae32499d79df4dd0512f58d475e1a8ce2cb",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "b81568b1a47150742525560bbebd341711ef666e406999f2b60a6aa3c0b829a8",
+   "claims_sha256": "8561be83864c7bf00d807694d1ecb65a71d592e465f59f065e5606def749fcc7",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "ca65fea6b3e9e0fa93f1f2c69e7ebd31335f23ef337223dae2b37ec6734ded37"
+  "chain_sha256": "1e4d321d61bf53cabb6f0634c0b3de0c22b4c8fb6c08bc66aaf3b7b64ecc8526"
  },
  "chain": [
   {
@@ -15069,7 +15069,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#265"
+       "ticket": "CIRISPersist#1399"
       }
      ]
     }
@@ -15243,7 +15243,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#265"
+       "ticket": "CIRISPersist#1399"
       }
      ]
     }
@@ -43075,7 +43075,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISConstitution#265"
+       "ticket": "CIRISPersist#1399"
       }
      ]
     }

@@ -648,11 +648,16 @@ def cases():
         "every route row of a key is read together, so a second route row at another placement that names no other makes the route contested", "no such answer",
         "the oracle's rows carry no placement, and its route reading is the one the shipped store hands on",
         shipped_source="CIRISPersist 63.6.2 with CIRISKernel 0.12.1 (formal/derivation/text_conflicts.tsv C593)"))
-    E.append(stated("persist", 'identity:occurrence', "an agent's own key adds a key", 'signer', ['C594'], 'CC 3.3.6',
-        "One that a key of the agent authors adds no key, whatever class it states or leaves out, since a stolen key would then add a second.",
-        "an occurrence that the agent's own key authors for another key, with both voices, seats that key under the agent's identity", "no such answer",
-        "the oracle's seat rule is handed no class and no author apart from the signer, as the shipped one is",
-        shipped_source="CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C594)"))
+    E.append(stated("persist", 'identity:occurrence', "an ended key is counted in the base", 'count', ['C605'], 'CC 3.3.6.4',
+        "Both thresholds are counted over it, less each key whose own revocation is in the past of the change.",
+        "a key whose own revocation is in the past of the change is still counted in the roster the count is taken over", "no such answer",
+        "the oracle's vendored kernel model has no count over a device list",
+        shipped_source="the reference kernel to its 0.16.1, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C605)"))
+    E.append(stated("persist", 'identity:occurrence', "an open proposal puts older heads behind it", 'fold', ['C606'], 'CC 3.3.6.4',
+        "A proposal that is open, refused or withdrawn is no successor, whoever acknowledged it.",
+        "a proposal that is not in force puts a change at an older head behind it for a reader that acknowledged or answered it", "no such answer",
+        "the oracle's vendored kernel model reads no reader's line",
+        shipped_source="the reference kernel to its 0.16.1, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C606)"))
     E.append(stated("persist", 'mls:commit', 'a Commit of a leaf that has ended stands', 'fold', ['C596'], 'CC 5.1',
         "A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands.",
         "a Commit is read at the roster head it names, so one that a leaf sends after its member's removal, naming the head from before it, stands as a branch and spends the KeyPackages it names", "no such answer",

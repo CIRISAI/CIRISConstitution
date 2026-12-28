@@ -5421,11 +5421,18 @@
    "quote": "A node's own occurrence rows are read placement by placement."
   },
   {
-   "id": "persist/identity:occurrence/an agent's own key adds a key",
+   "id": "persist/identity:occurrence/an ended key is counted in the base",
    "status": "stated",
-   "reason": "the oracle's seat rule is handed no class and no author apart from the signer, as the shipped one is",
-   "cc_ref": "CC 3.3.6",
-   "quote": "One that a key of the agent authors adds no key, whatever class it states or leaves out, since a stolen key would then add a second."
+   "reason": "the oracle's vendored kernel model has no count over a device list",
+   "cc_ref": "CC 3.3.6.4",
+   "quote": "Both thresholds are counted over it, less each key whose own revocation is in the past of the change."
+  },
+  {
+   "id": "persist/identity:occurrence/an open proposal puts older heads behind it",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model reads no reader's line",
+   "cc_ref": "CC 3.3.6.4",
+   "quote": "A proposal that is open, refused or withdrawn is no successor, whoever acknowledged it."
   },
   {
    "id": "persist/mls:commit/a Commit of a leaf that has ended stands",
