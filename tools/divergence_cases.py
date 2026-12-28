@@ -654,7 +654,7 @@ def cases():
         "the oracle's vendored kernel model has no count over a device list",
         shipped_source="the reference kernel to its 0.16.1, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C605)"))
     E.append(stated("persist", 'identity:occurrence', "an open proposal puts older heads behind it", 'fold', ['C606'], 'CC 3.3.6.4',
-        "A proposal that is open, refused or withdrawn is no successor, whoever acknowledged it.",
+        "A kept proposal that is open, refused or withdrawn makes no sibling, whoever acknowledged it.",
         "a proposal that is not in force puts a change at an older head behind it for a reader that acknowledged or answered it", "no such answer",
         "the oracle's vendored kernel model reads no reader's line",
         shipped_source="the reference kernel to its 0.16.1, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C606)"))
