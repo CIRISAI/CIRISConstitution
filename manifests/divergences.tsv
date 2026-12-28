@@ -105,4 +105,10 @@ persist/identity:occurrence/an agent's own key adds a key	persist	signer	stated	
 persist/mls:commit/a Commit of a leaf that has ended stands	persist	fold	stated	mls:commit	a Commit of a leaf that has ended stands	CC 5.1	-	-	C596
 persist/accord:invoke:constitutional:{halt_id}/a halt is cleared or dropped as a replay	persist	fold	stated	accord:invoke:constitutional:{halt_id}	a halt is cleared or dropped as a replay	CC 4.2.1.1	-	-	C597
 persist/mls:commit/a key's end outside a Commit's past empties the group	persist	fold	stated	mls:commit	a key's end outside a Commit's past empties the group	CC 5.1	-	-	C598
+persist/(genesis bundle)/a recovered holder at tips of two regimes	persist	fold	stated	(genesis bundle)	a recovered holder at tips of two regimes	CC 3.2	-	-	C599
+persist/(genesis bundle)/a statement under a key revoked with no bound gives no say	persist	count	stated	(genesis bundle)	a statement under a key revoked with no bound gives no say	CC 3.2	-	-	C600
+persist/(genesis bundle)/a routine rotation is presented as a removal	persist	fold	stated	(genesis bundle)	a routine rotation is presented as a removal	CC 2.6.1.11	-	-	C601
+verify/(genesis bundle)/the verifier's own fold of a root's bundles	verify	fold	stated	(genesis bundle)	the verifier's own fold of a root's bundles	CC 3.2	-	-	C602
+persist/accord:lifecycle:{kind}/holders read through the verifier's fold	persist	count	stated	accord:lifecycle:{kind}	holders read through the verifier's fold	CC 4.2.1.3	-	-	C603
+persist/takedown_notice:{basis}/a notice is carried out by digest alone	persist	audience	stated	takedown_notice:{basis}	a notice is carried out by digest alone	CC 4.5.3	-	-	C604
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not

@@ -8,6 +8,10 @@ added	CLM-agent-keeps-at-self	3.3.6	staged
 added	CLM-agent-forgetting	4.4.3.19	established
 added	CLM-agent-resource-context	7.1.1	established
 added	CLM-occurrence-class-at-self	3.3.7	staged
+added	CLM-row-own-content	3.1.3.3	staged
+added	CLM-room-key-closed-by-reach	4.4.3.22	staged
+added	CLM-foreign-revocation-no-standing	2.4.1.1	staged
+added	CLM-stream-head-own-producer	5.3.3.8	staged
 added	CLM-file-manifest	3.1.2.1	staged
 added	CLM-key-grant-sealer-forward	3.3.2	normative
 added	CLM-revocation-two-sources	5.2	staged

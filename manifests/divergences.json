@@ -11,24 +11,25 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 106,
+  "total": 112,
   "by_status": {
    "runnable": 77,
-   "stated": 25,
+   "stated": 31,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 1,
    "edge": 2,
-   "persist": 100,
-   "tooling": 3
+   "persist": 105,
+   "tooling": 3,
+   "verify": 1
   },
   "by_kind": {
-   "audience": 5,
+   "audience": 6,
    "cosign": 8,
-   "count": 4,
+   "count": 6,
    "door": 28,
-   "fold": 13,
+   "fold": 16,
    "freshness": 2,
    "lifecycle": 9,
    "signer": 29,
@@ -37,8 +38,8 @@
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 68,
-  "conflict_rows_mapped": 68,
+  "conflict_rows_with_implementer_carrier": 73,
+  "conflict_rows_mapped": 73,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
@@ -9290,6 +9291,150 @@
     "census_cell": null
    },
    "reason": "the oracle reads a vouch's link from the rows held, as the shipped kernel does, and not from a Commit's own past",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/(genesis bundle)/a recovered holder at tips of two regimes",
+   "implementer": "persist",
+   "family": "(genesis bundle)",
+   "where": "a recovered holder at tips of two regimes",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C599"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.2",
+    "quote": "A holder that one tip recovered is common too, and its voice is the recovered key, since a recovery retires the key it replaces."
+   },
+   "shipped": {
+    "value": "where two tips differ in regime, a holder that one tip recovered is in force under neither key until a bundle names both tips",
+    "source": "CIRISPersist 63.8.0 with the reference kernel, to 0.16.0 (formal/derivation/text_conflicts.tsv C599)",
+    "census_cell": null
+   },
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/(genesis bundle)/a statement under a key revoked with no bound gives no say",
+   "implementer": "persist",
+   "family": "(genesis bundle)",
+   "where": "a statement under a key revoked with no bound gives no say",
+   "kind": "count",
+   "status": "stated",
+   "sources": [
+    "C600"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.2",
+    "quote": "So where a holder's own statement counts in another successor that keeps that key, its recovery beside it does not count, and the other successor is counted on the statements that remain."
+   },
+   "shipped": {
+    "value": "a statement under a holder's key that its own row revoked with no bound is read as voiced, though it counts in no later bundle, so that holder's recovery beside the other successor does not count",
+    "source": "CIRISPersist 63.8.0 with the reference kernel, to 0.16.0 (formal/derivation/text_conflicts.tsv C600)",
+    "census_cell": null
+   },
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/(genesis bundle)/a routine rotation is presented as a removal",
+   "implementer": "persist",
+   "family": "(genesis bundle)",
+   "where": "a routine rotation is presented as a removal",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C601"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 2.6.1.11",
+    "quote": "A holder so rotated is kept by the bundle, and is no holder removed and another added"
+   },
+   "shipped": {
+    "value": "the store presents no rotation to the kernel, so a holder that an ordinary counted bundle seats at a new key is read as one holder removed and another added",
+    "source": "CIRISPersist to its 63.8.0 (formal/derivation/text_conflicts.tsv C601)",
+    "census_cell": null
+   },
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "gap": "no such answer"
+  },
+  {
+   "id": "verify/(genesis bundle)/the verifier's own fold of a root's bundles",
+   "implementer": "verify",
+   "family": "(genesis bundle)",
+   "where": "the verifier's own fold of a root's bundles",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C602"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.2",
+    "quote": "A later bundle is in force at an attached node once the node holds it with its predecessor, it is counted, and it is not behind that reader's line"
+   },
+   "shipped": {
+    "value": "the verifier's own fold keeps a reader at the bundles it acknowledged, or at the first bundle where it acknowledged none, so a counted successor is no tip; it holds void a join that names a void bundle; an acknowledged bundle behind a later acknowledged one stays a head; acknowledgements are read in the order given",
+    "source": "CIRISVerify 27.4.0 (formal/derivation/text_conflicts.tsv C602)",
+    "census_cell": null
+   },
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/accord:lifecycle:{kind}/holders read through the verifier's fold",
+   "implementer": "persist",
+   "family": "accord:lifecycle:{kind}",
+   "where": "holders read through the verifier's fold",
+   "kind": "count",
+   "status": "stated",
+   "sources": [
+    "C603"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 4.2.1.3",
+    "quote": "A lifecycle row is counted over the bundle it names, which is the bundle in force at the reader when the row is admitted."
+   },
+   "shipped": {
+    "value": "the holders that count when a halt or its resumption is counted are read through the verifier's fold; where a join names a void bundle that fold holds the join void, and the holders of an earlier bundle answer",
+    "source": "CIRISPersist to its 63.8.0 with CIRISVerify 27.4.0 (formal/derivation/text_conflicts.tsv C603)",
+    "census_cell": null
+   },
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/takedown_notice:{basis}/a notice is carried out by digest alone",
+   "implementer": "persist",
+   "family": "takedown_notice:{basis}",
+   "where": "a notice is carried out by digest alone",
+   "kind": "audience",
+   "status": "stated",
+   "sources": [
+    "C604"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 4.5.3",
+    "quote": "A duty holder's notice counts for every row of the room it is placed in that commits to the bytes it names, and for no row of another room"
+   },
+   "shipped": {
+    "value": "a takedown's mark is kept by the digest of the bytes alone, so a notice in one room reaches the same bytes under a row of another room on a node that holds both; a notice on a chat message does not count; a file's name outlives the takedown of its bytes",
+    "source": "CIRISPersist 62.0.3 to 63.8.0 (formal/derivation/text_conflicts.tsv C604)",
+    "census_cell": null
+   },
+   "reason": "which bytes a node destroys is the node's own custody, and the oracle is handed rows and holds no bytes",
    "gap": "no such answer"
   },
   {

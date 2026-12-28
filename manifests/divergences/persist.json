@@ -5449,6 +5449,41 @@
    "quote": "The removal or revocation of a device's key ends its vouch for a Commit only where that end is in the Commit's causal past."
   },
   {
+   "id": "persist/(genesis bundle)/a recovered holder at tips of two regimes",
+   "status": "stated",
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "cc_ref": "CC 3.2",
+   "quote": "A holder that one tip recovered is common too, and its voice is the recovered key, since a recovery retires the key it replaces."
+  },
+  {
+   "id": "persist/(genesis bundle)/a statement under a key revoked with no bound gives no say",
+   "status": "stated",
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "cc_ref": "CC 3.2",
+   "quote": "So where a holder's own statement counts in another successor that keeps that key, its recovery beside it does not count, and the other successor is counted on the statements that remain."
+  },
+  {
+   "id": "persist/(genesis bundle)/a routine rotation is presented as a removal",
+   "status": "stated",
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "cc_ref": "CC 2.6.1.11",
+   "quote": "A holder so rotated is kept by the bundle, and is no holder removed and another added"
+  },
+  {
+   "id": "persist/accord:lifecycle:{kind}/holders read through the verifier's fold",
+   "status": "stated",
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "cc_ref": "CC 4.2.1.3",
+   "quote": "A lifecycle row is counted over the bundle it names, which is the bundle in force at the reader when the row is admitted."
+  },
+  {
+   "id": "persist/takedown_notice:{basis}/a notice is carried out by digest alone",
+   "status": "stated",
+   "reason": "which bytes a node destroys is the node's own custody, and the oracle is handed rows and holds no bytes",
+   "cc_ref": "CC 4.5.3",
+   "quote": "A duty holder's notice counts for every row of the room it is placed in that commits to the bytes it names, and for no row of another room"
+  },
+  {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
    "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
