@@ -32,6 +32,9 @@ The first table reads a Commit at the roster head it names. A leaf that has ende
 | 16 | "A stale Commit is no realiser, so a leaf that has ended strikes no Commit with the end of another leaf." | E1 in four worlds | `no_clean` |
 | 17 | "A reader that does not hold the end reads the Commit by the other rules alone." | A4, X3 | — |
 | 18 | "Where every leaf that could commit has ended, nothing is realised and the Commits wait for good" | F1 | — |
+| 19 | "For a reader that has a start, a Commit's line ends at that start. So a start whose sender's leaf has not ended stands for that reader, whatever waits beneath it." | J1, J2, J3, J4 | `start_line_read_on`: the start waits on a Commit its reader cannot read |
+| 20 | "A realiser that the reader sends above it settles the line for every reader." | J5 | — (it is clause 12 over the reader's own Commit) |
+| 21 | "A start is read by this paragraph as any Commit is: one that an ended leaf sent waits or does not stand, and it is a start still." | J6 | `start_exempt`: the ended device's Commit stands for the reader it let in |
 
 What follows, as the checks show it:
 
@@ -39,8 +42,10 @@ What follows, as the checks show it:
 - A device that realises the end at an older Commit strikes the ended leaf's later Commits, those from while it was seated too (D2). A device on that later line saves it by realising the end there, and the two lines are then two branches (D3).
 - The ended leaf still gets a Commit in where it reaches a member before the end does and that member realises above it (C1). It becomes history.
 - Two branches that each hold a Commit the other end cuts both stop standing until a member realises the missing end on one (G3, G4).
+- A joiner let in above an ended device's Commit goes in: its start stands for it while the same rows wait for a member that reads the whole line (J1, J2). Where the end is realised on another branch, the joiner's start stands for the joiner alone until it realises the end there itself, and the two lines are then two branches for everybody (J4, J5).
+- A joiner that the ended device itself let in has a start that waits. It stands once a member realises the end above it, and it is out where the end is realised elsewhere (J6).
 
-Not modelled here: two groups of one room, so that a realiser in one realises nothing in the other; the lapse of a vouch's term, which is read by the Commit's instant and is not an end row; the duty to realise an end, the coalescing window and which member commits first; the joiner, which reads the same rule over the rows it holds; Adds and Welcomes beyond "its start does not stand"; and MLS itself, where a tree is a set of leaves as in `MlsCommit.tla`. No reference kernel computes the rule (CC 8.3.4).
+Not modelled here: two groups of one room, so that a realiser in one realises nothing in the other; the lapse of a vouch's term, which is read by the Commit's instant and is not an end row; the duty to realise an end, the coalescing window and which member commits first; which Commit is a reader's start, which is given to world J (the four cases are the kernel's commit model's), and so the sentence that a case of a start asks with the ends read; Adds and Welcomes beyond a start; and MLS itself, where a tree is a set of leaves as in `MlsCommit.tla`. No reference kernel computes the rule (CC 8.3.4).
 
 ## Not modelled
 

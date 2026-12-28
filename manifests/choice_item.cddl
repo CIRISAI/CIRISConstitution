@@ -8,7 +8,7 @@ choice-item = {
   id: tstr,                                 ; wire-stable; a new meaning mints a new id
   kind: "choice" / "entry" / "act" / "notice",
   context: {
-    circle: "self" / "family" / "community" / "affiliations" / "federation",
+    circle: "self" / "family" / "community" / "affiliations" / "federation",   ; the place of the shell the item is served in
     role: "first_run" / "consent" / "deferral" / "vote" / "moderation",
     ? atoms: [* tstr],                      ; the CSD/4 atoms in force when served
     title: text-ref,
@@ -47,8 +47,12 @@ option = {
 write = {
   family: tstr,                             ; a family of the registry
   verb: "attest" / "withdraw" / "recant" / "supersede" / "authorize",    ; the verbs of manifests/transitions.json, no other
-  scope: "self" / "family" / "community" / "affiliations" / "federation",
+  scope: cohort-scope,                      ; where the row is placed
 }
+
+; CC 2.1: where a row is placed, the closed set of seven. A circle is a place of the shell, and there are five:
+; the `federation` circle is where the three scopes of the Commons are read (CC 5.2).
+cohort-scope = "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"
 
 impact = {
   moves: text-ref,                          ; what moves

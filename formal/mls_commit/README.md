@@ -9,7 +9,7 @@
 
 The state is the order in which a node received the Commits, plus the set of Commits it derived a key from. TLC explores every arrival order. RULE.md maps each sentence to its run and lists what is not modelled. The rule is in CC 5.1.
 
-`ended_leaf.py` is a second model in this directory: the paragraph of CC 5.1 on a Commit of a leaf that has ended, enumerated over every set of rows a reader may hold (ten small worlds, 46 checks, seven planted readings that each fail the check written for them). It has what the TLA model lacks: a sender for each Commit and the ends a reader holds. `python3 -I formal/mls_commit/ended_leaf.py` runs it in a few seconds.
+`ended_leaf.py` is a second model in this directory: the paragraph of CC 5.1 on a Commit of a leaf that has ended, enumerated over every set of rows a reader may hold (eleven small worlds, 57 checks, nine planted readings that each fail the check written for them). It has what the TLA model lacks: a sender for each Commit and the ends a reader holds. `python3 -I formal/mls_commit/ended_leaf.py` runs it in a few seconds.
 
 The universe has six Commits on a first epoch `g`:
 

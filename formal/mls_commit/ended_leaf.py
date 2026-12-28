@@ -32,8 +32,12 @@ The rule modelled here:
      that no Commit of S names. A waiting Commit is never a head and may be a tip.
 A leaf is one device's leaf, so a stolen phone whose key its owner ended is the same case as a member removed.
 Every world here is one group: a realiser realises an end in its own group (one room, one gen, one call) only.
-A joiner reads the same rule over the rows it holds: a realiser whose own line it does not hold in full does not
-stand for it yet, so its start waits.
+  7. A READER'S START. For a reader that has a start, a Commit's line ends at that start: the Commits a start
+     names are not asked, and a Commit whose tree the reader does not hold does not stand for it. So a start
+     whose sender's leaf has not ended stands for that reader, whatever waits beneath it, and a realiser the
+     reader sends above it has the stale Commit in its line for every reader that reads the whole line. A start
+     is a Commit, and clauses 1 to 6 read it: one that an ended leaf sent waits, is settled or does not stand.
+     Which Commit is a start is given to each world; the four cases that decide it are the kernel's commit model's.
 
 Run: python3 -I formal/mls_commit/ended_leaf.py   (prints one line per check; exits non-zero if any fails)
 """
@@ -60,6 +64,19 @@ class World:
         self.ends_of = {}
         for x, leaf in self.E.items(): self.ends_of.setdefault(leaf, set()).add(x)
         self._lin, self._lv, self._past = {}, {}, {}
+        self.starts, self.blind = frozenset(), frozenset()
+
+    def reader(self, starts=(), blind=(), plant=None):
+        """Read as a reader whose starts are `starts` and who holds no tree for the Commits of `blind` (clause 7).
+        The planted `start_line_read_on` reads the line on beneath a start."""
+        self.starts = frozenset() if plant == "start_line_read_on" else frozenset(starts)
+        self.blind = frozenset(blind)
+        self._lin = {}
+        return self
+
+    def links(self, c):
+        """The Commits a Commit's line is read through: those it names, and none at a start of the reader."""
+        return set() if c in self.starts else self.names(c)
 
     def past(self, c):
         """The end and return rows in the Commit's causal past: those it states and those of every Commit it names."""
@@ -76,7 +93,7 @@ class World:
         if c == G: return frozenset()
         if c not in self._lin:
             s = {c}
-            for p in self.names(c): s |= self.lineage(p)
+            for p in self.links(c): s |= self.lineage(p)
             self._lin[c] = frozenset(s)
         return self._lin[c]
 
@@ -108,12 +125,15 @@ class World:
         while more:
             more = False
             for c in held:
-                if c not in S and self.realises(c, plant) and all(p == G or p in S for p in self.names(c)):
+                if c in S or c in self.blind or not self.realises(c, plant): continue
+                if all(p == G or p in S for p in self.links(c)):
                     S.add(c); more = True
         return S
 
     def lacks(self, c, ends, plant=None):
-        """The held ends of the sender's leaf that the Commit does not have in its past."""
+        """The held ends of the sender's leaf that the Commit does not have in its past. The planted `start_exempt`
+        reads no end against a start."""
+        if plant == "start_exempt" and c in self.starts: return frozenset()
         mine = self.ends_of.get(self.C[c]["sender"], set()) & set(ends)
         if plant == "no_past": return frozenset(mine)        # cuts every Commit of an ended leaf
         return frozenset(mine - self.past(c))
@@ -134,7 +154,7 @@ class World:
         """-> (S, stands, waits, heads, spent, tips). `held`: Commits held; `ends`: end rows held."""
         St = self.struct(held, plant)
         if plant == "today":
-            heads = {c for c in St if not any(c in self.names(d) for d in St)}
+            heads = {c for c in St if not any(c in self.links(d) for d in St)}
             return St, set(St), set(), heads, self.spent(St), heads
         active = {x for x in ends if x in self.E and any(self.realiser(r, x, ends, plant) for r in St)}
         if plant == "strike_all": active = {x for x in ends if x in self.E}
@@ -142,7 +162,7 @@ class World:
         while True:
             T = set()
             for c in S:
-                if not all(p == G or p in S for p in self.names(c)): continue
+                if not all(p == G or p in S for p in self.links(c)): continue
                 L = self.lacks(c, ends, plant)
                 if L & active and not self.settled(c, L, S, ends, plant, active): continue
                 T.add(c)
@@ -156,8 +176,8 @@ class World:
             return not (L & active)                          # in S, so settled wherever an end it lacks is active
         waits = {c for c in S if any(unsettled(w) for w in self.lineage(c))}
         stands = S - waits
-        heads = {c for c in stands if not any(c in self.names(d) for d in stands)}
-        tips = {c for c in S if not any(c in self.names(d) for d in S)}
+        heads = {c for c in stands if not any(c in self.links(d) for d in stands)}
+        tips = {c for c in S if not any(c in self.links(d) for d in S)}
         return S, stands, waits, heads, self.spent(stands), tips
 
     def spent(self, stands):
@@ -174,7 +194,7 @@ class World:
             for T in combinations(St, k):
                 T = set(T); ok = True
                 for c in T:
-                    if not all(p == G or p in T for p in self.names(c)): ok = False; break
+                    if not all(p == G or p in T for p in self.links(c)): ok = False; break
                     L = self.lacks(c, ends)
                     if L & active and not self.settled(c, L, T, ends, None, active): ok = False; break
                 if ok: out.append(frozenset(T))
@@ -477,7 +497,7 @@ def fixpoints_exists_striker(W, held, ends):
     for k in range(len(St) + 1):
         for T in combinations(St, k):
             T = set(T)
-            F_T = {c for c in St if all(p == G or p in T for p in W.names(c)) and not any(
+            F_T = {c for c in St if all(p == G or p in T for p in W.links(c)) and not any(
                 W.realiser(r, x, ends) and c not in W.lineage(r) for r in T for x in W.lacks(c, ends))}
             n += (F_T == T)
     return n
@@ -501,6 +521,80 @@ H2._lin.clear(); H2._lv.clear()
 v = H2.verdict(set(H2.C), {"Ed", "Ee"})
 check("G4 a member realises the missing end on its branch: that branch stands, the other still does not",
       {"ce", "r1", "r1b"} <= v[1] and not ({"cd", "r2"} & v[0]) and v[3] == {"r1b"})
+
+# ---------------------------------------------------------------------------------------------------------
+# J. A reader's start. d's device has ended (Ed). p0 is d's Commit from while it was seated. A member in good
+#    standing lets j in on top of it (w), and j holds no tree beneath its start. Or the ended device itself
+#    lets j in (q). The end is realised on the start by a member (r, rq) or by j itself (jr), or elsewhere (r0).
+J = World({"a", "d"}, {"Ed": "d"}, {
+    "p0": dict(sender="d"),
+    "w":  dict(prev="p0", sender="a", adds={"j"}, kps={"kw"}),
+    "r":  dict(prev="w", sender="a", past={"Ed"}, removes={"d"}),
+    "jr": dict(prev="w", sender="j", past={"Ed"}, removes={"d"}),
+    "r0": dict(sender="a", past={"Ed"}, removes={"d"}),
+    "q":  dict(sender="d", adds={"j"}, kps={"kq"}),
+    "rq": dict(prev="q", sender="a", past={"Ed"}, removes={"d"}),
+})
+
+
+def joiner(start, held, plant=None):
+    """What j reads: its start is `start`, and it holds no tree for d's Commit beneath it."""
+    return J.reader({start}, {"p0"}, plant).verdict(set(held), {"Ed"}, plant)
+
+
+def member(held, plant=None):
+    """What a member that holds every tree reads."""
+    return J.reader().verdict(set(held), {"Ed"}, plant)
+
+
+def prop_start_stands(plant=None):
+    """A start whose sender's leaf has not ended stands for its reader, though d's Commit beneath it waits."""
+    S, stands, waits, heads, spent, tips = joiner("w", {"p0", "w"}, plant)
+    return stands == {"w"} and heads == {"w"} and not waits
+
+
+check("J1 a member in good standing lets j in above the ended device's Commit: j's start stands for j", prop_start_stands())
+expect_fail("J1 plant `start_line_read_on` (the line is read on beneath the start): j's start waits on a Commit j cannot read",
+            prop_start_stands("start_line_read_on"))
+v = member({"p0", "w"})
+check("J2 the same rows for a member that reads the whole line: the line waits, its tip is the Commit that let j in",
+      v[2] == {"p0", "w"} and not v[3] and v[5] == {"w"} and not v[4])
+v = joiner("w", {"p0", "w", "r"})
+check("J3 a member realises the end on j's start: j goes on there", {"w", "r"} <= v[1] and v[3] == {"r"})
+v, m = joiner("w", {"p0", "w", "r0"}), member({"p0", "w", "r0"})
+check("J4 the end is realised elsewhere: j's start still stands for j, beside the other branch, and for a member it does not stand",
+      v[3] == {"w", "r0"} and m[3] == {"r0"} and not ({"p0", "w"} & m[0]))
+v, m = joiner("w", {"p0", "w", "r0", "jr"}), member({"p0", "w", "r0", "jr"})
+check("J5 j realises the end on its start: its line stands for j, and for every member the stale Commit beneath is history",
+      v[3] == {"jr", "r0"} and m[3] == {"jr", "r0"} and {"p0", "w", "jr"} <= m[1])
+
+
+def prop_stale_start(plant=None):
+    """A start that the ended leaf sent waits; it stands under a realiser that has it in its line; it does not
+    stand where the end is realised only elsewhere, and its KeyPackage is spent only where it stands."""
+    S, stands, waits, heads, spent, tips = joiner("q", {"q"}, plant)
+    if not (waits == {"q"} and not stands and not heads and tips == {"q"} and not spent): return False
+    S, stands, waits, heads, spent, tips = joiner("q", {"q", "rq"}, plant)
+    if not ({"q", "rq"} <= stands and heads == {"rq"} and "kq" in spent): return False
+    S, stands, waits, heads, spent, tips = joiner("q", {"q", "r0"}, plant)
+    return "q" not in S and heads == {"r0"} and "kq" not in spent
+
+
+check("J6 the ended device itself lets j in: j's start waits, stands once the end is realised on it, and is out where it is realised elsewhere",
+      prop_stale_start())
+expect_fail("J6 plant `start_exempt` (no end is read against a start): the ended device's Commit stands for the reader it let in",
+            prop_stale_start("start_exempt"))
+
+
+def prop_unique_from(start):
+    J.reader({start}, {"p0"})
+    return prop_unique(J, {"Ed"})
+
+
+check("G1 one answer for one set of rows, for a reader that starts above the ended device's Commit", prop_unique_from("w"))
+check("G1 one answer for one set of rows, for a reader that the ended device let in", prop_unique_from("q"))
+J.reader()
+check("G1 one answer for one set of rows, for a member that reads the whole line (world J)", prop_unique(J, {"Ed"}))
 
 bad = [n for n, ok in RESULTS if not ok]
 print("RESULT", "ok" if not bad else "FAIL", "%d checks, %d failed" % (len(RESULTS), len(bad)))
