@@ -2,7 +2,7 @@
  "_meta": {
   "source": "constitution/governance_policy.tsv",
   "cc_section": "4.5.13",
-  "policy_sha256": "db3aba6e1c8403e4c0489eaefea2b470c0323b2ec31286687f2f60ea2fd54059",
+  "policy_sha256": "55fc802e4bf72f53b6097de76fc720c265ae4d3714303e6bfcfabb8650aa3e20",
   "corridor": "formal/two_path/PolicyCorridor.lean",
   "machine": "formal/two_path/TwoPath.tla; one generated instance per two-path row in formal/two_path/generated/"
  },
@@ -714,15 +714,11 @@
    "kind": "mirror",
    "standing_set": "the live community",
    "base": "active",
-   "enact": "role:moderate at 1",
+   "enact": null,
    "cancel": null,
    "floor": "more than 1/2 of those who voted, at least 2 voices",
    "enact_rule": {
-    "kind": "role_at",
-    "roles": [
-     "moderate"
-    ],
-    "count": 1
+    "kind": "none"
    },
    "cancel_rule": {
     "kind": "none"
@@ -784,12 +780,12 @@
    "window_class": "ruled_48h",
    "irreversible": false,
    "reverse_path": true,
-   "corridor": "role",
+   "corridor": "community",
    "model": [
     "4.5.13"
    ],
    "status": "normative",
-   "note": "a holder of `moderate` acts alone in the window; on the moderators' absence a strict majority of the members who voted, never fewer than two voices; any member proposes and any member lands the fallback"
+   "note": "a holder of `moderate` rules alone by an act of the duty, a withhold or an approve-to-keep, and no vote of a holder resolves the window; on the moderators' absence a strict majority of the members who voted, never fewer than two voices; any member proposes and any member lands the fallback"
   },
   {
    "family": "moderation_overturn",

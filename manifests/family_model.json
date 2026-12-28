@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "c6b6a6c7c8fcda25d8f7725daaabd96d7f0e7b4a188262253338ebd06c42732e",
+  "registry_sha256": "13de1fc6a03a54546ec2733843869ac937c04459ac1925e0e12314c0a9d80def",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -874,8 +874,8 @@
    "families": {
     "authored": 180,
     "subject": 2,
-    "counted": 4,
-    "mixed": 16,
+    "counted": 3,
+    "mixed": 17,
     "gap": 0
    },
    "second_signers": {
@@ -1065,8 +1065,8 @@
    "cells": {
     "subject_may_withdraw": {
      "by_value": {
-      "by_selector": 10,
-      "false": 33,
+      "by_selector": 11,
+      "false": 32,
       "true": 159
      },
      "by_source": {
@@ -1105,8 +1105,8 @@
       "acceptance": 2,
       "by_selector": 3,
       "end": 2,
-      "exercise": 158,
-      "none": 23,
+      "exercise": 156,
+      "none": 25,
       "offer": 4,
       "open": 10
      },
@@ -12043,10 +12043,11 @@
     "rule": "class"
    },
    "names_head": {
-    "value": "roster",
-    "source": "derived",
-    "from": "placement, signer_rule",
-    "note": "placed only at a room's or a family's scope",
+    "value": "none",
+    "source": "ruled",
+    "from": "formal/derivation/names_head_text.tsv",
+    "note": "a member's vote names no head; a for that names the roster head its signer holds moderate at is an approve-to-keep and no vote",
+    "derived": "roster",
     "cc_ref": "CC 2.4.1.1"
    },
    "shape": {
@@ -12080,10 +12081,10 @@
     "cc_ref": "CC 4.5.5"
    },
    "standing_act": {
-    "value": "exercise",
+    "value": "none",
     "source": "derived",
     "from": "names_head",
-    "note": "its rows name a head (roster)",
+    "note": "a row of its signer's own, exercising no conferred standing",
     "cc_ref": "CC 2.4.1.1"
    },
    "room_content": {
@@ -12445,10 +12446,11 @@
     "rule": "class"
    },
    "names_head": {
-    "value": "roster",
-    "source": "derived",
-    "from": "placement, signer_rule",
-    "note": "placed only at a room's or a family's scope",
+    "value": "none",
+    "source": "ruled",
+    "from": "formal/derivation/names_head_text.tsv",
+    "note": "a ballot names the rows its election id is the digest of, and no head",
+    "derived": "roster",
     "cc_ref": "CC 2.4.1.1"
    },
    "shape": {
@@ -12482,10 +12484,10 @@
     "cc_ref": "CC 4.5.5"
    },
    "standing_act": {
-    "value": "exercise",
+    "value": "none",
     "source": "derived",
     "from": "names_head",
-    "note": "its rows name a head (roster)",
+    "note": "a row of its signer's own, exercising no conferred standing",
     "cc_ref": "CC 2.4.1.1"
    },
    "room_content": {
@@ -12828,10 +12830,10 @@
     "rule": "class"
    },
    "names_head": {
-    "value": "none",
+    "value": "roster",
     "source": "ruled",
     "from": "formal/derivation/names_head_text.tsv",
-    "note": "the winner's own consent; it names the election and the ballot set it was counted over",
+    "note": "the winner's acceptance names the roster it is counted over in refs.head; its set stands under the also role ack",
     "derived": "roster",
     "cc_ref": "CC 2.4.1.1"
    },
@@ -12871,7 +12873,7 @@
     "from": "formal/derivation/standing_text.tsv",
     "cc_ref": "CC 4.5.13",
     "quote": "**The winner accepts by their own row**, as a member accepts an invitation",
-    "derived": "none"
+    "derived": "exercise"
    },
    "room_content": {
     "value": false,
@@ -13133,7 +13135,7 @@
     "value": "none",
     "source": "ruled",
     "from": "formal/derivation/names_head_text.tsv",
-    "note": "the candidate's own refusal of the seat; it names the election",
+    "note": "the candidate's own refusal of the seat; it names the rows its election id is the digest of, and no head",
     "derived": "roster",
     "cc_ref": "CC 2.4.1.1"
    },
@@ -47422,11 +47424,14 @@
     "cc_ref": "CC 6.1.5"
    },
    "subject_may_withdraw": {
-    "value": false,
+    "value": {
+     "*": true
+    },
     "source": "derived",
     "from": "authorship",
-    "note": "every row of the family is counted: rules 1 to 5 never reach a counted row",
-    "cc_ref": "CC 2.4.1.1"
+    "note": "false on the arms the authorship column gives as counted; true for a row one party authors",
+    "cc_ref": "CC 2.4.1.1",
+    "per_selector": true
    },
    "accountability_record": {
     "value": false,
@@ -47572,9 +47577,16 @@
     "cosign_rule": "group_consensus_protocol (count_distinct_roster_scrubs over base + additional_scrubs[])"
    },
    "authorship": {
-    "value": "counted",
+    "value": "verb=withdraw & act=own => authored ; counted",
     "source": "cc-table",
     "arms": [
+     {
+      "when": "verb=withdraw & act=own",
+      "value": "authored",
+      "cc_ref": [
+       "CC 2.4.1.1"
+      ]
+     },
      {
       "when": "*",
       "value": "counted",
@@ -47584,6 +47596,7 @@
      }
     ],
     "cc_ref": [
+     "CC 2.4.1.1",
      "CC 3.1.3"
     ]
    },
@@ -91196,6 +91209,22 @@
        "when": "iff cohort_scope is family",
        "in_cddl": true,
        "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "election_id",
+       "type": "hash-digest",
+       "presence": "optional",
+       "when": "on a held row of an election's window",
+       "in_cddl": true,
+       "cc_ref": "CC 4.5.13"
+      },
+      {
+       "member": "candidate",
+       "type": "identity-ref",
+       "presence": "optional",
+       "when": "on a held row of a candidate's grace",
+       "in_cddl": true,
+       "cc_ref": "CC 4.5.13"
       },
       {
        "member": "refs",

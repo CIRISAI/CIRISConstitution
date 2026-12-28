@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "policy_sha256": "db3aba6e1c8403e4c0489eaefea2b470c0323b2ec31286687f2f60ea2fd54059",
+  "policy_sha256": "55fc802e4bf72f53b6097de76fc720c265ae4d3714303e6bfcfabb8650aa3e20",
   "count": 819,
   "rule_vector_count": 315,
   "target_voice": "on a row whose target_voice cell is yes, a vector's target_voice says whether the target's own yes is held: one voice toward the floor of two and toward the floor count, never a member and never part of the enact fraction; a vector without the field reads false",
@@ -14407,66 +14407,46 @@
    "family": "moderation_action",
    "cell": "enact",
    "rule": {
-    "kind": "role_at",
-    "roles": [
-     "moderate"
-    ],
-    "count": 1
+    "kind": "none"
    },
    "base": 2,
-   "votes": 1
+   "votes": null
   },
   {
    "family": "moderation_action",
    "cell": "enact",
    "rule": {
-    "kind": "role_at",
-    "roles": [
-     "moderate"
-    ],
-    "count": 1
+    "kind": "none"
    },
    "base": 3,
-   "votes": 1
+   "votes": null
   },
   {
    "family": "moderation_action",
    "cell": "enact",
    "rule": {
-    "kind": "role_at",
-    "roles": [
-     "moderate"
-    ],
-    "count": 1
+    "kind": "none"
    },
    "base": 5,
-   "votes": 1
+   "votes": null
   },
   {
    "family": "moderation_action",
    "cell": "enact",
    "rule": {
-    "kind": "role_at",
-    "roles": [
-     "moderate"
-    ],
-    "count": 1
+    "kind": "none"
    },
    "base": 9,
-   "votes": 1
+   "votes": null
   },
   {
    "family": "moderation_action",
    "cell": "enact",
    "rule": {
-    "kind": "role_at",
-    "roles": [
-     "moderate"
-    ],
-    "count": 1
+    "kind": "none"
    },
    "base": 100,
-   "votes": 1
+   "votes": null
   },
   {
    "family": "moderation_action",

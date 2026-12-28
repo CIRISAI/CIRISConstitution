@@ -703,6 +703,16 @@ def cases():
         "a takedown's mark is kept by the digest of the bytes alone, so a notice in one room reaches the same bytes under a row of another room on a node that holds both; a notice on a chat message does not count; a file's name outlives the takedown of its bytes", "no such answer",
         "which bytes a node destroys is the node's own custody, and the oracle is handed rows and holds no bytes",
         shipped_source="CIRISPersist 62.0.3 to 63.8.0 (formal/derivation/text_conflicts.tsv C604)"))
+    E.append(stated("persist", 'ballot:moderation_action', "a holder's ballot resolves the window", 'door', ['C607'], 'CC 4.5.13',
+        "A ballot that names no head is a member's vote, a moderator's too, and a head on an `against` is not read.",
+        "any ballot of a holder of `moderate` resolves the window of a moderation action at once, with a head or without", "no such answer",
+        "the oracle's vendored kernel model has no window table for a moderation action",
+        shipped_source="the reference kernel to its 0.16.1, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C607)"))
+    E.append(stated("client", 'membership:resignation', "a last holder leaves with no word of the lock", 'lifecycle', ['C608'], 'CC 4.5.13',
+        "Before the last holder of the duty signs their leaving or the end of their seat, a client MUST say that the room will lock and MUST offer to confer the duty on another member.",
+        "the last holder of `moderate` in a room where two or more others stay leaves with no word that the room will lock and no offer to confer the duty", "no such answer",
+        "the oracle reads rows, and what a client says before a row is signed is no row",
+        shipped_source="CIRISClient 0.8.2 (formal/derivation/text_conflicts.tsv C608)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

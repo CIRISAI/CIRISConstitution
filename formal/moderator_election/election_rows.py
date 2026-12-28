@@ -20,6 +20,19 @@ Expected answers, written before the search:
   E9  a ballot naming another election is not counted
   E10 candidates whom no counting ballot places first are eliminated together before
       the weakest is sought: five persons, two of them ranked by nobody, still elect
+  E11 the set an acceptance binds is exactly the rows it names under ack: a row of the
+      election in its past that it leaves out, or a row under ack that is no row of the
+      election, and it concludes nothing; a withdrawal of a decline, and of such a
+      withdrawal, are rows of the election though they move no count
+  E12 an acceptance rests on a landing only where it names that landing itself; with the
+      landing in its past through another row alone it stands by the early close or not
+      at all
+  E13 an acceptance concludes only where the room is locked in its past: the end of the
+      last duty seat is there, named beside the set where it is a holder's own
+      withdrawal, and never counted into the set; a room never seated needs none
+  E14 an id is read in the past of the row that states it: a conferral is a seating row
+      there only with its acceptance, so a ballot that names a conferral and not its
+      acceptance votes in the election before it
 
 A person the text names is read here through a field the worlds already have. A person
 with no key that stands, by rows the acceptance names, is out of the electorate and no
@@ -100,6 +113,70 @@ def election_id(room, seatings, rows, plant=None):
     body = [room] + tips + (sorted(rows) if plant == 'id_all_rows' else [])
     return hashlib.sha256('|'.join(body).encode()).hexdigest()
 
+# ---- an acceptance read from the rows it names (CC 3.1.4, CC 4.5.13) ---------------------------------------
+# A past is {row id: (kind, of)}: every row in a row's causal past, however it comes in. Kinds: ballot, decline,
+# withdrawal (of a ballot, of a decline or of such a withdrawal), resignation, no_key (a person has no key left that
+# stands), landing, founding (of=True where the record seats a duty holder), conferral, conferral_acceptance (of the
+# conferral), seat_end (of the seating row it ends), other.
+SET_KINDS = {'ballot', 'decline', 'withdrawal', 'resignation', 'no_key'}
+
+def seatings(past, plant=None):
+    """The seating rows that count in a past, and of those the ones whose seat has not ended there."""
+    accepted = {of for kind, of in past.values() if kind == 'conferral_acceptance'}
+    seated = {i for i, (kind, of) in past.items()
+              if (kind == 'founding' and of) or (kind == 'conferral' and (i in accepted or plant == 'conferral_alone'))}
+    ended = {of for kind, of in past.values() if kind == 'seat_end'}
+    return seated, seated - ended
+
+def id_in(room, past, plant=None):
+    """The election id a row states, read in its own past (the latest seating rows; here every seating is latest)."""
+    seated, _ = seatings(past, plant)
+    return election_id(room, [(i, frozenset(), True) for i in sorted(seated)], set())
+
+def accepted(named, past, plant=None):
+    """'counts', 'early' (it rests on no landing and stands by the early close alone) or None."""
+    ack, cites = set(named.get('ack', ())), set(named.get('cites', ()))
+    kinds = {i: k for i, (k, _) in past.items()}
+    if plant != 'set_may_omit' and {i for i, k in kinds.items() if k in SET_KINDS} - ack:
+        return None                                   # E11: a row of the election in its past is not in its set
+    if plant != 'set_any_row' and any(kinds.get(i) not in SET_KINDS for i in ack):
+        return None                                   # E11: a row under ack that is no row of the election
+    if plant != 'lock_unread' and seatings(past)[1]:
+        return None                                   # E13: a duty seat stands in its past, so the room is not locked there
+    landings = {i for i, k in kinds.items() if k == 'landing'}
+    return 'counts' if (landings if plant == 'landing_in_past' else landings & cites) else 'early'   # E12
+
+def naming_facts(plant=None):
+    """(key, what) for each expected answer about naming that fails."""
+    bad = []
+    F = ('founding', True)                            # the founding record seats a duty holder
+    base = {'f': F, 'end': ('seat_end', 'f'), 'b1': ('ballot', None), 'b2': ('ballot', None), 'L': ('landing', None)}
+    full = {'ack': {'b1', 'b2'}, 'cites': {'f', 'end', 'L'}}
+    def want(key, what, got, expected):
+        if got != expected: bad.append((key, f'{what}: {got}, expected {expected}'))
+    want('E11', 'the whole set named', accepted(full, base, plant), 'counts')
+    want('E11', 'a ballot in its past left out of the set', accepted({'ack': {'b1'}, 'cites': {'f', 'end', 'L'}}, base, plant), None)
+    want('E11', 'the seat end counted into the set', accepted({'ack': {'b1', 'b2', 'end'}, 'cites': {'f', 'L'}}, base, plant), None)
+    want('E11', 'the landing counted into the set', accepted({'ack': {'b1', 'b2', 'L'}, 'cites': {'f', 'end'}}, base, plant), None)
+    wd = dict(base, d=('decline', None), wd=('withdrawal', 'd'), wwd=('withdrawal', 'wd'))
+    want('E11', 'a withdrawal of a decline and of that withdrawal, under ack',
+         accepted({'ack': {'b1', 'b2', 'd', 'wd', 'wwd'}, 'cites': {'f', 'end', 'L'}}, wd, plant), 'counts')
+    want('E11', 'a withdrawal of a decline named beside the set',
+         accepted({'ack': {'b1', 'b2', 'd', 'wwd'}, 'cites': {'f', 'end', 'L', 'wd'}}, wd, plant), None)
+    want('E12', 'the landing in its past through another row alone', accepted({'ack': {'b1', 'b2'}, 'cites': {'f', 'end'}}, base, plant), 'early')
+    want('E13', 'the last holder laid the duty down, and the row is named beside the set', accepted(full, base, plant), 'counts')
+    no_end = {k: v for k, v in base.items() if k != 'end'}
+    want('E13', 'the end of the last duty seat is not in its past', accepted({'ack': {'b1', 'b2'}, 'cites': {'f', 'L'}}, no_end, plant), None)
+    never = {'f0': ('founding', False), 'b1': ('ballot', None), 'b2': ('ballot', None), 'L': ('landing', None)}
+    want('E13', 'a room never seated', accepted({'ack': {'b1', 'b2'}, 'cites': {'f0', 'L'}}, never, plant), 'counts')
+    conf = {'f': F, 'end': ('seat_end', 'f'), 'c': ('conferral', None)}
+    with_acc = dict(conf, ca=('conferral_acceptance', 'c'))
+    if id_in('room', conf, plant) != id_in('room', {'f': F}, plant):
+        bad.append(('E14', 'a conferral with no acceptance in the past moves the id'))
+    if id_in('room', with_acc, plant) == id_in('room', {'f': F}, plant):
+        bad.append(('E14', 'a conferral with its acceptance in the past does not move the id'))
+    return bad
+
 def worlds(maxn=3):
     for n in range(1, maxn + 1):
         roster = frozenset(range(n))
@@ -160,11 +237,15 @@ def check(plant=None):
         fail('E6', 'order of arrival moves the id')
     if election_id('room', [], set(), plant) != election_id('room', [], {'b0'}, plant):
         fail('E6', 'unseated room')
+    for key, what in naming_facts(plant):
+        fail(key, what)
     return seen, bad
 
 PLANTS = {'floor_two': 'E1', 'floor_named': 'E2', 'decliner_no_vote': 'E2', 'leaver_votes': 'E3',
           'decline_lost': 'E4', 'concurrent_seats': 'E4', 'id_all_rows': 'E6', 'lost_seats': 'E6',
-          'late_decline_unseats': 'E7', 'omit_ok': 'E8', 'any_id': 'E9', 'literal_tie': 'E10'}
+          'late_decline_unseats': 'E7', 'omit_ok': 'E8', 'any_id': 'E9', 'literal_tie': 'E10',
+          'set_may_omit': 'E11', 'set_any_row': 'E11', 'landing_in_past': 'E12', 'lock_unread': 'E13',
+          'conferral_alone': 'E14'}
 
 if __name__ == '__main__':
     seen, bad = check()

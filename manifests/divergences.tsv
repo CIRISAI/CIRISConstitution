@@ -112,4 +112,6 @@ persist/(genesis bundle)/a routine rotation is presented as a removal	persist	fo
 verify/(genesis bundle)/the verifier's own fold of a root's bundles	verify	fold	stated	(genesis bundle)	the verifier's own fold of a root's bundles	CC 3.2	-	-	C602
 persist/accord:lifecycle:{kind}/holders read through the verifier's fold	persist	count	stated	accord:lifecycle:{kind}	holders read through the verifier's fold	CC 4.2.1.3	-	-	C603
 persist/takedown_notice:{basis}/a notice is carried out by digest alone	persist	audience	stated	takedown_notice:{basis}	a notice is carried out by digest alone	CC 4.5.3	-	-	C604
+persist/ballot:moderation_action/a holder's ballot resolves the window	persist	door	stated	ballot:moderation_action	a holder's ballot resolves the window	CC 4.5.13	-	-	C607
+client/membership:resignation/a last holder leaves with no word of the lock	client	lifecycle	stated	membership:resignation	a last holder leaves with no word of the lock	CC 4.5.13	-	-	C608
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not

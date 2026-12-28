@@ -282,6 +282,9 @@ The first table is settled. Each of its rows names the gap, its terminal status,
 | A root's bundles in the reference verifier's own fold ([CC 3.2](part_3_the_namespace.md#3.2) T6, [CC 4.2.1.3](part_4_composition_governance.md#4.2.1.3)) | **OPEN.** The reference verifier keeps a fold of its own. It leaves a reader at the bundles it acknowledged, holds void a join that names a void bundle, and reads acknowledgements in the order given. The reference store reads four things through it for a reader with no acknowledgement: the holders that count on a halt's confirmation or resumption, a seat in force, a holder's standing and whether a root is present. There a join that names a void bundle is answered with an earlier bundle's holders. Both are to read the reference kernel's fold. |
 | A takedown in the reference store ([CC 4.5.3](part_4_composition_governance.md#4.5.3)) | **OPEN.** The reference store keeps a takedown's mark by the digest of the bytes alone. So a notice in one room reaches the same bytes under a row of another room, on a node that holds both. A notice on a message does not count there, and a file's name outlives the takedown of its bytes. The store is to read a notice by the rows of its room. |
 | A person's device list in the reference kernel ([CC 3.3.6.4](part_3_the_namespace.md#3.3.6.4)) | **OPEN.** The reference kernel counts a key whose own revocation is in the past of a change in the roster the count is taken over. It lets a proposal that is not in force put a change at an older head behind it, for a reader that acknowledged or answered that proposal. A second model of a person's devices in this repository still frees a named sibling only where the reader acknowledged the change that names it. |
+| An election in a room too large for one acceptance ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** An acceptance names every row of its set, and a payload holds about 27,000 names. An election whose set is larger has no acceptance that can be written, and no second step is defined. |
+| A moderator's vote in the reference kernel ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The reference kernel resolves the window of a moderation action on any ballot of a holder of `moderate`, with a head or without. The text has a holder rule by a withhold or an approve-to-keep, and reads a ballot with no head as a member's vote. |
+| A last holder's leaving in the reference client ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The reference client lets the last holder of `moderate` leave a room where others stay together, with no word that the room will lock and no offer to confer the duty. The reference server states the lock and carries the offer and its acceptance. |
 | A public room's seat for a person with no age row, and a ward with several guardians ([CC 3.4.13](part_3_the_namespace.md#3.4.13)) | **OPEN.** No sentence says whether a person with no age row on record accepts a public room's seat alone. No row carries the co-sign of Q7 for a guardian who speaks there for a ward. |
 | The secret that blinds a requester ([CC 3.1.5](part_3_the_namespace.md#3.1.5), [CC 3.1.8.1](part_3_the_namespace.md#3.1.8.1)) | **OPEN.** The agent holds the secret, so a person served by two agents of one owner counts once under each. No sentence says whether the secret rotates. |
 | The re-seating row of an agent's key ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The members' lift of a moderator's lone removal of an agent's key is a re-seating row that cites the removal and names the objections that are its voices. No family carries that row. |
@@ -2708,7 +2711,7 @@ Body: `achieved_tier` (text only), `committed_tier` (text only), `fallback_reaso
 
 Count: open
 
-Authorship: `counted` (CC 3.1.3)
+Authorship: `verb=withdraw & act=own => authored ; counted` (CC 2.4.1.1, CC 3.1.3)
 
 Second signers: `listed_member` by `members` (CC 3.1.3.2)
 
@@ -3946,7 +3949,7 @@ Fold:
 
 Count: `none` (CC 3.3.6.4)
 
-Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
+Body: `author`, `dimension`, `cohort_scope`, `community_id`, `family_id`, `election_id`, `candidate`, `refs`, `asserted_at`
 
 ## 8.11 `earlier-signed-object` — The earlier signed object (JSON and JCS)
 

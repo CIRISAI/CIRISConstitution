@@ -291,7 +291,7 @@ The medical record, photo, interview, training-datum, and group-chat cases all s
 
 The whole grammar reduces to five wire primitives: one workhorse that makes claims, and four structural composers that operate on the claim graph itself. Minimal-and-adequate is the design discipline — fewer primitives mean a smaller surface to attack, audit, and prove conformant, which is what Integrity asks of the wire.
 
-**The row-type slot is closed: the five, and nothing else (normative).** Every row on the attestation plane names its type in one slot: the row's `attestation_type`, label -70001 of the protected header ([CC 2.6.1.1](#2.6.1.1)). That slot admits exactly the five primitives of this section, closed by [CC 1.7](part_1_foundation.md#1.7). There is no second class of row. A **carrier** — a self-attestation with no score, no subject and no dimension, read by no fold — is a claim with its family rule missing. A holder directory without a family has no declared audience, so bounded content would advertise its existence to everyone, and a fold would have to exclude it by type. The holding claim is `custody:ack:v1` at the content's scope ([CC 3.1.3.3](part_3_the_namespace.md#3.1.3.3)). A set of wraps in one row has, as its only structural property, a union that only grows, which one `scores` row per recipient already gives. A key grant is `key_grant:{axis}:v1`, one row per recipient ([CC 3.3.2](part_3_the_namespace.md#3.3.2)). A row naming `holds_bytes` as its type is refused `attestation_type_unregistered`.
+**The row-type slot is closed: the five, and nothing else (normative).** Every row on the attestation plane names its type in one slot: the row's `attestation_type`, label -70001 of the protected header ([CC 2.6.1.1](#2.6.1.1)). That slot admits exactly the five primitives of this section, closed by [CC 1.7](part_1_foundation.md#1.7). There is no second class of row. Where a rule tests a row's verb, the verb is read from that slot and from nothing else: `scores` attests, `delegates_to` authorizes, `supersedes` replaces, `withdraws` withdraws and `recants` recants. A **carrier** — a self-attestation with no score, no subject and no dimension, read by no fold — is a claim with its family rule missing. A holder directory without a family has no declared audience, so bounded content would advertise its existence to everyone, and a fold would have to exclude it by type. The holding claim is `custody:ack:v1` at the content's scope ([CC 3.1.3.3](part_3_the_namespace.md#3.1.3.3)). A set of wraps in one row has, as its only structural property, a union that only grows, which one `scores` row per recipient already gives. A key grant is `key_grant:{axis}:v1`, one row per recipient ([CC 3.3.2](part_3_the_namespace.md#3.3.2)). A row naming `holds_bytes` as its type is refused `attestation_type_unregistered`.
 
 *The gate.* A substrate MUST refuse at admission, with **`attestation_type_unregistered`**, any row whose type is not one of the five, byte-compared — on local emission and on replication alike. The gate is an **allowlist** built from the registry's `_meta.row_types` ([CC 3.1.7](part_3_the_namespace.md#3.1.7)); the absence of a check on a free-text column is not a gate, and a type that is merely *storable* is not thereby admitted. A row of the five that names `holds_bytes` as its `dimension` is refused.
 
@@ -364,7 +364,7 @@ A node MUST admit a `withdraws` against a target row `T` when one line of this t
 
 | Rule | Who signs the withdrawal | Condition |
 |---|---|---|
-| 0 | the quorum of `T`'s family | `T` carries `additional_scrubs[]` ([CC 2.4](#2.4)). The withdrawal is cosigned under the same `consensus_protocol`, counted over the members at the roster head the withdrawal names ([CC 2.7.4](#2.7.4)). Rules 1 to 5 do not reach `T`: a quorum's act is undone only by a quorum. A founder's withdrawal of its own founding signature undoes nothing of the record and ends its own seat ([CC 4.5.4](part_4_composition_governance.md#4.5.4)). |
+| 0 | the quorum of `T`'s family | `T` carries `additional_scrubs[]` ([CC 2.4](#2.4)). The withdrawal is cosigned under the same `consensus_protocol`, counted over the members at the roster head the withdrawal names ([CC 2.7.4](#2.7.4)). Rules 1 to 5 do not reach `T`: a quorum's act is undone only by a quorum. A founder's withdrawal of its own founding signature undoes nothing of the record. It ends its own seat for the duty it states, and without one it concludes nothing ([CC 4.5.13](part_4_composition_governance.md#4.5.13)). |
 | 1 | the key that signed `T` (`T.attesting_key_id`) | none |
 | 2 | a key `T` names in `subject_key_ids` | `T`'s family is not on the kept list |
 | 3 | a proxy for a party `T` names by canonical hash | the proxy holds a live `delegates_to` chain to that hash whose scope includes `consent_revocation`, and `T`'s family is not on the kept list |
@@ -1168,6 +1168,17 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | — | `"refs"` | payload | `refs` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [2.6.1.3](#2.6.1.3) | The newest counted roster heads the voices stand on, under head and further_heads. It names no target. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
+**A holder's laying down of a duty: the payload of the holder's own `withdraws` of the row that seated them**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [4.5.13](part_4_composition_governance.md#4.5.13) | The holder who lays the duty down. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"community"` | always | [2.1](#2.1) [4.5.13](part_4_composition_governance.md#4.5.13) | Where the row is placed: the room, at community scope. |
+| `community_id` | `"community_id"` | payload | `group-ref` | always | [2.1](#2.1) [4.5.13](part_4_composition_governance.md#4.5.13) | The room. |
+| — | `"duty"` | payload | `tstr` | where the target is a founding record, and MAY stand elsewhere | [4.5.13](part_4_composition_governance.md#4.5.13) [4.5.4](part_4_composition_governance.md#4.5.4) | The one duty laid down, one the target seats the holder in. Without it a row whose target is a founding record concludes nothing. |
+| — | `"refs"` | payload | `refs` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [2.4.1.1](#2.4.1.1) | The row that seated the holder, under target: a founding record, a conferral or an election's acceptance. The roster head it acts from, under head and further_heads. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
 **A receipt: the payload of an `act:ack` row**
 
 | Logical name | CBOR member | Placement | Type | Required when | CC | Note |
@@ -1195,6 +1206,55 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | — | `"refs"` | payload | `refs` | always | [3.1.9.2](part_3_the_namespace.md#3.1.9.2) [2.6.1.3](#2.6.1.3) | Exactly one row, under answers: the proposal answered or the act objected to. A vote that carries objects_to_attestation_id or dismisses_objection_id is refused. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
 
+**A ballot in a moderator election: the payload of a `ballot:moderator` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [4.5.13](part_4_composition_governance.md#4.5.13) | The member who votes. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | ballot:moderator:v1. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"community"` | always | [2.1](#2.1) [3.1.4](part_3_the_namespace.md#3.1.4) | Where the row is placed: the room, at community scope. |
+| `community_id` | `"community_id"` | payload | `group-ref` | always | [2.1](#2.1) [4.5.13](part_4_composition_governance.md#4.5.13) | The room. |
+| `election_id` | `"election_id"` | payload | `hash-digest` | always | [4.5.13](part_4_composition_governance.md#4.5.13) | The election, read in the row's own past: SHA-256 over the deterministic encoding of ["CEG-election/1", community, seatings], written as a row id is. |
+| `ranks` | `"ranks"` | payload | `[1*3 identity-ref]` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [3.1.4](part_3_the_namespace.md#3.1.4) | One to three members as the roster seats them, best first: a person, or in a private room a voice. |
+| — | `"refs"` | payload | `refs` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [2.6.1.3](#2.6.1.3) | The rows the id is the digest of, under the also role cites, and with a conferral among them that conferral's acceptance where it is a row of its own. No head and no target. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A decline in a moderator election: the payload of a `ballot:moderator_decline` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [4.5.13](part_4_composition_governance.md#4.5.13) | The candidate who declines. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | ballot:moderator_decline:v1. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"community"` | always | [2.1](#2.1) [3.1.4](part_3_the_namespace.md#3.1.4) | Where the row is placed: the room, at community scope. |
+| `community_id` | `"community_id"` | payload | `group-ref` | always | [2.1](#2.1) [4.5.13](part_4_composition_governance.md#4.5.13) | The room. |
+| `election_id` | `"election_id"` | payload | `hash-digest` | always | [4.5.13](part_4_composition_governance.md#4.5.13) | The election, read in the row's own past: SHA-256 over the deterministic encoding of ["CEG-election/1", community, seatings], written as a row id is. |
+| — | `"refs"` | payload | `refs` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [2.6.1.3](#2.6.1.3) | The rows the id is the digest of, under the also role cites, as a ballot names them. No head and no target. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**The winner's acceptance: the payload of a `ballot:moderator_acceptance` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [4.5.13](part_4_composition_governance.md#4.5.13) | The winner, who accepts the seat. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | ballot:moderator_acceptance:v1. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"community"` | always | [2.1](#2.1) [3.1.4](part_3_the_namespace.md#3.1.4) | Where the row is placed: the room, at community scope. |
+| `community_id` | `"community_id"` | payload | `group-ref` | always | [2.1](#2.1) [4.5.13](part_4_composition_governance.md#4.5.13) | The room. |
+| `election_id` | `"election_id"` | payload | `hash-digest` | always | [4.5.13](part_4_composition_governance.md#4.5.13) | The election, read in the row's own past: SHA-256 over the deterministic encoding of ["CEG-election/1", community, seatings], written as a row id is. |
+| — | `"refs"` | payload | `refs` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [2.6.1.3](#2.6.1.3) | The roster under head and further_heads. Under the also role ack, the set it was counted over, the whole of it. Under the also role cites, the rows the id is the digest of, the landing it rests on, and the end of the last duty seat where a holder withdrew the seat's row. No target. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
+**A ballot on a moderation action: the payload of a `ballot:moderation_action` row**
+
+| Logical name | CBOR member | Placement | Type | Required when | CC | Note |
+|---|---|---|---|---|---|---|
+| `attesting_key_id` | `"author"` | payload | `identity-ref` | always | [4.5.13](part_4_composition_governance.md#4.5.13) | The member who votes, or the holder of moderate who approves to keep. |
+| `dimension` | `"dimension"` | payload | `tstr` | always | [3.1.4](part_3_the_namespace.md#3.1.4) | ballot:moderation_action:v1. |
+| `cohort_scope` | `"cohort_scope"` | payload | `"community"` | always | [2.1](#2.1) [3.1.4](part_3_the_namespace.md#3.1.4) | Where the row is placed: the room, at community scope. |
+| `community_id` | `"community_id"` | payload | `group-ref` | always | [2.1](#2.1) [4.5.13](part_4_composition_governance.md#4.5.13) | The room. |
+| `choice` | `"choice"` | payload | `"for" / "against"` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [3.1.4](part_3_the_namespace.md#3.1.4) | for keeps the item; against gates it behind consent. |
+| — | `"refs"` | payload | `refs` | always | [4.5.13](part_4_composition_governance.md#4.5.13) [2.6.1.3](#2.6.1.3) | The report it answers, under answers: exactly one row. A for that names under head the roster head its signer holds moderate at is an approve-to-keep and never a vote. A vote names no head. |
+| `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [2.6.2](#2.6.2) | POSIX milliseconds. |
+
 **A step of a window: the payload of a `window:{state}` row**
 
 | Logical name | CBOR member | Placement | Type | Required when | CC | Note |
@@ -1204,7 +1264,9 @@ A statement's own id is SHA-256 over the deterministic encoding of `["CEG-statem
 | `cohort_scope` | `"cohort_scope"` | payload | `"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"` | always | [2.1](#2.1) [3.3.6.4](part_3_the_namespace.md#3.3.6.4) | Where the row is placed: as the opener it holds or lands. |
 | `community_id` | `"community_id"` | payload | `group-ref` | iff cohort_scope is community or affiliations | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The group the row is placed in. |
 | `family_id` | `"family_id"` | payload | `group-ref` | iff cohort_scope is family | [2.1](#2.1) [3.3.4](part_3_the_namespace.md#3.3.4) | The family the row is placed in. |
-| — | `"refs"` | payload | `refs` | always | [3.3.6.4](part_3_the_namespace.md#3.3.6.4) [2.6.1.3](#2.6.1.3) | The opener, under target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role. |
+| `election_id` | `"election_id"` | payload | `hash-digest` | on a held row of an election's window | [4.5.13](part_4_composition_governance.md#4.5.13) | The election whose ballot window or grace the row holds, where an opener would stand. |
+| `candidate` | `"candidate"` | payload | `identity-ref` | on a held row of a candidate's grace | [4.5.13](part_4_composition_governance.md#4.5.13) | The candidate whose grace the row holds. |
+| — | `"refs"` | payload | `refs` | always | [3.3.6.4](part_3_the_namespace.md#3.3.6.4) [2.6.1.3](#2.6.1.3) | The opener, under target, and no head. A window of an election has no opener: its held row states election_id, names the rows that id is the digest of under the also role cites, and names no target, and its landing names none. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role. |
 | `asserted_at` | `"asserted_at"` | payload | `ms-time` | always | [3.3.6.4](part_3_the_namespace.md#3.3.6.4) [2.6.2](#2.6.2) | POSIX milliseconds: the held row's instant, or the landing's. The window's length is read between the two. |
 
 **A mesh configuration: the payload of a `mesh_config:{key}` row**

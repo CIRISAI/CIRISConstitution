@@ -5491,6 +5491,13 @@
    "quote": "A duty holder's notice counts for every row of the room it is placed in that commits to the bytes it names, and for no row of another room"
   },
   {
+   "id": "persist/ballot:moderation_action/a holder's ballot resolves the window",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model has no window table for a moderation action",
+   "cc_ref": "CC 4.5.13",
+   "quote": "A ballot that names no head is a member's vote, a moderator's too, and a head on an `against` is not read."
+  },
+  {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
    "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

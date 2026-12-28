@@ -6,7 +6,7 @@ How to consume: each entry is one test: build `case`, ask `ask`, assert `expect_
 
 To return an entry whose verdict you hold wrong, add a row to `formal/derivation/divergence_returns.tsv` with the entry's `id`, your implementer name, the date, what it `disputes` (case, expect_kernel or sentence), your counter-case as JSON rows in `counter_rows` with `counter_ask`, `their_verdict`, a one-line `reason` and `outcome` open. The entry then reads `disputed`, the kernel's verdict on your counter-case is recorded beside yours, and the text or the model is corrected or the entry stands.
 
-106 entries: 75 runnable, 0 disputed, 27 stated, 4 wording only.
+107 entries: 75 runnable, 0 disputed, 28 stated, 4 wording only.
 
 | id | family | where | the sentence | the case | assert |
 |---|---|---|---|---|---|
@@ -115,4 +115,5 @@ To return an entry whose verdict you hold wrong, add a row to `formal/derivation
 | persist/(genesis bundle)/a routine rotation is presented as a removal | (genesis bundle) | a routine rotation is presented as a removal | CC 2.6.1.11: A holder so rotated is kept by the bundle, and is no holder removed and another added | (stated) the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models | - |
 | persist/accord:lifecycle:{kind}/holders read through the verifier's fold | accord:lifecycle:{kind} | holders read through the verifier's fold | CC 4.2.1.3: A lifecycle row is counted over the bundle it names, which is the bundle in force at the reader when the row is admitted. | (stated) the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models | - |
 | persist/takedown_notice:{basis}/a notice is carried out by digest alone | takedown_notice:{basis} | a notice is carried out by digest alone | CC 4.5.3: A duty holder's notice counts for every row of the room it is placed in that commits to the bytes it names, and for no row of another room | (stated) which bytes a node destroys is the node's own custody, and the oracle is handed rows and holds no bytes | - |
+| persist/ballot:moderation_action/a holder's ballot resolves the window | ballot:moderation_action | a holder's ballot resolves the window | CC 4.5.13: A ballot that names no head is a member's vote, a moderator's too, and a head on an `against` is not read. | (stated) the oracle's vendored kernel model has no window table for a moderation action | - |
 | persist/(tombstoned record)/purge_tombstoned | (tombstoned record) | purge_tombstoned | CC 4.5.3: While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows | (wording-only) not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both | - |
