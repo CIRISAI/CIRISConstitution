@@ -34,6 +34,7 @@ POLICY_ROWS = {f["family"]: f["kind"] for f in json.loads((ROOT / "manifests" / 
 
 TOKEN_RULES = [  # (regex searched anywhere in the closed signer text, role tokens)
     (r"none \(held shut\)", []),
+    (r"\bnobody\b", []),   # a family nobody may sign (CC 3.4.1): the entry is closed to everyone
     (r"seat_role\(([\w:]+)\)", "seat"),
     (r"identity_type contains (\w+)", "identity"),
     (r"roster_member|\bmember\b", ["member"]),
@@ -53,7 +54,7 @@ def roles_from_text(s):
         for m in re.finditer(pat, s):
             if roles == "seat": out.append(m.group(1))
             elif roles == "identity": out.append(f"identity:{m.group(1)}")
-            elif roles == []: return [], "code-v61"
+            elif roles == []: return [], ("cc-table" if "nobody" in pat else "code-v61")   # `nobody` is the text's word
             else: out += roles
     return (sorted(set(out)), "derived") if out else ([], "gap")
 
@@ -482,6 +483,9 @@ def build():
         counted = r.get("count") if isinstance(r.get("count"), dict) and r["count"].get("source") == "cc-table" and roles else None
         wd, wsrc = widens(rep, None)
         trans = []
+        # A family nobody may sign has no row to withdraw, recant or replace: its one transition is the closed entry.
+        if re.search(r"\bnobody\b|none \(held shut\)", str(signer_closed or (signer.get("who") if isinstance(signer, dict) else signer) or "")):
+            verbs = [v for v in verbs if v == "attest"]
         if "attest" in verbs and roles is not None:
             trans.append({"verb": "attest", "from": "none", "to": "admitted",
                           "roles": entry_roles(),
@@ -489,8 +493,13 @@ def build():
                           "widens": {"value": wd, "source": wsrc}})
         if "withdraw" in verbs:
             wr, wpol, wsrc2 = withdraw_roles(lifecycle)
+            wrsrc = wsrc2
+            # Where the family model says no named party may withdraw a row of the family (CC 2.4.1.1: the kept list, a
+            # counted row, a vote), the earlier store's `subject` is dropped: the text's cell governs, as the kernel reads it.
+            if "subject" in wr and val(r.get("subject_may_withdraw")) is False:
+                wr, wrsrc = [x for x in wr if x != "subject"], "cc-table"
             trans.append({"verb": "withdraw", "from": "admitted", "to": "withdrawn",
-                          "roles": {"value": wr, "source": wsrc2},
+                          "roles": {"value": wr, "source": wrsrc},
                           "policy": {"value": {"policy": wpol, "rows": []}, "source": wsrc2},
                           "widens": {"value": False, "source": "derived"}})
         if "recant" in verbs:

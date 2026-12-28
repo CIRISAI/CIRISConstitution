@@ -33,4 +33,6 @@ restored item looks like to a viewer (the consent gate of CC 4.5.13); more than 
 windows from its own first-held instants, CC 4.5.13, so two nodes may differ until their windows close); the
 deletion deadline a producer owes a subject (CC 3.3.1), which is `formal/deletion`.
 
+**One blob under two rows.** The same bytes are posted in two rooms and a node keeps both rows. A duty holder's notice is placed in one room and counts for every row of that room that commits to the bytes, and for no row of another room; a purge is the root's and reaches every row. Three more properties hold over every set of notices: a notice against one row never withholds or destroys the bytes for the other (P7); the bytes are destroyed exactly when no kept row still commits to them or a purge is held (P8); a row under a notice in force is given to nobody (P9). The reading in which a notice destroys by digest alone is run and fails P7.
+
 Run: `python3 formal/takedown/takedown_model.py --check`

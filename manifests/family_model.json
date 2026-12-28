@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "5a3c44758c6afb90297a4cd97d6706de4750b22a014d9c1b4d298b068962c2d7",
+  "registry_sha256": "d4c9e29060472c16a9938a3ecb28806a1aa664470f4799ca0f90a3273c14bedb",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -127,8 +127,8 @@
     "gap": 0
    },
    "signer_rule": {
-    "cc-table": 69,
-    "code-v61": 112,
+    "cc-table": 71,
+    "code-v61": 110,
     "generic": 0,
     "prose": 15,
     "mixed": 6,
@@ -1066,12 +1066,12 @@
     "subject_may_withdraw": {
      "by_value": {
       "by_selector": 10,
-      "false": 32,
-      "true": 160
+      "false": 33,
+      "true": 159
      },
      "by_source": {
-      "derived": 174,
-      "quote": 28,
+      "derived": 173,
+      "quote": 29,
       "ruling": 0,
       "open": 0
      }
@@ -2441,12 +2441,21 @@
    },
    "signer_rule": {
     "value": {
-     "who": "seat_role(holder)",
+     "who": "nobody",
      "via": "none",
      "conditions": []
     },
-    "source": "code-v61",
-    "qualifier": "[code: identity_type == accord_holder, hard-coded arm admission.rs:1571]",
+    "source": "cc-table",
+    "cc_ref": "CC 3.4.1",
+    "code": {
+     "value": {
+      "who": "seat_role(holder)",
+      "via": "none",
+      "conditions": []
+     },
+     "source": "code-v61"
+    },
+    "qualifier": "no holder signs the leaf, and a row under it is out of role",
     "cites": [
      {
       "cc_ref": "CC 3.1.1",
@@ -2663,7 +2672,7 @@
     "registry": "signed"
    },
    "emitter_class": {
-    "value": "seat:holder",
+    "value": "shut",
     "source": "derived"
    },
    "derived": {
@@ -50241,13 +50250,24 @@
    },
    "signer_rule": {
     "value": {
-     "who": "self",
+     "who": [
+      "self",
+      "owner_of_subject"
+     ],
      "via": "none",
      "conditions": []
     },
-    "source": "code-v61",
-    "closed": "self x none x {}",
-    "qualifier": "(identity or a live occurrence); user-role roster change goes to the cosign rule",
+    "source": "cc-table",
+    "cc_ref": "CC 3.3.6",
+    "code": {
+     "value": {
+      "who": "self",
+      "via": "none",
+      "conditions": []
+     },
+     "source": "code-v61"
+    },
+    "qualifier": "a person's identity: the identity or a live occurrence, and a roster change goes to the cosign rule; an agent's identity: its owner only, and a row a key of the agent authors adds no key",
     "cites": [
      {
       "cc_ref": "CC 2.4",
@@ -50622,7 +50642,7 @@
     "registry": "positive-only"
    },
    "emitter_class": {
-    "value": "self",
+    "value": "owner|self",
     "source": "derived"
    },
    "derived": {
@@ -51849,6 +51869,14 @@
        "stands",
        "may",
        "missing"
+      ]
+     },
+     {
+      "grammar": "guard",
+      "cell": "formal/derivation/guard_text.tsv#identity_amendment (CC 3.1.5)",
+      "answers": [
+       "state",
+       "may"
       ]
      },
      {
@@ -66701,11 +66729,12 @@
     "cc_ref": "CC 6.1.5"
    },
    "subject_may_withdraw": {
-    "value": true,
-    "source": "derived",
-    "from": "authorship",
-    "note": "a named party may retire a row about itself; the family is on no kept list",
-    "cc_ref": "CC 2.4.1.1"
+    "value": false,
+    "source": "quote",
+    "from": "formal/derivation/standing_text.tsv",
+    "cc_ref": "CC 3.3.6.4",
+    "quote": "Only the key that signed an answer withdraws it.",
+    "derived": true
    },
    "accountability_record": {
     "value": false,

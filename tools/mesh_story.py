@@ -334,7 +334,8 @@ def check(s):
     told = set()
     for name in ("signer_rule_text.tsv", "transition_text.tsv"):
         for l in (ROOT / "formal" / "derivation" / name).read_text().split("\n"):
-            if l and not l.startswith("#") and not l.startswith("family\t") and l.split("\t")[2:3] != ["undo"]:
+            if l and not l.startswith("#") and not l.startswith("family\t") and l.split("\t")[2:3] != ["undo"] \
+                    and not l.split("\t")[1].startswith("nobody "):   # a family nobody may sign is admitted by no step
                 told.add(l.split("\t")[0])   # an undo row states a way back, not a signer
     for fam in sorted(told - {r["family"] for r in s.rows}):
         errs.append(f"{fam}: the text names its signer and no step of the story signs it")

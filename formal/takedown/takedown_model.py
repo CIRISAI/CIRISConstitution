@@ -28,6 +28,16 @@ Properties, checked over every set of rows and every arrival order up to the bou
 A legal hold defers destruction and never serving (CC 4.5.3, the steward's ruling of 2026-11-12 on conflict C312).
 The reading in which a hold defers nothing is still run, and must fail P6, so the two stay told apart.
 
+One blob under two rows (CC 4.5.3, CC 4.5.5). The same bytes are posted in room A and in room B, and a node keeps both
+rows. A duty holder's notice is placed in one room and counts for every row of that room that commits to the bytes,
+and for no row of another room. A purge is the root's and reaches every row. Checked over every set of notices and every instant up to the bound:
+  P7  a notice against one row never withholds or destroys the bytes for the other row the node keeps
+  P8  the bytes are destroyed exactly when no kept row still commits to them: each is destroyed by its own notice, or
+      a purge is held
+  P9  a row under a notice in force is given to nobody, whatever the other row's state
+The reading in which a notice destroys by digest alone is still run, and must fail P7: it lets anyone who can post
+the same bytes in a room of their own destroy another room's file.
+
 Run: python3 formal/takedown/takedown_model.py --check
 """
 import itertools, json, os, re, sys
@@ -145,6 +155,56 @@ def check(hold_wins, immediate, windowed):
     return n, fails
 
 
+ROOMS = ("A", "B")
+
+
+def fold_two(notices, purge_at, now, immediate, windowed, by_digest):
+    """notices: set of (room, basis, first_held): each counts for the rows of its own room. purge_at: the instant a purge
+    was first held, or None. Returns ({room: the row's state}, the state of the bytes)."""
+    row = {}
+    for r in ROOMS:
+        mine = {("notice", b, t) for room, b, t in notices if room == r}
+        row[r] = fold(mine, now, immediate, windowed, True)
+    purged = purge_at is not None and purge_at <= now
+    if purged:
+        return {r: "destroyed" for r in ROOMS}, "destroyed"
+    if by_digest:   # the reading not taken: one row's destruction is the bytes' destruction
+        gone = any(v == "destroyed" for v in row.values())
+        return ({r: "destroyed" for r in ROOMS}, "destroyed") if gone else (row, "kept")
+    return row, ("destroyed" if all(v == "destroyed" for v in row.values()) else "kept")
+
+
+def check_two(by_digest, immediate, windowed):
+    imm = sorted(immediate)[0]; win = sorted(windowed)[0]
+    kinds = [(r, b) for r in ROOMS for b in (imm, win)]
+    fails = {p: None for p in ("P7", "P8", "P9")}
+    n = 0
+    for size in (0, 1, 2, 3):
+        for combo in itertools.combinations(kinds, size):
+            for times in itertools.product(range(0, 3), repeat=size):
+                notices = {(r, b, t) for (r, b), t in zip(combo, times)}
+                for purge_at in (None, 0, 2):
+                    n += 1
+                    for now in range(HORIZON + 1):
+                        row, blob = fold_two(notices, purge_at, now, immediate, windowed, by_digest)
+                        purged = purge_at is not None and purge_at <= now
+                        for r in ROOMS:
+                            own = {("notice", b, t) for room, b, t in notices if room == r}
+                            alone = fold(own, now, immediate, windowed, True)
+                            # P7: a row no notice of its own has reached is served, and its bytes are kept, short of a purge
+                            if not purged and alone == "served" and (row[r] != "served" or blob != "kept"):
+                                fails["P7"] = fails["P7"] or (sorted(notices), purge_at, now, row, blob)
+                            # P9: a row under a notice in force is given to nobody
+                            if alone != "served" and row[r] == "served":
+                                fails["P9"] = fails["P9"] or (sorted(notices), purge_at, now, row, blob)
+                        want = "destroyed" if purged or all(
+                            fold({("notice", b, t) for room, b, t in notices if room == r}, now, immediate, windowed, True) == "destroyed"
+                            for r in ROOMS) else "kept"
+                        if blob != want:
+                            fails["P8"] = fails["P8"] or (sorted(notices), purge_at, now, row, blob)
+    return n, fails
+
+
 def main():
     immediate, windowed, problems = bases()
     if problems or not immediate or not windowed:
@@ -154,9 +214,15 @@ def main():
     for p in broken: print(f"  FAIL {p}: {fails[p]}")
     _, other = check(False, immediate, windowed)          # the reading not taken must still be told apart
     if not other["P6"]: print("  FAIL a hold that defers nothing was not caught by P6"); broken.append("P6-mutation")
+    n2, two = check_two(False, immediate, windowed)
+    for p in sorted(p for p, v in two.items() if v): print(f"  FAIL {p}: {two[p]}"); broken.append(p)
+    _, digest = check_two(True, immediate, windowed)      # a notice that destroys by digest alone must be caught
+    if not digest["P7"]: print("  FAIL a notice that destroys another row's bytes was not caught by P7"); broken.append("P7-mutation")
     rc = 1 if broken else 0
     print(f"takedown: {len(immediate)} immediate bases, {len(windowed)} windowed; {n} cases, six properties "
           + ("hold" if not broken else f"fail {broken}") + "; under a live legal hold the bytes are withheld at once and destroyed when the hold lifts")
+    print(f"takedown: one blob under two rows; {n2} cases, three properties "
+          + ("hold" if not broken else f"fail {broken}") + "; a notice reaches its own row, and the bytes go when no kept row commits to them or a purge is held")
     return rc
 
 

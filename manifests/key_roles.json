@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "9a1c6d2754d16fe8d22ed8936cd2187c4bd942a85b9f7687a8fc7f1ee45cd8fa",
-   "formal/derivation/signer_kind.tsv": "621852ecd7e70237bd23802ad03e19c96fc0523a49ecac96927fcbc1108645f7"
+   "manifests/transitions.json": "987db1cc7c531b5af7c456e5141bd6cc759fdb4187b71855349373f31a2448dd",
+   "formal/derivation/signer_kind.tsv": "978bc7e83afae4861e6f3a57637e927caee5248e0d8b1de4994e99b2a0d5fa98"
   },
   "kinds": [
    "person",
@@ -63,8 +63,8 @@
    ]
   },
   "counts": {
-   "uses": 535,
-   "transitions": 496,
+   "uses": 533,
+   "transitions": 494,
    "open_uses": 0,
    "open_questions": 0
   },
@@ -281,44 +281,7 @@
    "family": "accord:human_dignity",
    "verb": "attest",
    "leaf": null,
-   "roles": [
-    "holder"
-   ],
-   "kinds": [
-    "holder"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "holder",
-   "cc_ref": "CC 3.1.1 (registry); CC 3.4.1; CC 3.4.7.1",
-   "at": "P3:41, P3:2478, P3:2543"
-  },
-  {
-   "use": "accord:human_dignity#recant:admitted>recanted",
-   "family": "accord:human_dignity",
-   "verb": "recant",
-   "leaf": null,
-   "roles": [
-    "author"
-   ],
-   "kinds": [
-    "holder"
-   ],
-   "open": false,
-   "question": null,
-   "rule": "holder",
-   "cc_ref": "CC 3.1.1 (registry); CC 3.4.1; CC 3.4.7.1",
-   "at": "P3:41, P3:2478, P3:2543"
-  },
-  {
-   "use": "accord:human_dignity#withdraw:admitted>withdrawn",
-   "family": "accord:human_dignity",
-   "verb": "withdraw",
-   "leaf": null,
-   "roles": [
-    "author",
-    "subject"
-   ],
+   "roles": [],
    "kinds": [
     "holder"
    ],
@@ -5259,6 +5222,7 @@
    "verb": "attest",
    "leaf": "agent",
    "roles": [
+    "owner",
     "self"
    ],
    "kinds": [
@@ -5311,6 +5275,7 @@
    "verb": "attest",
    "leaf": "node",
    "roles": [
+    "owner",
     "self"
    ],
    "kinds": [
@@ -5363,6 +5328,7 @@
    "verb": "attest",
    "leaf": "user",
    "roles": [
+    "owner",
     "self"
    ],
    "kinds": [
@@ -7195,8 +7161,7 @@
    "verb": "withdraw",
    "leaf": null,
    "roles": [
-    "author",
-    "subject"
+    "author"
    ],
    "kinds": [
     "person"
@@ -7892,8 +7857,7 @@
    "verb": "withdraw",
    "leaf": null,
    "roles": [
-    "author",
-    "subject"
+    "author"
    ],
    "kinds": [
     "agent",
@@ -9214,8 +9178,7 @@
    "verb": "withdraw",
    "leaf": null,
    "roles": [
-    "author",
-    "subject"
+    "author"
    ],
    "kinds": [
     "agent"
@@ -10261,8 +10224,6 @@
    "accord:*#attest:none>admitted",
    "accord:*#withdraw:admitted>withdrawn",
    "accord:human_dignity#attest:none>admitted",
-   "accord:human_dignity#recant:admitted>recanted",
-   "accord:human_dignity#withdraw:admitted>withdrawn",
    "accord:invoke:constitutional:{halt_id}#attest:none>admitted",
    "accord:invoke:drill:{drill_id}#attest:none>admitted",
    "accord:invoke:notify:{notify_id}#attest:none>admitted",

@@ -32,6 +32,7 @@ _meta	names_stands_on.rule	*	true for a reserved family whose duty a root confer
 subject_may_withdraw	capacity:	*	false	quote	CC 2.4.1.1	a `capacity:*` or `detection:*` finding made by someone else
 subject_may_withdraw	detection:	*	false	quote	CC 2.4.1.1	a `capacity:*` or `detection:*` finding made by someone else
 subject_may_withdraw	licensure:	*	false	quote	CC 2.4.1.1	a `licensure:*` or `revocation:*` row, where the licensee's path is `reconsideration:{grounds}`
+subject_may_withdraw	objection:{state}	*	false	quote	CC 3.3.6.4	Only the key that signed an answer withdraws it.
 subject_may_withdraw	revocation:	*	false	quote	CC 2.4.1.1	a `licensure:*` or `revocation:*` row, where the licensee's path is `reconsideration:{grounds}`
 subject_may_withdraw	moderation:	*	false	quote	CC 2.4.1.1	a `moderation:*` report or action, a `moderation_track_record:*`, a `hard_case:*`, a `slashing:*` verdict, a `quarantine:*` marker
 subject_may_withdraw	hard_case:	*	false	quote	CC 2.4.1.1	a `moderation:*` report or action, a `moderation_track_record:*`, a `hard_case:*`, a `slashing:*` verdict, a `quarantine:*` marker

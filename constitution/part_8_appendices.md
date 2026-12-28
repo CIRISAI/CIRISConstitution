@@ -291,10 +291,11 @@ The first table is settled. Each of its rows names the gap, its terminal status,
 | A stream key binding under the hash-floor suite ([CC 2.6.1.7](part_2_the_grammar.md#2.6.1.7), [CC 5.3.3.5](part_5_transport_substrate.md#5.3.3.5)) | **OPEN.** Under that suite a signature this document fixes at 3373 bytes is 11229 bytes. A stream key binding is at most 8192 bytes whole, and no sentence gives its limit under that suite. |
 | A ranked secret poll's field ([CC 6.1.9](part_6_the_coherence_mathematics.md#6.1.9)) | **OPEN.** The field has one fixed size for the community, and a ranked poll has one entry for each ranking. No sentence states that size, or the number of options it bounds. |
 | The fidelity measure of the default erasure test ([CC 6.1.2](part_6_the_coherence_mathematics.md#6.1.2)) | **OPEN.** The default `R` scores a reconstruction by its corpus kind's own fidelity measure. No section defines that measure for any kind, so two readers can score one item differently. |
-| The redundancy defaults, and a key no processor consumes ([CC 6.1.5.1](part_6_the_coherence_mathematics.md#6.1.5.1), [CC 4.2.1](part_4_composition_governance.md#4.2.1)) | **OPEN.** No reference implementation holds a default for target holders or minimum holders, or counts holders against a target, so none is in force. Rule (2) refuses a registry key that no processor consumes, so what a node holds turns on its software. The reference store refuses none: it keeps a row for a key outside the registry, and a row that lacks its required members. |
+| The redundancy defaults, and a key no processor consumes ([CC 6.1.5.1](part_6_the_coherence_mathematics.md#6.1.5.1), [CC 4.2.1](part_4_composition_governance.md#4.2.1)) | **OPEN.** No reference implementation holds a default for target holders or minimum holders, or counts holders against a target, so none is in force. The reference store refuses no `mesh_config` row: it keeps a row for a key outside the registry, and a row that lacks its required members. |
 | The lift of an undefended report's removal ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** That removal is withheld for the window, and a lift by the members restores the item. No notice is signed there. No sentence says which row the objections name, nor whose voice is set apart. The reference kernel answers Removed at the close and reads no lift. |
 | A planned retirement decided with the agent not asked ([CC 7.5.5](part_7_lifecycle_stewardship.md#7.5.5)) | **OPEN.** A planned retirement is put to the agent before it is decided. No sentence says what a `decided` row concludes where it states that the agent was not asked. |
 | The fixed answer to an earlier verifier's revocation read ([CC 5.3.5](part_5_transport_substrate.md#5.3.5)) | **OPEN.** A node of this form MAY answer that read *not revoked* whatever it holds, and nothing in the answer says it is fixed. Verifiers of the earlier form are still in use, so the permission stays. A member of the answer that marks it as fixed is untried against them. |
+| A legal hold on the wire ([CC 4.4.3.12](part_4_composition_governance.md#4.4.3.12), [CC 4.5.3](part_4_composition_governance.md#4.5.3)) | **OPEN.** A hold is stated as a member of an affiliation's record and as two hard-case rows. No section gives the wire form of its scope or says who may lift it. So no reader can tell from rows which bytes a hold keeps. |
 | Modified clients: a duty seat taken by a minor ([CC 3.2](part_3_the_namespace.md#3.2), [CC 4.5.4](part_4_composition_governance.md#4.5.4), [CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** A minor's own node bars a duty seat, and a seat taken through a client that ignores the bar counts until the members recall it. Seating does not require the holder's age declaration. The remedy under design is a member of the acceptance that the one seated states. An acceptance without it would conclude nothing, and a false one would be a signed false statement the members can act on. CC 3.2 also asks that a duty holder's key is a `user`-role key not itself steward-bound, and that a node's or an agent's owner is an adult. No reference implementation reads either. |
 | The party a targeted row names ([CC 2.1](part_2_the_grammar.md#2.1), [CC 2.6.1.4](part_2_the_grammar.md#2.6.1.4)) | **OPEN.** A targeted row names its own producer in `attested_key_id` save where its family's table names another party there. The tables name another party for a counted membership change, a vote, a quarantine marker, a slashing verdict and a capacity finding, among others. The exceptions are not stated family by family, and no door refuses a third party named there. |
 | A moderator's warning and a block for the room ([CC 4.5.13](part_4_composition_governance.md#4.5.13)) | **OPEN.** The text names a warning and a block for the room among what one signature of a `moderate` holder resolves, and among what a lift undoes. No family carries a warning, a block for the room or the lift of either. The nearest act a row carries is a quarantine withhold naming a member ([CC 3.1.9.2](part_3_the_namespace.md#3.1.9.2)), and it takes `slash`. Whether a block for the room is that act or a second one is undecided. |
@@ -1735,9 +1736,7 @@ Body: `accord_root`
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
-| attest | holder | selfAct | true (by_scope) | true (if_widens) | withdraw |
-| withdraw | author, subject | selfAct | false | false | attest |
-| recant | author | selfAct | false | false | attest |
+| attest | open cell | selfAct | true (by_scope) | true (always) | none |
 
 Count: `none`
 
@@ -2710,7 +2709,7 @@ Second signers: `listed_member` by `members` (CC 3.1.3.2)
 
 Guard:
 - attest: `each(subject) when(type(key,node)) not founder(key,object) else exclude+community_consensus_protocol_violation` (CC 3.2)
-- attest: `each(subject) when(verb=attest) signs(key) else refuse(membership_founding_member_unsigned)+community_consensus_protocol_violation` (CC 3.1.3.2)
+- attest: `each(subject) when(verb=attest,not type(key,node)) signs(key) else refuse(membership_founding_member_unsigned)+community_consensus_protocol_violation` (CC 3.1.3.2)
 - attest: `when(leaf=recovery) one *@named[object=object,val:recovery_commitments commits signer] else void` (CC 3.1.3, CC 4.2.6)
 - supersede: `each(subject) when(verb=replace,not member(key,object)) signs(key) else exclude(membership_supersede_cannot_add)+community_consensus_protocol_violation` (CC 3.1.3.2)
 - supersede: `when(verb=replace) one group:roster@named[object=object,id=ref:prev_head_digest] else void` (CC 4.4.3.21)
@@ -2828,7 +2827,7 @@ Body: `witness_relation`
 
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
-| attest | self | two_path `self_roster_add` | true (always) | true (always) | withdraw |
+| attest | owner, self | two_path `self_roster_add` | true (always) | true (always) | withdraw |
 | withdraw | author, subject | selfAct | false | false | attest |
 | supersede | author | selfAct | false | false | supersede |
 
@@ -2884,6 +2883,7 @@ Count: `none`
 
 Guard:
 - attest: `one deferral:response:approved@named[id=ref:authorized_by,subject=subject] as R else void(identity_amendment_unauthorized) & wa(R.signer,subject,via=none) at head else void(identity_amendment_unauthorized)` (CC 3.1.5)
+- attest: `one deferral:response:approved@named[id=ref:authorized_by,val:amendment_digest=val:amendment_digest] else void(amendment_digest_mismatch)` (CC 3.1.5)
 
 Body: `author`, `amendment_digest`, `cohort_scope`, `community_id`, `family_id`, `refs`, `asserted_at`
 
@@ -3230,7 +3230,7 @@ Fold:
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
 | attest | registered | selfAct | true (by_scope) | true (if_widens) | withdraw |
-| withdraw | author, subject | selfAct | false | false | attest |
+| withdraw | author | selfAct | false | false | attest |
 | supersede | author | selfAct | true (by_scope_change) | true (if_widens) | supersede |
 
 Count: `none` (CC 3.1.9.2)
@@ -3407,7 +3407,7 @@ Fold:
 | Transition | Who signs | Policy | Widens | Confirm | Way back |
 |---|---|---|---|---|---|
 | attest | slash | cosigned `affiliation_member_action` | true (by_scope) | true (if_widens) | withdraw |
-| withdraw | author, subject | selfAct | false | false | attest |
+| withdraw | author | selfAct | false | false | attest |
 | supersede | author | selfAct | true (by_scope_change) | true (if_widens) | supersede |
 
 Count: `group=affiliations & seats=one => affiliation_member_action@subject_group ; none` (CC 4.4.3.12)
