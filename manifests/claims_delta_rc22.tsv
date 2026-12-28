@@ -5,6 +5,8 @@ added	CLM-later-bundle-floor	2.6.1.11	staged
 added	CLM-transit-contact-secret	5.3.3.10	established
 added	CLM-agent-added-keys	3.3.6	staged
 added	CLM-agent-keeps-at-self	3.3.6	staged
+added	CLM-agent-forgetting	4.4.3.19	established
+added	CLM-agent-resource-context	7.1.1	established
 added	CLM-occurrence-class-at-self	3.3.7	staged
 added	CLM-file-manifest	3.1.2.1	staged
 added	CLM-key-grant-sealer-forward	3.3.2	normative

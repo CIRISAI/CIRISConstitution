@@ -21,15 +21,22 @@
 (*   - the acceptance edge: none, present (naming a head and carrying its   *)
 (*     own signed instant), withdrawn, recanted or tombstoned (T3).         *)
 (*                                                                          *)
+(* The bundles in force at the node are the tips of its line (T6): the      *)
+(* counted bundles it holds with their predecessors that are not void and   *)
+(* not behind the head its edge names. A later bundle is in force on its    *)
+(* count alone. A Receipt gates the edge and nothing after it. Two counted  *)
+(* bundles on one predecessor are both tips, and V reads the holders of     *)
+(* their fold.                                                              *)
+(*                                                                          *)
 (* The verdict is VAt(t) below, for every signer-stamped instant t. The     *)
 (* evaluating clock is the variable `clock`; VAt never reads it.            *)
 (*                                                                          *)
-(* Four things T8 says V does not read are not state here. They are         *)
-(* arguments (the record E and the set X), and an invariant quantifies over *)
-(* every value of each: the halt latch (v), the founder margin of an        *)
-(* `infrastructure` room (T7), the evaluating clock (ii), and the bundles a *)
-(* node-bearing seat has signed (i). A planted fault makes the machine read *)
-(* one of them and the invariant then fails.                                *)
+(* Five things T6 and T8 say the bundle in force and V do not read are      *)
+(* arguments here, and an invariant quantifies over the values of each: the *)
+(* halt latch (v), the founder margin of an `infrastructure` room (T7), the *)
+(* evaluating clock (ii), the bundles a node-bearing seat has signed (i),   *)
+(* and the Receipts held, once the edge is written (T6). A planted fault    *)
+(* makes the machine read one of them and the invariant then fails.         *)
 (*                                                                          *)
 (* The fork bundle b2 always carries a charter that names services of its   *)
 (* own, and those services have always issued their Receipts for it: a fork *)
@@ -54,11 +61,13 @@ CONSTANTS
     AttachWindow,   \* attach_window_secs, in ticks
     Skew,           \* the skew tolerance an edge's own instant is held to at admission
     MaxRevs,        \* bound: key revocation rows of holders and of the edge's signer, lowerings included
+    Anchors,        \* the heads a consumer may hold out of band, where no services are named (T4a, T5)
     Plant           \* "none", or the name of one planted fault
 
 ASSUME NServices >= 2 /\ Faulty \in 0..NServices
 ASSUME Named \in BOOLEAN /\ Uncountable \in BOOLEAN /\ Fork \in BOOLEAN /\ Deep \in BOOLEAN
 ASSUME Cardinality(Holders) >= 3 /\ MaxT >= 2 /\ AttachWindow >= 1
+ASSUME Anchors \subseteq {"g", "a2", "b2", "a3"}
 
 G == "g"
 A2 == "a2"
@@ -72,11 +81,11 @@ Prev(b) == CASE b = A2 -> G [] b = B2 -> G [] b = A3 -> A2 [] OTHER -> NoHead
 Ver(b) == CASE b = G -> 1 [] b = A2 -> 2 [] b = B2 -> 2 [] b = A3 -> 3 [] OTHER -> 0
 Chain(b) == CASE b = G -> {G} [] b = A2 -> {G, A2} [] b = B2 -> {G, B2}
               [] b = A3 -> {G, A2, A3} [] OTHER -> {}
+Past(b) == Chain(b) \ {b}
 (* A bundle's own asserted_at. It is fixed by the version, so that a bound  *)
 (* of 0 or 1 unmakes every statement over version 2, and 2 leaves version   *)
 (* 2. No bound unmakes the first bundle (CC 2.6.1.11).                      *)
 HAt(b) == Ver(b) - 1
-Anchor == G                      \* the head held out of band (T5): the pinned genesis
 
 Instants == 0..MaxT
 Never == MaxT + 1                \* no revocation; no Receipt
@@ -106,7 +115,7 @@ VARIABLES
     edgeHead,   \* attached_head_digest: the bundle the edge names
     edgeAt,     \* the edge's own signed instant
     endAt,      \* read by one plant only: the instant the edge was ended
-    cur         \* the bundle in force for this node: the head it has adopted
+    cur         \* the bundles in force for this node: the tips of its line
 
 rows == << clock, held, sig, rec, krev, unb, fx, nrev, rN, rAt, uncount, orev >>
 vars == << clock, held, sig, rec, krev, unb, fx, nrev, rN, rAt, uncount, orev,
@@ -168,17 +177,19 @@ Verifies(b, H, X) == \A a \in Chain(b) : a \in H /\ Counted(a, H, X)
 
 -----------------------------------------------------------------------------
 (* Receipted (T6). A Receipt for a head is verified against the services of
-   that head's predecessor, and for the first bundle against its own charter. *)
+   that head's predecessor, and for the first bundle against its own charter.
+   R is the Receipts read: how many count for each bundle. *)
 
 OwnSvc(b) == IF b = B2 THEN "own" ELSE IF Named THEN "named" ELSE "none"
 JudgeSvc(b) == IF Plant = "own_charter" THEN OwnSvc(b)
                ELSE IF b = G THEN OwnSvc(G) ELSE OwnSvc(Prev(b))
 ByReceipt(b) == JudgeSvc(b) # "none"
 
-Receipted(b) ==
-    CASE JudgeSvc(b) = "named" -> rN[b] >= Quorum
+ReceiptedR(b, R) ==
+    CASE JudgeSvc(b) = "named" -> R[b] >= Quorum
       [] JudgeSvc(b) = "own"   -> TRUE          \* the fork's own services have issued for it
-      [] OTHER                 -> Plant = "unnamed_receipts_count" /\ rN[b] >= Quorum
+      [] OTHER                 -> Plant = "unnamed_receipts_count" /\ R[b] >= Quorum
+Receipted(b) == ReceiptedR(b, rN)
 
 (* The same, written from the text alone, for the invariants to compare against. *)
 RefReceipted(b) == Named /\ rN[b] >= Quorum
@@ -191,49 +202,129 @@ FreshGate(b, e) ==
     ELSE IF Plant = "fresh_by_clock" THEN rAt[b] <= clock /\ clock <= rAt[b] + AttachWindow
     ELSE FreshAt(b, e)
 
-(* Two heads at one version, neither descending from the other, each receipted. *)
+(* The two hard cases of T6. Each is a record the substrate raises, and it
+   moves no head. Equivocation: two heads at one version, neither descending
+   from the other, each receipted. A fork attempt: a head counted by the
+   holders that does not descend from the receipted head. *)
 BothVerify(H, X) == A2 \in H /\ B2 \in H /\ Verifies(A2, H, X) /\ Verifies(B2, H, X)
-Equivocation(H, X) == BothVerify(H, X) /\ Receipted(A2) /\ Receipted(B2)
+Equivocation(H, X, R) == BothVerify(H, X) /\ ReceiptedR(A2, R) /\ ReceiptedR(B2, R)
+ForkAttempt(H, X, R) == BothVerify(H, X) /\ (ReceiptedR(A2, R) # ReceiptedR(B2, R))
 RefEquivocation == BothVerify(held, {}) /\ RefReceipted(A2) /\ RefReceipted(B2)
-(* A head counted by the holders that does not descend from the receipted head. *)
-ForkAttempt(H, X) == BothVerify(H, X) /\ (Receipted(A2) # Receipted(B2))
-Frozen(H, X) ==
-    \/ Equivocation(H, X)
-    \/ Plant = "fork_freezes" /\ ForkAttempt(H, X)
+RefForkAttempt == BothVerify(held, {}) /\ (RefReceipted(A2) # RefReceipted(B2))
 
 -----------------------------------------------------------------------------
-(* The bundle in force for the node. From the head c it stands on, it falls
-   back to the nearest ancestor that still verifies (viii), and then follows
-   later bundles: receipted ones where the predecessor names services,
-   counted ones where it names none. A frozen lineage adopts no head. Where
-   no services are named, two counted bundles on one predecessor wait as
-   tips and neither is adopted, whichever came first (CC 2.6.1.11). *)
+(* Which bundles stand for the node (T6, CC 2.7.7, CC 2.7.8). P is the plant
+   read: the machine passes Plant, and the invariants pass "none", which is
+   the text.
 
-Succ(c, H, X) == { s \in H : Prev(s) = c /\ Counted(s, H, X) /\ (ByReceipt(s) => Receipted(s)) }
+   A bundle's counted voices are the holders whose statements count in it. A
+   recovery's one voice is the holder it recovers, under either of its keys
+   (CC 2.6.1.11). *)
+Voices(b, H) ==
+    IF rec[b] # {} THEN rec[b]
+    ELSE {h \in Holders : StmtOK(h, b, H)} \cap Base(Holders, OutOf(b, H), ForeignOf(b, H))
 
-Adv1(c, H, X) ==
-    IF c = NoHead \/ Frozen(H, X) THEN c
-    ELSE LET next == Succ(c, H, X) IN
-         IF Cardinality(next) = 1 THEN CHOOSE s \in next : TRUE ELSE c
+(* A bundle is behind another where it is not in the other's past and every
+   bundle it names is strictly in the past of the bundles the other names
+   (CC 2.7.8). In this lineage the one such pair is the fork b2 behind the
+   third version a3; a2 and b2 name the same bundle, so neither is behind the
+   other. *)
+Behind(b, c) ==
+    /\ b \notin Chain(c)
+    /\ Prev(b) # NoHead /\ Prev(c) # NoHead
+    /\ Prev(b) \in Past(Prev(c))
 
-Retreat(c, H, X) ==
-    IF c = NoHead \/ Plant = "unmade_head_stays" THEN c
-    ELSE LET ok == { a \in Chain(c) : Verifies(a, H, X) } IN
-         IF ok = {} THEN NoHead ELSE CHOOSE a \in ok : \A o \in ok : Ver(o) <= Ver(a)
+(* A fork its own voices left (T6). The fork is self-forked where every
+   holder whose statement counts in it also has a counted statement in a
+   bundle it is behind. It is then void for every reader where, of the live
+   holders at its predecessor, more have counted statements only on the other
+   line than only on its own. A tie voids nothing. `made` is the set of
+   bundles counted with their chains. *)
+SelfForkedIn(made, H) ==
+    /\ B2 \in made /\ A3 \in made
+    /\ Voices(B2, H) # {} /\ Voices(B2, H) \subseteq Voices(A3, H)
+SelfForked(H, X) == SelfForkedIn({ b \in H : Verifies(b, H, X) }, H)
+Outnumbered(P, H) ==
+    LET live == Holders \ OutOf(B2, H)
+        own == Voices(B2, H) \cap live
+        other == (Voices(A2, H) \cup Voices(A3, H)) \cap live
+    IN  IF P = "tie_voids" THEN Cardinality(other \ own) >= Cardinality(own \ other)
+        ELSE Cardinality(other \ own) > Cardinality(own \ other)
 
-TipBack(c, H, X) ==
-    LET tips == { a \in Chain(c) \ {G} : ~ByReceipt(a) /\ Cardinality(Succ(Prev(a), H, X)) > 1 } IN
-    IF c = NoHead \/ tips = {} \/ Plant = "first_seen_wins" THEN c
-    ELSE Prev(CHOOSE a \in tips : \A o \in tips : Ver(a) <= Ver(o))
+LeftVoid(P, H, X) == P # "self_fork_stands" /\ SelfForked(H, X) /\ Outnumbered(P, H)
 
-Settle(c, H, X) ==
-    LET back == Retreat(c, H, X)
-        tip == TipBack(back, H, X)
-        one == Adv1(tip, H, X)
-    IN  Adv1(one, H, X)
+(* Counted with its chain, and not void for every reader. *)
+Valid(P, b, H, X) == Verifies(b, H, X) /\ ~(b = B2 /\ LeftVoid(P, H, X))
 
-(* The same head as a fold over the rows alone, from the head the edge names. *)
-FoldHead(H, X) == Settle(edgeHead, H, X)
+(* The node's line. e is the head its edge names: its one acknowledgement,
+   which closes what is behind it while that head is valid. *)
+LineVoid(P, b, e, H, X) ==
+    /\ P # "behind_line_moves"
+    /\ e # NoHead /\ Behind(b, e) /\ Valid(P, e, H, X)
+
+(* One say (CC 2.7.7 rule 6). A holder is one voice under either of its keys.
+   Where its recovery on a bundle stands beside another successor of that
+   bundle in which its own statement counts, it has voiced both, and one
+   replaces the key the other keeps. It has no say at that bundle: the
+   recovery does not count there, and the other successor is counted on the
+   statements that remain. *)
+NoSay(P, e, H, X) ==
+    IF /\ P # "double_signer_counts"
+       /\ A2 \in H /\ B2 \in H /\ rec[A2] # {}
+       /\ rec[A2] \subseteq Voices(B2, H)
+       /\ Valid(P, A2, H, X) /\ Valid(P, B2, H, X) /\ ~LineVoid(P, B2, e, H, X)
+    THEN rec[A2] ELSE {}
+
+Counts(P, b, e, H, X) ==
+    /\ Valid(P, b, H, X) /\ ~LineVoid(P, b, e, H, X)
+    /\ b = A2 => NoSay(P, e, H, X) = {}
+    /\ (b = B2 /\ NoSay(P, e, H, X) # {}) =>
+           MeetsN(Holders, Base(Holders, OutOf(B2, H), ForeignOf(B2, H)),
+                  Cardinality(Voices(B2, H) \ NoSay(P, e, H, X)))
+
+(* b stands for the node: it and every bundle it is built on count there. The
+   rules are read in the order T6 gives: the count, self-forking, the node's
+   line, then one say over what the line leaves. *)
+Stands(P, b, e, H, X) == \A a \in Chain(b) : a \in H /\ Counts(P, a, e, H, X)
+StandSet(P, e, H, X) == { b \in H : Stands(P, b, e, H, X) }
+
+(* The bundles in force for the node (T6).
+
+   A head that no longer stands is read as its nearest ancestor that does
+   (viii). Every bundle that stands for the node and whose predecessor is on
+   its line joins the line, with no Receipt and no acknowledgement of its
+   own. The bundles in force are the tips of the line. *)
+TipsOf(S) == { b \in S : ~\E o \in S : b \in Past(o) }
+
+Pick(T, R) ==
+    IF Plant = "receipt_picks_tip" /\ (\E b \in T : ReceiptedR(b, R))
+    THEN { b \in T : ReceiptedR(b, R) } ELSE T
+
+(* The node's own step, from the bundles S it stands on, over the set st of
+   bundles that stand for it. Each bundle falls back to its nearest ancestor
+   that still stands, the line grows (twice: the lineage is three versions
+   deep), and the tips are taken. eqv says two receipted heads at one version
+   are held, and R is the Receipts read: one planted fault reads each. *)
+Near(c, st) ==
+    IF Plant = "unmade_head_stays" THEN c
+    ELSE IF Chain(c) \cap st = {} THEN NoHead
+    ELSE CHOOSE a \in Chain(c) \cap st : \A o \in Chain(c) \cap st : Ver(o) <= Ver(a)
+
+JoinOn(T, st, eqv, R) ==
+    IF Plant = "equivocation_freezes" /\ eqv THEN T
+    ELSE T \cup { b \in st :
+                    /\ \E c \in T : IF Plant = "first_seen_wins" THEN Prev(b) = c ELSE Prev(b) \in Chain(c)
+                    /\ Plant = "later_needs_receipt" => (ByReceipt(b) => ReceiptedR(b, R)) }
+
+SettleOn(S, st, eqv, R) ==
+    Pick(TipsOf(JoinOn(JoinOn({ Near(c, st) : c \in S \ {NoHead} } \ {NoHead}, st, eqv, R), st, eqv, R)), R)
+
+(* The stand set is bound once, as a value, before the step is taken. *)
+Settle(S, e, H, X, R) ==
+    CHOOSE T \in { SettleOn(S, st, Equivocation(H, X, R), R) : st \in { StandSet(Plant, e, H, X) } } : TRUE
+
+(* The same as a fold over the rows alone, from the head the edge names. *)
+FoldTips(H, X, R) == Settle({edgeHead}, edgeHead, H, X, R)
 
 -----------------------------------------------------------------------------
 (* The verdict. E carries what V must not read. *)
@@ -245,15 +336,21 @@ EdgeLive(t) ==
     \/ edge = "present" /\ edgeAt < orev
     \/ Plant = "end_by_instant" /\ edge \in Ended /\ t < endAt /\ edgeAt < orev
 
-(* A holder is live while the key the bundle in force seats for it has no
-   revocation in effect. *)
-LiveHolders(c, t) == { h \in Holders : RecBy(h, c, held) \/ (h \notin unb /\ t < krev[h]) }
+(* The holders of the fold of the tips T (T6, T8). Every bundle of this
+   lineage lists the same holders, so they are common to any tips. A holder
+   is live while a key a tip seats for it has no revocation in effect: its
+   genesis key, or the key a recovery on a tip's line seated. A recovery
+   retires the key it replaces, and no revocation of a recovered key is
+   modelled. *)
+LiveHolders(T, t) ==
+    { h \in Holders : (\E c \in T : RecBy(h, c, held)) \/ (h \notin unb /\ t < krev[h]) }
 
-Verdict(c, t, E) ==
-    IF ~EdgeLive(t) \/ c = NoHead THEN NotRooted
+Verdict(T, t, E) ==
+    IF ~EdgeLive(t) \/ T = {} THEN NotRooted
     ELSE IF Plant = "halt_folds" /\ E.halt THEN NotRooted
-    ELSE IF Plant = "aging_detaches" /\ ByReceipt(c) /\ rAt[c] + AttachWindow < E.clk THEN NotRooted
-    ELSE IF Maj(LiveHolders(c, t)) /\ (Plant = "founder_margin" => E.room) THEN Rooted
+    ELSE IF Plant = "aging_detaches" /\ (\E c \in T : ByReceipt(c) /\ rAt[c] + AttachWindow < E.clk)
+         THEN NotRooted
+    ELSE IF Maj(LiveHolders(T, t)) /\ (Plant = "founder_margin" => E.room) THEN Rooted
     ELSE Stalled
 
 VAt(t) == Verdict(cur, t, BaseE)
@@ -272,14 +369,14 @@ Init ==
     /\ uncount = FALSE
     /\ orev = Never
     /\ edge = "none" /\ edgeHead = NoHead /\ edgeAt = 0 /\ endAt = 0
-    /\ cur = NoHead
+    /\ cur = {}
 
-(* After any row lands, the node's head is settled again on the rows it now holds. *)
-Fix == \E c \in {cur} : cur' = IF edge = "present" THEN Settle(c, held, {})' ELSE c
+(* After any row lands, the node's bundles in force are settled again on the rows it now holds. *)
+Fix == IF edge = "present"
+       THEN \E st \in { StandSet(Plant, edgeHead, held, {})' } :
+                cur' = SettleOn(cur, st, Equivocation(held, {}, rN)', rN')
+       ELSE cur' = cur
 EdgeSame == UNCHANGED << edge, edgeHead, edgeAt, endAt >>
-
-(* The plant that lets a freeze hold back more than head adoption. *)
-FreezeGuard == ~(Plant = "freeze_blocks_ends" /\ Frozen(held, {}))
 
 Tick ==
     /\ clock < MaxT /\ clock' = clock + 1
@@ -308,7 +405,6 @@ Recover(b, h) ==
 
 (* A key revocation of a holder's genesis key, or a lowering of its bound. *)
 RevokeKey(h, r) ==
-    /\ FreezeGuard
     /\ r \in Instants /\ r < krev[h] /\ nrev < MaxRevs
     /\ krev' = [krev EXCEPT ![h] = r]
     /\ nrev' = nrev + 1
@@ -319,7 +415,6 @@ RevokeKey(h, r) ==
    statement it made over a later bundle is void, and the holder leaves the
    live holders (CC 2.4.1.1, CC 2.6.1.11). *)
 RevokeAll(h) ==
-    /\ FreezeGuard
     /\ h \notin unb /\ nrev < MaxRevs
     /\ unb' = unb \cup {h}
     /\ nrev' = nrev + 1
@@ -337,7 +432,6 @@ RevokeForeign(h) ==
 
 (* A key revocation of the key that signs the acceptance edge. *)
 RevokeOwner(r) ==
-    /\ FreezeGuard
     /\ r \in Instants /\ r < orev /\ nrev < MaxRevs
     /\ orev' = r
     /\ nrev' = nrev + 1
@@ -371,29 +465,31 @@ Uncount(b) ==
     /\ UNCHANGED << clock, held, sig, rec, krev, unb, fx, nrev, orev >>
     /\ EdgeSame /\ Fix
 
-(* T4a: a new acceptance edge, naming head b and carrying its own instant e. *)
+(* T4a: a new acceptance edge, naming head b and carrying its own instant e.
+   Where b's predecessor names services, b holds a quorum of their Receipts,
+   the newest inside the window before e. Where none are named, b is a head
+   the consumer holds out of band. The model lets the edge name any valid
+   bundle the gate admits, the newest the node holds or an older one. *)
 Attach(b, e) ==
     /\ edge # "present"
-    /\ b \in held /\ Verifies(b, held, {})
+    /\ b \in held /\ Valid(Plant, b, held, {})
     /\ e \in Instants /\ e <= clock + Skew /\ clock <= e + Skew /\ e < orev
     /\ IF ByReceipt(b)
-       THEN /\ ~Frozen(held, {})
-            /\ Plant = "attach_under_quorum" \/ Receipted(b)
+       THEN /\ Plant = "attach_under_quorum" \/ Receipted(b)
             /\ FreshGate(b, e)
-            /\ ~\E s \in held : Prev(s) = b /\ Verifies(s, held, {}) /\ Receipted(s)
-       ELSE b = Anchor
+       ELSE b \in Anchors
     /\ edge' = "present" /\ edgeHead' = b /\ edgeAt' = e /\ endAt' = 0
-    /\ cur' = Settle(b, held, {})
+    /\ \E st \in { StandSet(Plant, b, held, {}) } :
+           cur' = SettleOn({b}, st, Equivocation(held, {}, rN), rN)
     /\ UNCHANGED rows
 
 (* T3: the edge deleted, one row. *)
 EndEdge(k) ==
-    /\ FreezeGuard
     /\ edge = "present" /\ k \in Ended
     /\ edge' = k
     /\ IF Plant = "end_by_instant"
        THEN endAt' = clock /\ UNCHANGED << edgeHead, edgeAt, cur >>
-       ELSE endAt' = 0 /\ edgeHead' = NoHead /\ edgeAt' = 0 /\ cur' = NoHead
+       ELSE endAt' = 0 /\ edgeHead' = NoHead /\ edgeAt' = 0 /\ cur' = {}
     /\ UNCHANGED rows
 
 Next ==
@@ -419,16 +515,17 @@ TypeOK ==
     /\ unb \subseteq Holders /\ fx \subseteq Holders
     /\ rN \in [HeadIds -> 0..Quorum] /\ rAt \in [HeadIds -> Bounds]
     /\ edge \in {"none", "present"} \cup Ended
-    /\ cur \in HeadIds \cup {NoHead}
+    /\ cur \subseteq held
     /\ \A t \in Instants : VAt(t) \in {Rooted, Stalled, NotRooted}
 
 (* (i) "A seat whose identity_type at seating includes node never moves a
    state by its own signature." Whatever bundles such a seat has signed, the
-   bundle in force and the freeze are the same. *)
+   count of every bundle is the same, and the count is the one place a
+   statement is read. The bundles in force are compared where such a seat
+   has signed every bundle and where it has signed none. *)
 Inv_i ==
-    \A X \in SUBSET held :
-        /\ Settle(cur, held, X) = Settle(cur, held, {})
-        /\ Frozen(held, X) = Frozen(held, {})
+    /\ \A b \in held, X \in SUBSET held : Counted(b, held, X) = Counted(b, held, {})
+    /\ Settle(cur, edgeHead, held, held, rN) = Settle(cur, edgeHead, held, {}, rN)
 
 (* (ii) "V(rows, t) is constant on every interval of t that contains no
    effective_at and no revoked_after of any row -- a lapsed timer (drill
@@ -459,12 +556,12 @@ Inv_iii ==
    T5). A stale or under-quorum head never yields Rooted on attach (a guard
    on the transition, with the served head as environment input)."
    Freshness is read against the edge's own signed instant. Where no
-   services are named, the edge names the anchored head. *)
+   services are named, the edge names a head held out of band. *)
 Prop_iv ==
     [][ (edge # "present" /\ edge' = "present") =>
             LET b == edgeHead' e == edgeAt' IN
-            IF Named THEN RefReceipted(b) /\ FreshAt(b, e) /\ ~RefEquivocation
-            ELSE b = Anchor ]_vars
+            IF Named THEN RefReceipted(b) /\ FreshAt(b, e)
+            ELSE b \in Anchors ]_vars
 
 (* (v) "A constitutional halt moves no state here: V at t is the same with
    and without a latched halt, whatever roster rows land between." *)
@@ -482,25 +579,23 @@ Prop_vi ==
             (edge # "present" /\ VAt(t)' # NotRooted) => (edge' = "present" /\ edgeHead' \in held') ]_vars
 
 (* (vii) "V(rows, t) is independent of the order in which the rows arrived --
-   the fold commutes." The head the node reached row by row is the head a
-   fold over the same rows gives. See the README, Readings 1 and 2, for the
-   two corners left out. *)
-Inv_vii == (edge = "present" /\ ~Frozen(held, {}) /\ ~uncount) => cur = FoldHead(held, {})
-(* The same without the two corners. This one fails; it is run as a reading. *)
-Inv_vii_Unconditional == edge = "present" => cur = FoldHead(held, {})
+   the fold commutes -- so it is byte-equal on every node holding the same
+   rows. It holds with no exception: a fork of a root's lineage is folded and
+   never frozen (T6)." The bundles in force the node reached row by row are
+   those a fold over the same rows gives, in every state. *)
+Inv_vii == edge = "present" => cur = FoldTips(held, {}, rN)
 
-(* (viii) "A revoked_after lowered below a receipted head's asserted_at is
-   applied at read time, fail-closed ... V(rows + {v}, t) equals V over the
-   rows with h and every head descending from h removed, for all t. The
-   lineage's current head is the latest receipted head that still verifies,
-   and the signer leaves the live holders from the bound onward." *)
-Verified == { b \in held : Verifies(b, held, {}) }
+(* (viii) "A revoked_after lowered below a head's asserted_at is applied at
+   read time, fail-closed ... V(rows + {v}, t) then equals V over the rows
+   with h and every head descending from h removed, for all t. An attached
+   node reads the bundle in force over the bundles that still verify (T6)
+   ... The signer leaves the live holders from the bound onward." *)
+Made == { b \in held : Verifies(b, held, {}) }
 Inv_viii ==
-    /\ (edge = "present" /\ cur # NoHead) => Verifies(cur, held, {})
-    /\ Settle(cur, held, {}) = Settle(cur, Verified, {})
-    /\ Frozen(held, {}) = Frozen(Verified, {})
+    /\ edge = "present" => cur \subseteq StandSet("none", edgeHead, held, {})
+    /\ edge = "present" => cur = Settle(cur, edgeHead, Made, {}, rN)
     /\ \A h \in Holders, t \in Instants :
-          (cur # NoHead /\ ~RecBy(h, cur, held) /\ krev[h] <= t) => h \notin LiveHolders(cur, t)
+          (cur # {} /\ (\A c \in cur : ~RecBy(h, c, held)) /\ krev[h] <= t) => h \notin LiveHolders(cur, t)
 
 (* CC 2.6.1.11: "A bound on a holder's key never unmakes the first bundle:
    its count stands once every holder it lists has made a valid statement
@@ -509,7 +604,7 @@ Inv_viii ==
    holder's key revoked with no bound moves Rooted to Stalled (T8) and never
    to NotRooted. The state it excludes is a live edge and no bundle in force. *)
 Inv_FirstBundleStands ==
-    (edge = "present" /\ edgeAt < orev) => (cur # NoHead /\ \A t \in Instants : VAt(t) # NotRooted)
+    (edge = "present" /\ edgeAt < orev) => (cur # {} /\ \A t \in Instants : VAt(t) # NotRooted)
 
 (* T7: "It is no leg of any root's standing, and T8 never reads it." V is the
    same whatever the founder margin of an infrastructure room is. *)
@@ -518,16 +613,16 @@ Inv_T7 == \A t \in Instants, rm \in BOOLEAN : Verdict(cur, t, [BaseE EXCEPT !.ro
 (* "Stalled -- every leg of Rooted holds except the holders' margin." *)
 Inv_Stalled ==
     \A t \in Instants :
-        VAt(t) = Stalled <=> (edge = "present" /\ edgeAt < orev /\ cur # NoHead
-                              /\ ~Maj({h \in Holders : RecBy(h, cur, held) \/ (h \notin unb /\ t < krev[h])}))
+        VAt(t) = Stalled <=>
+            (edge = "present" /\ edgeAt < orev /\ cur # {}
+             /\ ~Maj({h \in Holders : (\E c \in cur : RecBy(h, c, held)) \/ (h \notin unb /\ t < krev[h])}))
 
 (* "a holder's recovery, a later bundle under its recovery key, that restores
    the majority (Stalled -> Rooted)": while a later bundle can still be made
-   on the bundle in force, a recovery can be. *)
-FreeSlot == \/ cur = G /\ A2 \notin held
-            \/ Deep /\ cur = A2 /\ A3 \notin held
+   on a bundle in force, a recovery can be. *)
+FreeSlot == \E b \in NonG \ {B2} : b \notin held /\ Prev(b) \in cur /\ clock >= HAt(b)
 Inv_RecoverEnabled ==
-    ((\E t \in Instants : VAt(t) = Stalled) /\ FreeSlot /\ clock >= Ver(cur))
+    ((\E t \in Instants : VAt(t) = Stalled) /\ FreeSlot)
         => ENABLED (\E b \in NonG, h \in Holders : Recover(b, h))
 
 (* T4: "Each attach-time clause is never a leg of V for a node already
@@ -536,7 +631,7 @@ Inv_RecoverEnabled ==
 Prop_T4 ==
     [][ (edge = "present" /\ UNCHANGED << edge, edgeHead, edgeAt, orev, krev, unb, fx, held, sig, rec >>)
             => \A t \in Instants : VAt(t) # NotRooted => VAt(t)' # NotRooted ]_vars
-Inv_T4 == (edge = "present" /\ edgeAt < orev /\ cur # NoHead) => \A t \in Instants : VAt(t) # NotRooted
+Inv_T4 == (edge = "present" /\ edgeAt < orev /\ cur # {}) => \A t \in Instants : VAt(t) # NotRooted
 
 (* "The end of a standing enters V by the head its row names, never by an
    instant": once the edge is ended, V is NotRooted at every t, the instants
@@ -545,27 +640,42 @@ Inv_EndNoInstant == edge \in Ended => \A t \in Instants : VAt(t) = NotRooted
 
 (* "A Receipt for a head is verified against the transparency_services of
    that head's predecessor ... A later head is never verified against its own
-   charter, which a fork head chooses." Every head the node comes to stand
-   on by Receipt holds a quorum from the predecessor's set. *)
+   charter, which a fork head chooses." A head is receipted only on a quorum
+   of the predecessor's set, and the edge is written on no other. *)
 Inv_PredecessorSet == \A b \in held : Receipted(b) => RefReceipted(b)
 Prop_PredecessorSet ==
-    [][ (Named /\ cur' # cur /\ cur' # NoHead /\ cur' \notin Chain(cur))
-            => rN'[cur'] >= Quorum ]_vars
+    [][ (Named /\ edge # "present" /\ edge' = "present") => rN[edgeHead'] >= Quorum ]_vars
 
-(* "a fork attempt never freezes the lineage" *)
-Inv_ForkNeverFreezes == Frozen(held, {}) => RefEquivocation
+(* T6: "A later bundle is in force at an attached node once the node holds it
+   with its predecessor, it is counted, and it is not behind that reader's
+   line. No acceptance names each bundle, and no Receipt is needed, since
+   Receipts gate attaching alone (T4a)." Every bundle that stands for the
+   node by the text's rules is a bundle in force or in the past of one. *)
+InForce(b) == \E c \in cur : b \in Chain(c)
+Inv_InForceByCount ==
+    edge = "present" => \A b \in StandSet("none", edgeHead, held, {}) : InForce(b)
 
-(* "The freeze suspends head adoption only. withdraws, recants, tombstones,
-   revoked_after bounds and the halt latch ... keep landing." *)
-Inv_FreezeAdoptionOnly ==
-    Frozen(held, {}) =>
-        /\ edge = "present" => ENABLED EndEdge("withdrawn")
-        /\ (nrev < MaxRevs /\ orev > 0) => ENABLED RevokeOwner(0)
-        /\ (nrev < MaxRevs /\ \E h \in Holders : krev[h] > 0)
-              => ENABLED (\E h \in Holders : RevokeKey(h, 0))
-Prop_FreezeAdoptionOnly ==
-    [][ (Frozen(held, {}) /\ Frozen(held, {})' /\ edge = "present" /\ edge' = "present")
-            => (cur' = cur \/ cur' \in Chain(cur) \/ cur' = NoHead) ]_vars
+(* T6: "The hard case is a record, and it moves no head"; "a Receipt gates
+   attaching (T4a) and picks no tip". The bundles in force are the same
+   whatever Receipts are held: with none at all they are what they are. *)
+NoReceipts == [b \in HeadIds |-> 0]
+Inv_ReceiptsMoveNoHead ==
+    edge = "present" => cur = Settle(cur, edgeHead, held, {}, NoReceipts)
+
+(* T6: "Holders revoked at head five can sign forks off head four forever,
+   and none of them moves a reader that acknowledged head five." A bundle
+   behind the head the edge names is never in force. *)
+Inv_AckClosesBehind ==
+    edge = "present" => \A b \in held : LineVoid("none", b, edgeHead, held, {}) => ~InForce(b)
+
+(* T6: a self-forked bundle that more of the live holders left than kept is
+   void for every reader, whatever head an edge names. *)
+Inv_SelfForkVoid == (edge = "present" /\ LeftVoid("none", held, {})) => ~InForce(B2)
+
+(* CC 2.7.7 rule 6, CC 2.6.1.11: a holder that voiced both successors of a
+   bundle, one of them its own recovery, has no say there, and the recovery
+   is not in force. *)
+Inv_OneSay == (edge = "present" /\ NoSay("none", edgeHead, held, {}) # {}) => ~InForce(A2)
 
 (* "A charter that carries none of them names no services, and no Receipt counts." *)
 Inv_NoServicesNoReceipt == ~Named => \A b \in held : ~Receipted(b)

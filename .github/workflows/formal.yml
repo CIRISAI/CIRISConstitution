@@ -1,8 +1,7 @@
 name: formal
 
-# The standing verdict's four configurations close (948,721 distinct states in all, the
-# largest 479,605 to depth 16); allow up to two hours on a small runner. State files go
-# to a temp dir.
+# The standing verdict's five configurations close (5,706,531 distinct states in all, the
+# largest 2,143,546 to depth 15). State files go to a temp dir.
 on:
   workflow_dispatch:
   push:
@@ -36,7 +35,7 @@ jobs:
           java-version: '21'
       - name: Fetch tla2tools (pinned release)
         run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
-      - name: The three configurations close; each planted fault fails its named property; every witness is reached
+      - name: The five configurations close; each planted fault fails its named property; every witness is reached
         working-directory: formal/trust_root
         run: TLA2TOOLS=../../tla2tools.jar ./run.sh
 

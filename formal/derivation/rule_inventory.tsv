@@ -1598,7 +1598,7 @@ p3	950	3.2	kernel	freshness	formula	trust	MUST	states		The edge-written transiti
 p3	950	3.2	kernel	halt	formula		MUST	restates	4.2.1.1	V at t is the same with and without a latched halt	
 p3	950	3.2	kernel	trust_fold	formula	trust	MUST	applies	2.7.1	Deleting the acceptance edge yields NotRooted from any state; only a new edge naming a head re-enters Rooted, no conferral does	
 p3	950	3.2	kernel	trust_fold	formula		MUST	states		V is independent of row arrival order; byte-equal on every node holding the same rows	
-p3	950	3.2	kernel	supersede	formula		MUST	states	2.6	A revoked_after lowered below a witnessed head's asserted_at removes that head and its descendants at read time, fail-closed; the signer leaves the active set from the bound	
+p3	950	3.2	kernel	supersede	formula		MUST	states	2.6	A revoked_after lowered below a head's asserted_at is applied at read time, fail-closed; a head whose count fails on the statements that remain goes with its descendants, and the signer leaves the live holders from the bound	
 p3	952	3.2	kernel	conformance	evidence		is	states		The standing-verdict machine is mechanized and checked for invariants (i)-(viii), pinned by the register as CLM-standing-verdict	
 p3	958	3.3	kernel	row_shape	none	*	is	states	1.7	Every CC 3.3.x subject_kind rides the scores attestation_type with a subject_kind discriminator; lifecycle rides supersedes/withdraws/delegates_to/recants; zero new structural primitives	
 p3	962	3.3.1	family	consent_fold	none	consent	is	states	2.3	The subject named in subject_key_ids may grant, scope and revoke use of a Contribution about them	
