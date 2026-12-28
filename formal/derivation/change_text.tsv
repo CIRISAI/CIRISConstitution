@@ -61,5 +61,5 @@ membership:{stage}	removal[scope:community|affiliations]: key=rotate_epoch	CC 3.
 membership:{stage}	removal[scope:community|affiliations]: key=rotate_epoch	CC 4.4.3.5	After a removal each minter whose current epoch key reached a departed device **rotates its epoch DEK before its next sealed write**, so the removed member receives no new community content ([CC 4.4.3.22](#4.4.3.22)).
 membership:{stage}	removal[scope:community|affiliations]: key=rotate_epoch	CC 4.4.3.22	After a removal each minter whose current epoch key reached a departed device rotates it before its next sealed write
 membership:{stage}	removal[axis:stream]: key=rotate_epoch	CC 4.4.3.10	epoch rolls on member removal (mandatory)
-membership:{stage}	resignation[scope:community|affiliations]: key=rotate_epoch	CC 5.1	Once a member leaves, subsequent content is sealed under a key that member cannot derive.
+membership:{stage}	resignation[scope:community|affiliations]: key=rotate_epoch	CC 5.1	Once a Commit realises a member's removal, later epochs are sealed under a key that member cannot derive.
 identity:occurrence_revocation	attest[scope:community|affiliations]: key=rotate_epoch	CC 4.4.3.22	A device revoked from a member who stays is a removal for this purpose: each minter whose current epoch key reached that device rotates, and the revoked device holds no key for later content.

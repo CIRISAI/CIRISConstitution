@@ -542,7 +542,7 @@ PART_LEAD = "The rows are these, generated into this section from the table:"
 def part_table(rows):
     """The rows as the table CC 4.5.13 prints: the Part's own statement of each row, written from the data."""
     voice = {"person": "one voice a person", "key": "one voice a key", "unstated": "voice not stated"}
-    at = {"signed": "the set as signed", "named": "the set the proposal names", "act": "the set at the act",
+    at = {"signed": "the set as signed", "named": "the set at the head its row names", "act": "the set at the act",
           "founding": "the set the record lists", "unstated": "instant not stated"}
     esc = lambda x: x.replace("|", "\\|")
     out = ["| Row | Who is counted | Enact | Cancel | Floor | Window | At the window | Opened by | Landed by |", "|---|---|---|---|---|---|---|---|---|"]
@@ -608,7 +608,7 @@ def build():
                         ("counted_columns", OrderedDict([
                             ("count_set", "the role tokens whose keys the fold seats, joined by + (one voice each), less -target, -proposer or -node"),
                             ("voice", "person: signatures fold to one voice per fedID; key: each key is a voice (a self roster only)"),
-                            ("counted_at", "signed: the set at the row's signed instant; named: the set of the roster the proposal names; act: the set at the first-held instant of the act the count answers; founding: the set the record lists"),
+                            ("counted_at", "signed: the set at the row's signed instant; named: the set at the roster head the counted row names (CC 2.7.4); act: the set at the first-held instant of the act the count answers; founding: the set the record lists"),
                             ("voices", "where the voices are found: scrubs (cosignatures of the one row), objection (objection:{state} rows), ballot (ballot rows)"),
                             ("target_silent", "yes: the reverse path lands only if no row signed by the target was first held inside the window"),
                             ("changes_set", "whether the act adds to or removes from the set it counts"),
