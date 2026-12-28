@@ -643,11 +643,6 @@ def cases():
         "an occurrence that states no `device_class` is refused at the door at every placement, `edition2_payload_invalid`", "no such answer",
         "a payload's shape is the door's, and the oracle reads rows a door has passed",
         shipped_source="CIRISPersist 63.6.2 (formal/derivation/text_conflicts.tsv C591)"))
-    E.append(stated("verify", 'identity:occurrence', 'class required to link a key', 'door', ['C592'], 'CC 3.3.7',
-        "Only the owner's own nodes read it, so a row placed wider than `self` need not state a class, and no reader takes a node's class from one.",
-        "a key is linked from an occurrence only where the row states a class, wherever it is placed; a statement of a key that a row with no class adds is refused `kid_not_of_iss`", "no such answer",
-        "which keys sign as an identity is the verifier's step 8, and the oracle is handed rows whose author is already read",
-        shipped_source="CIRISVerify 27.3.0 (formal/derivation/text_conflicts.tsv C592)"))
     E.append(stated("persist", 'identity:occurrence', 'route read across placements', 'fold', ['C593'], 'CC 3.3.6.2',
         "A node's own occurrence rows are read placement by placement.",
         "every route row of a key is read together, so a second route row at another placement that names no other makes the route contested", "no such answer",
@@ -658,11 +653,6 @@ def cases():
         "an occurrence that the agent's own key authors for another key, with both voices, seats that key under the agent's identity", "no such answer",
         "the oracle's seat rule is handed no class and no author apart from the signer, as the shipped one is",
         shipped_source="CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C594)"))
-    E.append(stated("verify", 'accord:invoke:constitutional:{halt_id}', 'the latch keeps one halt', 'fold', ['C595'], 'CC 4.2.1.1',
-        "A second halt is a halt of its own.",
-        "the latch keeps one halt: a halt applied while another stands is dropped, a halt latches although a counted resumption that names it is held, a confirmation applied before its halt is dropped, and a lapse leaves no record", "no such answer",
-        "the latch is the verifier's own state machine over the instants a node received its rows, and the oracle is handed rows and no receipt order",
-        shipped_source="CIRISVerify at its 27.3.0 head (formal/derivation/text_conflicts.tsv C595)"))
     E.append(stated("persist", 'mls:commit', 'a Commit of a leaf that has ended stands', 'fold', ['C596'], 'CC 5.1',
         "A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands.",
         "a Commit is read at the roster head it names, so one that a leaf sends after its member's removal, naming the head from before it, stands as a branch and spends the KeyPackages it names", "no such answer",

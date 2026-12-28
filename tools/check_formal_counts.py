@@ -136,16 +136,16 @@ def main():
         ("README.md", r"differs from this text: (\d+) entries, of which (\d+) runnable, (\d+) stated and (\d+) wording only",
          (dmeta["total"], dst.get("runnable", 0), dst.get("stated", 0), dst.get("wording-only", 0))),
         ("README.md", r"\[persist\]\([^)]*\) (\d+), \[tooling\]\([^)]*\) (\d+), "
-                      r"\[agent\]\([^)]*\) (\d+), \[edge\]\([^)]*\) (\d+), \[verify\]\([^)]*\) (\d+)\.",
-         tuple(dimp.get(k, 0) for k in ("persist", "tooling", "agent", "edge", "verify"))),
+                      r"\[agent\]\([^)]*\) (\d+), \[edge\]\([^)]*\) (\d+)\.",
+         tuple(dimp.get(k, 0) for k in ("persist", "tooling", "agent", "edge"))),
         ("constitution/EXECUTIVE_SUMMARY.md", r"([\w-]+) machine-checked models, a table of every state", (c["models"],)),
         ("constitution/EXECUTIVE_SUMMARY.md", r"and ([\w-]+) test networks", (c["entries"],)),
         ("constitution/EXECUTIVE_SUMMARY.md", r"a published list of (\d+) cases", (dmeta["total"],)),
         ("VISION.md", r"That is proved in Lean \(`formal/causal_order`, ([\d,]+) theorems\)", (c["causal_theorems"],)),
         ("VISION.md", r"([\d,]+) Lean theorems in `formal/`", (c["theorems"],)),
     ]
-    if sum(dimp.values()) != dmeta["total"] or set(dimp) - {"persist", "tooling", "agent", "edge", "verify"}:
-        errs.append(f"README.md names the implementers persist, tooling, agent, edge and verify; manifests/divergences.json has {dimp}")
+    if sum(dimp.values()) != dmeta["total"] or set(dimp) - {"persist", "tooling", "agent", "edge"}:
+        errs.append(f"README.md names the implementers persist, tooling, agent and edge; manifests/divergences.json has {dimp}")
     if sum(dst.values()) != dmeta["total"] or set(dst) - {"runnable", "stated", "wording-only"}:
         errs.append(f"README.md names the statuses runnable, stated and wording only; manifests/divergences.json has {dst}")
     def compare(f, text, pat, want):
