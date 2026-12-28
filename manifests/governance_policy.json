@@ -2,7 +2,7 @@
  "_meta": {
   "source": "constitution/governance_policy.tsv",
   "cc_section": "4.5.13",
-  "policy_sha256": "48f8195bfeef3f098cd1733d1165aef55ad36f9f329f6488bf983488539092d6",
+  "policy_sha256": "0c267f292ed8246cd5f482057c8b806371a7403695ce7f4fd5468cfa133280e2",
   "corridor": "formal/two_path/PolicyCorridor.lean",
   "machine": "formal/two_path/TwoPath.tla; one generated instance per two-path row in formal/two_path/generated/"
  },
@@ -634,16 +634,11 @@
    "kind": "two_path",
    "standing_set": "the family's members, each a person",
    "base": "standing",
-   "enact": {
-    "num": 1,
-    "den": 1
-   },
+   "enact": null,
    "cancel": "one_voter",
    "floor": "one_voter",
    "enact_rule": {
-    "kind": "fraction",
-    "num": 1,
-    "den": 1
+    "kind": "none"
    },
    "cancel_rule": {
     "kind": "one_of_n"
@@ -1997,7 +1992,8 @@
   ]
  },
  "decider": [
-  "enact_votes  = enact_num  * base // enact_den + 1              (strictly more than the fraction)",
+  "enact_votes  = base   where the fraction is the whole base      (every voice of it, never more than there are)",
+  "enact_votes  = enact_num  * base // enact_den + 1   otherwise   (strictly more than the fraction)",
   "cancel_votes = max(min_count, ceil(cancel_num * base / cancel_den))   (at least the fraction, never one voice)",
   "floor_votes  = max(min_count, ceil(floor_num  * base / floor_den))    (min_count = 2 for a community, 1 for a self)",
   "voices       = approvals + (1 if target_voice else 0)      (target_voice: the target's own yes is held, and the",

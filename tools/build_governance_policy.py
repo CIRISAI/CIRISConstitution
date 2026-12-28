@@ -16,7 +16,8 @@ irreversible) over a named standing set and base. This tool
 
 The one decision function, which every consumer implements and replays against the vectors:
 
-    enact_votes  = enact_num  * base // enact_den + 1              (strictly more than the fraction)
+    enact_votes  = base   where the fraction is the whole base      (every voice of it, never more than there are)
+    enact_votes  = enact_num  * base // enact_den + 1   otherwise   (strictly more than the fraction)
     cancel_votes = max(min_count, ceil(cancel_num * base / cancel_den))   (at least the fraction, never one voice)
     floor_votes  = max(min_count, ceil(floor_num  * base / floor_den))    (min_count = 2 for a community, 1 for a self)
     voices       = approvals + (1 if target_voice else 0)      (target_voice: the target's own yes is held, and the
