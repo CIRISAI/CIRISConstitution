@@ -121,5 +121,7 @@ run python3 tools/check_ui_primitives.py
 run python3 tools/check_csd_cards.py
 run python3 tools/check_csd_cards.py --self-test
 run python3 -I formal/screen/check_screen.py
+run python3 tools/check_gate_in_ci.py --self-test
+run python3 tools/check_gate_in_ci.py
 echo "fail=$fail"
 exit $fail

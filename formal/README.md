@@ -125,4 +125,4 @@ A model-checker run says the machine as written has no bad reachable corner with
 
 ## Running
 
-TLC: `java -cp tla2tools.jar tlc2.TLC -deadlock -config <cfg> <module>.tla` in the model's directory; Lean: `lake build` in the model's directory; the delegation model: `python3 authority_tree.py`. Every configuration runs in CI (`.github/workflows/formal.yml`), the closing ones to closure and each twin to its named failure. `tools/check_formal_tables.py` keeps the two tables honest against the sources, the toc and the register.
+TLC: `java -cp tla2tools.jar tlc2.TLC -deadlock -config <cfg> <module>.tla` in the model's directory; Lean: `lake build` in the model's directory; the delegation model: `python3 authority_tree.py`. CI runs the models (`.github/workflows/formal.yml`): each closing configuration the workflow names to closure, and each twin it names to its failure. A model's folder may hold more configurations than CI runs, such as witnesses, planted breaks and larger bounds that the model's own script runs, and the model's README says which. `tools/check_formal_tables.py` keeps the two tables honest against the sources, the toc and the register.

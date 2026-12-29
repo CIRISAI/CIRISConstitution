@@ -22,10 +22,16 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# The runners are shared with the other repositories. The twelve jobs that end within a few minutes run
+# first and the twelve long ones after them, so no more than twelve run at a time. A long job runs
+# whatever the quick ones concluded, and a cancelled run starts none.
+
 jobs:
   tlc:
     name: TLC — CC 3.2 T8 standing verdict
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
@@ -189,6 +195,8 @@ jobs:
   authority:
     name: Enumeration — licensure, grant, delegation to closure (formal/authority_tree)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -213,6 +221,8 @@ jobs:
   guarantees:
     name: TLC + Lean — every guarantee at once (formal/guarantees)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -273,6 +283,8 @@ jobs:
   self_roster:
     name: TLC — key states under one self (formal/self_roster)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -335,6 +347,8 @@ jobs:
   reciprocity:
     name: Lean — from reciprocal service to CIRIS (formal/reciprocity)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -411,6 +425,8 @@ jobs:
   suite_churn:
     name: TLC — rotating to another algorithm suite (formal/suite_churn)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
@@ -425,6 +441,8 @@ jobs:
   receipt_gate:
     name: TLC — no blob moves without a receipt, a small file in its row, the blind door (formal/receipt_gate)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -467,6 +485,8 @@ jobs:
   benefit_capacity:
     name: TLC — the people count of an agent's capacity score, evidence only (formal/benefit_capacity)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
@@ -481,6 +501,8 @@ jobs:
   consent:
     name: TLC — the consent plane (formal/consent)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
@@ -495,7 +517,7 @@ jobs:
   two_path:
     name: TLC + Lean — the two-path decision and its corridor (formal/two_path)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -504,7 +526,7 @@ jobs:
           java-version: '21'
       - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
       # TwoPath.tla is the count at one reader. The lone path as a window of rows at two nodes is TwoPathRows.tla,
-      # run by formal/two_path/run_rows.sh (not yet a step of this job).
+      # run by formal/two_path/run_rows.sh, the last TLC step of this job.
       - name: Seven instances close, and every row of the governance policy table as an instance
         working-directory: formal/two_path
         run: |
@@ -521,6 +543,9 @@ jobs:
           set +e
           out=$(java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/tp-twin" -deadlock -config TwoPath_6_no_floor_silence_admits.cfg TwoPath.tla 2>&1)
           echo "$out" | grep -q "Invariant Inv_NoLoneLanding is violated" || { echo "twin unexpectedly closed"; echo "$out" | tail -20; exit 1; }
+      - name: The rule read from rows at two nodes — eight scenarios close, each planted reading is caught, each witness is reached
+        working-directory: formal/two_path
+        run: TLA2TOOLS=../../tla2tools.jar ./run_rows.sh
       - name: Install Lean 4.14.0 (core only)
         run: |
           curl -sSfL https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
@@ -551,6 +576,8 @@ jobs:
   membership:
     name: TLC — the membership ceremony (formal/membership)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
@@ -605,6 +632,8 @@ jobs:
   mesh_life:
     name: TLC — the life of a mesh, one model that closes (formal/mesh_life)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
@@ -630,6 +659,8 @@ jobs:
   census_ballot:
     name: TLC + Lean — the census, the secret ballot and the base law (formal/census_ballot)
     runs-on: ubuntu-latest
+    needs: [withdraws, mls_commit, roster, two_path, cewp_node, cutover, lean-axioms, mesh, halt, retirement, root_placement, onion_layers]
+    if: ${{ !cancelled() }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4

@@ -232,8 +232,8 @@ for the text.
 and `past` closes too (its final count was not kept; the last progress line read 1,776,213 states), each with every invariant but the known answers. `held` with three nodes
 (16,777,216 states) was stopped unfinished after 29 minutes; nothing was reported up to there.
 
-**What gates these runs.** `run_rows.sh` runs every configuration, plant and witness. It is not yet
-a step of the `formal` workflow, so nothing in CI runs this module.
+**What gates these runs.** `run_rows.sh` runs every configuration, plant and witness, and it is a step
+of the `formal` workflow's two-path job.
 
 Run: `TLA2TOOLS=/path/to/tla2tools.jar ./run_rows.sh` (about four minutes at 1.5 GB of heap).
 

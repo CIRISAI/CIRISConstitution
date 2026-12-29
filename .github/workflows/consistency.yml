@@ -48,6 +48,10 @@ jobs:
         run: python3 tools/check_claims.py
       - name: Claims ledger (every formal claim has a row; PROVED rows cite theorems that print their axioms)
         run: python3 tools/claims_audit.py --self-test && python3 tools/claims_audit.py
+      - name: Every Lean theorem the register, the invariant table and the kernel note cite has the statement that was pinned
+        run: python3 tools/lean_statement_hash.py
+      - name: The extractor behind an evidence manifest's span digests reads the shapes it must
+        run: python3 tools/span_of.py --self-test
       - name: Relative links resolve (no dangling paths)
         run: python3 tools/check_links.py
       - name: Every vendored model is the bytes its manifest records (formal/vendor/VENDOR.tsv)
@@ -81,6 +85,16 @@ jobs:
           python3 tools/build_cc_signed_object.py
           python3 tools/build_cc_signed_object.py --self-test
           git diff --exit-code manifests/ constitution/part_2_the_grammar.md
+      # The grammar tool is installed further down, so this run regenerates and checks every sample and break
+      # against the stated rules; the tool's own pass over every vector is a step of tools/gates.sh.
+      - name: Family payload tables and their grammar (CC 2.6.1) are regenerated from their table, samples and breaks answer as stated (no drift)
+        run: |
+          python3 tools/build_cc_signed_object_v2.py
+          git diff --exit-code manifests/ constitution/part_2_the_grammar.md
+      - name: The family selector answers its vectors, and the vectors and the authorship table are current
+        run: |
+          python3 tools/cc_family_select.py --self-test
+          python3 tools/cc_family_select.py --check
       - name: Governance policy table (CC 4.5.13) is in the corridor, regenerated, and its vectors recompute (no drift)
         run: |
           python3 tools/build_governance_policy.py
@@ -105,6 +119,8 @@ jobs:
         run: python3 tools/check_formal_tables.py
       - name: A person's devices, read from the rows held (formal/persons_devices)
         run: python3 -I formal/persons_devices/persons_devices.py
+      - name: A device list, which changes land and what each reader keeps (formal/self_roster)
+        run: python3 -I formal/self_roster/heads.py --check
       - name: A Transparency Service hands its place on (formal/ts_handover)
         run: python3 -I formal/ts_handover/ts_handover.py
       - name: A Commit of a leaf that has ended waits, is settled or does not stand (formal/mls_commit)
@@ -169,6 +185,12 @@ jobs:
           python3 tools/check_formal_counts.py
       - name: Implementers' section maps are current
         run: python3 tools/recut_sections.py --evidence-rows --check
+      - name: Promise status markers are stamped from their table (no drift)
+        run: |
+          python3 tools/build_promise_status.py
+          git diff --exit-code constitution/digest/00_guarantees_plain.md constitution/EXECUTIVE_SUMMARY.md constitution/digest/00_operator_digest.md
+      - name: Every step of the local gate is run by a workflow
+        run: python3 tools/check_gate_in_ci.py --self-test && python3 tools/check_gate_in_ci.py
       - name: Volume map (toc.tsv volume column) is regenerated from constitution/volumes.tsv
         run: |
           python3 build_pdf.py --write-toc-volumes

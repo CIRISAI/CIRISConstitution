@@ -28,7 +28,7 @@
 
 **What it does not model.** The traits are assigned by hand, so the model proves what follows from them and not that they are right. It does not model routing: how a hop finds the way down a tree without retained path state, which CC 5.4.6's directed-announce paragraph bars for scoped destinations. `askBytes` is an assumption. A sealed ask's emptiness cannot be checked by a carrier; only its size can.
 
-**Run.** `lean -M 6000 -T 200000 Tiers.lean` (exit 0, no `sorry`). Not yet in CI.
+**Run.** `lean -M 6000 -T 200000 Tiers.lean` (exit 0, no `sorry`). It is a step of the `formal` workflow, beside the reciprocity proofs.
 
 ## The shaped frame: A against B (`frame_ab.py`)
 
