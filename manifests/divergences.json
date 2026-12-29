@@ -11,16 +11,16 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 115,
+  "total": 114,
   "by_status": {
    "runnable": 77,
-   "stated": 34,
+   "stated": 33,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 1,
    "client": 1,
-   "edge": 2,
+   "edge": 1,
    "persist": 107,
    "tooling": 3,
    "verify": 1
@@ -29,7 +29,7 @@
    "audience": 6,
    "cosign": 8,
    "count": 7,
-   "door": 29,
+   "door": 28,
    "fold": 17,
    "freshness": 2,
    "lifecycle": 10,
@@ -7061,37 +7061,11 @@
     "quote": "For an accountable stream the head counts only once it is published"
    },
    "shipped": {
-    "value": "a binding with no profile member at the shipped release",
-    "source": "CC 8.10 card guard (text_conflicts C433); the implementer's answer for the edition",
+    "value": "a binding that states `profile` and is only ever signed best-effort; no rule reads the member",
+    "source": "CC 8.10 card guard (text_conflicts C433); CIRISEdge src/call/auth.rs StreamKeyBinding::profile at v47.10.1, and the implementer's answer for the edition",
     "census_cell": null
    },
-   "reason": "the guard reads the binding's signed `profile` (CC 5.3.3.5); the binding the edge ships carries no such member, so no shipped rule reads one",
-   "gap": "wire"
-  },
-  {
-   "id": "edge/(link handshake)/transit handshake",
-   "implementer": "edge",
-   "family": "(link handshake)",
-   "where": "transit handshake",
-   "kind": "door",
-   "status": "stated",
-   "sources": [
-    "CLM-transit-kem-handshake-planned"
-   ],
-   "claims": [
-    "CLM-transit-kem-handshake-planned"
-   ],
-   "text": {
-    "value": null,
-    "cc_ref": "CC 5.3.3.10",
-    "quote": "both statics are used and both ends are authenticated by the handshake itself"
-   },
-   "shipped": {
-    "value": "one X25519 + ML-KEM-768 exchange per link that authenticates only the responder; the initiator's identity is a claim held to the link's signed identification, as in the verification library's transit_kex",
-    "source": "CC 5.3.3.10 E1 rules 3, 4 and 12 describe the shipped exchange; the edge and the verification library ship it",
-    "census_cell": null
-   },
-   "reason": "the text's handshake and the shipped exchange differ in bytes and in who is authenticated; the kernel's rows carry no link and no handshake",
+   "reason": "the guard reads the binding's signed `profile` (CC 5.3.3.5); the binding the edge ships states the member since its release 47.0.0, the edge signs best-effort bindings only, and no shipped rule reads the member to decide whether a head counts",
    "gap": "wire"
   },
   {

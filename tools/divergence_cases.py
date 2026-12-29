@@ -466,18 +466,17 @@ def cases():
         "applies no W. A window timed from a signed instant and judged at receipt is neither of the kernel's two notions of time "
         "(a row's own end, a window with a landing); KERNEL.md 5 leaves such clocks without a meaning",
         census=("licensure:{authority_id}", "8_freshness")))
-    for impl, sw, why in [
-        ("persist", "no reader of the binding's signed profile", "the guard reads the binding's signed `profile` (CC 5.3.3.5); the shipped store reads no such member, and the kernel's rows carry no binding"),
-        ("edge", "a binding with no profile member at the shipped release", "the guard reads the binding's signed `profile` (CC 5.3.3.5); the binding the edge ships carries no such member, so no shipped rule reads one"),
+    for impl, sw, why, src in [
+        ("persist", "no reader of the binding's signed profile", "the guard reads the binding's signed `profile` (CC 5.3.3.5); the shipped store reads no such member, and the kernel's rows carry no binding",
+         "CC 8.10 card guard (text_conflicts C433); the implementer's answer for the edition"),
+        ("edge", "a binding that states `profile` and is only ever signed best-effort; no rule reads the member",
+         "the guard reads the binding's signed `profile` (CC 5.3.3.5); the binding the edge ships states the member since its release 47.0.0, "
+         "the edge signs best-effort bindings only, and no shipped rule reads the member to decide whether a head counts",
+         "CC 8.10 card guard (text_conflicts C433); CIRISEdge src/call/auth.rs StreamKeyBinding::profile at v47.10.1, and the implementer's answer for the edition"),
     ]:
         E.append(stated(impl, "delivery_ack:{stream_id}", "guard[accountable stream]", "door", ["C433"], "CC 5.3.3.11",
             "For an accountable stream the head counts only once it is published", sw, "wire", why,
-            shipped_source="CC 8.10 card guard (text_conflicts C433); the implementer's answer for the edition"))
-    E.append(stated("edge", "(link handshake)", "transit handshake", "door", ["CLM-transit-kem-handshake-planned"], "CC 5.3.3.10",
-        "both statics are used and both ends are authenticated by the handshake itself",
-        "one X25519 + ML-KEM-768 exchange per link that authenticates only the responder; the initiator's identity is a claim held to the link's signed identification, as in the verification library's transit_kex",
-        "wire", "the text's handshake and the shipped exchange differ in bytes and in who is authenticated; the kernel's rows carry no link and no handshake",
-        shipped_source="CC 5.3.3.10 E1 rules 3, 4 and 12 describe the shipped exchange; the edge and the verification library ship it"))
+            shipped_source=src))
     E.append(stated("persist", "(occurrence revocation, cosign:signature)", "attestation_id form", "door", ["C443"], "CC 8.11.17",
         "sha256(domain ‖ JCS(object))", "attestation_id typed uuid in manifests/signed_object.cddl", "wire",
         "how a 32-byte digest id folds to the uuid form is a byte form, not a row", shipped_source="manifests/signed_object.cddl uuid"))

@@ -43,7 +43,7 @@ import build_divergences as B     # noqa: E402
 from build_family_model import section_span  # noqa: E402
 sys.dont_write_bytecode = _dwb
 
-MAX_STATED = 34     # shrink-only: an entry leaves `stated` when the kernel model can run it. Raised to 19 for C580 to C585,
+MAX_STATED = 33     # shrink-only: an entry leaves `stated` when the kernel model can run it. Raised to 19 for C580 to C585,
                     # which read a key end, a node's clock, an address, an undecided owner or a receipt of bytes: the row form carries none.
                     # 15 after five closed and C586 was listed; 18 for C587 to C589, which read an age row placed at self, a node's clock and a node's own serve path;
                     # 23 for C590 to C594, which read a node's serve path, a door's payload rule, the verifier's step 8, a row's placement
@@ -59,6 +59,7 @@ MAX_STATED = 34     # shrink-only: an entry leaves `stated` when the kernel mode
                     # 32 for C605 and C606 on a person's device list, less C594, which the store's release closed;
                     # 33 for C607, a holder's ballot that resolves a moderation window;
                     # 34 for C608, a last holder's leaving with no word of the lock in the reference client
+                    # 33 after the transport's link handshake left the list: its release 47.0.0 runs the text's handshake (CC 5.3.3.10)
 
 
 # token -> (entry, row, change): the change makes the shipped reading agree with the text's, so the verdicts must be equal

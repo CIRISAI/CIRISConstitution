@@ -19,16 +19,9 @@
   {
    "id": "edge/delivery_ack:{stream_id}/guard[accountable stream]",
    "status": "stated",
-   "reason": "the guard reads the binding's signed `profile` (CC 5.3.3.5); the binding the edge ships carries no such member, so no shipped rule reads one",
+   "reason": "the guard reads the binding's signed `profile` (CC 5.3.3.5); the binding the edge ships states the member since its release 47.0.0, the edge signs best-effort bindings only, and no shipped rule reads the member to decide whether a head counts",
    "cc_ref": "CC 5.3.3.11",
    "quote": "For an accountable stream the head counts only once it is published"
-  },
-  {
-   "id": "edge/(link handshake)/transit handshake",
-   "status": "stated",
-   "reason": "the text's handshake and the shipped exchange differ in bytes and in who is authenticated; the kernel's rows carry no link and no handshake",
-   "cc_ref": "CC 5.3.3.10",
-   "quote": "both statics are used and both ends are authenticated by the handshake itself"
   }
  ]
 }
