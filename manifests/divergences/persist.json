@@ -5400,6 +5400,104 @@
    "quote": "While a withhold stands, a node that holds it serves no peer a row signed as the marker's subject in the group the marker is placed in, nor a blob that only such rows name."
   },
   {
+   "id": "persist/consent:replication:{version}/allow list not read",
+   "status": "stated",
+   "reason": "what replicates to a node is a node's own serve decision, and the oracle has no serve path per node",
+   "cc_ref": "CC 6.1.5.3",
+   "quote": "With the member present, `self` flows only where it is listed."
+  },
+  {
+   "id": "persist/identity:occurrence/class required at every placement",
+   "status": "stated",
+   "reason": "a payload's shape is the door's, and the oracle reads rows a door has passed",
+   "cc_ref": "CC 3.3.7",
+   "quote": "Only the owner's own nodes read it, so a row placed wider than `self` need not state a class, and no reader takes a node's class from one."
+  },
+  {
+   "id": "persist/identity:occurrence/route read across placements",
+   "status": "stated",
+   "reason": "the oracle's rows carry no placement, and its route reading is the one the shipped store hands on",
+   "cc_ref": "CC 3.3.6.2",
+   "quote": "A node's own occurrence rows are read placement by placement."
+  },
+  {
+   "id": "persist/identity:occurrence/an ended key is counted in the base",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model has no count over a device list",
+   "cc_ref": "CC 3.3.6.4",
+   "quote": "Both thresholds are counted over it, less each key whose own revocation is in the past of the change."
+  },
+  {
+   "id": "persist/identity:occurrence/an open proposal puts older heads behind it",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model reads no reader's line",
+   "cc_ref": "CC 3.3.6.4",
+   "quote": "A kept proposal that is open, refused or withdrawn makes no sibling, whoever acknowledged it."
+  },
+  {
+   "id": "persist/mls:commit/a Commit of a leaf that has ended stands",
+   "status": "stated",
+   "reason": "the oracle reads a Commit at the roster head it names, as the shipped kernel does, and is handed no end that a reader holds",
+   "cc_ref": "CC 5.1",
+   "quote": "A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands."
+  },
+  {
+   "id": "persist/accord:invoke:constitutional:{halt_id}/a halt is cleared or dropped as a replay",
+   "status": "stated",
+   "reason": "the latch is state over the instants a node received its rows, and the oracle is handed rows and no receipt order",
+   "cc_ref": "CC 4.2.1.1",
+   "quote": "A shared id or nonce never ranks, joins or clears a halt."
+  },
+  {
+   "id": "persist/mls:commit/a key's end outside a Commit's past empties the group",
+   "status": "stated",
+   "reason": "the oracle reads a vouch's link from the rows held, as the shipped kernel does, and not from a Commit's own past",
+   "cc_ref": "CC 5.1",
+   "quote": "The removal or revocation of a device's key ends its vouch for a Commit only where that end is in the Commit's causal past."
+  },
+  {
+   "id": "persist/(genesis bundle)/a recovered holder at tips of two regimes",
+   "status": "stated",
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "cc_ref": "CC 3.2",
+   "quote": "A holder that one tip recovered is common too, and its voice is the recovered key, since a recovery retires the key it replaces."
+  },
+  {
+   "id": "persist/(genesis bundle)/a statement under a key revoked with no bound gives no say",
+   "status": "stated",
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "cc_ref": "CC 3.2",
+   "quote": "So where a holder's own statement counts in another successor that keeps that key, its recovery beside it does not count, and the other successor is counted on the statements that remain."
+  },
+  {
+   "id": "persist/(genesis bundle)/a routine rotation is presented as a removal",
+   "status": "stated",
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "cc_ref": "CC 2.6.1.11",
+   "quote": "A holder so rotated is kept by the bundle, and is no holder removed and another added"
+  },
+  {
+   "id": "persist/accord:lifecycle:{kind}/holders read through the verifier's fold",
+   "status": "stated",
+   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+   "cc_ref": "CC 4.2.1.3",
+   "quote": "A lifecycle row is counted over the bundle it names, which is the bundle in force at the reader when the row is admitted."
+  },
+  {
+   "id": "persist/takedown_notice:{basis}/a notice is carried out by digest alone",
+   "status": "stated",
+   "reason": "which bytes a node destroys is the node's own custody, and the oracle is handed rows and holds no bytes",
+   "cc_ref": "CC 4.5.3",
+   "quote": "A duty holder's notice counts for every row of the room it is placed in that commits to the bytes it names, and for no row of another room"
+  },
+  {
+   "id": "persist/ballot:moderation_action/a holder's ballot resolves the window",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model has no window table for a moderation action",
+   "cc_ref": "CC 4.5.13",
+   "quote": "A ballot that names no head is a member's vote, a moderator's too, and a head on an `against` is not read."
+  },
+  {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
    "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

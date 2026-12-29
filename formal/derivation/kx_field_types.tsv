@@ -5,6 +5,7 @@
 # is_signer: yes for a member that holds the row's own signer; self for a member every row grouped by which is one self's
 # (its occurrences). An ordering within one value of such a member ranks one voice's own rows.
 member	type	note	is_signer
+amendment_digest	digest	the digest of an applied identity amendment; read by equality only
 cut	digest	the digest of a cut statement; read by equality only
 C	value
 I_inc	value

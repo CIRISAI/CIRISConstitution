@@ -59,10 +59,14 @@ Worked examples by `decide`: a three-way tie for weakest that the declared count
 | E8 | an acceptance whose set leaves out a row of the election in its past seats nobody | such an acceptance counted |
 | E9 | a ballot naming another election is not counted | any id counted |
 | E10 | candidates whom no counting ballot places first are eliminated together before the weakest is sought, so five persons of whom nobody ranks two still elect | a tie among the unranked stopping the count |
+| E11 | the set an acceptance binds is exactly the rows it names under `ack`: a row of the election in its past left out, or a row under `ack` that is no row of the election, and it concludes nothing; a withdrawal of a decline, and of such a withdrawal, are rows of the election | a set that may omit a row; a set that may hold any row |
+| E12 | an acceptance rests on a landing only where it names that landing itself | a landing anywhere in its past counted |
+| E13 | an acceptance concludes only where the room is locked in its past: the end of the last duty seat is there, named beside the set and never counted into it; a room never seated needs none | the lock not read |
+| E14 | an id is read in the past of the row that states it, and a conferral is a seating row there only with its acceptance | a conferral alone read as a seating row |
 
 A person with no key that stands, by rows the acceptance names, is read as a person whose resignation is in the set: out of the electorate and no candidate. The count reads no age row: a member barred at their own node signs no acceptance and is passed over by their decline or their grace, as any candidate is. The early close, the landing an acceptance names and the reading of a later row in its own causal past are decided in the kernel's model of the election, not here.
 
-980,937 rooms; every expected answer holds; 12 of 12 planted errors caught.
+980,937 rooms; every expected answer holds; 17 of 17 planted errors caught. E11 to E14 are read over a few hand-written pasts and not over the rooms: they say what an acceptance names, and the count above is unchanged by them.
 
 **What it does not model.** Two acceptances over different sets (the larger stands, `ElectionSeat.tla` and the register's row), the clocks, and a room of more than three. The causal past is modelled by three places of a decline and by one left-out row, not as a graph.
 

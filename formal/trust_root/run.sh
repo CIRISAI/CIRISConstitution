@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Run every configuration of formal/trust_root and check each verdict against its expectation:
 # the closing configurations close, each planted fault is caught by the invariant named beside it,
-# the rejected reading fails in both its corners, and every reachability witness in
-# TrustRootWitness.tla is reached under the configuration named beside it.
+# and every reachability witness in TrustRootWitness.tla is reached under the configuration named
+# beside it.
 # Usage: TLA2TOOLS=/path/to/tla2tools.jar ./run.sh   (exit 1 on any mismatch)
 # Options: ONLY="name name" runs those configurations only; NOWIT=1 skips the witnesses and
 # NOCFG=1 the configurations;
@@ -15,7 +15,7 @@ TLC=(java -Xmx"${TLC_XMX:-3g}" -XX:+UseParallelGC -cp "$J" tlc2.TLC -workers "${
 fail=0
 # config : expectation ("ok" = closes; otherwise the invariant or property TLC must report)
 expect=(
-  "named:ok" "revoked:ok" "anchored:ok" "deep:ok"
+  "named:ok" "revoked:ok" "anchored:ok" "deep:ok" "lined:ok"
   "plant_seat_counts:Inv_i"
   "plant_aging_detaches:Prop_T4"
   "plant_revocation_reaches_behind:Inv_iii"
@@ -24,28 +24,36 @@ expect=(
   "plant_halt_folds:Inv_v"
   "plant_end_by_instant:Inv_EndNoInstant"
   "plant_first_seen_wins:Inv_vii"
+  "plant_equivocation_freezes:Inv_vii"
   "plant_unmade_head_stays:Inv_viii"
   "plant_bound_unmakes_first:Inv_FirstBundleStands"
   "plant_founder_margin:Inv_T7"
   "plant_own_charter:Prop_PredecessorSet"
-  "plant_fork_freezes:Inv_ForkNeverFreezes"
-  "plant_freeze_blocks_ends:Inv_FreezeAdoptionOnly"
+  "plant_later_needs_receipt:Inv_InForceByCount"
+  "plant_receipt_picks_tip:Inv_ReceiptsMoveNoHead"
+  "plant_behind_line_moves:Inv_AckClosesBehind"
+  "plant_self_fork_stands:Inv_SelfForkVoid"
+  "plant_tie_voids:Inv_InForceByCount"
+  "plant_double_signer_counts:Inv_OneSay"
   "plant_unnamed_receipts_count:Inv_NoServicesNoReceipt"
   "plant_revoked_in_base:Inv_R1_LiveBase"
   "plant_foreign_shrinks_base:Inv_R2_OwnRow"
   "plant_one_voice_concludes:Inv_WornDown"
-  "reading_vii_freeze:Inv_vii_Unconditional"
-  "reading_vii_uncount:Inv_vii_Unconditional"
 )
 # witness : the closing configuration it is reached under
 witness=(
   "Wit_Rooted:named" "Wit_Stalled:named" "Wit_RecoveredRooted:named" "Wit_Adopted:named"
-  "Wit_FellBack:named" "Wit_SignerRevoked:named"
-  "Wit_FrozenAttached:named" "Wit_ForkAttempt:named" "Wit_StaleStillRooted:named"
-  "Wit_StalledAtEdge:named" "Wit_UnreceiptedStillRooted:revoked" "Wit_Rooted:revoked"
-  "Wit_Rooted:anchored" "Wit_Stalled:anchored" "Wit_TipsWait:anchored"
+  "Wit_AdoptedUnreceipted:named" "Wit_FellBack:named" "Wit_SignerRevoked:named"
+  "Wit_EquivocationFolded:named" "Wit_ForkAttemptFolded:named" "Wit_TipsRecovered:named"
+  "Wit_StaleStillRooted:named" "Wit_StalledAtEdge:named"
+  "Wit_UnreceiptedStillRooted:revoked" "Wit_Rooted:revoked"
+  "Wit_Rooted:anchored" "Wit_Stalled:anchored" "Wit_TipsFold:anchored"
   "Wit_ReceiptsHeldUnnamed:anchored" "Wit_ThirdVersion:anchored"
   "Wit_ThirdVersion:deep" "Wit_RecoveredRooted:deep"
+  "Wit_BehindVoid:lined" "Wit_SiblingBesideLater:lined" "Wit_BehindThenTip:lined"
+  "Wit_LineSparesRecovery:lined"
+  "Wit_SelfForkVoid:anchored" "Wit_SelfForkTie:anchored"
+  "Wit_RecoveryNoSay:named" "Wit_NoSayBothOut:named" "Wit_BoundFreesRecovery:named"
   "Wit_WornDownHeld:named" "Wit_ForeignVoiceCounts:named" "Wit_RecoveredFromUnbounded:named"
 )
 cfg_of() { [ "$1" = named ] && echo TrustRootVerdict.cfg || echo "TrustRootVerdict_$1.cfg"; }

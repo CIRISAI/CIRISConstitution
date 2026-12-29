@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_screen.py: the nine properties of formal/screen/screen.py over six sets of worlds, each with its breaks.
+"""check_screen.py: the twelve properties of formal/screen/screen.py over nine sets of worlds, each with its breaks.
 
   story   the 98 (view, standing) pairs of manifests/mesh_story_trace.json: the items drawn are the queue the story
           served, and properties 1 to 3 hold at every step.
@@ -23,7 +23,14 @@
           circle, off every row or on a row of each scope that draws its scope or does not; a picker that chose each
           scope, or none; the row placed where the picker chose, else at each scope: property 9. Two of the five
           writes are read by where they are entered. The other three are controls: one is always confirmed and two
-          are always one step.
+          are always one step. A second, smaller set has the scopes the first leaves out: the three scopes of the
+          Commons and a row addressed to one recipient, on a card opened in the person's own space, in the federation
+          circle, on a surface of one recipient alone or in no one circle.
+  pills   a row placed at each of the seven scopes, with a group or none: property 10.
+  reads   every sequence of up to six events on one read (ask, ask again, an answer of one of two kinds, no answer, a
+          changed input, a let-go): property 11.
+  refusals a write that lists no reason id, one or two, refused with each listed id, with an id it does not list and
+          with no id: property 12.
 
 The properties:
   1 nothing drawn that the door refuses       every item drawn is a transition the viewer's standing admits
@@ -55,8 +62,21 @@ The properties:
                                               card it was chosen on), whatever was picked or opened afterwards; any
                                               other write is entered at the surface of its card, which is `self` for
                                               a surface opened in no one circle; a pick never decides where a write
-                                              is entered; two scopes are the same only when circle and group are
-                                              (CC 4.5.13, L6)
+                                              is entered; two scopes are the same only when their name and group
+                                              are, so the three scopes of the Commons are three; a row addressed to
+                                              one recipient is placed at that recipient, and widens unless it is
+                                              entered on a surface of that recipient alone (CC 4.5.13, CC 2.1, L6)
+ 10 a pill names the row's scope              a ScopePill draws the scope the row is placed at by its own name, one
+                                              of the seven of CC 2.1, and its group, never a grouping (L6)
+ 11 a read asked again                        an ask drops what the read holds and an ask again keeps it; a held
+                                              answer is drawn in its own state while a re-read is pending, and a
+                                              failure as `error`; `loading` and `error` are drawn only with no
+                                              answer held, and `loading` only for an ask that holds nothing;
+                                              `freshness` is drawn exactly from a failed re-read until a re-read is
+                                              answered or the answer is let go, and says when the answer was read;
+                                              a changed input leaves nothing drawn (L3, L11)
+ 12 a refusal takes its own entry             a refusal that carries a reason id the write lists takes that id's
+                                              entry of `on_refused`, and every other refusal takes `other` (L3)
 
 Every break of screen.MUT is run against the set its property reads and must be caught. A break of property 9 is
 caught only by a write drawn wrong, a ConfirmSheet for one step or one step for a ConfirmSheet; a scope read wrong
@@ -99,8 +119,12 @@ BREAKS = {  # break -> the property that must catch it
     "rowless_irreversible_unconfirmed": 8, "rowless_undoable_confirmed": 8, "landing_stop_unconfirmed": 8,
     "navigated_stop_confirmed": 8, "harmful_delay_stop_confirmed": 8, "stop_confirm_asks_more": 8,
     "row_entry_undrawn": 9, "carried_as_row_entry": 9, "pick_as_entry": 9, "opened_as_entry": 9, "list_as_undeclared": 9,
-    "group_ignored": 9,
+    "group_ignored": 9, "commons_one_scope": 9, "addressed_as_self": 9,
+    "pill_folds_commons": 10,
+    "reread_as_loading": 11, "stale_unmarked": 11, "freshness_kept": 11,
+    "refusal_remedy_crossed": 12,
 }
+PROPERTIES = range(1, 13)
 
 
 # ---- the truth each property is held to -----------------------------------------------------------------
@@ -412,11 +436,30 @@ def entries():
                             yield opened_in, on_row, carried, picked, thing, placed
 
 
+TO_X, TO_Y = ("addressed", "x"), ("addressed", "y")
+COMMONS_SCOPES = ("self", "federation", "species", "biosphere")
+PLACED_SCOPES = COMMONS_SCOPES + (TO_X, TO_Y)
+
+
+def entries_wide():
+    """The scopes the first set leaves out, at a small bound: the three scopes of the Commons, and a row addressed to
+    one recipient. A card is opened in the person's own space, in the federation circle, on a surface of one recipient
+    alone, or in no one circle. The act is off every row, or on a row of each scope a pill can draw whose pill draws it
+    or does not. A picker chose each scope, or none. No write here is a share or a forward."""
+    rows = (None,) + tuple((s, drawn) for s in COMMONS_SCOPES for drawn in (True, False))
+    for opened_in in (None, "self", "federation", TO_X):
+        for on_row in rows:
+            for carried in ((False, True) if on_row else (False,)):
+                for picked in (None,) + PLACED_SCOPES:
+                    for placed in ((picked,) if picked else PLACED_SCOPES):
+                        yield opened_in, on_row, carried, picked, None, placed
+
+
 def run_entries(errs):
     """Returns (the writes visited, those of them read by where they are entered). A write drawn wrong goes to
     property 9. A scope read wrong goes to `entered`, apart, so that a break counts as caught only at the draw."""
     n = by_entry = 0
-    for opened_in, on_row, carried, picked, thing, placed in entries():
+    for opened_in, on_row, carried, picked, thing, placed in itertools.chain(entries(), entries_wide()):
         surface = "self" if opened_in is None else opened_in
         at = entered_truth(surface, on_row, carried, thing, picked)
         where = (f"a write on {'a surface opened in no one circle' if opened_in is None else opened_in}, row {on_row}, "
@@ -437,12 +480,91 @@ def run_entries(errs):
     return n, by_entry
 
 
+# ---- what a ScopePill draws -----------------------------------------------------------------------------
+def run_pills(errs):
+    """A pill draws the scope its row is placed at by its own name, and its group. The reading is the row's own
+    member: `cohort_scope` is one of seven (CC 2.1), and nothing gives a screen leave to draw one as another."""
+    n = 0
+    for name in SC.SCOPES:
+        for group in (None, "a"):
+            n += 1
+            got = SC.pill((name, group) if group else name)
+            if got != (name, group): errs[10].append(f"a row placed at {name}, group {group}: the pill draws {got}")
+    return n
+
+
+# ---- a read the screen asks again -----------------------------------------------------------------------
+READ_ALPHABET = (("ask", None), ("reask", None), ("answer", "populated"), ("answer", "empty"), ("fail", None), ("change", None), ("drop", None))
+READ_DEPTH = 6
+
+
+def read_truth(events):
+    """The reading, written apart from the model: what a StateBlock draws after these events, as (the state, the
+    instant the answer drawn was read, `freshness`). An ask drops what the read holds, and an ask again keeps it: an
+    answer, or a failure, which stays drawn as `error`. With neither held an ask again is an ask. An answer or no
+    answer ends a pending ask and is nothing otherwise. A re-read with no answer leaves the held answer stale until a
+    re-read is answered. A changed input and a let-go leave nothing held and nothing pending."""
+    kind = at = None
+    pending = failed = stale = False
+    for i, (e, k) in enumerate(events):
+        if e == "ask" or (e == "reask" and kind is None and not failed): kind, at, pending, failed, stale = None, None, True, False, False
+        elif e == "reask": pending = True
+        elif e == "answer" and pending: kind, at, pending, failed, stale = k, i, False, False, False
+        elif e == "fail" and pending:
+            pending = False
+            if kind is None: failed = True
+            else: stale = True
+        elif e in ("change", "drop"): kind, at, pending, failed, stale = None, None, False, False, False
+    if kind is not None: return (kind, at, (at, "the last read failed") if stale else None)
+    return ("error" if failed else "loading" if pending else "idle", None, None)
+
+
+def run_reads(errs):
+    """Every sequence of up to READ_DEPTH events on one read, walked depth first so that each prefix is drawn once."""
+    n = 0
+    stack = [((), SC.read())]
+    while stack:
+        events, r = stack.pop()
+        if events:
+            n += 1
+            got, want = SC.draw_read(r), read_truth(events)
+            if got != want:
+                errs[11].append(f"after {' '.join(e if k is None else e + ':' + k for e, k in events)}: drawn {got}, the reading gives {want}")
+        if len(events) < READ_DEPTH:
+            for e, k in READ_ALPHABET:
+                stack.append((events + ((e, k),), SC.read_step(r, e, k, now=len(events))))
+    return n
+
+
+# ---- a write whose refusals a card draws apart -------------------------------------------------------------
+REASONS = ("auth.no_local_identity", "auth.token_invalid", "auth.malformed_body")
+
+
+def run_refusals(errs):
+    """A refusal takes the entry of its own reason id where the write lists it, and `other` otherwise. A write that
+    lists none has one entry for every refusal."""
+    n = 0
+    for listed in ((), REASONS[:1], REASONS[:2], (REASONS[1], REASONS[0])):
+        for reason in REASONS + (None,):
+            n += 1
+            want = "refused" if not listed else (reason if reason in listed else "other")
+            got = SC.refusal_branch(listed, reason)
+            if got != want: errs[12].append(f"a write that lists {listed}, refused with {reason}: takes {got}, the reading gives {want}")
+    return n
+
+
+READ_BREAKS = {b for b, p in BREAKS.items() if p == 11}
+
+
 def run(breaks=None, limit=None):
-    """The property suites with the breaks in `breaks` switched on; returns (counts, errs)."""
+    """The property suites with the breaks in `breaks` switched on; returns (counts, errs). The reads are walked with
+    no break and with a break of their own property: no other break is read by them."""
     SC.MUT.clear(); SC.MUT.update(breaks or ())
-    errs = {**{p: [] for p in range(1, 10)}, "entered": []}
+    errs = {**{p: [] for p in PROPERTIES}, "entered": []}
     entries_n, by_entry = run_entries(errs)
     counts = {"rowless": run_rowless(errs), "flights": run_flights(errs), "entries": entries_n, "by_entry": by_entry, "story": run_story(errs),
+              "pills": run_pills(errs), "refusals": run_refusals(errs),
+              "reads": run_reads(errs) if not breaks or set(breaks) & READ_BREAKS else 0,
               "grid": run_grid(errs, families=list(SC.FAMILIES_FOR_BREAKS) if breaks else None),
               "worlds": run_worlds(errs, limit=limit)}
     SC.MUT.clear()
@@ -455,7 +577,7 @@ def main():
     counts, errs = run()
     rows = []
     breach = sum(len(v) for v in errs.values())
-    for p in range(1, 10):
+    for p in PROPERTIES:
         for e in errs[p][:5]: print(f"  property {p} breached: {e}")
     for e in errs["entered"][:5]: print(f"  property 9 breached, a scope read wrong: {e}")
     for b, p in sorted(BREAKS.items()):
@@ -468,11 +590,13 @@ def main():
     out += [f"#\tstory steps\t{counts['story']}", f"#\tgrid views\t{counts['grid']}", f"#\tgenerated worlds\t{counts['worlds']}", f"#\twrites in flight\t{counts['flights']}", f"#\twrites that sign no row\t{counts['rowless']}",
             f"#\twrites by where they are entered\t{counts['entries']}",
             f"#\tof them, writes read by where they are entered (the others are controls)\t{counts['by_entry']}",
+            f"#\tpills\t{counts['pills']}", f"#\tsequences of events on a read\t{counts['reads']}", f"#\trefusals\t{counts['refusals']}",
             f"#\tbreaches\t{breach}",
             f"#\tways back the text states that no transition of the table offers (not drawable)\t{len(stated)}"]
     text = "\n".join(out) + "\n"
     print(f"screen: {counts['story']} story steps, {counts['grid']} grid views, {counts['worlds']} generated worlds x "
-          f"{len(VIEWERS)} viewers, {counts['flights']} writes in flight, {counts['entries']} writes by where they are entered; breaches {breach}")
+          f"{len(VIEWERS)} viewers, {counts['flights']} writes in flight, {counts['entries']} writes by where they are entered, "
+          f"{counts['pills']} pills, {counts['reads']} sequences of events on a read, {counts['refusals']} refusals; breaches {breach}")
     for p, b, v, n in sorted(rows):
         print(f"  property {p}: break {b:22s} {v} ({n} views)")
     print(f"  measured: {len(stated)} transitions have a way back the text states (CC 2.4.1.1) and no transition of the "

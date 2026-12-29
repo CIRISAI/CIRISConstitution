@@ -4,8 +4,9 @@
 The screen standard names a context, verbs, read outcomes, states, laws and primitives. Each
 of those is either closed inside the file or is another manifest's vocabulary. This check fails when
 
-  1. the circles of `context` are not the scopes of manifests/view.cddl and the circles of
-     manifests/choice_item.cddl;
+  1. the circles of `context` are not the circles of manifests/choice_item.cddl, or are not each a scope; a row's
+     scope in manifests/view.cddl or manifests/choice_item.cddl is not typed `cohort-scope`, or `cohort-scope` there
+     is not the seven values of `cohort_scope` that the signed object's envelope carries (CC 2.1);
   2. `write_verbs` is not the set of verbs manifests/transitions.json carries;
   3. the `confirm` cell of manifests/transitions.json is not one value for each family, verb and
      stage, or its `when` is not one L6 reads, so that a card's copy could not be checked by lookup (L6);
@@ -17,8 +18,8 @@ of those is either closed inside the file or is another manifest's vocabulary. T
   8. `write_outcomes` is not `pending`, `failed` and `done`, its `pending` and `failed` are not
      outcomes a read has too, or no primitive carries the law of a write in flight's Stop;
   9. `model.breaks` names a break formal/screen does not plant and catch (formal/screen/screen_expected.tsv),
-     or leaves out a break of a write in flight, of a write that signs no row or of where a write is entered
-     (properties 7, 8 and 9 there);
+     or leaves out a break of a write in flight, of a write that signs no row, of where a write is entered, of what
+     a pill draws, of a read asked again or of a refusal's entry (properties 7 to 12 there);
  10. `model.breaks` leaves out a break of a write that signs no row or of a stop (`rowless_irreversible_unconfirmed`,
      `rowless_undoable_confirmed`, `landing_stop_unconfirmed`, `navigated_stop_confirmed`,
      `harmful_delay_stop_confirmed`, `stop_confirm_asks_more`), or the registry still names a ruled write.
@@ -44,9 +45,23 @@ def main():
 
     view, item = (M / "view.cddl").read_text(), (M / "choice_item.cddl").read_text()
     circles = ui["context"]["circle"]
-    for name, got in (("view.cddl scope", enum_after(view, "scope")), ("choice_item.cddl circle", enum_after(item, "circle"))):
-        if got != circles:
-            errs.append(f"context.circle {circles} is not {name} {got}")
+    if enum_after(item, "circle") != circles:
+        errs.append(f"context.circle {circles} is not choice_item.cddl circle {enum_after(item, 'circle')}")
+    envelope = re.search(r'"cohort_scope":\s*((?:"[a-z_]+"\s*/\s*)*"[a-z_]+")', (M / "signed_object_v2.cddl").read_text())
+    seven = re.findall(r'"([a-z_]+)"', envelope.group(1)) if envelope else []
+    if len(seven) != 7:
+        errs.append(f"the envelope of signed_object_v2.cddl does not type cohort_scope with seven values: {seven}")
+    for c in circles:
+        if c not in seven:
+            errs.append(f"the circle {c} is no value of cohort_scope")
+    for name, text, members in (("view.cddl", view, 2), ("choice_item.cddl", item, 1)):
+        typed = re.findall(r"\bscope:\s*([^,}\n]+)", text)
+        if len(typed) != members or any(t.strip() != "cohort-scope" for t in typed):
+            errs.append(f"{name}: a row's scope is not typed cohort-scope in each of its {members} places: {typed}")
+        rule = re.search(r'^cohort-scope\s*=\s*(.+)$', text, re.M)
+        got = re.findall(r'"([a-z_]+)"', rule.group(1)) if rule else []
+        if got != seven:
+            errs.append(f"{name}: cohort-scope {got} is not the seven values of cohort_scope {seven}")
 
     rows = json.loads((M / "transitions.json").read_text())["rows"]
     verbs, cell = set(), {}
@@ -103,8 +118,8 @@ def main():
     listed = set(ui["model"].get("breaks", {}))
     for b in sorted(listed - {b for _, b, v in planted if v == "caught"}):
         errs.append(f"model.breaks: {b} is not a break formal/screen plants and catches")
-    for b in sorted({b for p, b, _ in planted if p in ("7", "8", "9")} - listed):
-        errs.append(f"model.breaks: the break {b} of formal/screen (a write in flight, a write that signs no row, or where a write is entered) is not listed")
+    for b in sorted({b for p, b, _ in planted if p in ("7", "8", "9", "10", "11", "12")} - listed):
+        errs.append(f"model.breaks: the break {b} of formal/screen (properties 7 to 12: a write in flight, a write that signs no row, where a write is entered, what a pill draws, a read asked again, a refusal's entry) is not listed")
 
     headings = set()
     for part in (ROOT / "constitution").glob("part_*.md"):

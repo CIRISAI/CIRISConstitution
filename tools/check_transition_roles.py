@@ -7,7 +7,7 @@ generator serves from:
   1. every role token a transition names is declared in the manifest's role_tokens, and every
      declared token opens at least one transition (no phantom standing, no silent one);
   2. a transition with no roles is a declared gap (roles.source = gap) or a held-shut family,
-     never an undeclared closure;
+     the earlier store's or one the text closes with the signer `nobody`, never an undeclared closure;
   3. every family that has a transition out of admitted also has a way in (attest or authorize
      from none), so no family's rows can only be withdrawn;
   4. every from and to state is one of the manifest's states, and no two transitions of one
@@ -36,6 +36,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TR = json.loads((ROOT / "manifests" / "transitions.json").read_text())
 FM = json.loads((ROOT / "manifests" / "family_model.json").read_text())
+# A family the text closes to every signer (CC 3.4.1: "a leaf no accord holder signs"): its signer cell is `nobody`.
+SHUT_BY_TEXT = {r["family"] for r in FM["rows"] if isinstance((r.get("signer_rule") or {}).get("value"), dict)
+                and r["signer_rule"]["value"].get("who") == "nobody"}
 
 # The cells the text leaves open, each with the question whose answer closes it. Closing one means a
 # row in formal/derivation/signer_rule_text.tsv or transition_text.tsv (or a census cell) and the
@@ -92,7 +95,7 @@ def main():
             if not roles:
                 if t["roles"]["source"] == "gap":
                     gaps += 1
-                elif t["roles"]["source"] != "code-v61":
+                elif t["roles"]["source"] != "code-v61" and fam not in SHUT_BY_TEXT:
                     errs.append(f"{fam}: {t['verb']} has no roles and is not a declared gap ({t['roles']['source']})")
                 pol = t["policy"]["value"]
                 if isinstance(pol, dict) and pol.get("rows"):

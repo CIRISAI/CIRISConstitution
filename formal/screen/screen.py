@@ -36,8 +36,12 @@ Standing over an object is read from the rows (seat.py and the row itself, forma
 
   rowless   a write that signs no row (`rowless`), and a stop (`stop`, `signed_stop`): a ConfirmSheet as CC 4.5.13 places it.
 
-  entries   where a write is entered (`surface_of`, `chosen`, `entered`, `entry_item`; CSD/5 L6). A scope is a circle,
-            and its group where the circle has more than one, so a row placed in another room widens. A write whose
+  entries   where a write is entered (`surface_of`, `chosen`, `entered`, `entry_item`; CSD/5 L6). A scope is one of
+            the seven values of `cohort_scope` (CC 2.1), and its group where the scope has more than one, so a row
+            placed in another room widens. The three scopes of the Commons have one audience (CC 5.2) and are three
+            scopes, so a row placed at `species` from a surface at `federation` widens. A row addressed to one
+            recipient is placed at the signer's `self` and at that recipient (CC 2.1): it widens unless it is entered
+            on a surface of that recipient alone. A write whose
             act is drawn on an ItemRow is entered at the scope of that row's item where a ScopePill on the row draws
             that scope, the write sends nothing chosen or entered off the row and no DestinationPicker places it. A
             share or a forward sends a thing chosen before its destination and is entered where that thing was
@@ -46,6 +50,17 @@ Standing over an object is read from the rows (seat.py and the row itself, forma
             surface of its card: the scope the card is opened in, and `self` for a surface opened in no one circle,
             as a list of items of several circles is. A DestinationPicker chooses where a row is placed. Its entry is
             no ItemRow, and a pick never decides where a write is entered.
+
+  pills     what a ScopePill draws (`pill`): the scope the row is placed at, by its own name, and its group.
+
+  reads     a read the screen asks again (`read`, `read_step`, `draw_read`; CSD/5 L3 and L11). `ask` drops what the
+            read holds, and `reask` keeps it until a new answer lands: a held answer in its own state, and a failure
+            as `error`. A re-read that fails leaves a held answer drawn with `freshness`, which says when that answer
+            was read and that the last read failed. `freshness` is drawn exactly from a failed re-read until a re-read
+            is answered or the answer is let go.
+
+  refusals  the entry of `on_refused` a refusal takes (`refusal_branch`; CSD/5 L3): the entry of the reason id the
+            node sent where the write lists it, and `other` for every other refusal.
 
 MUT names deliberate breaks; formal/screen/check_screen.py switches each on and must see it caught.
 """
@@ -69,7 +84,11 @@ UI = load("manifests", "ui_primitives.json")
 GP = load("manifests", "governance_policy.json")
 FAM = {r["family"]: r for r in TR["rows"]}
 WINDOW = {f["family"]: f.get("window_secs") for f in GP["families"]}       # a Ceremony's numbers come from this table
-SCOPES = ("self", "family", "community", "affiliations", "federation")      # manifests/choice_item.cddl `write.scope`
+SCOPES = ("self", "family", "community", "affiliations", "species", "biosphere", "federation")   # CC 2.1: `cohort_scope`
+COMMONS = ("species", "biosphere", "federation")                            # CC 5.2: one audience, every node
+# CC 4.4.3.12, the order of widening as the text lists it: `self`, `family`, then `community` and `affiliations` side
+# by side, then `species`, `biosphere` and `federation`.
+WIDTH = {"self": 0, "family": 1, "community": 2, "affiliations": 2, "species": 3, "biosphere": 4, "federation": 5}
 EXITS = ("withdraw", "recant")                                              # CC 4.5.13: one step each
 DUTY_TOKENS = {d: d for d in ST.DUTIES}                                     # a duty scope is the role token of its name
 MUT = set()
@@ -125,22 +144,30 @@ def may(family, state, standing, atoms=None):
 
 
 def circle_of(scope):
-    """A scope is a circle, and its group where the circle has more than one, written `(circle, group)`. `self` is
-    written by its name alone. The story, the grid and the generated worlds write every scope by its circle alone; the
-    entry worlds write every scope but `self` with its group. The two forms are never compared with each other."""
+    """A scope is one of the seven values of `cohort_scope`, and its group where the scope has more than one, written
+    `(scope, group)`. `self` and the scopes of the Commons are written by their name alone. The story, the grid and the
+    generated worlds write every scope by its name alone; the entry worlds write a room and a household with its group.
+    The two forms are never compared with each other. A row addressed to one recipient is written `("addressed",
+    recipient)`: it states `self`, it is placed at the signer's `self` and at that recipient (CC 2.1), and for widening
+    it is read at the recipient."""
     return scope[0] if isinstance(scope, tuple) else scope
+
+
+def one_commons(scope):
+    """The break `commons_one_scope`: the three scopes of the Commons read as one."""
+    return "federation" if scope is not None and circle_of(scope) in COMMONS else scope
 
 
 def widens_at(t, scope, prior=None, entered_at=None, atoms=None):
     """Does the row this transition signs widen, placed at `scope` from a surface at `entered_at` and replacing a row
     at `prior`? CC 4.5.13: widening is read from where a row is entered; with no `entered_at` the boolean is read. Two
     scopes are the same when their circle and their group are, so a row placed in another room of one circle widens.
-    `by_scope_change` compares circles alone, as the manifest's `_meta.widens_when` reads it: wider than the row it
-    replaces."""
+    `by_scope_change` compares the scopes' names alone, as the manifest's `_meta.widens_when` reads it: wider than the
+    row it replaces, in the order of widening (`WIDTH`)."""
     w = t["widens"]
     if not stage_of(w, atoms): return False
     if w.get("when") == "by_scope": return entered_at is None or not (circle_of(scope) == "self" or scope == entered_at)
-    if w.get("when") == "by_scope_change": return prior is not None and SCOPES.index(circle_of(scope)) > SCOPES.index(circle_of(prior))
+    if w.get("when") == "by_scope_change": return prior is not None and WIDTH[circle_of(scope)] > WIDTH[circle_of(prior)]
     return True
 
 
@@ -151,6 +178,8 @@ def confirm_cell(t, scope, prior=None, entered_at=None, atoms=None):
     if "widens_from_self" in MUT: entered_at = "self"
     if "undeclared_as_own" in MUT and entered_at is None: entered_at = scope
     if "group_ignored" in MUT: scope, entered_at = circle_of(scope), (None if entered_at is None else circle_of(entered_at))
+    if "commons_one_scope" in MUT: scope, entered_at = one_commons(scope), one_commons(entered_at)
+    if "addressed_as_self" in MUT and circle_of(scope) == "addressed": scope = "self"
     if c.get("when") == "if_widens" and "confirm_ignores_when" not in MUT: return widens_at(t, scope, prior, entered_at, atoms)
     return True
 
@@ -392,6 +421,75 @@ def entry_item(family, verb, placed, surface, on_row=None, carried=False, picked
     one did) and entered where `entered` reads."""
     t = next(x for x in FAM[family]["transitions"] if x["verb"] == verb)
     return item(t, placed, atoms, None, entered(surface, on_row, carried, picked, thing))[2]
+
+
+# ---- what a ScopePill draws (CSD/5 draft 8, L6) -----------------------------------------------------------
+def pill(scope):
+    """What a ScopePill draws for a row placed at `scope`: (the scope's name, its group or None). The name is the
+    row's own `cohort_scope`, one of the seven of CC 2.1. The three scopes of the Commons have one audience (CC 5.2)
+    and are three scopes still, so each is drawn by its own name and never as a grouping."""
+    name, group = scope if isinstance(scope, tuple) else (scope, None)
+    if "pill_folds_commons" in MUT and name in COMMONS: name = "federation"
+    return (name, group)
+
+
+# ---- a read the screen asks again (CSD/5 draft 8, L3 and L11) ---------------------------------------------
+READ_EVENTS = ("ask", "reask", "answer", "fail", "change", "drop")
+
+
+def read():
+    """A read nobody has asked: no answer held, nothing pending. `held` is (the kind of the answer, the instant it was
+    read). `failed` says that an ask with no answer held got none. `stale` says that the last re-read of the held
+    answer got none."""
+    return {"held": None, "pending": False, "failed": False, "stale": False}
+
+
+def read_step(r, event, kind=None, now=None):
+    """One event on a read. `ask` drops what the read holds first. `reask` asks again over the same inputs and keeps
+    what the read holds, an answer or a failure, until a new answer lands; with neither held it is `ask`. `answer`
+    and `fail` end a pending ask and are nothing otherwise. `change` is an input the answer was taken over getting
+    another value (L11), and `drop` lets go of the read: either leaves nothing held and nothing pending, so an answer
+    for the older question is never drawn."""
+    r = dict(r)
+    if event == "ask" or (event == "reask" and r["held"] is None and not r["failed"]):
+        r.update(held=None, pending=True, failed=False, stale=False)
+    elif event == "reask":
+        r["pending"] = True
+    elif event == "answer" and r["pending"]:
+        r.update(held=(kind, now), pending=False, failed=False)
+        if "freshness_kept" not in MUT: r["stale"] = False
+    elif event == "fail" and r["pending"]:
+        r["pending"] = False
+        if r["held"] is None: r["failed"] = True
+        else: r["stale"] = True
+    elif event in ("change", "drop"):
+        r.update(held=None, pending=False, failed=False, stale=False)
+    return r
+
+
+def draw_read(r):
+    """A read as its StateBlock draws it: (the state, the instant the answer drawn was read, `freshness`). A held
+    answer is drawn in its own state, whether or not a re-read is pending, and `loading` and `error` are drawn only
+    with no answer held (L3). A failure stays drawn as `error` while the read is asked again, and `loading` is drawn
+    only for an ask that holds nothing. `freshness` is drawn exactly while the held answer is stale: it says when that
+    answer was read and that the last read failed."""
+    if r["pending"] and "reread_as_loading" in MUT: return ("loading", None, None)
+    if r["held"] is not None:
+        kind, at = r["held"]
+        fresh = (at, "the last read failed") if r["stale"] and "stale_unmarked" not in MUT else None
+        return (kind, at, fresh)
+    return ("error" if r["failed"] else "loading" if r["pending"] else "idle", None, None)
+
+
+# ---- a write whose refusals a card draws apart (CSD/5 draft 8, L3) ----------------------------------------
+def refusal_branch(listed, reason):
+    """The entry of `on_refused` that a refusal takes. A write MAY list the reason ids it draws apart (`refusals:`),
+    and its `on_refused` then has one entry for each listed id and one `other`. A refusal that carries a listed id
+    takes that id's entry. Every other refusal takes `other`, one that carries no id included. A write that lists
+    none has the one entry `refused`."""
+    if not listed: return "refused"
+    if "refusal_remedy_crossed" in MUT: return listed[0]
+    return reason if reason in listed else "other"
 
 
 def waits_on(r, offered, kept):

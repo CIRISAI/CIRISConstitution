@@ -4,7 +4,7 @@
 ; waits on the person's hand. Every string is a text reference the node localizes.
 
 view = {
-  object: { family: tstr, id: tstr, scope: "self" / "family" / "community" / "affiliations" / "federation" },
+  object: { family: tstr, id: tstr, scope: cohort-scope },
   locale: tstr,                              ; the locale the strings below were served in
   rows: [* row-ref],                         ; the record: the signed rows this view rests on
   atoms: [* atom],                           ; the state: what the node folds from those rows
@@ -16,9 +16,13 @@ row-ref = {
   family: tstr,
   verb: "attest" / "withdraw" / "recant" / "supersede" / "authorize" / "carry",
   signer: tstr,                              ; a key id; a pseudonym is marked as such by its record
-  scope: "self" / "family" / "community" / "affiliations" / "federation",
+  scope: cohort-scope,                       ; where the row is placed
   ? summary: text-ref,                       ; the row in words, never its body
 }
+
+; CC 2.1: where a row is placed, the closed set of seven. The three scopes of the Commons have one audience
+; (CC 5.2) and are three scopes: a screen draws each by its own name.
+cohort-scope = "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"
 
 atom = {
   name: tstr,                                ; an atom of manifests/topology_vocabulary.json

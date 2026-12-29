@@ -45,25 +45,37 @@ when the row is published is bound when the row reaches it, if it holds an edge 
 
 **The halt as a row (`AccordHaltRow.tla`, CC 4.2.1.1, CC 4.2.1.3).** A halt is an ordinary row with one
 statement, its holder's signature over the row's payload, verified against the holders of the bundle in force at the
-node. The lifecycle rows are counted rows, each statement naming the halt it confirms or ends by row id in
-`refs.target`. The fuse is the charter's `halt_fuse_secs`. One node, three holders, a later bundle that removes one
-and a later bundle that seats a new holder h4 (whose halt can arrive first), a stranger key, two halt rows by any key, and lifecycle statements by any key naming any halt row that exists, so a
-stockpiled statement naming an earlier halt is in the world.
+node. Each halt latches by itself, at its own admission, and runs its own fuse; the node is paused while any halt
+stands. A halt is known by its row id, whatever `invocation_id` or nonce it shares with another row. The lifecycle rows are counted rows, each statement naming the halt it confirms or ends by row id in
+`refs.target`. A count may land before its halt arrives: a resumption then keeps the halt from latching, and a
+confirmation confirms it when it latches. The fuse is the charter's `halt_fuse_secs`. One node, three holders, a
+later bundle that removes one and a later bundle that seats a new holder h4 (whose halt can arrive first), a
+stranger key, two halt rows by any key, and lifecycle statements by every holder past, present and to come naming
+any halt row that exists, so a stockpiled statement naming an earlier halt is in the world.
 
 | Config | Result |
 |---|---|
-| `AccordHaltRow.cfg` | closes at 8,186,704 distinct states: a halt latches only on a holder's statement (`Inv_HaltFromHolder`); a confirmation or resumption counts only statements naming that halt (`Inv_LifecycleNamesHalt`); a lone halt lapses at the fuse (`Inv_LoneBounded`); a held halt by a holder of the bundle in force can always latch, so a halt that arrived before the bundle seating its signer waits and then latches (`Inv_HolderHaltLatchable`) |
+| `AccordHaltRow.cfg` | closes at 4,750,782 distinct states. A halt is admitted only on a holder's statement (`Prop_HaltFromHolder`). A confirmation or resumption is counted only on a majority of holders whose statements name that halt (`Prop_LifecycleNamesHalt`). A lone halt lapses at the fuse (`Inv_LoneBounded`). A held halt by a holder of the bundle in force can always latch, whatever else stands, so a halt that arrived before the bundle seating its signer waits and then latches (`Inv_HolderHaltLatchable`). No halt waits behind another and none is dropped because another stands (`Inv_NoHaltLost`). With no confirmation the node is paused no longer than one fuse after the last halt it admitted, so rows that arrive together buy one fuse (`Inv_PauseBounded`). A halt that lapsed or was resumed never latches again (`Prop_LatchOnce`). A halt that a majority confirmed never lapses, and no latch is cleared (`Prop_ConfirmedStands`). A halt is resumed only by a counted resumption that names it (`Prop_ResumedByName`) |
+| `AccordHaltRow_join.cfg` | `Inv_NoHaltLost` violated: a reading that joins two rows with one id or nonce into one halt keeps the later row as the other's halt, so a halt that a holder fired never latches |
+| `AccordHaltRow_join_resume.cfg` | `Prop_ResumedByName` violated: under that reading a resumption that names one row ends the other, which no majority resumed |
+| `AccordHaltRow_cut.cfg` | `Prop_ConfirmedStands` violated: a store that ranks two rows with one id or nonce clears the latch of the row it ranks later, a confirmed one included |
+| `AccordHaltRow_chained.cfg` | `Inv_PauseBounded` violated: the earlier reading, in which a halt admitted while another stands latches when that one ends, lets two rows buy two fuses |
+| `AccordHaltRow_dropsecond.cfg` | `Inv_NoHaltLost` violated: a latch that keeps one halt drops a halt admitted while another stands |
+| `AccordHaltRow_norecord.cfg` | `Prop_LatchOnce` violated: a latch that keeps no record of a lapse latches the same held row again |
 | `AccordHaltRow_discard.cfg` | `Inv_HolderHaltLatchable` violated: the refusal reading discards h4's halt, which arrived before the bundle seating h4, and never latches it |
-| `AccordHaltRow_reach_h4.cfg` | witness, violated as required: the new holder's halt latches |
-| `AccordHaltRow_stranger.cfg` | `Inv_HaltFromHolder` violated: a halt counted from a key not among the bundle's holders |
-| `AccordHaltRow_anytarget.cfg` | `Inv_LifecycleNamesHalt` violated: a statement naming another halt counted for this one |
-| `AccordHaltRow_reach_confirm.cfg`, `AccordHaltRow_reach_removed.cfg` | witnesses, each violated as required: a confirmation lands, and a halt is resumed after the roster change |
+| `AccordHaltRow_stranger.cfg` | `Prop_HaltFromHolder` violated: a halt counted from a key not among the bundle's holders |
+| `AccordHaltRow_anytarget.cfg` | `Prop_LifecycleNamesHalt` violated: a statement naming another halt counted for this one |
+| `AccordHaltRow_reach_two.cfg`, `AccordHaltRow_reach_h4.cfg`, `AccordHaltRow_reach_confirm.cfg` | witnesses, each violated as required: two halts stand side by side, the new holder's halt latches, and a confirmation lands |
+| `AccordHaltRow_reach_early_resume.cfg`, `AccordHaltRow_reach_early_confirm.cfg`, `AccordHaltRow_reach_removed.cfg` | witnesses, each violated as required: a resumption is counted before its halt arrives, a halt confirmed before it arrived latches, and a halt is resumed after the roster change |
 
 The model keeps a halt latched on a holder's row when a later bundle removes that holder, until its fuse or its
-resumption. The text does not say whether the removal ends such a latch; that is an open question, not a result.
+resumption, as the text has it: exit is prospective. A count is made over the holders in force at that step and
+stays made. The model has one line of bundles, one fuse, and lifecycle statements that name no bundle. So it does
+not check who fires where a reader holds sibling bundles, what a lifecycle row counts there, which fuse runs there,
+or the bundle such a row names.
 
 **What it does not cover.** An adversary that jams every channel to every node *before* any holder
 intends to halt (the row path is not immune to that; nothing is), and an AI that acts faster
 than a row propagates (answered only by agents checking the latch before every effectful act).
 
-Run: `java -cp tla2tools.jar tlc2.TLC -workers auto -metadir /tmp/tlc -deadlock -config AccordHalt_<cfg>.cfg AccordHalt.tla` (TLA+ tools 1.7.4; each finishes in seconds; `AccordHaltRow.cfg` in about two minutes).
+Run: `java -cp tla2tools.jar tlc2.TLC -workers auto -metadir /tmp/tlc -deadlock -config AccordHalt_<cfg>.cfg AccordHalt.tla` (TLA+ tools 1.7.4; each finishes in seconds; `AccordHaltRow.cfg` in about one minute).

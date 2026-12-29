@@ -466,18 +466,17 @@ def cases():
         "applies no W. A window timed from a signed instant and judged at receipt is neither of the kernel's two notions of time "
         "(a row's own end, a window with a landing); KERNEL.md 5 leaves such clocks without a meaning",
         census=("licensure:{authority_id}", "8_freshness")))
-    for impl, sw, why in [
-        ("persist", "no reader of the binding's signed profile", "the guard reads the binding's signed `profile` (CC 5.3.3.5); the shipped store reads no such member, and the kernel's rows carry no binding"),
-        ("edge", "a binding with no profile member at the shipped release", "the guard reads the binding's signed `profile` (CC 5.3.3.5); the binding the edge ships carries no such member, so no shipped rule reads one"),
+    for impl, sw, why, src in [
+        ("persist", "no reader of the binding's signed profile", "the guard reads the binding's signed `profile` (CC 5.3.3.5); the shipped store reads no such member, and the kernel's rows carry no binding",
+         "CC 8.10 card guard (text_conflicts C433); the implementer's answer for the edition"),
+        ("edge", "a binding that states `profile` and is only ever signed best-effort; no rule reads the member",
+         "the guard reads the binding's signed `profile` (CC 5.3.3.5); the binding the edge ships states the member since its release 47.0.0, "
+         "the edge signs best-effort bindings only, and no shipped rule reads the member to decide whether a head counts",
+         "CC 8.10 card guard (text_conflicts C433); CIRISEdge src/call/auth.rs StreamKeyBinding::profile at v47.10.1, and the implementer's answer for the edition"),
     ]:
         E.append(stated(impl, "delivery_ack:{stream_id}", "guard[accountable stream]", "door", ["C433"], "CC 5.3.3.11",
             "For an accountable stream the head counts only once it is published", sw, "wire", why,
-            shipped_source="CC 8.10 card guard (text_conflicts C433); the implementer's answer for the edition"))
-    E.append(stated("edge", "(link handshake)", "transit handshake", "door", ["CLM-transit-kem-handshake-planned"], "CC 5.3.3.10",
-        "both statics are used and both ends are authenticated by the handshake itself",
-        "one X25519 + ML-KEM-768 exchange per link that authenticates only the responder; the initiator's identity is a claim held to the link's signed identification, as in the verification library's transit_kex",
-        "wire", "the text's handshake and the shipped exchange differ in bytes and in who is authenticated; the kernel's rows carry no link and no handshake",
-        shipped_source="CC 5.3.3.10 E1 rules 3, 4 and 12 describe the shipped exchange; the edge and the verification library ship it"))
+            shipped_source=src))
     E.append(stated("persist", "(occurrence revocation, cosign:signature)", "attestation_id form", "door", ["C443"], "CC 8.11.17",
         "sha256(domain ‖ JCS(object))", "attestation_id typed uuid in manifests/signed_object.cddl", "wire",
         "how a 32-byte digest id folds to the uuid form is a byte form, not a row", shipped_source="manifests/signed_object.cddl uuid"))
@@ -633,6 +632,86 @@ def cases():
         "nothing that serves a row or a blob asks for a standing quarantine marker, so a withhold withholds nothing", "no such answer",
         "serving is a node's own act and the oracle has no serve path per node",
         shipped_source="CIRISPersist 63.4.2 (formal/derivation/text_conflicts.tsv C589)"))
+    E.append(stated("persist", 'consent:replication:{version}', 'allow list not read', 'audience', ['C590'], 'CC 6.1.5.3',
+        "With the member present, `self` flows only where it is listed.",
+        "the `cohorts` member is written and its shape checked, and nothing reads it: every node of the owner is sent every `self` row, sealed", "no such answer",
+        "what replicates to a node is a node's own serve decision, and the oracle has no serve path per node",
+        shipped_source="CIRISPersist 63.6.2 (formal/derivation/text_conflicts.tsv C590)"))
+    E.append(stated("persist", 'identity:occurrence', 'class required at every placement', 'door', ['C591'], 'CC 3.3.7',
+        "Only the owner's own nodes read it, so a row placed wider than `self` need not state a class, and no reader takes a node's class from one.",
+        "an occurrence that states no `device_class` is refused at the door at every placement, `edition2_payload_invalid`", "no such answer",
+        "a payload's shape is the door's, and the oracle reads rows a door has passed",
+        shipped_source="CIRISPersist 63.6.2 (formal/derivation/text_conflicts.tsv C591)"))
+    E.append(stated("persist", 'identity:occurrence', 'route read across placements', 'fold', ['C593'], 'CC 3.3.6.2',
+        "A node's own occurrence rows are read placement by placement.",
+        "every route row of a key is read together, so a second route row at another placement that names no other makes the route contested", "no such answer",
+        "the oracle's rows carry no placement, and its route reading is the one the shipped store hands on",
+        shipped_source="CIRISPersist 63.6.2 with CIRISKernel 0.12.1 (formal/derivation/text_conflicts.tsv C593)"))
+    E.append(stated("persist", 'identity:occurrence', "an ended key is counted in the base", 'count', ['C605'], 'CC 3.3.6.4',
+        "Both thresholds are counted over it, less each key whose own revocation is in the past of the change.",
+        "a key whose own revocation is in the past of the change is still counted in the roster the count is taken over", "no such answer",
+        "the oracle's vendored kernel model has no count over a device list",
+        shipped_source="the reference kernel to its 0.16.1, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C605)"))
+    E.append(stated("persist", 'identity:occurrence', "an open proposal puts older heads behind it", 'fold', ['C606'], 'CC 3.3.6.4',
+        "A kept proposal that is open, refused or withdrawn makes no sibling, whoever acknowledged it.",
+        "a proposal that is not in force puts a change at an older head behind it for a reader that acknowledged or answered it", "no such answer",
+        "the oracle's vendored kernel model reads no reader's line",
+        shipped_source="the reference kernel to its 0.16.1, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C606)"))
+    E.append(stated("persist", 'mls:commit', 'a Commit of a leaf that has ended stands', 'fold', ['C596'], 'CC 5.1',
+        "A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands.",
+        "a Commit is read at the roster head it names, so one that a leaf sends after its member's removal, naming the head from before it, stands as a branch and spends the KeyPackages it names", "no such answer",
+        "the oracle reads a Commit at the roster head it names, as the shipped kernel does, and is handed no end that a reader holds",
+        shipped_source="CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C596)"))
+    E.append(stated("persist", 'accord:invoke:constitutional:{halt_id}', 'a halt is cleared or dropped as a replay', 'fold', ['C597'], 'CC 4.2.1.1',
+        "A shared id or nonce never ranks, joins or clears a halt.",
+        "rows that share an id or nonce are ranked by their stated instant and then by row id, across the kinds of invocation; a halt ranked later is cleared from the latch or never latches, a confirmed one too, and a drill or a notice is enough", "no such answer",
+        "the latch is state over the instants a node received its rows, and the oracle is handed rows and no receipt order",
+        shipped_source="CIRISPersist 62.0.0 to 63.6.2 (formal/derivation/text_conflicts.tsv C597)"))
+    E.append(stated("persist", 'mls:commit', "a key's end outside a Commit's past empties the group", 'fold', ['C598'], 'CC 5.1',
+        "The removal or revocation of a device's key ends its vouch for a Commit only where that end is in the Commit's causal past.",
+        "a held removal of a device's key that does not reach the device's vouch ends the vouch's link for every Commit, so each Commit whose tree held that device stops standing, other members' Commits included, and the group has no head", "no such answer",
+        "the oracle reads a vouch's link from the rows held, as the shipped kernel does, and not from a Commit's own past",
+        shipped_source="CIRISPersist 63.6.2 with the reference kernel, 0.6.20 to 0.15.0 (formal/derivation/text_conflicts.tsv C598)"))
+    E.append(stated("persist", '(genesis bundle)', 'a recovered holder at tips of two regimes', 'fold', ['C599'], 'CC 3.2',
+        "A holder that one tip recovered is common too, and its voice is the recovered key, since a recovery retires the key it replaces.",
+        "where two tips differ in regime, a holder that one tip recovered is in force under neither key until a bundle names both tips", "no such answer",
+        "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+        shipped_source="CIRISPersist 63.8.0 with the reference kernel, to 0.16.0 (formal/derivation/text_conflicts.tsv C599)"))
+    E.append(stated("persist", '(genesis bundle)', 'a statement under a key revoked with no bound gives no say', 'count', ['C600'], 'CC 3.2',
+        "So where a holder's own statement counts in another successor that keeps that key, its recovery beside it does not count, and the other successor is counted on the statements that remain.",
+        "a statement under a holder's key that its own row revoked with no bound is read as voiced, though it counts in no later bundle, so that holder's recovery beside the other successor does not count", "no such answer",
+        "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+        shipped_source="CIRISPersist 63.8.0 with the reference kernel, to 0.16.0 (formal/derivation/text_conflicts.tsv C600)"))
+    E.append(stated("persist", '(genesis bundle)', 'a routine rotation is presented as a removal', 'fold', ['C601'], 'CC 2.6.1.11',
+        "A holder so rotated is kept by the bundle, and is no holder removed and another added",
+        "the store presents no rotation to the kernel, so a holder that an ordinary counted bundle seats at a new key is read as one holder removed and another added", "no such answer",
+        "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+        shipped_source="CIRISPersist to its 63.8.0 (formal/derivation/text_conflicts.tsv C601)"))
+    E.append(stated("verify", '(genesis bundle)', "the verifier's own fold of a root's bundles", 'fold', ['C602'], 'CC 3.2',
+        "A later bundle is in force at an attached node once the node holds it with its predecessor, it is counted, and it is not behind that reader's line",
+        "the verifier's own fold keeps a reader at the bundles it acknowledged, or at the first bundle where it acknowledged none, so a counted successor is no tip; it holds void a join that names a void bundle; an acknowledged bundle behind a later acknowledged one stays a head; acknowledgements are read in the order given", "no such answer",
+        "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+        shipped_source="CIRISVerify 27.4.0 (formal/derivation/text_conflicts.tsv C602)"))
+    E.append(stated("persist", 'accord:lifecycle:{kind}', "holders read through the verifier's fold", 'count', ['C603'], 'CC 4.2.1.3',
+        "A lifecycle row is counted over the bundle it names, which is the bundle in force at the reader when the row is admitted.",
+        "the holders that count when a halt or its resumption is counted are read through the verifier's fold; where a join names a void bundle that fold holds the join void, and the holders of an earlier bundle answer", "no such answer",
+        "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
+        shipped_source="CIRISPersist to its 63.8.0 with CIRISVerify 27.4.0 (formal/derivation/text_conflicts.tsv C603)"))
+    E.append(stated("persist", 'takedown_notice:{basis}', "a notice is carried out by digest alone", 'audience', ['C604'], 'CC 4.5.3',
+        "A duty holder's notice counts for every row of the room it is placed in that commits to the bytes it names, and for no row of another room",
+        "a takedown's mark is kept by the digest of the bytes alone, so a notice in one room reaches the same bytes under a row of another room on a node that holds both; a notice on a chat message does not count; a file's name outlives the takedown of its bytes", "no such answer",
+        "which bytes a node destroys is the node's own custody, and the oracle is handed rows and holds no bytes",
+        shipped_source="CIRISPersist 62.0.3 to 63.8.0 (formal/derivation/text_conflicts.tsv C604)"))
+    E.append(stated("persist", 'ballot:moderation_action', "a holder's ballot resolves the window", 'door', ['C607'], 'CC 4.5.13',
+        "A ballot that names no head is a member's vote, a moderator's too, and a head on an `against` is not read.",
+        "any ballot of a holder of `moderate` resolves the window of a moderation action at once, with a head or without", "no such answer",
+        "the oracle's vendored kernel model has no window table for a moderation action",
+        shipped_source="the reference kernel to its 0.16.1, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C607)"))
+    E.append(stated("client", 'membership:resignation', "a last holder leaves with no word of the lock", 'lifecycle', ['C608'], 'CC 4.5.13',
+        "Before the last holder of the duty signs their leaving or the end of their seat, a client MUST say that the room will lock and MUST offer to confer the duty on another member.",
+        "the last holder of `moderate` in a room where two or more others stay leaves with no word that the room will lock and no offer to confer the duty", "no such answer",
+        "the oracle reads rows, and what a client says before a row is signed is no row",
+        shipped_source="CIRISClient 0.8.2 (formal/derivation/text_conflicts.tsv C608)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

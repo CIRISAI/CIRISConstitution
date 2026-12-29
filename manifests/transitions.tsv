@@ -1,9 +1,7 @@
 family	verb	from	to	roles	policy	widens	undo	undo_policy	confirm	roles_src	policy_src	widens_src
 accord:*	attest	none	admitted	holder	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 accord:*	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
-accord:human_dignity	attest	none	admitted	holder	selfAct	true	withdraw	selfAct	true	derived	derived	derived
-accord:human_dignity	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
-accord:human_dignity	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	cc-table	cc-table	derived
+accord:human_dignity	attest	none	admitted		selfAct	true	none		true	cc-table	derived	derived
 accord:invoke:constitutional:{halt_id}	attest	none	admitted	holder	mirror	true	none		true	derived	cc-table	derived
 accord:invoke:drill:{drill_id}	attest	none	admitted	holder	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 accord:invoke:notify:{notify_id}	attest	none	admitted	holder	selfAct	true	withdraw	selfAct	true	derived	derived	derived
@@ -270,7 +268,7 @@ holon:stake	recant	admitted	recanted	author	selfAct	false	attest	selfAct	false	c
 holon:stake	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
 identity:canonical_binding:{canonical_hash}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 identity:canonical_binding:{canonical_hash}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
-identity:occurrence	attest	none	admitted	self	two_path	true	withdraw	selfAct	true	derived	cc-table	derived
+identity:occurrence	attest	none	admitted	owner,self	two_path	true	withdraw	selfAct	true	derived	cc-table	derived
 identity:occurrence	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	two_path	false	code-v61	code-v61	derived
 identity:occurrence	supersede	admitted	superseded	author	selfAct	false	supersede	selfAct	false	derived	derived	derived
 identity:occurrence_revocation	attest	none	admitted	member,owner,self	selfAct	true	none		true	cc-table	derived	derived
@@ -351,7 +349,7 @@ news:*	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	
 non_maleficence:{aspect}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 non_maleficence:{aspect}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 objection:{state}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	cc-table	derived
-objection:{state}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
+objection:{state}	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	code-v61	derived
 objection:{state}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
 observation:access_assumption	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 observation:access_assumption	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
@@ -389,7 +387,7 @@ provenance:skill_import:{source}	withdraw	admitted	withdrawn	author,subject	self
 provenance:slsa:{level}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 provenance:slsa:{level}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 quarantine:{state}	attest	none	admitted	slash	cosigned	true	withdraw	selfAct	true	derived	cc-table	derived
-quarantine:{state}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	cosigned	false	code-v61	code-v61	derived
+quarantine:{state}	withdraw	admitted	withdrawn	author	selfAct	false	attest	cosigned	false	cc-table	code-v61	derived
 quarantine:{state}	supersede	admitted	superseded	author	selfAct	true	supersede	selfAct	true	derived	derived	derived
 ratchet:flag:coordinated_voting_cluster	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 ratchet:flag:coordinated_voting_cluster	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
@@ -461,7 +459,7 @@ testimonial_witness:{kind}	recant	admitted	recanted	author	selfAct	false	attest	
 topical_relation:{kind}	attest	none	admitted	registered	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 topical_relation:{kind}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 trace:{form}:{version}	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
-trace:{form}:{version}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
+trace:{form}:{version}	withdraw	admitted	withdrawn	author	selfAct	false	attest	selfAct	false	cc-table	code-v61	derived
 trace_summary:{kind}	attest	none	admitted	self	selfAct	true	withdraw	selfAct	true	derived	derived	derived
 trace_summary:{kind}	withdraw	admitted	withdrawn	author,subject	selfAct	false	attest	selfAct	false	code-v61	code-v61	derived
 transport:canonical_rebind	attest	none	admitted	holder	cosigned	true	withdraw	cosigned	true	derived	cc-table	derived

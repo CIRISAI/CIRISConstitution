@@ -2,6 +2,7 @@ family_or_object	member	type	required	cc_ref	change
 payload (attestation-envelope)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always, save an accord row, and a key record or an occurrence that waits for a first bundle	2.1 2.6.1.11	added
 payload (attestation-envelope)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 payload (attestation-envelope)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+refs (refs-members)	"head"	row-ref	on a counted row other than a body's receipt, on a roster version, and on a row that exercises or ends a standing	2.6.1.9 2.4.1.1	changed:required_when
 key_record (key-record-members)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	unless the first bundle of a lineage names the record	2.1 2.6.1.11 2.4.1.1	added
 key_record (key-record-members)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 key_record (key-record-members)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
@@ -156,6 +157,7 @@ view_consent (view-consent)	"community_id"	group-ref	iff cohort_scope is communi
 view_consent (view-consent)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
 view_consent (view-consent)	"refs"	refs	always	4.5.13 2.6.1.3	added
 view_consent (view-consent)	"asserted_at"	ms-time	always	2.6.2	added
+occurrence (identity-occurrence)	"device_class"	"phone" / "laptop" / "server" / "embedded" / "agent" / "service"	where the row states cohort_scope self and carries no for_key_id, and on a seat's binding a genesis bundle names; optional on any other row	3.3.6 3.3.7 2.6.1.11	changed:required_when
 occurrence (identity-occurrence)	"transport_destination"	transport-destination	where the occurrence binds an address, and only where the identity_type set of identity_key_id contains node	3.3.6.2 3.3.6.3	changed:required_when
 occurrence (identity-occurrence)	"for_key_id"	identity-ref	where the row is addressed to one contact	2.1 5.4.6	added
 occurrence (identity-occurrence)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	unless the row is a seat's binding the first bundle of a lineage names	2.1 5.4.6 2.6.1.11	added
@@ -210,6 +212,12 @@ duty_seat_end (duty-seat-end)	"holder"	identity-ref	always	4.5.13	added
 duty_seat_end (duty-seat-end)	"duty"	tstr	always	4.5.13 4.5.4	added
 duty_seat_end (duty-seat-end)	"refs"	refs	always	4.5.13 2.6.1.3	added
 duty_seat_end (duty-seat-end)	"asserted_at"	ms-time	always	2.6.2	added
+duty_lay_down (duty-lay-down)	"author"	identity-ref	always	4.5.13	added
+duty_lay_down (duty-lay-down)	"cohort_scope"	"community"	always	2.1 4.5.13	added
+duty_lay_down (duty-lay-down)	"community_id"	group-ref	always	2.1 4.5.13	added
+duty_lay_down (duty-lay-down)	"duty"	tstr	where the target is a founding record, and MAY stand elsewhere	4.5.13 4.5.4	added
+duty_lay_down (duty-lay-down)	"refs"	refs	always	4.5.13 2.4.1.1	added
+duty_lay_down (duty-lay-down)	"asserted_at"	ms-time	always	2.6.2	added
 receipt (act-ack)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.7.5	added
 receipt (act-ack)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 receipt (act-ack)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
@@ -235,9 +243,40 @@ holon_claim (holon-claim-body)	"bound"	body-decimal	where the body carries no en
 holon_claim (holon-claim-body)	"bound_lo"	body-decimal	iff the value is exact	3.1.11 2.6.1.5	added
 holon_claim (holon-claim-body)	"bound_hi"	body-decimal	iff the value is exact	3.1.11 2.6.1.5	added
 holon_claim (holon-claim-body)	"exact"	tstr .size (1..64)	iff the value is exact	3.1.11	added
+moderator_ballot (moderator-ballot)	"author"	identity-ref	always	4.5.13	added
+moderator_ballot (moderator-ballot)	"dimension"	tstr	always	3.1.4	added
+moderator_ballot (moderator-ballot)	"cohort_scope"	"community"	always	2.1 3.1.4	added
+moderator_ballot (moderator-ballot)	"community_id"	group-ref	always	2.1 4.5.13	added
+moderator_ballot (moderator-ballot)	"election_id"	hash-digest	always	4.5.13	added
+moderator_ballot (moderator-ballot)	"ranks"	[1*3 identity-ref]	always	4.5.13 3.1.4	added
+moderator_ballot (moderator-ballot)	"refs"	refs	always	4.5.13 2.6.1.3	added
+moderator_ballot (moderator-ballot)	"asserted_at"	ms-time	always	2.6.2	added
+moderator_decline (moderator-decline)	"author"	identity-ref	always	4.5.13	added
+moderator_decline (moderator-decline)	"dimension"	tstr	always	3.1.4	added
+moderator_decline (moderator-decline)	"cohort_scope"	"community"	always	2.1 3.1.4	added
+moderator_decline (moderator-decline)	"community_id"	group-ref	always	2.1 4.5.13	added
+moderator_decline (moderator-decline)	"election_id"	hash-digest	always	4.5.13	added
+moderator_decline (moderator-decline)	"refs"	refs	always	4.5.13 2.6.1.3	added
+moderator_decline (moderator-decline)	"asserted_at"	ms-time	always	2.6.2	added
+moderator_acceptance (moderator-acceptance)	"author"	identity-ref	always	4.5.13	added
+moderator_acceptance (moderator-acceptance)	"dimension"	tstr	always	3.1.4	added
+moderator_acceptance (moderator-acceptance)	"cohort_scope"	"community"	always	2.1 3.1.4	added
+moderator_acceptance (moderator-acceptance)	"community_id"	group-ref	always	2.1 4.5.13	added
+moderator_acceptance (moderator-acceptance)	"election_id"	hash-digest	always	4.5.13	added
+moderator_acceptance (moderator-acceptance)	"refs"	refs	always	4.5.13 2.6.1.3	added
+moderator_acceptance (moderator-acceptance)	"asserted_at"	ms-time	always	2.6.2	added
+moderation_ballot (moderation-ballot)	"author"	identity-ref	always	4.5.13	added
+moderation_ballot (moderation-ballot)	"dimension"	tstr	always	3.1.4	added
+moderation_ballot (moderation-ballot)	"cohort_scope"	"community"	always	2.1 3.1.4	added
+moderation_ballot (moderation-ballot)	"community_id"	group-ref	always	2.1 4.5.13	added
+moderation_ballot (moderation-ballot)	"choice"	"for" / "against"	always	4.5.13 3.1.4	added
+moderation_ballot (moderation-ballot)	"refs"	refs	always	4.5.13 2.6.1.3	added
+moderation_ballot (moderation-ballot)	"asserted_at"	ms-time	always	2.6.2	added
 window_step (window-step)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.3.6.4	added
 window_step (window-step)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 window_step (window-step)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
+window_step (window-step)	"election_id"	hash-digest	on a held row of an election's window	4.5.13	added
+window_step (window-step)	"candidate"	identity-ref	on a held row of a candidate's grace	4.5.13	added
 mesh_config (mesh-config-row)	"author"	identity-ref	on the emergency form	4.2.1 2.6.1.3	added
 mesh_config (mesh-config-row)	"dimension"	tstr	always	3.1.9.2	added
 mesh_config (mesh-config-row)	"mesh_config_key"	tstr	always	4.2.1 3.1.9.2	added

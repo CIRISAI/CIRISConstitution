@@ -138,6 +138,7 @@ ballot_tally_mass_total_mismatch	refusal		listed among the refusals of its row o
 ballot_tally_partials_mismatch	concludes_nothing		the text says concludes nothing
 bias_audit_ref	not_a_token		payload or envelope member
 binding_earlier_transit_pair	detail		detail of genesis_bundle_row_invalid
+machine_key_under_person	detail		detail of kid_not_of_iss
 binding_names_no_record	detail		detail of genesis_bundle_row_invalid
 binding_no_transport_destination	detail		detail of genesis_bundle_row_invalid
 binding_xwing_member	detail		detail of genesis_bundle_row_invalid

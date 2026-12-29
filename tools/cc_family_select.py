@@ -17,8 +17,9 @@ written as selector arms. This file reads them by ONE rule:
                 `lifecycle:confirmed`. A selector value segment `{name}` matches any one leaf
                 segment; the leaf and the value have the same number of segments. A
                 multi-segment value class binds all its segments into the leaf.
-      verb      the row's verb, one of the family model's verbs vocabulary. CALLER-SUPPLIED: no
-                sentence maps a row's members to a verb.
+      verb      the row's verb, read from the statement's row type and from nothing else (CC 2.4):
+                scores is attest, delegates_to authorize, supersedes replace, withdraws withdraw,
+                recants recant. A vector states it in `ctx`, as a reader that holds the statement has it.
       identity  the `identity_type` set of the identity the row concerns (CC 3.1.3, CC 3.3.6.4:
                 "an occurrence of a user self"); the test holds when the set contains a value.
                 CALLER-SUPPLIED: the set is read from a held key record, not from the row.
@@ -559,7 +560,7 @@ def vectors_doc(model, registry, model_sha):
                          "statement in that role over the row: `admits` is true only when the second_signers answer names the role"),
             ("keys", OrderedDict([
                 ("leaf", "bound from the dimension: the family's non-literal segment values joined by ':', version tail stripped; `{name}` in a value matches one segment"),
-                ("verb", "caller-supplied: one of attest, authorize, replace, withdraw, recant"),
+                ("verb", "read from the statement's row type, label -70001, and from nothing else (CC 2.4): scores is attest, delegates_to authorize, supersedes replace, withdraws withdraw, recants recant"),
                 ("identity", "caller-supplied: the identity_type set of the identity the row concerns; holds when it contains a value"),
                 ("group", "caller-supplied: the cohort_scope of the group the row is about (family, community, affiliations)"),
                 ("seats", "caller-supplied: the group's deciding-seat count at the head the row names; `one` is 1"),

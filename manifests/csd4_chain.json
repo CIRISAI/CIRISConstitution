@@ -2,11 +2,11 @@
  "_meta": {
   "source": "tools/build_csd4_chain.py",
   "pins": {
-   "state_table_sha256": "74abb4a05ddf57bf612c0129509d55df4fdb67d8e101ec3e357e18d0cd950a1a",
-   "invariants_sha256": "3bf89d87d99a383e3e2c0e566b4b99b90a964dae59672b92982f55bbd32d78d7",
+   "state_table_sha256": "c7489e8ef31fd0470bfe7959b6bc4c4e922d9ab20ac7d62db1e8b8eed7fc456a",
+   "invariants_sha256": "a2ba9956cb2d3f39bb685d0b69955ae32499d79df4dd0512f58d475e1a8ce2cb",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "a2219066937f3c1d2acf8d47a28daf95b72c4b6fcdf71190cdd80b0ae6114af0",
+   "claims_sha256": "1e691458f278bf2bc3b14ad9ad06ea5315f28d664c433b0ecef592146c09a9b3",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -20,8 +20,8 @@
     "CIRISConformance": "674bf1c",
     "coherence-ratchet": "0c4edfb",
     "RATCHET": "c89356bd",
-    "CIRISAgent": "f0a07995",
-    "CIRISVerify": "c4ac7188",
+    "CIRISAgent": "ed1ca128",
+    "CIRISVerify": "1abdcbd7",
     "CIRISPersist": "f74d1b2a",
     "CIRISEdge": "3a6011b9"
    }
@@ -29,17 +29,17 @@
   "counts": {
    "atoms": 156,
    "states": 240,
-   "invariants": 341,
-   "claims": 610,
+   "invariants": 348,
+   "claims": 619,
    "entries": 20,
-   "refusal_tokens": 176
+   "refusal_tokens": 177
   },
   "not_here": {
    "trace_step_refusals": "the per-step refused map of each T0–T19 trace is CIRISServer's harness output (packaging/csd4/traces.json vendored in CIRISClient); CC indexes the tokens it names by section under refusal_tokens",
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "3c402eeca9df5a3db825d10f46f5da6369f42e57849b9e675e4c928669e41211"
+  "chain_sha256": "1e4d321d61bf53cabb6f0634c0b3de0c22b4c8fb6c08bc66aaf3b7b64ecc8526"
  },
  "chain": [
   {
@@ -240,7 +240,7 @@
      "cc_ref": "3.2 T5 T8",
      "enters_by": "no lineage accepted, or no bundle of the accepted lineage verifies",
      "signer": "—",
-     "model_ref": "trust_root.TrustRootVerdict.tla:cur=NoHead",
+     "model_ref": "trust_root.TrustRootVerdict.tla:cur={}",
      "status": "modelled"
     },
     {
@@ -373,29 +373,47 @@
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.fork",
+     "inv_id": "TR.count",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_ForkNeverFreezes",
+     "symbol": "Inv_InForceByCount",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze",
+     "inv_id": "TR.receipts",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_FreezeAdoptionOnly",
+     "symbol": "Inv_ReceiptsMoveNoHead",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze.step",
+     "inv_id": "TR.behind",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Prop_FreezeAdoptionOnly",
-     "kind": "safety-temporal",
+     "symbol": "Inv_AckClosesBehind",
+     "kind": "safety",
+     "claim_id": "CLM-standing-verdict",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.selffork",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_SelfForkVoid",
+     "kind": "safety",
+     "claim_id": "CLM-standing-verdict",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.onesay",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_OneSay",
+     "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
     },
@@ -1579,29 +1597,47 @@
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.fork",
+     "inv_id": "TR.count",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_ForkNeverFreezes",
+     "symbol": "Inv_InForceByCount",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze",
+     "inv_id": "TR.receipts",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_FreezeAdoptionOnly",
+     "symbol": "Inv_ReceiptsMoveNoHead",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze.step",
+     "inv_id": "TR.behind",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Prop_FreezeAdoptionOnly",
-     "kind": "safety-temporal",
+     "symbol": "Inv_AckClosesBehind",
+     "kind": "safety",
+     "claim_id": "CLM-standing-verdict",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.selffork",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_SelfForkVoid",
+     "kind": "safety",
+     "claim_id": "CLM-standing-verdict",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.onesay",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_OneSay",
+     "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
     },
@@ -2732,10 +2768,19 @@
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze",
+     "inv_id": "TR.pred.step",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_FreezeAdoptionOnly",
+     "symbol": "Prop_PredecessorSet",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-standing-verdict",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.behind",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_AckClosesBehind",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
@@ -5249,8 +5294,8 @@
      "inv_id": "AW.holder",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_HaltFromHolder",
-     "kind": "safety",
+     "symbol": "Prop_HaltFromHolder",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; stranger twin fails"
     },
@@ -5262,6 +5307,42 @@
      "kind": "safety",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; discard twin fails"
+    },
+    {
+     "inv_id": "AW.nolost",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_NoHaltLost",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained, drop-second and join twins fail"
+    },
+    {
+     "inv_id": "AW.bound",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_PauseBounded",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained twin fails"
+    },
+    {
+     "inv_id": "AW.once",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_LatchOnce",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; no-record twin fails"
+    },
+    {
+     "inv_id": "AW.stands",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_ConfirmedStands",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; cut twin fails"
     },
     {
      "inv_id": "AD.halt",
@@ -5393,8 +5474,8 @@
      "inv_id": "AW.names",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_LifecycleNamesHalt",
-     "kind": "safety",
+     "symbol": "Prop_LifecycleNamesHalt",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; anytarget twin fails"
     },
@@ -5406,6 +5487,15 @@
      "kind": "safety",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "AW.byname",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_ResumedByName",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; join twin fails"
     }
    ],
    "claims": [
@@ -6082,8 +6172,8 @@
      "inv_id": "AW.holder",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_HaltFromHolder",
-     "kind": "safety",
+     "symbol": "Prop_HaltFromHolder",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; stranger twin fails"
     },
@@ -6091,8 +6181,8 @@
      "inv_id": "AW.names",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_LifecycleNamesHalt",
-     "kind": "safety",
+     "symbol": "Prop_LifecycleNamesHalt",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; anytarget twin fails"
     },
@@ -6113,6 +6203,51 @@
      "kind": "safety",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; discard twin fails"
+    },
+    {
+     "inv_id": "AW.nolost",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_NoHaltLost",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained, drop-second and join twins fail"
+    },
+    {
+     "inv_id": "AW.bound",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_PauseBounded",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained twin fails"
+    },
+    {
+     "inv_id": "AW.once",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_LatchOnce",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; no-record twin fails"
+    },
+    {
+     "inv_id": "AW.stands",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_ConfirmedStands",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; cut twin fails"
+    },
+    {
+     "inv_id": "AW.byname",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_ResumedByName",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; join twin fails"
     }
    ],
    "claims": [
@@ -6520,8 +6655,8 @@
      "inv_id": "AW.holder",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_HaltFromHolder",
-     "kind": "safety",
+     "symbol": "Prop_HaltFromHolder",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; stranger twin fails"
     },
@@ -6533,6 +6668,42 @@
      "kind": "safety",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; discard twin fails"
+    },
+    {
+     "inv_id": "AW.nolost",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_NoHaltLost",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained, drop-second and join twins fail"
+    },
+    {
+     "inv_id": "AW.bound",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Inv_PauseBounded",
+     "kind": "safety",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; chained twin fails"
+    },
+    {
+     "inv_id": "AW.once",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_LatchOnce",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; no-record twin fails"
+    },
+    {
+     "inv_id": "AW.stands",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_ConfirmedStands",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; cut twin fails"
     },
     {
      "inv_id": "AD.halt",
@@ -6673,8 +6844,8 @@
      "inv_id": "AW.names",
      "model": "accord_halt",
      "source": "formal/accord_halt/AccordHaltRow.tla",
-     "symbol": "Inv_LifecycleNamesHalt",
-     "kind": "safety",
+     "symbol": "Prop_LifecycleNamesHalt",
+     "kind": "safety-temporal",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes; anytarget twin fails"
     },
@@ -6686,6 +6857,15 @@
      "kind": "safety",
      "claim_id": "CLM-halt-one-row",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "AW.byname",
+     "model": "accord_halt",
+     "source": "formal/accord_halt/AccordHaltRow.tla",
+     "symbol": "Prop_ResumedByName",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-halt-one-row",
+     "verdict": "closes; join twin fails"
     }
    ],
    "claims": [
@@ -9499,6 +9679,30 @@
      ]
     },
     {
+     "claim_id": "CLM-agent-added-keys",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-keeps-at-self",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-self-roster-key-id",
      "cc_ref": "3.3.6.4",
      "status": "staged",
@@ -9770,10 +9974,19 @@
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze",
+     "inv_id": "TR.pred.step",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_FreezeAdoptionOnly",
+     "symbol": "Prop_PredecessorSet",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-standing-verdict",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.behind",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_AckClosesBehind",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
@@ -12101,6 +12314,30 @@
        "ticket": "CIRISPersist#1116"
       }
      ]
+    },
+    {
+     "claim_id": "CLM-agent-added-keys",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-keeps-at-self",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
     }
    ],
    "promised_by": [
@@ -12562,10 +12799,19 @@
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze",
+     "inv_id": "TR.pred.step",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_FreezeAdoptionOnly",
+     "symbol": "Prop_PredecessorSet",
+     "kind": "safety-temporal",
+     "claim_id": "CLM-standing-verdict",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.behind",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_AckClosesBehind",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
@@ -14814,6 +15060,18 @@
        ]
       }
      ]
+    },
+    {
+     "claim_id": "CLM-occurrence-class-at-self",
+     "cc_ref": "3.3.7",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1399"
+      }
+     ]
     }
    ],
    "promised_by": [
@@ -14974,6 +15232,18 @@
        "symbols": [
         "covers"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-occurrence-class-at-self",
+     "cc_ref": "3.3.7",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1399"
       }
      ]
     }
@@ -16227,6 +16497,18 @@
        "ticket": "CIRISEdge#953"
       }
      ]
+    },
+    {
+     "claim_id": "CLM-row-own-content",
+     "cc_ref": "3.1.3.3",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
     }
    ],
    "promised_by": [
@@ -16490,6 +16772,18 @@
       {
        "kind": "staged",
        "ticket": "CIRISEdge#953"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-row-own-content",
+     "cc_ref": "3.1.3.3",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
       }
      ]
     }
@@ -16820,6 +17114,18 @@
       {
        "kind": "staged",
        "ticket": "CIRISEdge#953"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-row-own-content",
+     "cc_ref": "3.1.3.3",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
       }
      ]
     }
@@ -17675,6 +17981,18 @@
      ]
     },
     {
+     "claim_id": "CLM-foreign-revocation-no-standing",
+     "cc_ref": "2.4.1.1",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-retraction-unless",
      "cc_ref": "2.4.1.1",
      "status": "normative",
@@ -17996,6 +18314,30 @@
        "ticket": "CIRISPersist#1116"
       }
      ]
+    },
+    {
+     "claim_id": "CLM-agent-added-keys",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-keeps-at-self",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
     }
    ],
    "promised_by": [
@@ -18259,6 +18601,18 @@
       {
        "kind": "staged",
        "ticket": "CIRISEdge#953"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-row-own-content",
+     "cc_ref": "3.1.3.3",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
       }
      ]
     }
@@ -25258,6 +25612,86 @@
      ]
     },
     {
+     "claim_id": "CLM-agent-forgetting",
+     "cc_ref": "4.4.3.19",
+     "status": "established",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "ciris_engine/logic/services/governance/consent/forgetting.py",
+       "symbols": [
+        "Forgetting.sweep"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_after_14_days_without_a_word_nothing_of_theirs_is_left"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_a_message_begins_the_14_days_anew"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_nobody_else_is_forgotten"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_a_withdrawal_forgets_at_once"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_each_process_forgets_what_it_has_itself"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting_wiring.py",
+       "symbols": [
+        "test_a_message_on_any_adapter_begins_the_14_days_anew"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting_wiring.py",
+       "symbols": [
+        "test_housekeeping_asks_every_time_but_not_during_a_halt"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/adapters/api/test_what_is_said_about_forgetting.py",
+       "symbols": [
+        "test_the_consent_page_claims_only_what_is_built"
+       ]
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-scope-infra-relay",
      "cc_ref": "4.4.3.19",
      "status": "established",
@@ -29738,29 +30172,47 @@
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.fork",
+     "inv_id": "TR.count",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_ForkNeverFreezes",
+     "symbol": "Inv_InForceByCount",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze",
+     "inv_id": "TR.receipts",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_FreezeAdoptionOnly",
+     "symbol": "Inv_ReceiptsMoveNoHead",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze.step",
+     "inv_id": "TR.behind",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Prop_FreezeAdoptionOnly",
-     "kind": "safety-temporal",
+     "symbol": "Inv_AckClosesBehind",
+     "kind": "safety",
+     "claim_id": "CLM-standing-verdict",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.selffork",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_SelfForkVoid",
+     "kind": "safety",
+     "claim_id": "CLM-standing-verdict",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "TR.onesay",
+     "model": "trust_root",
+     "source": "formal/trust_root/TrustRootVerdict.tla",
+     "symbol": "Inv_OneSay",
+     "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
     },
@@ -33989,6 +34441,30 @@
        "ticket": "CIRISPersist#1116"
       }
      ]
+    },
+    {
+     "claim_id": "CLM-agent-added-keys",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-keeps-at-self",
+     "cc_ref": "3.3.6",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
     }
    ],
    "promised_by": [
@@ -34315,10 +34791,10 @@
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze",
+     "inv_id": "TR.onesay",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_FreezeAdoptionOnly",
+     "symbol": "Inv_OneSay",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
@@ -34596,6 +35072,18 @@
        "symbols": [
         "Inv_AntiGoodhart"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-foreign-revocation-no-standing",
+     "cc_ref": "2.4.1.1",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
       }
      ]
     },
@@ -34670,10 +35158,10 @@
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze",
+     "inv_id": "TR.onesay",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_FreezeAdoptionOnly",
+     "symbol": "Inv_OneSay",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
@@ -34951,6 +35439,18 @@
        "symbols": [
         "Inv_AntiGoodhart"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-foreign-revocation-no-standing",
+     "cc_ref": "2.4.1.1",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
       }
      ]
     },
@@ -35025,10 +35525,10 @@
      "verdict": "closes"
     },
     {
-     "inv_id": "TR.freeze",
+     "inv_id": "TR.onesay",
      "model": "trust_root",
      "source": "formal/trust_root/TrustRootVerdict.tla",
-     "symbol": "Inv_FreezeAdoptionOnly",
+     "symbol": "Inv_OneSay",
      "kind": "safety",
      "claim_id": "CLM-standing-verdict",
      "verdict": "closes"
@@ -35306,6 +35806,18 @@
        "symbols": [
         "Inv_AntiGoodhart"
        ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-foreign-revocation-no-standing",
+     "cc_ref": "2.4.1.1",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
       }
      ]
     },
@@ -42554,6 +43066,18 @@
        ]
       }
      ]
+    },
+    {
+     "claim_id": "CLM-occurrence-class-at-self",
+     "cc_ref": "3.3.7",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISPersist#1399"
+      }
+     ]
     }
    ],
    "promised_by": [
@@ -45449,6 +45973,86 @@
        "path": "ciris_engine/logic/services/governance/consent/service.py",
        "symbols": [
         "ConsentService.grant_consent"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-forgetting",
+     "cc_ref": "4.4.3.19",
+     "status": "established",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "ciris_engine/logic/services/governance/consent/forgetting.py",
+       "symbols": [
+        "Forgetting.sweep"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_after_14_days_without_a_word_nothing_of_theirs_is_left"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_a_message_begins_the_14_days_anew"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_nobody_else_is_forgotten"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_a_withdrawal_forgets_at_once"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_each_process_forgets_what_it_has_itself"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting_wiring.py",
+       "symbols": [
+        "test_a_message_on_any_adapter_begins_the_14_days_anew"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting_wiring.py",
+       "symbols": [
+        "test_housekeeping_asks_every_time_but_not_during_a_halt"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/adapters/api/test_what_is_said_about_forgetting.py",
+       "symbols": [
+        "test_the_consent_page_claims_only_what_is_built"
        ]
       }
      ]
@@ -52267,6 +52871,18 @@
      ]
     },
     {
+     "claim_id": "CLM-row-own-content",
+     "cc_ref": "3.1.3.3",
+     "status": "staged",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "staged",
+       "ticket": "CIRISConstitution#265"
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-load-bearing-reachability",
      "cc_ref": "6.1.5",
      "status": "established",
@@ -54880,6 +55496,86 @@
      ]
     },
     {
+     "claim_id": "CLM-agent-forgetting",
+     "cc_ref": "4.4.3.19",
+     "status": "established",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "ciris_engine/logic/services/governance/consent/forgetting.py",
+       "symbols": [
+        "Forgetting.sweep"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_after_14_days_without_a_word_nothing_of_theirs_is_left"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_a_message_begins_the_14_days_anew"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_nobody_else_is_forgotten"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_a_withdrawal_forgets_at_once"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_each_process_forgets_what_it_has_itself"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting_wiring.py",
+       "symbols": [
+        "test_a_message_on_any_adapter_begins_the_14_days_anew"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting_wiring.py",
+       "symbols": [
+        "test_housekeeping_asks_every_time_but_not_during_a_halt"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/adapters/api/test_what_is_said_about_forgetting.py",
+       "symbols": [
+        "test_the_consent_page_claims_only_what_is_built"
+       ]
+      }
+     ]
+    },
+    {
      "claim_id": "CLM-scope-infra-relay",
      "cc_ref": "4.4.3.19",
      "status": "established",
@@ -54975,6 +55671,86 @@
         "I4",
         "I5",
         "I6"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-forgetting",
+     "cc_ref": "4.4.3.19",
+     "status": "established",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "ciris_engine/logic/services/governance/consent/forgetting.py",
+       "symbols": [
+        "Forgetting.sweep"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_after_14_days_without_a_word_nothing_of_theirs_is_left"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_a_message_begins_the_14_days_anew"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_nobody_else_is_forgotten"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_a_withdrawal_forgets_at_once"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_each_process_forgets_what_it_has_itself"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting_wiring.py",
+       "symbols": [
+        "test_a_message_on_any_adapter_begins_the_14_days_anew"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting_wiring.py",
+       "symbols": [
+        "test_housekeeping_asks_every_time_but_not_during_a_halt"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/adapters/api/test_what_is_said_about_forgetting.py",
+       "symbols": [
+        "test_the_consent_page_claims_only_what_is_built"
        ]
       }
      ]
@@ -55331,6 +56107,86 @@
        "path": "ciris_engine/logic/services/governance/consent/service.py",
        "symbols": [
         "ConsentService.grant_consent"
+       ]
+      }
+     ]
+    },
+    {
+     "claim_id": "CLM-agent-forgetting",
+     "cc_ref": "4.4.3.19",
+     "status": "established",
+     "join": "by_section",
+     "evidence": [
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "ciris_engine/logic/services/governance/consent/forgetting.py",
+       "symbols": [
+        "Forgetting.sweep"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_after_14_days_without_a_word_nothing_of_theirs_is_left"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_a_message_begins_the_14_days_anew"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_nobody_else_is_forgotten"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_a_withdrawal_forgets_at_once"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting.py",
+       "symbols": [
+        "test_each_process_forgets_what_it_has_itself"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting_wiring.py",
+       "symbols": [
+        "test_a_message_on_any_adapter_begins_the_14_days_anew"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/ciris_engine/logic/services/governance/consent/test_forgetting_wiring.py",
+       "symbols": [
+        "test_housekeeping_asks_every_time_but_not_during_a_halt"
+       ]
+      },
+      {
+       "kind": "impl",
+       "repo": "CIRISAgent",
+       "path": "tests/adapters/api/test_what_is_said_about_forgetting.py",
+       "symbols": [
+        "test_the_consent_page_claims_only_what_is_built"
        ]
       }
      ]
@@ -59413,6 +60269,9 @@
    "2.4.1.1": "after_refusal",
    "2.6.1.7": "after_refusal"
   },
+  "kid_not_of_iss": {
+   "2.6.1.7": "after_refusal"
+  },
   "lawful_access": {
    "4.4.3.12": "bold"
   },
@@ -59474,7 +60333,8 @@
    "3.1.3.2": "after_refusal"
   },
   "mesh_config": {
-   "4.2.1.4": "after_refusal"
+   "4.2.1.4": "after_refusal",
+   "8.3.4": "after_refusal"
   },
   "minor_data_handling": {
    "4.4.3.12": "bold"

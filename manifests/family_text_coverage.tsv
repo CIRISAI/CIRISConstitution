@@ -18,7 +18,7 @@ accord:*	may_carry_under	text	derived
 accord:*	standing_act	text	derived
 accord:*	room_content	text	derived
 accord:*	names_stands_on	text	derived
-accord:human_dignity	signer_rule	cited	code-v61
+accord:human_dignity	signer_rule	text	cc-table
 accord:human_dignity	cosign_rule	cited	code-v61
 accord:human_dignity	subject_rule	unstated	mixed
 accord:human_dignity	polarity	text	code-v61
@@ -2070,7 +2070,7 @@ identity:canonical_binding:{canonical_hash}	may_carry_under	text	derived
 identity:canonical_binding:{canonical_hash}	standing_act	text	derived
 identity:canonical_binding:{canonical_hash}	room_content	text	derived
 identity:canonical_binding:{canonical_hash}	names_stands_on	text	derived
-identity:occurrence	signer_rule	cited	code-v61
+identity:occurrence	signer_rule	text	cc-table
 identity:occurrence	cosign_rule	text	prose
 identity:occurrence	subject_rule	unstated	code-v61
 identity:occurrence	polarity	text	code-v61
@@ -2729,7 +2729,7 @@ objection:{state}	freshness	unstated	generic
 objection:{state}	replication	unstated	mixed
 objection:{state}	body	text	cc-table
 objection:{state}	fold	text	cc-table
-objection:{state}	subject_may_withdraw	text	derived
+objection:{state}	subject_may_withdraw	cited	quote
 objection:{state}	accountability_record	text	derived
 objection:{state}	may_carry_under	text	derived
 objection:{state}	standing_act	text	derived

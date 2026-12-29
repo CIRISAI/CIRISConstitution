@@ -4,8 +4,8 @@
 **Status**: draft, proposed for CIRISConstitution. Not frozen, not signed.
 **Owner**: CIRISConstitution (CC), at `csd/CSD.md`.
 **Depends on**: BCP 14; CC `manifests/ui_primitives.json`, `manifests/transitions.json`,
-`manifests/namespace_registry.json`, `manifests/topology_vocabulary.json`; HSL (`draft-moore-ciris-hsl-00`, spec
-`ciris/hsl/0`) for Section 9 only.
+`manifests/namespace_registry.json`, `manifests/family_model.json`, `manifests/topology_vocabulary.json`; HSL
+(`draft-moore-ciris-hsl-00`, spec `ciris/hsl/0`) for Section 9 only.
 
 ## Abstract
 
@@ -16,9 +16,9 @@ before it acts for them (L6); and that it sends only what it showed (L7, L12).
 The rest of this text is the format and the checks that make the contract refusable before the screen is built. A card
 describes one screen of a CIRIS client as data that a tool can check. It names the mission the screen serves, the fields
 it shows, the states it draws, the routes it reads and writes, the inputs it is a function of, what the person can do,
-and a flow that a machine runs. This text defines the card, the registry it cites, the thirteen laws every screen keeps
-and a fourteenth that is a ratchet, the checks, and a designed profile that binds a claim to the server edition it was
-made under.
+and a flow that a machine runs. This text defines the card, the registry it cites, the thirteen laws every screen keeps,
+a fourteenth that is a ratchet and a fifteenth that a runner holds, the checks, and a designed profile that binds a
+claim to the server edition it was made under.
 
 ## 1. Introduction and scope
 
@@ -203,6 +203,7 @@ names one screen.
 registry_sha256: <pin of the namespace registry>
 fields:
   - ceg: <family>
+    member: <member>           # optional: one member of a row of that family
     use: display-only          # read | display-only | emit
     type: float
     example: 0.68
@@ -218,6 +219,7 @@ screen contract are one table.
 | key | meaning | checked against |
 |---|---|---|
 | `ceg` | the family, spelled as the namespace registry spells it | the pinned registry, or the reserved `x_private:` prefix |
+| `member` | optional: the member of a row of that family that the value is | the members CC types for that row |
 | `use` | `read`, `display-only` or `emit` | the registry's `reserved` and `reserved_rule` |
 | `type` | `string`, `int`, `float`, `bool`, `enum[...]`, `list[...]`, `timestamp`, `unconfirmed` | the route, from `building` |
 | `example` | a literal as it would arrive | its shape only |
@@ -227,6 +229,17 @@ screen contract are one table.
 
 An `emit` on a reserved family that this component does not own MUST fail at load. An `example` SHOULD be a redacted
 real value, and an invented one where none exists. It MUST NOT be a live credential or key.
+
+**A member of a row.** A row MAY carry `member:` beside `ceg:`. The value drawn is then that member of a row of that
+family, and the row's `ceg` MUST be a registered family. A checker MUST resolve the name against the members CC types
+for the row: those every row's envelope carries (CC 2.6.1.4), and those the family's own rule carries. CC's
+`manifests/signed_object_v2.cddl` types the envelope, and the `body` cell of CC's `manifests/family_model.json` lists a
+family's members. A name that neither carries MUST fail.
+
+**The private-use prefix on a card.** `x_private:<name>` marks a value that no row of a registered family carries, such
+as a node's composed answer or a card's own local. It also marks a member whose shape CC does not publish, as CC 3.3.13
+leaves the members of a Source struct to their owner. It is not the Private Use family of CC 3.1.7, and a checker
+checks nothing after the prefix. A card SHOULD NOT use it for a member that CC types.
 
 **Parameterised families.** A card that binds a placeholder segment states it, as `bind: {domain: medical}`, and a
 checker MUST validate each segment against its class. Case is byte-exact, and a consumer MUST NOT fold it. A malformed
@@ -297,8 +310,9 @@ What a screen draws is decided by exactly three kinds of input and nothing else 
 A `text` local is modelled as blank or filled. The registry's `read_outcomes` give the meaning of each outcome.
 
 A context value is settled before the screen opens, and it is never a node's answer. A fact of the device that the
-shell knows without asking, such as whether a camera can be used, is context. A change of a context value ends the run,
-and the screen opens again under the new value. Anything a node says is a read.
+shell knows without asking, such as whether a camera can be used, is context. The kind of device the shell runs on is
+such a fact, and the key `platform` names it. A change of a context value ends the run, and the screen opens again under
+the new value. Anything a node says is a read.
 
 ### 4.1 Refusal is an answer
 
@@ -319,6 +333,17 @@ and whether it is confirmed.
 A **write in flight** runs past its press. It is `pending` from the press, and then `done` (the node answered; a refusal
 is an answer) or `failed` (no answer). A write that declares nothing is instantaneous. The registry's `write_outcomes`
 name the three outcomes.
+
+### 4.4 A read asked again
+
+A screen MAY ask a read again over the same inputs, by the effect `reask` (Section 7.4). The read keeps its outcome
+until a new answer lands: `ok` with its answer drawn in its own state, or `failed`. From `idle` or `pending`, `reask`
+is `ask`.
+
+A re-read that gets no answer leaves a failed read failed, and leaves a held answer **stale**. The answer stays stale
+until a re-read is answered, or until the answer is let go. An answered read is `ok` whether or not a re-read is
+pending, and whether or not its answer is stale. L3 states what a stale answer owes. L11 is unchanged: a changed input
+drops the answer, stale or not.
 
 ## 5. The registry and the tag grammar
 
@@ -392,13 +417,14 @@ anywhere but between a root and one of its own slots.
 
 `csd:shows` rows cite CC's `manifests/namespace_registry.json`. The pin is `registry_sha256`, the grammar hash, which a
 wording edit does not move. A card MUST fail at load when a `ceg` family does not resolve in the pinned registry.
+Section 3.5 states how a `member:` resolves, and what the `x_private:` prefix means on a card.
 
 ## 6. The laws
 
-Thirteen laws bind every Behavioural card, and a fourteenth, L14, is held as a ratchet. A checker MUST hold each of L1
-to L13 in every reachable state of the card. CC's registry lists L1 to L13 in short form under `laws`. This section is
-their normative text. A conflict between the two is an error to report to the owner of this standard, and neither wins
-silently.
+Thirteen laws bind every Behavioural card in each of its states. A fourteenth, L14, is held as a ratchet, and a
+fifteenth, L15, on the drawn screen. A checker MUST hold each of L1 to L13 in every reachable state of the card. CC's
+registry lists L1 to L13 and L15 in short form under `laws`. This section is their normative text. A conflict between
+the two is an error to report to the owner of this standard, and neither wins silently.
 
 CC is asked to model-check the laws in a `formal/csd/`, generated from `manifests/transitions.json` and
 `manifests/ui_primitives.json`. That directory is proposed and does not exist. Until it does, nothing but a conforming
@@ -422,8 +448,17 @@ A number drawn from a write in flight MUST be what the node answered, or this de
 device count MUST be drawn as sent, and MUST NOT be drawn as received, stored or delivered. Anything about what the node
 holds MUST NOT be drawn until the node answers.
 
-A write with no answer MUST NOT be drawn as refused, and `on_fail` MUST NOT have the same effects as `on_refused`. After
-a failed read, the last answer MUST NOT stay on screen under an error line.
+A write with no answer MUST NOT be drawn as refused, and `on_fail` MUST NOT have the same effects as `on_refused`, or
+as any entry of it. After a failed `ask`, the last answer MUST NOT stay on screen under an error line.
+
+A read asked again keeps what it holds (Section 4.4). While an answer is held, its StateBlock MUST stay in that
+answer's state, and MUST NOT draw `loading` or `error`. After a failed read, a `reask` MUST leave `error` drawn until an
+answer lands. While the held answer is stale, the StateBlock MUST draw its `freshness`
+slot, and it MUST NOT draw the slot otherwise. `freshness` MUST say when the held answer was read, and that the last
+read failed.
+
+A refusal MUST take the entry of `on_refused` for the reason id it carries, where the write lists that id (Section
+7.1). Every other refusal MUST take the entry `other`.
 
 **L4. An honest number.** A Metric MUST show a value only when its read was answered and the value was sent. A default
 zero MUST NOT be drawn as the node's number. A Metric bound to a write in flight MUST declare `count: sent` and MUST be
@@ -451,9 +486,10 @@ Where the cell's `when` is `if_widens`, the card MUST decide widening by the res
 
 > Widening is read from where a row is entered: a row placed at the scope of the surface it is entered on does not
 > widen, and a person's own space is the surface at `self`. A row placed at any other scope but `self` widens, as
-> sharing from one's own space into a room, forwarding to another room or posting wider than the room does. A withdrawal
-> is one step where the signer's node keeps the signer's own copy, since attesting again is its way back (CC 2.4.1.1).
-> (CC 4.5.13)
+> sharing from one's own space into a room, forwarding to another room or posting wider than the room does. A row
+> addressed to one recipient is placed at that recipient too (CC 2.1), so it widens unless it is entered on a surface of
+> that recipient alone. A withdrawal is one step where the signer's node keeps the signer's own copy, since attesting
+> again is its way back (CC 2.4.1.1). (CC 4.5.13)
 
 A write therefore states two scopes. `row.scope` is where the row is placed. `entered_at` is the scope of the surface it
 is entered on, as the paragraphs below place it. The meaning of each `when` value is the manifest's `_meta.widens_when`,
@@ -462,8 +498,13 @@ which this standard does not restate.
 On a card that reads `circle`, a write that names one circle as its surface MUST be sent only while the card is opened
 in that circle. A checker MUST walk the card's states and hold it.
 
-A scope is a circle, and its group where the circle has more than one. A row placed in another group of the same circle
-therefore widens.
+A scope is one of the seven values of `cohort_scope` (CC 2.1), and its group where the scope has more than one. A row
+placed in another group of the same scope therefore widens. A circle is a place of the shell, and a card opened in one
+is at the scope of that name. The `federation` circle is where the three scopes of the Commons are read (CC 5.2). Each
+of the three is a scope of its own, so a row placed at `species` or `biosphere` from a surface at `federation` widens.
+
+A row addressed to one recipient states `self`, and the quoted rule places it at that recipient too. No `entered_at` of
+this standard names a surface of one recipient alone, so such a row widens on every card.
 
 A write is drawn on a row where every act that issues it declares one `per:`, and an ItemRow that declares the same
 `per:` is present wherever such an act is. It is entered at the scope of that row's item where both of these hold.
@@ -475,7 +516,8 @@ A write is drawn on a row where every act that issues it declares one `per:`, an
 Such a write MUST say `entered_at: item`, and no other write MAY say it. An entry of a DestinationPicker is not an
 ItemRow. The scope of a row's item is the scope of the surface that the row opens. A row that opens no surface in one
 scope has no such scope. A ScopePill MUST draw a scope that a read serves, and MUST NOT draw a grouping of the client's
-own. On an ItemRow it MUST draw the scope of that row's item, and no other scope that the item reports.
+own. It MUST name the scope by its own name, one of the seven, so a row at `species` MUST NOT be drawn under the pill
+of `federation`. On an ItemRow it MUST draw the scope of that row's item, and no other scope that the item reports.
 
 A share or a forward sends a thing that was chosen before its destination. It is entered where that thing was chosen. A
 thing chosen on an ItemRow whose ScopePill draws its scope is chosen at that scope. Any other thing is chosen at the
@@ -581,6 +623,15 @@ a card that gains a dead end fails with one example state, and a card that loses
 parts is not counted. A dead end that the card does not mean is a mismatch between card and code, to fix and not to
 record. A model checker that runs with deadlock checking off cannot see it, so the explorer's own count holds it.
 
+**L15. A declared order.** An instance MAY declare `before:`, naming another instance of the same card (Section 7.2).
+Where both are present, the first MUST be drawn before the second in reading order. Reading order is the order in which
+the layout presents its parts to a reader of the locale, whether or not a part is scrolled into view. Where an instance
+is drawn once per element, the order binds each of its elements.
+
+The card model has no layout, so no exploration of a card holds this law. A runner MUST fail a step in which both are
+on screen and the second precedes the first. A checker MUST fail a `before:` that names no instance of the card, or
+names its own. It MUST fail an order that runs in a circle, and a pair that no reachable state draws together.
+
 ### 6.1 Where the laws come from (informative)
 
 The laws sort by how much of each CC's work carries. A pass carries no more than this.
@@ -599,8 +650,10 @@ The laws sort by how much of each CC's work carries. A pass carries no more than
   `shown_digest` is its natural anchor.
 - **Registry:** L13, with the write-in-flight laws, held by CC `formal/screen` over writes in flight. The write that
   signs no row, and a stop with its placement, are held by the same model. A write that signs no row has no cell of the
-  transition table.
-- **Checker-held:** L14. It has no source in the Constitution, and the registry does not list it among its thirteen.
+  transition table. The same model holds what a pill names (L6), a read asked again and the entry a refusal takes (L3).
+- **Checker-held:** L14. It has no source in the Constitution, and the registry does not list it.
+- **Runner-held:** L15. It has no source in the Constitution. The card model has no layout, so a runner holds the order
+  on the drawn screen, and a checker holds only that the declaration is well formed.
 
 This standard does not compose CC's kernel with the card model. A card MUST NOT claim that anything checks one against
 the other.
@@ -623,7 +676,7 @@ Six of them are breaks of a write that signs no row, or of a stop (L6).
 - `stop_confirm_asks_more`: ask for more than the one step in the confirmation of a stop, such as a reason, a typed word
   or a wait.
 
-Six of them are breaks of where a write is entered (L6).
+Eight of them are breaks of where a write is entered (L6).
 
 - `row_entry_undrawn`: read a row that does not draw its scope as a surface at that scope, for a write drawn on it or
   for a thing chosen on it.
@@ -635,6 +688,23 @@ Six of them are breaks of where a write is entered (L6).
   a row placed at `self` is confirmed.
 - `group_ignored`: read a scope by its circle alone, so that a row placed in another group of the same circle does not
   widen.
+- `commons_one_scope`: read the three scopes of the Commons as one scope, so that a row placed at `species` or
+  `biosphere` from a surface at `federation` does not widen.
+- `addressed_as_self`: read a row addressed to one recipient as placed at `self` alone, so that it does not widen.
+
+One is a break of what a ScopePill draws (L6).
+
+- `pill_folds_commons`: draw the pill of `federation` on a row placed at `species` or `biosphere`.
+
+Three are breaks of a read asked again (L3).
+
+- `reread_as_loading`: draw `loading` while a read that holds an answer or a failure is asked again.
+- `stale_unmarked`: draw a held answer whose last re-read got no answer without `freshness`.
+- `freshness_kept`: keep `freshness` drawn once a re-read is answered.
+
+One is a break of the entry a refusal takes (L3).
+
+- `refusal_remedy_crossed`: take the entry of one listed reason id for a refusal that carries another id or none.
 
 ## 7. The blocks
 
@@ -665,6 +735,7 @@ writes:
     row: {family: "example:{state}", verb: attest, scope: community}
     entered_at: circle
     confirm: true
+    refusals: [example.already_dismissed]    # the refusals this card draws apart (L3)
   add:
     row: {family: "example:{version}", verb: attest, scope: circle}
     entered_at: circle
@@ -683,10 +754,14 @@ and compare it with `idle`, `pending`, `failed` or `done`. `observed_by:` is exp
 
 **Rows.** Every write MUST declare `confirm:` and `row:`. A row names its family, its verb, and its `scope:`. The family
 MUST resolve in the pinned namespace registry. The verb MUST be one of the registry's write verbs. The scope MUST be one
-circle, the context `circle`, an enum local whose values are all circles, or `item`. `item` is the scope of the item of
-the row the write is drawn on (L6), and only a write drawn on a row MAY place its row there. An `entered_at`
-MUST be one circle, the context `circle`, or `item` where L6 allows it. A checker MUST read `item` as equal to `item`
-alone. The door judges a row at one scope. `row: null` is for a write that puts no row on the node, and it MUST say so.
+of the seven values of `cohort_scope`, the context `circle`, an enum local whose values are all among the seven, or
+`item`. `item` is the scope of the item of the row the write is drawn on (L6), and only a write drawn on a row MAY place
+its row there. An `entered_at` MUST be one circle, the context `circle`, or `item` where L6 allows it. A checker MUST
+read `item` as equal to `item` alone. The door judges a row at one scope. `row: null` is for a write that puts no row on
+the node, and it MUST say so.
+
+A row addressed to one recipient states `scope: self` and `addressed: true`. Where its cell's `when` is `if_widens`,
+the write MUST be `confirm: true`, as L6 reads an addressed row.
 
 **Confirmed by a step, or by a held answer.** L6 says that a write which widens or has no way back is confirmed. A
 ConfirmSheet usually confirms it, and `confirm: true` says so. A ruling MAY confirm a write another way, and the card
@@ -808,6 +883,14 @@ declared on the write: `answers: [user, node]`. Its `on_ok` is then a mapping wi
 by it. `refused` and `failed` are not kinds. A read has no such member: what a read's answer tells apart is a `carries:`
 enum.
 
+**The refusals a card draws apart.** A write MAY list `refusals: [id, ...]`, the reason ids whose refusals the card
+draws differently. Its `on_refused` is then a mapping with exactly one entry per listed id and one entry `other`:
+`on_refused: {example.already_dismissed: [...], other: [...]}`. A plain list, a missing id, an extra id or a missing
+`other` MUST fail there, and so MUST a mapping on a write that lists no `refusals:`. A checker MUST explore each entry
+as its own branch. A node can send an id that the card does not list, and `other` is its entry, as it is for a refusal
+that carries no id. That a listed id is one the node sends is the author's claim, as `keyed_on:` is. A preview MAY list
+`refusals:` too, and the `on_refused` of its `call` then takes the same shape.
+
 A re-read of a read that nothing draws is not a re-read. When every read an `on_fail` asks is one that nothing draws,
 the same `on_fail` MUST also `set:` a local that a line of the view shows, such as a "not confirmed" line.
 
@@ -876,7 +959,10 @@ Every instance has `present:` and its default is always. A Field or Choice names
 names `shown:` and what MUST have been `sent:`. A ConfirmSheet names the guard it stays open `while:` and what its
 confirm does. A ConfirmSheet or Action that sends a write lists under `shows:` the sent values it draws itself.
 
-A StateBlock MUST give one guard per state. L2 requires that exactly one holds in every reachable state.
+A StateBlock MUST give one guard per state. L2 requires that exactly one holds in every reachable state. It gives no
+guard for `freshness`: the slot is drawn while the read's held answer is stale, and at no other time (L3).
+
+An instance MAY declare `before: <instance>`, the id of another instance of the same card (L15).
 
 ### 7.3 `csd:acts`
 
@@ -900,6 +986,7 @@ MUST parse it into a tree. It MUST NOT hand a guard to an interpreter as written
 | `set` | give a bool or enum local a value, or blank a text |
 | `toggle` | flip a bool |
 | `ask` | start a read; the old answer is dropped first |
+| `reask` | start a read again over the same inputs; the read keeps its outcome until a new answer lands (Section 4.4) |
 | `call` | ask the node for a preview, with `on_ok`, `on_refused` and `on_fail` |
 | `drop` | let go of a read, a preview, a local value, or a write in flight |
 | `open` | open a ConfirmSheet |
@@ -1173,12 +1260,15 @@ A **case** is one outcome of one member that a Behavioural card declares. It is 
 - Each value of a carried enum that holds an outcome word, such as `refused`, `failed`, `not_served`, `not_here`,
   `done`, `recorded`, `applied` or `offered`.
 - A write's `done`, `refused` and `failed`, and one case per kind of a write that declares `answers:`.
+- For a write that lists `refusals:`, one case per listed id and one for `other`, in place of its `refused`.
 
-A member MAY list `reasons: [id, ...]`, which adds a case `member=refused:<id>` for each id. A case is written `<card>
-<member>=<outcome>`. Its entry says its kind, whether a confirm comes first, and the view tags that a `present:` or
-`shown:` guard draws for it. That list is syntactic, so it MAY over-approximate, and it is empty where no guard names
-the outcome. A checker MUST fail when the committed list of cases is not what the cards generate. A chain card (Section
-7.1) contributes each of its cases once per card that cites it, with the context in the case id.
+A member MAY list `reasons: [id, ...]`, which adds a case `member=refused:<id>` for each id. The cases of a write that
+lists `refusals:` are written `<write>=refused:<id>` and `<write>=refused:other`, and an id that both keys list is one
+case. A case is written `<card> <member>=<outcome>`. Its entry says its kind, whether a confirm comes first, and the
+view tags that a `present:` or `shown:` guard draws for it. That list is syntactic, so it MAY over-approximate, and it
+is empty where no guard names the outcome. A checker MUST fail when the committed list of cases is not what the cards
+generate. A chain card (Section 7.1) contributes each of its cases once per card that cites it, with the context in the
+case id.
 
 A test covers a case with one comment line that names it, `csd-case: <case>`. A marker that names a case that no card
 declares MUST fail, because the test claims something the card does not say. A malformed marker MUST fail, and so MUST a
@@ -1489,7 +1579,10 @@ fails unless every one goes red. It MUST plant at least:
   confirm, and a stop whose confirm asks for more than one step;
 - a `step` write whose cost is not drawn, a `held` write sent before its outcome, and a hand-off that the chain does not
   cite back;
-- an id in one of two joined files and not the other, and a bool that is neither `facet` nor `absent_route`.
+- an id in one of two joined files and not the other, and a bool that is neither `facet` nor `absent_route`;
+- a re-read drawn as `loading`, a stale answer with no `freshness`, and a refusal that takes the entry of another id;
+- a pill that draws one scope of the Commons as another, an addressed row left to one step, a `member:` that its family
+  does not carry, and a `before:` that names no instance.
 
 It MUST also plant cases that MUST stay green, such as a message at the surface's own scope, a decline, and a write in
 flight with its Stop, each in one step. A checker that reads a second model of the same card SHOULD require the two to
@@ -1506,13 +1599,15 @@ A card that passes says nothing about the matters below. A reader MUST NOT infer
 
 1. **It is not a proof about code.** The model reads the card. The code is tied to it only through tags, which flows
    also drive. A screen whose code disagrees with its card in a way the tags do not show passes.
-2. **Time,** and the order of two requests in flight, beyond "an answer for an older question is not drawn".
-3. **What a write's answer says** beyond done, refused or unanswered.
+2. **Time,** and the order of two requests in flight, beyond "an answer for an older question is not drawn". No law
+   says how often a screen asks again, or how old a held answer can grow.
+3. **What a write's answer says** beyond done, refused or unanswered, the kinds of `answers:` and the listed
+   `refusals:` aside.
 4. **More than one element.** A `per:` instance is checked for one. That two do not interfere is carried by the key in
    the tag.
 5. **Text content.** A text is blank or filled, and whether it equals what was asked.
 6. **Layout, colour, wording, translation and accessibility.** Nothing here is a usability claim, a native review, or an
-   accessibility claim.
+   accessibility claim. L15 orders two instances and says nothing else of layout.
 7. **The node.** `where:` guards and the three branches are the card's reading of the server's source. A card says which
    were observed on a node.
 8. **Whether a scope is right.** `confirm:` trusts the card's `scope:` and `entered_at:`. That a row lands in the same
@@ -1590,9 +1685,11 @@ custody or roots of a real deployment.
 ### Normative
 
 - BCP 14: RFC 2119 and RFC 8174.
-- CIRISConstitution (CC): CC 4.5.13, CC 4.4.3.14, CC 3.4.14, CC 3.3.13 and CC 2.4.1.1.
+- CIRISConstitution (CC): CC 4.5.13, CC 4.4.3.14, CC 3.4.14, CC 3.3.13, CC 3.1.7, CC 5.2, CC 2.6.1.4, CC 2.4.1.1 and
+  CC 2.1.
 - CC `manifests/ui_primitives.json`, `manifests/transitions.json`, `manifests/namespace_registry.json`,
-  `manifests/topology_vocabulary.json`, `manifests/choice_item.cddl` and `manifests/view.cddl`.
+  `manifests/family_model.json`, `manifests/signed_object_v2.cddl`, `manifests/topology_vocabulary.json`,
+  `manifests/choice_item.cddl` and `manifests/view.cddl`.
 - CC `formal/event_lifecycle` and `formal/screen`.
 - For an Evidence card, and for Section 9 only: HSL, `draft-moore-ciris-hsl-00`, spec `ciris/hsl/0` (a draft, not
   frozen), and CC `manifests/refusal_tokens.tsv`.

@@ -73,7 +73,6 @@ persist/consent:partnership_grant, consent:partnership_accept/fold:ratified_pair
 persist/licensure:{authority_id}/freshness.W	persist	freshness	stated	licensure:{authority_id}	freshness.W	CC 2.6.7	-	-	C372
 persist/delivery_ack:{stream_id}/guard[accountable stream]	persist	door	stated	delivery_ack:{stream_id}	guard[accountable stream]	CC 5.3.3.11	-	-	C433
 edge/delivery_ack:{stream_id}/guard[accountable stream]	edge	door	stated	delivery_ack:{stream_id}	guard[accountable stream]	CC 5.3.3.11	-	-	C433
-edge/(link handshake)/transit handshake	edge	door	stated	(link handshake)	transit handshake	CC 5.3.3.10	-	-	CLM-transit-kem-handshake-planned
 persist/(occurrence revocation, cosign:signature)/attestation_id form	persist	door	stated	(occurrence revocation, cosign:signature)	attestation_id form	CC 8.11.17	-	-	C443
 persist/ledger:head:{unit}:{version}/reserved_rule	persist	wording-only	wording-only	ledger:head:{unit}:{version}	reserved_rule	CC 3.1.3	-	-	C363
 persist/ledger:checkpoint:{unit}:{version}/reserved_rule	persist	wording-only	wording-only	ledger:checkpoint:{unit}:{version}	reserved_rule	CC 3.1.3	-	-	C363
@@ -98,4 +97,20 @@ persist/config:{scope}/which rows are requests	persist	door	stated	config:{scope
 persist/ownership:{relation}:{target_kind}:{version}/a minor's federation binding	persist	door	stated	ownership:{relation}:{target_kind}:{version}	a minor's federation binding	CC 5.4.6	-	-	C587
 persist/consent:deletion_sla:{days}/deletion window breach	persist	window	stated	consent:deletion_sla:{days}	deletion window breach	CC 3.3.1	-	-	C588
 persist/quarantine:{state}/withhold not consulted	persist	door	stated	quarantine:{state}	withhold not consulted	CC 3.1.9.2	-	-	C589
+persist/consent:replication:{version}/allow list not read	persist	audience	stated	consent:replication:{version}	allow list not read	CC 6.1.5.3	-	-	C590
+persist/identity:occurrence/class required at every placement	persist	door	stated	identity:occurrence	class required at every placement	CC 3.3.7	-	-	C591
+persist/identity:occurrence/route read across placements	persist	fold	stated	identity:occurrence	route read across placements	CC 3.3.6.2	-	-	C593
+persist/identity:occurrence/an ended key is counted in the base	persist	count	stated	identity:occurrence	an ended key is counted in the base	CC 3.3.6.4	-	-	C605
+persist/identity:occurrence/an open proposal puts older heads behind it	persist	fold	stated	identity:occurrence	an open proposal puts older heads behind it	CC 3.3.6.4	-	-	C606
+persist/mls:commit/a Commit of a leaf that has ended stands	persist	fold	stated	mls:commit	a Commit of a leaf that has ended stands	CC 5.1	-	-	C596
+persist/accord:invoke:constitutional:{halt_id}/a halt is cleared or dropped as a replay	persist	fold	stated	accord:invoke:constitutional:{halt_id}	a halt is cleared or dropped as a replay	CC 4.2.1.1	-	-	C597
+persist/mls:commit/a key's end outside a Commit's past empties the group	persist	fold	stated	mls:commit	a key's end outside a Commit's past empties the group	CC 5.1	-	-	C598
+persist/(genesis bundle)/a recovered holder at tips of two regimes	persist	fold	stated	(genesis bundle)	a recovered holder at tips of two regimes	CC 3.2	-	-	C599
+persist/(genesis bundle)/a statement under a key revoked with no bound gives no say	persist	count	stated	(genesis bundle)	a statement under a key revoked with no bound gives no say	CC 3.2	-	-	C600
+persist/(genesis bundle)/a routine rotation is presented as a removal	persist	fold	stated	(genesis bundle)	a routine rotation is presented as a removal	CC 2.6.1.11	-	-	C601
+verify/(genesis bundle)/the verifier's own fold of a root's bundles	verify	fold	stated	(genesis bundle)	the verifier's own fold of a root's bundles	CC 3.2	-	-	C602
+persist/accord:lifecycle:{kind}/holders read through the verifier's fold	persist	count	stated	accord:lifecycle:{kind}	holders read through the verifier's fold	CC 4.2.1.3	-	-	C603
+persist/takedown_notice:{basis}/a notice is carried out by digest alone	persist	audience	stated	takedown_notice:{basis}	a notice is carried out by digest alone	CC 4.5.3	-	-	C604
+persist/ballot:moderation_action/a holder's ballot resolves the window	persist	door	stated	ballot:moderation_action	a holder's ballot resolves the window	CC 4.5.13	-	-	C607
+client/membership:resignation/a last holder leaves with no word of the lock	client	lifecycle	stated	membership:resignation	a last holder leaves with no word of the lock	CC 4.5.13	-	-	C608
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not

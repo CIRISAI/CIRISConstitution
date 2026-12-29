@@ -7,7 +7,7 @@ The readings of the text found that who may sign a row is the kind of rule that 
 This check reads the three manifests and holds six properties. It reads no prose.
 
   1. reserved    a family the registry reserves is not open to any registered key: its entry transition names a
-                 role or a condition on the signer, or is a pinned open cell.
+                 role or a condition on the signer, is a pinned open cell, or is closed to everyone by the text.
   2. emitter     every row a reaction emits is one its emitter may sign: the `by` of an `emit F by R` is a role of
                  F's entry transition (CC 4.5.13: an emitted row enters by the door like any other).
   3. reachable   every row a guard requires (one, all, latest) is of a family whose entry transition someone may
@@ -59,6 +59,8 @@ def main():
     entry = {f: [t for t in r["transitions"] if t["verb"] in ENTRY] for f, r in rows.items()}
     roles = {f: sorted({x for t in ts for x in t["roles"]["value"]}) for f, ts in entry.items()}
     open_cell = {f for f, ts in entry.items() if any(t["roles"]["source"] == "gap" for t in ts)}
+    # a family the text closes to every signer (`nobody`, CC 3.4.1): reserved, and open to no registered key
+    shut_by_text = {f for f, ts in entry.items() if all(t["roles"]["source"] == "cc-table" and not t["roles"]["value"] for t in ts)}
     fails = []
 
     # 1. reserved
@@ -67,7 +69,7 @@ def main():
         if f.get("reserved"):
             reserved.add(f["prefix"]); reserved.update(f.get("leaves", []))
     for f in sorted(reserved & set(rows)):
-        if f in open_cell: continue
+        if f in open_cell or f in shut_by_text: continue
         conds = [c for t in entry[f] for c in (t["roles"].get("conditions") or [])]
         if conds: continue          # reserved by a condition on the signer (no self-emit), not by a role
         if not roles[f] or roles[f] == ["registered"]:

@@ -98,8 +98,13 @@ OBJECTS = [
     ("grant", "A grant: the members this form names of a `trust:confers` row"),
     ("grant_withdrawal", "The holders' withdrawal of a grant: the payload of a counted `withdraws` row"),
     ("duty_seat_end", "The end of one duty seat by a count: the payload of a `duty_seat:end` row"),
+    ("duty_lay_down", "A holder's laying down of a duty: the payload of the holder's own `withdraws` of the row that seated them"),
     ("receipt", "A receipt: the payload of an `act:ack` row"),
     ("objection", "An objection vote: the payload of an `objection:{state}` row"),
+    ("moderator_ballot", "A ballot in a moderator election: the payload of a `ballot:moderator` row"),
+    ("moderator_decline", "A decline in a moderator election: the payload of a `ballot:moderator_decline` row"),
+    ("moderator_acceptance", "The winner's acceptance: the payload of a `ballot:moderator_acceptance` row"),
+    ("moderation_ballot", "A ballot on a moderation action: the payload of a `ballot:moderation_action` row"),
     ("window_step", "A step of a window: the payload of a `window:{state}` row"),
     ("mesh_config", "A mesh configuration: the payload of a `mesh_config:{key}` row"),
     ("consent_replication", "A replication grant: the payload of a `consent:replication:{version}` row"),
@@ -711,6 +716,7 @@ TRACE_SHAPE = "trace_field_shape_violation"           # a trace:complete payload
 LEAF_VOUCH_MAX_MS = 2592000 * 1000                       # leaf_vouch_max_secs (CC 5.1)
 XWING_WRAP = "xwing_hpke_aes256_gcm_hkdf_sha256"         # the wrap_algorithm of a wrap to a room key (CC 2.6.1.11)
 TIPS_MAX, TIPS_TOO_MANY = 64, "trusted_through_too_many"   # refs.trusted_through on any row (CC 3.1.3.2)
+ELECTION_ID_KNOWN = ("00b2d883995568ffcda0e4aa59a6a4df18b43dd623dc19fe4a219f89c224aceb", "52a8a035ddceff5c995de9665ba7ed6c5436bc345cd826291761c30d621fcf61")   # the election id of the known room: two seatings; never seated (CC 4.5.13)
 ACK_MAX, ACK_TOO_MANY = 256, "ack_names_too_many"          # the acts one receipt names under refs.also.ack (CC 3.1.3)
 FAMILY_UNREGISTERED = "namespace_family_unregistered"   # a family label under a retired stem (CC 3.1.7)
 MESH_CONFIG_EMERGENCY_MS = 259200 * 1000                  # mesh_config_emergency_ttl_secs (CC 4.2.1 rule (3), constants.tsv)
@@ -866,12 +872,22 @@ def family_payloads():
         "duty-seat-end": ("duty_seat:end", {
             "dimension": "duty_seat:end:v1", "cohort_scope": "community", "community_id": gref(5), "holder": iref(3), "duty": "moderate",
             "refs": {"head": _ref(9)}, "asserted_at": t}),
+        "duty-lay-down": ("group:roster", {
+            "author": iref(3), "cohort_scope": "community", "community_id": gref(5), "duty": "moderate",
+            "refs": {"target": _ref(1), "head": _ref(9)}, "asserted_at": t}),
         "act-ack": ("act:ack", {
             "author": iref(1), "dimension": "act:ack:v1", "cohort_scope": "self",
             "refs": {"also": {"ack": sorted([_ref(21), _ref(22)], key=cde)}}, "asserted_at": t}),
         "objection-vote": ("objection:.state", {
             "author": iref(1), "dimension": "objection:raised:v1", "cohort": "self", "cohort_key_id": "fed-1",
             "cohort_scope": "self", "grounds": "sample", "refs": {"answers": _ref(23)}, "asserted_at": t}),
+        "moderator-ballot": ("ballot:moderator", dict(_election_row("ballot:moderator:v1", t), ranks=[iref(2), iref(0)])),
+        "moderator-decline": ("ballot:moderator_decline", _election_row("ballot:moderator_decline:v1", t)),
+        "moderator-acceptance": ("ballot:moderator_acceptance", dict(_election_row("ballot:moderator_acceptance:v1", t), author=iref(2), refs={
+            "head": _ref(9), "also": {"ack": sorted([_ref(43), _ref(44), _ref(45)], key=cde), "cites": sorted([_ref(41), _ref(42), _ref(46)], key=cde)}})),
+        "moderation-ballot": ("ballot:moderation_action", {
+            "author": iref(1), "dimension": "ballot:moderation_action:v1", "cohort_scope": "community", "community_id": gref(0),
+            "choice": "for", "refs": {"answers": _ref(23)}, "asserted_at": t}),
         "window-step": ("window:.state", {
             "author": iref(1), "dimension": "window:held:v1", "cohort_scope": "self", "refs": {"target": _ref(27)}, "asserted_at": t}),
         "mesh-config-row": ("mesh_config:.key", {
@@ -986,6 +1002,31 @@ def holon_set(**change):
 def holon_staked(**change):
     """A holon claim that follows a stake (CC 3.1.11): it names the stake's row under the also role cites."""
     return dict(dict(family_payloads()["holon-claim"][1], refs={"also": {"cites": [_ref(36)]}}), **change)
+
+
+ELECTION_RANKS = 3                                       # a ballot ranks one to three members (CC 4.5.13)
+
+
+def election_id(community, seatings):
+    """CC 4.5.13: an election's id, written as a row id is. community: the room's group id as the row states it;
+    seatings: the latest seating rows in the past of the row that states the id, or the founding record alone where
+    that past holds no seating row: row references, a set."""
+    return [-16, hashlib.sha256(cde(["CEG-election/1", community, sorted({cde(r): r for r in seatings}.values(), key=cde)])).digest()]
+
+
+def _election_row(dimension, t):
+    """The members a ballot, a decline and an acceptance share: the room, the id and the rows the id is the digest of."""
+    seatings = [_ref(41), _ref(42)]
+    return {"author": iref(1), "dimension": dimension, "cohort_scope": "community", "community_id": gref(0),
+            "election_id": election_id(gref(0), seatings), "refs": {"also": {"cites": sorted(seatings, key=cde)}}, "asserted_at": t}
+
+
+def election_window(**change):
+    """The held row of an election's ballot window (CC 4.5.13): it states the id where an opener would stand."""
+    seatings = [_ref(41), _ref(42)]
+    return dict({"author": iref(1), "dimension": "window:held:v1", "cohort_scope": "community", "community_id": gref(0),
+                 "election_id": election_id(gref(0), seatings), "refs": {"also": {"cites": sorted(seatings, key=cde)}},
+                 "asserted_at": 1763078400000}, **change)
 
 
 def window_landing(**change):
@@ -1143,7 +1184,6 @@ def family_payload_samples():
             ("an occurrence of an unlisted device class", W("identity-occurrence", device_class="tablet")),
             ("an ML-KEM-768 key of 1183 bytes", W("identity-occurrence", encryption_pubkeys={"x25519": bytes(32), "ml_kem_768": bytes(1183)})),
             ("a build manifest hash in hex", W("identity-occurrence", build_manifest_hash="00" * 32)),
-            ("an occurrence with no device_class", D("identity-occurrence", "device_class")),
             ("a binding key of 1215 bytes", W("identity-occurrence", room_binding_xwing_pubkey=bytes(1215))),
             ("a binding key as the content pair", W("identity-occurrence", room_binding_xwing_pubkey={"x25519": bytes(32), "ml_kem_768": bytes(1184)})),
             ("an occurrence naming no self-roster head", W("identity-occurrence", refs={"also": {"cites": [_ref(4)]}})),
@@ -1245,6 +1285,11 @@ def family_payload_samples():
             ("an end naming no room", D("duty-seat-end", "community_id")),
             ("an end placed at no scope", D("duty-seat-end", "cohort_scope")),
             ("a duty written as a number", W("duty-seat-end", duty=1))]),
+        ("duty-lay-down", "the payload of a holder's own withdraws of a duty seat", cde(P["duty-lay-down"]), [
+            ("a lay-down with no author", D("duty-lay-down", "author")),
+            ("a lay-down with no refs", D("duty-lay-down", "refs")),
+            ("a duty that is a number", W("duty-lay-down", duty=1)),
+            ("a lay-down placed at federation scope", W("duty-lay-down", cohort_scope="federation"))]),
         ("act-ack", "act:ack payload", cde(P["act-ack"]), [
             ("a row placed at no scope", D("act-ack", "cohort_scope")),
             ("a receipt with no refs", D("act-ack", "refs")),
@@ -1541,6 +1586,27 @@ def family_payload_samples():
         ("window-step", "window:{state} payload of a landing that counted no row",
          cde(window_landing(dimension="window:refused:v1", refs={"target": _ref(27), "prev": _ref(28)})), [
             ("a landing with no author", cde(_without(window_landing(), "author")))]),
+        ("window-step", "window:{state} payload of the held row of an election's ballot window", cde(election_window()), [
+            ("an election id that is a bare byte string", cde(election_window(election_id=bytes(32)))),
+            ("a candidate that is a key id of another form", cde(election_window(candidate="key-1")))]),
+        ("window-step", "window:{state} payload of the held row of a candidate's grace", cde(election_window(candidate=iref(2))), []),
+        ("moderator-ballot", "ballot:moderator payload", cde(P["moderator-ballot"]), [
+            ("a ballot with no election id", D("moderator-ballot", "election_id")),
+            ("a ballot with no ranks", D("moderator-ballot", "ranks")),
+            ("a ballot that ranks nobody", W("moderator-ballot", ranks=[])),
+            ("a ballot that ranks four", W("moderator-ballot", ranks=[iref(0), iref(1), iref(2), iref(3)])),
+            ("an election id that is a bare byte string", W("moderator-ballot", election_id=bytes(32))),
+            ("a ballot placed at federation scope", W("moderator-ballot", cohort_scope="federation"))]),
+        ("moderator-decline", "ballot:moderator_decline payload", cde(P["moderator-decline"]), [
+            ("a decline with no election id", D("moderator-decline", "election_id")),
+            ("a decline with no refs", D("moderator-decline", "refs"))]),
+        ("moderator-acceptance", "ballot:moderator_acceptance payload", cde(P["moderator-acceptance"]), [
+            ("an acceptance with no election id", D("moderator-acceptance", "election_id")),
+            ("an acceptance with no author", D("moderator-acceptance", "author"))]),
+        ("moderation-ballot", "ballot:moderation_action payload", cde(P["moderation-ballot"]), [
+            ("a ballot with no choice", D("moderation-ballot", "choice")),
+            ("a choice outside the two", W("moderation-ballot", choice="abstain")),
+            ("a ballot with no refs", D("moderation-ballot", "refs"))]),
     ]
 
 
@@ -1853,16 +1919,22 @@ def family_payload_rule(root, p, family=None):
         if p["form"] == "durable" and "author" in p:
             return PAYLOAD_INVALID                        # a durable setting is counted over the holders, with no author (CC 4.2.1)
     if root == "window-step":
-        if dim not in ("window:held:v1", "window:landed:v1", "window:refused:v1") or "target" not in refs:
-            return PAYLOAD_INVALID                        # the states are closed at held, landed and refused; the opener under target
+        if dim not in ("window:held:v1", "window:landed:v1", "window:refused:v1"):
+            return PAYLOAD_INVALID                        # the states are closed at held, landed and refused
+        if dim == "window:held:v1" and ("election_id" in p) == ("target" in refs):
+            return PAYLOAD_INVALID                        # the opener under target, or for an election its id and no opener (CC 4.5.13)
+        if "election_id" in p and (dim != "window:held:v1" or not refs.get("also", {}).get("cites")):
+            return PAYLOAD_INVALID                        # a held row alone states the id, and names the rows it is the digest of
+        if "candidate" in p and "election_id" not in p:
+            return PAYLOAD_INVALID                        # a grace is a window of an election
         if "head" in refs:
             return PAYLOAD_INVALID                        # neither a held row nor a landing names a head
         if dim == "window:held:v1":
             if "prev" in refs:
                 return PAYLOAD_INVALID                    # a held row names no row under prev; it may name other rows
         else:
-            if set(refs) != {"target", "prev"} | ({"also"} & set(refs)):
-                return PAYLOAD_INVALID                    # a landing names the opener and its signer's held row
+            if "prev" not in refs or set(refs) - {"target", "prev", "also"}:
+                return PAYLOAD_INVALID                    # a landing names its signer's held row, and the opener where its window has one
             if "also" in refs and (set(refs["also"]) != {"cites"} or not refs["also"]["cites"]):
                 return PAYLOAD_INVALID                    # the rows a landing counted stand under cites, and under no other role
     if root == "objection-vote":
@@ -1870,6 +1942,23 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # the states are closed at assent and raised (CC 3.1.9.2)
         if "objects_to_attestation_id" in p or "dismisses_objection_id" in p:
             return PAYLOAD_INVALID                        # the row answered stands in refs.answers and nowhere else
+    if root in ("moderator-ballot", "moderator-decline", "moderator-acceptance"):
+        also = refs.get("also", {})
+        want = {"moderator-ballot": "ballot:moderator:v1", "moderator-decline": "ballot:moderator_decline:v1",
+                "moderator-acceptance": "ballot:moderator_acceptance:v1"}[root]
+        if dim != want or not also.get("cites") or set(refs) - {"head", "further_heads", "also"}:
+            return PAYLOAD_INVALID                        # the rows its id is the digest of under cites; no target (CC 4.5.13)
+        if root != "moderator-acceptance" and ("head" in refs or "further_heads" in refs or "ack" in also):
+            return PAYLOAD_INVALID                        # a ballot and a decline name no head and no set
+        if root == "moderator-ballot" and len(p.get("ranks", [])) > ELECTION_RANKS:
+            return PAYLOAD_INVALID                        # one to three ranks
+        if root == "moderator-acceptance" and ("head" not in refs or not also.get("ack")):
+            return PAYLOAD_INVALID                        # the roster under head, and the set it was counted over under ack
+    if root == "moderation-ballot":
+        if dim != "ballot:moderation_action:v1" or "answers" not in refs or set(refs) - {"answers", "head", "further_heads", "also"}:
+            return PAYLOAD_INVALID                        # it answers one report; a head makes a for an approve-to-keep (CC 4.5.13)
+    if root == "duty-lay-down" and ("target" not in refs or "head" not in refs or set(refs) - {"target", "head", "further_heads", "also"}):
+        return PAYLOAD_INVALID                            # the row that seated the holder, and the roster head it acts from (CC 4.5.13)
     if root == "duty-seat-end":
         if dim != "duty_seat:end:v1" or "author" in p or "head" not in refs or "target" in refs or p.get("cohort_scope") != "community" or "score" in p:
             return PAYLOAD_INVALID                        # counted, with no author; it names the roster heads and no target (CC 4.5.13)
@@ -1927,6 +2016,26 @@ def group_id(group_kind, founders, founded_at, nonce):
     """CC 3.3.4: a group's id, derived from its first version. founders: the key of every member it lists, a set."""
     pre = cde(["CEG-group/2", group_kind, sorted(set(founders), key=cde), founded_at, nonce])
     return "group-" + base64.urlsafe_b64encode(hashlib.sha256(pre).digest()).decode().rstrip("=")
+
+
+def election_id_checks():
+    """(line, problems): the id is a function of the room and the set of seatings, and of nothing else."""
+    bad = []
+    room = group_id("community", [iref(0), iref(1)], 1763078400000, bytes(range(32)))
+    two, founding = [_ref(41), _ref(42)], [_ref(40)]
+    known = {"two seatings": (election_id(room, two), ELECTION_ID_KNOWN[0]), "never seated": (election_id(room, founding), ELECTION_ID_KNOWN[1])}
+    for what, (got, want) in known.items():
+        if got[1].hex() != want:
+            bad.append(f"election id known answer, {what}: {got[1].hex()}")
+    if election_id(room, two) != election_id(room, list(reversed(two))) or election_id(room, two) != election_id(room, two + [two[0]]):
+        bad.append("the election id moves with the order of its seatings, or with one named twice")
+    if election_id(room, two) == election_id(room, founding) or election_id(room, two) == election_id(gref(1), two):
+        bad.append("the election id does not move with its seatings or with its room")
+    plant = lambda community, seatings: [-16, hashlib.sha256(cde(["CEG-election/1", community, list(seatings)])).digest()]
+    if plant(room, two) == plant(room, list(reversed(two))):
+        bad.append("deliberate break not caught: an id over the seatings as given did not move with their order")
+    return ("election id: two known answers hold (two seatings; a room never seated); the id is one for every order of "
+            "its seatings and moves with the room and the seatings; the planted break is caught"), bad
 
 
 def gref(n):
@@ -2127,6 +2236,33 @@ def family_payload_rule_checks():
         bad.append("an emergency relief breaks its prose rule")
     if family_payload_rule("mesh-config-row", dict(_without(P["mesh-config-row"][1], "author", "valid_until"), form="durable")) is not None:
         bad.append("a durable setting breaks its prose rule")
+    for what, q in (("the held row of an election's ballot window", election_window()),
+                    ("the held row of a candidate's grace", election_window(candidate=iref(2))),
+                    ("the landing of an election's window", window_landing(refs={"prev": _ref(28)})),
+                    ("an approve-to-keep", dict(P["moderation-ballot"][1], refs={"answers": _ref(23), "head": _ref(9)})),
+                    ("a ballot in a private room", dict(P["moderator-ballot"][1], refs={"also": dict(P["moderator-ballot"][1]["refs"]["also"], voice=[_ref(30)])}))):
+        root = "window-step" if "window" in q["dimension"] else "moderation-ballot" if "moderation" in q["dimension"] else "moderator-ballot"
+        if family_payload_rule(root, q) is not None:
+            bad.append(f"{what} breaks its prose rule")
+    for what, root, q in (
+            ("a lay-down that names no seating row", "duty-lay-down", dict(P["duty-lay-down"][1], refs={"head": _ref(9)})),
+            ("a lay-down that names no roster head", "duty-lay-down", dict(P["duty-lay-down"][1], refs={"target": _ref(1)})),
+            ("an election's held row that names an opener", "window-step", election_window(refs={"target": _ref(27), "also": {"cites": [_ref(41)]}})),
+            ("an election's held row that names no seating row", "window-step", election_window(refs={"also": {"voice": [_ref(30)]}})),
+            ("a grace of no election", "window-step", dict(P["window-step"][1], candidate=iref(2))),
+            ("a landing that states an election id", "window-step", window_landing(refs={"prev": _ref(28)}, election_id=election_id(gref(0), [_ref(41)]))),
+            ("a landing with no held row", "window-step", window_landing(refs={"target": _ref(27)})),
+            ("a ballot that names a head", "moderator-ballot", dict(P["moderator-ballot"][1], refs=dict(P["moderator-ballot"][1]["refs"], head=_ref(9)))),
+            ("a ballot that names no seating row", "moderator-ballot", dict(P["moderator-ballot"][1], refs={"also": {"voice": [_ref(30)]}})),
+            ("a ballot that names a set", "moderator-ballot", dict(P["moderator-ballot"][1], refs={"also": {"cites": [_ref(41)], "ack": [_ref(43)]}})),
+            ("a decline under the ballot's dimension", "moderator-decline", dict(P["moderator-decline"][1], dimension="ballot:moderator:v1")),
+            ("an acceptance with no roster", "moderator-acceptance", dict(P["moderator-acceptance"][1], refs=_without(P["moderator-acceptance"][1]["refs"], "head"))),
+            ("an acceptance with no set", "moderator-acceptance", dict(P["moderator-acceptance"][1], refs={"head": _ref(9), "also": {"cites": [_ref(41)]}})),
+            ("an acceptance that names a target", "moderator-acceptance", dict(P["moderator-acceptance"][1], refs=dict(P["moderator-acceptance"][1]["refs"], target=_ref(27)))),
+            ("a moderation ballot that answers nothing", "moderation-ballot", dict(P["moderation-ballot"][1], refs={"head": _ref(9)})),
+            ("a moderation ballot that names a target", "moderation-ballot", dict(P["moderation-ballot"][1], refs={"answers": _ref(23), "target": _ref(27)}))):
+        if family_payload_rule(root, q) != PAYLOAD_INVALID:
+            bad.append(f"deliberate break not caught: {what}")
     if family_payload_rule("window-step", window_landing()) is not None:
         bad.append("a landing breaks its prose rule")
     if family_payload_rule("window-step", window_landing(dimension="window:refused:v1", refs={"target": _ref(27), "prev": _ref(28)})) is not None:
@@ -2384,7 +2520,6 @@ def family_payload_rule_checks():
         ("window-step", window_landing(dimension="window:confirmed:v1"), None),
         ("window-step", window_landing(refs={"target": _ref(27)}), None),
         ("window-step", window_landing(refs={"target": _ref(27), "also": {"cites": [_ref(29)]}}), None),
-        ("window-step", window_landing(refs={"prev": _ref(28)}), None),
         ("window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "head": _ref(9)}), None),
         ("window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "answers": _ref(29)}), None),
         ("window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "also": {"ack": [_ref(28)]}}), None),
@@ -2472,7 +2607,7 @@ def family_cddl_checks(text, ftext):
 # ---------------------------------------------------------------- the family payload schema, emitted from the table
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
-                  "build_manifest", "file_manifest", "build_approval", "grant", "grant_withdrawal", "duty_seat_end", "receipt", "objection", "owner_binding", "holon_claim", "holon_stake", "study_statement", "study_comparison", "study_link", "study_use", "trace", "leaf_vouch", "window_step", "mesh_config",
+                  "build_manifest", "file_manifest", "build_approval", "grant", "grant_withdrawal", "duty_seat_end", "duty_lay_down", "receipt", "objection", "moderator_ballot", "moderator_decline", "moderator_acceptance", "moderation_ballot", "owner_binding", "holon_claim", "holon_stake", "study_statement", "study_comparison", "study_link", "study_use", "trace", "leaf_vouch", "window_step", "mesh_config",
                   "consent_replication", "consent", "config", "capacity_factor", "capacity_composite", "capacity_relay", "mls_key_package", "mls_commit", "mls_welcome",
                   "reconsideration", "quarantine", "slashing", "content_class", "content_body", "location_proof", "view_consent")
 FAMILY_RULE_HEAD = {
@@ -2513,6 +2648,7 @@ FAMILY_RULE_HEAD = {
     "membership-reply": "membership:acceptance and membership:decline (CC 3.1.3.2, CC 3.1.2.1): a reply answers one row, a membership proposal, a duty conferral or a root's grant, and is placed as the row it answers. On a reply to a proposal or a conferral, author and sub are the one replying. On a reply to a root's grant (trust:confers) the author is the owner of the key the grant names, the sub is the grantee, and the row is placed at federation. Which of the three it is, is read with the answered row held, never from the absence of group. It names the one row it answers in refs.answers, and no head and no target.",
     "grant-withdrawal": "The withdraws row that ends a grant (CC 4.2.1, CC 2.4.1.1): counted over the holders of the bundle in force, with no author.",
     "duty-seat-end": "duty_seat:end (CC 4.5.13, CC 3.1.3): counted, with no author; type scores, with no score; sub is the holder. It is placed at community scope and names the room, the one holder and the one duty, the newest counted roster heads under refs.head, and no target. It ends that holder's seat for that duty and nothing else.",
+    "duty-lay-down": "A holder's own withdraws of the row that seated them (CC 4.5.13, CC 2.4.1.1): authored by the holder, with no count. It ends the holder's seat for one duty and nothing else. It names the seating row under refs.target and the roster head it acts from under refs.head. duty is required where the target is a founding record.",
     "act-ack": "act:ack (CC 3.1.3, CC 2.7.5): a receipt, type scores; one voice's, or a body's count with no author. It names 1 to 256 acts under refs.also ack, and no head. In a private room a seated duty holder's receipt of a joiner's acceptance, under its room key, is its acknowledgement of that joiner's binding, and the widening cites it (CC 4.5.5).",
     "owner-binding": "ownership:{relation}:{target_kind}:{version} (CC 3.2): the owner-binding, a delegates_to row authored by the owner; sub is the key owned, whose own statement over the same payload is the first-binding cosign. Its placement is cohort_scope with the group member that scope asks; a key held for an organisation names its affiliation in on_behalf_of.",
     "holon-claim": "holon:claim (CC 3.1.11): authored by the signer under its own name; one claim, type scores; sub is the holon's id as text. The declaration and the cut statement are unsigned blobs cited by their digests, the first and the second of evidence_refs. In refs it names only rows of its own group: those it follows, under prev and further_prev, and on a supersedes the row it replaces, under target; and the one stake's row it follows, under the also role cites; no head.",
@@ -2534,10 +2670,14 @@ FAMILY_RULE_HEAD = {
     "mls-state": "The MLS group a room's roster version states, and a Commit states (CC 5.1): its generation and suite, a closed map.",
     "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends and each vouch withdrawal it follows under the also role cites.",
     "mls-welcome": "mls:welcome (CC 5.1, CC 5.4.4): authored by the committer, whose row signature is the Welcome's sender authentication; type scores; sub is the one joiner. Placed at self with the joiner named. It names the one Commit it follows under the also role cites, and no head. Its message is the deterministic encoding of [enc, ct], enc exactly 1120 bytes.",
-    "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.",
+    "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A window of an election has no opener: its held row states election_id and names the rows that id is the digest of under cites, and its landing names no target. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.",
     "mesh-config-row": "mesh_config:{key} (CC 4.2.1, CC 3.1.9.2): the emergency form is one holder's relief, authored and bounded by valid_until; the durable form is counted over a strict majority of the holders of the bundle in force, with no author. Type scores, with no score; it names the bundle in force under refs.head.",
     "objection-vote": "objection:{state}, the states assent and raised (CC 3.1.9.2, CC 3.3.6.4): authored by the voter; it names in refs.answers the one proposal it answers or act it objects to.",
-    "identity-occurrence": "identity:occurrence (CC 3.3.6): authored by a live roster key of the identity; the occurrence key's own statement is the second voice. Its binding members (the X-Wing keys, the opt-out) are those of transport-destination-binding.",
+    "moderator-ballot": "ballot:moderator (CC 3.1.4, CC 4.5.13): authored by a member of the room; it states the election's id and ranks one to three members, best first. It names the rows the id is the digest of under the also role cites, and no head.",
+    "moderator-decline": "ballot:moderator_decline (CC 3.1.4, CC 4.5.13): authored by the candidate; it states the election's id and names the rows that id is the digest of under the also role cites, and no head.",
+    "moderator-acceptance": "ballot:moderator_acceptance (CC 3.1.4, CC 4.5.13): authored by the winner. It names the roster under refs.head, the set it was counted over under the also role ack, and under cites the rows its id is the digest of, the landing it rests on and the end of the last duty seat where a holder withdrew the seat's row.",
+    "moderation-ballot": "ballot:moderation_action (CC 3.1.4, CC 4.5.13): authored by a member of the room; it answers one report under refs.answers with for or against. A for that names a head is a moderator's approve-to-keep and never a vote.",
+    "identity-occurrence": "identity:occurrence (CC 3.3.6): authored by a live roster key of the identity, or by the owner of an agent; the occurrence key's own statement is the second voice. Its binding members (the X-Wing keys, the opt-out) are those of transport-destination-binding.",
     "encryption-pubkeys": "The content-KEM keys of an occurrence (CC 3.3.6.1): a closed map.",
     "deferral-request": "deferral:request (CC 3.1.9.3, CC 4.3): authored by the deferring party; the request's further members are the store's.",
     "canonical-rebind": "transport:canonical_rebind (CC 3.1.3, CC 3.3.6.2): counted by a strict majority of the holders of the bundle in force; sub is the seated node.",
@@ -2664,6 +2804,15 @@ def occurrence_rule(p, types):
     return None
 
 
+def occurrence_class_rule(p):
+    """CC 3.3.7: an occurrence states its device_class where it is placed at self and addressed to no contact. On any
+    other row the member is optional. A seat's binding a genesis bundle names states server, which the genesis reader
+    checks (CC 2.6.1.11)."""
+    if p.get("cohort_scope") == "self" and "for_key_id" not in p and "device_class" not in p:
+        return PAYLOAD_INVALID
+    return None
+
+
 OCCURRENCE_TRANSPORT = "occurrence_transport_not_node"
 TRANSPORT_MEMBERS = ("transport_destination", "transit_xwing_pubkey", "onion_hop_xwing_pubkey", "onion_relay", "dial_hints")
 
@@ -2698,6 +2847,15 @@ def second_row_checks():
     for why, p, want in ocases:
         if occurrence_rule(p, types) != want:
             bad.append(f"occurrence rule: {why} gives {occurrence_rule(p, types)}, the text gives {want}")
+    noclass = _without(occ, "device_class")
+    ccases = [("an occurrence at self with its class", occ, None),
+              ("an occurrence at self with no class", noclass, PAYLOAD_INVALID),
+              ("an occurrence addressed to one contact with no class", dict(noclass, for_key_id=iref(6)), None),
+              ("an occurrence placed at federation with no class", dict(noclass, cohort_scope="federation"), None),
+              ("an occurrence placed in a family with no class", dict(noclass, cohort_scope="family", family_id=gref(5)), None)]
+    for why, p, want in ccases:
+        if occurrence_class_rule(p) != want:
+            bad.append(f"occurrence class rule: {why} gives {occurrence_class_rule(p)}, the text gives {want}")
     node, td = iref(9), {"reticulum_x25519_pubkey": bytes([1]) * 32}
     ttypes = dict(types, **{node: {"node"}})
     tcases = [("a node's occurrence with its destination", dict(occ, identity_key_id=node, transport_destination=td), None),
@@ -2736,6 +2894,7 @@ def second_row_checks():
             bad.append(f"room key record rule: {why} gives {room_key_record_rule(p)}, the text gives {want}")
     return (f"rules over a second row: {len(cases)} amendment cases ({AMENDMENT_MISMATCH} on a differing and on an absent digest), "
             f"{len(ocases)} occurrence cases ({OCCURRENCE_MIXED} on an agent key or device_class agent under a person), "
+            f"{len(ccases)} class cases ({PAYLOAD_INVALID} on a row at self that states no class and is addressed to no contact), "
             f"{len(tcases)} transport cases ({OCCURRENCE_TRANSPORT} on a transport member under any identity but a node's)"), bad
 
 
@@ -3634,6 +3793,9 @@ def main(argv):
     aline, abad = admission_checks()
     lines.append(aline)
     bad += abad
+    eline, ebad = election_id_checks()
+    lines.append(eline)
+    bad += ebad
     gline, gbad = group_id_checks()
     lines.append(gline)
     bad += gbad

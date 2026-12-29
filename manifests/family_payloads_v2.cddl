@@ -417,12 +417,12 @@ view-consent = {
   * tstr => ceg-value,
 }
 
-; identity:occurrence (CC 3.3.6): authored by a live roster key of the identity; the occurrence key's own statement is the second voice. Its binding members (the X-Wing keys, the opt-out) are those of transport-destination-binding.
+; identity:occurrence (CC 3.3.6): authored by a live roster key of the identity, or by the owner of an agent; the occurrence key's own statement is the second voice. Its binding members (the X-Wing keys, the opt-out) are those of transport-destination-binding.
 identity-occurrence = {
-  "author": identity-ref,                   ; A live roster key's identity: the identity named by identity_key_id.
+  "author": identity-ref,                   ; The identity named by identity_key_id, by a live roster key; on an agent's occurrence, the agent's owner.
   "identity_key_id": identity-ref,          ; The identity the occurrence speaks for: a person's, or an agent's own; on a row that seats a further room key, the voice.
   "occurrence_key_id": identity-ref,        ; The participant's key, equal to the CWT sub; its own statement over the payload is the second voice.
-  "device_class": "phone" / "laptop" / "server" / "embedded" / "agent" / "service", ; A closed set; agent stands only under an agent's own identity.
+  ? "device_class": "phone" / "laptop" / "server" / "embedded" / "agent" / "service", ; A closed set. agent stands only under an agent's own identity, and a row that adds a key to an agent states it at every placement. A seat's binding states server. A node's class is read at self alone. (where the row states cohort_scope self and carries no for_key_id, and on a seat's binding a genesis bundle names; optional on any other row)
   ? "hardware_attestation": bstr,           ; The attestation blob, as bytes. (where the occurrence carries one)
   ? "transport_destination": transport-destination, ; The RNS members of the binding's table. On an occurrence of any other key it is refused, occurrence_transport_not_node. (where the occurrence binds an address, and only where the identity_type set of identity_key_id contains node)
   ? "encryption_pubkeys": encryption-pubkeys, ; The content-KEM keys. (where the occurrence is a wrap target)
@@ -447,10 +447,10 @@ encryption-pubkeys = {
 
 ; The refs of a self-roster row (CC 3.3.6.4): the head it stands on, required; a closed map.
 self-roster-refs = {
-  "head": row-ref,                          ; The last landed self-roster row the signer stood on, a bind, an eviction or the landing of either; the first bind names the genesis key's own record.
+  "head": row-ref,                          ; The last landed self-roster row the signer stood on, a bind, an eviction or the landing of either; the first bind, and every bind of a key of an agent, names the genesis key's own record.
   ? "further_heads": row-ref-set,           ; The other tips the row merges, as a roster version names them: a set. (where the row merges tips)
   ? "target": row-ref,                      ; The occurrence this one supersedes. (on a supersession)
-  ? "also": { + also-role => row-ref-set }, ; The build manifest's provenance row, and a seat's key record, under the role cites. (where the row names another row)
+  ? "also": { + also-role => row-ref-set }, ; The build manifest's provenance row, a seat's key record, and on an agent's occurrence the owner-binding of the agent, under the role cites. (where the row names another row)
 }
 
 ; identity_amendment (CC 3.1.5): authored by the agent's occurrence key; sub is the agent's identity.
@@ -615,6 +615,17 @@ duty-seat-end = {
   * tstr => ceg-value,
 }
 
+; A holder's own withdraws of the row that seated them (CC 4.5.13, CC 2.4.1.1): authored by the holder, with no count. It ends the holder's seat for one duty and nothing else. It names the seating row under refs.target and the roster head it acts from under refs.head. duty is required where the target is a founding record.
+duty-lay-down = {
+  "author": identity-ref,                   ; The holder who lays the duty down.
+  "cohort_scope": "community",              ; Where the row is placed: the room, at community scope.
+  "community_id": group-ref,                ; The room.
+  ? "duty": tstr,                           ; The one duty laid down, one the target seats the holder in. Without it a row whose target is a founding record concludes nothing. (where the target is a founding record, and MAY stand elsewhere)
+  "refs": refs,                             ; The row that seated the holder, under target: a founding record, a conferral or an election's acceptance. The roster head it acts from, under head and further_heads.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
 ; act:ack (CC 3.1.3, CC 2.7.5): a receipt, type scores; one voice's, or a body's count with no author. It names 1 to 256 acts under refs.also ack, and no head. In a private room a seated duty holder's receipt of a joiner's acceptance, under its room key, is its acknowledgement of that joiner's binding, and the widening cites it (CC 4.5.5).
 act-ack = {
   ? "author": identity-ref,                 ; The one voice that acknowledges; a body's receipt is counted and carries none, and its subject (sub) is the body: its group id, or for the accord the lineage's name. (unless a body's count receipts)
@@ -701,14 +712,65 @@ holon-claim-body = {
   * tstr => ceg-value,
 }
 
-; window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.
+; ballot:moderator (CC 3.1.4, CC 4.5.13): authored by a member of the room; it states the election's id and ranks one to three members, best first. It names the rows the id is the digest of under the also role cites, and no head.
+moderator-ballot = {
+  "author": identity-ref,                   ; The member who votes.
+  "dimension": tstr,                        ; ballot:moderator:v1.
+  "cohort_scope": "community",              ; Where the row is placed: the room, at community scope.
+  "community_id": group-ref,                ; The room.
+  "election_id": hash-digest,               ; The election, read in the row's own past: SHA-256 over the deterministic encoding of ["CEG-election/1", community, seatings], written as a row id is.
+  "ranks": [1*3 identity-ref],              ; One to three members as the roster seats them, best first: a person, or in a private room a voice.
+  "refs": refs,                             ; The rows the id is the digest of, under the also role cites, and with a conferral among them that conferral's acceptance where it is a row of its own. No head and no target.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; ballot:moderator_decline (CC 3.1.4, CC 4.5.13): authored by the candidate; it states the election's id and names the rows that id is the digest of under the also role cites, and no head.
+moderator-decline = {
+  "author": identity-ref,                   ; The candidate who declines.
+  "dimension": tstr,                        ; ballot:moderator_decline:v1.
+  "cohort_scope": "community",              ; Where the row is placed: the room, at community scope.
+  "community_id": group-ref,                ; The room.
+  "election_id": hash-digest,               ; The election, read in the row's own past: SHA-256 over the deterministic encoding of ["CEG-election/1", community, seatings], written as a row id is.
+  "refs": refs,                             ; The rows the id is the digest of, under the also role cites, as a ballot names them. No head and no target.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; ballot:moderator_acceptance (CC 3.1.4, CC 4.5.13): authored by the winner. It names the roster under refs.head, the set it was counted over under the also role ack, and under cites the rows its id is the digest of, the landing it rests on and the end of the last duty seat where a holder withdrew the seat's row.
+moderator-acceptance = {
+  "author": identity-ref,                   ; The winner, who accepts the seat.
+  "dimension": tstr,                        ; ballot:moderator_acceptance:v1.
+  "cohort_scope": "community",              ; Where the row is placed: the room, at community scope.
+  "community_id": group-ref,                ; The room.
+  "election_id": hash-digest,               ; The election, read in the row's own past: SHA-256 over the deterministic encoding of ["CEG-election/1", community, seatings], written as a row id is.
+  "refs": refs,                             ; The roster under head and further_heads. Under the also role ack, the set it was counted over, the whole of it. Under the also role cites, the rows the id is the digest of, the landing it rests on, and the end of the last duty seat where a holder withdrew the seat's row. No target.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; ballot:moderation_action (CC 3.1.4, CC 4.5.13): authored by a member of the room; it answers one report under refs.answers with for or against. A for that names a head is a moderator's approve-to-keep and never a vote.
+moderation-ballot = {
+  "author": identity-ref,                   ; The member who votes, or the holder of moderate who approves to keep.
+  "dimension": tstr,                        ; ballot:moderation_action:v1.
+  "cohort_scope": "community",              ; Where the row is placed: the room, at community scope.
+  "community_id": group-ref,                ; The room.
+  "choice": "for" / "against",              ; for keeps the item; against gates it behind consent.
+  "refs": refs,                             ; The report it answers, under answers: exactly one row. A for that names under head the roster head its signer holds moderate at is an approve-to-keep and never a vote. A vote names no head.
+  "asserted_at": ms-time,                   ; POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A window of an election has no opener: its held row states election_id and names the rows that id is the digest of under cites, and its landing names no target. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.
 window-step = {
   "author": identity-ref,                   ; The key that holds the opener, or that lands the window: a key seated in the counted set at the head the opener names.
   "dimension": tstr,                        ; window:held:v1, window:landed:v1 or window:refused:v1; the states are closed at these three. The row's type is scores.
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: as the opener it holds or lands.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
-  "refs": refs,                             ; The opener, under target, and no head. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role.
+  ? "election_id": hash-digest,             ; The election whose ballot window or grace the row holds, where an opener would stand. (on a held row of an election's window)
+  ? "candidate": identity-ref,              ; The candidate whose grace the row holds. (on a held row of a candidate's grace)
+  "refs": refs,                             ; The opener, under target, and no head. A window of an election has no opener: its held row states election_id, names the rows that id is the digest of under the also role cites, and names no target, and its landing names none. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev, exactly one row, and every row it counted under the also role cites, absent where it counted none, and no other role.
   "asserted_at": ms-time,                   ; POSIX milliseconds: the held row's instant, or the landing's. The window's length is read between the two.
   * tstr => ceg-value,
 }
@@ -717,7 +779,7 @@ window-step = {
 mesh-config-row = {
   ? "author": identity-ref,                 ; The holder whose relief the row is. A durable row is counted over the holders of the bundle in force and carries no author. (on the emergency form)
   "dimension": tstr,                        ; mesh_config:{key}:v1, its leaf the key the row sets. The row's type is scores, with no score.
-  "mesh_config_key": tstr,                  ; The key the row sets, equal to the dimension's leaf: a key of the closed key registry of CC 4.2.1 rule (2). A key naming no consumer processor is refused at admission.
+  "mesh_config_key": tstr,                  ; The key the row sets, equal to the dimension's leaf: a key of the closed key registry of CC 4.2.1 rule (2). A key outside that registry is refused at admission.
   "value": int,                             ; An integer in the key's unit; a ratio is stated in hundredths. It stands only where it lets no more flow than the node owner's default for the key.
   "root_ref": tstr,                         ; The root the row is from, by its lineage's name. refs.head names that root's bundle in force.
   "form": "emergency" / "durable",          ; emergency: one holder's relief, bounded by valid_until; durable: counted over a strict majority of the holders of the bundle in force.
@@ -807,7 +869,7 @@ capacity-factor = {
   ? "min_feature_dim": uint,                ; The configured minimum feature dimension. (where set under the row's projection)
   ? "n_eff_floor": int / body-decimal,      ; The configured effective-sample-size floor, read on n_eff_pr. (where set under the row's projection)
   ? "distinct_requesters_floor": uint,      ; The configured people floor. (where set under the row's projection)
-  ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. (on an indeterminate result)
+  ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set of grants refs names under the also role cites, the owner-binding apart. (on an indeterminate result)
   ? "models": [+ tstr],                     ; A set of the model names the counted traces state. (where the row states it)
   ? "model_locations": [+ ("this_device" / "own_network" / "hosted")], ; A set of the places the counted traces state for the model. It states which address the agent called; a relay at that address is not seen. (where the row states it)
   ? "owner_binding": row-ref,               ; The owner-binding every counted trace names, which refs names under the also role cites. (where the row states it)
@@ -851,7 +913,7 @@ capacity-composite = {
   ? "min_feature_dim": uint,                ; The configured minimum feature dimension. (where set under the row's projection)
   ? "n_eff_floor": int / body-decimal,      ; The configured effective-sample-size floor, read on n_eff_pr. (where set under the row's projection)
   ? "distinct_requesters_floor": uint,      ; The configured people floor. (where set under the row's projection)
-  ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. (where the row states it)
+  ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set of grants refs names under the also role cites, the owner-binding apart. (where the row states it)
   ? "models": [+ tstr],                     ; A set of the model names the counted traces state. (where the row states it)
   ? "model_locations": [+ ("this_device" / "own_network" / "hosted")], ; A set of the places the counted traces state for the model. It states which address the agent called; a relay at that address is not seen. (where the row states it)
   ? "owner_binding": row-ref,               ; The owner-binding every counted trace names, which refs names under the also role cites. (where the row states it)
@@ -884,7 +946,7 @@ capacity-relay-delivery = {
   ? "target_n_eff": int / body-decimal,     ; The configured target effective sample size. (where the row states it)
   ? "min_feature_dim": uint,                ; The configured minimum feature dimension. (where the row states it)
   ? "n_eff_floor": int / body-decimal,      ; The configured effective-sample-size floor, read on n_eff_pr. (where the row states it)
-  ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set refs names under the also role cites. (where the row states it)
+  ? "consent_basis": [* consent-basis],     ; The grants the scorer relied on, one entry for each principal. The set of their grant members is the set of grants refs names under the also role cites, the owner-binding apart. (where the row states it)
   "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)

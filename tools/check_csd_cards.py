@@ -10,6 +10,10 @@ it. This check holds every such block to the model of this repository, both ways
     given, are the manifest's values. The card's "who signs" and "is it confirmed" are then the model's.
   - a key the grammar does not know fails, a block that does not parse fails, and a card that mentions a `csd:model`
     fence with none parsing fails. A parser that finds nothing where the construct plainly exists is a failure.
+  - a `csd:shows` row that carries `member:` (csd/CSD.md, section 3.5) names a member CC types for a row of its
+    family: one the envelope of every row carries (manifests/signed_object_v2.cddl, `attestation-envelope`), or one the
+    family's own rule carries (the `body` cell of manifests/family_model.json). Its `ceg` is a registered family and
+    never the `x_private:` prefix. A row with no `member:` is not read.
 
 `code`, `code.<state>` and the other blocks of a card name an implementation. They are the implementation's to check,
 and this check reads none of them.
@@ -29,6 +33,11 @@ ROOT = Path(__file__).resolve().parents[1]
 CARDS = ROOT / "csd" / "cards"
 STATE_TABLE = ROOT / "formal" / "STATE_TABLE.tsv"
 TRANSITIONS = ROOT / "manifests" / "transitions.json"
+ENVELOPE = ROOT / "manifests" / "signed_object_v2.cddl"
+FAMILY_MODEL = ROOT / "manifests" / "family_model.json"
+SHOWS_RE = re.compile(r"^```yaml csd:shows[ \t]*\n(.*?)^```", re.S | re.M)
+SHOWS_ITEM = re.compile(r"^(\s*)- ceg:\s*(.+?)\s*$")
+SHOWS_MEMBER = re.compile(r"^\s+member:\s*(.+?)\s*$")
 
 BLOCK_RE = re.compile(r"^```yaml csd:model[ \t]*\n(.*?)^```", re.S | re.M)
 ENTRY = re.compile(r"^- (var|act):\s*(.+?)\s*$")
@@ -70,6 +79,47 @@ def load_model():
     if not states or not acts:
         raise CardError(f"the model parsed {len(states)} variables and {len(acts)} transitions: a broken parser, not an empty model")
     return states, acts
+
+
+def load_members():
+    """(the members every row's envelope carries, family -> the members its own rule carries)."""
+    block = re.search(r"^attestation-envelope = \{\n(.*?)^\}", ENVELOPE.read_text(encoding="utf-8"), re.S | re.M)
+    envelope = set(re.findall(r'^\s*\??\s*"([a-z_]+)":', block.group(1), re.M)) if block else set()
+    own = {}
+    for r in json.loads(FAMILY_MODEL.read_text(encoding="utf-8"))["rows"]:
+        v = r["body"].get("value")
+        own[r["family"]] = {m["member"] for m in v.get("members") or []} if isinstance(v, dict) else set()
+    if len(envelope) < 5 or not any(own.values()):
+        raise CardError(f"the members parsed to {len(envelope)} of the envelope and {sum(bool(v) for v in own.values())} families with their own: a broken parser")
+    return envelope, own
+
+
+def shows_members(text, name):
+    """The `csd:shows` rows of a card that carry `member:`, as (ceg, member)."""
+    out = []
+    for body in SHOWS_RE.findall(text):
+        cur = None
+        for line in body.splitlines():
+            m = SHOWS_ITEM.match(line)
+            if m:
+                cur = unquote(m.group(2).strip('"'))
+                continue
+            f = SHOWS_MEMBER.match(line)
+            if f:
+                if cur is None:
+                    raise CardError(f"{name}: a member: with no ceg: before it in csd:shows")
+                out.append((cur, unquote(f.group(1).strip('"'))))
+    return out
+
+
+def check_members(name, text, envelope, own):
+    problems = []
+    for ceg, member in shows_members(text, name):
+        if ceg.startswith("x_private:"):
+            problems.append(f"{name}: member {member!r} beside {ceg!r}: a member is of a registered family, never of the private-use prefix")
+        elif member not in envelope and member not in own.get(ceg, ()):
+            problems.append(f"{name}: {ceg!r} carries no member {member!r}: not in the envelope, and not in the family's own rule")
+    return problems
 
 
 def parse_card(text, name):
@@ -136,14 +186,16 @@ def check_card(name, text, states, acts):
 
 
 def check(cards_dir):
-    """(problems, cards read, citations)."""
+    """(problems, cards read, citations and members read)."""
     states, acts = load_model()
+    envelope, own = load_members()
     problems, n_cards, n = [], 0, 0
     for f in sorted(cards_dir.glob("*.md")) if cards_dir.is_dir() else []:
         text = f.read_text(encoding="utf-8")
         n_cards += 1
-        n += len(parse_card(text, f.name))
+        n += len(parse_card(text, f.name)) + len(shows_members(text, f.name))
         problems += check_card(f.name, text, states, acts)
+        problems += check_members(f.name, text, envelope, own)
     return problems, n_cards, n
 
 
@@ -159,6 +211,13 @@ def self_test():
 
     def card(body, fence="yaml csd:model"):
         return f"# A card\n\n```{fence}\n{body}```\n"
+
+    envelope, own = load_members()
+    fam_m = next(f for f in sorted(own) if own[f] - envelope)
+    its_own = sorted(own[fam_m] - envelope)[0]
+
+    def shows(ceg, member):
+        return card(f"registry_sha256: 00\nfields:\n  - ceg: \"{ceg}\"\n    member: {member}\n    use: display-only\n", fence="yaml csd:shows")
     plants = {
         "a card that leaves a modelled state out": card(f"- var: {var}\n  states: '{' '.join(states[var][1:])}'\n"),
         "a card that invents a state": card(good_var.replace("'\n", " invented_state'\n")),
@@ -170,10 +229,14 @@ def self_test():
         "a key the grammar does not know": card(good_act + "  note: 'x'\n"),
         "a csd:model fence that does not parse": card(good_act, fence="yaml csd:modle").replace("csd:modle", "csd:model ?"),
         "an empty csd:model block": card("# nothing\n"),
+        "a member its family does not carry": shows(fam_m, "no_such_member"),
+        "a member beside the private-use prefix": shows("x_private:thing", "cohort_scope"),
     }
     stays_green = {
         "a card that cites the model as it is": card(good_var + good_act),
         "a card with no csd:model block": "# A card\n\nNothing to cite.\n",
+        "a member every row's envelope carries": shows(fam_m, "cohort_scope"),
+        "a member the family's own rule carries": shows(fam_m, its_own),
     }
     bad = 0
     for what, text in plants.items():
@@ -212,7 +275,7 @@ def main():
     if problems:
         print(f"csd cards: BREACH {len(problems)} citation(s) the model does not bear out")
         return 1
-    print(f"csd cards: {n} citation(s) on {n_cards} card(s) under csd/cards/ agree with the model"
+    print(f"csd cards: {n} citation(s) and member(s) on {n_cards} card(s) under csd/cards/ agree with the model"
           + ("" if n_cards else " (no card yet; nothing to check)"))
     return 0
 

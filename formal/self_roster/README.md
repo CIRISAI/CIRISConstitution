@@ -168,6 +168,22 @@ It is not kept as a configuration.
 normative ones and three twins). The other configurations, every planted break and every witness
 are run by `run.sh` only, and `run.sh` is not a step of the workflow.
 
+## The head a row names and the reader's line (`heads.py`)
+
+`python3 -I heads.py --check` reads a device list's rows with no clock, in two layers. The count is one answer for
+every reader: a change lands where every head it names has landed and a strict majority of the list at those heads
+signed it. The reader's line is each reader's own: what it kept, what is beside a kept change in force, and the
+three cases that are no sibling (CC 3.3.6.4). Twenty-one facts, each with a planted break that fails it; then
+32 cases of the reference kernel's model of the reader's line that land by the count, each with the list that
+model states; then every subset of a pool of seven rows for a reader that acknowledged none, one or two changes.
+
+The file was run, outside the gates, against that kernel's model at its 0.16.1 over every closed subset of a
+pool of 27 rows: 14,322 sets of up to five rows and two acknowledgements, and 277 sets read as their rows arrive
+in every order. The lists agree except where a reader acknowledged a row that is not in force, 159 sets, which
+is the difference CC 8.3.4 lists. The kernel's model is not vendored here, so that run is no gate step.
+
+Not in it: the one-day path, and the order of one reader's own acknowledgements.
+
 ## Traces for implementers (`traces/`, `dump_traces.py`)
 
 `python3 dump_traces.py <tla2tools.jar>` writes six behaviours as JSON (model variables per state plus

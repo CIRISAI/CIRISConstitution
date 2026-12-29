@@ -2,8 +2,6 @@ family	verb	from	to	leaf	signer_kind	rule	cc_ref	at	question
 accord:*	attest	none	admitted	*	holder	holder	CC 3.1.1 (registry); CC 3.4.1; CC 3.4.7.1	P3:42, P3:2478, P3:2543	
 accord:*	withdraw	admitted	withdrawn	*	holder	holder	CC 3.1.1 (registry); CC 3.4.1; CC 3.4.7.1	P3:42, P3:2478, P3:2543	
 accord:human_dignity	attest	none	admitted	*	holder	holder	CC 3.1.1 (registry); CC 3.4.1; CC 3.4.7.1	P3:41, P3:2478, P3:2543	
-accord:human_dignity	withdraw	admitted	withdrawn	*	holder	holder	CC 3.1.1 (registry); CC 3.4.1; CC 3.4.7.1	P3:41, P3:2478, P3:2543	
-accord:human_dignity	recant	admitted	recanted	*	holder	holder	CC 3.1.1 (registry); CC 3.4.1; CC 3.4.7.1	P3:41, P3:2478, P3:2543	
 accord:invoke:constitutional:{halt_id}	attest	none	admitted	*	holder	holder	CC 3.1.1 (registry); CC 3.4.1; CC 3.4.7.1	P3:36, P3:2478, P3:2543	
 accord:invoke:drill:{drill_id}	attest	none	admitted	*	holder	holder	CC 3.1.1 (registry); CC 3.4.1; CC 3.4.7.1	P3:38, P3:2478, P3:2543	
 accord:invoke:notify:{notify_id}	attest	none	admitted	*	holder	holder	CC 3.1.1 (registry); CC 3.4.1; CC 3.4.7.1	P3:37, P3:2478, P3:2543	

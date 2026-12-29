@@ -45,19 +45,19 @@ decimal_id	claim_id	repo	path#symbol	crate@version	span_sha256
 # still resolves the symbol, so these cannot rot while they wait.
 # Proposed CLM names are suggestions, not claims.
 4.2.2.1	CLM-hardware-class-android	CIRISVerify	src/ciris-verify-core/src/device_attestation.rs#verify_android_key_attestation	ciris-verify-core@v13.0.0	79158215977512749c7fe93d86de60013b59b08abbf6fad55b741d255f68e719
-4.2.2.1	CLM-hardware-class-apple	CIRISVerify	src/ciris-verify-core/src/device_attestation.rs#verify_apple_app_attest	ciris-verify-core@v13.0.0	a800a0652527377fba82e975aaf689a496d30279666fb8b4b5d2370933c7ede2
-4.2.2.1	CLM-hardware-class-yubikey	CIRISVerify	src/ciris-verify-core/src/accord_custody_attestation.rs#verify_yubikey_piv_attestation	ciris-verify-core@v13.0.0	df40ba58d2743e29aa2b1cec8447bdd2e22b0c024e7960e96df709d1a540f62c
+4.2.2.1	CLM-hardware-class-apple	CIRISVerify	src/ciris-verify-core/src/device_attestation.rs#verify_apple_app_attest	ciris-verify-core@v13.0.0	4b34d82c166866e121df7df1db748d959a0f7fbbc70f2c39f92648cecd9ee58a
+4.2.2.1	CLM-hardware-class-yubikey	CIRISVerify	src/ciris-verify-core/src/accord_custody_attestation.rs#verify_yubikey_piv_attestation	ciris-verify-core@v13.0.0	e13c3e680cd25cf0effa439499ba87f6bb2c8ec884cedf42d0cb4f37d7129064
 4.2.2.1	CLM-trust-anchor-store	CIRISVerify	src/ciris-verify-core/src/trust_anchor_store.rs#ConciseTaStore	ciris-verify-core@v13.0.0	16e8b6f1e2b87f8a35e14d7d86e81e9343bb6aad1ed61459df4b3b7e6b0aaeaa
 4.2.2.1	CLM-trust-anchor-baked	CIRISVerify	src/ciris-verify-core/src/trust_anchor_store.rs#yubico_attestation_root	ciris-verify-core@v13.0.0	c3f00f865ad1f079560e92cdc5f1a66247143cd7cddfd1be95290a28c11af8d7
 3.1.2	CLM-dimension-registry	CIRISVerify	src/ciris-verify-core/src/federation_provenance.rs#DimensionSpec	ciris-verify-core@v13.0.0	e1162cd389ce5240d5b1f1497fabf21eb03ad9c367a385bdee5133340d17d8ee
 3.4.5	CLM-dimension-consent-disposition	CIRISVerify	src/ciris-verify-core/src/federation_provenance.rs#ConsentDisposition	ciris-verify-core@v13.0.0	7891fd02055a76ccd712fe93f56ee8499bdd70ce4d56aba5aaf248bb2eabb182
 3.4.5	CLM-classification-gating	CIRISVerify	src/ciris-verify-core/src/classification.rs#Gating	ciris-verify-core@v13.0.0	7c10f85d6876603dd0e94f24509989c716e0aafd4d6cc8651ecbd97e2f1b9464
-4.2.2.1	CLM-hardware-class-tpm	CIRISVerify	src/ciris-verify-core/src/device_attestation.rs#verify_tpm_ek_certificate	ciris-verify-core@v13.0.0	2f3dc74d8d04d9eea24c731c22082455e3dcdf508ac80aa15fae3906be0adc35
+4.2.2.1	CLM-hardware-class-tpm	CIRISVerify	src/ciris-verify-core/src/device_attestation.rs#verify_tpm_ek_certificate	ciris-verify-core@v13.0.0	6da003bf219da56edb05a4b95b150c56332e8bf79af0a10bc53ae32113585531
 4.2.2.1	CLM-anchor-provenance-tier	CIRISVerify	src/ciris-verify-core/src/trust_anchor_store.rs#AnchorProvenance	ciris-verify-core@v13.0.0	59f7f44ec4b22cd3aa6ad73ff63e7210f1938abd1ea19a842599cfa60ae43aa3
 4.2.2.1	CLM-tpm-vendor-anchors	CIRISVerify	src/ciris-verify-core/src/trust_anchor_store.rs#TPM_VENDOR_ROOTS	ciris-verify-core@v13.0.0	cb18ccdda7984ae2085a51f8e18da43ce1b7e4d9f8919a6abbc715872bc2ffd1
 3.4.5	CLM-classification-frame	CIRISVerify	src/ciris-verify-core/src/classification.rs#Arity	ciris-verify-core@v13.0.0	b9e5512b354464f31c3c28567f661c5a637ae95297ce70c0963828bbe4349901
 3.4.5	CLM-binding-disposition-split	CIRISVerify	src/ciris-verify-core/src/classification.rs#Gating	ciris-verify-core@v13.0.0	7c10f85d6876603dd0e94f24509989c716e0aafd4d6cc8651ecbd97e2f1b9464
-3.3.6	CLM-subject-binding-keyrecord	CIRISVerify	src/ciris-verify-core/src/edition2/keys.rs#KeyRecordDirectory::resolve	ciris-verify-core@v24.0.0	59da2c68e975276f3e9b5e3a5c0b7dba43919c632d7498b04fc14a3efd478e95
+3.3.6	CLM-subject-binding-keyrecord	CIRISVerify	src/ciris-verify-core/src/edition2/keys.rs#KeyRecordDirectory::resolve	ciris-verify-core@v24.0.0	b4b0f78eab94cf1053cc75b8c47159632bfb2f8e91bea2f2c3d2dbc3bffe1df6
 5.4.6	CLM-scope-destination	CIRISVerify	src/ciris-crypto/src/scope_privacy.rs#derive_destination	ciris-crypto@v13.4.0	03bf980fb4e553c7e8051fdaa6de0eda0f53b5cb058633cd6059c29e3f146a9d
 5.4.6	CLM-announce-suppress	CIRISVerify	src/ciris-verify-core/src/announce_policy.rs#may_announce	ciris-verify-core@v13.6.0	569aa21d308a3c9aaa397e116f31cfe6dc078d0467f90720a4757c82cf7f120a
 2.1	CLM-key-validity-window	CIRISVerify	src/ciris-verify-core/src/edition2/keys.rs#check_key_record	ciris-verify-core@v24.0.0	6a322bdb5dda4e2329d292d9b44e39f332fdaa6ffe6a836d0fc948620c6d0429
@@ -74,12 +74,17 @@ decimal_id	claim_id	repo	path#symbol	crate@version	span_sha256
 5.3.4	CLM-multi-steward	CIRISVerify	src/ciris-verify-core/src/validation.rs#select_over	ciris-verify-core@v24.0.0	3a4782b265a019584278c4260689cfee959469a92126c0445b6c2e1fc408d9d6
 5.3.4	CLM-trust-root-bundle-route	CIRISVerify	src/ciris-verify-core/src/https.rs#answer_from_body	ciris-verify-core@v24.0.0	d8d6edc071071115d3755aba532db3f80e1c2a632bf1b8a2837772fb49da42a0
 5.1	CLM-stream-dek-per-stream	CIRISVerify	src/ciris-crypto/src/stream_dek.rs#stream_dek	ciris-crypto@v23.0.0	0af021e7c4283c433b6a4f88b982d3977134528b3d542e735049a490af771767
-4.2.1.1	CLM-halt-one-row	CIRISVerify	src/ciris-verify-core/src/accord_halt_latch.rs#HaltLatch::step	ciris-verify-core@v23.3.0	c7a111febe93da8ac1e9dfe51d3cea4ed37c8e463ba0ed6597a4314aeffa5aa2
+4.2.1.1	CLM-halt-one-row	CIRISVerify	src/ciris-verify-core/src/accord_halt_latch.rs#HaltLatch::step	ciris-verify-core@v23.3.0	88ffadcf9ca54ba549afe1cd10b282aa85ba938692158f24d166a15f30327fd1
 4.2.1.1	CLM-halt-one-row	CIRISVerify	src/ciris-verify-core/src/edition2/accord_halt.rs#verify_invocation_row	ciris-verify-core@v23.3.0	47a5cea65213e54261b32c584cddad93c35d7539d70e6ff4dd34abfe2a55a153
 4.2.1.3	CLM-lifecycle	CIRISVerify	src/ciris-verify-core/src/edition2/accord_halt.rs#verify_lifecycle_row	ciris-verify-core@v23.3.0	65366278686122639645ffbb1eb00adf7018510d89a31ce9850175205a543fcb
-4.2.1.1	CLM-halt-one-row	CIRISVerify	src/ciris-verify-core/src/accord_halt_latch.rs#HaltLatch::apply_forward	ciris-verify-core@v23.3.0	222a9b866c513eb4064b7e0d9308d7a8e9ab91a3337be02e893e4598e9e71b95
+4.2.1.1	CLM-halt-one-row	CIRISVerify	src/ciris-verify-core/src/accord_halt_latch.rs#HaltLatch::apply_forward	ciris-verify-core@v23.3.0	03ea4beedcb07ed7d822e5ad633ab9383b949120eb03071ff89f4a3dca4d266e
 # 2.6.1 verification order (CC 2.6.1.8, steps 6-8): read_row_statement checks, after the
 # signature, that the signing key is a key of the CWT iss (kid_not_of_iss); KeyRecordDirectory::chain
 # proves a rotated key the issuer's (CC 2.6.1.7, CC 2.4.1.1, CC 3.1.3).
-2.6.1	CLM-signed-object-cose-planned	CIRISVerify	src/ciris-verify-core/src/edition2/mod.rs#read_row_statement	ciris-verify-core@v23.3.0	d8653e4453b5b11361860db6e09e869e03e23a2609e101ee784a3090781c314a
+2.6.1	CLM-signed-object-cose-planned	CIRISVerify	src/ciris-verify-core/src/edition2/mod.rs#read_row_statement	ciris-verify-core@v23.3.0	ba9c6b818eb84535c7f872c6970665f315f1e50aea8cfe920dfae10545d2ba1f
 2.6.1	CLM-signed-object-cose-planned	CIRISVerify	src/ciris-verify-core/src/edition2/keys.rs#KeyRecordDirectory::chain	ciris-verify-core@v23.3.0	f0b479dda8f2755ff7a7f4d620d1a2bbea0b4cd8fac9b388449c50c4a0d99dab
+6.1.1	CLM-member-commitment-unique	CIRISVerify	src/ciris-verify-core/src/substrate/wholeness_witness.rs#compute_merkle_root	ciris-verify-core@v27.0.0	92adf5d10ffaeb0395aaaa098a1852599c0ebf8c1c7f89f01a0cd417e1e178de
+6.1.1	CLM-member-commitment-unique	CIRISVerify	src/ciris-verify-core/src/substrate/aggregation.rs#member_commitment	ciris-verify-core@v27.0.0	b0256b03a1ee3d98b5f081402cf0f5d1111177662a61ba331f2eb2a76fe888fb
+3.1.2.1	CLM-file-manifest	CIRISVerify	src/ciris-verify-core/src/edition2/file_manifest.rs#decode	ciris-verify-core@v27.0.0	f88b33d6e47f28311e8a9b7103f0007c68890d38fac1ef57170261de7c49df04
+3.1.2.1	CLM-file-manifest	CIRISVerify	src/ciris-verify-core/src/edition2/build_standing.rs#evaluate_file_manifest_standing	ciris-verify-core@v27.0.0	d685935ddbdc251c875db46bbc7a8672d1f47e7279490152ae9d87077181be5a
+3.1.2.1	CLM-file-manifest	CIRISVerify	src/ciris-verify-core/src/edition2/file_tree.rs#check_file_tree	ciris-verify-core@v27.0.0	d353a408a44378453fcc0f5df55d74c4d4dfc32d4ed88a40e9272708905c3368
