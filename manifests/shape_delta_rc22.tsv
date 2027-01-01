@@ -37,6 +37,7 @@ membership (membership-resignation)	"community_id"	group-ref	iff cohort_scope is
 membership (membership-resignation)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
 membership (membership-resignation)	"refs"	refs	always	3.1.3.2 3.3.4 2.4.1.1 2.6.1.9	added
 membership (membership-resignation)	"asserted_at"	ms-time	always	2.6.2	added
+membership (membership-reply)	"adult"	true	on a person's acceptance of a duty seat	4.5.4 3.2	added
 membership (membership-reply)	"cohort_scope"	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	added
 membership (membership-reply)	"community_id"	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	added
 membership (membership-reply)	"family_id"	group-ref	iff cohort_scope is family	2.1 3.3.4	added
@@ -263,6 +264,7 @@ moderator_acceptance (moderator-acceptance)	"dimension"	tstr	always	3.1.4	added
 moderator_acceptance (moderator-acceptance)	"cohort_scope"	"community"	always	2.1 3.1.4	added
 moderator_acceptance (moderator-acceptance)	"community_id"	group-ref	always	2.1 4.5.13	added
 moderator_acceptance (moderator-acceptance)	"election_id"	hash-digest	always	4.5.13	added
+moderator_acceptance (moderator-acceptance)	"adult"	true	where the winner is a person	4.5.4 3.2	added
 moderator_acceptance (moderator-acceptance)	"refs"	refs	always	4.5.13 2.6.1.3	added
 moderator_acceptance (moderator-acceptance)	"asserted_at"	ms-time	always	2.6.2	added
 moderation_ballot (moderation-ballot)	"author"	identity-ref	always	4.5.13	added

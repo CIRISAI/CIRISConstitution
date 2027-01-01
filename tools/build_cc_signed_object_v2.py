@@ -884,7 +884,7 @@ def family_payloads():
             "cohort_scope": "self", "grounds": "sample", "refs": {"answers": _ref(23)}, "asserted_at": t}),
         "moderator-ballot": ("ballot:moderator", dict(_election_row("ballot:moderator:v1", t), ranks=[iref(2), iref(0)])),
         "moderator-decline": ("ballot:moderator_decline", _election_row("ballot:moderator_decline:v1", t)),
-        "moderator-acceptance": ("ballot:moderator_acceptance", dict(_election_row("ballot:moderator_acceptance:v1", t), author=iref(2), refs={
+        "moderator-acceptance": ("ballot:moderator_acceptance", dict(_election_row("ballot:moderator_acceptance:v1", t), author=iref(2), adult=True, refs={
             "head": _ref(9), "also": {"ack": sorted([_ref(43), _ref(44), _ref(45)], key=cde), "cites": sorted([_ref(41), _ref(42), _ref(46)], key=cde)}})),
         "moderation-ballot": ("ballot:moderation_action", {
             "author": iref(1), "dimension": "ballot:moderation_action:v1", "cohort_scope": "community", "community_id": gref(0),

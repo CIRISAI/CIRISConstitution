@@ -873,3 +873,8 @@ uri_segment_malformed	refusal		listed among the refusals of its row or object
 uri_target_unknown	refusal		listed among the refusals of its row or object
 custody_not_for_audience	hold		the text says held or waits
 community_locked	concludes_nothing		the text says concludes nothing
+duty_acceptance_adult_unstated	concludes_nothing		a person's acceptance of a duty seat that does not state adult takes no duty seat
+public_room_not_a_member_node	refusal		a node outside the roster refuses a request for a public room's rows
+public_room_row_not_placed	refusal		a member's node refuses a request for a row that is not placed in the room
+membership_acceptance_unannounced	concludes_nothing		the text says not counted
+public_seat_band_not_adult	report		the person's own node signs no acceptance and reports the name; nothing is refused

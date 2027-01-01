@@ -31,6 +31,7 @@ RULE = dict(
     replace="stepdown",   # stepdown | alone            a binding that replaces a guardian's needs that guardian's step-down or an admitted order | nothing
     cosign="one",         # one | all                   an ordinary act of a child under 16 takes the statement of: one standing guardian | all
     widen="all",          # all | one                   an act that widens takes: every standing guardian | one
+    public_seat="band",   # band | any_adult            a public room's seat is open where: the band reads adult | any `adult` entry is held
 )
 
 RANK = {"under_13": 0, "13_15": 1, "16_17": 2, "adult": 3}
@@ -93,6 +94,9 @@ def placed_minor(entries, ward=False): return band(entries, ward)[0] in ("under_
 def acts_alone(entries, ward=False): return reading(entries, ward) in ("16_17", "adult")      # at community scope, with no guardian's statement
 def gate_open(entries, ward=False):                                                          # a gate that asks a verified level (adult content)
     b, lv = band(entries, ward); return b == "adult" and lv >= 1
+def public_seat(entries, ward=False):   # the person's own node signs an acceptance of a public room's seat (CC 3.4.13)
+    if RULE["public_seat"] == "any_adult": return any(e.band == "adult" for e in entries)
+    return reading(entries, ward) == "adult"
 def barred(entries):         # the person's own node signs no acceptance of a duty seat
     if RULE["bar_now"] and placed_minor(entries): return True
     minor_ever = any(e.band != "adult" and (RULE["bar_kept"] or stands(e) and e in current(entries)) for e in entries)
@@ -153,6 +157,20 @@ READS = [
  ("own minor replaced by own adult, a provider's adult", [P("a", "16_17", 1), P("b", "adult", 2), W("p", "w1", 1, "adult", 5)], F, T, T, F, F),
  ("own minor, a provider's adult its author took back: barred again", [P("a", "16_17", 1, wd="author"), W("p", "w1", 1, "adult", 5, wd="author")], F, F, F, T, T),
  ("a ward's own adult ends no guardianship", [P("a", "under_13", 1), P("b", "adult", 2)], T, F, F, T, T),
+]
+# 2a. A public room's seat: (name, entries, ward, the person's own node signs an acceptance). Written before any run.
+SEATS = [
+ ("nothing on record: no seat", [], F, F),
+ ("own adult: their own declaration is enough", [P("a", "adult", 1)], F, T),
+ ("own minor, then own adult: the newest stands", [P("a", "16_17", 1), P("b", "adult", 2)], F, T),
+ ("own adult, then own minor: an adult entry is held, and the band reads minor", [P("a", "adult", 1), P("b", "13_15", 2)], F, F),
+ ("own 16_17: a teen who acts alone elsewhere takes no seat here", [P("a", "16_17", 1)], F, F),
+ ("a provider says 13_15, the person says adult: nothing raised", [W("p", "w1", 1, "13_15", 5), P("a", "adult", 9)], F, F),
+ ("a provider says adult, the person says 13_15: it lowers", [W("p", "w1", 1, "adult", 5), P("a", "13_15", 9)], F, F),
+ ("a provider says adult", [W("p", "w1", 1, "adult", 5)], F, T),
+ ("a provider's minor entry the subject took back, own adult: it still lowers", [W("p", "w1", 1, "13_15", 15, wd="subject"), P("a", "adult", 1)], F, F),
+ ("a ward's own adult opens no seat", [P("a", "under_13", 1), P("b", "adult", 2)], T, F),
+ ("a ward with an adult entry alone", [P("a", "adult", 1)], T, F),
 ]
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -225,6 +243,8 @@ def run_written():
     for n, es, ward, alone, gate, bar, guard in READS:
         g = (acts_alone(es, ward), gate_open(es, ward), barred(es), guardianship_counts(es))
         if g != (alone, gate, bar, guard): bad.append(f"reads {n}: {g}, expected {(alone, gate, bar, guard)}")
+    for n, es, ward, want in SEATS:
+        if public_seat(es, ward) != want: bad.append(f"seat {n}: {not want}, expected {want}")
     for n, rs, want in GUARDIANS:
         g = "".join(sorted(guardians(rs)))
         if g != want: bad.append(f"guardians {n}: {g or '-'}, expected {want or '-'}")
@@ -238,7 +258,8 @@ def run_all():
     2 a ward's own word never reads as adult, and never ends the guardianship;
     3 a younger own declaration, added last, never leaves the person less protected;
     4 the bar on a duty seat is never lifted by the person's own word where no witness's adult entry stands;
-    5 the answer is the same in every order of the entries."""
+    5 the answer is the same in every order of the entries;
+    6 a public room's seat is open only where the band reads adult, and a younger own declaration, added last, closes it."""
     own = [("adult", 1), ("16_17", 2), ("13_15", 3), ("adult", 4)]
     wit = [("w1", 1, "adult", 2), ("w1", 1, "13_15", 4), ("w2", 1, "adult", 4), ("w2", 1, "16_17", 2), ("w3", 2, "adult", 1), ("w3", 2, "16_17", 3)]
     uni = [P(f"o{i}", b, t) for i, (b, t) in enumerate(own)] + [W(f"w{i}", s, lv, b, t) for i, (s, lv, b, t) in enumerate(wit)]
@@ -260,6 +281,9 @@ def run_all():
                     more = es + [P("more", "adult", 98)]
                     if not barred(more): bad.append(f"4 {es}: the person's own word lifted the bar")
                 if k <= 3 and any(band(list(p)) != (b, lv) for p in itertools.permutations(es)): bad.append(f"5 {es}: the order matters")
+                if public_seat(es) != (b == "adult"): bad.append(f"6 {es}: a seat where the band reads {b}")
+                if public_seat(late): bad.append(f"6 {es}: a seat after a younger declaration")
+                if public_seat(es, True) and band(es, True)[1] == 0: bad.append(f"6 {es}: a ward's seat by their own word")
     return bad, n
 
 def run_guardians():
@@ -301,7 +325,7 @@ if __name__ == "__main__":
     plants = [("newest", "first"), ("newest", "lowest_band"), ("tie", "older"), ("top", "protective"), ("top", "date"), ("self_lowers", False), ("self_adult", "never"),
               ("self_adult", "always"), ("ward", False), ("subject_wd", "restores"), ("author_wd", False), ("coarse", "16_17"), ("expiry", True), ("bar_kept", False),
               ("bar_live_adult", False), ("bar_now", False), ("guard_end", "never"), ("ward_signs", False), ("add_needs", "one"), ("add_needs", "none"),
-              ("replace", "alone"), ("cosign", "all"), ("widen", "one")]
+              ("replace", "alone"), ("cosign", "all"), ("widen", "one"), ("public_seat", "any_adult")]
     for k, v in plants:
         keep = RULE[k]; RULE[k] = v
         bad = run_written() or run_all()[0] or run_guardians()[0]

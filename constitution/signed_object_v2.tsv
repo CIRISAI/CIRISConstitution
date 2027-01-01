@@ -213,6 +213,7 @@ membership	membership-reply	"dimension"	dimension	payload	tstr	always	3.1.3.2	me
 membership	membership-reply	"group_kind"	group_kind	payload	"family" / "community"	where the reply answers a membership proposal	3.1.3.2	Which group the proposal is to.
 membership	membership-reply	"group"	family_key_id, community_key_id	payload	group-ref	where the reply answers a membership proposal	3.1.3.2	The group's id, the group the proposal targets.
 membership	membership-reply	"role"	role	payload	tstr	on an acceptance that restates the role offered	3.1.3.2	The role the proposal offered.
+membership	membership-reply	"adult"	-	payload	true	on a person's acceptance of a duty seat	4.5.4 3.2	The signer's own word that they are an adult, present only as true. No band is stated. A person's acceptance of a duty seat without it takes no duty seat.
 membership	membership-reply	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 2.6.1.4	Where the row is placed: as the row it answers.
 membership	membership-reply	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
 membership	membership-reply	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
@@ -666,6 +667,7 @@ moderator_acceptance	moderator-acceptance	"dimension"	dimension	payload	tstr	alw
 moderator_acceptance	moderator-acceptance	"cohort_scope"	cohort_scope	payload	"community"	always	2.1 3.1.4	Where the row is placed: the room, at community scope.
 moderator_acceptance	moderator-acceptance	"community_id"	community_id	payload	group-ref	always	2.1 4.5.13	The room.
 moderator_acceptance	moderator-acceptance	"election_id"	election_id	payload	hash-digest	always	4.5.13	The election, read in the row's own past: SHA-256 over the deterministic encoding of ["CEG-election/1", community, seatings], written as a row id is.
+moderator_acceptance	moderator-acceptance	"adult"	-	payload	true	where the winner is a person	4.5.4 3.2	The winner's own word that they are an adult, present only as true. Without it a person takes no seat by the row.
 moderator_acceptance	moderator-acceptance	"refs"	-	payload	refs	always	4.5.13 2.6.1.3	The roster under head and further_heads. Under the also role ack, the set it was counted over, the whole of it. Under the also role cites, the rows the id is the digest of, the landing it rests on, and the end of the last duty seat where a holder withdrew the seat's row. No target.
 moderator_acceptance	moderator-acceptance	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 moderation_ballot	moderation-ballot	"author"	attesting_key_id	payload	identity-ref	always	4.5.13	The member who votes, or the holder of moderate who approves to keep.
@@ -675,7 +677,7 @@ moderation_ballot	moderation-ballot	"community_id"	community_id	payload	group-re
 moderation_ballot	moderation-ballot	"choice"	choice	payload	"for" / "against"	always	4.5.13 3.1.4	for keeps the item; against gates it behind consent.
 moderation_ballot	moderation-ballot	"refs"	-	payload	refs	always	4.5.13 2.6.1.3	The report it answers, under answers: exactly one row. A for that names under head the roster head its signer holds moderate at is an approve-to-keep and never a vote. A vote names no head.
 moderation_ballot	moderation-ballot	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
-window_step	window-step	"author"	attesting_key_id	payload	identity-ref	always	3.3.6.4	The key that holds the opener, or that lands the window: a key seated in the counted set at the head the opener names.
+window_step	window-step	"author"	attesting_key_id	payload	identity-ref	always	3.3.6.4	The key that holds the opener, or that lands the window: a key seated in the counted set at the head the opener names. For the end that a duty seat's row or a deputy's edge states, a live key of a member of the room.
 window_step	window-step	"dimension"	dimension	payload	tstr	always	3.1.3	window:held:v1, window:landed:v1 or window:refused:v1; the states are closed at these three. The row's type is scores.
 window_step	window-step	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.3.6.4	Where the row is placed: as the opener it holds or lands.
 window_step	window-step	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.

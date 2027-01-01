@@ -3,8 +3,8 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "723e0a4d8f0e2b44ab118710e7005aa3ee751811b6ac1a546caae8ecd3869d30",
-   "formal/derivation/signer_kind.tsv": "978bc7e83afae4861e6f3a57637e927caee5248e0d8b1de4994e99b2a0d5fa98"
+   "manifests/transitions.json": "e3688a0c06652c0dc5b8c56f5e6771e65c6093102b5d56754f124a196efd0838",
+   "formal/derivation/signer_kind.tsv": "ce2e26c7355f4d67656d70f0cd668df8635f59817cf9fe1cf77ef74ea3a7ad6d"
   },
   "kinds": [
    "person",
@@ -6503,16 +6503,16 @@
    "verb": "attest",
    "leaf": null,
    "roles": [
-    "steward"
+    "holder"
    ],
    "kinds": [
-    "person"
+    "holder"
    ],
    "open": false,
    "question": null,
-   "rule": "steward_person",
-   "cc_ref": "CC 3.1.9.2 (registry); CC 7.3.5; CC 3.2",
-   "at": "P3:647, P3:401, P3:970"
+   "rule": "holder",
+   "cc_ref": "CC 3.1.9.2 (registry); CC 4.2.1",
+   "at": "P3:870, P4:117"
   },
   {
    "use": "mesh_config:{key}#supersede:admitted>superseded",
@@ -6523,13 +6523,13 @@
     "author"
    ],
    "kinds": [
-    "person"
+    "holder"
    ],
    "open": false,
    "question": null,
-   "rule": "steward_person",
-   "cc_ref": "CC 3.1.9.2 (registry); CC 7.3.5; CC 3.2",
-   "at": "P3:647, P3:401, P3:970"
+   "rule": "holder",
+   "cc_ref": "CC 3.1.9.2 (registry); CC 4.2.1",
+   "at": "P3:870, P4:117"
   },
   {
    "use": "mesh_config:{key}#withdraw:admitted>withdrawn",
@@ -6541,13 +6541,13 @@
     "subject"
    ],
    "kinds": [
-    "person"
+    "holder"
    ],
    "open": false,
    "question": null,
-   "rule": "steward_person",
-   "cc_ref": "CC 3.1.9.2 (registry); CC 7.3.5; CC 3.2",
-   "at": "P3:647, P3:401, P3:970"
+   "rule": "holder",
+   "cc_ref": "CC 3.1.9.2 (registry); CC 4.2.1",
+   "at": "P3:870, P4:117"
   },
   {
    "use": "method:{approach_id}:{substrate_rung}#attest:none>admitted",
@@ -10062,9 +10062,6 @@
    "membership:{stage}[widening]#attest",
    "membership:{stage}[widening]#supersede",
    "membership:{stage}[widening]#withdraw",
-   "mesh_config:{key}#attest:none>admitted",
-   "mesh_config:{key}#supersede:admitted>superseded",
-   "mesh_config:{key}#withdraw:admitted>withdrawn",
    "method:{approach_id}:{substrate_rung}#attest:none>admitted",
    "method:{approach_id}:{substrate_rung}#supersede:admitted>superseded",
    "method:{approach_id}:{substrate_rung}#withdraw:admitted>withdrawn",
@@ -10230,6 +10227,9 @@
    "accord:lifecycle#attest:none>admitted",
    "accord:lifecycle#supersede:admitted>superseded",
    "accord:lifecycle:{kind}#attest:none>admitted",
+   "mesh_config:{key}#attest:none>admitted",
+   "mesh_config:{key}#supersede:admitted>superseded",
+   "mesh_config:{key}#withdraw:admitted>withdrawn",
    "transport:canonical_rebind#attest:none>admitted",
    "transport:canonical_rebind#supersede:admitted>superseded"
   ],

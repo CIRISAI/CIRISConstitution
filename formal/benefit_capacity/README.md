@@ -76,3 +76,25 @@ Each is one value of `Plant` in `BenefitCapacity_plant_<name>.cfg`; `plants.tsv`
     grace-sched run --owner CIRISConstitution -- bash formal/benefit_capacity/run_tlc.sh /path/to/tla2tools.jar
 
 runs every configuration and writes `runs.tsv` (exit 1 on any verdict that differs from its expectation).
+
+## A node with no agent (`NodeBenefit.tla`)
+
+**The rule (CC 3.1.9.4).** A node that shares what its tools were answered keeps a count of the people it answered. An answer counts where the node gave it from a capture placed for others, to another person's key that asked. The node that answered is credited, and its answer names the capture's signer. A send nobody asked for counts for nothing, and neither does an answer to a key of the node's own owner. The count is the distinct requesters in the window, and it is evidence only.
+
+**The model.** Two nodes of one owner, two other persons with two keys each, two answers, a handover, and sharing switched on and off. `run_node.sh` runs every configuration of `node_expect.tsv` and writes `node_runs.tsv`.
+
+| Configuration | Expected | Distinct states |
+|---|---|---|
+| `NodeBenefit.cfg` (the rule, every property) | closes | 132,012 |
+| `NodeBenefit_unlinked.cfg` (a key the node cannot place is a person of its own; the properties that read rows) | closes | 132,012 |
+| `NodeBenefit_lies.cfg` (a node may sign a false account; the properties that read only the rows) | closes | 1,448,012 |
+| `NodeBenefit_lies_self.cfg`, `NodeBenefit_lies_keys.cfg`, `NodeBenefit_unlinked_owner.cfg`, `NodeBenefit_unlinked_persons.cfg` | the property named in `node_expect.tsv` is violated | |
+| twelve planted breaks (`node_plants.tsv`) | each fails the property named | |
+| three witnesses (`NodeBenefit_W_*.cfg`) | each is reached | |
+
+Three planted breaks are the node's own: a send nobody asked for counts (`Inv_Asked`), an answer from a capture not placed for others counts (`Inv_Shared`), and a node counts the answers another node gave from its capture (`Inv_OwnAccount`).
+
+**Two limits a node adds.** A capture passed on is not seen by its signer: it counts for the node that answered (`Wit_PassedOnUnseen`). A key the node cannot place counts as a person of its own, so one person's two keys count twice, and the count is never more than the number of keys that asked (`Inv_AtMostKeys`). A node that signs a false account is not caught, as an agent is not.
+
+**What it does not model.** The row that carries the count: no family carries it (CC 8.3.4). The steward's note of 2027-01-01 stands over the whole directory: all capability scoring is revisited once there is more data on proof of benefit.
+

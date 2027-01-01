@@ -2469,7 +2469,7 @@ membership:{stage}	may_carry_under	text	derived
 membership:{stage}	standing_act	cited	quote
 membership:{stage}	room_content	text	derived
 membership:{stage}	names_stands_on	text	derived
-mesh_config:{key}	signer_rule	cited	code-v61
+mesh_config:{key}	signer_rule	text	cc-table
 mesh_config:{key}	cosign_rule	differs	code-v61
 mesh_config:{key}	subject_rule	unstated	code-v61
 mesh_config:{key}	polarity	text	code-v61

@@ -11,14 +11,16 @@ roster reads the same one.
 
 **`age_band.py`** (Python, run over a bound). The expected answers were written first: 28 sets of entries
 with their band, 13 with what reads the band (acting alone, a verified gate, the bar on a duty seat, whether
-a guardianship counts), 14 sets of guardian bindings and 6 co-signed acts. The rules are run against them,
+a guardianship counts), 11 with whether a public room's seat is open, 14 sets of guardian bindings and 6
+co-signed acts. The rules are run against them,
 against every set of up to four entries from a universe of ten with every way of taking them back (20,686
 sets), and against every set of up to three bindings among three adults (30,624 sets). What must always
 hold there: nothing the person signs or takes back raises the band over the witnesses' or opens a verified
 gate; a ward's own word never reads as adult and ends no guardianship; a younger declaration never leaves
-the person less protected; the person's own word never lifts the bar on a duty seat; the order of the
+the person less protected; the person's own word never lifts the bar on a duty seat; a public room's seat is open only where the
+band reads adult; the order of the
 entries changes nothing; nobody is a guardian by their own signature alone; and whoever is added beside a
-guardian has that guardian's word. Each switch in `RULE` is a wrong reading, 23 of them, and each fails a
+guardian has that guardian's word. Each switch in `RULE` is a wrong reading, 24 of them, and each fails a
 case.
 
 **`AgeBand.lean`** (Lean 4 core, no Mathlib). The last step of the fold, from the person's own standing

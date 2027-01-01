@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "451f2832dc6a209942e3da0c40e37dcd551e212e2dd5e62e75083a0bfd5f3c4f",
+  "registry_sha256": "5f45ae6c9efc0b235e22086f5c4a0982dde786475594361e68b2ec65fa21a728",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -127,8 +127,8 @@
     "gap": 0
    },
    "signer_rule": {
-    "cc-table": 71,
-    "code-v61": 110,
+    "cc-table": 72,
+    "code-v61": 109,
     "generic": 0,
     "prose": 15,
     "mixed": 6,
@@ -60156,6 +60156,15 @@
        "rule": "membership-reply"
       },
       {
+       "member": "adult",
+       "type": "true",
+       "presence": "optional",
+       "when": "on a person's acceptance of a duty seat",
+       "in_cddl": true,
+       "cc_ref": "CC 4.5.4",
+       "rule": "membership-reply"
+      },
+      {
        "member": "cohort_scope",
        "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
        "presence": "required",
@@ -61060,12 +61069,21 @@
    },
    "signer_rule": {
     "value": {
-     "who": "steward (this node's trust root)",
-     "via": "delegates_to(trust:confers)",
+     "who": "seat_role(holder)",
+     "via": "none",
      "conditions": []
     },
-    "source": "code-v61",
-    "closed": "steward",
+    "source": "cc-table",
+    "cc_ref": "CC 4.2.1",
+    "code": {
+     "value": {
+      "who": "steward (this node's trust root)",
+      "via": "delegates_to(trust:confers)",
+      "conditions": []
+     },
+     "source": "code-v61"
+    },
+    "qualifier": "a holder of the bundle the row names",
     "cites": [
      {
       "cc_ref": "CC 3.1.9.2",
@@ -61292,7 +61310,7 @@
     "registry": "signed"
    },
    "emitter_class": {
-    "value": "steward",
+    "value": "seat:holder",
     "source": "derived"
    },
    "derived": {

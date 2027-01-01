@@ -12,11 +12,18 @@
      objections are counted, so people who join after the act can carry the lift
      (Inv_SeatedMajority fails).
 
+   Lock = "vote": the rule of the text. A moderator may lay the duty down, and a room with no
+     moderator left is locked. "What the members' vote concludes takes effect while the room is
+     locked", so the members' lift lands there as anywhere.
+   Lock = "stopped": the reading not taken. The landing of the members' check concludes nothing
+     in a locked room, so the last moderator acts, leaves, and the act cannot be lifted
+     (Inv_NoEscape fails).
+
    Three members seated at the start, two of them moderators; two people who may join later;
    one item. *)
 EXTENDS Naturals, FiniteSets
 
-CONSTANTS Members, Late, Mods, Count
+CONSTANTS Members, Late, Mods, Count, Lock
 ASSUME Mods \subseteq Members /\ Members \cap Late = {}
 
 None == "none"
@@ -29,26 +36,32 @@ VARIABLES roster,      \* who is in the room now
           open,        \* the window is open
           lifted,      \* moderators whose act on this item was lifted
           everActed,
-          lastLift     \* a record of the last lift: <<voices heard, the count's base, basis, the act's author>>
-vars == <<roster, item, actor, basis, atAct, objections, open, lifted, everActed, lastLift>>
+          lastLift,    \* a record of the last lift: <<voices heard, the count's base, basis, the act's author, the room was locked>>
+          seated       \* the moderators who still hold the duty; with none the room is locked
+vars == <<roster, item, actor, basis, atAct, objections, open, lifted, everActed, lastLift, seated>>
+Locked == seated = {}
 
 Init == /\ roster = Members /\ item = "visible" /\ actor = None /\ basis = "ordinary"
         /\ atAct = {} /\ objections = {} /\ open = FALSE /\ lifted = {} /\ everActed = FALSE
-        /\ lastLift = <<{}, {}, "none", None>>
+        /\ lastLift = <<{}, {}, "none", None, FALSE>> /\ seated = Mods
 
 Join(n) == /\ n \in Late /\ n \notin roster /\ roster' = roster \cup {n}
-           /\ UNCHANGED <<item, actor, basis, atAct, objections, open, lifted, everActed, lastLift>>
+           /\ UNCHANGED <<item, actor, basis, atAct, objections, open, lifted, everActed, lastLift, seated>>
+
+\* a moderator lays the duty down and stays a member; an act of theirs in force stands
+Leave(m) == /\ m \in seated /\ seated' = seated \ {m}
+            /\ UNCHANGED <<roster, item, actor, basis, atAct, objections, open, lifted, everActed, lastLift>>
 
 \* a moderator acts alone, at once; never again on this item once their act was lifted
-Act(m, b) == /\ m \in Mods /\ actor = None /\ m \notin lifted
+Act(m, b) == /\ m \in seated /\ actor = None /\ m \notin lifted
              /\ actor' = m /\ basis' = b /\ item' = "withheld"
              /\ atAct' = roster /\ objections' = {} /\ open' = TRUE /\ everActed' = TRUE
-             /\ UNCHANGED <<roster, lifted, lastLift>>
+             /\ UNCHANGED <<roster, lifted, lastLift, seated>>
 
 \* anyone in the room may sign an objection while the window is open; the count decides who is heard
 Object(n) == /\ actor # None /\ open /\ n \in roster /\ n \notin objections
              /\ objections' = objections \cup {n}
-             /\ UNCHANGED <<roster, item, actor, basis, atAct, open, lifted, everActed, lastLift>>
+             /\ UNCHANGED <<roster, item, actor, basis, atAct, open, lifted, everActed, lastLift, seated>>
 
 \* The count is over the members seated when the moderator acted, less the act's author. The
 \* author's own objection is no voice, and the author is not in the count it is measured against.
@@ -62,17 +75,20 @@ Base  == CASE Count = "at_act"       -> atAct \ {actor}
 Carries == /\ Cardinality(Heard) * 2 > Cardinality(Base)
            /\ Cardinality(Heard) >= 2
 
+\* Any member but the author lands the lift, and it needs no moderator: under "vote" the lock does not reach it.
 Lift == /\ actor # None /\ open /\ basis = "ordinary" /\ Carries
+        /\ (Lock = "vote" \/ ~Locked)
         /\ item' = "gated" /\ lifted' = lifted \cup {actor}
-        /\ lastLift' = <<Heard, atAct \ {actor}, basis, actor>>
+        /\ lastLift' = <<Heard, atAct \ {actor}, basis, actor, Locked>>
         /\ actor' = None /\ open' = FALSE /\ objections' = {}
-        /\ UNCHANGED <<roster, basis, atAct, everActed>>
+        /\ UNCHANGED <<roster, basis, atAct, everActed, seated>>
 
 Close == /\ actor # None /\ open /\ open' = FALSE
-         /\ UNCHANGED <<roster, item, actor, basis, atAct, objections, lifted, everActed, lastLift>>
+         /\ UNCHANGED <<roster, item, actor, basis, atAct, objections, lifted, everActed, lastLift, seated>>
 
 Next == \/ \E n \in Late : Join(n)
         \/ \E m \in Mods, b \in {"ordinary", "immediate", "private"} : Act(m, b)
+        \/ \E m \in Mods : Leave(m)
         \/ \E n \in Members \cup Late : Object(n)
         \/ Lift \/ Close
 Spec == Init /\ [][Next]_vars
@@ -98,4 +114,9 @@ Inv_NoSecondBite == actor # None => actor \notin lifted
 Inv_StandsAfterWindow == (actor # None /\ ~open) => item = "withheld"
 \* M7 The act takes effect at once: while an act is in force the item is withheld.
 Inv_AtOnce == actor # None => item = "withheld"
+\* M8 No escape by leaving: while the window is open and the count is carried, the lift can land,
+\* whether or not a moderator is left.
+Inv_NoEscape == (actor # None /\ open /\ basis = "ordinary" /\ Carries) => ENABLED Lift
+\* A reachability statement, false by design under "vote": a lift lands in a locked room.
+Inv_NoLiftWhileLocked == ~(lastLift[3] # "none" /\ lastLift[5])
 =============================================================================

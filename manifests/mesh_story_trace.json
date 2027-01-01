@@ -1,10 +1,10 @@
 {
  "_meta": {
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",
-  "transitions_sha256": "723e0a4d8f0e2b44ab118710e7005aa3ee751811b6ac1a546caae8ecd3869d30",
+  "transitions_sha256": "e3688a0c06652c0dc5b8c56f5e6771e65c6093102b5d56754f124a196efd0838",
   "policy_sha256": "55fc802e4bf72f53b6097de76fc720c265ae4d3714303e6bfcfabb8650aa3e20",
-  "steps": 165,
-  "rows": 123,
+  "steps": 167,
+  "rows": 124,
   "errors": []
  },
  "steps": [
@@ -3739,6 +3739,55 @@
   },
   {
    "n": 139,
+   "note": "Bob tries to set a limit for the whole mesh: refused, a setting is signed by a holder of the bundle it names",
+   "actor": "bob",
+   "standing": [
+    "owner",
+    "registered"
+   ],
+   "view": {
+    "object": "config:1",
+    "family": "mesh_config:{key}",
+    "state_before": null,
+    "state_after": "none",
+    "atoms": {}
+   },
+   "queue": [],
+   "chosen": null,
+   "refused": true,
+   "row": null
+  },
+  {
+   "n": 140,
+   "note": "A holder of the accord's bundle signs the setting: one voice of its count, and durable once the holders' count is met",
+   "actor": "alice",
+   "standing": [
+    "holder"
+   ],
+   "view": {
+    "object": "config:1",
+    "family": "mesh_config:{key}",
+    "state_before": "none",
+    "state_after": "admitted",
+    "atoms": {
+     "last_attest_by": "alice"
+    }
+   },
+   "queue": [
+    "attest"
+   ],
+   "chosen": "attest",
+   "refused": false,
+   "row": {
+    "id": "row107",
+    "family": "mesh_config:{key}",
+    "verb": "attest",
+    "signer": "alice",
+    "object": "config:1"
+   }
+  },
+  {
+   "n": 141,
    "note": "A stranger tries to publish Dave's rough location: refused, only the subject signs it",
    "actor": "erin",
    "standing": [],
@@ -3755,7 +3804,7 @@
    "row": null
   },
   {
-   "n": 140,
+   "n": 142,
    "note": "Dave publishes his own rough location to join a geographic community: the subject's own row",
    "actor": "dave",
    "standing": [
@@ -3776,7 +3825,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row107",
+    "id": "row108",
     "family": "location_proof:{version}",
     "verb": "attest",
     "signer": "dave",
@@ -3784,7 +3833,7 @@
    }
   },
   {
-   "n": 141,
+   "n": 143,
    "note": "Bob tries to grant his build pipeline's key the root's infra:attest: refused, a grant from the root is its holders' act",
    "actor": "bob",
    "standing": [
@@ -3804,7 +3853,7 @@
    "row": null
   },
   {
-   "n": 142,
+   "n": 144,
    "note": "The accord holders grant the pipeline's key infra:attest: a trust:confers row counted at a strict majority of the holders of the bundle in force",
    "actor": "alice",
    "standing": [
@@ -3826,7 +3875,7 @@
    "chosen": "authorize",
    "refused": false,
    "row": {
-    "id": "row108",
+    "id": "row109",
     "family": "trust:{job}:{version}",
     "verb": "authorize",
     "signer": "alice",
@@ -3834,7 +3883,7 @@
    }
   },
   {
-   "n": 143,
+   "n": 145,
    "note": "Erin, no member of the reviewing group, tries to add her voice to its admission of a unit: refused",
    "actor": "erin",
    "standing": [
@@ -3853,7 +3902,7 @@
    "row": null
   },
   {
-   "n": 144,
+   "n": 146,
    "note": "Bob admits a unit that only computes, for one day, under his own key",
    "actor": "bob",
    "standing": [
@@ -3874,7 +3923,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row109",
+    "id": "row110",
     "family": "admission:unit",
     "verb": "attest",
     "signer": "bob",
@@ -3882,7 +3931,7 @@
    }
   },
   {
-   "n": 145,
+   "n": 147,
    "note": "A stranger tries to invite Judy to Ken's family: refused, an invitation is a member's",
    "actor": "erin",
    "standing": [],
@@ -3901,7 +3950,7 @@
    "row": null
   },
   {
-   "n": 146,
+   "n": 148,
    "note": "Ken, whose device is unannounced, invites Judy, a contact whose device is unannounced too: his proposal, sealed to the occurrence key he holds from their contact",
    "actor": "ken",
    "standing": [
@@ -3923,7 +3972,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row110",
+    "id": "row111",
     "family": "membership:{stage}",
     "verb": "attest",
     "signer": "ken",
@@ -3931,7 +3980,7 @@
    }
   },
   {
-   "n": 147,
+   "n": 149,
    "note": "Ken tries to accept for Judy: refused, the acceptance is the joiner's own",
    "actor": "ken",
    "standing": [
@@ -3952,7 +4001,7 @@
    "row": null
   },
   {
-   "n": 148,
+   "n": 150,
    "note": "Judy accepts: her own row, the first of her sealed answer",
    "actor": "judy",
    "standing": [
@@ -3974,7 +4023,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row111",
+    "id": "row112",
     "family": "membership:{stage}",
     "verb": "attest",
     "signer": "judy",
@@ -3982,7 +4031,7 @@
    }
   },
   {
-   "n": 149,
+   "n": 151,
    "note": "Ken tries to sign the binding of Judy's device at the family's scope: refused, the owner alone signs the placed row",
    "actor": "ken",
    "standing": [
@@ -4001,7 +4050,7 @@
    "row": null
   },
   {
-   "n": 150,
+   "n": 152,
    "note": "Judy re-signs her device's binding at the family's scope, and it rides in her answer",
    "actor": "judy",
    "standing": [
@@ -4022,7 +4071,7 @@
    "chosen": "authorize",
    "refused": false,
    "row": {
-    "id": "row112",
+    "id": "row113",
     "family": "ownership:{relation}:{target_kind}:{version}",
     "verb": "authorize",
     "signer": "judy",
@@ -4030,7 +4079,7 @@
    }
   },
   {
-   "n": 151,
+   "n": 153,
    "note": "Judy tries to sign the widening that seats her: refused, a widening is the members' counted row",
    "actor": "judy",
    "standing": [
@@ -4051,7 +4100,7 @@
    "row": null
   },
   {
-   "n": 152,
+   "n": 154,
    "note": "Ken signs the widening that seats Judy, citing her acceptance",
    "actor": "ken",
    "standing": [
@@ -4073,7 +4122,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row113",
+    "id": "row114",
     "family": "membership:{stage}",
     "verb": "attest",
     "signer": "ken",
@@ -4081,7 +4130,7 @@
    }
   },
   {
-   "n": 153,
+   "n": 155,
    "note": "The edge on Ken's device serves a row of the family to Judy's node and reports the delivery",
    "actor": "edge:ken",
    "standing": [
@@ -4102,7 +4151,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row114",
+    "id": "row115",
     "family": "delivery:{class}",
     "verb": "attest",
     "signer": "edge:ken",
@@ -4110,7 +4159,7 @@
    }
   },
   {
-   "n": 154,
+   "n": 156,
    "note": "Frank, the room's only moderator, resigns from the room: his own answer about himself, and the room locks",
    "actor": "frank",
    "standing": [
@@ -4133,7 +4182,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row115",
+    "id": "row116",
     "family": "membership:{stage}",
     "verb": "attest",
     "signer": "frank",
@@ -4141,7 +4190,7 @@
    }
   },
   {
-   "n": 155,
+   "n": 157,
    "note": "Dave tries to post in the locked room: refused at the door, community_locked",
    "actor": "dave",
    "standing": [
@@ -4167,7 +4216,7 @@
    }
   },
   {
-   "n": 156,
+   "n": 158,
    "note": "Dave reports an item in the locked room: a signal of harm is never stopped",
    "actor": "dave",
    "standing": [
@@ -4191,7 +4240,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row116",
+    "id": "row117",
     "family": "content_class:{class}",
     "verb": "attest",
     "signer": "dave",
@@ -4202,7 +4251,7 @@
    }
   },
   {
-   "n": 157,
+   "n": 159,
    "note": "Dave votes on the report: the members' vote takes effect while the room is locked",
    "actor": "dave",
    "standing": [
@@ -4224,7 +4273,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row117",
+    "id": "row118",
     "family": "ballot:moderation_action",
     "verb": "attest",
     "signer": "dave",
@@ -4235,7 +4284,7 @@
    }
   },
   {
-   "n": 158,
+   "n": 160,
    "note": "Bob tries to propose Erin to the locked room: refused, nobody is admitted until a moderator is seated",
    "actor": "bob",
    "standing": [
@@ -4262,7 +4311,7 @@
    }
   },
   {
-   "n": 159,
+   "n": 161,
    "note": "Frank tries to act under the duty he held: refused, nobody holds a duty in a locked room",
    "actor": "frank",
    "standing": [
@@ -4288,7 +4337,7 @@
    }
   },
   {
-   "n": 160,
+   "n": 162,
    "note": "Dave withdraws his own second post: a lock stops no withdrawal of a person's own row",
    "actor": "dave",
    "standing": [
@@ -4313,7 +4362,7 @@
    "chosen": "withdraw",
    "refused": false,
    "row": {
-    "id": "row118",
+    "id": "row119",
     "family": "chat:*",
     "verb": "withdraw",
     "signer": "dave",
@@ -4324,7 +4373,7 @@
    }
   },
   {
-   "n": 161,
+   "n": 163,
    "note": "Dave casts a ballot in the election of the locked room",
    "actor": "dave",
    "standing": [
@@ -4346,7 +4395,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row119",
+    "id": "row120",
     "family": "ballot:moderator",
     "verb": "attest",
     "signer": "dave",
@@ -4357,7 +4406,7 @@
    }
   },
   {
-   "n": 162,
+   "n": 164,
    "note": "Bob casts his",
    "actor": "bob",
    "standing": [
@@ -4379,7 +4428,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row120",
+    "id": "row121",
     "family": "ballot:moderator",
     "verb": "attest",
     "signer": "bob",
@@ -4390,7 +4439,7 @@
    }
   },
   {
-   "n": 163,
+   "n": 165,
    "note": "Dave, whom the count yields, accepts: a moderator is seated and the lock lifts",
    "actor": "dave",
    "standing": [
@@ -4413,7 +4462,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row121",
+    "id": "row122",
     "family": "ballot:moderator_acceptance",
     "verb": "attest",
     "signer": "dave",
@@ -4424,7 +4473,7 @@
    }
   },
   {
-   "n": 164,
+   "n": 166,
    "note": "Dave posts: the room takes posts again",
    "actor": "dave",
    "standing": [
@@ -4446,7 +4495,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row122",
+    "id": "row123",
     "family": "chat:*",
     "verb": "attest",
     "signer": "dave",
@@ -4454,7 +4503,7 @@
    }
   },
   {
-   "n": 165,
+   "n": 167,
    "note": "Carol opens her chat with Bob to write, its only moderator gone: she founds a new room of two, and the old one stays readable",
    "actor": "carol",
    "standing": [
@@ -4476,7 +4525,7 @@
    "chosen": "attest",
    "refused": false,
    "row": {
-    "id": "row123",
+    "id": "row124",
     "family": "group:roster",
     "verb": "attest",
     "signer": "carol",
