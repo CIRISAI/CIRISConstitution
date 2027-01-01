@@ -6514,7 +6514,7 @@
    "text": {
     "value": "witness_then_self_lowers",
     "cc_ref": "CC 3.4.11",
-    "quote": "A subject's declaration of a lower band lowers the reading and never raises it",
+    "quote": "A subject's declaration of a lower band lowers the reading, and no declaration raises a witness's band.",
     "param": {
      "family": "age_assurance:{level}:{band}:{version}",
      "fold": "age_band",
