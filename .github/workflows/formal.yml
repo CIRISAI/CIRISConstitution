@@ -517,7 +517,7 @@ jobs:
       - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
       - name: The rule closes; every planted break and each lying-agent configuration fails its named property; every witness is reached
         run: TLC_WORKERS=auto bash formal/benefit_capacity/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/benefit-capacity"
-      - name: A node with no agent (NodeBenefit): the rule closes; every planted break and each false account fails its named property; every witness is reached
+      - name: A node with no agent (NodeBenefit), the rule closes; every planted break and each false account fails its named property; every witness is reached
         run: TLC_WORKERS=auto bash formal/benefit_capacity/run_node.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/node-benefit"
 
   consent:
