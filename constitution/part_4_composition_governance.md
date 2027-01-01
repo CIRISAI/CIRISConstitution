@@ -2185,7 +2185,7 @@ A harm report is not a change proposal. Its window's default is removal; the act
 
 | Outcome | Trigger | Who is cryptographically on record |
 |---|---|---|
-| **Hard-removal** | CSAM perceptual-hash tripwire ([CC 4.5.3](part_4_composition_governance.md#4.5.3) `PerceptualHashCsam`) / takedown / **report undefended** (no decision answers it and no vote was counted in its window) | the removal action ([CC 4.5.5](part_4_composition_governance.md#4.5.5) `takedown_notice`); for a report undefended no notice is signed, and each node reads the removal from the closed window; content does not survive |
+| **Hard-removal** | CSAM perceptual-hash tripwire ([CC 4.5.3](part_4_composition_governance.md#4.5.3) `PerceptualHashCsam`) / takedown / **report undefended** (no decision answers it and no vote was counted on it) | the removal action ([CC 4.5.5](part_4_composition_governance.md#4.5.5) `takedown_notice`); for a report undefended no notice is signed, and each node reads the removal from the closed window; content does not survive |
 | **Consent-gated** (retained, auto-hidden) | a members' **vote against the item**, which hides it and never deletes it; a **vote in which nothing carries**; a moderator's **withhold**; an item **restored by the members' lift**; a withhold that **fell with its signer's seat**, unless a moderator's approve-to-keep counts, or a count kept the item and none gated it | **each viewer** — every interstitial click publishes the viewer's own signed row |
 | **Kept-visible** | a moderator's **approve-to-keep** (A), a moderator's **withdrawal of their own withhold** for the reports it answered, **or** live-majority **vote-to-keep** (B) | **the moderator** who approved, or **the majority** who voted to keep |
 
