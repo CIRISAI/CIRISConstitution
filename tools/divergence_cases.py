@@ -713,12 +713,12 @@ def cases():
         "the amendments that its chain of identity amendments names by digest go with it to a later owner, and nothing else it kept does",
         "an approved amendment is not kept as a record of its own, so under a later owner the agent begins from its template", "no such answer",
         "what an agent loads as its profile is the agent's, and the oracle reads rows",
-        shipped_source="CIRISAgent 3.1.5 (formal/derivation/text_conflicts.tsv C614)"))
+        shipped_source="CIRISAgent 3.1.6 (formal/derivation/text_conflicts.tsv C614)"))
     E.append(stated("agent", 'file:{version}', "no page shows the owner what the agent keeps", 'audience', ['C615'], 'CC 3.3.6',
         "So the owner's app and the agent read the same records, and the owner's reading asks nothing of the agent.",
         "the owner's devices can open what the agent keeps and take it back, and no route of the node and no page of the app does either", "no such answer",
         "what an app shows a person is no row",
-        shipped_source="CIRISAgent 3.1.5 with CIRISServer 0.7.11 (formal/derivation/text_conflicts.tsv C615)"))
+        shipped_source="CIRISAgent 3.1.6 with CIRISServer 0.7.13 (formal/derivation/text_conflicts.tsv C615)"))
     E.append(stated("persist", 'observation:result:{kind}', "a silent call states an empty response", 'door', ['C616'], 'CC 3.1.9.4',
         "A call that brought nothing back states no response and cites nothing.",
         "the producer always states a response; for a call that brought nothing back it is the digest of no bytes with the size 0, and the row cites that digest", "no such answer",

@@ -10,7 +10,7 @@ the row that places it: a seat in a person's place and its end; a machine's seat
 member's removal, the room's count, its own leaving, its owner's withdrawal); a seat placed with no consent of its key;
 an add to a person's device list; and an owner's add to the machine's own set.
 
-**What it does not model.** A second room, a seat given twice, an eviction from a list, a later admission after a lone
+**What it does not model.** A second room, a seat given twice, an eviction from a list (`formal/persons_devices` reads that), a later admission after a lone
 removal (CC 4.5.13 counts it without the remover), a vote that is a row of its own, and the shape of any row. So it
 shows that the rule is consistent. It shows nothing about rows.
 

@@ -9621,7 +9621,7 @@
    },
    "shipped": {
     "value": "an approved amendment is not kept as a record of its own, so under a later owner the agent begins from its template",
-    "source": "CIRISAgent 3.1.5 (formal/derivation/text_conflicts.tsv C614)",
+    "source": "CIRISAgent 3.1.6 (formal/derivation/text_conflicts.tsv C614)",
     "census_cell": null
    },
    "reason": "what an agent loads as its profile is the agent's, and the oracle reads rows",
@@ -9645,7 +9645,7 @@
    },
    "shipped": {
     "value": "the owner's devices can open what the agent keeps and take it back, and no route of the node and no page of the app does either",
-    "source": "CIRISAgent 3.1.5 with CIRISServer 0.7.11 (formal/derivation/text_conflicts.tsv C615)",
+    "source": "CIRISAgent 3.1.6 with CIRISServer 0.7.13 (formal/derivation/text_conflicts.tsv C615)",
     "census_cell": null
    },
    "reason": "what an app shows a person is no row",
