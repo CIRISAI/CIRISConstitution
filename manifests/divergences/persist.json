@@ -5596,6 +5596,13 @@
    "quote": "A member's node that gives another member a row of their family, room or community MUST give with it the list rows it holds that the row is read through."
   },
   {
+   "id": "persist/act:ack/a withdrawn receipt goes whole",
+   "status": "stated",
+   "reason": "what a holder drops is the node's own storage, and the oracle is handed rows",
+   "cc_ref": "CC 2.7.10",
+   "quote": "A family whose rows a rule reads through another row keeps its signed statement, so its cell is `nothing` or `bytes_and_words` and never `row`."
+  },
+  {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
    "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

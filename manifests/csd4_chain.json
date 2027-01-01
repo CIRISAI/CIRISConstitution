@@ -3,7 +3,7 @@
   "source": "tools/build_csd4_chain.py",
   "pins": {
    "state_table_sha256": "c7489e8ef31fd0470bfe7959b6bc4c4e922d9ab20ac7d62db1e8b8eed7fc456a",
-   "invariants_sha256": "0ff9e15766a3246e2731fcadb3acc4591b95d5d930001b3786c812c0ca1f07e2",
+   "invariants_sha256": "8662e1e8845823fa4ce0448431e50da9a49aa574565a03cc191bcd06d16281ae",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
    "claims_sha256": "1e691458f278bf2bc3b14ad9ad06ea5315f28d664c433b0ecef592146c09a9b3",
@@ -29,7 +29,7 @@
   "counts": {
    "atoms": 156,
    "states": 240,
-   "invariants": 374,
+   "invariants": 376,
    "claims": 619,
    "entries": 20,
    "refusal_tokens": 176
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "eb92623256b30fffcac60d745ac408b94923856fe50e86fc79c6a04810d25489"
+  "chain_sha256": "23d063a010dad86b8959bf55cee9db3f4cc0fa85a32dbb9c63a9d90bb43a9d97"
  },
  "chain": [
   {
@@ -18113,6 +18113,24 @@
      "source": "formal/withdraws_admission/GoneRows.tla",
      "symbol": "Inv_StillReached",
      "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.good",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_SameGood",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.goodstays",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Prop_GoodStays",
+     "kind": "safety-action",
      "claim_id": "CLM-gone-row-carries-nothing (proposed)",
      "verdict": "closes"
     }
@@ -45918,6 +45936,24 @@
      "kind": "safety",
      "claim_id": "CLM-gone-row-carries-nothing (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.good",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_SameGood",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.goodstays",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Prop_GoodStays",
+     "kind": "safety-action",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -46511,6 +46547,24 @@
      "source": "formal/withdraws_admission/GoneRows.tla",
      "symbol": "Inv_StillReached",
      "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.good",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_SameGood",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.goodstays",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Prop_GoodStays",
+     "kind": "safety-action",
      "claim_id": "CLM-gone-row-carries-nothing (proposed)",
      "verdict": "closes"
     }

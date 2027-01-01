@@ -119,4 +119,5 @@ persist/observation:result:{kind}/a silent call states an empty response	persist
 persist/(row about a row)/a row waits for one that went whole	persist	fold	stated	(row about a row)	a row waits for one that went whole	CC 2.7.3	-	-	C617
 persist/group:roster/a withdrawn location proof is waited for	persist	fold	stated	group:roster	a withdrawn location proof is waited for	CC 4.5.9.3	-	-	C618
 persist/identity:occurrence/a member passes no list on	persist	audience	stated	identity:occurrence	a member passes no list on	CC 3.3.6.4	-	-	C619
+persist/act:ack/a withdrawn receipt goes whole	persist	lifecycle	stated	act:ack	a withdrawn receipt goes whole	CC 2.7.10	-	-	C620
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not

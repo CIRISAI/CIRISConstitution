@@ -293,7 +293,7 @@ jobs:
           grep -q 'Invariant Inv_OneDoor is violated' n.log || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/w5" -deadlock -config WithdrawsAdmission_ex_owner.cfg WithdrawsAdmission.tla | tee x.log
           grep -q 'Invariant Inv_OwnerInForce is violated' x.log || exit 1
-      - name: What a row that went whole leaves behind closes on four properties; four planted departures fail
+      - name: What a row that went whole leaves behind closes on six properties; six planted departures fail
         run: bash formal/withdraws_admission/run_gone_rows.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/gone-rows"
 
   self_roster:

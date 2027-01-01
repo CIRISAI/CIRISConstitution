@@ -73,10 +73,12 @@ holder, and so does a small file. Whoever joins a room later never gets it. If a
 withdrawn file behind a counted row would close the room to everybody who comes after. The reference store found that.
 
 **The rule.** Such a row carries nothing into another row's past: what it names is not there through it, at any reader
-and from the start. A row that names it waits until the reader holds it, its withdrawal or its tombstone (CC 2.7.3).
+and from the start. A row that names it waits until the reader holds it, its withdrawal or its tombstone. Where an end of a
+seat or of a key names it as a row held good, it holds good itself alone (CC 2.7.3).
 
 **What it models.** Four rows, each naming any of the rows before it, each kept or going whole; the withdrawals of those
-that go whole; and two readers who are handed what there is to have, in any order.
+that go whole; and two readers who are handed what there is to have, in any order. A second run, over three rows, lets each
+row also name rows that it holds good.
 
 **What it does not model.** What a row says, who may withdraw one, and a rule that has to read the gone row itself
 (CC 4.5.9 states the one there is).
@@ -84,9 +86,11 @@ that go whole; and two readers who are handed what there is to have, in any orde
 | Config | Result |
 |---|---|
 | `GoneRows.cfg` | every property holds (5,345,344 states): two readers find the same kept rows in a past; no withdrawal and no arrival changes a reading; whoever holds all there is reads every kept row; an end that names a row that goes whole still reaches it |
+| `GoneRows_good.cfg` | every property holds (314,432 states): two readers that have what a row holds good hold the same kept rows good by it, and what is once held good stays so |
 | `GoneRows_waits.cfg` | a row waits for good for one that has gone: `Inv_EverybodyReads` fails |
 | `GoneRows_holder_carries.cfg` | whoever holds the row reads on through it: `Inv_SamePast` fails |
 | `GoneRows_until_withdrawn.cfg` | it carries its past until it is withdrawn: `Prop_Settled` fails |
 | `GoneRows_in_no_past.cfg` | it is in no past at all: `Inv_StillReached` fails, so the end of a stolen device's key could keep none of its good rows of that kind |
+| `GoneRows_good_carries.cfg`, `GoneRows_good_carries_later.cfg` | a row held good that goes whole also holds good what is behind it: `Inv_SameGood` and `Prop_GoodStays` fail |
 
     bash formal/withdraws_admission/run_gone_rows.sh /path/to/tla2tools.jar

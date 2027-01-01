@@ -6,7 +6,7 @@ How to consume: each entry is one test: build `case`, ask `ask`, assert `expect_
 
 To return an entry whose verdict you hold wrong, add a row to `formal/derivation/divergence_returns.tsv` with the entry's `id`, your implementer name, the date, what it `disputes` (case, expect_kernel or sentence), your counter-case as JSON rows in `counter_rows` with `counter_ask`, `their_verdict`, a one-line `reason` and `outcome` open. The entry then reads `disputed`, the kernel's verdict on your counter-case is recorded beside yours, and the text or the model is corrected or the entry stands.
 
-111 entries: 77 runnable, 0 disputed, 30 stated, 4 wording only.
+112 entries: 77 runnable, 0 disputed, 31 stated, 4 wording only.
 
 | id | family | where | the sentence | the case | assert |
 |---|---|---|---|---|---|
@@ -120,4 +120,5 @@ To return an entry whose verdict you hold wrong, add a row to `formal/derivation
 | persist/(row about a row)/a row waits for one that went whole | (row about a row) | a row waits for one that went whole | CC 2.7.3: A row that names it waits until the reader holds it, its withdrawal or its tombstone. | (stated) the oracle is handed rows and never one that every holder has dropped | - |
 | persist/group:roster/a withdrawn location proof is waited for | group:roster | a withdrawn location proof is waited for | CC 4.5.9.3: A roster version that cites a proof the reader does not hold resolves that citation to the proof's withdrawal | (stated) the vendored kernel's seat rows carry no location proof | - |
 | persist/identity:occurrence/a member passes no list on | identity:occurrence | a member passes no list on | CC 3.3.6.4: A member's node that gives another member a row of their family, room or community MUST give with it the list rows it holds that the row is read through. | (stated) what one node gives another is no function of rows | - |
+| persist/act:ack/a withdrawn receipt goes whole | act:ack | a withdrawn receipt goes whole | CC 2.7.10: A family whose rows a rule reads through another row keeps its signed statement, so its cell is `nothing` or `bytes_and_words` and never `row`. | (stated) what a holder drops is the node's own storage, and the oracle is handed rows | - |
 | persist/(tombstoned record)/purge_tombstoned | (tombstoned record) | purge_tombstoned | CC 4.5.3: While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows | (wording-only) not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both | - |

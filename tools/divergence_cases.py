@@ -739,6 +739,11 @@ def cases():
         "only the person's own nodes hand their device list over", "no such answer",
         "what one node gives another is no function of rows",
         shipped_source="CIRISPersist 63.10.1 with CIRISEdge 47.11.1 (formal/derivation/text_conflicts.tsv C619)"))
+    E.append(stated("persist", 'act:ack', "a withdrawn receipt goes whole", 'lifecycle', ['C620'], 'CC 2.7.10',
+        "A family whose rows a rule reads through another row keeps its signed statement, so its cell is `nothing` or `bytes_and_words` and never `row`.",
+        "every holder drops a withdrawn receipt whole", "no such answer",
+        "what a holder drops is the node's own storage, and the oracle is handed rows",
+        shipped_source="CIRISPersist to its 63.11.0 (formal/derivation/text_conflicts.tsv C620)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",
