@@ -94,6 +94,20 @@ jobs:
       - name: The roster as a lineage of bundles closes; six twins and four witnesses fail
         run: bash formal/accord_roster/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/bundle"
 
+  key-in-room:
+    name: TLC — who a key is in a room (formal/key_in_room)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
+      - name: The rule closes on thirteen properties; twelve planted departures fail
+        run: bash formal/key_in_room/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/key-in-room"
+
   halt:
     name: TLC — the halt's fire path (formal/accord_halt)
     runs-on: ubuntu-latest
