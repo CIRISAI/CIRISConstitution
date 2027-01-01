@@ -1,16 +1,18 @@
 /-
-  formal/age_assurance — the band a person is read at, from the rows on record (CC 3.4.11, CC 3.4.13).
+  formal/age_assurance — the band a person is read at (CC 3.4.11, CC 3.4.13).
 
-  Rows about one identity come at three levels: the person's own declaration (`self`), and a
-  witness's attestation at `provider` or `government`. A reader unions them, takes the highest
-  level on record, and reads the band that level states. The questions this file settles:
+  Each signer has at most one entry that stands: the person's own declaration, and the witnesses'
+  attestations, of which the highest level decides (`age_band.py` in this folder reads which entry of
+  a signer stands, and which witness decides, over every small set of entries). This file is the last
+  step: from the person's own standing declaration, the witnesses' standing band and whether a
+  guardian's binding stands, to the band read. The questions it settles:
 
-    * with no row on record, which band? The most protective: `under13` (fail-secure);
-    * can a person's own declaration lift them? Never above the band they would be read at
-      without it; it can only lower;
-    * does the device matter? No: the band is a function of the rows about the identity, so
-      every key of the self roster reads the same band;
-    * does anything but a witness row reach `adult`? No.
+    * with nothing on record, which band? None, which every rule reads as `under13` (fail-secure);
+    * can a person's own word lift them over a witness? Never: it can only lower;
+    * does a person's own `adult` count? Where no witness entry stands and no guardian's binding
+      does, yes, at the self level, which opens no gate that asks a verified level;
+    * can a ward leave their guardian by their own word? No;
+    * what opens a gate that asks a verified level? Only a witness's `adult`.
 
   Lean 4 core, no Mathlib.  Run: `lean AgeBand.lean` (exit 0, no `sorry`).
 -/
@@ -25,101 +27,113 @@ def Band.rank : Band → Nat
 inductive Level | self | provider | government
   deriving DecidableEq, Repr
 
-def Level.rank : Level → Nat
-  | .self => 0 | .provider => 1 | .government => 2
+def Level.verified : Level → Bool
+  | .self => false | _ => true
 
-/-- One row about an identity: who vouches, and the band they state. No device appears in it. -/
-structure Row where
-  level : Level
-  band  : Band
-  deriving DecidableEq, Repr
+/-- What is read: a band and the level it rests on, or nothing. -/
+abbrev Reading := Option (Band × Level)
 
-def isWitness (r : Row) : Bool := r.level != Level.self
+/-- The band a person is read at.
+    `own`: the person's own declaration that stands. `wit`: the band of the witness entry that
+    decides, with its level (never `self`). `ward`: a guardian's binding over the person stands. -/
+def resolve (own : Option Band) (wit : Option (Band × Level)) (ward : Bool) : Reading :=
+  match own, wit with
+  | some o, some (w, l) => if o ≠ Band.adult ∧ o.rank < w.rank then some (o, Level.self) else some (w, l)
+  | none,   some (w, l) => some (w, l)
+  | some o, none        => if o ≠ Band.adult then some (o, Level.self)
+                           else if ward then none else some (Band.adult, Level.self)
+  | none,   none        => none
 
-/-- The most protective band a list of rows states (the lowest rank), or `none` for no rows. -/
-def lowest : List Row → Option Band
-  | [] => none
-  | r :: rs => match lowest rs with
-    | none => some r.band
-    | some b => some (if r.band.rank ≤ b.rank then r.band else b)
+/-- The band every rule reads: nothing on record is the most protective band. -/
+def band (r : Reading) : Band := match r with
+  | some (b, _) => b
+  | none => Band.under13
 
-/-- The band read from the witness rows of the highest level on record, most protective on a tie. -/
-def witnessBand (rows : List Row) : Option Band :=
-  match lowest (rows.filter (fun r => r.level == Level.government)) with
-  | some b => some b
-  | none => lowest (rows.filter (fun r => r.level == Level.provider))
+/-- A gate that asks a verified level opens for `adult` at a verified level only. -/
+def gateOpen (r : Reading) : Bool := match r with
+  | some (Band.adult, l) => l.verified
+  | _ => false
 
-/-- The band a person's own declarations state, most protective first. -/
-def selfBand (rows : List Row) : Option Band :=
-  lowest (rows.filter (fun r => r.level == Level.self))
+/-- Fail-secure: nothing on record reads as the most protective band. -/
+theorem absent_is_under13 (ward : Bool) : band (resolve none none ward) = Band.under13 := by
+  cases ward <;> rfl
 
-/-- The more protective of two bands. -/
-def lower (a b : Band) : Band := if a.rank ≤ b.rank then a else b
+/-- A person's own `adult`, with no witness entry and no guardian, reads as adult at the self level. -/
+theorem own_adult_alone_is_adult_at_self :
+    resolve (some Band.adult) none false = some (Band.adult, Level.self) := by rfl
 
-/-- The band an identity is read at.
-    A witness row sets it. A person's own declaration can lower it and never raise it.
-    With no witness row the band is `under13`, whatever the person declares. -/
-def resolve (rows : List Row) : Band :=
-  match witnessBand rows, selfBand rows with
-  | some w, some s => lower w s
-  | some w, none   => w
-  | none,   _      => Band.under13
+/-- A person's own word never raises the band over the witnesses': with a witness entry standing,
+    the band read is at most the witnesses' band. -/
+theorem own_never_raises (own : Option Band) (w : Band) (l : Level) (ward : Bool) :
+    (band (resolve own (some (w, l)) ward)).rank ≤ w.rank := by
+  cases own with
+  | none => simp [resolve, band]
+  | some o =>
+    simp only [resolve]
+    split
+    · rename_i h; simp [band]; omega
+    · simp [band]
 
-/-- Fail-secure: no row on record reads as the most protective band. -/
-theorem absent_is_under13 : resolve [] = Band.under13 := by rfl
+/-- A person's own younger declaration lowers the witnesses' band to it. -/
+theorem own_younger_lowers (o w : Band) (l : Level) (ward : Bool) (h : o.rank < w.rank) :
+    band (resolve (some o) (some (w, l)) ward) = o := by
+  have ho : o ≠ Band.adult := by
+    intro he; subst he; cases w <;> simp [Band.rank] at h
+  simp [resolve, band, ho, h]
 
-/-- A person's own declaration alone never leaves the most protective band. -/
-theorem self_alone_is_under13 (rows : List Row) (h : ∀ r ∈ rows, r.level = Level.self) :
-    resolve rows = Band.under13 := by
-  have hf : ∀ (l : Level), l ≠ Level.self → rows.filter (fun r => r.level == l) = [] := by
-    intro l hl
-    apply List.filter_eq_nil_iff.mpr
-    intro r hr
-    have := h r hr
-    simp [this]
-    exact fun h' => hl h'.symm
-  have hg := hf Level.government (by decide)
-  have hp := hf Level.provider (by decide)
-  simp [resolve, witnessBand, hg, hp, lowest]
+/-- A ward never reads as adult by their own word. -/
+theorem ward_not_adult_by_own_word (own : Option Band) :
+    resolve own none true ≠ some (Band.adult, Level.self) := by
+  cases own with
+  | none => simp [resolve]
+  | some o => cases o <;> simp [resolve]
 
-theorem lower_le_left (a b : Band) : (lower a b).rank ≤ a.rank := by
-  unfold lower; split <;> omega
+/-- A gate that asks a verified level opens only where a witness's entry says `adult`. -/
+theorem gate_needs_witness_adult (own : Option Band) (wit : Option (Band × Level)) (ward : Bool)
+    (hl : ∀ w l, wit = some (w, l) → l.verified = true)
+    (h : gateOpen (resolve own wit ward) = true) : ∃ l, wit = some (Band.adult, l) := by
+  cases wit with
+  | none =>
+    cases own with
+    | none => simp [resolve, gateOpen] at h
+    | some o => cases o <;> cases ward <;> simp [resolve, gateOpen, Level.verified] at h
+  | some p =>
+    obtain ⟨w, l⟩ := p
+    cases own with
+    | none =>
+      cases w <;> simp [resolve, gateOpen] at h
+      exact ⟨l, rfl⟩
+    | some o =>
+      simp only [resolve] at h
+      split at h
+      · cases o <;> simp [gateOpen, Level.verified] at h
+      · cases w <;> simp [gateOpen] at h
+        exact ⟨l, rfl⟩
 
-/-- A person's own declaration never raises the band: with it, the band read is at most the
-    band the witness rows give. -/
-theorem self_never_raises (rows : List Row) (w : Band) (h : witnessBand rows = some w) :
-    (resolve rows).rank ≤ w.rank := by
-  unfold resolve
-  rw [h]
-  cases selfBand rows with
-  | none => exact Nat.le_refl _
-  | some s => exact lower_le_left w s
+/-- The band is a function of the entries about the identity and of nothing else: two keys of one
+    self roster, holding the same entries, read the same band. -/
+theorem device_independent (own : Option Band) (wit : Option (Band × Level)) (ward : Bool)
+    (deviceA deviceB : Nat) :
+    (fun (_ : Nat) => resolve own wit ward) deviceA = (fun (_ : Nat) => resolve own wit ward) deviceB := rfl
 
-/-- `adult` is read only where a witness row is on record. -/
-theorem adult_needs_witness (rows : List Row) (h : resolve rows = Band.adult) :
-    witnessBand rows ≠ none := by
-  intro hn
-  simp [resolve, hn] at h
-
-/-- The band is a function of the rows about the identity and of nothing else: two keys of one
-    self roster, holding the same rows, read the same band. A row obtained on one device, a
-    phone's platform signal for one, is a row about the identity. -/
-theorem device_independent (rows : List Row) (deviceA deviceB : Nat) :
-    (fun (_ : Nat) => resolve rows) deviceA = (fun (_ : Nat) => resolve rows) deviceB := rfl
-
-/-- Worked: a desktop with nothing on record; the same person after a phone joins the roster
-    and its platform signal is attested at the provider rung. -/
-example : resolve [] = Band.under13 := by decide
-example : resolve [⟨.self, .adult⟩] = Band.under13 := by decide
-example : resolve [⟨.self, .adult⟩, ⟨.provider, .adult⟩] = Band.adult := by decide
+/-- Worked cases. A desktop with nothing on record; the same person's own declaration; a phone's
+    platform signal attested at the provider rung. -/
+example : band (resolve none none false) = Band.under13 := by decide
+example : resolve (some .adult) none false = some (.adult, .self) := by decide
+example : gateOpen (resolve (some .adult) none false) = false := by decide
+example : gateOpen (resolve (some .adult) (some (.adult, .provider)) false) = true := by decide
 /-- A person may always declare themselves younger: the declaration lowers. -/
-example : resolve [⟨.provider, .adult⟩, ⟨.self, .b13_15⟩] = Band.b13_15 := by decide
-/-- A government row outranks a provider row. -/
-example : resolve [⟨.provider, .adult⟩, ⟨.government, .b16_17⟩] = Band.b16_17 := by decide
+example : band (resolve (some .b13_15) (some (.adult, .provider)) false) = Band.b13_15 := by decide
+/-- A person's own `adult` raises nothing over a witness's minor band. -/
+example : band (resolve (some .adult) (some (.b16_17, .government)) false) = Band.b16_17 := by decide
+/-- A ward's own `adult` is read as nothing, which is the most protective band. -/
+example : band (resolve (some .adult) none true) = Band.under13 := by decide
 
 -- The axioms of the headline theorems: core only (propext, Quot.sound, Classical.choice) or none.
 #print axioms absent_is_under13
-#print axioms self_alone_is_under13
-#print axioms self_never_raises
-#print axioms adult_needs_witness
+#print axioms own_adult_alone_is_adult_at_self
+#print axioms own_never_raises
+#print axioms own_younger_lowers
+#print axioms ward_not_adult_by_own_word
+#print axioms gate_needs_witness_adult
 #print axioms device_independent
