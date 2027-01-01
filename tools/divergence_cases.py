@@ -718,12 +718,12 @@ def cases():
         "A row that names it waits until the reader holds it, its withdrawal or its tombstone.",
         "at a reader that comes later a row that names a row that went whole waits for it for good, and so does every row that names that one", "no such answer",
         "the oracle is handed rows and never one that every holder has dropped",
-        shipped_source="CIRISPersist to its 63.11.0 with the reference kernel 0.18.0 (formal/derivation/text_conflicts.tsv C617)"))
+        shipped_source="CIRISPersist to its 63.11.0 with the reference kernel, to its 0.19.0 (formal/derivation/text_conflicts.tsv C617)"))
     E.append(stated("persist", 'group:roster', "a withdrawn location proof is waited for", 'fold', ['C618'], 'CC 4.5.9.3',
         "A roster version that cites a proof the reader does not hold resolves that citation to the proof's withdrawal",
         "a version that cites a location proof the reader does not hold waits for it, also where the withdrawal of that proof is held", "no such answer",
         "the vendored kernel's seat rows carry no location proof",
-        shipped_source="the reference kernel 0.18.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C618)"))
+        shipped_source="the reference kernel to its 0.19.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C618)"))
     E.append(stated("persist", 'identity:occurrence', "a member passes no list on", 'audience', ['C619'], 'CC 3.3.6.4',
         "A member's node that gives another member a row of their family, room or community MUST give with it the list rows it holds that the row is read through.",
         "only the person's own nodes hand their device list over", "no such answer",
@@ -739,6 +739,26 @@ def cases():
         "a row that a key signs under a person's name, in a room that has seated that key as a machine, is refused at the door where its past is held, and kept where it arrives first", "no such answer",
         "what a holder's door refuses is the door's, and the oracle reads rows a door has passed",
         shipped_source="CIRISPersist 63.11.0 (formal/derivation/text_conflicts.tsv C621)"))
+    E.append(stated("persist", 'membership:{stage}', "a count that one voice met", 'fold', ['C622'], 'CC 2.6.1.7',
+        "One count is read as a single act and needs the eviction to reach it.",
+        "a count that one person's voice met is read as any other count, so what a device had met alone stands although its removal does not reach it", "no such answer",
+        "the oracle's vendored kernel model reads such a count as the shipped one does",
+        shipped_source="the reference kernel to its 0.19.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C622)"))
+    E.append(stated("persist", 'identity:occurrence', "removed before it was ever on the list", 'fold', ['C623'], 'CC 2.6.1.7',
+        "A device added today can therefore sign a row written yesterday.",
+        "a key that the list removed before it was ever on it, and added later, is not its person's on a row that does not name the list", "no such answer",
+        "the oracle's vendored kernel model reads the list as the shipped one does",
+        shipped_source="the reference kernel to its 0.19.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C623)"))
+    E.append(stated("persist", 'membership:{stage}', "a keeps row that cites an agent's leaving", 'fold', ['C624'], 'CC 3.1.3.2',
+        "A `keeps` row that cites no removal or resignation row of that member, or more than one, concludes nothing, `keeps_cites_no_end`.",
+        "a `keeps` row about a person that cites the leaving of an agent counts, where that person's device list names the agent's key", "no such answer",
+        "the oracle's vendored kernel model has no row that keeps",
+        shipped_source="the reference kernel to its 0.19.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C624)"))
+    E.append(stated("persist", '(a row in a room)', "a further key of a seated agent", 'fold', ['C625'], 'CC 4.5.4',
+        "The same holds of a further key of a seated agent",
+        "a further key of an agent that the room has seated signs there as the person whose device list names it", "no such answer",
+        "the oracle's vendored kernel model reads no keys an owner adds to an agent",
+        shipped_source="the reference kernel to its 0.19.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C625)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

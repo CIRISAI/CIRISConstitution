@@ -11,7 +11,9 @@ every closed subset of each world, and against a holder of one key who signs wha
 devices. A removal from the list is added to every past of a counted row of a room, and then a first record that the
 removed phone signs, 7,456 steps in twenty small worlds: no room gains or loses a member by either, and no key gains a
 voice. One stated cost must show itself: a seat's row that names the phone, with neither the list nor a record of the
-phone behind it, reads like one that seats an agent, so a record that calls the phone an agent's decides. Each switch in `RULE` is a wrong reading, and each must fail a case.
+phone behind it, reads like one that seats an agent, so a record that calls the phone an agent's decides. A room that
+one person founded and let people into alone is read over every set of rows a reader can hold, with the founder's
+phone taken off and a thief's admission beside. Each switch in `RULE` is a wrong reading, and each must fail a case.
 
 **Run.** `python3 -I persons_devices.py` (seconds); `--deep` adds three changes over three devices (about ten
 seconds). The gate runs the first.

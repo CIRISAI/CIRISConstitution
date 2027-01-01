@@ -119,4 +119,8 @@ persist/group:roster/a withdrawn location proof is waited for	persist	fold	state
 persist/identity:occurrence/a member passes no list on	persist	audience	stated	identity:occurrence	a member passes no list on	CC 3.3.6.4	-	-	C619
 persist/act:ack/a withdrawn receipt goes whole	persist	lifecycle	stated	act:ack	a withdrawn receipt goes whole	CC 2.7.10	-	-	C620
 persist/(a row in a room)/a row under a person's name is refused	persist	door	stated	(a row in a room)	a row under a person's name is refused	CC 4.5.4	-	-	C621
+persist/membership:{stage}/a count that one voice met	persist	fold	stated	membership:{stage}	a count that one voice met	CC 2.6.1.7	-	-	C622
+persist/identity:occurrence/removed before it was ever on the list	persist	fold	stated	identity:occurrence	removed before it was ever on the list	CC 2.6.1.7	-	-	C623
+persist/membership:{stage}/a keeps row that cites an agent's leaving	persist	fold	stated	membership:{stage}	a keeps row that cites an agent's leaving	CC 3.1.3.2	-	-	C624
+persist/(a row in a room)/a further key of a seated agent	persist	fold	stated	(a row in a room)	a further key of a seated agent	CC 4.5.4	-	-	C625
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not

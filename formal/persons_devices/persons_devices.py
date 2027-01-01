@@ -48,6 +48,11 @@ RULE = dict(seating="held",        # held | past      where the link from key to
                                    #   a removal before that row is not read | a record the key signs later decides
             silent="past",         # past | held   a seat's row with no first record of its key: the list makes it a person's where that row's past has the add | where the reader holds one
             name=True,             # the name of a list's first key is the person's own name
+            met=True,              # a count that is met stands against the asker's own withdrawal
+            asker=True,            # a request on a list is taken back by the key that made it, not by any device
+            alone1="signature",    # signature | key | never | founding   a room's count that one person's voice met: it stands where one of that person's
+                                   #   signatures on the row stands | where the ended key's does, whoever else of theirs signed | it is read as any count |
+                                   #   and the founding record is read so too
             word=True)             # an add that has the key's own word in its past, that it is a machine's, places no person's key
 
 @dataclass(frozen=True)
@@ -145,7 +150,7 @@ class V:
         L = s.W[l]; c = L.on; r = s.W[c]
         if L.by not in s.roster_on(c) or s.W[L.held].by != L.by or s.W[L.held].on != c: return False
         if RULE["gone"] and any(s.W[i].kind == "land" and i != l and s.W[s.W[i].on].kind == "evict" and s.W[s.W[i].on].key == L.by and (RULE["undone"] or s.offlist(l)) for i in s.past(l)): return False
-        if any(w.on == c and w.by == r.by and l not in s.past(w.id) for w in s.rows("wd")): return False
+        if any(w.on == c and (w.by == r.by or not RULE["asker"]) and l not in s.past(w.id) for w in s.rows("wd")): return False
         if RULE["alone"] and not s.counted(c) and any(s.unreached(e, l) for e in s.rows("evict") if e.who == r.who and e.key == L.by): return False
         return not s.refused(c, l) and not s.life(c, L.held, l)
     def offlist(s, l):                                 # the landing's signer is not on the roster as the landing's own past reads it
@@ -171,6 +176,7 @@ class V:
         if r.head not in s.H or not s.headok(c): return False
         if r.by not in s.base(c): return False
         if RULE["outrun"] and s.outrun(c): return False
+        if not RULE["met"] and any(w.on == c and w.by == r.by for w in s.rows("wd")): return False
         if RULE["revoke"] == "voids" and any(v.key in ({r.by} | set(r.co)) and not v.t for v in s.revs()): return False
         if r.kind == "bind" and not RULE["again"] and any(g.who == r.who and g.key == r.key for g in s.rows("gen")): return False
         if r.kind == "bind" and r.key not in ({r.by} | set(r.co)): return False          # the new key's own signature
@@ -217,6 +223,9 @@ class V:
             if d.id in s.past(c) or c in s.past(d.id) or not s.meets(d.id) or s.behind(d.id): continue
             return True
         return False
+    def passes(s, e, a, seats):                        # each removal by itself: it reaches the row, or the row names a later place
+        good = s.past(e.id) | set(e.tt) | {i for q in e.tt if q in s.W for i in s.past(q)}
+        return (a in good and RULE["end"] != "drop") or any(e.id in s.past(b.id) and b.id in s.past(a) for b in seats)
     def ends(s, e, places):                            # the removal ends a place its key has on the list: one given before it or beside it, and none given after it
         return RULE["had"] == "all" or any(b.id in s.past(e.id) or RULE["had"] == "beside" and e.id not in s.past(b.id) for b in places)
     # ---- what an act is worth: person | author (no authority) | wait | none
@@ -238,9 +247,7 @@ class V:
             if v.key == k and x.t >= v.t: return "none"          # t = 0: it states no moment, and every act of the key is void
         ends = [e for e in s.rows("evict") if e.who == who and e.key == k and s.inforce(e.id) and s.ends(e, places)]
         if RULE["end"] == "ignore" or (RULE["ack"] and a in s.A): return "person"
-        def passes(e):                                   # each removal by itself: it reaches the act, or the act names a later place
-            good = s.past(e.id) | set(e.tt) | {i for q in e.tt if q in s.W for i in s.past(q)}
-            return (a in good and RULE["end"] != "drop") or any(e.id in s.past(b.id) and b.id in s.past(a) for b in seats)
+        def passes(e): return s.passes(e, a, seats)
         if RULE["each"]: return "person" if all(map(passes, ends)) else "author"
         return "person" if not ends or any(all(e.id in s.past(b.id) for e in ends) and b.id in s.past(a) for b in seats) \
             or all(a in s.past(e.id) | set(e.tt) for e in ends) else "author"
@@ -273,6 +280,33 @@ class V:
         p = s.whose(g, seen); on = {b.who for b in s.rows("gen", "bind") if b.key == x and b.id in seen and (b.kind == "gen" or s.inforce(b.id)) and not s.over(b, seen)}
         return p is not None and (on == {p} or not on and x == p)
     def members(s, seen): return {w for w in (s.whose(g.id, seen) for g in s.rows("seat") if g.id in seen) if w and w[-1] != "*"}    # a machine's seat is in no base
+
+    # ---- a room's own roster, along one line of admissions: who its founding record seats, and whom each count lets in
+    def of(s, k): return next((b.who for b in s.rows("gen", "bind") if b.key == k and (b.kind == "gen" or s.inforce(b.id))), k)
+    def signed(s, w): return {s.W[w].by} | set(s.W[w].co) | {x.by for x in s.rows("say") if x.on == w}    # a further signature on a row is a row here
+    def whole(s, k, w):                                # the signature of k on the row w keeps its authority
+        pl = [b for b in s.rows("gen", "bind") if b.key == k and (b.kind == "gen" or s.inforce(b.id))]
+        return all(s.passes(e, w, pl) for e in s.rows("evict") if e.key == k and s.inforce(e.id) and s.ends(e, pl))
+    def heard(s, k, w): return not any(e.key == k and s.inforce(e.id) and e.id in s.past(w) for e in s.rows("evict"))    # a voice on a count: its key's end is read in the row's past alone
+    def kept(s, w): return any(w == a or w in s.past(a) for a in s.A if a in s.H)        # the reader acknowledged it, or a head built on it
+    def room(s, w):
+        """The members at the row w of a room, or None where w does not count."""
+        r = s.W[w]
+        if w not in s.H: return None
+        if r.kind == "found":
+            m = {s.of(k) for k in s.signed(w) if s.heard(k, w)}
+            return m if RULE["alone1"] != "founding" or len(m) > 1 or any(s.whole(k, w) for k in s.signed(w)) or s.kept(w) else None
+        base = s.room(r.head)
+        if base is None: return None
+        ks = {k for k in s.signed(w) if s.heard(k, w) and s.of(k) in base and s.of(k) != r.key}; v = {s.of(k) for k in ks}
+        if 2 * len(v) <= len(base) and r.what != "day" or len(v) < (1 if r.what == "day" else min(2, len(base))): return None
+        if len(v) == 1 and RULE["alone1"] != "never" and not s.kept(w):
+            if not (all if RULE["alone1"] == "key" else any)(s.whole(k, w) for k in ks): return None
+        return base | {r.key}
+    def roomies(s):                                    # the members on the longest line that counts, from the one founding record
+        best = set()
+        for r in s.rows("found", "adm"): best = max(best, s.room(r.id) or set(), key=len)
+        return best
 
 def seated(listed, signed, withdrew, of=lambda k: k):
     """A founding record: who holds a seat by it. `of` gives the person a key speaks for."""
@@ -377,6 +411,20 @@ TABLE += [("9h removed before the list ever had it, then added on that removal; 
           ("9j the same, and the act names the removal alone", [G, E0, B0, act(refs=["E0"])], "person"),
           ("9k a third device, added on the removal of the second, signs a row that names neither", [G, B, evict(co="b"), add("D", "a", "d", "E"), act(by="d")], "person")]
 STORIES += [("a device removed before it was added, then added on that", [G, E0, B0], (), "ab"), ("a device removed and added beside each other", [G, EG, BG], (), "a")]
+# The asker takes a request back: before its count, after it, and beside or after a landing by the day.
+def back(on, *refs, by="a"): return R("W", "wd", by, on=on, refs=frozenset(refs))
+AD = add("D", "a", "d", "B")
+STORIES += [
+ ("an addition that met its count, then taken back by its asker", [G, B, back("B")], (), "ab"),
+ ("the same, the withdrawal has seen the next change", [G, B, C3, back("B", "C")], (), "abc"),
+ ("three phones, an addition two had approved, taken back", [G, B, C3, back("C")], (), "abc"),
+ ("an open addition taken back, then the other phone approves and names that", [G, B, AD, back("D"), R("Y", "yes", "b", on="D", refs=frozenset({"W"}))], (), "ab"),
+ ("an open addition, approved and taken back beside each other", [G, B, AD, back("D"), R("Y", "yes", "b", on="D")], (), "abd"),
+ ("a day's addition, taken back beside its landing", [G, B, AD] + one_day("D", "a") + [back("D")], (), "ab"),
+ ("the same, the withdrawal names the landing", [G, B, AD] + one_day("D", "a") + [back("D", "lD")], (), "abd"),
+ ("the same, the landing has the withdrawal in its past", [G, B, AD, back("D"), R("hD", "held", "a", on="D"), R("lD", "land", "a", on="D", held="hD", refs=frozenset({"W"}))], (), "ab"),
+ ("a day's addition that the other phone takes back", [G, B, AD] + one_day("D", "a") + [back("D", by="b")], (), "abd"),
+]
 # 3. One list for each person, handed whole to whoever needs it. A reader that holds part of it waits for the rest.
 T3 = add("T", "a", "t", "C"); EA = evict("E", "b", "a", "C", "c")
 PV = act("V1", "b", t=3); PX = act("X", "b", refs=["V1"], t=4)
@@ -551,6 +599,45 @@ def pasts(W, v):
             if i not in T and v.past(i) <= T and T | {i} not in seen: seen.add(T | {i}); todo.append(T | {i})
     return seen
 
+# 5. A room one person founded, and the counts they met alone: (name, rows, acknowledgements, the members). Written before the run.
+FO = R("FO", "found", "a"); W1 = R("W1", "adm", "a", key="q", head="FO"); W2 = R("W2", "adm", "a", key="r", head="W1", co=frozenset("q"))
+def gone(*tt, refs=()): return R("E", "evict", "b", key="a", head="C", co=frozenset("c"), tt=frozenset(tt), refs=frozenset(refs))
+L3 = [G, B, C3]; SAY = R("SY", "say", "b", on="W1")
+ROOMS = [
+ ("nobody is removed", L3 + [FO, W1, W2], (), "Pqr"),
+ ("the founder's phone is taken off, and the removal names nothing", L3 + [FO, W1, W2, gone()], (), "P"),
+ ("the founding record alone", L3 + [FO, gone()], (), "P"),
+ ("the removal names the admission", L3 + [FO, W1, W2, gone("W1")], (), "Pqr"),
+ ("the removal names the room's newest row", L3 + [FO, W1, W2, gone("W2")], (), "Pqr"),
+ ("the removal has the admission in its past", L3 + [FO, W1, W2, gone(refs=["W1"])], (), "Pqr"),
+ ("the removal names nothing, and another phone of theirs signs the same row", L3 + [FO, W1, W2, gone(), SAY], (), "Pqr"),
+ ("two of their phones had signed it from the start", L3 + [FO, R("W1", "adm", "a", key="q", head="FO", co=frozenset("b")), W2, gone()], (), "Pqr"),
+ ("a reader who had acknowledged the admission", L3 + [FO, W1, W2, gone()], ("W1",), "Pqr"),
+ ("a reader who had acknowledged a later row", L3 + [FO, W1, W2, gone()], ("W2",), "Pqr"),
+ ("an admission signed after the removal", L3 + [FO, gone(), R("W1", "adm", "a", key="q", head="FO", refs=frozenset({"E"}))], (), "P"),
+ ("a thief with that phone lets somebody in beside it, the removal names the honest row", L3 + [FO, W1, W2, R("T1", "adm", "a", key="t", head="FO"), gone("W1")], (), "Pqr"),
+ ("the same, and nobody else was in", L3 + [FO, R("T1", "adm", "a", key="t", head="FO"), gone()], (), "P"),
+ ("two founders: every later count has the other's voice", L3 + [R("FO", "found", "a", co=frozenset("q")), R("W1", "adm", "a", key="r", head="FO", co=frozenset("q")), gone()], (), "Pqr"),
+ ("two founders, and somebody let in after the day with no other yes", L3 + [R("FO", "found", "a", co=frozenset("q")), R("W1", "adm", "a", key="r", head="FO", what="day"), gone()], (), "Pq"),
+ ("the same, the removal names it", L3 + [R("FO", "found", "a", co=frozenset("q")), R("W1", "adm", "a", key="r", head="FO", what="day"), gone("W1")], (), "Pqr"),
+]
+def run_rooms():
+    """The cases above; then every set of rows a reader can hold of the lone founder's room, with a thief's admission beside: the founder is a member,
+    the thief lets nobody in, a live phone's signature brings back all that was built on the row, and a reader who had acknowledged it loses nothing."""
+    bad = []
+    for n, rs, A, want in ROOMS:
+        W = rowset(*rs); g = "".join(sorted(V(W, W, A).roomies()))
+        if g != want: bad.append(f"room {n}: {g}, expected {want}")
+    n = 0; W = rowset(*L3, FO, W1, W2, R("T1", "adm", "a", key="t", head="FO"), gone("W1"), SAY); X = dict(W); X["E"] = gone()
+    for w, named in ((W, True), (X, False)):
+        for H in closed(w):
+            n += 1; v = V(w, H); got = v.roomies(); off = "E" in v.H and v.inforce("E"); me = v.of("a")      # the founder, by the first phone's name where the list is not held
+            if "FO" in H and me not in got: bad.append(f"{sorted(H)}: the founder is out")
+            if off and v.room("T1") is not None: bad.append(f"{sorted(H)}: the thief let somebody in")
+            if off and "W2" in H and ("SY" in H or named) and got != {me, "q", "r"}: bad.append(f"{sorted(H)}: {sorted(got)}, signed or named")
+            if "W2" in H and V(w, H, ("W2",)).roomies() != {me, "q", "r"}: bad.append(f"{sorted(H)}: an acknowledged room changed")
+    return bad or ([] if n else ["no step was run"]), n
+
 def run_seats():
     """A removal from a person's list, added to every past of a counted row: it adds no member to a room and takes none, it gives no key a voice
     and it takes the voice of no key but the one it removes. Three phones: the second is removed, added back and removed again, the first is
@@ -622,6 +709,7 @@ if __name__ == "__main__":
         ok = not bad; print(("ok  " if ok == want_ok else "FAIL"), name, "" if ok else f"({len(bad)}) e.g. {bad[0]}"); fail |= ok != want_ok
     say("the table and the stories", run_table())
     o, n = run_orders(); say(f"no voice never becomes a voice ({n} steps)", o)
+    q, n = run_rooms(); say(f"a room its founder let people into alone, and the founder's phone taken off ({n} sets of rows)", q)
     q, n = run_seats(); say(f"a removal from a list moves no member of a room and gives no key a voice, nor does a record the removed phone signs ({n} steps)", q)
     for dv, st, dp in [(2, "a", 3), (2, "b", 3), (3, "a", 2), (3, "b", 2), (3, "c", 2)] + ([(3, "a", 3), (3, "b", 3), (3, "c", 3)] if "--deep" in sys.argv else []):
         b, n = run_thief(dv, st, dp, True); say(f"thief with {st} of {dv} devices, {dp} changes, a reader that acknowledged the list ({n} worlds)", b)
@@ -630,7 +718,7 @@ if __name__ == "__main__":
         b, n = run_thief(dv, st, 2, False); print("note", f"{st} stolen of {dv}, a reader that acknowledged nothing ({n} worlds):", "holds" if not b else f"fails, e.g. {b[0]}")
     for k, v in [("seating", "past"), ("end", "ignore"), ("end", "drop"), ("line", "siblings"), ("line", "none"), ("inforce", False), ("adds", "neither"), ("adds", "both"),
                  ("life", "any"), ("life", "never"), ("fall", True), ("target_no", True), ("iss", True), ("revoke", "voids"), ("base", "held"), ("base", "all"), ("founding", "all"), ("founding", "none"), ("again", True), ("twice", False), ("each", False), ("both", False), ("kept", False), ("gone", False), ("undone", True), ("beside", "none"), ("beside", "any"), ("taken", "all"), ("merge", False), ("outrun", False), ("further", False), ("further", "all"), ("alone", False), ("empty", False), ("unheld", False), ("citelist", False), ("own", False), ("acks", False), ("signer", False), ("ack", False),
-                 ("had", "past"), ("had", "all"), ("unplaced", False), ("seat", "now"), ("seat", "never"), ("seat", "records"), ("name", False), ("word", False), ("silent", "held")]:
-        keep = RULE[k]; RULE[k] = v; bad = run_table() + run_orders()[0] + (run_thief(2, "a", 2, True)[0] if not run_table() else [])
+                 ("had", "past"), ("had", "all"), ("unplaced", False), ("seat", "now"), ("seat", "never"), ("seat", "records"), ("name", False), ("word", False), ("silent", "held"), ("met", False), ("asker", False), ("alone1", "key"), ("alone1", "never"), ("alone1", "founding")]:
+        keep = RULE[k]; RULE[k] = v; bad = run_table() + run_rooms()[0] + run_orders()[0] + (run_thief(2, "a", 2, True)[0] if not run_table() else [])
         RULE[k] = keep; print(("caught " if bad else "IDLE   ") + f"{k}={v}", "" if not bad else str(bad[0])[:150]); fail |= not bad
     sys.exit(fail)

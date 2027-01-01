@@ -5596,6 +5596,34 @@
    "quote": "It is kept, and it is nobody's."
   },
   {
+   "id": "persist/membership:{stage}/a count that one voice met",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model reads such a count as the shipped one does",
+   "cc_ref": "CC 2.6.1.7",
+   "quote": "One count is read as a single act and needs the eviction to reach it."
+  },
+  {
+   "id": "persist/identity:occurrence/removed before it was ever on the list",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model reads the list as the shipped one does",
+   "cc_ref": "CC 2.6.1.7",
+   "quote": "A device added today can therefore sign a row written yesterday."
+  },
+  {
+   "id": "persist/membership:{stage}/a keeps row that cites an agent's leaving",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model has no row that keeps",
+   "cc_ref": "CC 3.1.3.2",
+   "quote": "A `keeps` row that cites no removal or resignation row of that member, or more than one, concludes nothing, `keeps_cites_no_end`."
+  },
+  {
+   "id": "persist/(a row in a room)/a further key of a seated agent",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model reads no keys an owner adds to an agent",
+   "cc_ref": "CC 4.5.4",
+   "quote": "The same holds of a further key of a seated agent"
+  },
+  {
    "id": "persist/(tombstoned record)/purge_tombstoned",
    "status": "wording-only",
    "reason": "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

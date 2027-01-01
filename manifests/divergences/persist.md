@@ -6,7 +6,7 @@ How to consume: each entry is one test: build `case`, ask `ask`, assert `expect_
 
 To return an entry whose verdict you hold wrong, add a row to `formal/derivation/divergence_returns.tsv` with the entry's `id`, your implementer name, the date, what it `disputes` (case, expect_kernel or sentence), your counter-case as JSON rows in `counter_rows` with `counter_ask`, `their_verdict`, a one-line `reason` and `outcome` open. The entry then reads `disputed`, the kernel's verdict on your counter-case is recorded beside yours, and the text or the model is corrected or the entry stands.
 
-111 entries: 77 runnable, 0 disputed, 30 stated, 4 wording only.
+115 entries: 77 runnable, 0 disputed, 34 stated, 4 wording only.
 
 | id | family | where | the sentence | the case | assert |
 |---|---|---|---|---|---|
@@ -120,4 +120,8 @@ To return an entry whose verdict you hold wrong, add a row to `formal/derivation
 | persist/identity:occurrence/a member passes no list on | identity:occurrence | a member passes no list on | CC 3.3.6.4: A member's node that gives another member a row of their family, room or community MUST give with it the list rows it holds that the row is read through. | (stated) what one node gives another is no function of rows | - |
 | persist/act:ack/a withdrawn receipt goes whole | act:ack | a withdrawn receipt goes whole | CC 2.7.10: A family whose rows a rule reads through another row keeps its signed statement, so its cell is `nothing` or `bytes_and_words` and never `row`. | (stated) what a holder drops is the node's own storage, and the oracle is handed rows | - |
 | persist/(a row in a room)/a row under a person's name is refused | (a row in a room) | a row under a person's name is refused | CC 4.5.4: It is kept, and it is nobody's. | (stated) what a holder's door refuses is the door's, and the oracle reads rows a door has passed | - |
+| persist/membership:{stage}/a count that one voice met | membership:{stage} | a count that one voice met | CC 2.6.1.7: One count is read as a single act and needs the eviction to reach it. | (stated) the oracle's vendored kernel model reads such a count as the shipped one does | - |
+| persist/identity:occurrence/removed before it was ever on the list | identity:occurrence | removed before it was ever on the list | CC 2.6.1.7: A device added today can therefore sign a row written yesterday. | (stated) the oracle's vendored kernel model reads the list as the shipped one does | - |
+| persist/membership:{stage}/a keeps row that cites an agent's leaving | membership:{stage} | a keeps row that cites an agent's leaving | CC 3.1.3.2: A `keeps` row that cites no removal or resignation row of that member, or more than one, concludes nothing, `keeps_cites_no_end`. | (stated) the oracle's vendored kernel model has no row that keeps | - |
+| persist/(a row in a room)/a further key of a seated agent | (a row in a room) | a further key of a seated agent | CC 4.5.4: The same holds of a further key of a seated agent | (stated) the oracle's vendored kernel model reads no keys an owner adds to an agent | - |
 | persist/(tombstoned record)/purge_tombstoned | (tombstoned record) | purge_tombstoned | CC 4.5.3: While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows | (wording-only) not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both | - |

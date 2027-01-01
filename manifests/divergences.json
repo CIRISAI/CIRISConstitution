@@ -11,17 +11,17 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 120,
+  "total": 124,
   "by_status": {
    "runnable": 79,
-   "stated": 37,
+   "stated": 41,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 3,
    "client": 1,
    "edge": 1,
-   "persist": 111,
+   "persist": 115,
    "tooling": 3,
    "verify": 1
   },
@@ -30,7 +30,7 @@
    "cosign": 8,
    "count": 6,
    "door": 31,
-   "fold": 16,
+   "fold": 20,
    "freshness": 2,
    "lifecycle": 11,
    "signer": 30,
@@ -39,8 +39,8 @@
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 80,
-  "conflict_rows_mapped": 80,
+  "conflict_rows_with_implementer_carrier": 84,
+  "conflict_rows_mapped": 84,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
@@ -9645,7 +9645,7 @@
    },
    "shipped": {
     "value": "at a reader that comes later a row that names a row that went whole waits for it for good, and so does every row that names that one",
-    "source": "CIRISPersist to its 63.11.0 with the reference kernel 0.18.0 (formal/derivation/text_conflicts.tsv C617)",
+    "source": "CIRISPersist to its 63.11.0 with the reference kernel, to its 0.19.0 (formal/derivation/text_conflicts.tsv C617)",
     "census_cell": null
    },
    "reason": "the oracle is handed rows and never one that every holder has dropped",
@@ -9669,7 +9669,7 @@
    },
    "shipped": {
     "value": "a version that cites a location proof the reader does not hold waits for it, also where the withdrawal of that proof is held",
-    "source": "the reference kernel 0.18.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C618)",
+    "source": "the reference kernel to its 0.19.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C618)",
     "census_cell": null
    },
    "reason": "the vendored kernel's seat rows carry no location proof",
@@ -9745,6 +9745,102 @@
     "census_cell": null
    },
    "reason": "what a holder's door refuses is the door's, and the oracle reads rows a door has passed",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/membership:{stage}/a count that one voice met",
+   "implementer": "persist",
+   "family": "membership:{stage}",
+   "where": "a count that one voice met",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C622"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 2.6.1.7",
+    "quote": "One count is read as a single act and needs the eviction to reach it."
+   },
+   "shipped": {
+    "value": "a count that one person's voice met is read as any other count, so what a device had met alone stands although its removal does not reach it",
+    "source": "the reference kernel to its 0.19.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C622)",
+    "census_cell": null
+   },
+   "reason": "the oracle's vendored kernel model reads such a count as the shipped one does",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/identity:occurrence/removed before it was ever on the list",
+   "implementer": "persist",
+   "family": "identity:occurrence",
+   "where": "removed before it was ever on the list",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C623"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 2.6.1.7",
+    "quote": "A device added today can therefore sign a row written yesterday."
+   },
+   "shipped": {
+    "value": "a key that the list removed before it was ever on it, and added later, is not its person's on a row that does not name the list",
+    "source": "the reference kernel to its 0.19.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C623)",
+    "census_cell": null
+   },
+   "reason": "the oracle's vendored kernel model reads the list as the shipped one does",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/membership:{stage}/a keeps row that cites an agent's leaving",
+   "implementer": "persist",
+   "family": "membership:{stage}",
+   "where": "a keeps row that cites an agent's leaving",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C624"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.1.3.2",
+    "quote": "A `keeps` row that cites no removal or resignation row of that member, or more than one, concludes nothing, `keeps_cites_no_end`."
+   },
+   "shipped": {
+    "value": "a `keeps` row about a person that cites the leaving of an agent counts, where that person's device list names the agent's key",
+    "source": "the reference kernel to its 0.19.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C624)",
+    "census_cell": null
+   },
+   "reason": "the oracle's vendored kernel model has no row that keeps",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/(a row in a room)/a further key of a seated agent",
+   "implementer": "persist",
+   "family": "(a row in a room)",
+   "where": "a further key of a seated agent",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C625"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 4.5.4",
+    "quote": "The same holds of a further key of a seated agent"
+   },
+   "shipped": {
+    "value": "a further key of an agent that the room has seated signs there as the person whose device list names it",
+    "source": "the reference kernel to its 0.19.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C625)",
+    "census_cell": null
+   },
+   "reason": "the oracle's vendored kernel model reads no keys an owner adds to an agent",
    "gap": "no such answer"
   },
   {
