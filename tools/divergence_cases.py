@@ -124,7 +124,7 @@ def cases():
             "never emitted about, or on behalf of, another key",
             [["self"]], [["registered"]], "GAP: any_registered (family gate not built)",
             [U, fam(row, "U", family, ("ku",), subject="S")], row, census=census)
-        if census is None: e["shipped_source"] = "formal/derivation/text_conflicts.tsv C613 (CIRISPersist to its 63.10.1)"
+        if census is None: e["shipped_source"] = "formal/derivation/text_conflicts.tsv C613 (CIRISPersist to its 63.11.0)"
         E.append(e)
     E.append(signer_entry("persist", "wa_adjudication:{state}", ["C366"], "CC 3.1.9.4",
         "`petition` is the petitioner's own row that opens the ownership-reclaim ceremony",
@@ -659,11 +659,6 @@ def cases():
         "a Commit is read at the roster head it names, so one that a leaf sends after its member's removal, naming the head from before it, stands as a branch and spends the KeyPackages it names", "no such answer",
         "the oracle reads a Commit at the roster head it names, as the shipped kernel does, and is handed no end that a reader holds",
         shipped_source="CIRISPersist 63.6.2 with the reference kernel (formal/derivation/text_conflicts.tsv C596)"))
-    E.append(stated("persist", 'mls:commit', "a key's end outside a Commit's past empties the group", 'fold', ['C598'], 'CC 5.1',
-        "The removal or revocation of a device's key ends its vouch for a Commit only where that end is in the Commit's causal past.",
-        "a held removal of a device's key that does not reach the device's vouch ends the vouch's link for every Commit, so each Commit whose tree held that device stops standing, other members' Commits included, and the group has no head", "no such answer",
-        "the oracle reads a vouch's link from the rows held, as the shipped kernel does, and not from a Commit's own past",
-        shipped_source="CIRISPersist 63.6.2 with the reference kernel, 0.6.20 to 0.15.0 (formal/derivation/text_conflicts.tsv C598)"))
     E.append(stated("persist", '(genesis bundle)', 'a recovered holder at tips of two regimes', 'fold', ['C599'], 'CC 3.2',
         "A holder that one tip recovered is common too, and its voice is the recovered key, since a recovery retires the key it replaces.",
         "where two tips differ in regime, a holder that one tip recovered is in force under neither key until a bundle names both tips", "no such answer",
@@ -699,16 +694,11 @@ def cases():
         "a post into a room with no duty holder is taken", "no such answer",
         "what a holder's door refuses is the door's, and the oracle reads rows a door has passed",
         shipped_source="CIRISPersist 63.9.0 (formal/derivation/text_conflicts.tsv C610)"))
-    E.append(stated("persist", 'content_class:reported', "a report by somebody whose seat has ended", 'fold', ['C611'], 'CC 4.5.13',
-        "Out of force it opens no window and asks nobody, and no item is removed for want of an answer to it.",
-        "a report that names the head from before its signer's removal opens the window, and the item is removed where nobody answers", "no such answer",
-        "the oracle's vendored kernel model takes a report as given and reads no seat of its signer",
-        shipped_source="CIRISPersist 63.9.0 with the reference kernel (formal/derivation/text_conflicts.tsv C611)"))
     E.append(stated("persist", '(row about a row)', "a row placed elsewhere counts", 'audience', ['C612'], 'CC 2.4.1.1',
         "Placed elsewhere it is kept, and it changes nothing about the row it names.",
         "a withdrawal, a recant, a vote or an objection counts although it is placed elsewhere than the row it names", "no such answer",
         "the oracle's rows carry no placement",
-        shipped_source="CIRISPersist to its 63.10.1 (formal/derivation/text_conflicts.tsv C612)"))
+        shipped_source="CIRISPersist to its 63.11.0 (formal/derivation/text_conflicts.tsv C612)"))
     E.append(stated("agent", 'identity_amendment', "a later owner gets the template", 'fold', ['C614'], 'CC 3.3.6',
         "the amendments that its chain of identity amendments names by digest go with it to a later owner, and nothing else it kept does",
         "an approved amendment is not kept as a record of its own, so under a later owner the agent begins from its template", "no such answer",
@@ -723,12 +713,12 @@ def cases():
         "A call that brought nothing back states no response and cites nothing.",
         "the producer always states a response; for a call that brought nothing back it is the digest of no bytes with the size 0, and the row cites that digest", "no such answer",
         "the kernel's row form carries no payload member",
-        shipped_source="CIRISPersist 63.10.1 (formal/derivation/text_conflicts.tsv C616)"))
+        shipped_source="CIRISPersist to its 63.11.0 (formal/derivation/text_conflicts.tsv C616)"))
     E.append(stated("persist", '(row about a row)', "a row waits for one that went whole", 'fold', ['C617'], 'CC 2.7.3',
         "A row that names it waits until the reader holds it, its withdrawal or its tombstone.",
         "at a reader that comes later a row that names a row that went whole waits for it for good, and so does every row that names that one", "no such answer",
         "the oracle is handed rows and never one that every holder has dropped",
-        shipped_source="CIRISPersist to its 63.10.1 with the reference kernel 0.18.0 (formal/derivation/text_conflicts.tsv C617)"))
+        shipped_source="CIRISPersist to its 63.11.0 with the reference kernel 0.18.0 (formal/derivation/text_conflicts.tsv C617)"))
     E.append(stated("persist", 'group:roster', "a withdrawn location proof is waited for", 'fold', ['C618'], 'CC 4.5.9.3',
         "A roster version that cites a proof the reader does not hold resolves that citation to the proof's withdrawal",
         "a version that cites a location proof the reader does not hold waits for it, also where the withdrawal of that proof is held", "no such answer",
@@ -738,12 +728,17 @@ def cases():
         "A member's node that gives another member a row of their family, room or community MUST give with it the list rows it holds that the row is read through.",
         "only the person's own nodes hand their device list over", "no such answer",
         "what one node gives another is no function of rows",
-        shipped_source="CIRISPersist 63.10.1 with CIRISEdge 47.11.1 (formal/derivation/text_conflicts.tsv C619)"))
+        shipped_source="CIRISPersist to its 63.11.0 with CIRISEdge 47.11.1 (formal/derivation/text_conflicts.tsv C619)"))
     E.append(stated("persist", 'act:ack', "a withdrawn receipt goes whole", 'lifecycle', ['C620'], 'CC 2.7.10',
         "A family whose rows a rule reads through another row keeps its signed statement, so its cell is `nothing` or `bytes_and_words` and never `row`.",
         "every holder drops a withdrawn receipt whole", "no such answer",
         "what a holder drops is the node's own storage, and the oracle is handed rows",
         shipped_source="CIRISPersist to its 63.11.0 (formal/derivation/text_conflicts.tsv C620)"))
+    E.append(stated("persist", '(a row in a room)', "a row under a person's name is refused", 'door', ['C621'], 'CC 4.5.4',
+        "It is kept, and it is nobody's.",
+        "a row that a key signs under a person's name, in a room that has seated that key as a machine, is refused at the door where its past is held, and kept where it arrives first", "no such answer",
+        "what a holder's door refuses is the door's, and the oracle reads rows a door has passed",
+        shipped_source="CIRISPersist 63.11.0 (formal/derivation/text_conflicts.tsv C621)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

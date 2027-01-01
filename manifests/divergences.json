@@ -11,17 +11,17 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 121,
+  "total": 120,
   "by_status": {
    "runnable": 79,
-   "stated": 38,
+   "stated": 37,
    "wording-only": 4
   },
   "by_implementer": {
    "agent": 3,
    "client": 1,
    "edge": 1,
-   "persist": 112,
+   "persist": 111,
    "tooling": 3,
    "verify": 1
   },
@@ -29,8 +29,8 @@
    "audience": 8,
    "cosign": 8,
    "count": 6,
-   "door": 30,
-   "fold": 18,
+   "door": 31,
+   "fold": 16,
    "freshness": 2,
    "lifecycle": 11,
    "signer": 30,
@@ -39,8 +39,8 @@
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 81,
-  "conflict_rows_mapped": 81,
+  "conflict_rows_with_implementer_carrier": 80,
+  "conflict_rows_mapped": 80,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
@@ -353,10 +353,10 @@
    },
    "shipped": {
     "value": "GAP: any_registered (family gate not built)",
-    "source": "formal/derivation/text_conflicts.tsv C613 (CIRISPersist to its 63.10.1)",
+    "source": "formal/derivation/text_conflicts.tsv C613 (CIRISPersist to its 63.11.0)",
     "census_cell": null,
     "file": "formal/derivation/text_conflicts.tsv",
-    "file_sha256": "a0046bfb56a7edfa55e91cf642bf782505c8c1cc79b68ff11990425a4481318d",
+    "file_sha256": "a058aa4bc74066e6afd421977dd91820df4cf8b3de70f5383f465f938ec1d909",
     "file_rows": [
      "C613"
     ],
@@ -9364,30 +9364,6 @@
    "gap": "no such answer"
   },
   {
-   "id": "persist/mls:commit/a key's end outside a Commit's past empties the group",
-   "implementer": "persist",
-   "family": "mls:commit",
-   "where": "a key's end outside a Commit's past empties the group",
-   "kind": "fold",
-   "status": "stated",
-   "sources": [
-    "C598"
-   ],
-   "claims": [],
-   "text": {
-    "value": null,
-    "cc_ref": "CC 5.1",
-    "quote": "The removal or revocation of a device's key ends its vouch for a Commit only where that end is in the Commit's causal past."
-   },
-   "shipped": {
-    "value": "a held removal of a device's key that does not reach the device's vouch ends the vouch's link for every Commit, so each Commit whose tree held that device stops standing, other members' Commits included, and the group has no head",
-    "source": "CIRISPersist 63.6.2 with the reference kernel, 0.6.20 to 0.15.0 (formal/derivation/text_conflicts.tsv C598)",
-    "census_cell": null
-   },
-   "reason": "the oracle reads a vouch's link from the rows held, as the shipped kernel does, and not from a Commit's own past",
-   "gap": "no such answer"
-  },
-  {
    "id": "persist/(genesis bundle)/a recovered holder at tips of two regimes",
    "implementer": "persist",
    "family": "(genesis bundle)",
@@ -9556,30 +9532,6 @@
    "gap": "no such answer"
   },
   {
-   "id": "persist/content_class:reported/a report by somebody whose seat has ended",
-   "implementer": "persist",
-   "family": "content_class:reported",
-   "where": "a report by somebody whose seat has ended",
-   "kind": "fold",
-   "status": "stated",
-   "sources": [
-    "C611"
-   ],
-   "claims": [],
-   "text": {
-    "value": null,
-    "cc_ref": "CC 4.5.13",
-    "quote": "Out of force it opens no window and asks nobody, and no item is removed for want of an answer to it."
-   },
-   "shipped": {
-    "value": "a report that names the head from before its signer's removal opens the window, and the item is removed where nobody answers",
-    "source": "CIRISPersist 63.9.0 with the reference kernel (formal/derivation/text_conflicts.tsv C611)",
-    "census_cell": null
-   },
-   "reason": "the oracle's vendored kernel model takes a report as given and reads no seat of its signer",
-   "gap": "no such answer"
-  },
-  {
    "id": "persist/(row about a row)/a row placed elsewhere counts",
    "implementer": "persist",
    "family": "(row about a row)",
@@ -9597,7 +9549,7 @@
    },
    "shipped": {
     "value": "a withdrawal, a recant, a vote or an objection counts although it is placed elsewhere than the row it names",
-    "source": "CIRISPersist to its 63.10.1 (formal/derivation/text_conflicts.tsv C612)",
+    "source": "CIRISPersist to its 63.11.0 (formal/derivation/text_conflicts.tsv C612)",
     "census_cell": null
    },
    "reason": "the oracle's rows carry no placement",
@@ -9669,7 +9621,7 @@
    },
    "shipped": {
     "value": "the producer always states a response; for a call that brought nothing back it is the digest of no bytes with the size 0, and the row cites that digest",
-    "source": "CIRISPersist 63.10.1 (formal/derivation/text_conflicts.tsv C616)",
+    "source": "CIRISPersist to its 63.11.0 (formal/derivation/text_conflicts.tsv C616)",
     "census_cell": null
    },
    "reason": "the kernel's row form carries no payload member",
@@ -9693,7 +9645,7 @@
    },
    "shipped": {
     "value": "at a reader that comes later a row that names a row that went whole waits for it for good, and so does every row that names that one",
-    "source": "CIRISPersist to its 63.10.1 with the reference kernel 0.18.0 (formal/derivation/text_conflicts.tsv C617)",
+    "source": "CIRISPersist to its 63.11.0 with the reference kernel 0.18.0 (formal/derivation/text_conflicts.tsv C617)",
     "census_cell": null
    },
    "reason": "the oracle is handed rows and never one that every holder has dropped",
@@ -9741,7 +9693,7 @@
    },
    "shipped": {
     "value": "only the person's own nodes hand their device list over",
-    "source": "CIRISPersist 63.10.1 with CIRISEdge 47.11.1 (formal/derivation/text_conflicts.tsv C619)",
+    "source": "CIRISPersist to its 63.11.0 with CIRISEdge 47.11.1 (formal/derivation/text_conflicts.tsv C619)",
     "census_cell": null
    },
    "reason": "what one node gives another is no function of rows",
@@ -9769,6 +9721,30 @@
     "census_cell": null
    },
    "reason": "what a holder drops is the node's own storage, and the oracle is handed rows",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/(a row in a room)/a row under a person's name is refused",
+   "implementer": "persist",
+   "family": "(a row in a room)",
+   "where": "a row under a person's name is refused",
+   "kind": "door",
+   "status": "stated",
+   "sources": [
+    "C621"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 4.5.4",
+    "quote": "It is kept, and it is nobody's."
+   },
+   "shipped": {
+    "value": "a row that a key signs under a person's name, in a room that has seated that key as a machine, is refused at the door where its past is held, and kept where it arrives first",
+    "source": "CIRISPersist 63.11.0 (formal/derivation/text_conflicts.tsv C621)",
+    "census_cell": null
+   },
+   "reason": "what a holder's door refuses is the door's, and the oracle reads rows a door has passed",
    "gap": "no such answer"
   },
   {
