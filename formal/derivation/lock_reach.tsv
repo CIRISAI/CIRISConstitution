@@ -1,4 +1,5 @@
 # Vendored from CIRISKernel data/lock_table.tsv at 174379e3 (branch kernel-next-wip); the gate is tools/check_lock_reach.py.
+# One cell is this repository's own: `window:{state}` names the members' check on a holder's act and the end a seat's row states as going on, as CC 4.5.13 says. The source had not followed at 1.0-rc26.
 # What a community with no duty holder does to a row of each registered family (CC 4.5.13, the lock). One row a family, every family.
 # free: never at a community's scope, or no act in the room. exempt: named by the lock as going on. door: a post, refused at a holder's door when new and read as before when held.
 # stopped: with the lock in its causal past it concludes nothing, `community_locked`. by_act: the family holds acts of different kinds, `basis` gives each as label=value.
@@ -205,5 +206,5 @@ vote:{contribution_id}	door	P4 (content): said in the room; confers nothing and 
 wa_adjudication:{state}	free	P3 (no room's state reaches a row whose standing comes from outside the room): an adjudication: its standing is the adjudicator's seat, never the room's duty	
 watchlist:{id}	stopped	P4 (a change of who is seated, of the record or of a duty): an act under a duty, and nobody holds one in a locked room; the release of a quarantine by a former holder included, so the item stays held and the members' vote on it still works	
 weighted_aggregate:{contribution_id}	door	P4 (content): said in the room; confers nothing and counts nothing	
-window:{state}	by_act	the ballot window and a candidate's grace=exempt; the members' fallback on a report=exempt; any other window of the room=stopped	
+window:{state}	by_act	the ballot window and a candidate's grace=exempt; the members' fallback on a report=exempt; the members' check on a holder's act=exempt; the end a seat's row states=exempt; any other window of the room=stopped	
 witness_diversity:{contribution_id}	door	P4 (content): said in the room; confers nothing and counts nothing	
