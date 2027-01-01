@@ -11,7 +11,7 @@
    "fold": "the value the fold gives",
    "owed": "the effects owed, or nothing"
   },
-  "count": 75
+  "count": 77
  },
  "returns": "To return an entry whose verdict you hold wrong, add a row to `formal/derivation/divergence_returns.tsv` with the entry's `id`, your implementer name, the date, what it `disputes` (case, expect_kernel or sentence), your counter-case as JSON rows in `counter_rows` with `counter_ask`, `their_verdict`, a one-line `reason` and `outcome` open. The entry then reads `disputed`, the kernel's verdict on your counter-case is recorded beside yours, and the text or the model is corrected or the entry stands.",
  "vectors": [
@@ -117,6 +117,90 @@
    "expect_shipped": "admitted",
    "kernel_parameter": {
     "family": "age_self_declared:band:{band}:{version}",
+    "gate": [
+     [
+      "self"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "persist/observation:reachability/signer_rule",
+   "family": "observation:reachability",
+   "where": "signer_rule",
+   "kind": "signer",
+   "case": {
+    "rows": [
+     {
+      "id": "ku",
+      "kind": "keyrec",
+      "signer": "U",
+      "names": [],
+      "family": "key:record",
+      "identity_type": "user"
+     },
+     {
+      "id": "o",
+      "kind": "fam",
+      "signer": "U",
+      "names": [
+       "ku"
+      ],
+      "family": "observation:reachability",
+      "subject": "S"
+     }
+    ],
+    "ask": {
+     "answer": "state",
+     "target": "o"
+    }
+   },
+   "expect_kernel": "concludes nothing",
+   "expect_shipped": "admitted",
+   "kernel_parameter": {
+    "family": "observation:reachability",
+    "gate": [
+     [
+      "self"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "persist/observation:result:{kind}/signer_rule",
+   "family": "observation:result:{kind}",
+   "where": "signer_rule",
+   "kind": "signer",
+   "case": {
+    "rows": [
+     {
+      "id": "ku",
+      "kind": "keyrec",
+      "signer": "U",
+      "names": [],
+      "family": "key:record",
+      "identity_type": "user"
+     },
+     {
+      "id": "r",
+      "kind": "fam",
+      "signer": "U",
+      "names": [
+       "ku"
+      ],
+      "family": "observation:result:{kind}",
+      "subject": "S"
+     }
+    ],
+    "ask": {
+     "answer": "state",
+     "target": "r"
+    }
+   },
+   "expect_kernel": "concludes nothing",
+   "expect_shipped": "admitted",
+   "kernel_parameter": {
+    "family": "observation:result:{kind}",
     "gate": [
      [
       "self"
@@ -5482,6 +5566,34 @@
    "reason": "the oracle's rows carry no placement",
    "cc_ref": "CC 2.4.1.1",
    "quote": "Placed elsewhere it is kept, and it changes nothing about the row it names."
+  },
+  {
+   "id": "persist/observation:result:{kind}/a silent call states an empty response",
+   "status": "stated",
+   "reason": "the kernel's row form carries no payload member",
+   "cc_ref": "CC 3.1.9.4",
+   "quote": "A call that brought nothing back states no response and cites nothing."
+  },
+  {
+   "id": "persist/(row about a row)/a row waits for one that went whole",
+   "status": "stated",
+   "reason": "the oracle is handed rows and never one that every holder has dropped",
+   "cc_ref": "CC 2.7.3",
+   "quote": "A row that names it waits until the reader holds it, its withdrawal or its tombstone."
+  },
+  {
+   "id": "persist/group:roster/a withdrawn location proof is waited for",
+   "status": "stated",
+   "reason": "the vendored kernel's seat rows carry no location proof",
+   "cc_ref": "CC 4.5.9.3",
+   "quote": "A roster version that cites a proof the reader does not hold resolves that citation to the proof's withdrawal"
+  },
+  {
+   "id": "persist/identity:occurrence/a member passes no list on",
+   "status": "stated",
+   "reason": "what one node gives another is no function of rows",
+   "cc_ref": "CC 3.3.6.4",
+   "quote": "A member's node that gives another member a row of their family, room or community MUST give with it the list rows it holds that the row is read through."
   },
   {
    "id": "persist/(tombstoned record)/purge_tombstoned",

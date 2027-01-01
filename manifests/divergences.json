@@ -11,36 +11,36 @@
    "owed": "the effects owed, or nothing"
   },
   "orders": "every arrival order of the case up to 720 (a fixed sample above); `kernel` must hold one verdict, and `shipped_judged_on_arrival` is the shipped parameter judged once at admission against every row held",
-  "total": 112,
+  "total": 120,
   "by_status": {
-   "runnable": 77,
-   "stated": 31,
+   "runnable": 79,
+   "stated": 37,
    "wording-only": 4
   },
   "by_implementer": {
-   "agent": 1,
+   "agent": 3,
    "client": 1,
    "edge": 1,
-   "persist": 105,
+   "persist": 111,
    "tooling": 3,
    "verify": 1
   },
   "by_kind": {
-   "audience": 6,
+   "audience": 8,
    "cosign": 8,
    "count": 6,
-   "door": 29,
-   "fold": 15,
+   "door": 30,
+   "fold": 18,
    "freshness": 2,
    "lifecycle": 10,
-   "signer": 28,
+   "signer": 30,
    "subject": 1,
    "window": 3,
    "wording-only": 4
   },
   "order_dependent_shipped": 1,
-  "conflict_rows_with_implementer_carrier": 73,
-  "conflict_rows_mapped": 73,
+  "conflict_rows_with_implementer_carrier": 80,
+  "conflict_rows_mapped": 80,
   "source_1_cells_with_disagree_cite": 0,
   "source_1_conflict_rows_naming_model_families": 33,
   "source_1_rows_whose_entries_name_another_family": [],
@@ -226,6 +226,173 @@
     "ask": {
      "answer": "state",
      "target": "d"
+    }
+   },
+   "expect_shipped": "admitted",
+   "expect_kernel": "concludes nothing",
+   "orders": {
+    "run": 2,
+    "of": 2,
+    "kernel": [
+     "concludes nothing"
+    ],
+    "shipped_judged_on_arrival": [
+     "admitted"
+    ]
+   },
+   "order_dependent_shipped": false
+  },
+  {
+   "id": "persist/observation:reachability/signer_rule",
+   "implementer": "persist",
+   "family": "observation:reachability",
+   "where": "signer_rule",
+   "kind": "signer",
+   "status": "runnable",
+   "sources": [
+    "C613"
+   ],
+   "claims": [],
+   "text": {
+    "value": [
+     [
+      "self"
+     ]
+    ],
+    "cc_ref": "CC 3.1.9.4",
+    "quote": "never emitted about, or on behalf of, another key",
+    "param": {
+     "family": "observation:reachability",
+     "gate": [
+      [
+       "self"
+      ]
+     ]
+    }
+   },
+   "shipped": {
+    "value": "GAP: any_registered (family gate not built)",
+    "source": "formal/derivation/census_v61.tsv observation:reachability 3_signer_rule",
+    "census_cell": "GAP: any_registered (family gate not built)",
+    "param": {
+     "family": "observation:reachability",
+     "gate": [
+      [
+       "registered"
+      ]
+     ]
+    }
+   },
+   "case": {
+    "rows": [
+     {
+      "id": "ku",
+      "kind": "keyrec",
+      "signer": "U",
+      "names": [],
+      "family": "key:record",
+      "identity_type": "user"
+     },
+     {
+      "id": "o",
+      "kind": "fam",
+      "signer": "U",
+      "names": [
+       "ku"
+      ],
+      "family": "observation:reachability",
+      "subject": "S"
+     }
+    ],
+    "ask": {
+     "answer": "state",
+     "target": "o"
+    }
+   },
+   "expect_shipped": "admitted",
+   "expect_kernel": "concludes nothing",
+   "orders": {
+    "run": 2,
+    "of": 2,
+    "kernel": [
+     "concludes nothing"
+    ],
+    "shipped_judged_on_arrival": [
+     "admitted"
+    ]
+   },
+   "order_dependent_shipped": false
+  },
+  {
+   "id": "persist/observation:result:{kind}/signer_rule",
+   "implementer": "persist",
+   "family": "observation:result:{kind}",
+   "where": "signer_rule",
+   "kind": "signer",
+   "status": "runnable",
+   "sources": [
+    "C613"
+   ],
+   "claims": [],
+   "text": {
+    "value": [
+     [
+      "self"
+     ]
+    ],
+    "cc_ref": "CC 3.1.9.4",
+    "quote": "never emitted about, or on behalf of, another key",
+    "param": {
+     "family": "observation:result:{kind}",
+     "gate": [
+      [
+       "self"
+      ]
+     ]
+    }
+   },
+   "shipped": {
+    "value": "GAP: any_registered (family gate not built)",
+    "source": "formal/derivation/text_conflicts.tsv C613 (CIRISPersist to its 63.10.1)",
+    "census_cell": null,
+    "file": "formal/derivation/text_conflicts.tsv",
+    "file_sha256": "a0046bfb56a7edfa55e91cf642bf782505c8c1cc79b68ff11990425a4481318d",
+    "file_rows": [
+     "C613"
+    ],
+    "param": {
+     "family": "observation:result:{kind}",
+     "gate": [
+      [
+       "registered"
+      ]
+     ]
+    }
+   },
+   "case": {
+    "rows": [
+     {
+      "id": "ku",
+      "kind": "keyrec",
+      "signer": "U",
+      "names": [],
+      "family": "key:record",
+      "identity_type": "user"
+     },
+     {
+      "id": "r",
+      "kind": "fam",
+      "signer": "U",
+      "names": [
+       "ku"
+      ],
+      "family": "observation:result:{kind}",
+      "subject": "S"
+     }
+    ],
+    "ask": {
+     "answer": "state",
+     "target": "r"
     }
    },
    "expect_shipped": "admitted",
@@ -9434,6 +9601,150 @@
     "census_cell": null
    },
    "reason": "the oracle's rows carry no placement",
+   "gap": "no such answer"
+  },
+  {
+   "id": "agent/identity_amendment/a later owner gets the template",
+   "implementer": "agent",
+   "family": "identity_amendment",
+   "where": "a later owner gets the template",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C614"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.3.6",
+    "quote": "the amendments that its chain of identity amendments names by digest go with it to a later owner, and nothing else it kept does"
+   },
+   "shipped": {
+    "value": "an approved amendment is not kept as a record of its own, so under a later owner the agent begins from its template",
+    "source": "CIRISAgent 3.1.5 (formal/derivation/text_conflicts.tsv C614)",
+    "census_cell": null
+   },
+   "reason": "what an agent loads as its profile is the agent's, and the oracle reads rows",
+   "gap": "no such answer"
+  },
+  {
+   "id": "agent/file:{version}/no page shows the owner what the agent keeps",
+   "implementer": "agent",
+   "family": "file:{version}",
+   "where": "no page shows the owner what the agent keeps",
+   "kind": "audience",
+   "status": "stated",
+   "sources": [
+    "C615"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.3.6",
+    "quote": "So the owner's app and the agent read the same records, and the owner's reading asks nothing of the agent."
+   },
+   "shipped": {
+    "value": "the owner's devices can open what the agent keeps and take it back, and no route of the node and no page of the app does either",
+    "source": "CIRISAgent 3.1.5 with CIRISServer 0.7.11 (formal/derivation/text_conflicts.tsv C615)",
+    "census_cell": null
+   },
+   "reason": "what an app shows a person is no row",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/observation:result:{kind}/a silent call states an empty response",
+   "implementer": "persist",
+   "family": "observation:result:{kind}",
+   "where": "a silent call states an empty response",
+   "kind": "door",
+   "status": "stated",
+   "sources": [
+    "C616"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.1.9.4",
+    "quote": "A call that brought nothing back states no response and cites nothing."
+   },
+   "shipped": {
+    "value": "the producer always states a response; for a call that brought nothing back it is the digest of no bytes with the size 0, and the row cites that digest",
+    "source": "CIRISPersist 63.10.1 (formal/derivation/text_conflicts.tsv C616)",
+    "census_cell": null
+   },
+   "reason": "the kernel's row form carries no payload member",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/(row about a row)/a row waits for one that went whole",
+   "implementer": "persist",
+   "family": "(row about a row)",
+   "where": "a row waits for one that went whole",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C617"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 2.7.3",
+    "quote": "A row that names it waits until the reader holds it, its withdrawal or its tombstone."
+   },
+   "shipped": {
+    "value": "at a reader that comes later a row that names a row that went whole waits for it for good, and so does every row that names that one",
+    "source": "CIRISPersist to its 63.10.1 with the reference kernel 0.18.0 (formal/derivation/text_conflicts.tsv C617)",
+    "census_cell": null
+   },
+   "reason": "the oracle is handed rows and never one that every holder has dropped",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/group:roster/a withdrawn location proof is waited for",
+   "implementer": "persist",
+   "family": "group:roster",
+   "where": "a withdrawn location proof is waited for",
+   "kind": "fold",
+   "status": "stated",
+   "sources": [
+    "C618"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 4.5.9.3",
+    "quote": "A roster version that cites a proof the reader does not hold resolves that citation to the proof's withdrawal"
+   },
+   "shipped": {
+    "value": "a version that cites a location proof the reader does not hold waits for it, also where the withdrawal of that proof is held",
+    "source": "the reference kernel 0.18.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C618)",
+    "census_cell": null
+   },
+   "reason": "the vendored kernel's seat rows carry no location proof",
+   "gap": "no such answer"
+  },
+  {
+   "id": "persist/identity:occurrence/a member passes no list on",
+   "implementer": "persist",
+   "family": "identity:occurrence",
+   "where": "a member passes no list on",
+   "kind": "audience",
+   "status": "stated",
+   "sources": [
+    "C619"
+   ],
+   "claims": [],
+   "text": {
+    "value": null,
+    "cc_ref": "CC 3.3.6.4",
+    "quote": "A member's node that gives another member a row of their family, room or community MUST give with it the list rows it holds that the row is read through."
+   },
+   "shipped": {
+    "value": "only the person's own nodes hand their device list over",
+    "source": "CIRISPersist 63.10.1 with CIRISEdge 47.11.1 (formal/derivation/text_conflicts.tsv C619)",
+    "census_cell": null
+   },
+   "reason": "what one node gives another is no function of rows",
    "gap": "no such answer"
   },
   {

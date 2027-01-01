@@ -3,7 +3,7 @@
   "source": "tools/build_csd4_chain.py",
   "pins": {
    "state_table_sha256": "c7489e8ef31fd0470bfe7959b6bc4c4e922d9ab20ac7d62db1e8b8eed7fc456a",
-   "invariants_sha256": "f3a53594569e06df2b837487aeb4e7fc445abf92cb49b10fc84c8c14170d7fdc",
+   "invariants_sha256": "0ff9e15766a3246e2731fcadb3acc4591b95d5d930001b3786c812c0ca1f07e2",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
    "claims_sha256": "1e691458f278bf2bc3b14ad9ad06ea5315f28d664c433b0ecef592146c09a9b3",
@@ -20,8 +20,8 @@
     "CIRISConformance": "674bf1c",
     "coherence-ratchet": "0c4edfb",
     "RATCHET": "c89356bd",
-    "CIRISAgent": "ed1ca128",
-    "CIRISVerify": "1abdcbd7",
+    "CIRISAgent": "5d613054",
+    "CIRISVerify": "6f309468",
     "CIRISPersist": "f74d1b2a",
     "CIRISEdge": "3a6011b9"
    }
@@ -29,7 +29,7 @@
   "counts": {
    "atoms": 156,
    "states": 240,
-   "invariants": 361,
+   "invariants": 374,
    "claims": 619,
    "entries": 20,
    "refusal_tokens": 176
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "fbd23f7070d3230ecf1ebaf8fb6f4623f7b5a57faddb5a88c9b1ffe68266ce55"
+  "chain_sha256": "eb92623256b30fffcac60d745ac408b94923856fe50e86fc79c6a04810d25489"
  },
  "chain": [
   {
@@ -9550,6 +9550,87 @@
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -11645,6 +11726,87 @@
      "verdict": "closes"
     },
     {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
      "inv_id": "ML.2",
      "model": "mesh_life",
      "source": "formal/mesh_life/MeshLife.tla",
@@ -12237,6 +12399,87 @@
      "symbol": "Inv_SpeaksUnderAnother",
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
      "verdict": "closes"
     },
     {
@@ -16126,6 +16369,87 @@
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -17755,6 +18079,42 @@
      "kind": "safety",
      "claim_id": "CLM-blind-member-door (proposed)",
      "verdict": "closes; plant fold_reads_blind fails"
+    },
+    {
+     "inv_id": "WA.gone.past",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_SamePast",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.settled",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.read",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_EverybodyReads",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.cut",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_StillReached",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -18411,6 +18771,87 @@
      "symbol": "Inv_SpeaksUnderAnother",
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
      "verdict": "closes"
     }
    ],
@@ -20431,6 +20872,87 @@
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -21277,6 +21799,87 @@
      "symbol": "Inv_SpeaksUnderAnother",
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
      "verdict": "closes"
     }
    ],
@@ -23240,6 +23843,87 @@
      "symbol": "Inv_SpeaksUnderAnother",
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
      "verdict": "closes"
     }
    ],
@@ -34612,6 +35296,87 @@
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -34979,6 +35744,87 @@
      "symbol": "Inv_SpeaksUnderAnother",
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
      "verdict": "closes"
     }
    ],
@@ -37006,6 +37852,87 @@
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -37746,6 +38673,87 @@
      "symbol": "Inv_SpeaksUnderAnother",
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
      "verdict": "closes"
     }
    ],
@@ -38488,6 +39496,87 @@
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -39229,6 +40318,87 @@
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
      "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -39969,6 +41139,87 @@
      "symbol": "Inv_SpeaksUnderAnother",
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
      "verdict": "closes"
     }
    ],
@@ -44631,6 +45882,42 @@
      "kind": "safety",
      "claim_id": "CLM-blind-member-door (proposed)",
      "verdict": "closes; plant fold_reads_blind fails"
+    },
+    {
+     "inv_id": "WA.gone.past",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_SamePast",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.settled",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.read",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_EverybodyReads",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.cut",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_StillReached",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -45190,6 +46477,42 @@
      "kind": "safety",
      "claim_id": "CLM-blind-member-door (proposed)",
      "verdict": "closes; plant fold_reads_blind fails"
+    },
+    {
+     "inv_id": "WA.gone.past",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_SamePast",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.settled",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.read",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_EverybodyReads",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "WA.gone.cut",
+     "model": "withdraws_admission",
+     "source": "formal/withdraws_admission/GoneRows.tla",
+     "symbol": "Inv_StillReached",
+     "kind": "safety",
+     "claim_id": "CLM-gone-row-carries-nothing (proposed)",
+     "verdict": "closes"
     }
    ],
    "claims": [
@@ -53438,6 +54761,87 @@
      "symbol": "Inv_SpeaksUnderAnother",
      "kind": "safety",
      "claim_id": "CLM-agent-key-in-room (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.one",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.settled",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_Settled",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.first",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_ByItsFirstRecords",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.silent",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SilentMachine",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.clean",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_CleanIsAPerson",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.oneway",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Prop_SilentOneWay",
+     "kind": "safety-action",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.same",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_SameRowsSameSeat",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.asked",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_OneAnswer",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
+     "verdict": "closes"
+    },
+    {
+     "inv_id": "KR.name.none",
+     "model": "key_in_room",
+     "source": "formal/key_in_room/SeatOfName.tla",
+     "symbol": "Inv_NoneHeldNotCounted",
+     "kind": "safety",
+     "claim_id": "CLM-seat-of-a-name (proposed)",
      "verdict": "closes"
     }
    ],

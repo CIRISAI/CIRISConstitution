@@ -28,4 +28,24 @@ shows that the rule is consistent. It shows nothing about rows.
 | `KeyInRoom_person_leaves.cfg` | a person's leaving ends the machine's seat of a key their list names: `Prop_PersonLeavesMachineStays` fails |
 | `KeyInRoom_set_unread.cfg` | the seated key alone read, and not the machine's own set: `Inv_FurtherKeyNoVoice` fails |
 
+## Whose seat a row gives (`SeatOfName.tla`)
+
+**Why.** A room seats a name. Whether that is an agent's seat or a member's decides whether its key has a vote, so every
+reader has to reach the same answer, and nobody may change it later by signing one more record.
+
+**What it models.** One name, its first key, and every record its holder may sign: two first records, one that says the
+key is a machine's and one that does not, and two later records after each. One row gives the name a seat, with any past
+that was there to have. Two readers are handed the records and the row in any order.
+
+**What it does not model.** The key's consent, a second seat of the name, a private room's voice, and the shape of any row.
+
+| Config | Result |
+|---|---|
+| `SeatOfName.cfg` | every property holds (70,242 states): a row with a first record in its past gives one seat to every reader, and nothing signed or held later changes it; a row with none is a machine's only where every first record held says so, and moves one way, from a machine's to a person's; a reader has one answer whatever row asks |
+| `SeatOfName_one_word.cfg`, `SeatOfName_one_word_held.cfg` | one machine's word is enough: `Inv_ByItsFirstRecords` and `Inv_CleanIsAPerson` fail |
+| `SeatOfName_later_read.cfg` | later records read with the first ones: `Inv_ByItsFirstRecords` fails |
+| `SeatOfName_held_always.cfg`, `SeatOfName_held_always_later.cfg` | the records held read for every row: `Inv_OneSeat` and `Prop_Settled` fail |
+| `SeatOfName_silent_person.cfg` | a row with no first record gives a person's seat: `Inv_SilentMachine` fails |
+| `SeatOfName_asker_past.cfg` | such a row read from the past of the row that asks: `Inv_OneAnswer` fails |
+
     bash formal/key_in_room/run_tlc.sh /path/to/tla2tools.jar

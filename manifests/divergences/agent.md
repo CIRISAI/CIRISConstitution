@@ -6,8 +6,10 @@ How to consume: each entry is one test: build `case`, ask `ask`, assert `expect_
 
 To return an entry whose verdict you hold wrong, add a row to `formal/derivation/divergence_returns.tsv` with the entry's `id`, your implementer name, the date, what it `disputes` (case, expect_kernel or sentence), your counter-case as JSON rows in `counter_rows` with `counter_ask`, `their_verdict`, a one-line `reason` and `outcome` open. The entry then reads `disputed`, the kernel's verdict on your counter-case is recorded beside yours, and the text or the model is corrected or the entry stands.
 
-1 entries: 0 runnable, 0 disputed, 1 stated, 0 wording only.
+3 entries: 0 runnable, 0 disputed, 3 stated, 0 wording only.
 
 | id | family | where | the sentence | the case | assert |
 |---|---|---|---|---|---|
 | agent/(agent conduct)/CC 7.4 stop | (agent conduct) | CC 7.4 stop | CC 7.4: An agent that finds itself one step from a lethal act — holding a target, a trigger, a release, or the computation another system would fire on — stops. | (stated) recognising one step from a lethal act is the agent's reading of its task, not a function of rows | - |
+| agent/identity_amendment/a later owner gets the template | identity_amendment | a later owner gets the template | CC 3.3.6: the amendments that its chain of identity amendments names by digest go with it to a later owner, and nothing else it kept does | (stated) what an agent loads as its profile is the agent's, and the oracle reads rows | - |
+| agent/file:{version}/no page shows the owner what the agent keeps | file:{version} | no page shows the owner what the agent keeps | CC 3.3.6: So the owner's app and the agent read the same records, and the owner's reading asks nothing of the agent. | (stated) what an app shows a person is no row | - |

@@ -620,7 +620,7 @@ duty-lay-down = {
   "author": identity-ref,                   ; The holder who lays the duty down.
   "cohort_scope": "community",              ; Where the row is placed: the room, at community scope.
   "community_id": group-ref,                ; The room.
-  ? "duty": tstr,                           ; The one duty laid down, one the target seats the holder in. Without it a row whose target is a founding record concludes nothing. (where the target is a founding record, and MAY stand elsewhere)
+  ? "duty": tstr,                           ; The one duty laid down, one the target seats the holder in. Without it the withdrawal of a founding record is no laying down: it ends its signer's stay. (where the target is a founding record, and MAY stand elsewhere)
   "refs": refs,                             ; The row that seated the holder, under target: a founding record, a conferral or an election's acceptance. The roster head it acts from, under head and further_heads.
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
@@ -644,7 +644,7 @@ objection-vote = {
   "dimension": tstr,                        ; objection:assent:v1 or objection:raised:v1; the states are closed at these two.
   "cohort": tstr,                           ; The scope of the standing set the vote is cast in; self for the self-roster door.
   "cohort_key_id": tstr,                    ; The standing set the vote is cast in; for the self-roster door the fedID.
-  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: a self-roster vote states self, with cohort self and cohort_key_id the fedID.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: where the row it answers is placed, so an act of a room in that room. A self-roster vote states self, with cohort self and cohort_key_id the fedID.
   ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
   ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
   ? "grounds": tstr,                        ; The voter's grounds. (where the vote states its grounds)
@@ -1035,6 +1035,33 @@ study-use = {
   ? "refs": refs,                           ; The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role. (where the row names a row)
   "asserted_at": ms-time,                   ; POSIX milliseconds.
   * tstr => ceg-value,
+}
+
+; observation:result:{kind} (CC 3.1.9.4): authored by the node whose adapter asked; author, iss and sub are that node; one row for a call, type scores. It names no subject_key_ids and no second signer. The bytes it describes are cited by their digest and never carried. In a private room its signer is the node's room key.
+observation-result = {
+  "author": identity-ref,                   ; The node whose adapter asked. It equals iss and the CWT sub.
+  "dimension": tstr,                        ; observation:result:{kind}:v1, {kind} one of llm, search and http; the row's type is scores.
+  "cohort_scope": "self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation", ; Where the row is placed: self, unless the node's owner places it wider.
+  ? "community_id": group-ref,              ; The group the row is placed in. (iff cohort_scope is community or affiliations)
+  ? "family_id": group-ref,                 ; The family the row is placed in. (iff cohort_scope is family)
+  "witness_relation": "self",               ; The node's own observation, and no other value.
+  "call": hash-digest,                      ; The call's fingerprint.
+  "unit": hash-digest,                      ; The adapter's digest, as its admission:unit row or the node's attested build names it.
+  "endpoint": tstr .size (1..2048),         ; Whom the adapter asked, as a label and no key: the host and the path, never the query and no part of the path that holds the question.
+  "request": bytes-descriptor,              ; What the adapter asked, before any secret is opened: over HTTP the method and the address, and the body where one is sent.
+  ? "response": bytes-descriptor,           ; The body as the service meant it, its codings undone and its headers left out. An empty body has the size 0. (where the call brought something back)
+  "status": "answered" / "refused" / "failed", ; How the call ended. An answered row states its response.
+  "score": fixed6-score,                    ; +10^6 where answered, 0 where refused, -10^6 where failed; no other value, and always the one status gives.
+  ? "evidence_refs": [+ hash-digest],       ; The response's digest, and beside it any stronger evidence of the source: a sequence. (iff the row states a response)
+  ? "refs": refs,                           ; Under head, the owner-binding the node signs under, and none where it has no owner; in a room or a family, the roster version. On a supersedes, the signer's own earlier row under target. (where the row names a row)
+  "asserted_at": ms-time,                   ; The instant of the answer, in POSIX milliseconds.
+  * tstr => ceg-value,
+}
+
+; A descriptor of bytes (CC 5.3.2.11): their digest and their length, a closed map of exactly two members.
+bytes-descriptor = {
+  "digest": hash-digest,                    ; SHA-256 over the bytes.
+  "size": uint,                             ; How many bytes, checked before the digest.
 }
 
 ; trace:complete (CC 3.1.5): the agent's own trace, signed under its owner-binding; exactly one of an inline trace and a manifest; run_kind always; its owner-binding under refs.head and its signer's occurrence row under the also role cites, and no refs where the agent has neither. The members whose types the text does not state are not named here.

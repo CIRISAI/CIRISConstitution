@@ -128,7 +128,7 @@ genesis	genesis-suites	"digest"	-	object	[+ int]	always	2.6.1.13 2.6.1.3 2.6.1.2
 genesis	recovery-commitment-input	keys	-	derived	[+ ceg-key]	always	3.2 4.2.6 2.6.1.2	The committed composite keys, a set; one for a holder's recovery commitment. The commitment is [-16, SHA-256] over the array.
 accord	accord-invocation	"author"	attesting_key_id	payload	identity-ref	always	4.2.1.1 2.6.1.3	The holder who signs: the statement's iss. One holder's statement is the halt.
 accord	accord-invocation	"accord_root"	-	payload	tstr	always	4.2.1.1 2.1	The accord's family_key_id; it picks the bundle in force the row is verified against.
-accord	accord-invocation	"invocation_id"	-	payload	tstr	always	4.2.1.1	The id of the halt, the notify or the drill. A duplicate on a notify or a drill within valid_until is kept and changes nothing; a halt is known by its row id.
+accord	accord-invocation	"invocation_id"	-	payload	tstr	always	4.2.1.1	The id of the halt, the notify or the drill. One key's second notify or drill with an id it used, within valid_until, is kept and changes nothing; a halt is known by its row id.
 accord	accord-invocation	"nonce"	-	payload	bstr .size 32	always	4.2.1.1	Minted by the holder; single-use within valid_until.
 accord	accord-invocation	"asserted_at"	asserted_at	payload	ms-time	always	4.2.1.1 2.6.2	POSIX milliseconds.
 accord	accord-invocation	"valid_until"	valid_until	payload	ms-time	always	4.2.1.1 2.6.2	Bounds the reuse of the nonce, never the reach of a halt.
@@ -571,7 +571,7 @@ duty_seat_end	duty-seat-end	"asserted_at"	asserted_at	payload	ms-time	always	2.6
 duty_lay_down	duty-lay-down	"author"	attesting_key_id	payload	identity-ref	always	4.5.13	The holder who lays the duty down.
 duty_lay_down	duty-lay-down	"cohort_scope"	cohort_scope	payload	"community"	always	2.1 4.5.13	Where the row is placed: the room, at community scope.
 duty_lay_down	duty-lay-down	"community_id"	community_id	payload	group-ref	always	2.1 4.5.13	The room.
-duty_lay_down	duty-lay-down	"duty"	-	payload	tstr	where the target is a founding record, and MAY stand elsewhere	4.5.13 4.5.4	The one duty laid down, one the target seats the holder in. Without it a row whose target is a founding record concludes nothing.
+duty_lay_down	duty-lay-down	"duty"	-	payload	tstr	where the target is a founding record, and MAY stand elsewhere	4.5.13 4.5.4	The one duty laid down, one the target seats the holder in. Without it the withdrawal of a founding record is no laying down: it ends its signer's stay.
 duty_lay_down	duty-lay-down	"refs"	-	payload	refs	always	4.5.13 2.4.1.1	The row that seated the holder, under target: a founding record, a conferral or an election's acceptance. The roster head it acts from, under head and further_heads.
 duty_lay_down	duty-lay-down	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
 receipt	act-ack	"author"	attesting_key_id	payload	identity-ref	unless a body's count receipts	3.1.3 2.7.5	The one voice that acknowledges; a body's receipt is counted and carries none, and its subject (sub) is the body: its group id, or for the accord the lineage's name.
@@ -585,7 +585,7 @@ objection	objection-vote	"author"	attesting_key_id	payload	identity-ref	always	3
 objection	objection-vote	"dimension"	dimension	payload	tstr	always	3.1.9.2	objection:assent:v1 or objection:raised:v1; the states are closed at these two.
 objection	objection-vote	"cohort"	cohort	payload	tstr	always	3.1.9.2 3.3.6.4	The scope of the standing set the vote is cast in; self for the self-roster door.
 objection	objection-vote	"cohort_key_id"	cohort_key_id	payload	tstr	always	3.1.9.2 3.3.6.4	The standing set the vote is cast in; for the self-roster door the fedID.
-objection	objection-vote	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.9.2 3.3.6.4	Where the row is placed: a self-roster vote states self, with cohort self and cohort_key_id the fedID.
+objection	objection-vote	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.9.2 3.3.6.4	Where the row is placed: where the row it answers is placed, so an act of a room in that room. A self-roster vote states self, with cohort self and cohort_key_id the fedID.
 objection	objection-vote	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
 objection	objection-vote	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
 objection	objection-vote	"grounds"	grounds	payload	tstr	where the vote states its grounds	3.3.6.4	The voter's grounds.
@@ -892,6 +892,24 @@ study_use	study-use	"evidence_refs"	evidence_refs	payload	[+ hash-digest]	always
 study_use	study-use	"score"	score	payload	fixed6-score	always	3.1.12 2.6.1.5	+10^6 where the signer says the checks held; -10^6 where the signer ran them and they did not hold; no other value.
 study_use	study-use	"refs"	-	payload	refs	where the row names a row	3.1.12 2.6.1.3	The row it follows, under prev, and further heads of the same group under further_prev; on a supersedes, a recants or a withdraws, the row acted on under target; the rows it cites under the also role cites. No head and no other role.
 study_use	study-use	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	POSIX milliseconds.
+observation_result	observation-result	"author"	attesting_key_id	payload	identity-ref	always	3.1.9.4 2.6.1.3	The node whose adapter asked. It equals iss and the CWT sub.
+observation_result	observation-result	"dimension"	dimension	payload	tstr	always	3.1.9.4	observation:result:{kind}:v1, {kind} one of llm, search and http; the row's type is scores.
+observation_result	observation-result	"cohort_scope"	cohort_scope	payload	"self" / "family" / "community" / "affiliations" / "species" / "biosphere" / "federation"	always	2.1 3.1.9.4	Where the row is placed: self, unless the node's owner places it wider.
+observation_result	observation-result	"community_id"	community_id	payload	group-ref	iff cohort_scope is community or affiliations	2.1 3.3.4	The group the row is placed in.
+observation_result	observation-result	"family_id"	family_id	payload	group-ref	iff cohort_scope is family	2.1 3.3.4	The family the row is placed in.
+observation_result	observation-result	"witness_relation"	-	payload	"self"	always	3.1.9.4 3.4.10	The node's own observation, and no other value.
+observation_result	observation-result	"call"	-	payload	hash-digest	always	3.1.9.4 2.7.11	The call's fingerprint.
+observation_result	observation-result	"unit"	-	payload	hash-digest	always	3.1.9.4 2.7.11	The adapter's digest, as its admission:unit row or the node's attested build names it.
+observation_result	observation-result	"endpoint"	-	payload	tstr .size (1..2048)	always	3.1.9.4	Whom the adapter asked, as a label and no key: the host and the path, never the query and no part of the path that holds the question.
+observation_result	observation-result	"request"	-	payload	bytes-descriptor	always	3.1.9.4 5.3.2.11	What the adapter asked, before any secret is opened: over HTTP the method and the address, and the body where one is sent.
+observation_result	observation-result	"response"	-	payload	bytes-descriptor	where the call brought something back	3.1.9.4 5.3.2.11	The body as the service meant it, its codings undone and its headers left out. An empty body has the size 0.
+observation_result	observation-result	"status"	-	payload	"answered" / "refused" / "failed"	always	3.1.9.4	How the call ended. An answered row states its response.
+observation_result	observation-result	"score"	score	payload	fixed6-score	always	3.1.9.4 2.6.1.5	+10^6 where answered, 0 where refused, -10^6 where failed; no other value, and always the one status gives.
+observation_result	observation-result	"evidence_refs"	evidence_refs	payload	[+ hash-digest]	iff the row states a response	3.1.9.4 2.6.1.6	The response's digest, and beside it any stronger evidence of the source: a sequence.
+observation_result	observation-result	"refs"	-	payload	refs	where the row names a row	3.1.9.4 2.4.1.1 2.6.1.3	Under head, the owner-binding the node signs under, and none where it has no owner; in a room or a family, the roster version. On a supersedes, the signer's own earlier row under target.
+observation_result	observation-result	"asserted_at"	asserted_at	payload	ms-time	always	2.6.2	The instant of the answer, in POSIX milliseconds.
+observation_result	bytes-descriptor	"digest"	-	payload	hash-digest	always	5.3.2.11 3.1.9.4	SHA-256 over the bytes.
+observation_result	bytes-descriptor	"size"	-	payload	uint	always	5.3.2.11 3.1.9.4	How many bytes, checked before the digest.
 trace	trace-complete	"trace"	-	payload	{ * tstr => any }	iff the row carries no manifest	3.1.5 2.6.1.6	The post-scrub trace, inline, within the size bound of CC 2.6.1.6; its fields are those of the pinned trace format. Exactly one of trace and manifest.
 trace	trace-complete	"manifest"	-	payload	trace-manifest	iff the row carries no trace	3.1.5	The oversize form, a trace_manifest:v1 object, where the trace exceeds the envelope cap. Exactly one of trace and manifest.
 trace	trace-complete	"run_kind"	-	payload	"production" / "prod-personal" / "prod-managed" / "qa" / "battery" / "mock"	always	3.1.5	The run the trace is of, closed. A mock trace is refused at federation-tier admission, trace_run_kind_mock.

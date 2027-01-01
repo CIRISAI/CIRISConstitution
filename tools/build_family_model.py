@@ -45,6 +45,7 @@ FORWARD_PAYLOAD = OrderedDict([("group-roster", "group:roster"), ("membership-ch
                                ("owner-binding", "ownership:{relation}:{target_kind}:{version}"),
                                ("holon-claim", "holon:claim"), ("holon-stake", "holon:stake"),
                                ("study-statement", "study:statement"), ("study-comparison", "study:comparison"), ("study-link", "study:link"), ("study-use", "study:use"),
+                               ("observation-result", "observation:result:{kind}"),
                                ("leaf-vouch", "mls:leaf_vouch"), ("mls-key-package", "mls:key_package"),
                                ("mls-commit", "mls:commit"), ("mls-welcome", "mls:welcome"),
                                ("location-proof", "location_proof:{version}"), ("view-consent", "view_consent:{class}"),
@@ -1080,6 +1081,8 @@ def main():
                 print(f"cell_text.tsv: {fam} {col}: the quoted words do not stand in {ct['cc_ref']}"); return 1
             new = cell(col, val)
             new["source"] = "cc-table"; new["cc_ref"] = ct["cc_ref"]
+            for part in (new.get("parts") or {}).values():   # a part of a cell the text states has the text as its source, never the store's code
+                if part.get("source") == "code-v61": part["source"] = "cc-table"
             if follows: new["follows"] = follows.strip()
             new["code"] = {"value": cur.get("value"), "source": cur.get("source")}
             row[col] = new

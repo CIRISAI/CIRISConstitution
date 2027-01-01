@@ -119,6 +119,13 @@ def cases():
         "Admitted iff the signer acts for the subject (the subject's own occurrence or an admitted occurrence of it).",
         [["self"]], [["registered"]], "any_registered x none x {}",
         [U, fam("d", "U", "age_self_declared:band:{band}:{version}", ("ku",), subject="S")], "d"))
+    for family, census, row in (("observation:reachability", "auto", "o"), ("observation:result:{kind}", None, "r")):
+        e = signer_entry("persist", family, ["C613"], "CC 3.1.9.4",
+            "never emitted about, or on behalf of, another key",
+            [["self"]], [["registered"]], "GAP: any_registered (family gate not built)",
+            [U, fam(row, "U", family, ("ku",), subject="S")], row, census=census)
+        if census is None: e["shipped_source"] = "formal/derivation/text_conflicts.tsv C613 (CIRISPersist to its 63.10.1)"
+        E.append(e)
     E.append(signer_entry("persist", "wa_adjudication:{state}", ["C366"], "CC 3.1.9.4",
         "`petition` is the petitioner's own row that opens the ownership-reclaim ceremony",
         [["self"]], [["seat:wa@root"]], "seat_role(wa) quorum, re-derived from this node's state",
@@ -702,6 +709,36 @@ def cases():
         "a withdrawal, a recant, a vote or an objection counts although it is placed elsewhere than the row it names", "no such answer",
         "the oracle's rows carry no placement",
         shipped_source="CIRISPersist to its 63.10.1 (formal/derivation/text_conflicts.tsv C612)"))
+    E.append(stated("agent", 'identity_amendment', "a later owner gets the template", 'fold', ['C614'], 'CC 3.3.6',
+        "the amendments that its chain of identity amendments names by digest go with it to a later owner, and nothing else it kept does",
+        "an approved amendment is not kept as a record of its own, so under a later owner the agent begins from its template", "no such answer",
+        "what an agent loads as its profile is the agent's, and the oracle reads rows",
+        shipped_source="CIRISAgent 3.1.5 (formal/derivation/text_conflicts.tsv C614)"))
+    E.append(stated("agent", 'file:{version}', "no page shows the owner what the agent keeps", 'audience', ['C615'], 'CC 3.3.6',
+        "So the owner's app and the agent read the same records, and the owner's reading asks nothing of the agent.",
+        "the owner's devices can open what the agent keeps and take it back, and no route of the node and no page of the app does either", "no such answer",
+        "what an app shows a person is no row",
+        shipped_source="CIRISAgent 3.1.5 with CIRISServer 0.7.11 (formal/derivation/text_conflicts.tsv C615)"))
+    E.append(stated("persist", 'observation:result:{kind}', "a silent call states an empty response", 'door', ['C616'], 'CC 3.1.9.4',
+        "A call that brought nothing back states no response and cites nothing.",
+        "the producer always states a response; for a call that brought nothing back it is the digest of no bytes with the size 0, and the row cites that digest", "no such answer",
+        "the kernel's row form carries no payload member",
+        shipped_source="CIRISPersist 63.10.1 (formal/derivation/text_conflicts.tsv C616)"))
+    E.append(stated("persist", '(row about a row)', "a row waits for one that went whole", 'fold', ['C617'], 'CC 2.7.3',
+        "A row that names it waits until the reader holds it, its withdrawal or its tombstone.",
+        "at a reader that comes later a row that names a row that went whole waits for it for good, and so does every row that names that one", "no such answer",
+        "the oracle is handed rows and never one that every holder has dropped",
+        shipped_source="CIRISPersist to its 63.10.1 with the reference kernel 0.18.0 (formal/derivation/text_conflicts.tsv C617)"))
+    E.append(stated("persist", 'group:roster', "a withdrawn location proof is waited for", 'fold', ['C618'], 'CC 4.5.9.3',
+        "A roster version that cites a proof the reader does not hold resolves that citation to the proof's withdrawal",
+        "a version that cites a location proof the reader does not hold waits for it, also where the withdrawal of that proof is held", "no such answer",
+        "the vendored kernel's seat rows carry no location proof",
+        shipped_source="the reference kernel 0.18.0, asked by CIRISPersist (formal/derivation/text_conflicts.tsv C618)"))
+    E.append(stated("persist", 'identity:occurrence', "a member passes no list on", 'audience', ['C619'], 'CC 3.3.6.4',
+        "A member's node that gives another member a row of their family, room or community MUST give with it the list rows it holds that the row is read through.",
+        "only the person's own nodes hand their device list over", "no such answer",
+        "what one node gives another is no function of rows",
+        shipped_source="CIRISPersist 63.10.1 with CIRISEdge 47.11.1 (formal/derivation/text_conflicts.tsv C619)"))
     E.append(wording("persist", "(tombstoned record)", "purge_tombstoned", ["CLM-purge-whole-or-not"], "CC 4.5.3",
         "While a tombstone stands, a node never serves the record's bytes, reason `purge_tombstoned`, and keeps them only as long as its dwell, its basis's window or a live legal hold allows", "a tombstoned record is refused at every admission door and never served",
         "not serving the bytes while the tombstone stands and refusing them at the door have one outward effect until a reversal; the reason reported is purge_tombstoned in both",

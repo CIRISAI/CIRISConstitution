@@ -3,7 +3,7 @@
   "what": "the signer kind of every family transition and of every non-family use: which kind of key may sign it",
   "cc_section": "3.4.7.3",
   "sources": {
-   "manifests/transitions.json": "52e717623863b17c17c9ede187de939b56edb2e8cf933fe3748d8a82366545e7",
+   "manifests/transitions.json": "93c23f86ff2c1bf707601131066e19560298d5936fef5464227a671c84c41400",
    "formal/derivation/signer_kind.tsv": "978bc7e83afae4861e6f3a57637e927caee5248e0d8b1de4994e99b2a0d5fa98"
   },
   "kinds": [

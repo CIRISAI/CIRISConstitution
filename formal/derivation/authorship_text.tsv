@@ -58,6 +58,12 @@ retirement:{state}	second_signers	leaf=retired|custodian_minted	custodian=custod
 group:roster	second_signers	*	listed_member=members	CC 3.1.3.2	The record lists its members in `members`, each by its `key_id`, read as an identity.
 location_proof:{version}	authorship	*	subject	CC 4.5.9	is emitted **only** by the subject themselves
 view_consent:{class}	authorship	*	subject	CC 4.5.13	Clicking it **publishes the viewer's own signed row naming the item**, a claim that binds nobody but the viewer
+observation:reachability	authorship	verb=withdraw	authored	CC 2.4.1.1	| 4 | a delegate of anyone in rules 1 to 3 |
+observation:reachability	authorship	*	subject	CC 3.1.9.4	`attesting_key_id` = `attested_key_id`; `witness_relation: self`
+observation:access_assumption	authorship	verb=withdraw	authored	CC 2.4.1.1	| 4 | a delegate of anyone in rules 1 to 3 |
+observation:access_assumption	authorship	*	subject	CC 3.1.9.4	`attesting_key_id` = `attested_key_id`; `witness_relation: self`
+observation:result:{kind}	authorship	verb=withdraw	authored	CC 2.4.1.1	| 4 | a delegate of anyone in rules 1 to 3 |
+observation:result:{kind}	authorship	*	subject	CC 3.1.9.4	`attesting_key_id` = `attested_key_id`; `witness_relation: self`
 self:delegates_to	authorship	act=group	counted	CC 4.4.3.12	Appointment is the body's signature under its protocol together with the appointee's own `membership:acceptance`
 ownership:{relation}:{target_kind}:{version}	authorship	*	authored	CC 3.2	the signature is the claim of ownership
 admission:unit	authorship	act=group	counted	CC 3.1.3	A row naming an effect is counted over the head in `refs.head`

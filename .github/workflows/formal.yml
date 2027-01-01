@@ -105,7 +105,7 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: curl -sSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar
-      - name: The rule closes on thirteen properties; twelve planted departures fail
+      - name: Both models close, on thirteen and nine properties; nineteen planted departures fail
         run: bash formal/key_in_room/run_tlc.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/key-in-room"
 
   halt:
@@ -293,6 +293,8 @@ jobs:
           grep -q 'Invariant Inv_OneDoor is violated' n.log || exit 1
           java -Xmx2g -cp ../../tla2tools.jar tlc2.TLC -workers 2 -metadir "$RUNNER_TEMP/w5" -deadlock -config WithdrawsAdmission_ex_owner.cfg WithdrawsAdmission.tla | tee x.log
           grep -q 'Invariant Inv_OwnerInForce is violated' x.log || exit 1
+      - name: What a row that went whole leaves behind closes on four properties; four planted departures fail
+        run: bash formal/withdraws_admission/run_gone_rows.sh "$PWD/tla2tools.jar" "$RUNNER_TEMP/gone-rows"
 
   self_roster:
     name: TLC — key states under one self (formal/self_roster)

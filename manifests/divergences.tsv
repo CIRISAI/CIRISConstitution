@@ -2,6 +2,8 @@
 id	implementer	kind	status	family	where	cc_ref	expect_kernel	expect_shipped	sources
 persist/watchlist:{id}/signer_rule	persist	signer	runnable	watchlist:{id}	signer_rule	CC 3.1.9.4	concludes nothing	admitted	C365 C388
 persist/age_self_declared:band:{band}:{version}/signer_rule	persist	signer	runnable	age_self_declared:band:{band}:{version}	signer_rule	CC 3.4.11	concludes nothing	admitted	C364 C422
+persist/observation:reachability/signer_rule	persist	signer	runnable	observation:reachability	signer_rule	CC 3.1.9.4	concludes nothing	admitted	C613
+persist/observation:result:{kind}/signer_rule	persist	signer	runnable	observation:result:{kind}	signer_rule	CC 3.1.9.4	concludes nothing	admitted	C613
 persist/wa_adjudication:{state}/signer_rule[leaf=petition]	persist	signer	runnable	wa_adjudication:{state}	signer_rule[leaf=petition]	CC 3.1.9.4	admitted	concludes nothing	C366
 persist/regime:{artifact}:{version}/signer_rule	persist	signer	runnable	regime:{artifact}:{version}	signer_rule	CC 3.1.9.2	concludes nothing	admitted	C445 C484
 persist/evidence:{suite}:{kind}:{cell}:{prefix}/signer_rule	persist	signer	runnable	evidence:{suite}:{kind}:{cell}:{prefix}	signer_rule	CC 3.1.5.5	concludes nothing	admitted	C446
@@ -111,4 +113,10 @@ persist/accord:lifecycle:{kind}/a lifecycle row held before its halt	persist	cou
 persist/chat:message/a post into a locked room is taken	persist	door	stated	chat:message	a post into a locked room is taken	CC 4.5.13	-	-	C610
 persist/content_class:reported/a report by somebody whose seat has ended	persist	fold	stated	content_class:reported	a report by somebody whose seat has ended	CC 4.5.13	-	-	C611
 persist/(row about a row)/a row placed elsewhere counts	persist	audience	stated	(row about a row)	a row placed elsewhere counts	CC 2.4.1.1	-	-	C612
+agent/identity_amendment/a later owner gets the template	agent	fold	stated	identity_amendment	a later owner gets the template	CC 3.3.6	-	-	C614
+agent/file:{version}/no page shows the owner what the agent keeps	agent	audience	stated	file:{version}	no page shows the owner what the agent keeps	CC 3.3.6	-	-	C615
+persist/observation:result:{kind}/a silent call states an empty response	persist	door	stated	observation:result:{kind}	a silent call states an empty response	CC 3.1.9.4	-	-	C616
+persist/(row about a row)/a row waits for one that went whole	persist	fold	stated	(row about a row)	a row waits for one that went whole	CC 2.7.3	-	-	C617
+persist/group:roster/a withdrawn location proof is waited for	persist	fold	stated	group:roster	a withdrawn location proof is waited for	CC 4.5.9.3	-	-	C618
+persist/identity:occurrence/a member passes no list on	persist	audience	stated	identity:occurrence	a member passes no list on	CC 3.3.6.4	-	-	C619
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not
