@@ -127,8 +127,8 @@
     "gap": 0
    },
    "signer_rule": {
-    "cc-table": 72,
-    "code-v61": 109,
+    "cc-table": 73,
+    "code-v61": 108,
     "generic": 0,
     "prose": 15,
     "mixed": 6,
@@ -6454,14 +6454,24 @@
    "signer_rule": {
     "value": {
      "who": "seat_role(attest)",
-     "via": "delegates_to(infra:attest_assurance)",
+     "via": "delegates_to(assure:age)",
      "conditions": [
       "not_subject"
      ]
     },
-    "source": "code-v61",
-    "closed": "seat_role(attest) x delegates_to(infra:attest_assurance) x {not_subject}",
-    "qualifier": "+ identity_type contains witness",
+    "source": "cc-table",
+    "cc_ref": "CC 3.4.11",
+    "code": {
+     "value": {
+      "who": "seat_role(attest)",
+      "via": "delegates_to(infra:attest_assurance)",
+      "conditions": [
+       "not_subject"
+      ]
+     },
+     "source": "code-v61"
+    },
+    "qualifier": "under a root the reader trusts",
     "cites": [
      {
       "cc_ref": "CC 3.1.2",

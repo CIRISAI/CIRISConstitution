@@ -88,3 +88,4 @@ mls:welcome	roster_member(at) x none x {not_subject} ; the committer of the Comm
 window:{state}	roster_member(at) x none x {} ; a key seated in the counted set at the head the opener names; for the self roster, a key of the roster	CC 3.3.6.4	
 key:revocation	self | owner_of_subject x none x {} ; the owner names its binding in refs.head and ends that binding only; any other signer concludes nothing, key_revocation_no_standing	CC 2.4.1.1	
 mesh_config:{key}	seat_role(holder) x none x {} ; a holder of the bundle the row names	CC 4.2.1	
+age_assurance:{level}:{band}:{version}	seat_role(attest) x delegates_to(assure:age) x {not_subject} ; under a root the reader trusts	CC 3.4.11	

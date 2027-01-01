@@ -41,7 +41,7 @@ property	break	verdict
 11	reread_as_loading	caught
 11	stale_unmarked	caught
 12	refusal_remedy_crossed	caught
-#	story steps	167
+#	story steps	169
 #	grid views	112320
 #	generated worlds	720
 #	writes in flight	384

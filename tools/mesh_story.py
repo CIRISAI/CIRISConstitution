@@ -207,6 +207,8 @@ def more(s):
     one("head:1", "stream:head", "dave", ["self"], "Dave's stream publishes its signed head")
     one("actack:1", "act:ack", "carol", ["member", "registered"], "Carol, a member of the room, acknowledges an act done there")
     one("ageband:1", "age_self_declared:band:{band}:{version}", "dave", ["self"], "Dave declares his own age band")
+    one("ageband:2", "age_assurance:{level}:{band}:{version}", "dave", ["self", "registered"], "Dave tries to attest his own band at the provider rung: refused, an assessor's entry is never the subject's own word")
+    one("ageband:2", "age_assurance:{level}:{band}:{version}", "assessor", ["attest"], "An age assessor that holds assure:age under the root attests Dave's band: a witness's entry, which outranks his own")
     one("hwcustody:1", "hardware_custody:{platform}", "dave", ["self"], "Dave's key reports where its seed lives")
     one("selfverify:1", "attestation:self_verify", "node:bob", ["self"], "Bob's node attests the verifier it runs")
     one("evidencerow:1", "evidence:{suite}:{kind}:{cell}:{prefix}", "node:bob", ["infra:attest"], "Bob's node, holding infra:attest, publishes an evidence row")
