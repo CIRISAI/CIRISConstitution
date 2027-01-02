@@ -543,6 +543,7 @@ def seat(i, key, *refs): return R(i, "seat", "z", key=key, refs=frozenset(refs))
 OFF = evict(co="b"); OFA = evict("EA", by="b", key="a", co="a"); SB = seat("S", "b", "B"); SA = seat("SA", "a", "G")
 def own(*refs, what="landed"): return R("GB", "gen", "b", "b", "b", refs=frozenset(refs), what=what)      # a first record the phone signs as itself
 M = R("M", "gen", "m", "m", "m", what="agent"); LM = add("LM", "a", "m", "G", ()); LMW = R("LM", "bind", "a", key="m", head="G", co=frozenset("m"), refs=frozenset({"M"}))
+BESIDE = [G, R("C", "bind", "a", key="c", head="G", co=frozenset("c")), R("B", "bind", "a", key="b", head="C", co=frozenset("bc")), R("E", "evict", "a", key="b", head="C", co=frozenset("c")), seat("S", "b")]
 SEATS = [
  ("a seat that names a further phone", [G, B, SB], "S", "S", "P", "ab", "P"),
  ("with the person's own seat: one member", [G, B, SA, SB], "S", "SA S", "P", "ab", "P"),
@@ -572,6 +573,8 @@ SEATS = [
  ("the same, listed by a row that names no record, beside the seat or after it: no add takes an agent's seat", [G, M, LM, seat("S", "m")], "S", "S LM", "m*", "", ""),
  ("the same, listed so before the room seats it: a person's phone to every reader", [G, M, LM, seat("S", "m", "LM")], "S", "S", "P", "am", "P"),
  ("listed with its record, seated by a row that names nothing, it then calls itself a person's: its own seat, never its owner's", [G, M, LMW, seat("S", "m"), R("GM", "gen", "m", "m", "m")], "S", "S LM GM", "m", "", "m"),
+ ("a phone added and taken off beside that, seated by a row that names neither; a leaving with the removal and not the adding: the phone's own seat", BESIDE, "S", "S E", "b", "b", "b"),
+ ("the same, and the leaving has the adding too: the person's seat, and the phone gives no voice for it", BESIDE, "S", "S B E", "P", "ac", "P"),
 ]
 ACKED = [("8a the act beside the removal, acknowledged by this reader", [G, B, act(), evict(co="b")], ("X",), "person"),
          ("8b' the same, not acknowledged", [G, B, act(), evict(co="b")], (), "author")]
