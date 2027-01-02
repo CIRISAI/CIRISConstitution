@@ -1979,7 +1979,7 @@ def family_payload_rule(root, p, family=None):
             if "prev" not in refs or set(refs) - {"target", "prev", "also"}:
                 return PAYLOAD_INVALID                    # a landing names its signer's held row, and the opener where its window has one
             if "also" in refs and (set(refs["also"]) != {"cites"} or not refs["also"]["cites"]):
-                return PAYLOAD_INVALID                    # the rows a landing counted stand under cites, and under no other role
+                return PAYLOAD_INVALID                    # the rows a landing counted stand under cites, and under no other role (the voice head is set aside above)
     if root == "objection-vote":
         if dim not in ("objection:assent:v1", "objection:raised:v1") or "answers" not in refs:
             return PAYLOAD_INVALID                        # the states are closed at assent and raised (CC 3.1.9.2)
@@ -2290,6 +2290,8 @@ def family_payload_rule_checks():
     for what, q in (("the held row of an election's ballot window", election_window()),
                     ("the held row of a candidate's grace", election_window(candidate=iref(2))),
                     ("the landing of an election's window", window_landing(refs={"prev": _ref(28)})),
+                    ("a landing in a private room, which names its voice head", window_landing(refs={"target": _ref(27), "prev": _ref(28), "also": {"cites": sorted([_ref(29), _ref(30)], key=cde), "voice": [_ref(31)]}})),
+                    ("a landing in a private room that counted no row", window_landing(refs={"target": _ref(27), "prev": _ref(28), "also": {"voice": [_ref(31)]}})),
                     ("an approve-to-keep", dict(P["moderation-ballot"][1], refs={"answers": _ref(23), "head": _ref(9)})),
                     ("a ballot in a private room", dict(P["moderator-ballot"][1], refs={"also": dict(P["moderator-ballot"][1]["refs"]["also"], voice=[_ref(30)])}))):
         root = "window-step" if "window" in q["dimension"] else "moderation-ballot" if "moderation" in q["dimension"] else "moderator-ballot"
@@ -2303,6 +2305,8 @@ def family_payload_rule_checks():
             ("a grace of no election", "window-step", dict(P["window-step"][1], candidate=iref(2))),
             ("a landing that states an election id", "window-step", window_landing(refs={"prev": _ref(28)}, election_id=election_id(gref(0), [_ref(41)]))),
             ("a landing with no held row", "window-step", window_landing(refs={"target": _ref(27)})),
+            ("a landing that names two voice heads", "window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "also": {"cites": [_ref(29)], "voice": sorted([_ref(31), _ref(32)], key=cde)}})),
+            ("a landing in a private room that names a further role", "window-step", window_landing(refs={"target": _ref(27), "prev": _ref(28), "also": {"cites": [_ref(29)], "voice": [_ref(31)], "ack": [_ref(43)]}})),
             ("a ballot that names a head", "moderator-ballot", dict(P["moderator-ballot"][1], refs=dict(P["moderator-ballot"][1]["refs"], head=_ref(9)))),
             ("a ballot that names no seating row", "moderator-ballot", dict(P["moderator-ballot"][1], refs={"also": {"voice": [_ref(30)]}})),
             ("a ballot that names a set", "moderator-ballot", dict(P["moderator-ballot"][1], refs={"also": {"cites": [_ref(41)], "ack": [_ref(43)]}})),
@@ -2735,7 +2739,7 @@ FAMILY_RULE_HEAD = {
     "mls-state": "The MLS group a room's roster version states, and a Commit states (CC 5.1): its generation and suite, a closed map.",
     "mls-commit": "mls:commit (CC 5.1, CC 3.1.4): authored by one member's device, never counted; type scores. It states its group's mls, and a call group's Commit its call. It names the roster version it realises in refs.head, the Commit it extends in refs.prev, the other branch it decides in refs.further_prev, and each KeyPackage it spends and each vouch withdrawal it follows under the also role cites.",
     "mls-welcome": "mls:welcome (CC 5.1, CC 5.4.4): authored by the committer, whose row signature is the Welcome's sender authentication; type scores; sub is the one joiner. Placed at self with the joiner named. It names the one Commit it follows under the also role cites, and no head. Its message is the deterministic encoding of [enc, ct], enc exactly 1120 bytes.",
-    "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A window of an election has no opener: its held row states election_id and names the rows that id is the digest of under cites, and its landing names no target. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites.",
+    "window-step": "window:{state}, the states held, landed and refused (CC 3.1.3, CC 3.3.6.4): authored by a key seated in the counted set at the head the opener names; type scores, with no score. It names the opener under refs.target, and no head. A window of an election has no opener: its held row states election_id and names the rows that id is the digest of under cites, and its landing names no target. A held row on a proposal that changes a key roster names rows of that roster under prev and further_prev, any other held row names none there, and either MAY name other rows. A landing names its signer's held row under prev and every row it counted under the also role cites, and in a private room its voice head under the also role voice.",
     "mesh-config-row": "mesh_config:{key} (CC 4.2.1, CC 3.1.9.2): the emergency form is one holder's relief, authored and bounded by valid_until; the durable form is counted over a strict majority of the holders of the bundle in force, with no author. Type scores, with no score; it names the bundle in force under refs.head.",
     "objection-vote": "objection:{state}, the states assent and raised (CC 3.1.9.2, CC 3.3.6.4): authored by the voter; it names in refs.answers the one proposal it answers or act it objects to.",
     "moderator-ballot": "ballot:moderator (CC 3.1.4, CC 4.5.13): authored by a member of the room; it states the election's id and ranks one to three members, best first. It names the rows the id is the digest of under the also role cites, and no head.",
