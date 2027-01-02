@@ -2062,7 +2062,7 @@ A failure at steps 1 to 5 or 7 to 9 is Invalid. Steps 6 and 8 alone answer Waiti
 
 A counted row is several statements over one payload, one for each voice, found by the row id. The head the row is counted over stands in `refs.head`, inside what every voice signs. Further tips stand in `refs.further_heads`, a set. A body's counted receipt is apart: it names no head and is counted at the head of each act it names ([CC 2.7.5](#2.7.5)). An acknowledgement of a head ([CC 2.7.8](#2.7.8)) names one head. A fold counts the statements by person, as it counts votes ([CC 4.5.13](part_4_composition_governance.md#4.5.13)).
 
-The second consent of a scoped `delegates_to` ([CC 2.4.1.2](#2.4.1.2)) is a second statement over the same payload, signed by the delegate, the row's `sub`, or a `membership:acceptance:v1` row the delegate signs that answers the offer. A scoped delegation seats only with one of these.
+The second consent of a scoped `delegates_to` ([CC 2.4.1.2](#2.4.1.2)) is a second statement over the same payload, signed by the delegate, the row's `sub`, or a `membership:acceptance:v1` row the delegate signs that answers the offer. A scoped delegation seats only with one of these. A person takes a duty seat by the row alone, since a second statement adds no member and the row states `adult` ([CC 4.5.4](part_4_composition_governance.md#4.5.4)).
 
 #### 2.6.1.10 `erasable` — Erasability and the redaction constraints (normative)
 
