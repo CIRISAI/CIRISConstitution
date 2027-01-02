@@ -6,6 +6,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 
 - Opened on 2027-01-02 from the released 1.0-rc26. What it is to carry is listed in CIRISAI/CIRISConstitution#347 and in the issues that name it; the rulings made since the release stand there until their sentences land here.
 - A landing of a window in a private room names its voice head (2.6.1.11, 2.6.1.4). Every row of a private room names its signer's voice head, and the members table said of a landing that it names its held row, the rows it counted "and no other role", which read against that. A family's sentence on what its `refs` name is read with the voice head set aside, and the table's sentence on a landing says so. The reference check of this repository read it that way in 1.0-rc26; it gains four cases: a landing with its voice head, one that counted no row, one with two voice heads and one with a further role (CIRISAI/CIRISConstitution#344). The reference verifier up to 27.6.0 refuses such a landing.
+- The age model reads a third party's answer (`formal/age_assurance`), ahead of the sentences. A platform's or a wallet's age service answers, a node the person owns records it, and a list the root's holders publish says which service and method count and at which level. Thirty written cases, every set of up to four entries under four lists (82,744 sets) and eight planted wrong readings. The rule is the reading on CIRISAI/CIRISConstitution#346 and is not in the Parts yet.
 
 ## 1.0-rc26 (released 2027-01-02, tag v1.0-rc26)
 

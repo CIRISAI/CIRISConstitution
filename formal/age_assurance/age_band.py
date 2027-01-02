@@ -7,6 +7,10 @@ entries, and each switch in RULE is a wrong reading that must fail a case.
 
 An entry is one signer's word about one person: the person's own declaration (level 0), or a witness's attestation at the
 provider rung (1) or the government rung (2). No node's clock is read, and no entry ends by a date it states.
+
+A third source (section 4, ATTESTED): what a third party's age service answered, recorded by a node of the person's own. The
+list the root's holders publish says which service and which of its methods count, and at which rung. A record the list names
+is read as that service's entry at the list's rung; any other record concludes nothing.
 """
 import itertools, sys
 from dataclasses import dataclass
@@ -32,6 +36,11 @@ RULE = dict(
     cosign="one",         # one | all                   an ordinary act of a child under 16 takes the statement of: one standing guardian | all
     widen="all",          # all | one                   an act that widens takes: every standing guardian | one
     public_seat="band",   # band | any_adult            a public room's seat is open where: the band reads adult | any `adult` entry is held
+    att_signer="own_node",   # own_node | any_node | subject_too   a record counts where its signer is: a node the person owns | any node | also the person's own key
+    att_unlisted="nothing",  # nothing | own | provider | minor_stays   a record the list does not name: concludes nothing | is the person's own word | reads at the provider rung | its minor band still lowers
+    att_level="list",        # list | stated               the rung is the list's | the one the record states
+    att_key="service",       # service | node              of a service's records the newest stands, whichever node signed | each node's newest
+    att_wd="minor_stays",    # minor_stays | gone          a record taken back, by its node or by the person: an adult one goes and a minor one still lowers | it is gone
 )
 
 RANK = {"under_13": 0, "13_15": 1, "16_17": 2, "adult": 3}
@@ -43,6 +52,31 @@ class E:                     # an age entry
     id: str; signer: str; level: int; band: str; at: int
     wd: str = ""             # taken back by: "" | "author" | "subject"
     ends: int = 0            # a date it states as its end (never read)
+    svc: str = ""            # a record of a third party's answer: the service, and `signer` is the node that signed it
+    method: str = ""         #   how the service says it knows (checked, declared, a government's credential)
+    owner: str = ""          #   whose node the signer is
+    says: int = 0            #   a rung the record itself states (never read)
+
+LIST = {("plat", "checked"): 1, ("wallet", "gov"): 2}     # the root's list: (service, method) -> the rung it reads at
+
+def seen(entries):
+    """The entries as the fold reads them: a record of a third party's answer becomes that service's entry, or nothing."""
+    out = []
+    for e in entries:
+        if not e.svc: out.append(e); continue
+        own_node = e.owner == "me" and e.signer != "me"
+        if not (own_node or RULE["att_signer"] == "any_node" or (RULE["att_signer"] == "subject_too" and e.signer == "me")): continue
+        lv = LIST.get((e.svc, e.method))
+        if lv is not None and RULE["att_level"] == "stated" and e.says: lv = e.says
+        if lv is None:
+            u = RULE["att_unlisted"]
+            if u == "nothing": continue
+            if u == "own": out.append(E(e.id, "me", 0, e.band, e.at, wd=("author" if e.wd else ""))); continue
+            if u == "minor_stays" and e.band == "adult": continue
+            lv = 1
+        wd = "" if not e.wd else ("subject" if RULE["att_wd"] == "minor_stays" else "author")     # an adult one goes, a minor one stays
+        out.append(E(e.id, "svc:" + (e.svc if RULE["att_key"] == "service" else e.signer), lv, e.band, e.at, wd=wd))
+    return out
 
 NOW = 100                    # for the planted reading of `ends` only
 
@@ -71,7 +105,7 @@ def current(entries):        # each signer's one entry that stands
 
 def band(entries, ward=False):
     """(band or None, level). None is read as under 13 by every rule that reads a band (`reading`)."""
-    cur = current(entries)
+    cur = current(seen(entries))
     own = next((e for e in cur if e.level == 0), None)
     wit = [e for e in cur if e.level > 0]
     w = None
@@ -95,9 +129,10 @@ def acts_alone(entries, ward=False): return reading(entries, ward) in ("16_17", 
 def gate_open(entries, ward=False):                                                          # a gate that asks a verified level (adult content)
     b, lv = band(entries, ward); return b == "adult" and lv >= 1
 def public_seat(entries, ward=False):   # the person's own node signs an acceptance of a public room's seat (CC 3.4.13)
-    if RULE["public_seat"] == "any_adult": return any(e.band == "adult" for e in entries)
+    if RULE["public_seat"] == "any_adult": return any(e.band == "adult" for e in seen(entries))
     return reading(entries, ward) == "adult"
 def barred(entries):         # the person's own node signs no acceptance of a duty seat
+    entries = seen(entries)
     if RULE["bar_now"] and placed_minor(entries): return True
     minor_ever = any(e.band != "adult" and (RULE["bar_kept"] or stands(e) and e in current(entries)) for e in entries)
     lifts = [e for e in entries if e.level > 0 and e.band == "adult" and (not RULE["bar_live_adult"] or e in current(entries))]
@@ -235,6 +270,55 @@ ACTS = [   # (name, rows, who signed the child's act, it widens, counts)
  ("a guardian who stepped down signs", [B("1", "a", ward=True), B("2", "b", yes="a", past="1"), G("3", "down", "a")], "a", F, F),
 ]
 
+# ---------------------------------------------------------------------------------------------------------------------
+# 4. A third party's answer, recorded by a node of the person's own. Written before any run.
+#    (name, entries, ward, the list, expected band, level)
+A = lambda i, node, svc, method, band, at, owner="me", **k: E(i, node, -1, band, at, svc=svc, method=method, owner=owner, **k)
+FULL = {("plat", "checked"): 1, ("wallet", "gov"): 2}
+NO_PLAT = {("wallet", "gov"): 2}
+ATTESTED = [
+ ("a listed service's check says adult", [A("a", "n1", "plat", "checked", "adult", 5)], False, FULL, "adult", 1),
+ ("the same, and own adult", [A("a", "n1", "plat", "checked", "adult", 5), P("o", "adult", 1)], False, FULL, "adult", 1),
+ ("a government's credential from a wallet", [A("a", "n1", "wallet", "gov", "adult", 5)], False, FULL, "adult", 2),
+ ("what the person only told the platform (a method the list does not name)", [A("a", "n1", "plat", "declared", "adult", 5)], False, FULL, None, 0),
+ ("the same, and own adult: their own word stands as before", [A("a", "n1", "plat", "declared", "adult", 5), P("o", "adult", 1)], False, FULL, "adult", 0),
+ ("a service the list does not name", [A("a", "n1", "other", "checked", "adult", 5)], False, FULL, None, 0),
+ ("a service the list does not name says 13_15, own adult: it concludes nothing", [A("a", "n1", "other", "checked", "13_15", 5), P("o", "adult", 1)], False, FULL, "adult", 0),
+ ("another person's node records a listed adult about this person", [A("a", "x1", "plat", "checked", "adult", 5, owner="other")], False, FULL, None, 0),
+ ("another person's node records a listed 13_15, own adult: a stranger lowers nobody", [A("a", "x1", "plat", "checked", "13_15", 5, owner="other"), P("o", "adult", 1)], False, FULL, "adult", 0),
+ ("the person's own key signs such a record", [A("a", "me", "plat", "checked", "adult", 5)], False, FULL, None, 0),
+ ("a record that states the government rung for a platform's check: the list's rung is read", [A("a", "n1", "plat", "checked", "adult", 5, says=2)], False, FULL, "adult", 1),
+ ("a platform's adult at 9, a government's 16_17 at 2, one node: the government outranks", [A("a", "n1", "plat", "checked", "adult", 9), A("b", "n1", "wallet", "gov", "16_17", 2)], False, FULL, "16_17", 2),
+ ("the same on two nodes", [A("a", "n1", "plat", "checked", "adult", 9), A("b", "n2", "wallet", "gov", "16_17", 2)], False, FULL, "16_17", 2),
+ ("one service, 13_15 on one node, then adult on another: its newest", [A("a", "n1", "plat", "checked", "13_15", 5), A("b", "n2", "plat", "checked", "adult", 9)], False, FULL, "adult", 1),
+ ("one service, adult, then 13_15 later", [A("a", "n1", "plat", "checked", "adult", 5), A("b", "n2", "plat", "checked", "13_15", 9)], False, FULL, "13_15", 1),
+ ("one service, two answers at one instant: the younger", [A("a", "n1", "plat", "checked", "adult", 5), A("b", "n2", "plat", "checked", "16_17", 5)], False, FULL, "16_17", 1),
+ ("a listed 16_17, then own adult: nothing raised", [A("a", "n1", "plat", "checked", "16_17", 5), P("o", "adult", 9)], False, FULL, "16_17", 1),
+ ("a listed adult, own 13_15: their own word lowers", [A("a", "n1", "plat", "checked", "adult", 5), P("o", "13_15", 9)], False, FULL, "13_15", 0),
+ ("a listed 16_17 its node took back, own adult: it still lowers", [A("a", "n1", "plat", "checked", "16_17", 5, wd="author"), P("o", "adult", 9)], False, FULL, "16_17", 1),
+ ("a listed 16_17 the person took back, own adult: it still lowers", [A("a", "n1", "plat", "checked", "16_17", 5, wd="subject"), P("o", "adult", 9)], False, FULL, "16_17", 1),
+ ("a listed 16_17 taken back, the service's later adult: the newer answer stands", [A("a", "n1", "plat", "checked", "16_17", 5, wd="author"), A("b", "n1", "plat", "checked", "adult", 9)], False, FULL, "adult", 1),
+ ("a listed adult its node took back: gone", [A("a", "n1", "plat", "checked", "adult", 5, wd="author")], False, FULL, None, 0),
+ ("a listed adult taken back, own adult", [A("a", "n1", "plat", "checked", "adult", 5, wd="author"), P("o", "adult", 1)], False, FULL, "adult", 0),
+ ("the service has left the list: its 16_17 concludes nothing, own adult stands", [A("a", "n1", "plat", "checked", "16_17", 5), P("o", "adult", 9)], False, NO_PLAT, "adult", 0),
+ ("the service has left the list: its adult concludes nothing", [A("a", "n1", "plat", "checked", "adult", 5)], False, NO_PLAT, None, 0),
+ ("an assessor's 13_15 at 5, a listed service's adult at 9: one rung, the later", [W("p", "w1", 1, "13_15", 5), A("a", "n1", "plat", "checked", "adult", 9)], False, FULL, "adult", 1),
+ ("an assessor's government 16_17 at 2, a listed platform's adult at 9", [W("g", "w3", 2, "16_17", 2), A("a", "n1", "plat", "checked", "adult", 9)], False, FULL, "16_17", 2),
+ ("a ward whose own under_13 stands, a listed adult: their own word still lowers", [P("o", "under_13", 1), A("a", "n1", "plat", "checked", "adult", 9)], True, FULL, "under_13", 0),
+ ("a ward with a listed adult and no own minor entry: adult at a verified rung, and the guardianship ends", [A("a", "n1", "plat", "checked", "adult", 9)], True, FULL, "adult", 1),
+ ("a ward, what they only told the platform: nothing raised", [A("a", "n1", "plat", "declared", "adult", 9), P("o", "adult", 1)], True, FULL, None, 0),
+]
+# 4a. What reads it: (name, entries, the list, a verified gate opens, barred from a duty seat, a guardianship counts, a public room's seat)
+ATT_READS = [
+ ("a listed adult", [A("a", "n1", "plat", "checked", "adult", 5)], FULL, T, F, F, T),
+ ("what the person only told the platform, own adult: community scope and no gate", [A("a", "n1", "plat", "declared", "adult", 5), P("o", "adult", 1)], FULL, F, F, T, T),
+ ("another's node, a listed adult: nothing", [A("a", "x1", "plat", "checked", "adult", 5, owner="other")], FULL, F, F, T, F),
+ ("own 16_17 taken back, a listed adult: the bar lifts, the gate opens, the guardianship ends", [P("o", "16_17", 1, wd="author"), A("a", "n1", "plat", "checked", "adult", 5)], FULL, T, F, F, T),
+ ("the same after the service has left the list: barred again, no gate", [P("o", "16_17", 1, wd="author"), A("a", "n1", "plat", "checked", "adult", 5)], NO_PLAT, F, T, T, F),
+ ("a listed adult taken back: no gate", [A("a", "n1", "plat", "checked", "adult", 5, wd="subject")], FULL, F, F, T, F),
+ ("a listed 16_17: no gate, barred, no public seat", [A("a", "n1", "plat", "checked", "16_17", 5)], FULL, F, T, T, F),
+]
+
 def run_written():
     bad = []
     for n, es, ward, want, lv in BANDS:
@@ -250,7 +334,62 @@ def run_written():
         if g != want: bad.append(f"guardians {n}: {g or '-'}, expected {want or '-'}")
     for n, rs, by, widens, want in ACTS:
         if cosigned(rs, set(by), widens) != want: bad.append(f"act {n}: {not want}, expected {want}")
+    global LIST
+    keep = LIST
+    for n, es, ward, lst, want, lv in ATTESTED:
+        LIST = lst; g = band(es, ward)
+        if g != (want, lv): bad.append(f"attested {n}: {g}, expected {(want, lv)}")
+    for n, es, lst, gate, bar, guard, seat in ATT_READS:
+        LIST = lst; g = (gate_open(es), barred(es), guardianship_counts(es), public_seat(es))
+        if g != (gate, bar, guard, seat): bad.append(f"attested reads {n}: {g}, expected {(gate, bar, guard, seat)}")
+    LIST = keep
     return bad
+
+def run_attested():
+    """Every set of up to four entries from a universe that holds records of a third party's answers, under four lists, with every
+    way of taking them back. What must always hold:
+    1 with nothing on the list, the records change nothing;
+    2 a record by a node that is not the person's own, or by the person's own key, changes nothing;
+    3 a verified gate opens, and a guardianship ends, only where an adult entry stands that an assessor signed or that a node
+      of the person's own recorded from a service and a method the list names;
+    4 taking a record back, by its node or by the person, never raises the band and never opens a gate;
+    5 a younger own declaration, added last, never leaves the person less protected;
+    6 a ward never reads as adult by their own word or by a record the list does not name;
+    7 the answer is the same in every order of the entries."""
+    global LIST
+    uni = [P("o0", "adult", 1), P("o1", "13_15", 3), W("w0", "w1", 1, "16_17", 2), W("w1", "w3", 2, "adult", 1),
+           A("a0", "n1", "plat", "checked", "adult", 4), A("a1", "n2", "plat", "checked", "16_17", 2), A("a2", "n1", "wallet", "gov", "adult", 3),
+           A("a3", "n1", "plat", "declared", "adult", 5), A("a4", "x1", "plat", "checked", "adult", 6, owner="other"), A("a5", "me", "plat", "checked", "adult", 6)]
+    lists = [FULL, NO_PLAT, {("plat", "checked"): 1}, {}]
+    def mine(e): return bool(e.svc) and e.owner == "me" and e.signer != "me"
+    bad, n, keep = [], 0, LIST
+    for lst in lists:
+        LIST = lst
+        for k in range(5):
+            for pick in itertools.combinations(uni, k):
+                for wds in itertools.product(("", "author", "subject"), repeat=k):
+                    es = [E(e.id, e.signer, e.level, e.band, e.at, wd=("author" if e.level == 0 and w else w), svc=e.svc, method=e.method, owner=e.owner) for e, w in zip(pick, wds)]
+                    n += 1
+                    b, lv = band(es)
+                    plain = [e for e in es if not e.svc]
+                    if not lst and (band(plain), gate_open(plain), barred(plain), guardianship_counts(plain)) != ((b, lv), gate_open(es), barred(es), guardianship_counts(es)):
+                        bad.append(f"1 {es}: a record counted with nothing on the list")
+                    if band([e for e in es if not e.svc or mine(e)]) != (b, lv): bad.append(f"2 {es}: a stranger's record or the person's own counted")
+                    ok = any(not e.wd and e.band == "adult" and ((not e.svc and e.level > 0) or (mine(e) and (e.svc, e.method) in lst)) for e in es)
+                    if gate_open(es) and not ok: bad.append(f"3 {es} under {lst}: a gate opened on no verified adult entry")
+                    if not guardianship_counts(es) and not ok: bad.append(f"3 {es} under {lst}: a guardianship ended on no verified adult entry")
+                    for i, e in enumerate(es):
+                        if not e.svc or e.wd: continue
+                        for w in ("author", "subject"):
+                            back = es[:i] + [E(e.id, e.signer, e.level, e.band, e.at, wd=w, svc=e.svc, method=e.method, owner=e.owner)] + es[i + 1:]
+                            if rank(reading(back)) > rank(reading(es)) or (gate_open(back) and not gate_open(es)): bad.append(f"4 {es}: taking {e.id} back raised the reading")
+                    late = es + [P("late", "13_15", 99)]
+                    if rank(reading(late)) > rank("13_15") or (b is not None and rank(reading(late)) > rank(b)): bad.append(f"5 {es}: a younger declaration raised the band")
+                    wb, wl = band(es, True)
+                    if wb == "adult" and wl == 0: bad.append(f"6 {es}: a ward reads adult by their own word")
+                    if k <= 3 and any(band(list(p)) != (b, lv) for p in itertools.permutations(es)): bad.append(f"7 {es}: the order matters")
+    LIST = keep
+    return bad, n
 
 def run_all():
     """Every set of up to four entries from a small universe, with every way of taking them back. What must always hold:
@@ -322,12 +461,15 @@ if __name__ == "__main__":
     say("the written answers", run_written())
     b, n = run_all(); say(f"the band over every small set of entries ({n} sets)", b)
     b, n = run_guardians(); say(f"the guardians over every small set of bindings ({n} sets)", b)
+    b, n = run_attested(); say(f"a third party's answers over every small set of entries, under four lists ({n} sets)", b)
     plants = [("newest", "first"), ("newest", "lowest_band"), ("tie", "older"), ("top", "protective"), ("top", "date"), ("self_lowers", False), ("self_adult", "never"),
               ("self_adult", "always"), ("ward", False), ("subject_wd", "restores"), ("author_wd", False), ("coarse", "16_17"), ("expiry", True), ("bar_kept", False),
               ("bar_live_adult", False), ("bar_now", False), ("guard_end", "never"), ("ward_signs", False), ("add_needs", "one"), ("add_needs", "none"),
-              ("replace", "alone"), ("cosign", "all"), ("widen", "one"), ("public_seat", "any_adult")]
+              ("replace", "alone"), ("cosign", "all"), ("widen", "one"), ("public_seat", "any_adult"),
+              ("att_signer", "any_node"), ("att_signer", "subject_too"), ("att_unlisted", "own"), ("att_unlisted", "provider"), ("att_unlisted", "minor_stays"),
+              ("att_level", "stated"), ("att_key", "node"), ("att_wd", "gone")]
     for k, v in plants:
         keep = RULE[k]; RULE[k] = v
-        bad = run_written() or run_all()[0] or run_guardians()[0]
+        bad = run_written() or run_all()[0] or run_guardians()[0] or run_attested()[0]
         RULE[k] = keep; print(("caught " if bad else "IDLE   ") + f"{k}={v}", "" if not bad else str(bad[0])[:170]); fail |= not bad
     sys.exit(fail)
