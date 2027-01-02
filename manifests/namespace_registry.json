@@ -249,7 +249,7 @@
         "note": "A family ending in `*` covers every dimension sharing its stem segments with at least one further segment: `accord:*` covers `accord:invoke:notify:{notify_id}`. A consumer that requires len(segments) == len(parts) for a wildcard family has misread the registry. The segments below the wildcard are classed by the leaf's own row where one exists, else `vocab` unless the leaf row says otherwise."
       }
     },
-    "cc_version": "1.0-rc25",
+    "cc_version": "1.0-rc26",
     "components_outside_normative": [
       "cirisbench",
       "holon",
@@ -345,7 +345,7 @@
       ]
     },
     "source": "constitution/part_3_the_namespace.md",
-    "source_sha256": "c029c8cce7c37d379fd608f087d89ad2385ead1a25894dd7b55904a91f33ed3d"
+    "source_sha256": "9a0e3bffe77133d9718990eb175adfaa1aab56af779a9d7e4b929318e68d37a3"
   },
   "families": [
     {

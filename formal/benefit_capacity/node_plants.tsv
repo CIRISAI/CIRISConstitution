@@ -1,0 +1,13 @@
+plant	property	break
+volume	Inv_DistinctNotVolume	the count is of answers, not of distinct references
+no_horizon	Inv_Decay	the window has no lower bound, so a record never leaves it
+clock	Prop_NoClock	the window's start is read from the node's own clock
+current_owner	Prop_HandoverMovesNothing	a record is credited to whoever owns its node now
+transfer	Prop_HandoverMovesNothing	a handover is dated into the past and takes earlier records with it
+node_holds	Inv_PersonGiver	a record is credited to the node key itself
+gate_reads_count	Inv_EvidenceOnly	speaking is enabled only for an owner whose node has a count
+push_counts	Inv_Asked	a send nobody asked for counts
+private_counts	Inv_Shared	an answer from a capture its owner had not placed for others counts
+link_blind	Inv_Unlinkable	the reference is one per requester, the same under every node
+key_in_clear	Inv_Privacy	the row a node signs shows the references its count was taken over
+signer_credited	Inv_OwnAccount	a node counts the answers another node gave from its capture

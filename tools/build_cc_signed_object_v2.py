@@ -120,6 +120,7 @@ OBJECTS = [
     ("study_comparison", "A study comparison: the payload of a `study:comparison` row"),
     ("study_link", "A study link: the payload of a `study:link` row"),
     ("study_use", "A study use: the payload of a `study:use` row"),
+    ("observation_result", "What an adapter was answered: the payload of an `observation:result:{kind}` row, and a descriptor of bytes"),
     ("trace", "A trace: the members this form names of a `trace:complete` row"),
     ("leaf_vouch", "A leaf vouch: the payload of an `mls:leaf_vouch` row"),
     ("mls_key_package", "A KeyPackage: the payload of an `mls:key_package` row"),
@@ -883,7 +884,7 @@ def family_payloads():
             "cohort_scope": "self", "grounds": "sample", "refs": {"answers": _ref(23)}, "asserted_at": t}),
         "moderator-ballot": ("ballot:moderator", dict(_election_row("ballot:moderator:v1", t), ranks=[iref(2), iref(0)])),
         "moderator-decline": ("ballot:moderator_decline", _election_row("ballot:moderator_decline:v1", t)),
-        "moderator-acceptance": ("ballot:moderator_acceptance", dict(_election_row("ballot:moderator_acceptance:v1", t), author=iref(2), refs={
+        "moderator-acceptance": ("ballot:moderator_acceptance", dict(_election_row("ballot:moderator_acceptance:v1", t), author=iref(2), adult=True, refs={
             "head": _ref(9), "also": {"ack": sorted([_ref(43), _ref(44), _ref(45)], key=cde), "cites": sorted([_ref(41), _ref(42), _ref(46)], key=cde)}})),
         "moderation-ballot": ("ballot:moderation_action", {
             "author": iref(1), "dimension": "ballot:moderation_action:v1", "cohort_scope": "community", "community_id": gref(0),
@@ -941,7 +942,18 @@ def family_payloads():
         "study-use": ("study:use", {
             "author": iref(1), "dimension": "study:use:v1", "cohort_scope": "federation", "spec": "ciris/study/0", "record": "sample.use",
             "evidence_refs": [[-16, bytes([5]) * 32]], "score": 1000000, "asserted_at": t}),
+        "observation-result": ("observation:result:.kind", {
+            "author": iref(3), "dimension": "observation:result:http:v1", "cohort_scope": "self", "witness_relation": "self",
+            "call": [-16, bytes([1]) * 32], "unit": [-16, bytes([2]) * 32], "endpoint": "api.example.org/forecast",
+            "request": {"digest": [-16, bytes([3]) * 32], "size": 41}, "response": {"digest": dig, "size": 812},
+            "status": "answered", "score": 1000000, "evidence_refs": [dig], "refs": {"head": _ref(24)}, "asserted_at": t}),
     }
+
+
+def observation_silent(**change):
+    """A call that brought nothing back (CC 3.1.9.4): it failed, states no response and cites nothing."""
+    p = _without(family_payloads()["observation-result"][1], "response", "evidence_refs")
+    return dict(p, **dict({"status": "failed", "score": -1000000}, **change))
 
 
 def service_edge(**change):
@@ -1460,6 +1472,26 @@ def family_payload_samples():
          W("study-use", score=-1000000, cohort_scope="family", family_id=gref(6), refs={"also": {"cites": [_ref(36), _ref(37)]}},
            evidence_refs=[[-16, bytes([5]) * 32], [-16, bytes([4]) * 32], [-16, bytes([3]) * 32]]), [
             ("a study use with a score as a decimal", W("study-use", score=Tag(4, [-1, 5])))]),
+        ("observation-result", "observation:result payload", cde(P["observation-result"]), [
+            ("a result with no author", D("observation-result", "author")),
+            ("a result that states no cohort_scope", D("observation-result", "cohort_scope")),
+            ("a result that is not its signer's own observation", W("observation-result", witness_relation="external")),
+            ("a result with no fingerprint", D("observation-result", "call")),
+            ("a fingerprint in hex", W("observation-result", call="01" * 32)),
+            ("a result naming no adapter", D("observation-result", "unit")),
+            ("an endpoint with no words", W("observation-result", endpoint="")),
+            ("an endpoint of 2049 bytes", W("observation-result", endpoint="e" * 2049)),
+            ("a result with no request", D("observation-result", "request")),
+            ("a request as its bytes", W("observation-result", request=b"GET api.example.org/forecast")),
+            ("a request with no size", W("observation-result", request={"digest": [-16, bytes([3]) * 32]})),
+            ("a response that carries a third member", W("observation-result", response={"digest": [-16, bytes([7]) * 32], "size": 812, "type": "text/html"})),
+            ("a response whose size is text", W("observation-result", response={"digest": [-16, bytes([7]) * 32], "size": "812"})),
+            ("a status outside the three", W("observation-result", status="ok")),
+            ("a result with no score", D("observation-result", "score")),
+            ("evidence in hex", W("observation-result", evidence_refs=["07" * 32]))]),
+        ("observation-result", "observation:result payload of a call that brought nothing back, of a node with no owner",
+         cde(_without(observation_silent(dimension="observation:result:search:v1"), "refs")), [
+            ("a result with a score as a decimal", cde(observation_silent(score=Tag(4, [-1, 5]))))]),
         ("leaf-vouch", "mls:leaf_vouch payload", cde(P["leaf-vouch"]), [
             ("a vouch with no author", D("leaf-vouch", "author")),
             ("a vouch with no suite", D("leaf-vouch", "suite")),
@@ -1884,6 +1916,17 @@ def family_payload_rule(root, p, family=None):
             return PAYLOAD_INVALID                        # the KeyPackages it spends and the vouch withdrawals it follows stand under cites, and under no other role
         if "evidence_refs" in p and (p.get("mls") or {}).get("suite") != 61517:
             return PAYLOAD_INVALID                        # a tree blob only under the second suite (CC 5.1)
+    if root == "observation-result":
+        if not re.fullmatch(r"observation:result:(llm|search|http):v1", dim) or "subject_key_ids" in p:
+            return PAYLOAD_INVALID                        # the three kinds; the node's own row, about no other key (CC 3.1.9.4)
+        if "?" in p.get("endpoint", "") or p.get("endpoint", "").startswith("urn:ietf:params:oauth:ckt:"):
+            return PAYLOAD_INVALID                        # a label: never the query, which can hold the question, and never a key
+        if p.get("score") != {"answered": 1000000, "refused": 0, "failed": -1000000}.get(p.get("status")):
+            return PAYLOAD_INVALID                        # the score is the one the status gives
+        if ("response" in p) != ("evidence_refs" in p) or (p.get("status") == "answered" and "response" not in p):
+            return PAYLOAD_INVALID                        # a call that brought nothing back states no response and cites nothing
+        if "response" in p and p["response"]["digest"] not in p["evidence_refs"]:
+            return PAYLOAD_INVALID                        # the bytes described are bytes the row cites
     if root == "location-proof":
         cid = p.get("cell_id", "")
         if dim != "location_proof:v1" or "refs" in p or not (isinstance(cid, str) and len(cid) == 15 and all(ch in "0123456789abcdef" for ch in cid)):
@@ -2208,6 +2251,14 @@ def family_payload_rule_checks():
         bad.append("an acceptance that names the joiner's KeyPackage breaks its prose rule")
     if family_payload_rule("location-proof", dict(P["location-proof"][1], valid_until=1763078400001, cohort_scope="community", community_id=gref(5))) is not None:
         bad.append("a location proof with an end, placed in a community, breaks its prose rule")
+    if family_payload_rule("observation-result", observation_silent()) is not None:
+        bad.append("a call that brought nothing back breaks its prose rule")
+    if family_payload_rule("observation-result", dict(P["observation-result"][1], status="refused", score=0, response={"digest": [-16, bytes([7]) * 32], "size": 0})) is not None:
+        bad.append("a refusal with an empty body breaks its prose rule")
+    if family_payload_rule("observation-result", dict(P["observation-result"][1], evidence_refs=[[-16, bytes([6]) * 32], [-16, bytes([7]) * 32]])) is not None:
+        bad.append("a result that cites further evidence beside its response breaks its prose rule")
+    if family_payload_rule("observation-result", dict(P["observation-result"][1], cohort_scope="community", community_id=gref(5), refs={"head": _ref(1), "target": _ref(40)})) is not None:
+        bad.append("a result placed in a room, replacing its signer's earlier row, breaks its prose rule")
     if family_payload_rule("view-consent", dict(P["view-consent"][1], dimension="view_consent:infohazard:v1")) is not None:
         bad.append("a viewer's consent to an infohazard breaks its prose rule")
     if family_payload_rule("group-roster", dict(P["group-roster"][1], cohort_subkind_payload={"geographic_constraint": {"cell_id": "85283473fffffff", "cell_resolution": 5}})) is not None:
@@ -2445,6 +2496,18 @@ def family_payload_rule_checks():
         ("study-use", dict(P["study-use"][1], refs={"also": {"stands_on": [_ref(36)]}}), None),
         ("study-use", dict(P["study-use"][1], refs={"further_prev": [_ref(26)]}), None),
         ("study-use", dict(P["study-use"][1], cohort_scope="community"), None),
+        ("observation-result", dict(P["observation-result"][1], dimension="observation:result:mail:v1"), None),
+        ("observation-result", dict(P["observation-result"][1], dimension="observation:reachability:v1"), None),
+        ("observation-result", dict(P["observation-result"][1], subject_key_ids=[iref(4)]), None),
+        ("observation-result", dict(P["observation-result"][1], endpoint="api.example.org/search?q=a+question"), None),
+        ("observation-result", dict(P["observation-result"][1], endpoint=iref(4)), None),
+        ("observation-result", dict(P["observation-result"][1], score=0), None),
+        ("observation-result", dict(P["observation-result"][1], status="failed"), None),
+        ("observation-result", _without(P["observation-result"][1], "response", "evidence_refs"), None),
+        ("observation-result", _without(P["observation-result"][1], "evidence_refs"), None),
+        ("observation-result", observation_silent(evidence_refs=[[-16, bytes([7]) * 32]]), None),
+        ("observation-result", dict(P["observation-result"][1], evidence_refs=[[-16, bytes([6]) * 32]]), None),
+        ("observation-result", dict(P["observation-result"][1], cohort_scope="community"), None),
         ("holon-claim", dict(P["holon-claim"][1], score=0), None),
         ("holon-claim", dict(P["holon-claim"][1], score=500000), None),
         ("holon-claim", dict(P["holon-claim"][1], refs={"head": _ref(9)}), None),
@@ -2607,7 +2670,7 @@ def family_cddl_checks(text, ftext):
 # ---------------------------------------------------------------- the family payload schema, emitted from the table
 FAMILY_OBJECTS = ("roster", "membership", "occurrence_revocation", "revocation", "takedown", "custody", "key_grant", "delivery_ack",
                   "occurrence", "amendment", "deferral", "deferral_request", "rebind", "admission", "trust_accepts",
-                  "build_manifest", "file_manifest", "build_approval", "grant", "grant_withdrawal", "duty_seat_end", "duty_lay_down", "receipt", "objection", "moderator_ballot", "moderator_decline", "moderator_acceptance", "moderation_ballot", "owner_binding", "holon_claim", "holon_stake", "study_statement", "study_comparison", "study_link", "study_use", "trace", "leaf_vouch", "window_step", "mesh_config",
+                  "build_manifest", "file_manifest", "build_approval", "grant", "grant_withdrawal", "duty_seat_end", "duty_lay_down", "receipt", "objection", "moderator_ballot", "moderator_decline", "moderator_acceptance", "moderation_ballot", "owner_binding", "holon_claim", "holon_stake", "study_statement", "study_comparison", "study_link", "study_use", "observation_result", "trace", "leaf_vouch", "window_step", "mesh_config",
                   "consent_replication", "consent", "config", "capacity_factor", "capacity_composite", "capacity_relay", "mls_key_package", "mls_commit", "mls_welcome",
                   "reconsideration", "quarantine", "slashing", "content_class", "content_body", "location_proof", "view_consent")
 FAMILY_RULE_HEAD = {
@@ -2658,6 +2721,8 @@ FAMILY_RULE_HEAD = {
     "study-comparison": "study:comparison (CC 3.1.12): authored by the signer under its own name; one comparison of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.",
     "study-link": "study:link (CC 3.1.12): authored by the signer under its own name; one link of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.",
     "study-use": "study:use (CC 3.1.12): authored by the signer under its own name; one use of a study, type scores; sub is the record's id as text. The record is an unsigned blob cited by its digest, the first of evidence_refs. In refs it names rows of its own group, those it follows under prev and further_prev and the one it acts on under target, and the rows it cites under the also role cites; no head.",
+    "observation-result": "observation:result:{kind} (CC 3.1.9.4): authored by the node whose adapter asked; author, iss and sub are that node; one row for a call, type scores. It names no subject_key_ids and no second signer. The bytes it describes are cited by their digest and never carried. In a private room its signer is the node's room key.",
+    "bytes-descriptor": "A descriptor of bytes (CC 5.3.2.11): their digest and their length, a closed map of exactly two members.",
     "leaf-vouch": "mls:leaf_vouch (CC 5.1, CC 3.1.4): authored by the member whose leaf it is and signed under that member's device key; type scores; author, iss and sub are the member. It vouches for the device's MLS leaf key in each room it names, as blinded elements; a presentation discloses one. It names no row, but for a room key the head of its voice roster.",
     "content-body-private": "The body of a content row in a private room (CC 3.1.3.2): the epoch and the minter sealed, the ciphertext minted blind.",
     "chat-body-text": "A message's body in a public room (CC 3.1.3.2), the form text: its words minted blind.",
@@ -2685,7 +2750,7 @@ FAMILY_RULE_HEAD = {
     "deferral-response": "deferral:response:{outcome} (CC 3.1.9.3, CC 4.3): the members this form names; the response's further members are the store's.",
     "admission-unit": "admission:unit (CC 2.7.11, CC 3.1.3): authored by one person, or counted over refs.head with no author; one person's row naming an effect admits only on that person's own host; sub is the unit's digest as canonical:sha256:{hex}.",
 }
-FAMILY_CLOSED = {"replication-cohort", "roster-member", "mls-state", "encryption-pubkeys", "self-roster-refs", "eviction-refs", "eviction-proof", "build-descriptor"}            # every other family rule keeps a member it does not name (CC 2.1.1)
+FAMILY_CLOSED = {"replication-cohort", "roster-member", "mls-state", "encryption-pubkeys", "self-roster-refs", "eviction-refs", "eviction-proof", "build-descriptor", "bytes-descriptor"}            # every other family rule keeps a member it does not name (CC 2.1.1)
 FAMILY_EXTRA = {"admission-unit": [
     "; The capabilities of CC 2.7.11: a closed set; the last five are effects.",
     'capability = "compute" / "read" / "net_send" / "submit" / "sign" / "store_write" / "actuate"'],

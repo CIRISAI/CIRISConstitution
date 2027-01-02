@@ -113,3 +113,9 @@ age_self_declared:band:{band}:{version}	placement	self_collective	CC 3.4.11	An `
 membership:{stage}	placement	targeted_family | targeted_room | commons	CC 3.1.2.1	It is a `membership:acceptance:v1` row at `cohort_scope` `federation` that names the grant in `refs.answers`
 observation:result:{kind}	placement	self_collective | targeted_family | targeted_room | commons	CC 3.1.9.4	The row is placed at `self` unless its owner places it wider
 observation:result:{kind}	cosign_rule	none	CC 3.1.9.4	One signature carries the row, and no second signer signs it.
+observation:result:{kind}	subject_rule	kind: none | cardinality: 0 | must_be_registered: attested yes | for_key_id: none | in_audience: no | attested_party: the signer	CC 3.1.9.4	`subject_key_ids` empty; never emitted about, or on behalf of, another key
+observation:result:{kind}	freshness	receipt future-skew <=5 min	CC 2.6.7	Consumers receiving an attestation whose `asserted_at` is more than 5 minutes in the future MUST reject it
+observation:result:{kind}	lifecycle	withdraws_by: {attester, subject} | retraction_class: peer | supersedes: same_attester | expires: expires_at honoured | rotation_on_removal: no	CC 2.4.1.1	| 1 | the key that signed `T` (`T.attesting_key_id`) | none |
+observation:result:{kind}	replication	tier: local | federation | audience: by cohort_scope: self_collective -> owner's nodes; targeted -> cohort_plus_subjects(full) (refers-to: attested, subjects, for_key_id); commons -> everyone | non_recipient: GAP | held: settle_on_key	CC 5.2	| `self` | the owner's own nodes | nothing, not even that the content exists |
+observation:result:{kind}	erasure_route	purge (steward purge on a cosigned notice); legal_hold: none in code	CC 2.4.1.1	is removed by a **tombstone by digest on its plane**
+observation:result:{kind}	governance	none	CC 3.1.9.4	One signature carries the row, and no second signer signs it.

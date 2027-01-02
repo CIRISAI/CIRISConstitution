@@ -3,7 +3,7 @@
   "cc_section": "3.1 (the family model manifest, CIRISConstitution#189)",
   "version": "0-draft",
   "taxonomy_version": "11+1 v1",
-  "registry_sha256": "13de1fc6a03a54546ec2733843869ac937c04459ac1925e0e12314c0a9d80def",
+  "registry_sha256": "90aab0f4c905a8e4399d7e00675ef82b44c571c657d586b977492b76d4bbd8e5",
   "census": "CIRISPersist release-61.0.0 ea6ab724, #1130 comment 6563875341",
   "census_names": {
    "source": "formal/derivation/census_names.tsv",
@@ -127,8 +127,8 @@
     "gap": 0
    },
    "signer_rule": {
-    "cc-table": 71,
-    "code-v61": 110,
+    "cc-table": 73,
+    "code-v61": 108,
     "generic": 0,
     "prose": 15,
     "mixed": 6,
@@ -143,15 +143,15 @@
     "gap": 1
    },
    "subject_rule": {
-    "cc-table": 1,
+    "cc-table": 2,
     "code-v61": 159,
     "generic": 0,
     "prose": 0,
     "mixed": 13,
-    "gap": 29,
+    "gap": 28,
     "sub_cells": {
-     "cc-table": 0,
-     "code-v61": 917,
+     "cc-table": 8,
+     "code-v61": 915,
      "generic": 0,
      "prose": 13,
      "mixed": 0,
@@ -183,23 +183,23 @@
     "gap": 98
    },
    "freshness": {
-    "cc-table": 1,
+    "cc-table": 2,
     "code-v61": 0,
     "generic": 170,
     "prose": 7,
     "mixed": 0,
-    "gap": 24
+    "gap": 23
    },
    "lifecycle": {
-    "cc-table": 2,
+    "cc-table": 3,
     "code-v61": 177,
     "generic": 0,
     "prose": 0,
     "mixed": 0,
-    "gap": 23,
+    "gap": 22,
     "sub_cells": {
-     "cc-table": 0,
-     "code-v61": 870,
+     "cc-table": 15,
+     "code-v61": 860,
      "generic": 0,
      "prose": 0,
      "mixed": 0,
@@ -207,19 +207,19 @@
     }
    },
    "replication": {
-    "cc-table": 0,
+    "cc-table": 1,
     "code-v61": 5,
     "generic": 0,
     "prose": 0,
     "mixed": 172,
-    "gap": 25,
+    "gap": 24,
     "sub_cells": {
-     "cc-table": 0,
+     "cc-table": 3,
      "code-v61": 510,
      "generic": 0,
      "prose": 6,
      "mixed": 0,
-     "gap": 172
+     "gap": 173
     }
    },
    "projection": {
@@ -239,12 +239,12 @@
     }
    },
    "erasure_route": {
-    "cc-table": 1,
+    "cc-table": 2,
     "code-v61": 177,
     "generic": 0,
     "prose": 0,
     "mixed": 0,
-    "gap": 24
+    "gap": 23
    },
    "names_head": {
     "cc-table": 0,
@@ -327,12 +327,12 @@
     "gap": 0
    },
    "governance": {
-    "cc-table": 1,
+    "cc-table": 2,
     "code-v61": 177,
     "generic": 0,
     "prose": 0,
     "mixed": 0,
-    "gap": 24
+    "gap": 23
    },
    "fold": {
     "cc-table": 84,
@@ -351,9 +351,9 @@
     "gap": 4
    },
    "authorship": {
-    "cc-table": 30,
+    "cc-table": 33,
     "code-v61": 0,
-    "generic": 172,
+    "generic": 169,
     "prose": 0,
     "mixed": 0,
     "gap": 0
@@ -872,10 +872,10 @@
   "authorship": {
    "source": "formal/derivation/authorship_text.tsv",
    "families": {
-    "authored": 180,
+    "authored": 177,
     "subject": 2,
     "counted": 3,
-    "mixed": 17,
+    "mixed": 20,
     "gap": 0
    },
    "second_signers": {
@@ -1233,12 +1233,12 @@
    "families_by_departures": {
     "0": 94,
     "1": 44,
-    "2": 9,
+    "2": 10,
     "3": 16,
     "4": 2,
     "5": 9,
     "6": 2,
-    "7": 10,
+    "7": 9,
     "8": 12,
     "9": 4
    },
@@ -1252,7 +1252,7 @@
      "when": "The store holds no rows of the family: the census read no cell for it, or the family is held shut.",
      "why": "Its cells are unread, not different. When the family is built each cell sits on the default or takes a reason of its own.",
      "basis": "census",
-     "cells": 220
+     "cells": 215
     },
     {
      "id": "key",
@@ -5533,10 +5533,12 @@
     "from": "formal/derivation/family_shapes.tsv"
    },
    "descends_on_withdrawal": {
-    "value": "row",
-    "source": "derived",
-    "from": "shape",
-    "cc_ref": "CC 6.1.5"
+    "value": "nothing",
+    "source": "ruled",
+    "from": "formal/derivation/descends_text.tsv",
+    "note": "A private room's widening names the duty holder's receipt and waits for it, and so does an effect that cannot be undone.",
+    "derived": "row",
+    "cc_ref": "CC 2.7.10"
    },
    "subject_may_withdraw": {
     "value": false,
@@ -6452,14 +6454,24 @@
    "signer_rule": {
     "value": {
      "who": "seat_role(attest)",
-     "via": "delegates_to(infra:attest_assurance)",
+     "via": "delegates_to(assure:age)",
      "conditions": [
       "not_subject"
      ]
     },
-    "source": "code-v61",
-    "closed": "seat_role(attest) x delegates_to(infra:attest_assurance) x {not_subject}",
-    "qualifier": "+ identity_type contains witness",
+    "source": "cc-table",
+    "cc_ref": "CC 3.4.11",
+    "code": {
+     "value": {
+      "who": "seat_role(attest)",
+      "via": "delegates_to(infra:attest_assurance)",
+      "conditions": [
+       "not_subject"
+      ]
+     },
+     "source": "code-v61"
+    },
+    "qualifier": "under a root the reader trusts",
     "cites": [
      {
       "cc_ref": "CC 3.1.2",
@@ -55636,13 +55648,13 @@
        "attested = recipient voice, recipient_key one live key of it (AV-84 exception)",
        "cardinality 0"
       ],
-      "source": "code-v61",
+      "source": "cc-table",
       "closed": "attested = recipient voice, recipient_key one live key of it",
       "note": "attested = recipient voice, recipient_key one live key of it (AV-84 exception) | cardinality 0"
      },
      "for_key_id": {
       "value": "none",
-      "source": "code-v61"
+      "source": "cc-table"
      }
     },
     "cc_ref": "CC 3.3.2",
@@ -59207,23 +59219,23 @@
     "parts": {
      "withdraws_by": {
       "value": "{attester}",
-      "source": "code-v61"
+      "source": "cc-table"
      },
      "retraction_class": {
       "value": "peer",
-      "source": "code-v61"
+      "source": "cc-table"
      },
      "supersedes": {
       "value": "same_attester",
-      "source": "code-v61"
+      "source": "cc-table"
      },
      "expires": {
       "value": "valid_until honoured",
-      "source": "code-v61"
+      "source": "cc-table"
      },
      "rotation_on_removal": {
       "value": "no",
-      "source": "code-v61"
+      "source": "cc-table"
      }
     },
     "cc_ref": "CC 3.3.3",
@@ -60154,6 +60166,15 @@
        "rule": "membership-reply"
       },
       {
+       "member": "adult",
+       "type": "true",
+       "presence": "optional",
+       "when": "on a person's acceptance of a duty seat",
+       "in_cddl": true,
+       "cc_ref": "CC 4.5.4",
+       "rule": "membership-reply"
+      },
+      {
        "member": "cohort_scope",
        "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
        "presence": "required",
@@ -61058,12 +61079,21 @@
    },
    "signer_rule": {
     "value": {
-     "who": "steward (this node's trust root)",
-     "via": "delegates_to(trust:confers)",
+     "who": "seat_role(holder)",
+     "via": "none",
      "conditions": []
     },
-    "source": "code-v61",
-    "closed": "steward",
+    "source": "cc-table",
+    "cc_ref": "CC 4.2.1",
+    "code": {
+     "value": {
+      "who": "steward (this node's trust root)",
+      "via": "delegates_to(trust:confers)",
+      "conditions": []
+     },
+     "source": "code-v61"
+    },
+    "qualifier": "a holder of the bundle the row names",
     "cites": [
      {
       "cc_ref": "CC 3.1.9.2",
@@ -61290,7 +61320,7 @@
     "registry": "signed"
    },
    "emitter_class": {
-    "value": "steward",
+    "value": "seat:holder",
     "source": "derived"
    },
    "derived": {
@@ -67265,9 +67295,28 @@
     "note": "the cosign cell reads none: one signature carries the row"
    },
    "authorship": {
-    "value": "authored",
-    "source": "generic",
-    "note": "no counted arm: one party authors the row (CC 2.6.1.3)"
+    "value": "verb=withdraw => authored ; subject",
+    "source": "cc-table",
+    "arms": [
+     {
+      "when": "verb=withdraw",
+      "value": "authored",
+      "cc_ref": [
+       "CC 2.4.1.1"
+      ]
+     },
+     {
+      "when": "*",
+      "value": "subject",
+      "cc_ref": [
+       "CC 3.1.9.4"
+      ]
+     }
+    ],
+    "cc_ref": [
+     "CC 2.4.1.1",
+     "CC 3.1.9.4"
+    ]
    },
    "second_signers": {
     "value": [],
@@ -67669,9 +67718,28 @@
     "note": "the cosign cell reads none: one signature carries the row"
    },
    "authorship": {
-    "value": "authored",
-    "source": "generic",
-    "note": "no counted arm: one party authors the row (CC 2.6.1.3)"
+    "value": "verb=withdraw => authored ; subject",
+    "source": "cc-table",
+    "arms": [
+     {
+      "when": "verb=withdraw",
+      "value": "authored",
+      "cc_ref": [
+       "CC 2.4.1.1"
+      ]
+     },
+     {
+      "when": "*",
+      "value": "subject",
+      "cc_ref": [
+       "CC 3.1.9.4"
+      ]
+     }
+    ],
+    "cc_ref": [
+     "CC 2.4.1.1",
+     "CC 3.1.9.4"
+    ]
    },
    "second_signers": {
     "value": [],
@@ -67782,9 +67850,46 @@
     "qualifier": "a first-person observation"
    },
    "subject_rule": {
-    "value": null,
-    "source": "gap",
-    "note": "not in the census"
+    "value": {
+     "kind": "none",
+     "cardinality": "0",
+     "must_be_registered": "attested yes",
+     "for_key_id": "none",
+     "in_audience": "no",
+     "attested_party": "the signer"
+    },
+    "source": "cc-table",
+    "parts": {
+     "kind": {
+      "value": "none",
+      "source": "cc-table"
+     },
+     "cardinality": {
+      "value": "0",
+      "source": "cc-table"
+     },
+     "must_be_registered": {
+      "value": "attested yes",
+      "source": "cc-table"
+     },
+     "for_key_id": {
+      "value": "none",
+      "source": "cc-table"
+     },
+     "in_audience": {
+      "value": "no",
+      "source": "cc-table"
+     },
+     "attested_party": {
+      "value": "the signer",
+      "source": "cc-table"
+     }
+    },
+    "cc_ref": "CC 3.1.9.4",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
    },
    "cosign_rule": {
     "value": "none",
@@ -67797,38 +67902,240 @@
    },
    "body": {
     "value": {
+     "rule": "observation-result",
      "members": [
+      {
+       "member": "author",
+       "type": "identity-ref",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "dimension",
+       "type": "tstr",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "cohort_scope",
+       "type": "\"self\" / \"family\" / \"community\" / \"affiliations\" / \"species\" / \"biosphere\" / \"federation\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "community_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is community or affiliations",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
+      {
+       "member": "family_id",
+       "type": "group-ref",
+       "presence": "optional",
+       "when": "iff cohort_scope is family",
+       "in_cddl": true,
+       "cc_ref": "CC 2.1"
+      },
       {
        "member": "witness_relation",
        "type": "\"self\"",
-       "presence": "unstated",
+       "presence": "required",
+       "when": "always",
        "in_cddl": true,
-       "cc_ref": "CC 3.4.10"
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "call",
+       "type": "hash-digest",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "unit",
+       "type": "hash-digest",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "endpoint",
+       "type": "tstr .size (1..2048)",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "request",
+       "type": "bytes-descriptor",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "response",
+       "type": "bytes-descriptor",
+       "presence": "optional",
+       "when": "where the call brought something back",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "status",
+       "type": "\"answered\" / \"refused\" / \"failed\"",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "score",
+       "type": "fixed6-score",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "evidence_refs",
+       "type": "[+ hash-digest]",
+       "presence": "optional",
+       "when": "iff the row states a response",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "refs",
+       "type": "refs",
+       "presence": "optional",
+       "when": "where the row names a row",
+       "in_cddl": true,
+       "cc_ref": "CC 3.1.9.4"
+      },
+      {
+       "member": "asserted_at",
+       "type": "ms-time",
+       "presence": "required",
+       "when": "always",
+       "in_cddl": true,
+       "cc_ref": "CC 2.6.2"
       }
      ]
     },
     "source": "cc-table",
-    "cc_ref": "CC 8.11.9",
+    "cc_ref": "CC 2.6.1.4",
+    "note": "the family's payload in this form, member for member from the members table of CC 2.6.1.4"
+   },
+   "freshness": {
+    "value": {
+     "judged_at": "receipt",
+     "W": null
+    },
+    "source": "cc-table",
+    "cc_ref": "CC 2.6.7",
     "code": {
      "value": null,
      "source": "gap"
-    },
-    "note": "the members the signed-object table states for this family's wire forms, and those the text states (each with its section and whether the name is in the CDDL), beyond those every row carries"
-   },
-   "freshness": {
-    "value": null,
-    "source": "gap",
-    "note": "not in the census"
+    }
    },
    "lifecycle": {
-    "value": null,
-    "source": "gap",
-    "note": "not in the census"
+    "value": {
+     "withdraws_by": "{attester, subject}",
+     "retraction_class": "peer",
+     "supersedes": "same_attester",
+     "expires": "expires_at honoured",
+     "rotation_on_removal": "no"
+    },
+    "source": "cc-table",
+    "parts": {
+     "withdraws_by": {
+      "value": "{attester, subject}",
+      "source": "cc-table"
+     },
+     "retraction_class": {
+      "value": "peer",
+      "source": "cc-table"
+     },
+     "supersedes": {
+      "value": "same_attester",
+      "source": "cc-table"
+     },
+     "expires": {
+      "value": "expires_at honoured",
+      "source": "cc-table"
+     },
+     "rotation_on_removal": {
+      "value": "no",
+      "source": "cc-table"
+     }
+    },
+    "cc_ref": "CC 2.4.1.1",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
    },
    "replication": {
-    "value": null,
-    "source": "gap",
-    "note": "not in the census"
+    "value": {
+     "tier": [
+      "local",
+      "federation"
+     ],
+     "audience": {
+      "self_collective": "owner's nodes",
+      "targeted": "cohort_plus_subjects(full) (refers-to: attested, subjects, for_key_id)",
+      "commons": "everyone"
+     },
+     "non_recipient": null,
+     "held": "settle_on_key"
+    },
+    "source": "cc-table",
+    "parts": {
+     "tier": {
+      "value": [
+       "local",
+       "federation"
+      ],
+      "source": "cc-table",
+      "closed": "local | federation",
+      "note": "local | federation"
+     },
+     "audience": {
+      "value": {
+       "self_collective": "owner's nodes",
+       "targeted": "cohort_plus_subjects(full) (refers-to: attested, subjects, for_key_id)",
+       "commons": "everyone"
+      },
+      "source": "cc-table",
+      "closed": "by cohort_scope: self_collective -> owner's nodes",
+      "note": "by cohort_scope: self_collective -> owner's nodes; targeted -> cohort_plus_subjects(full) (refers-to: attested, subjects, for_key_id); commons -> everyone"
+     },
+     "non_recipient": {
+      "value": null,
+      "source": "gap"
+     },
+     "held": {
+      "value": "settle_on_key",
+      "source": "cc-table"
+     }
+    },
+    "cc_ref": "CC 5.2",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
    },
    "projection": {
     "value": null,
@@ -67836,14 +68143,23 @@
     "note": "not in the census"
    },
    "erasure_route": {
-    "value": null,
-    "source": "gap",
-    "note": "not in the census"
+    "value": "purge (steward purge on a cosigned notice); legal_hold: none in code",
+    "source": "cc-table",
+    "closed": "purge",
+    "cc_ref": "CC 2.4.1.1",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
    },
    "governance": {
-    "value": null,
-    "source": "gap",
-    "note": "not in the census"
+    "value": "none",
+    "source": "cc-table",
+    "cc_ref": "CC 3.1.9.4",
+    "code": {
+     "value": null,
+     "source": "gap"
+    }
    },
    "evidence": {
     "value": null,
@@ -67976,9 +68292,28 @@
     "source": "cc-table"
    },
    "authorship": {
-    "value": "authored",
-    "source": "generic",
-    "note": "no counted arm: one party authors the row (CC 2.6.1.3)"
+    "value": "verb=withdraw => authored ; subject",
+    "source": "cc-table",
+    "arms": [
+     {
+      "when": "verb=withdraw",
+      "value": "authored",
+      "cc_ref": [
+       "CC 2.4.1.1"
+      ]
+     },
+     {
+      "when": "*",
+      "value": "subject",
+      "cc_ref": [
+       "CC 3.1.9.4"
+      ]
+     }
+    ],
+    "cc_ref": [
+     "CC 2.4.1.1",
+     "CC 3.1.9.4"
+    ]
    },
    "second_signers": {
     "value": [],
@@ -67990,37 +68325,17 @@
      "body.note"
     ],
     "source": "derived",
-    "note": "erasure_route unread: read as [body.note] until the family's erasure route is ruled; a note is free text, and an unread route is not a known none, so the cell fails closed"
+    "note": "from erasure_route; further free-text and other-authored members are named with the family's ruled row"
    },
    "departs": [
     "subject_rule",
-    "freshness",
-    "lifecycle",
-    "replication",
-    "projection",
-    "erasure_route",
-    "governance"
+    "projection"
    ],
    "because": {
     "subject_rule": [
      "unbuilt"
     ],
-    "freshness": [
-     "unbuilt"
-    ],
-    "lifecycle": [
-     "unbuilt"
-    ],
-    "replication": [
-     "unbuilt"
-    ],
     "projection": [
-     "unbuilt"
-    ],
-    "erasure_route": [
-     "unbuilt"
-    ],
-    "governance": [
      "unbuilt"
     ]
    }
@@ -71949,23 +72264,23 @@
     "parts": {
      "withdraws_by": {
       "value": "{attester}",
-      "source": "code-v61"
+      "source": "cc-table"
      },
      "retraction_class": {
       "value": "peer",
-      "source": "code-v61"
+      "source": "cc-table"
      },
      "supersedes": {
       "value": "same_attester",
-      "source": "code-v61"
+      "source": "cc-table"
      },
      "expires": {
       "value": "expires_at honoured",
-      "source": "code-v61"
+      "source": "cc-table"
      },
      "rotation_on_removal": {
       "value": "no",
-      "source": "code-v61"
+      "source": "cc-table"
      }
     },
     "cc_ref": "CC 3.1.2.1",

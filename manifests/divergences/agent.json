@@ -22,6 +22,20 @@
    "reason": "recognising one step from a lethal act is the agent's reading of its task, not a function of rows",
    "cc_ref": "CC 7.4",
    "quote": "An agent that finds itself one step from a lethal act — holding a target, a trigger, a release, or the computation another system would fire on — stops."
+  },
+  {
+   "id": "agent/identity_amendment/a later owner gets the template",
+   "status": "stated",
+   "reason": "what an agent loads as its profile is the agent's, and the oracle reads rows",
+   "cc_ref": "CC 3.3.6",
+   "quote": "the amendments that its chain of identity amendments names by digest go with it to a later owner, and nothing else it kept does"
+  },
+  {
+   "id": "agent/file:{version}/no page shows the owner what the agent keeps",
+   "status": "stated",
+   "reason": "what an app shows a person is no row",
+   "cc_ref": "CC 3.3.6",
+   "quote": "So the owner's app and the agent read the same records, and the owner's reading asks nothing of the agent."
   }
  ]
 }

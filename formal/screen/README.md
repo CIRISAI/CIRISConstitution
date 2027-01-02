@@ -76,7 +76,7 @@ each listed id, with an id it does not list and with none.
 `tools/check_ui_primitives.py` holds that list to the breaks planted here.
 `screen_expected.tsv` records the verdict of every break and the counts.
 
-**Measured.** 25 transitions have a way back that the text states (CC 2.4.1.1 rules 0 and 1) and that no
+**Measured.** 26 transitions have a way back that the text states (CC 2.4.1.1 rules 0 and 1) and that no
 transition of the table offers, because the registry's verbs column lists no `withdraw` for their families. No
 screen built from the table can draw those ways back. The check prints the count.
 

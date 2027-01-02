@@ -2,6 +2,8 @@
 id	implementer	kind	status	family	where	cc_ref	expect_kernel	expect_shipped	sources
 persist/watchlist:{id}/signer_rule	persist	signer	runnable	watchlist:{id}	signer_rule	CC 3.1.9.4	concludes nothing	admitted	C365 C388
 persist/age_self_declared:band:{band}:{version}/signer_rule	persist	signer	runnable	age_self_declared:band:{band}:{version}	signer_rule	CC 3.4.11	concludes nothing	admitted	C364 C422
+persist/observation:reachability/signer_rule	persist	signer	runnable	observation:reachability	signer_rule	CC 3.1.9.4	concludes nothing	admitted	C613
+persist/observation:result:{kind}/signer_rule	persist	signer	runnable	observation:result:{kind}	signer_rule	CC 3.1.9.4	concludes nothing	admitted	C613
 persist/wa_adjudication:{state}/signer_rule[leaf=petition]	persist	signer	runnable	wa_adjudication:{state}	signer_rule[leaf=petition]	CC 3.1.9.4	admitted	concludes nothing	C366
 persist/regime:{artifact}:{version}/signer_rule	persist	signer	runnable	regime:{artifact}:{version}	signer_rule	CC 3.1.9.2	concludes nothing	admitted	C445 C484
 persist/evidence:{suite}:{kind}:{cell}:{prefix}/signer_rule	persist	signer	runnable	evidence:{suite}:{kind}:{cell}:{prefix}	signer_rule	CC 3.1.5.5	concludes nothing	admitted	C446
@@ -100,17 +102,25 @@ persist/quarantine:{state}/withhold not consulted	persist	door	stated	quarantine
 persist/consent:replication:{version}/allow list not read	persist	audience	stated	consent:replication:{version}	allow list not read	CC 6.1.5.3	-	-	C590
 persist/identity:occurrence/class required at every placement	persist	door	stated	identity:occurrence	class required at every placement	CC 3.3.7	-	-	C591
 persist/identity:occurrence/route read across placements	persist	fold	stated	identity:occurrence	route read across placements	CC 3.3.6.2	-	-	C593
-persist/identity:occurrence/an ended key is counted in the base	persist	count	stated	identity:occurrence	an ended key is counted in the base	CC 3.3.6.4	-	-	C605
-persist/identity:occurrence/an open proposal puts older heads behind it	persist	fold	stated	identity:occurrence	an open proposal puts older heads behind it	CC 3.3.6.4	-	-	C606
 persist/mls:commit/a Commit of a leaf that has ended stands	persist	fold	stated	mls:commit	a Commit of a leaf that has ended stands	CC 5.1	-	-	C596
-persist/accord:invoke:constitutional:{halt_id}/a halt is cleared or dropped as a replay	persist	fold	stated	accord:invoke:constitutional:{halt_id}	a halt is cleared or dropped as a replay	CC 4.2.1.1	-	-	C597
-persist/mls:commit/a key's end outside a Commit's past empties the group	persist	fold	stated	mls:commit	a key's end outside a Commit's past empties the group	CC 5.1	-	-	C598
 persist/(genesis bundle)/a recovered holder at tips of two regimes	persist	fold	stated	(genesis bundle)	a recovered holder at tips of two regimes	CC 3.2	-	-	C599
 persist/(genesis bundle)/a statement under a key revoked with no bound gives no say	persist	count	stated	(genesis bundle)	a statement under a key revoked with no bound gives no say	CC 3.2	-	-	C600
-persist/(genesis bundle)/a routine rotation is presented as a removal	persist	fold	stated	(genesis bundle)	a routine rotation is presented as a removal	CC 2.6.1.11	-	-	C601
 verify/(genesis bundle)/the verifier's own fold of a root's bundles	verify	fold	stated	(genesis bundle)	the verifier's own fold of a root's bundles	CC 3.2	-	-	C602
-persist/accord:lifecycle:{kind}/holders read through the verifier's fold	persist	count	stated	accord:lifecycle:{kind}	holders read through the verifier's fold	CC 4.2.1.3	-	-	C603
-persist/takedown_notice:{basis}/a notice is carried out by digest alone	persist	audience	stated	takedown_notice:{basis}	a notice is carried out by digest alone	CC 4.5.3	-	-	C604
 persist/ballot:moderation_action/a holder's ballot resolves the window	persist	door	stated	ballot:moderation_action	a holder's ballot resolves the window	CC 4.5.13	-	-	C607
 client/membership:resignation/a last holder leaves with no word of the lock	client	lifecycle	stated	membership:resignation	a last holder leaves with no word of the lock	CC 4.5.13	-	-	C608
+persist/accord:lifecycle:{kind}/a lifecycle row held before its halt	persist	count	stated	accord:lifecycle:{kind}	a lifecycle row held before its halt	CC 4.2.1.3	-	-	C609
+persist/chat:message/a post into a locked room is taken	persist	door	stated	chat:message	a post into a locked room is taken	CC 4.5.13	-	-	C610
+persist/(row about a row)/a row placed elsewhere counts	persist	audience	stated	(row about a row)	a row placed elsewhere counts	CC 2.4.1.1	-	-	C612
+agent/identity_amendment/a later owner gets the template	agent	fold	stated	identity_amendment	a later owner gets the template	CC 3.3.6	-	-	C614
+agent/file:{version}/no page shows the owner what the agent keeps	agent	audience	stated	file:{version}	no page shows the owner what the agent keeps	CC 3.3.6	-	-	C615
+persist/observation:result:{kind}/a silent call states an empty response	persist	door	stated	observation:result:{kind}	a silent call states an empty response	CC 3.1.9.4	-	-	C616
+persist/(row about a row)/a row waits for one that went whole	persist	fold	stated	(row about a row)	a row waits for one that went whole	CC 2.7.3	-	-	C617
+persist/group:roster/a withdrawn location proof is waited for	persist	fold	stated	group:roster	a withdrawn location proof is waited for	CC 4.5.9.3	-	-	C618
+persist/identity:occurrence/a member passes no list on	persist	audience	stated	identity:occurrence	a member passes no list on	CC 3.3.6.4	-	-	C619
+persist/act:ack/a withdrawn receipt goes whole	persist	lifecycle	stated	act:ack	a withdrawn receipt goes whole	CC 2.7.10	-	-	C620
+persist/(a row in a room)/a row under a person's name is refused	persist	door	stated	(a row in a room)	a row under a person's name is refused	CC 4.5.4	-	-	C621
+persist/membership:{stage}/a count that one voice met	persist	fold	stated	membership:{stage}	a count that one voice met	CC 2.6.1.7	-	-	C622
+persist/identity:occurrence/removed before it was ever on the list	persist	fold	stated	identity:occurrence	removed before it was ever on the list	CC 2.6.1.7	-	-	C623
+persist/membership:{stage}/a keeps row that cites an agent's leaving	persist	fold	stated	membership:{stage}	a keeps row that cites an agent's leaving	CC 3.1.3.2	-	-	C624
+persist/(a row in a room)/a further key of a seated agent	persist	fold	stated	(a row in a room)	a further key of a seated agent	CC 4.5.4	-	-	C625
 persist/(tombstoned record)/purge_tombstoned	persist	wording-only	wording-only	(tombstoned record)	purge_tombstoned	CC 4.5.3	-	-	CLM-purge-whole-or-not

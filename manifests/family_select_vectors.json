@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "cc_version": "1.0-rc25",
-  "family_model_sha256": "c6b404fc1bed7c0bb30647816a8c6dc5b769d2548fe897738f8596067cd5b704",
+  "cc_version": "1.0-rc26",
+  "family_model_sha256": "5a52fabcec26c58d06bf0294e7f3c2cf28201c1aa5f277226bb59e54840a5148",
   "generator": "tools/cc_family_select.py",
   "contract": "every consumer replays these against its own evaluator: for each vector, bind the leaf of `dimension` under `family` (null: the leaf is unknown), take verb, identity, group, seats and act from `ctx` (an absent key is unknown), and read the `cell`. `expect` is the answer: a count's doors, authored or counted, the second signers as [{role, member}], `unknown`, `gap`, or null where every arm reads false; `decided_by` is the deciding arm's index. An arm is false if any test is false, else unknown if any test is unknown; an unknown arm before the decider makes the answer unknown. Where the answer is `subject`, `admits` says whether the statement is admitted: true when ctx `iss` equals ctx `sub`, false when it differs, `unknown` when either is absent. A vector with `voice` offers a statement in that role over the row: `admits` is true only when the second_signers answer names the role",
   "keys": {
@@ -16,14 +16,14 @@
   },
   "counts": {
    "false_beats_unknown": 9,
-   "holds": 112,
+   "holds": 118,
    "no_arm": 2,
-   "not_holds": 74,
+   "not_holds": 80,
    "order": 2,
-   "subject_holds": 2,
-   "subject_refused": 2,
-   "subject_unknown": 2,
-   "unknown": 50,
+   "subject_holds": 5,
+   "subject_refused": 5,
+   "subject_unknown": 5,
+   "unknown": 53,
    "unknown_after_decider": 8,
    "voice_admitted": 11,
    "voice_refused": 17,
@@ -1887,6 +1887,142 @@
    "why": "arm 0 (*) is the first that holds"
   },
   {
+   "family": "observation:access_assumption",
+   "cell": "authorship",
+   "dimension": "observation:access_assumption:v1",
+   "matcher_family": "observation:access_assumption",
+   "leaf": "",
+   "ctx": {
+    "verb": "withdraw"
+   },
+   "expect": "authored",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (verb=withdraw) is the first that holds"
+  },
+  {
+   "family": "observation:access_assumption",
+   "cell": "authorship",
+   "dimension": "observation:access_assumption:v1",
+   "matcher_family": "observation:access_assumption",
+   "leaf": "",
+   "ctx": {
+    "verb": "attest"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "not_holds",
+   "why": "arm 0 (verb=withdraw) does not hold; the answer is another arm's or none"
+  },
+  {
+   "family": "observation:access_assumption",
+   "cell": "authorship",
+   "dimension": "observation:access_assumption:v1",
+   "matcher_family": "observation:access_assumption",
+   "leaf": "",
+   "ctx": {},
+   "expect": "unknown",
+   "decided_by": "unknown",
+   "kind": "unknown",
+   "why": "verb is not supplied, so arm 0 (verb=withdraw) is unknown and no later arm may decide"
+  },
+  {
+   "family": "observation:access_assumption",
+   "cell": "authorship",
+   "dimension": "observation:access_assumption:v1",
+   "matcher_family": "observation:access_assumption",
+   "leaf": "",
+   "ctx": {
+    "verb": "attest"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "holds",
+   "why": "arm 1 (*) is the first that holds; every earlier arm reads false"
+  },
+  {
+   "family": "observation:access_assumption",
+   "cell": "authorship",
+   "dimension": "observation:access_assumption:v1",
+   "matcher_family": "observation:access_assumption",
+   "leaf": "",
+   "ctx": {
+    "verb": "withdraw"
+   },
+   "expect": "authored",
+   "decided_by": 0,
+   "kind": "not_holds",
+   "why": "the `*` arm holds for every row, and an earlier arm decides first"
+  },
+  {
+   "family": "observation:reachability",
+   "cell": "authorship",
+   "dimension": "observation:reachability:v1",
+   "matcher_family": "observation:reachability",
+   "leaf": "",
+   "ctx": {
+    "verb": "withdraw"
+   },
+   "expect": "authored",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (verb=withdraw) is the first that holds"
+  },
+  {
+   "family": "observation:reachability",
+   "cell": "authorship",
+   "dimension": "observation:reachability:v1",
+   "matcher_family": "observation:reachability",
+   "leaf": "",
+   "ctx": {
+    "verb": "attest"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "not_holds",
+   "why": "arm 0 (verb=withdraw) does not hold; the answer is another arm's or none"
+  },
+  {
+   "family": "observation:reachability",
+   "cell": "authorship",
+   "dimension": "observation:reachability:v1",
+   "matcher_family": "observation:reachability",
+   "leaf": "",
+   "ctx": {},
+   "expect": "unknown",
+   "decided_by": "unknown",
+   "kind": "unknown",
+   "why": "verb is not supplied, so arm 0 (verb=withdraw) is unknown and no later arm may decide"
+  },
+  {
+   "family": "observation:reachability",
+   "cell": "authorship",
+   "dimension": "observation:reachability:v1",
+   "matcher_family": "observation:reachability",
+   "leaf": "",
+   "ctx": {
+    "verb": "attest"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "holds",
+   "why": "arm 1 (*) is the first that holds; every earlier arm reads false"
+  },
+  {
+   "family": "observation:reachability",
+   "cell": "authorship",
+   "dimension": "observation:reachability:v1",
+   "matcher_family": "observation:reachability",
+   "leaf": "",
+   "ctx": {
+    "verb": "withdraw"
+   },
+   "expect": "authored",
+   "decided_by": 0,
+   "kind": "not_holds",
+   "why": "the `*` arm holds for every row, and an earlier arm decides first"
+  },
+  {
    "family": "observation:result:{kind}",
    "cell": "count",
    "dimension": "observation:result:llm:v1",
@@ -1897,6 +2033,74 @@
    "decided_by": 0,
    "kind": "holds",
    "why": "arm 0 (*) is the first that holds"
+  },
+  {
+   "family": "observation:result:{kind}",
+   "cell": "authorship",
+   "dimension": "observation:result:llm:v1",
+   "matcher_family": "observation:result:{kind}",
+   "leaf": "llm",
+   "ctx": {
+    "verb": "withdraw"
+   },
+   "expect": "authored",
+   "decided_by": 0,
+   "kind": "holds",
+   "why": "arm 0 (verb=withdraw) is the first that holds"
+  },
+  {
+   "family": "observation:result:{kind}",
+   "cell": "authorship",
+   "dimension": "observation:result:llm:v1",
+   "matcher_family": "observation:result:{kind}",
+   "leaf": "llm",
+   "ctx": {
+    "verb": "attest"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "not_holds",
+   "why": "arm 0 (verb=withdraw) does not hold; the answer is another arm's or none"
+  },
+  {
+   "family": "observation:result:{kind}",
+   "cell": "authorship",
+   "dimension": "observation:result:llm:v1",
+   "matcher_family": "observation:result:{kind}",
+   "leaf": "llm",
+   "ctx": {},
+   "expect": "unknown",
+   "decided_by": "unknown",
+   "kind": "unknown",
+   "why": "verb is not supplied, so arm 0 (verb=withdraw) is unknown and no later arm may decide"
+  },
+  {
+   "family": "observation:result:{kind}",
+   "cell": "authorship",
+   "dimension": "observation:result:llm:v1",
+   "matcher_family": "observation:result:{kind}",
+   "leaf": "llm",
+   "ctx": {
+    "verb": "attest"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "holds",
+   "why": "arm 1 (*) is the first that holds; every earlier arm reads false"
+  },
+  {
+   "family": "observation:result:{kind}",
+   "cell": "authorship",
+   "dimension": "observation:result:llm:v1",
+   "matcher_family": "observation:result:{kind}",
+   "leaf": "llm",
+   "ctx": {
+    "verb": "withdraw"
+   },
+   "expect": "authored",
+   "decided_by": 0,
+   "kind": "not_holds",
+   "why": "the `*` arm holds for every row, and an earlier arm decides first"
   },
   {
    "family": "ownership:{relation}:{target_kind}:{version}",
@@ -3573,6 +3777,156 @@
    },
    "expect": "subject",
    "decided_by": 0,
+   "kind": "subject_unknown",
+   "why": "no iss is supplied, so whether the author is the subject is unknown",
+   "admits": "unknown"
+  },
+  {
+   "family": "observation:access_assumption",
+   "cell": "authorship",
+   "dimension": "observation:access_assumption:v1",
+   "matcher_family": "observation:access_assumption",
+   "leaf": "",
+   "ctx": {
+    "verb": "attest",
+    "iss": "key_a",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "subject_holds",
+   "why": "the statement's iss is the attested key (sub): the author is the subject",
+   "admits": true
+  },
+  {
+   "family": "observation:access_assumption",
+   "cell": "authorship",
+   "dimension": "observation:access_assumption:v1",
+   "matcher_family": "observation:access_assumption",
+   "leaf": "",
+   "ctx": {
+    "verb": "attest",
+    "iss": "key_b",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "subject_refused",
+   "why": "the statement's iss is another key than the attested key (sub): refused",
+   "admits": false
+  },
+  {
+   "family": "observation:access_assumption",
+   "cell": "authorship",
+   "dimension": "observation:access_assumption:v1",
+   "matcher_family": "observation:access_assumption",
+   "leaf": "",
+   "ctx": {
+    "verb": "attest",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "subject_unknown",
+   "why": "no iss is supplied, so whether the author is the subject is unknown",
+   "admits": "unknown"
+  },
+  {
+   "family": "observation:reachability",
+   "cell": "authorship",
+   "dimension": "observation:reachability:v1",
+   "matcher_family": "observation:reachability",
+   "leaf": "",
+   "ctx": {
+    "verb": "attest",
+    "iss": "key_a",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "subject_holds",
+   "why": "the statement's iss is the attested key (sub): the author is the subject",
+   "admits": true
+  },
+  {
+   "family": "observation:reachability",
+   "cell": "authorship",
+   "dimension": "observation:reachability:v1",
+   "matcher_family": "observation:reachability",
+   "leaf": "",
+   "ctx": {
+    "verb": "attest",
+    "iss": "key_b",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "subject_refused",
+   "why": "the statement's iss is another key than the attested key (sub): refused",
+   "admits": false
+  },
+  {
+   "family": "observation:reachability",
+   "cell": "authorship",
+   "dimension": "observation:reachability:v1",
+   "matcher_family": "observation:reachability",
+   "leaf": "",
+   "ctx": {
+    "verb": "attest",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "subject_unknown",
+   "why": "no iss is supplied, so whether the author is the subject is unknown",
+   "admits": "unknown"
+  },
+  {
+   "family": "observation:result:{kind}",
+   "cell": "authorship",
+   "dimension": "observation:result:llm:v1",
+   "matcher_family": "observation:result:{kind}",
+   "leaf": "llm",
+   "ctx": {
+    "verb": "attest",
+    "iss": "key_a",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "subject_holds",
+   "why": "the statement's iss is the attested key (sub): the author is the subject",
+   "admits": true
+  },
+  {
+   "family": "observation:result:{kind}",
+   "cell": "authorship",
+   "dimension": "observation:result:llm:v1",
+   "matcher_family": "observation:result:{kind}",
+   "leaf": "llm",
+   "ctx": {
+    "verb": "attest",
+    "iss": "key_b",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 1,
+   "kind": "subject_refused",
+   "why": "the statement's iss is another key than the attested key (sub): refused",
+   "admits": false
+  },
+  {
+   "family": "observation:result:{kind}",
+   "cell": "authorship",
+   "dimension": "observation:result:llm:v1",
+   "matcher_family": "observation:result:{kind}",
+   "leaf": "llm",
+   "ctx": {
+    "verb": "attest",
+    "sub": "key_a"
+   },
+   "expect": "subject",
+   "decided_by": 1,
    "kind": "subject_unknown",
    "why": "no iss is supplied, so whether the author is the subject is unknown",
    "admits": "unknown"

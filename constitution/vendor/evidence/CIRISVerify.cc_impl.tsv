@@ -57,7 +57,7 @@ decimal_id	claim_id	repo	path#symbol	crate@version	span_sha256
 4.2.2.1	CLM-tpm-vendor-anchors	CIRISVerify	src/ciris-verify-core/src/trust_anchor_store.rs#TPM_VENDOR_ROOTS	ciris-verify-core@v13.0.0	cb18ccdda7984ae2085a51f8e18da43ce1b7e4d9f8919a6abbc715872bc2ffd1
 3.4.5	CLM-classification-frame	CIRISVerify	src/ciris-verify-core/src/classification.rs#Arity	ciris-verify-core@v13.0.0	b9e5512b354464f31c3c28567f661c5a637ae95297ce70c0963828bbe4349901
 3.4.5	CLM-binding-disposition-split	CIRISVerify	src/ciris-verify-core/src/classification.rs#Gating	ciris-verify-core@v13.0.0	7c10f85d6876603dd0e94f24509989c716e0aafd4d6cc8651ecbd97e2f1b9464
-3.3.6	CLM-subject-binding-keyrecord	CIRISVerify	src/ciris-verify-core/src/edition2/keys.rs#KeyRecordDirectory::resolve	ciris-verify-core@v24.0.0	b4b0f78eab94cf1053cc75b8c47159632bfb2f8e91bea2f2c3d2dbc3bffe1df6
+3.3.6	CLM-subject-binding-keyrecord	CIRISVerify	src/ciris-verify-core/src/edition2/keys.rs#KeyRecordDirectory::resolve	ciris-verify-core@v24.0.0	419bac220bd8591a80ad30fe41a5aea5c1ac09d027e5c8e874d2430e578591e7
 5.4.6	CLM-scope-destination	CIRISVerify	src/ciris-crypto/src/scope_privacy.rs#derive_destination	ciris-crypto@v13.4.0	03bf980fb4e553c7e8051fdaa6de0eda0f53b5cb058633cd6059c29e3f146a9d
 5.4.6	CLM-announce-suppress	CIRISVerify	src/ciris-verify-core/src/announce_policy.rs#may_announce	ciris-verify-core@v13.6.0	569aa21d308a3c9aaa397e116f31cfe6dc078d0467f90720a4757c82cf7f120a
 2.1	CLM-key-validity-window	CIRISVerify	src/ciris-verify-core/src/edition2/keys.rs#check_key_record	ciris-verify-core@v24.0.0	6a322bdb5dda4e2329d292d9b44e39f332fdaa6ffe6a836d0fc948620c6d0429

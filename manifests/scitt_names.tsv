@@ -22,6 +22,7 @@ member	group-roster transparency_services	new		the services a room's accountable
 member	group-roster receipt_quorum	new		how many of a room's named services must register a head	
 member	membership-change witness_set	keep		vouching key ids on a membership change	Not the witnessing sense: the keys that vouch for a revocation. A live member on both rows.
 member	occurrence-revocation witness_set	keep		vouching key ids on an occurrence revocation	Not the witnessing sense: the keys that vouch for a revocation. A live member on both rows.
+member	observation-result witness_relation	keep		who saw it: the node itself	Not the witnessing sense: a first-person observation says so with the value self (CC 3.4.10). The node holds no witness role by it.
 token	witness_members_partial	rename	transparency_members_partial	one of the charter's service members without the others	
 token	witness_quorum_mismatch	rename	receipt_quorum_mismatch	a stated quorum that is not the strict majority	
 token	trust_root_head_unwitnessed	rename	trust_root_head_unreceipted	a head with fewer Receipts than the quorum	

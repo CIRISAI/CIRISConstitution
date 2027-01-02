@@ -308,9 +308,9 @@ manifold_conformity:{cohort}	recant	admitted	recanted	*	any-of(agent,node,person
 membership:{stage}	attest	none	admitted	*	by-leaf	membership	CC 3.1.3.2 (registry); CC 3.1.3.2; CC 3.3.4	P3:228, P3:228	
 membership:{stage}	withdraw	admitted	withdrawn	*	by-leaf	membership	CC 3.1.3.2 (registry); CC 3.1.3.2; CC 3.3.4	P3:228, P3:228	
 membership:{stage}	supersede	admitted	superseded	*	by-leaf	membership	CC 3.1.3.2 (registry); CC 3.1.3.2; CC 3.3.4	P3:228, P3:228	
-mesh_config:{key}	attest	none	admitted	*	person	steward_person	CC 3.1.9.2 (registry); CC 7.3.5; CC 3.2	P3:647, P3:401, P3:970	
-mesh_config:{key}	withdraw	admitted	withdrawn	*	person	steward_person	CC 3.1.9.2 (registry); CC 7.3.5; CC 3.2	P3:647, P3:401, P3:970	
-mesh_config:{key}	supersede	admitted	superseded	*	person	steward_person	CC 3.1.9.2 (registry); CC 7.3.5; CC 3.2	P3:647, P3:401, P3:970	
+mesh_config:{key}	attest	none	admitted	*	holder	holder	CC 3.1.9.2 (registry); CC 4.2.1	P3:870, P4:117	
+mesh_config:{key}	withdraw	admitted	withdrawn	*	holder	holder	CC 3.1.9.2 (registry); CC 4.2.1	P3:870, P4:117	
+mesh_config:{key}	supersede	admitted	superseded	*	holder	holder	CC 3.1.9.2 (registry); CC 4.2.1	P3:870, P4:117	
 method:{approach_id}:{substrate_rung}	attest	none	admitted	*	any-of(agent,person)	actor_content	CC 3.1.9.7 (registry); CC 3.4.7.3 Clause C, Clause E	P3:710, P3:2585, P3:2613	
 method:{approach_id}:{substrate_rung}	withdraw	admitted	withdrawn	*	any-of(agent,person)	actor_content	CC 3.1.9.7 (registry); CC 3.4.7.3 Clause C, Clause E	P3:710, P3:2585, P3:2613	
 method:{approach_id}:{substrate_rung}	supersede	admitted	superseded	*	any-of(agent,person)	actor_content	CC 3.1.9.7 (registry); CC 3.4.7.3 Clause C, Clause E	P3:710, P3:2585, P3:2613	

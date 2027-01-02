@@ -29,7 +29,7 @@
 
 ## If you moderate a community
 
-- **A room never runs without a named moderator.** If no moderator is left, the room locks to read-only and its members elect one by ranked choice (CC 4.5.4, CC 4.5.13). *[works today for the named moderator; the lock and the election are staged: CIRISPersist#1195]*
+- **A room never runs without a named moderator.** If no moderator is left, the room locks to read-only and its members elect one by ranked choice (CC 4.5.4, CC 4.5.13). *[works today for the named moderator; the lock and the election are staged: CIRISPersist#803]*
 - **Looking in order to act is not a view.** Examining reported material under your duty is recorded as the duty, with the purpose and what followed, and that record protects you; a known abuse image is removed and reported with no human eyes on it; you look only when a machine cannot decide (CC 4.5; CC 4.5.5). *[works today; moderation ledger rows]*
 - **You report harm to a child the moment you learn of it**, as a signed act through the channel no adult can disable, whether or not local law makes you; silence is a breach of this standard. The duty is to act on what you learn, never to look (CC 3.4.13 Q4). *[the channel works today; the duty is a rule]*
 - **You cannot ban a room, and nobody can ban yours.** You can leave, withdraw your node from a community that keeps harm, and stop carrying its keepers; a root may tell its followers to do the same (CC 3.2 "forbidding a room: no new power"; CC 4.5.3). *[works today, by construction]*

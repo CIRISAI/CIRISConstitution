@@ -29,3 +29,4 @@ provenance:build_manifest:{target}:locale:{lang_code}	bytes_and_words	The parent
 provenance:file_manifest:{target}	bytes_and_words	Every rule of the build manifest's row holds of it.
 session:{kind}	bytes_and_words	A renewal is checked against the instants of the row it supersedes.
 settlement:*	bytes_and_words	A withdrawal does not unmake a settlement, and a dispute or a refund names the original.
+act:ack	nothing	A private room's widening names the duty holder's receipt and waits for it, and so does an effect that cannot be undone.

@@ -11,7 +11,7 @@
    "fold": "the value the fold gives",
    "owed": "the effects owed, or nothing"
   },
-  "count": 75
+  "count": 77
  },
  "returns": "To return an entry whose verdict you hold wrong, add a row to `formal/derivation/divergence_returns.tsv` with the entry's `id`, your implementer name, the date, what it `disputes` (case, expect_kernel or sentence), your counter-case as JSON rows in `counter_rows` with `counter_ask`, `their_verdict`, a one-line `reason` and `outcome` open. The entry then reads `disputed`, the kernel's verdict on your counter-case is recorded beside yours, and the text or the model is corrected or the entry stands.",
  "vectors": [
@@ -117,6 +117,90 @@
    "expect_shipped": "admitted",
    "kernel_parameter": {
     "family": "age_self_declared:band:{band}:{version}",
+    "gate": [
+     [
+      "self"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "persist/observation:reachability/signer_rule",
+   "family": "observation:reachability",
+   "where": "signer_rule",
+   "kind": "signer",
+   "case": {
+    "rows": [
+     {
+      "id": "ku",
+      "kind": "keyrec",
+      "signer": "U",
+      "names": [],
+      "family": "key:record",
+      "identity_type": "user"
+     },
+     {
+      "id": "o",
+      "kind": "fam",
+      "signer": "U",
+      "names": [
+       "ku"
+      ],
+      "family": "observation:reachability",
+      "subject": "S"
+     }
+    ],
+    "ask": {
+     "answer": "state",
+     "target": "o"
+    }
+   },
+   "expect_kernel": "concludes nothing",
+   "expect_shipped": "admitted",
+   "kernel_parameter": {
+    "family": "observation:reachability",
+    "gate": [
+     [
+      "self"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "persist/observation:result:{kind}/signer_rule",
+   "family": "observation:result:{kind}",
+   "where": "signer_rule",
+   "kind": "signer",
+   "case": {
+    "rows": [
+     {
+      "id": "ku",
+      "kind": "keyrec",
+      "signer": "U",
+      "names": [],
+      "family": "key:record",
+      "identity_type": "user"
+     },
+     {
+      "id": "r",
+      "kind": "fam",
+      "signer": "U",
+      "names": [
+       "ku"
+      ],
+      "family": "observation:result:{kind}",
+      "subject": "S"
+     }
+    ],
+    "ask": {
+     "answer": "state",
+     "target": "r"
+    }
+   },
+   "expect_kernel": "concludes nothing",
+   "expect_shipped": "admitted",
+   "kernel_parameter": {
+    "family": "observation:result:{kind}",
     "gate": [
      [
       "self"
@@ -5421,39 +5505,11 @@
    "quote": "A node's own occurrence rows are read placement by placement."
   },
   {
-   "id": "persist/identity:occurrence/an ended key is counted in the base",
-   "status": "stated",
-   "reason": "the oracle's vendored kernel model has no count over a device list",
-   "cc_ref": "CC 3.3.6.4",
-   "quote": "Both thresholds are counted over it, less each key whose own revocation is in the past of the change."
-  },
-  {
-   "id": "persist/identity:occurrence/an open proposal puts older heads behind it",
-   "status": "stated",
-   "reason": "the oracle's vendored kernel model reads no reader's line",
-   "cc_ref": "CC 3.3.6.4",
-   "quote": "A kept proposal that is open, refused or withdrawn makes no sibling, whoever acknowledged it."
-  },
-  {
    "id": "persist/mls:commit/a Commit of a leaf that has ended stands",
    "status": "stated",
    "reason": "the oracle reads a Commit at the roster head it names, as the shipped kernel does, and is handed no end that a reader holds",
    "cc_ref": "CC 5.1",
    "quote": "A stale Commit that is not settled does not stand where an end it lacks is realised, and nothing built on it stands."
-  },
-  {
-   "id": "persist/accord:invoke:constitutional:{halt_id}/a halt is cleared or dropped as a replay",
-   "status": "stated",
-   "reason": "the latch is state over the instants a node received its rows, and the oracle is handed rows and no receipt order",
-   "cc_ref": "CC 4.2.1.1",
-   "quote": "A shared id or nonce never ranks, joins or clears a halt."
-  },
-  {
-   "id": "persist/mls:commit/a key's end outside a Commit's past empties the group",
-   "status": "stated",
-   "reason": "the oracle reads a vouch's link from the rows held, as the shipped kernel does, and not from a Commit's own past",
-   "cc_ref": "CC 5.1",
-   "quote": "The removal or revocation of a device's key ends its vouch for a Commit only where that end is in the Commit's causal past."
   },
   {
    "id": "persist/(genesis bundle)/a recovered holder at tips of two regimes",
@@ -5470,32 +5526,102 @@
    "quote": "So where a holder's own statement counts in another successor that keeps that key, its recovery beside it does not count, and the other successor is counted on the statements that remain."
   },
   {
-   "id": "persist/(genesis bundle)/a routine rotation is presented as a removal",
-   "status": "stated",
-   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
-   "cc_ref": "CC 2.6.1.11",
-   "quote": "A holder so rotated is kept by the bundle, and is no holder removed and another added"
-  },
-  {
-   "id": "persist/accord:lifecycle:{kind}/holders read through the verifier's fold",
-   "status": "stated",
-   "reason": "the oracle's rows carry no bundle, and the root's fold is not among the vendored kernel models",
-   "cc_ref": "CC 4.2.1.3",
-   "quote": "A lifecycle row is counted over the bundle it names, which is the bundle in force at the reader when the row is admitted."
-  },
-  {
-   "id": "persist/takedown_notice:{basis}/a notice is carried out by digest alone",
-   "status": "stated",
-   "reason": "which bytes a node destroys is the node's own custody, and the oracle is handed rows and holds no bytes",
-   "cc_ref": "CC 4.5.3",
-   "quote": "A duty holder's notice counts for every row of the room it is placed in that commits to the bytes it names, and for no row of another room"
-  },
-  {
    "id": "persist/ballot:moderation_action/a holder's ballot resolves the window",
    "status": "stated",
    "reason": "the oracle's vendored kernel model has no window table for a moderation action",
    "cc_ref": "CC 4.5.13",
    "quote": "A ballot that names no head is a member's vote, a moderator's too, and a head on an `against` is not read."
+  },
+  {
+   "id": "persist/accord:lifecycle:{kind}/a lifecycle row held before its halt",
+   "status": "stated",
+   "reason": "the oracle's rows carry no bundle, and it is handed no order in which a node received its rows",
+   "cc_ref": "CC 4.2.1.3",
+   "quote": "A resumption held before the halt it names arrives keeps that halt from latching"
+  },
+  {
+   "id": "persist/chat:message/a post into a locked room is taken",
+   "status": "stated",
+   "reason": "what a holder's door refuses is the door's, and the oracle reads rows a door has passed",
+   "cc_ref": "CC 4.5.13",
+   "quote": "One that adds content is refused at a holder's door with that reason"
+  },
+  {
+   "id": "persist/(row about a row)/a row placed elsewhere counts",
+   "status": "stated",
+   "reason": "the oracle's rows carry no placement",
+   "cc_ref": "CC 2.4.1.1",
+   "quote": "Placed elsewhere it is kept, and it changes nothing about the row it names."
+  },
+  {
+   "id": "persist/observation:result:{kind}/a silent call states an empty response",
+   "status": "stated",
+   "reason": "the kernel's row form carries no payload member",
+   "cc_ref": "CC 3.1.9.4",
+   "quote": "A call that brought nothing back states no response and cites nothing."
+  },
+  {
+   "id": "persist/(row about a row)/a row waits for one that went whole",
+   "status": "stated",
+   "reason": "the oracle is handed rows and never one that every holder has dropped",
+   "cc_ref": "CC 2.7.3",
+   "quote": "A row that names it waits until the reader holds it, its withdrawal or its tombstone."
+  },
+  {
+   "id": "persist/group:roster/a withdrawn location proof is waited for",
+   "status": "stated",
+   "reason": "the vendored kernel's seat rows carry no location proof",
+   "cc_ref": "CC 4.5.9.3",
+   "quote": "A roster version that cites a proof the reader does not hold resolves that citation to the proof's withdrawal"
+  },
+  {
+   "id": "persist/identity:occurrence/a member passes no list on",
+   "status": "stated",
+   "reason": "what one node gives another is no function of rows",
+   "cc_ref": "CC 3.3.6.4",
+   "quote": "A member's node that gives another member a row of their family, room or community MUST give with it the list rows it holds that the row is read through."
+  },
+  {
+   "id": "persist/act:ack/a withdrawn receipt goes whole",
+   "status": "stated",
+   "reason": "what a holder drops is the node's own storage, and the oracle is handed rows",
+   "cc_ref": "CC 2.7.10",
+   "quote": "A family whose rows a rule reads through another row keeps its signed statement, so its cell is `nothing` or `bytes_and_words` and never `row`."
+  },
+  {
+   "id": "persist/(a row in a room)/a row under a person's name is refused",
+   "status": "stated",
+   "reason": "what a holder's door refuses is the door's, and the oracle reads rows a door has passed",
+   "cc_ref": "CC 4.5.4",
+   "quote": "It is kept, and it is nobody's."
+  },
+  {
+   "id": "persist/membership:{stage}/a count that one voice met",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model reads such a count as the shipped one does",
+   "cc_ref": "CC 2.6.1.7",
+   "quote": "One count is read as a single act and needs the eviction to reach it."
+  },
+  {
+   "id": "persist/identity:occurrence/removed before it was ever on the list",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model reads the list as the shipped one does",
+   "cc_ref": "CC 2.6.1.7",
+   "quote": "A device added today can therefore sign a row written yesterday."
+  },
+  {
+   "id": "persist/membership:{stage}/a keeps row that cites an agent's leaving",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model has no row that keeps",
+   "cc_ref": "CC 3.1.3.2",
+   "quote": "A `keeps` row that cites no removal or resignation row of that member, or more than one, concludes nothing, `keeps_cites_no_end`."
+  },
+  {
+   "id": "persist/(a row in a room)/a further key of a seated agent",
+   "status": "stated",
+   "reason": "the oracle's vendored kernel model reads no keys an owner adds to an agent",
+   "cc_ref": "CC 4.5.4",
+   "quote": "The same holds of a further key of a seated agent"
   },
   {
    "id": "persist/(tombstoned record)/purge_tombstoned",

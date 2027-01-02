@@ -207,6 +207,8 @@ def more(s):
     one("head:1", "stream:head", "dave", ["self"], "Dave's stream publishes its signed head")
     one("actack:1", "act:ack", "carol", ["member", "registered"], "Carol, a member of the room, acknowledges an act done there")
     one("ageband:1", "age_self_declared:band:{band}:{version}", "dave", ["self"], "Dave declares his own age band")
+    one("ageband:2", "age_assurance:{level}:{band}:{version}", "dave", ["self", "registered"], "Dave tries to attest his own band at the provider rung: refused, an assessor's entry is never the subject's own word")
+    one("ageband:2", "age_assurance:{level}:{band}:{version}", "assessor", ["attest"], "An age assessor that holds assure:age under the root attests Dave's band: a witness's entry, which outranks his own")
     one("hwcustody:1", "hardware_custody:{platform}", "dave", ["self"], "Dave's key reports where its seed lives")
     one("selfverify:1", "attestation:self_verify", "node:bob", ["self"], "Bob's node attests the verifier it runs")
     one("evidencerow:1", "evidence:{suite}:{kind}:{cell}:{prefix}", "node:bob", ["infra:attest"], "Bob's node, holding infra:attest, publishes an evidence row")
@@ -278,6 +280,9 @@ def more(s):
     one("rebind:1", "transport:canonical_rebind", "bob", ["owner", "registered"], "Bob tries to re-bind his serve node's transport destination: refused, a re-bind is the accord holders' act")
     one("rebind:1", "transport:canonical_rebind", "alice", ["holder"], "The accord holders re-bind the serve node's transport destination, cosigned at the charter's threshold")
     one("rebind:1", "transport:canonical_rebind", "alice", ["holder"], "A later re-bind by the holders supersedes the first: again their cosigned act, never one holder's", verb="supersede")
+    # 20a. a setting of the whole mesh is signed by a holder of the bundle it names (CC 4.2.1)
+    one("config:1", "mesh_config:{key}", "bob", ["owner", "registered"], "Bob tries to set a limit for the whole mesh: refused, a setting is signed by a holder of the bundle it names")
+    one("config:1", "mesh_config:{key}", "alice", ["holder"], "A holder of the accord's bundle signs the setting: one voice of its count, and durable once the holders' count is met")
     # 21. a rough location is the subject's own row; a pipeline's grant is the root holders' counted act
     one("loc:dave", "location_proof:{version}", "erin", [], "A stranger tries to publish Dave's rough location: refused, only the subject signs it")
     one("loc:dave", "location_proof:{version}", "dave", ["self"], "Dave publishes his own rough location to join a geographic community: the subject's own row")

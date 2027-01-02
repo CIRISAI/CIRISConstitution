@@ -1,7 +1,7 @@
 {
  "_meta": {
   "source": "manifests/family_model.json",
-  "source_sha256": "c6b404fc1bed7c0bb30647816a8c6dc5b769d2548fe897738f8596067cd5b704",
+  "source_sha256": "5a52fabcec26c58d06bf0294e7f3c2cf28201c1aa5f277226bb59e54840a5148",
   "cc_section": "4.5.13",
   "model": "formal/event_lifecycle",
   "rule": "queue(view, standing) = transitions of the view's family whose from = view.state and whose roles meet standing; one item per transition; the door admits by the same predicate",
@@ -91,7 +91,7 @@
   "families": 202,
   "transitions": 494,
   "gap_cells": 1,
-  "confirmed": 267,
+  "confirmed": 268,
   "undo_gap_cells": 3,
   "note": "draft 0: states are the five retraction states of CC 2.4.1.1; a family with its own lifecycle (membership stages, the moderator election, the halt) refines these in its chapter model; gap cells mean the queue generator treats the transition as closed until the manifest says otherwise"
  },
@@ -14845,7 +14845,7 @@
      "to": "admitted",
      "roles": {
       "value": [
-       "steward"
+       "holder"
       ],
       "source": "derived"
      },
@@ -16719,13 +16719,17 @@
       "when": "by_scope"
      },
      "undo": {
-      "value": false,
-      "source": "derived"
+      "value": true,
+      "via": "withdraw",
+      "policy": "selfAct",
+      "source": "cc-table",
+      "cc_ref": "CC 2.4.1.1",
+      "stated": true
      },
      "confirm": {
       "value": true,
       "source": "derived",
-      "when": "always"
+      "when": "if_widens"
      },
      "guard": {
       "value": [],
@@ -16754,8 +16758,10 @@
       "source": "derived"
      },
      "widens": {
-      "value": false,
-      "source": "derived"
+      "value": true,
+      "when": "by_scope_change",
+      "source": "derived",
+      "cc_ref": "CC 4.4.3.14"
      },
      "undo": {
       "value": true,
@@ -16764,8 +16770,9 @@
       "source": "derived"
      },
      "confirm": {
-      "value": false,
-      "source": "derived"
+      "value": true,
+      "source": "derived",
+      "when": "if_widens"
      },
      "guard": {
       "value": [],
