@@ -41,6 +41,11 @@ RULE = dict(
     att_level="list",        # list | stated               the rung is the list's | the one the record states
     att_key="service",       # service | node              of a service's records the newest stands, whichever node signed | each node's newest
     att_wd="minor_stays",    # minor_stays | gone          a record taken back, by its node or by the person: an adult one goes and a minor one still lowers | it is gone
+    reject="blocks",         # blocks | ignored            a standing guardian's rejection of the request: the act is not placed | an approval beside it is enough
+    answer_binds="act",      # act | any                   an answer counts for the act it names | for any act of the ward
+    ward_seat="guardians",   # guardians | any_seat        a ward's request is answered by: a standing guardian | also a person one guardian seated over it
+    cosign_as="answer",      # answer | statement          a guardian's word on an act: an answer to the ward's request, kept among them | a statement on the act, which names the binding
+    bind_placed="among",     # among | room                a guardianship's rows are placed: among the ward and the guardians | also where the ward acts
 )
 
 RANK = {"under_13": 0, "13_15": 1, "16_17": 2, "adult": 3}
@@ -238,8 +243,8 @@ def guardians(rows):
             if ok: seated.add(r.by); changed = True
     return seated - down - {x for g, x in ordered if g in seated}
 
-def cosigned(rows, signed_by, widens=False):
-    gs = guardians(rows)
+def cosigned(rows, signed_by, widens=False, gs=None):
+    gs = guardians(rows) if gs is None else gs
     if not gs: return False
     need = RULE["widen"] if widens else RULE["cosign"]
     return gs <= signed_by if need == "all" else bool(gs & signed_by)
@@ -319,6 +324,66 @@ ATT_READS = [
  ("a listed 16_17: no gate, barred, no public seat", [A("a", "n1", "plat", "checked", "16_17", 5)], FULL, F, T, T, F),
 ]
 
+# ---------------------------------------------------------------------------------------------------------------------
+# 5. A child's act, asked of the guardians and answered (CC 3.4.13 Q7, CC 4.3). Written before any run.
+#    The ward's own node asks: a request that carries the act. A guardian answers: approved or rejected, for that act.
+#    The act, once placed, names neither the request nor a binding.
+@dataclass(frozen=True)
+class Ans:
+    by: str; ok: bool = True; act: str = "x"
+
+def placed(rows, answers, act="x", widens=False, seats="", gs=None):
+    """Whether the ward's own node places the act: the approvals asked are held, and no standing guardian's rejection is."""
+    gs = guardians(rows) if gs is None else gs
+    if not gs: return False
+    voices = gs | (set(seats) if RULE["ward_seat"] == "any_seat" else set())
+    mine = [a for a in answers if a.act == act or RULE["answer_binds"] == "any"]
+    yes = {a.by for a in mine if a.ok} & voices
+    no = {a.by for a in mine if not a.ok} & gs
+    if no and RULE["reject"] == "blocks": return False           # the most restrictive answer wins (Q7 rule 6)
+    need = RULE["widen"] if widens else RULE["cosign"]
+    return gs <= yes if need == "all" else bool(yes)
+
+def held_by(rows, rid, gs=None):
+    """Whose nodes hold a row of a guardianship: the ward's, each standing guardian's, and its own signer's."""
+    r = next(x for x in rows if x.id == rid)
+    return frozenset({"w", r.by} | (guardians(rows) if gs is None else gs))
+
+def room_reads(rows, answers, widens=False, gs=None):
+    """What a member of the room the ward acts in can read about the ward beyond the act itself."""
+    gs = guardians(rows) if gs is None else gs
+    out = set()
+    if RULE["bind_placed"] == "room" and gs: out.add("a guardian's binding")
+    if RULE["cosign_as"] == "statement" and placed(rows, answers, widens=widens, gs=gs): out.add("a guardian's statement on the act")
+    return out
+
+TWO = [B("1", "a", ward=True), B("2", "b", yes="a", past="1")]
+PLACED = [   # (name, bindings, answers, it widens, a person one guardian seated, the act is placed)
+ ("no guardian, and somebody approves", [], [Ans("a")], F, "", F),
+ ("one of two guardians approves an ordinary act", TWO, [Ans("a")], F, "", T),
+ ("one of two approves an act that widens", TWO, [Ans("a")], T, "", F),
+ ("both approve an act that widens", TWO, [Ans("a"), Ans("b")], T, "", T),
+ ("nobody has answered", TWO, [], F, "", F),
+ ("a stranger approves", [B("1", "a", ward=True)], [Ans("x")], F, "", F),
+ ("a guardian who stepped down approves", TWO + [G("3", "down", "a")], [Ans("a")], F, "", F),
+ ("one approves and the other rejects: the most restrictive answer wins", TWO, [Ans("a"), Ans("b", ok=False)], F, "", F),
+ ("a rejection alone", TWO, [Ans("b", ok=False)], F, "", F),
+ ("one approves, a stranger rejects: a stranger's answer is nothing", TWO, [Ans("a"), Ans("x", ok=False)], F, "", T),
+ ("one approves, a guardian who stepped down rejects", TWO + [G("3", "down", "b")], [Ans("a"), Ans("b", ok=False)], F, "", T),
+ ("an approval of another act", TWO, [Ans("a", act="y")], F, "", F),
+ ("a rejection of another act beside an approval of this one", TWO, [Ans("a"), Ans("b", ok=False, act="y")], F, "", T),
+ ("a person one guardian seated over the ward's requests approves: only a guardian answers", TWO, [Ans("s")], F, "s", F),
+ ("both approve a widening, and a seated person rejects", TWO, [Ans("a"), Ans("b"), Ans("s", ok=False)], T, "s", T),
+]
+HELD = [     # (name, rows, the row, whose nodes hold it)
+ ("a first guardian's binding", [B("1", "a", ward=True)], "1", "aw"),
+ ("a second guardian's binding, once it counts", TWO, "2", "abw"),
+ ("the first guardian's binding, once a second stands", TWO, "1", "abw"),
+ ("a binding that does not count yet: its signer, the ward and the standing guardian", [B("1", "a", ward=True), B("2", "b", ward=True, past="1")], "2", "abw"),
+ ("a step-down: the ward, who still stands, and its signer", TWO + [G("3", "down", "a")], "3", "abw"),
+ ("a stranger's binding with no word of the ward", [B("1", "x")], "1", "wx"),
+]
+
 def run_written():
     bad = []
     for n, es, ward, want, lv in BANDS:
@@ -334,6 +399,14 @@ def run_written():
         if g != want: bad.append(f"guardians {n}: {g or '-'}, expected {want or '-'}")
     for n, rs, by, widens, want in ACTS:
         if cosigned(rs, set(by), widens) != want: bad.append(f"act {n}: {not want}, expected {want}")
+    for n, rs, by, widens, want in ACTS:          # the same acts, as answers to the ward's request
+        if placed(rs, [Ans(g) for g in by], widens=widens) != want: bad.append(f"act as answers {n}: {not want}, expected {want}")
+    for n, rs, ans, widens, seats, want in PLACED:
+        if placed(rs, ans, widens=widens, seats=seats) != want: bad.append(f"placed {n}: {not want}, expected {want}")
+        if room_reads(rs, ans, widens): bad.append(f"placed {n}: the room reads {sorted(room_reads(rs, ans, widens))}")
+    for n, rs, rid, want in HELD:
+        g = "".join(sorted(held_by(rs, rid)))
+        if g != want: bad.append(f"held {n}: {g}, expected {want}")
     global LIST
     keep = LIST
     for n, es, ward, lst, want, lv in ATTESTED:
@@ -425,6 +498,8 @@ def run_all():
                 if public_seat(es, True) and band(es, True)[1] == 0: bad.append(f"6 {es}: a ward's seat by their own word")
     return bad, n
 
+ANSWERS = [[Ans(w, ok) for w, ok in zip(who, oks) if ok is not None] for who in ("abcs",) for oks in itertools.product((None, True, False), repeat=4)]
+
 def run_guardians():
     """Every set of up to three bindings among three adults, with and without the ward's statement and the others' statements, and any
     step-downs: nobody is a guardian by their own signature alone; a standing guardian is displaced only by its own step-down or an
@@ -451,6 +526,18 @@ def run_guardians():
                 for r in rows:
                     known = {rows[int(p) - 1].by for p in r.past}
                     if r.by in gs and known - r.yes: bad.append(f"{rs}: {r.by} added beside {known} without their word")
+                # a child's act: every way the three adults and a seated person answer it
+                for ans in ANSWERS:
+                    yes = {a.by for a in ans if a.ok}; no = {a.by for a in ans if not a.ok}
+                    for widens in (F, T):
+                        got = placed(rs, ans, widens=widens, seats="s", gs=gs)
+                        if got and not (yes & gs): bad.append(f"{rs} {ans}: placed with no standing guardian's approval")
+                        if got and (no & gs): bad.append(f"{rs} {ans}: placed over a standing guardian's rejection")
+                        if got and widens and not gs <= yes: bad.append(f"{rs} {ans}: a widening without every standing guardian")
+                        if got != cosigned(rs, yes & gs, widens, gs=gs) and not (no & gs): bad.append(f"{rs} {ans}: differs from the statements' rule")
+                        if room_reads(rs, ans, widens, gs=gs): bad.append(f"{rs} {ans}: the room reads {sorted(room_reads(rs, ans, widens, gs=gs))}")
+                for r in rs:
+                    if held_by(rs, r.id, gs=gs) - {"w", r.by} - gs: bad.append(f"{rs}: {r.id} is held outside the ward, the guardians and its signer")
     return bad, n
 
 if __name__ == "__main__":
@@ -467,7 +554,8 @@ if __name__ == "__main__":
               ("bar_live_adult", False), ("bar_now", False), ("guard_end", "never"), ("ward_signs", False), ("add_needs", "one"), ("add_needs", "none"),
               ("replace", "alone"), ("cosign", "all"), ("widen", "one"), ("public_seat", "any_adult"),
               ("att_signer", "any_node"), ("att_signer", "subject_too"), ("att_unlisted", "own"), ("att_unlisted", "provider"), ("att_unlisted", "minor_stays"),
-              ("att_level", "stated"), ("att_key", "node"), ("att_wd", "gone")]
+              ("att_level", "stated"), ("att_key", "node"), ("att_wd", "gone"),
+              ("reject", "ignored"), ("answer_binds", "any"), ("ward_seat", "any_seat"), ("cosign_as", "statement"), ("bind_placed", "room")]
     for k, v in plants:
         keep = RULE[k]; RULE[k] = v
         bad = run_written() or run_all()[0] or run_guardians()[0] or run_attested()[0]

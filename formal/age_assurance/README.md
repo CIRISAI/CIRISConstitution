@@ -19,12 +19,21 @@ person's own key. A record taken back, by its node or by the person, no longer o
 minor band still lowers until a newer answer replaces it. A service that leaves the list takes its answers
 with it, the younger ones too, as an assessor whose duty ended does.
 
+**A child's act (CC 3.4.13 Q7, CC 4.3, CC 3.2).** The minor asks: a request that carries the act. A
+standing guardian answers it, approved or rejected. One approval is enough for an act within the floor, a
+widening takes every standing guardian's, and a standing guardian's rejection stops the act. Only a
+guardian answers: a person one guardian seated does not. The act, once placed, names neither the request
+nor a binding. A guardianship's rows are held by the ward's nodes, each standing guardian's and their own
+signer's, so a member of the room the ward acts in reads nothing about a guardian.
+
 **`age_band.py`** (Python, run over a bound). The expected answers were written first: 28 sets of entries
 with their band, 13 with what reads the band (acting alone, a verified gate, the bar on a duty seat, whether
 a guardianship counts), 11 with whether a public room's seat is open, 14 sets of guardian bindings, 6
-co-signed acts, 30 sets that hold a third party's answers and 7 with what reads those. The rules are run against them,
+co-signed acts, 30 sets that hold a third party's answers and 7 with what reads those, 15 answered requests
+and 6 rows with whose nodes hold them. The rules are run against them,
 against every set of up to four entries from a universe of ten with every way of taking them back (20,686
-sets), against every set of up to three bindings among three adults (30,624 sets), and against every set of
+sets), against every set of up to three bindings among three adults (30,624 sets, each with every way the
+three adults and a seated person answer a request, 81 of them), and against every set of
 up to four entries from a universe of ten that holds a third party's answers, under four lists (82,744
 sets). What must always
 hold there: nothing the person signs or takes back raises the band over the witnesses' or opens a verified
@@ -35,8 +44,10 @@ entries changes nothing; nobody is a guardian by their own signature alone; and 
 guardian has that guardian's word. For a third party's answers: with nothing on the list they change
 nothing; a stranger's node and the person's own key change nothing; a verified gate opens and a
 guardianship ends only on an adult entry that an assessor signed or that a node of the person's own
-recorded from a listed service and method; and taking a record back never raises the band. Each switch in
-`RULE` is a wrong reading, 32 of them, and each fails a case.
+recorded from a listed service and method; and taking a record back never raises the band. For a child's
+act: it is placed only with a standing guardian's approval and over no standing guardian's rejection, a
+widening only with every standing guardian's, and the room reads nothing. Each switch in `RULE` is a wrong
+reading, 37 of them, and each fails a case.
 
 **`AgeBand.lean`** (Lean 4 core, no Mathlib). The last step of the fold, from the person's own standing
 declaration, the witnesses' standing band and whether a guardian's binding stands, to the band read.

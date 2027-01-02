@@ -446,6 +446,8 @@ A constitutional or framework claim can name its source-of-authority by emitting
 | an agent occurrence | `self:delegates_to:agent_occurrence` |
 | a trust edge | `trust:{job}:{version}`, its dimension `trust:accepts:v1` or `trust:confers:v1` |
 
+A guardianship states `delegation_purpose: guardianship`, and an incapacity binding states `incapacity` ([CC 3.2](part_3_the_namespace.md#3.2), [CC 3.4.12](part_3_the_namespace.md#3.4.12)). A guardianship is not single-valued: a ward MAY have several guardians.
+
 #### 2.4.1.3 `authority-triad` — Licensure, grant, delegation — three concepts, three wire discriminators (normative)
 
 `delegates_to` is one of three ways a key comes to hold something. The three are routinely conflated because only one of them has a structural primitive. Two of them run through different machinery: licence authority rides the [CC 3.2](part_3_the_namespace.md#3.2) founder-quorum machinery, and role authority rides the [CC 4.4.3.19](part_4_composition_governance.md#4.4.3.19) delegation scopes ([CC 3.3.9](part_3_the_namespace.md#3.3.9)). The triad is stated here, at the grammar.
