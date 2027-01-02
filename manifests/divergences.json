@@ -6346,10 +6346,10 @@
    },
    "shipped": {
     "value": "the valid acceptance over the larger set, then the smaller digest",
-    "source": "constitution/claims.tsv CLM-moderator-election (staged:CIRISPersist#1195)",
+    "source": "constitution/claims.tsv CLM-moderator-election (staged:CIRISPersist#803)",
     "census_cell": null,
     "file": "constitution/claims.tsv",
-    "file_sha256": "a9da65b90d2951a445ff078524baf9b64c4bfdbf4038f968200ac26c6a29b1fa",
+    "file_sha256": "537426994d04f9ebdb92e187f1439e2ce6b334fe6435c1989ac1c3545aa9ebf7",
     "file_rows": [
      "CLM-moderator-election"
     ],

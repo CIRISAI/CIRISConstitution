@@ -395,7 +395,7 @@ def cases():
         "acceptance", "larger_then_nobody", "larger_then_digest", "the valid acceptance over the larger set, then the smaller digest",
         [fam("acc1", "X", "ballot:moderator_acceptance", (), leaf="acceptance", ballots=["b1", "b2"], seats="X"),
          fam("acc2", "Y", "ballot:moderator_acceptance", (), leaf="acceptance", ballots=["b1", "b3"], seats="Y")],
-        {}, src="constitution/claims.tsv CLM-moderator-election (staged:CIRISPersist#1195)"))
+        {}, src="constitution/claims.tsv CLM-moderator-election (staged:CIRISPersist#803)"))
     E.append(fold_entry("persist", "*reader:enumerated", ["seven_rankings item 7", "CLM-nsproc-aggregation-policy"], "CC 4.4.3.34",
         "The reader aggregates per (`dimension`, `attested_key_id`) tuple, over trusted attesters, by the polarity defaults of [CC 4.4.2](#4.4.2).",
         "enumerated", "reader_trust", "most_recent", "most-recent by an authorized attester",

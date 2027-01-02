@@ -48,6 +48,7 @@ The CIRIS Constitution is one document with one version line. Each release below
 - The band a person is read at, and who their guardians are, have one model (`formal/age_assurance`): the rulings of 2026-11-20 on which age entry stands and of 2026-12-11 on a person's own `adult`, with the answers to the reference kernel's seventeen questions on minors (#338). Every small set of entries and of bindings is read, and each planted reading fails. The Lean file proves the last step of the fold. The sentences of 3.4.11, 3.4.13 and 3.2 follow in this edition.
 - An invitation is withdrawn from any live device of the inviter, and a reply from any of the person who gave it (3.1.3.2). The text said "the ordinary `withdraws`", which is a person's act from any of their devices (2.6.1.7), and it could be read by key.
 - A producer names a key's own end in the change of a list that is counted without that key (3.3.6.4). The text had the count leave the key out and did not say that a producer names its end (#305).
+- Fifteen staged rows of the register point at the issues of the reference store that hold them now. The store closed ten of its issues on 2027-01-02 and said of most that the work is in its releases from 61.0.0 to 63.9.0. A row stays staged until the store publishes an evidence row for it, and those are listed on its issues 803, 1186 and 1442. The notes of the digest and of the executive summary follow the rows.
 
 ## 1.0-rc25 (released 2026-12-29, tag v1.0-rc25)
 

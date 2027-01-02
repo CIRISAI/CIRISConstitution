@@ -6,7 +6,7 @@
    "invariants_sha256": "8662e1e8845823fa4ce0448431e50da9a49aa574565a03cc191bcd06d16281ae",
    "vocabulary_sha256": "bfe9d48524a103eb0d91a30fd8335fe499831957c0306808d2b5a484b54c3a7a",
    "vocabulary_catalogue_version": 6,
-   "claims_sha256": "1e691458f278bf2bc3b14ad9ad06ea5315f28d664c433b0ecef592146c09a9b3",
+   "claims_sha256": "dcc94007b02f27baf83a9012025b7ece33bc1613c9cb4344a8bcc5bdd04eec3d",
    "catalogue": {
     "repo": "CIRISServer",
     "branch": "main",
@@ -39,7 +39,7 @@
    "card_relations": "the CSD cards' 'stops at rel[k]:…' relation list and its owner-by-repo map are CEWPOS / CIRISClient packaging/csd4 data, not CC's",
    "tag": "these files ride the v1.0-rc9 tag; a repo that vendors tagged CC only vendors them at the tag, or pins the rc9 commit as a test fixture as persist does for governance_policy.json"
   },
-  "chain_sha256": "37697f0fe9c6217a68b16a0085ccfdb9976c34edc2a816d3cdc6ae2fd2ef7742"
+  "chain_sha256": "7c8f7cf0c176bf110f019748989a42c1e25cc82e78d7c1321546bcb715f77247"
  },
  "chain": [
   {
@@ -9791,7 +9791,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1116"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -12662,7 +12662,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1116"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -16679,7 +16679,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -19031,7 +19031,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1116"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -19604,7 +19604,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1143"
+       "ticket": "CIRISPersist#1186"
       }
      ]
     },
@@ -20414,7 +20414,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1253"
+       "ticket": "CIRISPersist#803"
       }
      ]
     }
@@ -21200,7 +21200,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -22128,7 +22128,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -22527,7 +22527,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1143"
+       "ticket": "CIRISPersist#1186"
       }
      ]
     },
@@ -23361,7 +23361,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1173"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -23373,7 +23373,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -23385,7 +23385,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     }
@@ -24172,7 +24172,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -24425,7 +24425,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -24487,7 +24487,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1173"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -24499,7 +24499,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -24511,7 +24511,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     }
@@ -36004,7 +36004,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1116"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -38180,7 +38180,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -39002,7 +39002,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -39824,7 +39824,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -40646,7 +40646,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -41468,7 +41468,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -41720,7 +41720,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -41782,7 +41782,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1173"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -41794,7 +41794,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -41806,7 +41806,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     }
@@ -42022,7 +42022,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -42084,7 +42084,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1173"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -42096,7 +42096,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -42108,7 +42108,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     }
@@ -42324,7 +42324,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -42386,7 +42386,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1173"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -42398,7 +42398,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -42410,7 +42410,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     }
@@ -42563,7 +42563,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1173"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -42575,7 +42575,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -42587,7 +42587,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1195"
+       "ticket": "CIRISPersist#803"
       }
      ]
     }
@@ -46204,7 +46204,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1131"
+       "ticket": "CIRISPersist#803"
       }
      ]
     },
@@ -49123,7 +49123,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1143"
+       "ticket": "CIRISPersist#1186"
       }
      ]
     },
@@ -49135,7 +49135,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1143"
+       "ticket": "CIRISPersist#1186"
       }
      ]
     }
@@ -56264,7 +56264,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1143"
+       "ticket": "CIRISPersist#1186"
       }
      ]
     },
@@ -56372,7 +56372,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1143"
+       "ticket": "CIRISPersist#1186"
       }
      ]
     }
@@ -56416,7 +56416,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1143"
+       "ticket": "CIRISPersist#1186"
       }
      ]
     },
@@ -56524,7 +56524,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1143"
+       "ticket": "CIRISPersist#1186"
       }
      ]
     }
@@ -57966,7 +57966,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1142"
+       "ticket": "CIRISPersist#1442"
       }
      ]
     }
@@ -58040,7 +58040,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1142"
+       "ticket": "CIRISPersist#1442"
       }
      ]
     }
@@ -58114,7 +58114,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1142"
+       "ticket": "CIRISPersist#1442"
       }
      ]
     }
@@ -58188,7 +58188,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1142"
+       "ticket": "CIRISPersist#1442"
       }
      ]
     }
@@ -60891,7 +60891,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1143"
+       "ticket": "CIRISPersist#1186"
       }
      ]
     },
@@ -60903,7 +60903,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1143"
+       "ticket": "CIRISPersist#1186"
       }
      ]
     }
@@ -61033,7 +61033,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1142"
+       "ticket": "CIRISPersist#1442"
       }
      ]
     }
@@ -61163,7 +61163,7 @@
      "evidence": [
       {
        "kind": "staged",
-       "ticket": "CIRISPersist#1142"
+       "ticket": "CIRISPersist#1442"
       }
      ]
     }
